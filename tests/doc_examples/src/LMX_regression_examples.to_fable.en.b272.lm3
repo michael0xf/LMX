@@ -1,0 +1,18 @@
+Addition:
+    int:
+        x
+        y
+    return: int
+    add:
+        return: x + y
+
+Checks:
+    return: int
+    demo:
+        y :int 100
+        @: fiveContext := (merge(@Addition, (y :int 5))), add5 := @(fiveContext\add)
+        int:
+            omitted := add5(1)
+            overridden := add5(1, y := 25)
+            zero := add5(1, y := 0)
+        return: omitted * 10000 + overridden * 100 + zero

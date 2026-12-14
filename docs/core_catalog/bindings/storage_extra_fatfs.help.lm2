@@ -94,7 +94,7 @@ C99Help_storage_extra_fatfs:
             observeBuff03 :@C99Help_storage_extra_fatfs\Contracts\ObserveBuff03
             return: int
             check:
-                throws: copy(@observeBr\throws) copy(@observeBuff03\throws)
+                throws: copy(@(observeBr\throws)) copy(@(observeBuff03\throws))
                 savedBr :@C99Help_storage_extra_fatfs\Contracts\ObserveBr observeBr
                 savedBuff03 :@C99Help_storage_extra_fatfs\Contracts\ObserveBuff03 observeBuff03
                 input00_00 :@fs\fatfs\FIL fp

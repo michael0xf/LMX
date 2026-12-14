@@ -1,8 +1,8 @@
 Owner:
     const:
-        @char: text
-    size_t: n
-    @size_t: out
+        text :@char
+    n :size_t
+    out :@size_t
     return: size_t
     run:
         return: n

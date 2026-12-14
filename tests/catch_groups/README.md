@@ -2,7 +2,7 @@
 
 The canonical LMX source is
 [`catch_shared_handlers.lmx`](../../docs/spec/examples/catch_shared_handlers.lmx).
-Its exact mirror and the separate negative fixture are tracked in
+Its exact mirror and a separate lexical-access fixture are tracked in
 [`pending.json`](pending.json). Both are DATA fragments: an already running R0
 or test handler loads the graph and makes the recorded ordinary LMX call.
 There is no special host-selected entry or invented parser output.
@@ -14,7 +14,7 @@ not parse, compile, interpret or simulate LMX.
 ## Ordinary calls
 
 The `Read`, `Double` and `Chain` CODE nodes share their actual parent,
-`SharedHandlers\run\catch`. Their header declares one input, `int: value := 0`,
+`SharedHandlers\run\catch`. Their header declares one input, `value :int 0`,
 and a result, `return: int`. Each call owns its input and CODE locals.
 
 `CatchExamples\ordinary()` calls `Chain(3)`. The local `saved` in `Chain` is 3.
@@ -22,7 +22,7 @@ and a result, `return: int`. Each call owns its input and CODE locals.
 returns 12. Back in `Chain`, both `value` and `saved` still hold 3. The omitted
 input of `Read()` takes its value from the active `Chain` frame. The result is
 **12 + 3 + 3 = 18**. These calls leave the source initializer
-`SharedHandlers\run\catch\int\value` at 0 and skip the enclosing `run`.
+`SharedHandlers\run\catch\value` at 0 and skip the enclosing `run`.
 
 `CatchExamples\omitted()` calls `Read()` with no active frame for that header.
 Its default is **0**. The caller's unrelated CODE local `value` holds 100.
@@ -33,9 +33,9 @@ returns **41**.
 ## Failure delivery
 
 `CatchDelivery\run` resets the explicitly initialized graph place
-`CatchDeliveryState\int\trace` and calls `raise(selected)` directly. Each method
+`CatchDeliveryState\trace` and calls `raise(selected)` directly. Each method
 gets its own `selected` input from the common `CatchDelivery` header. The
-three handlers share the input declaration `int: value := 9`. Every delivered
+three handlers share the input declaration `value :int 9`. Every delivered
 payload is 1. `First`, `Second` and `Third` append 1, 2 and 3 respectively to the trace.
 Only the selected body executes; after the **whole catch**, the following
 ordinary statement adds 100. The four specified observations are:
@@ -56,15 +56,15 @@ handler in its enclosing block and preserves that mode's continuation. An
 explicit ordinary call instead returns to its own caller; it does not perform
 failure selection, unwind a throwing call or enter a landing-pad continuation.
 
-## No implicit CODE-local capture
+## Free lexical access while the owner frame is active
 
-`src/no_code_local_capture.lmx` is a separate negative source. `secret` is a
-local of `NoCapture\run`. `Probe` has no such input and no `context` declaration. The explicit
-call of `NoCapture\run\catch\Probe()` cannot read that caller local through
-a hidden lexical closure. Its expected property is rejection of the
-unresolved ordinary name in that call's checking/execution path, never a
-successful result of 7. No exact diagnostic text, parser refusal, exit code
-or implementation stage is fabricated.
+`src/no_code_local_capture.lmx` retains its historical filename, but its
+current expected result is **7**. `secret` is a local of `NoCapture\run`;
+`Probe` has no declaration that would shadow it. The ordinary nested call
+therefore reads the active lexical owner's local. No `context` modifier or
+special closure rule is required. A CODE reference by itself does not retain
+a completed frame. The former refusal contradicted the common lexical rule
+and is not carried forward as an expected error.
 
 Run the source-only check from the project root:
 

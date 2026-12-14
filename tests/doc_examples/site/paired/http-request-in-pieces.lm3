@@ -8,8 +8,8 @@ HttpRequestInPieces:
         []char:
             first := "GET /status HTTP/1.1\r\nHo"
             second := "st: localhost\r\n\r\n"
-        net\http\llhttp\llhttp_t: parser
-        net\http\llhttp\llhttp_settings_t: settings
+        parser :net\http\llhttp\llhttp_t
+        settings :net\http\llhttp\llhttp_settings_t
         net\http\llhttp_settings_init(@settings)
         net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
         if: net\http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()

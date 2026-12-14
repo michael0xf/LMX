@@ -1,4 +1,4 @@
-@@`Exact Model`: p
-[5]`Exact Model`: cells
-[]@`Exact Model`: refs
+p :@@`Exact Model`
+cells :[5]`Exact Model`
+refs :[]@`Exact Model`
 return: @`Exact Model`

@@ -1,2 +1,2 @@
-@document\xml\libxml2\xmlBuffer: address := document\xml\libxml2\xmlBufferCreateSize(size)
-int: hasAddress := address != 0
+address :@document\xml\libxml2\xmlBuffer document\xml\libxml2\xmlBufferCreateSize(size)
+hasAddress :int (address != 0)

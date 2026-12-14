@@ -1773,7 +1773,7 @@ image:
                         # have length at least qrcodegen_BUFFER_LEN_FOR_VERSION(version), which equals ceil(size^2 / 8 + 1).
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_be22a293de9daf6d
                         qrcodegen_getSize:
-                            return: c.qrcodegen_getSize(sys\storage(qrcode))
+                            return: c.qrcodegen_getSize(sys.storage(qrcode))
                 ---
                 mixed_const_char_ptr_uint8_t_array_parameter:
                     digits_buf_to_struct_qrcodegen_Segment:
@@ -1786,7 +1786,7 @@ image:
                         # Returns a segment representing the given string of decimal digits encoded in numeric mode.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_d61d105219a1b755
                         qrcodegen_makeNumeric:
-                            return: c.qrcodegen_makeNumeric(digits, sys\storage(buf))
+                            return: c.qrcodegen_makeNumeric(digits, sys.storage(buf))
                     ---
                     text_buf_to_struct_qrcodegen_Segment:
                         const: text :@char
@@ -1799,7 +1799,7 @@ image:
                         # to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_b8f00c94c4a07583
                         qrcodegen_makeAlphanumeric:
-                            return: c.qrcodegen_makeAlphanumeric(text, sys\storage(buf))
+                            return: c.qrcodegen_makeAlphanumeric(text, sys.storage(buf))
                 ---
                 mixed_const_char_ptr_uint8_t_array_parameter_uint8_t_array_parameter_f4c49e2af847:
                     text_tempBuffer_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool:
@@ -1823,7 +1823,7 @@ image:
                         # version in the given range at the given ECC level, then false is returned.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_8accdad006b01311
                         qrcodegen_encodeText:
-                            return: c.qrcodegen_encodeText(text, sys\storage(tempBuffer), sys\storage(qrcode), ecl, minVersion, maxVersion, mask, boostEcl)
+                            return: c.qrcodegen_encodeText(text, sys.storage(tempBuffer), sys.storage(qrcode), ecl, minVersion, maxVersion, mask, boostEcl)
                 ---
                 mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_06f30f4318e8:
                     segs_len_ecl_minVersion_maxVersion_mask_boostEcl_tempBuffer_qrcode_to_native_bool:
@@ -1849,7 +1849,7 @@ image:
                         # version in the given range at the given ECC level, then false is returned.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_7f218d1787f90060
                         qrcodegen_encodeSegmentsAdvanced:
-                            return: c.qrcodegen_encodeSegmentsAdvanced(sys\storage(segs), len, ecl, minVersion, maxVersion, mask, boostEcl, sys\storage(tempBuffer), sys\storage(qrcode))
+                            return: c.qrcodegen_encodeSegmentsAdvanced(sys.storage(segs), len, ecl, minVersion, maxVersion, mask, boostEcl, sys.storage(tempBuffer), sys.storage(qrcode))
                 ---
                 mixed_const_struct_qrcodegen_Segment_array_size_t_enum_qrcodegen_Ecc_3185fc3dfae9:
                     segs_len_ecl_tempBuffer_qrcode_to_native_bool:
@@ -1868,7 +1868,7 @@ image:
                         # version at the given ECC level, then false is returned.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_d3a76b5635b38a20
                         qrcodegen_encodeSegments:
-                            return: c.qrcodegen_encodeSegments(sys\storage(segs), len, ecl, sys\storage(tempBuffer), sys\storage(qrcode))
+                            return: c.qrcodegen_encodeSegments(sys.storage(segs), len, ecl, sys.storage(tempBuffer), sys.storage(qrcode))
                 ---
                 mixed_const_uint8_t_array_parameter_int_int:
                     qrcode_x_y_to_native_bool:
@@ -1884,7 +1884,7 @@ image:
                         # is returned.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_a122e965b5e2274b
                         qrcodegen_getModule:
-                            return: c.qrcodegen_getModule(sys\storage(qrcode), x, y)
+                            return: c.qrcodegen_getModule(sys.storage(qrcode), x, y)
                 ---
                 mixed_const_uint8_t_array_parameter_size_t_uint8_t_array_parameter:
                     data_len_buf_to_struct_qrcodegen_Segment:
@@ -1900,7 +1900,7 @@ image:
                         # Any text string can be converted to UTF-8 bytes and encoded as a byte mode segment.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_0fd95e0845734005
                         qrcodegen_makeBytes:
-                            return: c.qrcodegen_makeBytes(sys\storage(data), len, sys\storage(buf))
+                            return: c.qrcodegen_makeBytes(sys.storage(data), len, sys.storage(buf))
                 ---
                 mixed_enum_qrcodegen_Mode_size_t:
                     mode_numChars_to_size_t:
@@ -1931,7 +1931,7 @@ image:
                         # value.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_56f12dbc5a34ae1f
                         qrcodegen_makeEci:
-                            return: c.qrcodegen_makeEci(assignVal, sys\storage(buf))
+                            return: c.qrcodegen_makeEci(assignVal, sys.storage(buf))
                 ---
                 mixed_uint8_t_array_parameter_size_t_uint8_t_array_parameter_enum_qr_839ec4271c89:
                     dataAndTemp_dataLen_qrcode_ecl_minVersion_maxVersion_mask_boostEcl_to_native_bool:
@@ -1956,7 +1956,7 @@ image:
                         # version in the given range at the given ECC level, then false is returned.
                         # Usage and sources: help/extras_qrcodegen.md#method-capi_65187046eaffcf92
                         qrcodegen_encodeBinary:
-                            return: c.qrcodegen_encodeBinary(sys\storage(dataAndTemp), dataLen, sys\storage(qrcode), ecl, minVersion, maxVersion, mask, boostEcl)
+                            return: c.qrcodegen_encodeBinary(sys.storage(dataAndTemp), dataLen, sys.storage(qrcode), ecl, minVersion, maxVersion, mask, boostEcl)
             ---
             enum_qrcodegen_Ecc:
                 lmxType :[]char "enum_qrcodegen_Ecc"
@@ -2534,7 +2534,7 @@ image:
                     #   color (uint8_t [ 3 ]): RGB color to compare with the GIF background color.
                     # Usage and sources: help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75
                     gd_is_bgcolor:
-                        return: c.gd_is_bgcolor(gif, sys\storage(color))
+                        return: c.gd_is_bgcolor(gif, sys.storage(color))
             ---
             ref_gd_GIF:
                 gif_to_int:
@@ -10088,13 +10088,13 @@ image:
                         #   × 4 row-major matrix.
                         # Usage and sources: help/platform_extra_sdl3.md#method-capi_990ff1934328b521
                         glLoadTransposeMatrixd:
-                            return: c.glLoadTransposeMatrixd(sys\storage(m))
+                            return: c.glLoadTransposeMatrixd(sys.storage(m))
                         # Arguments:
                         #   m (const GLdouble [ 16 ]): Points to 16 consecutive values that are used as the elements of a 4 × 4 row-major
                         #   matrix.
                         # Usage and sources: help/platform_extra_sdl3.md#method-capi_8c59bf0e175e4e42
                         glMultTransposeMatrixd:
-                            return: c.glMultTransposeMatrixd(sys\storage(m))
+                            return: c.glMultTransposeMatrixd(sys.storage(m))
                 ---
                 const_GLfloat_array_16_arguments:
                     m_to_GLAPI_void_GLAPIENTRY:
@@ -10105,13 +10105,13 @@ image:
                         #   × 4 row-major matrix.
                         # Usage and sources: help/platform_extra_sdl3.md#method-capi_020df8f2f183ce73
                         glLoadTransposeMatrixf:
-                            return: c.glLoadTransposeMatrixf(sys\storage(m))
+                            return: c.glLoadTransposeMatrixf(sys.storage(m))
                         # Arguments:
                         #   m (const GLfloat [ 16 ]): Points to 16 consecutive values that are used as the elements of a 4 × 4 row-major
                         #   matrix.
                         # Usage and sources: help/platform_extra_sdl3.md#method-capi_21797f4b6f035bc8
                         glMultTransposeMatrixf:
-                            return: c.glMultTransposeMatrixf(sys\storage(m))
+                            return: c.glMultTransposeMatrixf(sys.storage(m))
                 ---
                 const_char_ptr:
                     path_to_native_bool:
@@ -54141,12 +54141,12 @@ image:
                         # adapter function for filling matrix struct from generic float[16] array
                         # Usage and sources: help/graphics_sokol.md#method-capi_33b57831e88b8c83
                         sshape_mat4:
-                            return: c.sshape_mat4(sys\storage(m))
+                            return: c.sshape_mat4(sys.storage(m))
                         # Arguments:
                         #   m (const float [ 16 ]): Sixteen matrix elements converted to the shape-library matrix representation.
                         # Usage and sources: help/graphics_sokol.md#method-capi_06a982e736453aa7
                         sshape_mat4_transpose:
-                            return: c.sshape_mat4_transpose(sys\storage(m))
+                            return: c.sshape_mat4_transpose(sys.storage(m))
                     ---
                     m_to_void:
                         const: m :@[]float
@@ -54154,22 +54154,22 @@ image:
                         #   m (const float [ 16 ]): Transformation matrix applied to the graphics coordinates.
                         # Usage and sources: help/graphics_sokol.md#method-capi_114204db07b44085
                         sgl_load_matrix:
-                            c.sgl_load_matrix(sys\storage(m))
+                            c.sgl_load_matrix(sys.storage(m))
                         # Arguments:
                         #   m (const float [ 16 ]): Transformation matrix applied to the graphics coordinates.
                         # Usage and sources: help/graphics_sokol.md#method-capi_52ab74fe47b08481
                         sgl_load_transpose_matrix:
-                            c.sgl_load_transpose_matrix(sys\storage(m))
+                            c.sgl_load_transpose_matrix(sys.storage(m))
                         # Arguments:
                         #   m (const float [ 16 ]): Transformation matrix applied to the graphics coordinates.
                         # Usage and sources: help/graphics_sokol.md#method-capi_1390ad21c9340cb8
                         sgl_mult_matrix:
-                            c.sgl_mult_matrix(sys\storage(m))
+                            c.sgl_mult_matrix(sys.storage(m))
                         # Arguments:
                         #   m (const float [ 16 ]): Transformation matrix applied to the graphics coordinates.
                         # Usage and sources: help/graphics_sokol.md#method-capi_e4783de7923e0a49
                         sgl_mult_transpose_matrix:
-                            c.sgl_mult_transpose_matrix(sys\storage(m))
+                            c.sgl_mult_transpose_matrix(sys.storage(m))
                 ---
                 float:
                     angle_rad_x_y_z_to_void:
@@ -54943,7 +54943,7 @@ image:
                         # this is just a stub so the linker doesn't complain
                         # Usage and sources: help/graphics_sokol.md#method-capi_88f4db49a709e7eb
                         sokol_main:
-                            return: c.sokol_main(argc, sys\storage(argv))
+                            return: c.sokol_main(argc, sys.storage(argv))
                 ---
                 mixed_int_int_int_int_native_bool:
                     x_y_w_h_origin_top_left_to_void:
@@ -64431,7 +64431,7 @@ image:
                     # Get the global colour palette.
                     # Usage and sources: help/netsurf_extra_libnsgif.md#method-capi_7ced7007f6340456
                     nsgif_global_palette:
-                        c.nsgif_global_palette(gif, sys\storage(table), entries)
+                        c.nsgif_global_palette(gif, sys.storage(table), entries)
             ---
             mixed_ref_const_nsgif_t_uint32_t_uint32_t_array_NSGIF_MAX_COLOURS_ref_size_t:
                 gif_frame_table_entries_to_native_bool:
@@ -64449,7 +64449,7 @@ image:
                     # Result: true if a palette is returned, false otherwise.
                     # Usage and sources: help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc
                     nsgif_local_palette:
-                        return: c.nsgif_local_palette(gif, frame, sys\storage(table), entries)
+                        return: c.nsgif_local_palette(gif, frame, sys.storage(table), entries)
             ---
             mixed_ref_nsgif_t_ref_nsgif_rect_t_ref_uint32_t_ref_uint32_t:
                 gif_area_delay_cs_frame_new_to_nsgif_error:
@@ -66868,7 +66868,7 @@ image:
                     # chunk with the given fourcc. WEBP_MUX_OK - on success.
                     # Usage and sources: help/media_libwebp.md#method-capi_dc7c09c5d15e6571
                     WebPAnimEncoderDeleteChunk:
-                        return: c.WebPAnimEncoderDeleteChunk(enc, sys\storage(fourcc))
+                        return: c.WebPAnimEncoderDeleteChunk(enc, sys.storage(fourcc))
             ---
             mixed_ref_WebPAnimEncoder_const_char_array_4_parameter_ref_const_WebPData_int:
                 enc_fourcc_chunk_data_copy_data_to_WebPMuxError:
@@ -66890,7 +66890,7 @@ image:
                     # allocation error. WEBP_MUX_OK - on success.
                     # Usage and sources: help/media_libwebp.md#method-capi_19887ada13b0669f
                     WebPAnimEncoderSetChunk:
-                        return: c.WebPAnimEncoderSetChunk(enc, sys\storage(fourcc), chunk_data, copy_data)
+                        return: c.WebPAnimEncoderSetChunk(enc, sys.storage(fourcc), chunk_data, copy_data)
             ---
             mixed_ref_WebPAnimEncoder_ref_WebPData:
                 enc_webp_data_to_WEBP_NODISCARD_int:
@@ -67050,7 +67050,7 @@ image:
                     # WEBP_MUX_NOT_FOUND - If mux does not contain a chunk with the given fourcc. WEBP_MUX_OK - on success.
                     # Usage and sources: help/media_libwebp.md#method-capi_7b617a39a3d0712a
                     WebPMuxDeleteChunk:
-                        return: c.WebPMuxDeleteChunk(mux, sys\storage(fourcc))
+                        return: c.WebPMuxDeleteChunk(mux, sys.storage(fourcc))
             ---
             mixed_ref_WebPMux_const_char_array_4_parameter_ref_const_WebPData_int:
                 mux_fourcc_chunk_data_copy_data_to_WebPMuxError:
@@ -67071,7 +67071,7 @@ image:
                     # chunk. WEBP_MUX_MEMORY_ERROR - on memory allocation error. WEBP_MUX_OK - on success.
                     # Usage and sources: help/media_libwebp.md#method-capi_55e09cd02e043d3a
                     WebPMuxSetChunk:
-                        return: c.WebPMuxSetChunk(mux, sys\storage(fourcc), chunk_data, copy_data)
+                        return: c.WebPMuxSetChunk(mux, sys.storage(fourcc), chunk_data, copy_data)
             ---
             mixed_ref_WebPMux_int_int:
                 mux_width_height_to_WebPMuxError:
@@ -67439,7 +67439,7 @@ image:
                     # contain a chunk with the given id. WEBP_MUX_OK - on success.
                     # Usage and sources: help/media_libwebp.md#method-capi_47df5d34aefabc8f
                     WebPAnimEncoderGetChunk:
-                        return: c.WebPAnimEncoderGetChunk(enc, sys\storage(fourcc), chunk_data)
+                        return: c.WebPAnimEncoderGetChunk(enc, sys.storage(fourcc), chunk_data)
             ---
             mixed_ref_const_WebPConfig_ref_WebPPicture:
                 config_picture_to_WEBP_NODISCARD_int:
@@ -67604,7 +67604,7 @@ image:
                     # chunk...
                     # Usage and sources: help/media_libwebp.md#method-capi_b6c544d4c0221619
                     WebPDemuxGetChunk:
-                        return: c.WebPDemuxGetChunk(dmux, sys\storage(fourcc), chunk_number, iter)
+                        return: c.WebPDemuxGetChunk(dmux, sys.storage(fourcc), chunk_number, iter)
             ---
             mixed_ref_const_WebPDemuxer_int_ref_WebPIterator:
                 dmux_frame_number_iter_to_WEBP_NODISCARD_int:
@@ -67744,7 +67744,7 @@ image:
                     # chunk. WEBP_MUX_NOT_FOUND - If mux does not contain a chunk with the given id. WEBP_MUX_OK - on success.
                     # Usage and sources: help/media_libwebp.md#method-capi_52e3cd93051553c8
                     WebPMuxGetChunk:
-                        return: c.WebPMuxGetChunk(mux, sys\storage(fourcc), chunk_data)
+                        return: c.WebPMuxGetChunk(mux, sys.storage(fourcc), chunk_data)
             ---
             mixed_ref_const_WebPMux_ref_WebPMuxAnimParams:
                 mux_params_to_WebPMuxError:
@@ -67873,7 +67873,7 @@ image:
                     # intensive.
                     # Usage and sources: help/media_libwebp.md#method-capi_2e616f07a958eee0
                     WebPPictureDistortion:
-                        return: c.WebPPictureDistortion(src, ref, metric_type, sys\storage(result))
+                        return: c.WebPPictureDistortion(src, ref, metric_type, sys.storage(result))
             ---
             mixed_ref_uint8_t_size_t_int_ref_uint8_t_size_t_int_ref_uint8_t_size_dfb3f05ab699:
                 luma_luma_size_luma_stride_u_u_size_u_stride_v_v_size_v_stride_a_a_s_6dc7be4db8e7:
@@ -68859,7 +68859,7 @@ image:
                     # puts the 4-byte type in null terminated string
                     # Usage and sources: help/graphics_lodepng.md#method-capi_c2c4ffb24c61c247
                     lodepng_chunk_type:
-                        c.lodepng_chunk_type(sys\storage(type), chunk)
+                        c.lodepng_chunk_type(sys.storage(type), chunk)
             ---
             mixed_const_char_ptr_const_uchar_ptr_uint_uint:
                 filename_image_w_h_to_uint:
@@ -68931,7 +68931,7 @@ image:
                     #   type (const char [ 5 ]): Four-character PNG chunk type identifier.
                     # Usage and sources: help/graphics_lodepng.md#method-capi_837546cb5e998ca2
                     lodepng_chunk_find_const:
-                        return: c.lodepng_chunk_find_const(chunk, end, sys\storage(type))
+                        return: c.lodepng_chunk_find_const(chunk, end, sys.storage(type))
             ---
             mixed_const_uchar_ptr_size_t:
                 buf_len_to_uint:
@@ -69464,7 +69464,7 @@ image:
                     # Finds the first chunk with the given type in the range [chunk, end), or returns NULL if not found.
                     # Usage and sources: help/graphics_lodepng.md#method-capi_856195355132512f
                     lodepng_chunk_find:
-                        return: c.lodepng_chunk_find(chunk, end, sys\storage(type))
+                        return: c.lodepng_chunk_find(chunk, end, sys.storage(type))
             ---
             mixed_ref_uint_const_uint_ptr_size_t_uint:
                 lengths_frequencies_numcodes_maxbitlen_to_uint:
@@ -74073,7 +74073,7 @@ image:
                     # directly; 'path_to_includes' is not used. To free the return value, pass it to stb_include_free()
                     # Usage and sources: help/base_stb.md#method-capi_10bb9e9335d8c255
                     stb_include_file:
-                        return: c.stb_include_file(filename, inject, path_to_includes, sys\storage(error))
+                        return: c.stb_include_file(filename, inject, path_to_includes, sys.storage(error))
             ---
             mixed_const_char_ptr_const_char_ptr_const_char_ptr_const_char_ptr_ch_c1459e91b2ec:
                 str_inject_path_to_includes_filename_for_line_directive_error_to_ref_char:
@@ -74089,7 +74089,7 @@ image:
                     # Do include-processing on the string 'str'. To free the return value, pass it to stb_include_free()
                     # Usage and sources: help/base_stb.md#method-capi_c5643ba4d958ca38
                     stb_include_string:
-                        return: c.stb_include_string(str, inject, path_to_includes, filename_for_line_directive, sys\storage(error))
+                        return: c.stb_include_string(str, inject, path_to_includes, filename_for_line_directive, sys.storage(error))
             ---
             mixed_const_char_ptr_int_int_int_const_float_ptr:
                 filename_w_h_comp_data_to_int:
@@ -74298,7 +74298,7 @@ image:
                     # stb_include_free()
                     # Usage and sources: help/base_stb.md#method-capi_8d28245e2bee953e
                     stb_include_strings:
-                        return: c.stb_include_strings(strs, count, inject, path_to_includes, filename_for_line_directive, sys\storage(error))
+                        return: c.stb_include_strings(strs, count, inject, path_to_includes, filename_for_line_directive, sys.storage(error))
             ---
             mixed_const_char_ptr_ref_int_ref_int_ref_int:
                 filename_x_y_comp_to_int:
@@ -75785,7 +75785,7 @@ image:
                     # coordinates.
                     # Usage and sources: help/base_stb.md#method-capi_cb83e165e06122e7
                     stbvox_get_bounds:
-                        return: c.stbvox_get_bounds(mm, sys\storage(bounds))
+                        return: c.stbvox_get_bounds(mm, sys.storage(bounds))
             ---
             mixed_ref_stbvox_mesh_maker_float_array_3_by_3_parameter:
                 mm_transform_to_STBVXDEC_void:
@@ -75801,7 +75801,7 @@ image:
                     # the...
                     # Usage and sources: help/base_stb.md#method-capi_33173954bd4faaad
                     stbvox_get_transform:
-                        return: c.stbvox_get_transform(mm, sys\storage(transform))
+                        return: c.stbvox_get_transform(mm, sys.storage(transform))
             ---
             mixed_ref_stbvox_mesh_maker_int:
                 mm_mesh_to_STBVXDEC_int:
@@ -77550,7 +77550,7 @@ image:
                         #   arg4 (char [ 1024 ]): Caller-supplied 1024-character buffer receiving a diagnostic on failure.
                         # Usage and sources: help/knowledge_extra_libtiff.md#method-capi_42836e305fd73d7b
                         TIFFRGBAImageBegin:
-                            return: c.TIFFRGBAImageBegin(arg1, arg2, arg3, sys\storage(arg4))
+                            return: c.TIFFRGBAImageBegin(arg1, arg2, arg3, sys.storage(arg4))
                 ---
                 mixed_ref_TIFFRGBAImage_ref_uint32_t_uint32_t_uint32_t:
                     arg1_arg2_arg3_arg4_to_int:
@@ -77609,7 +77609,7 @@ image:
                         #   arg2 (char [ 1024 ]): Caller-supplied 1024-character buffer receiving a diagnostic on failure.
                         # Usage and sources: help/knowledge_extra_libtiff.md#method-capi_c3b86d9dcf1f64f7
                         TIFFRGBAImageOK:
-                            return: c.TIFFRGBAImageOK(arg1, sys\storage(arg2))
+                            return: c.TIFFRGBAImageOK(arg1, sys.storage(arg2))
                 ---
                 mixed_ref_TIFF_const_TIFFFieldInfo_array_uint32_t:
                     arg1_arg2_arg3_to_int:
@@ -77623,7 +77623,7 @@ image:
                         #   arg3 (uint32_t): Number of field definitions in info.
                         # Usage and sources: help/knowledge_extra_libtiff.md#method-capi_ecc289faeb7dc23e
                         TIFFMergeFieldInfo:
-                            return: c.TIFFMergeFieldInfo(arg1, sys\storage(arg2), arg3)
+                            return: c.TIFFMergeFieldInfo(arg1, sys.storage(arg2), arg3)
                 ---
                 mixed_ref_TIFF_const_char_ptr:
                     arg1_arg2_to_const_char_ptr:

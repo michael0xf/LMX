@@ -1,5 +1,5 @@
 ReadDmtxRegionDestroy:
-    @@image\barcode\libdmtx\DmtxRegion: reg
+    reg :@@image\barcode\libdmtx\DmtxRegion
     return: image\barcode\libdmtx\DmtxPassFail
     run:
         return: image\barcode\libdmtx\dmtxRegionDestroy(reg)

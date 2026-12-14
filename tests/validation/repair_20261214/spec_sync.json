@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "distinct_fixtures": 155,
+  "source_places": 228,
+  "retired_fixtures": 0,
+  "fixture_kinds": {
+    "fragment": 155
+  },
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "changed": [],
+  "removed_active_or_retired_copies": []
+}

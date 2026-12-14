@@ -1,2 +1,2 @@
-@: address := os\sdl\GetAndroidJNIEnv()
-int: hasAddress := address != 0
+address :@ os\sdl\GetAndroidJNIEnv()
+hasAddress :int (address != 0)

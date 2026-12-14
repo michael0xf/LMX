@@ -5,16 +5,16 @@
 OsCase:
     return: int
     A:
-        int: a 3
-        int: b 4
+        a :int 3
+        b :int 4
     end: A
     B:
-        int: a 0
+        a :int 0
     end: B
     os:
         win:
             Take:
-                @B: p
+                p :@B
                 return: int
                 run:
                     return: p\a + 4
@@ -23,7 +23,7 @@ OsCase:
         end: win
         default:
             Take:
-                @A: p
+                p :@A
                 return: int
                 run:
                     return: p\b + 3

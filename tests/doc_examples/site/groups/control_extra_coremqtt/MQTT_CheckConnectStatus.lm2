@@ -1,2 +1,2 @@
-net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
-int: matched := observed = expectedStatus
+observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
+matched :int (observed = expectedStatus)

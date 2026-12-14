@@ -7,22 +7,22 @@ OsCase:
     os:
         win:
             Size:
-                int: n
+                n :int
                 return: int
                 run:
                     return: n
                 end: run
             end: Size
             Pair:
-                int: n
-                size_t: k
+                n :int
+                k :size_t
                 return: int
                 run:
                     return: n + (cast: (int) k)
                 end: run
             end: Pair
             Check:
-                int: n
+                n :int
                 return: int
                 run:
                     throws: Bad
@@ -34,22 +34,22 @@ OsCase:
         end: win
         default:
             Size:
-                int: n
+                n :int
                 return: unsigned
                 run:
                     return: (cast: (unsigned) n)
                 end: run
             end: Size
             Pair:
-                size_t: k
-                int: m
+                k :size_t
+                m :int
                 return: int
                 run:
                     return: m
                 end: run
             end: Pair
             Check:
-                char: c
+                c :char
                 return: int
                 run:
                     return: 0
@@ -58,7 +58,7 @@ OsCase:
         end: default
     end: os
     run:
-        int: a Size\run(3)
-        int: b Pair\run(2 1)
+        a :int Size\run(3)
+        b :int Pair\run(2 1)
         return: a + b + 1
 end: OsCase

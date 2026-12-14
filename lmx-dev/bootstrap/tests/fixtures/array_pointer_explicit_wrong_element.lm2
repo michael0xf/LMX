@@ -1,0 +1,10 @@
+probe:
+    consumer:
+        values :@[]int
+        return: int
+        read:
+            return: values[0]
+    ---
+    run:
+        original :[]uint [17U 23U]
+        consumer\read(@original)

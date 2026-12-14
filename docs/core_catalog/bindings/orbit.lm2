@@ -227,7 +227,7 @@ orbit:
                     #   v (double [ 3 ]): Output three-component satellite velocity in kilometres per second.
                     # Usage and sources: help/orbits_sgp4.md#method-capi_140d403250088d3c
                     getRV:
-                        c.getRV(tle, minutesAfterEpoch, sys\storage(r), sys\storage(v))
+                        c.getRV(tle, minutesAfterEpoch, sys.storage(r), sys.storage(v))
             ---
             mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter:
                 tle_millisSince1970_r_v_to_void:
@@ -241,7 +241,7 @@ orbit:
                     #   v (double [ 3 ]): Output three-component satellite velocity in kilometres per second.
                     # Usage and sources: help/orbits_sgp4.md#method-capi_11f80119cd8d76ac
                     getRVForDate:
-                        c.getRVForDate(tle, millisSince1970, sys\storage(r), sys\storage(v))
+                        c.getRVForDate(tle, millisSince1970, sys.storage(r), sys.storage(v))
             ---
             mixed_ref_TLE_ref_char_ref_char:
                 tle_line1_line2_to_void:

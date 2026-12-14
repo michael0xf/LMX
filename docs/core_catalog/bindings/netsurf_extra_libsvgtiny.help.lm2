@@ -109,7 +109,7 @@ C99Help_netsurf_extra_libsvgtiny:
             observeDiagramHeight :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramHeight
             return: int
             check:
-                throws: copy(@observeShapeCount\throws) copy(@observeDiagramWidth\throws) copy(@observeDiagramHeight\throws)
+                throws: copy(@(observeShapeCount\throws)) copy(@(observeDiagramWidth\throws)) copy(@(observeDiagramHeight\throws))
                 savedShapeCount :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveShapeCount observeShapeCount
                 savedDiagramWidth :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramWidth observeDiagramWidth
                 savedDiagramHeight :@C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramHeight observeDiagramHeight

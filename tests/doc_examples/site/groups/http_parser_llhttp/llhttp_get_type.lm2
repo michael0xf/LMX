@@ -1,2 +1,2 @@
-uint8_t: observed := net\http\llhttp\llhttp_get_type(parser)
-int: matches := observed = expected
+observed :uint8_t net\http\llhttp\llhttp_get_type(parser)
+matches :int (observed = expected)

@@ -1,6 +1,6 @@
 SameText:
-    const: @document\markup\gumbo\GumboStringPiece: first
-    const: @document\markup\gumbo\GumboStringPiece: second
+    const: first :@document\markup\gumbo\GumboStringPiece
+    const: second :@document\markup\gumbo\GumboStringPiece
     return: native_bool
     run:
         return: document\markup\gumbo\gumbo_string_equals(first second)

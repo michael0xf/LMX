@@ -3322,7 +3322,7 @@ When a configuration option is set, sqlite3_config() returns `SQLITE_OK`. If the
 
 **C implementation:** [sqlite3.c:188794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188794)
 
-Source: [sqlite3.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1694) · [sqlite3.h:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1729)
+Source: [sqlite3.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1694) · [LMX description: base_sqlite3.lmx:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-147) · [sqlite3.h:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1729) · [LMX description: base_sqlite3.lmx:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-147)
 
 **Further reading:** [DevDocs: sqlite3_config](https://devdocs.io/sqlite/c3ref/config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_config](https://www.sqlite.org/c3ref/config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -4082,7 +4082,7 @@ Calls to sqlite3_db_config() return SQLITE_OK if and only if the call is conside
 
 **C implementation:** [sqlite3.c:189318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189318)
 
-Source: [sqlite3.h:1731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1731) · [sqlite3.h:1748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1748) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262)
+Source: [sqlite3.h:1731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1731) · [LMX description: base_sqlite3.lmx:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-162) · [sqlite3.h:1748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1748) · [LMX description: base_sqlite3.lmx:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-162) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX description: base_sqlite3.lmx:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-162)
 
 **Further reading:** [DevDocs: sqlite3_db_config](https://devdocs.io/sqlite/c3ref/db_config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_config](https://www.sqlite.org/c3ref/db_config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6403,7 +6403,7 @@ To avoid deadlocks and other threading problems, the sqlite3_log() routine will 
 
 **C implementation:** [sqlite3.c:34349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34349)
 
-Source: [sqlite3.h:10020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10020) · [sqlite3.h:10041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10041)
+Source: [sqlite3.h:10020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10020) · [LMX description: base_sqlite3.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-213) · [sqlite3.h:10041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10041) · [LMX description: base_sqlite3.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-213)
 
 **Further reading:** [DevDocs: sqlite3_log](https://devdocs.io/sqlite/c3ref/log) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_log](https://www.sqlite.org/c3ref/log.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -6672,7 +6672,7 @@ See also: built-in printf(), printf() SQL function
 
 **C implementation:** [sqlite3.c:34254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34254)
 
-Source: [sqlite3.h:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3214) · [sqlite3.h:3254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3254)
+Source: [sqlite3.h:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3214) · [LMX description: base_sqlite3.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-219) · [sqlite3.h:3254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3254) · [LMX description: base_sqlite3.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-219)
 
 **Further reading:** [DevDocs: sqlite3_mprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -9906,7 +9906,7 @@ SQLITE_API char * sqlite3_snprintf ( int , char * , const char * , ... )
 
 **C implementation:** [sqlite3.c:34294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34294)
 
-Source: [sqlite3.h:3256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3256)
+Source: [sqlite3.h:3256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3256) · [LMX description: base_sqlite3.lmx:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-295)
 
 **Further reading:** [DevDocs: sqlite3_snprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -10781,7 +10781,7 @@ These methods do not return a result code. If an error occurs, that fact is reco
 
 **C implementation:** [sqlite3.c:34390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34390)
 
-Source: [sqlite3.h:8930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8930) · [sqlite3.h:8966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8966)
+Source: [sqlite3.h:8930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8930) · [LMX description: base_sqlite3.lmx:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-314) · [sqlite3.h:8966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8966) · [LMX description: base_sqlite3.lmx:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-314)
 
 **Further reading:** [DevDocs: sqlite3_str_appendf](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendf](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -11476,7 +11476,7 @@ The details of the operation codes, their meanings, the parameters they take, an
 
 **C implementation:** [sqlite3.c:192628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192628)
 
-Source: [sqlite3.h:8711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8711) · [sqlite3.h:8728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8728)
+Source: [sqlite3.h:8711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8711) · [LMX description: base_sqlite3.lmx:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-331) · [sqlite3.h:8728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8728) · [LMX description: base_sqlite3.lmx:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-331)
 
 **Further reading:** [DevDocs: sqlite3_test_control](https://devdocs.io/sqlite/c3ref/test_control) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_test_control](https://www.sqlite.org/c3ref/test_control.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
@@ -13170,7 +13170,7 @@ In the call sqlite3_vtab_config(D,C,...) the D parameter is the database connect
 
 **C implementation:** [sqlite3.c:163954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-163954)
 
-Source: [sqlite3.h:10271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10271) · [sqlite3.h:10289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10289) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262)
+Source: [sqlite3.h:10271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10271) · [LMX description: base_sqlite3.lmx:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-372) · [sqlite3.h:10289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10289) · [LMX description: base_sqlite3.lmx:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-372) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX description: base_sqlite3.lmx:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-372)
 
 **Further reading:** [DevDocs: sqlite3_vtab_config](https://devdocs.io/sqlite/c3ref/vtab_config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_config](https://www.sqlite.org/c3ref/vtab_config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 

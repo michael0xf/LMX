@@ -1,6 +1,6 @@
 PathBufferSize:
-    @char: destination
-    @int: directoryLength
+    destination :@char
+    directoryLength :@int
     return: int
     run:
         int:

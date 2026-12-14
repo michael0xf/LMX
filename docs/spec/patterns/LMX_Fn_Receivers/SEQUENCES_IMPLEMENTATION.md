@@ -211,9 +211,14 @@ it, nor can a completed generic `[]int` be secretly retagged. Such results must
 be prepared by the common constructor/allocation boundary immediately under
 their complete evaluated requirement, with the required backing/count and
 initialization checked before publication. The old source prototype needs that
-integration. No separate allocator or growth family is introduced. Every Array
-declaration immediately creates its instance descriptor in `value`; fully
-specified axes also allocate their fixed storage immediately. A fixed Array
+integration. No separate allocator or growth family is introduced. Array
+construction follows ordinary place filling: a supplied actual suppresses the
+declaration's own default, and required filling fails without an actual,
+available lexical/contextual source or permitted initializer. Once its type and
+value sources are obtained, the materialized Array has its instance descriptor
+in `value`. Constant types use shared descriptions; each evaluation of a computed
+type creates its concrete description in the current frame's local type
+descriptor. Fully specified axes require fixed storage for that shape. A fixed Array
 has no capacity and cannot change length. With at least one unspecified axis,
 reserve is proportional to the specified axes. Only these dynamic Arrays use
 `reserve/resize/capacity`; the separate capacity entry may be omitted when

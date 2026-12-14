@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from tools.lmx_dev.source_catalogue import SourceCatalogue, producer_hash
-from tools.lmx_dev.tree_selection import DEFAULT_TREE, KERNEL2_TREE
+from tools.lmx_dev.tree_selection import DEFAULT_TREE, DRAFT_TREE
 
 
 class KernelTreeSqlAndLedgerIsolation(unittest.TestCase):
@@ -17,7 +17,7 @@ class KernelTreeSqlAndLedgerIsolation(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
         self.catalogues = {}
-        for tree, marker in ((DEFAULT_TREE, "draft"), (KERNEL2_TREE, "kernel-2")):
+        for tree, marker in ((DEFAULT_TREE, "draft"), (DRAFT_TREE, "kernel-draft")):
             tree_root = self.root / tree
             tests = tree_root / "tests"
             tests.mkdir(parents=True)
@@ -41,7 +41,7 @@ class KernelTreeSqlAndLedgerIsolation(unittest.TestCase):
 
     def test_ledger_hash_reads_only_selected_tree_and_tracks_its_changes(self):
         draft = self.catalogues[DEFAULT_TREE]
-        kernel2 = self.catalogues[KERNEL2_TREE]
+        kernel2 = self.catalogues[DRAFT_TREE]
         draft_ledger = draft.tree.ledger
         kernel2_ledger = kernel2.tree.ledger
 
@@ -49,7 +49,7 @@ class KernelTreeSqlAndLedgerIsolation(unittest.TestCase):
         self.assertEqual(self._stored_ledger_hash(kernel2), hashlib.sha256(kernel2_ledger.read_bytes()).hexdigest())
         initial = kernel2.query("SELECT module FROM ledger")
         self.assertFalse(initial["ledgerStale"])
-        self.assertEqual(initial["items"], [{"module": "kernel-2"}])
+        self.assertEqual(initial["items"], [{"module": "kernel-draft"}])
 
         # A mutation in the other tree must not stale K2's indexed ledger.
         draft_ledger.write_text('{"modules": [{"source": "draft changed"}]}', encoding="utf-8")
@@ -67,7 +67,7 @@ class KernelTreeSqlAndLedgerIsolation(unittest.TestCase):
         self.assertEqual(selected_after_own_change["items"], [])
 
     def test_catalogue_sql_rejects_attach_foreign_reads_and_writes(self):
-        catalogue = self.catalogues[KERNEL2_TREE]
+        catalogue = self.catalogues[DRAFT_TREE]
         before = catalogue.query("SELECT path FROM file")
         foreign_db = self.root / "foreign.sqlite"
 
@@ -84,7 +84,7 @@ class KernelTreeSqlAndLedgerIsolation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Only a SELECT query"):
             catalogue.query("UPDATE ledger SET module='tampered'")
         self.assertEqual(catalogue.query("SELECT path FROM file")["items"], before["items"])
-        self.assertEqual(catalogue.query("SELECT module FROM ledger")["items"], [{"module": "kernel-2"}])
+        self.assertEqual(catalogue.query("SELECT module FROM ledger")["items"], [{"module": "kernel-draft"}])
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 ReadIirinterpCccfCopy:
-    audio\dsp\liquid_dsp\iirinterp_cccf: _q
+    _q :audio\dsp\liquid_dsp\iirinterp_cccf
     return: audio\dsp\liquid_dsp\iirinterp_cccf
     run:
         return: audio\dsp\liquid_dsp\iirinterp_cccf_copy(_q)

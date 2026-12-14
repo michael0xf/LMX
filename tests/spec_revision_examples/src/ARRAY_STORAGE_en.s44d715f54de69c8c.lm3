@@ -1,0 +1,4 @@
+[]int: row := [1 2 3], sizes := [2 3]
+axis :int 1
+[][length(row)]int: [1 2 3 4 5 6]
+[][sizes[axis]]int: [1 2 3 4 5 6]

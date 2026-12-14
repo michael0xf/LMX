@@ -1,0 +1,14 @@
+Example:
+    xs :[]int
+    seed :int
+    return: int
+    run:
+        int:
+            balance := seed
+            i := 0
+        while: i < length(xs)
+            balance -= xs[i]
+            if: balance < 0
+                balance := 0
+            i += 1
+        return: balance

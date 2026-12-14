@@ -44,6 +44,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("serve")
     sub.add_parser("status")
+    sub.add_parser("mcp-config", help="Print a portable client configuration for this checkout and Python")
     sub.add_parser("configure-w3")
     spec = sub.add_parser("spec")
     spec.add_argument("topic")
@@ -75,13 +76,13 @@ def main() -> int:
     catalogue.add_argument("scope", nargs="+")
     catalogue.add_argument("--phase", choices=["syntax", "static", "translate"], default="syntax")
     catalogue.add_argument("--entry", default="")
-    catalogue.add_argument("--tree-root", default="lmx-dev/kernel-draft")
+    catalogue.add_argument("--tree-root", default="lmx-dev/kernel-3")
     query = sub.add_parser("query-catalogue", aliases=["query_catalogue"], help="Read source catalogue facts")
     query.add_argument("--query", default="")
     query.add_argument("--parameters", default="{}", help="JSON object of named query parameters")
     query.add_argument("--sql", default="")
     query.add_argument("--timeout-ms", type=int, default=1000)
-    query.add_argument("--tree-root", default="lmx-dev/kernel-draft")
+    query.add_argument("--tree-root", default="lmx-dev/kernel-3")
     examples = sub.add_parser("check-doc-examples", aliases=["check_doc_examples"], help="Parse Markdown code fences")
     examples.add_argument("files", nargs="+")
     difference = sub.add_parser("graph-diff", aliases=["graph_diff"], help="Compare graphs from two Git revisions")
@@ -99,10 +100,13 @@ def main() -> int:
     index = SpecIndex(root, Path(__file__).with_name("catalogue.json"))
     try:
         if args.command == "serve":
-            from .server import create_server
-            create_server(runner).run(transport="stdio", show_banner=False)
+            from .stdlib_server import serve
+            asyncio.run(serve(root, config))
             return 0
-        if args.command == "spec":
+        if args.command == "mcp-config":
+            result = {"mcpServers": {"lmx-dev": {"type": "stdio", "command": sys.executable,
+                       "args": ["-B", str(root / "tools/lmx_dev/entry.py"), "--root", str(root), "serve"]}}}
+        elif args.command == "spec":
             result = index.search(args.topic, args.max_chars, args.include_history)
         elif args.command == "configure-w3":
             from .configure import accepted_w3
@@ -110,8 +114,8 @@ def main() -> int:
                 raise ValueError("Configuration already exists; review/edit it instead of overwriting producer pins")
             result = accepted_w3(root, config)
         elif args.command == "status":
-            from .server import create_server
-            result = asyncio.run(create_server(runner).call_tool("service_status", {})).structured_content
+            from .stdlib_server import status
+            result = asyncio.run(status(root, config))
             result["server"]["session"] = "one-shot CLI process; query MCP for an already running server"
         elif args.command == "check-docs-edit":
             from .docs_audit import DocsAudit
@@ -129,7 +133,8 @@ def main() -> int:
                 result = graph.query_catalogue(args.query, parameters, args.sql, args.offset,
                                                args.limit, args.timeout_ms, args.tree_root)
             elif args.command == "check-doc-examples":
-                result = graph.check_doc_examples(args.files, args.offset, args.limit)
+                from tools.astra_mcp.documentation_backend import check_examples
+                result = check_examples(root, args.files, args.offset, args.limit)
             else:
                 result = graph.graph_diff(args.revA, args.revB, args.files, args.offset, args.limit)
         elif args.command == "permit":
@@ -142,6 +147,9 @@ def main() -> int:
         elif args.command == "sandbox-build":
             from .sandbox import run as sandbox_run
             result = sandbox_run(runner, args.cwd, args.argv)
+        elif args.command == "check" and args.phase == "syntax" and not args.closure and not args.entry:
+            from tools.astra_mcp.documentation_backend import check_file
+            result = check_file(root, args.file)
         else:
             result = (runner.run("check:" + args.phase, args.file, closure=args.closure, entry=args.entry) if args.command == "check"
                       else runner.run("bootstrap:" + args.profile))
@@ -156,7 +164,7 @@ def main() -> int:
     if note and note["kind"] == "serverError":
         result["serverIssue"] = note
     from .server_state import relative_paths
-    print(json.dumps(relative_paths(result, root), ensure_ascii=False, indent=2))
+    print(json.dumps(result if args.command == "mcp-config" else relative_paths(result, root), ensure_ascii=False, indent=2))
     if args.command == "sandbox-build" and result.get("execution") == "completed":
         code = result.get("exitCode", 1)
         return code if isinstance(code, int) and code > 0 else (0 if code == 0 else 1)

@@ -1,5 +1,5 @@
-int: hits 0
-@int: gp 0
+hits :int 0
+gp :@int 0
 getp:
     return: @int
     run:
@@ -10,9 +10,9 @@ external:
     main:
         return: int
         run:
-            int: value 4
-            gp := @ value
-            if: \getp\run() != 4
+            value :int 4
+            gp := @value
+            if: (getp\run())@ != 4
                 return: 1
             if: hits != 1
                 return: 2

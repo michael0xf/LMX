@@ -174,15 +174,20 @@ uses `*`/`+`, min-plus uses `+`/`min`, Boolean product uses `&`/`|`, GF(2) uses
 
 ## Shape, access context and allocation
 
-The primary Array header remains parent/length/storage. Full TypeRef is a direct
-reference to the canonical type-description Structure. Rank and declared axis
-lengths belong to that type. Every Array declaration creates its instance
-descriptor immediately. Fully specified axes allocate fixed storage, whose length
-cannot change and which has no capacity. At least one unspecified axis gives a
-dynamic instance, with reserve proportional to the specified axes; only a dynamic
-instance can omit its separate reserve entry when capacity=length. A TYPE mention
-interns the shared type descriptor; a pointer TYPE does not create its target
-Array instance. Whole-Array assignment copies elements after complete shape/length
+The primary Array header remains parent/length/storage. Full TypeRef directly
+references the type-description Structure: a constant type uses its shared
+description, while each evaluation of a computed type creates a description in
+the current frame's local type descriptor. Rank and declared axis lengths belong
+to that type. An Array value is materialized under ordinary argument filling,
+after its type and value sources are obtained. A supplied actual suppresses the
+declaration's own default; without an actual, available lexical/contextual source
+or permitted initializer, required filling fails. A type mention alone does not
+invent an Array value or zero-filled elements. A materialized value with fully
+specified axes has fixed storage, whose length cannot change and which has no
+capacity. At least one unspecified axis gives a dynamic instance, with reserve
+proportional to the specified axes; only a dynamic instance can omit its separate
+reserve entry when capacity=length. A pointer TYPE describes its target without
+creating a target Array instance. Whole-Array assignment copies elements after complete shape/length
 admission and preserves descriptor, parent, TypeRef, length and storage pointer.
 Mutable access details do
 not mutate a canonical type or add a permanent user-data field to every Array.
@@ -196,7 +201,7 @@ contract. Temporary fusion plans need not publish persistent view objects.
 Aliasing, overlapping windows and repeated addresses restrict writing.
 
 `allocate(context layout)` uses the existing full-type constructor. It directly
-constructs a valid shaped result with its complete canonical TypeRef. An empty
+constructs a valid shaped result with its complete evaluated TypeRef. An empty
 invalid `[2][3]int` followed by resize, hidden retag or first-element type probe
 is not acceptable. A dense result shape is frame + resultCellShape. Structural
 assembly uses ordinary references and preserves heterogeneous results; there is

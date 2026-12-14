@@ -1,5 +1,5 @@
 Check:
-    @char: p
+    p :@char
     return: int
     run:
         if: (p & 1U) != 0U

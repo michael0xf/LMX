@@ -76,7 +76,7 @@
 
 `MtkJava` заменён descriptor-таблицей: направление0 присваивает значение из документа объекту через write CODE, направление1 записывает read CODE в документ; `local/create` выбирают профиль. Слепое перечисление Java полей, private-access обход и привязка к Class/Method не переносятся в C-совместимый runtime.
 
-Reader поддерживает реальные обработчики событий и свой property-line adapter. Lexer старого формата отсутствовал в исходном пакете. JSON синтаксис не придумывается заново: результат предоставляет выбранный decodeJson. Writer теперь канонически сериализует LMX snapshot; старые XML-like printBegin/printEnd/indent заменены одним `sys\toLmx` от подготовленного графа. Это сознательная смена формата, а не claim wire compatibility.
+Reader поддерживает реальные обработчики событий и свой property-line adapter. Lexer старого формата отсутствовал в исходном пакете. JSON синтаксис не придумывается заново: результат предоставляет выбранный decodeJson. Writer теперь канонически сериализует LMX snapshot; старые XML-like printBegin/printEnd/indent заменены одним `sys.toLmx` от подготовленного графа. Это сознательная смена формата, а не claim wire compatibility.
 
 `MapThreads` заменён Message ownership и реестром готовых адресов; никакой второй scheduler не создаётся. `getRoot/getIThread/getMtkThread` — owner-local состояние или lookup адреса. Локальный live document не возвращается чужому Message. Исходные Bridge/waitForComplete тела заменены реальными асинхронными request/reply операциями. Java synchronization сохранена в оригиналах для аудита; высокоуровневый LMX использует только Message/post.
 

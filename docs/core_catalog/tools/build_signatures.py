@@ -20,8 +20,10 @@ import build_c_catalog as catalog
 import build_adapter_drafts as adapters
 from check_lmx_sources import check as check_source
 import signature_callbacks as callbacks
+import lmx_declarations as declaration_syntax
 
 GENERATOR_PATHS = (Path(__file__).resolve(), Path(callbacks.__file__).resolve(),
+                   Path(declaration_syntax.__file__).resolve(),
                    Path(adapters.__file__).resolve(), Path(catalog.__file__).resolve(),
                    Path(adapters.census.__file__).resolve(),
                    Path(__file__).resolve().parents[1] / "types/c_abi_types.py")
@@ -146,8 +148,9 @@ class CallbackBuilders:
 
     def add(self, label, target, evidence_path, source_id, frame=False):
         section = "Frames" if frame else "Callbacks"
-        header = ("@" + target + ": target", "@BridgeAbi\\Signature: nativeSignature",
-                  "@: context owner", "[]char: lifetime",
+        header = (declaration_syntax.single("target", "@" + target),
+                  declaration_syntax.single("nativeSignature", "@BridgeAbi\\Signature"),
+                  "@: context owner", declaration_syntax.single("lifetime", "[]char"),
                   "return: @BridgeSignatureAdapters\\Callback")
         key = (section, header)
         if key not in self.groups:
@@ -167,9 +170,7 @@ class CallbackBuilders:
         return self.root + "\\" + section + "\\" + group["label"] + "\\" + method
 
     def render(self, facts):
-        # Evidence rows are serialized in sorted order. Explicit graph paths
-        # must traverse the written @ head, indexed when it occurs repeatedly.
-        positions = {name: index for index, name in enumerate(sorted(facts))}
+        # Evidence rows are published single fields with their own names.
         if not self.groups:
             return []
         lines = [self.root + ":"]
@@ -183,10 +184,7 @@ class CallbackBuilders:
                 lines.append("        " + group["label"] + ":")
                 lines.extend("            " + field for field in group["header"])
                 for method, prefix, evidence_path, tail in group["methods"]:
-                    parent, name = evidence_path.rsplit("\\", 1)
-                    head = f"[{positions[name]}]@" if len(positions) > 1 else "@"
-                    source = "\\".join((parent, head, name))
-                    call = prefix + ", nativeSignature := nativeSignature, sourceContract := " + source + tail
+                    call = prefix + ", nativeSignature := nativeSignature, sourceContract := " + evidence_path + tail
                     lines += ["            " + method + ":", "                throws: BridgeLowerError",
                               "                return: " + call]
         lines += ["", self.signatures + ":"]
@@ -449,21 +447,21 @@ def render_component(component, plans, project, binding_entries=None):
     lines = ["# Facades and direct Native signatures share the actual adapter DATA.",
              "# Callback conversion contracts are optional, separate from direct C calls.", ""]
     lines += shapes.render() + named_block(root, groups)
-    lines += [index + ":", "    []char: format " + catalog.q(FORMAT),
-              "    []char: component " + catalog.q(component.cid), "    Columns:",
-              "        @: Entries " + catalog.native(ENTRY_COLUMNS),
-              "        @: CallbackSlots " + catalog.native(SLOT_COLUMNS), "    Entries:"]
-    lines += ["        @: " + eid + " " + catalog.native(tuple(row)) for eid, row in sorted(rows.items())]
+    lines += [index + ":", "    " + declaration_syntax.single("format", "[]char", catalog.q(FORMAT)),
+              "    " + declaration_syntax.single("component", "[]char", catalog.q(component.cid)), "    Columns:",
+              "        " + declaration_syntax.single("Entries", "@", catalog.native(ENTRY_COLUMNS)),
+              "        " + declaration_syntax.single("CallbackSlots", "@", catalog.native(SLOT_COLUMNS)), "    Entries:"]
+    lines += ["        " + declaration_syntax.single(eid, "@", catalog.native(tuple(row))) for eid, row in sorted(rows.items())]
     if slots:
-        lines += ["    CallbackSlots:"] + ["        @: " + key + " " + catalog.native(tuple(row)) for key, row in sorted(slots.items())]
+        lines += ["    CallbackSlots:"] + ["        " + declaration_syntax.single(key, "@", catalog.native(tuple(row))) for key, row in sorted(slots.items())]
     lines += [""]
     if facts:
         lines += ["# Exact source/ABI evidence, not extra inputs in any signature DATA.", evidence_root + ":"]
-        lines += ["    @: " + key + " " + catalog.native(catalog.pack(value)) for key, value in sorted(facts.items())]
+        lines += ["    " + declaration_syntax.single(key, "@", catalog.native(catalog.pack(value))) for key, value in sorted(facts.items())]
         lines += [""]
     if shared:
         lines += ["# Lossless shared convention/macro source evidence; *_ref uses these paths.", shared_root + ":"]
-        lines += ["    @: " + key + " " + catalog.native(catalog.pack(value)) for key, value in sorted(shared.items())]
+        lines += ["    " + declaration_syntax.single(key, "@", catalog.native(catalog.pack(value))) for key, value in sorted(shared.items())]
         lines += [""]
     body = "\n".join(builders.render(facts))
     return {"source": catalog.explicit_cuts("\n".join(lines)),

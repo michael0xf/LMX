@@ -1,5 +1,5 @@
 ExternalReadWrite:
-    context: int: x
+    context: x :int
     Worker:
         return: int
         read:
@@ -11,11 +11,11 @@ ExternalReadWrite:
 RunUnmarkedRead:
     return: int
     run:
-        int: x := 5
+        x :int 5
         return: ExternalReadWrite\Worker\read()
 
 RunUnmarkedWrite:
     return: int
     run:
-        int: x := 5
+        x :int 5
         return: ExternalReadWrite\Worker\write()

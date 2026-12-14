@@ -1,2 +1,2 @@
-const: @char: address := net\ssh\libssh2\agent_get_identity_path(agent)
-int: hasAddress := address != 0
+const: address :@char net\ssh\libssh2\agent_get_identity_path(agent)
+hasAddress :int (address != 0)

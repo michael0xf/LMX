@@ -1,10 +1,10 @@
 MissingResidualFunction:
-    math\fit\cmpfit\mp_func: residual
-    @double: parameters
-    @math\fit\cmpfit\mp_par: limits
-    @math\fit\cmpfit\mp_config: options
-    @: userData
-    @math\fit\cmpfit\mp_result: report
+    residual :math\fit\cmpfit\mp_func
+    parameters :@double
+    limits :@math\fit\cmpfit\mp_par
+    options :@math\fit\cmpfit\mp_config
+    userData :@
+    report :@math\fit\cmpfit\mp_result
     return: int
     run:
         int: samples := 1, parameterCount := 1

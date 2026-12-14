@@ -2,13 +2,13 @@
 # not existing methods, and not a new language receiver or runtime dispatcher.
 # The implementation must bind real methods to these contracts before use.
 BridgeLowerError:
-    int: code
-    []char: message
+    code :int
+    message :[]char
 
 BridgeLowerRequirements:
     Open :: (@: request catalog entry; return: @)
-    Finish :: (@: frame; int: status; return: @BridgeData\CallResult)
-    Release :: (@: frame)
+    Finish :: (frame :@; status :int; return: @BridgeData\CallResult)
+    Release :: (frame :@)
     []char:
         openStatus := "REQUIRES_KERNEL_IMPLEMENTATION"
         finishStatus := "REQUIRES_KERNEL_IMPLEMENTATION"

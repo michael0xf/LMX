@@ -2557,10 +2557,10 @@
           "usage_ids": [],
           "metrics": {
             "LMX": {
-              "characters": 374,
-              "nonblank_lines": 21,
-              "utf8_bytes": 594,
-              "sha256": "1b18c70c33f00e0009bbabf45421714a203e6d4d46db2c473378dde6dfe085b5"
+              "characters": 340,
+              "nonblank_lines": 20,
+              "utf8_bytes": 543,
+              "sha256": "aa05f7f00fde93996a7293757854a5ff093d9eda72d905552bdb6413f38e223a"
             },
             "Go": {
               "characters": 517,
@@ -2754,9 +2754,9 @@
       "totals": {
         "scenario": {
           "LMX": {
-            "characters": 6173,
-            "nonblank_lines": 393,
-            "utf8_bytes": 10165
+            "characters": 6139,
+            "nonblank_lines": 392,
+            "utf8_bytes": 10114
           },
           "Go": {
             "characters": 6651,
@@ -11556,13 +11556,13 @@
   "receiver_library": {
     "public_receivers": 216,
     "assembled": {
-      "characters": 274448,
-      "nonblank_lines": 10379,
-      "utf8_bytes": 393172,
-      "sha256": "d5a39fd975681256007c74bfb9f93bd2313916c9c44a194169c7d8e4ae71ce6c"
+      "characters": 274518,
+      "nonblank_lines": 10380,
+      "utf8_bytes": 393255,
+      "sha256": "75bad8032b48ad85a02a93a4882204c625a4de1e88c00c95cc6c58df7ca7caa0"
     },
-    "assembled_file_utf8_bytes": 393173,
-    "assembled_file_sha256": "139062884474965073197384adbfd7753d3e0c2137867e963c5565016b20502f",
+    "assembled_file_utf8_bytes": 393256,
+    "assembled_file_sha256": "e0ef5a5315d83fbbb829e286a64010eea4391cfa5bfb608b6acbfec174dc71b4",
     "runtime_executed": false
   }
 }

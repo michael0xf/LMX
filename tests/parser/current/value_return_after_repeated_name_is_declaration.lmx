@@ -1,5 +1,5 @@
 S:
-    size_t: x 1U
+    x :size_t 1U
 S:
-    size_t: v 4U
+    v :size_t 4U
 return: 5

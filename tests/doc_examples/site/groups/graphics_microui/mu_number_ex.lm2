@@ -1,2 +1,2 @@
-ui\microui\mu_Real: step := 0.5
+step :ui\microui\mu_Real 0.5
 int: flags := ui\microui\mu_number_ex(ctx amount step format options), redraw := flags = 4

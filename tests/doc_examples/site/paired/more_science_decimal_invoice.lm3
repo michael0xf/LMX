@@ -4,9 +4,9 @@ include: "../bindings/extensions/base_decnumber.lm2"
 DecimalInvoice:
     return: int
     run:
-        number\decimal\decnumber\decContext: ctx
+        ctx :number\decimal\decnumber\decContext
         number\decimal\decnumber\decDouble: a b total
-        [25]char: text
+        text :[25]char
         number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
         number\decimal\decDoubleFromString(@a "0.10" @ctx)
         number\decimal\decDoubleFromString(@b "0.20" @ctx)

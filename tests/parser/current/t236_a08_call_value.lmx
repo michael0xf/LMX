@@ -1,1 +1,1 @@
-@char: s c.strdup(text)
+s :@char c.strdup(text)

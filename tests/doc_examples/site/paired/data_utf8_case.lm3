@@ -7,7 +7,7 @@ Utf8Case:
         []char:
             upperWord := "ПРИВЕТ\0"
             lowerWord := "привет\0"
-        @text\utf8\utf8_int8_t: lower := text\utf8dup(@upperWord[0])
+        lower :@text\utf8\utf8_int8_t text\utf8dup(@upperWord[0])
         Standard\assert(lower != 0)
         Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
         text\utf8lwr(lower)

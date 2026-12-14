@@ -158,7 +158,7 @@ hash:
                     # Result: The hash value as a 64bit unsigned integer
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_8188a964af2c756b
                     siphash24:
-                        return: c.apr_siphash24(src, len, sys\storage(key))
+                        return: c.apr_siphash24(src, len, sys.storage(key))
                     # Arguments:
                     #   src (const void *): The message
                     #   len (apr_size_t): The length of the message
@@ -168,7 +168,7 @@ hash:
                     # Result: The hash value as a 64bit unsigned integer
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_5a5eeb223edae854
                     siphash48:
-                        return: c.apr_siphash48(src, len, sys\storage(key))
+                        return: c.apr_siphash48(src, len, sys.storage(key))
             ---
             mixed_const_void_ptr_apr_size_t_const_unsigned_char_array_APR_SIPHASH_KSIZE_uint_uint:
                 src_len_key_c_d_to_apr_uint64_t:
@@ -188,7 +188,7 @@ hash:
                     # Result: The hash value as a 64bit unsigned integer
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_f68c5b92d62ea62e
                     siphash:
-                        return: c.apr_siphash(src, len, sys\storage(key), c, d)
+                        return: c.apr_siphash(src, len, sys.storage(key), c, d)
             ---
             mixed_ref_apr_md4_ctx_t_const_uchar_ptr_apr_size_t:
                 context_input_inputLen_to_apr_status_t:
@@ -291,7 +291,7 @@ hash:
                     # MD4 digest computation
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_2e62a922beaef536
                     md4:
-                        return: c.apr_md4(sys\storage(digest), input, inputLen)
+                        return: c.apr_md4(sys.storage(digest), input, inputLen)
             ---
             mixed_unsigned_char_array_APR_MD4_DIGESTSIZE_ref_apr_md4_ctx_t:
                 digest_context_to_apr_status_t:
@@ -304,7 +304,7 @@ hash:
                     # MD4 finalization. Ends an MD4 message-digest operation, writing the message digest and zeroing the context
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_14fdb0e8c57c6028
                     md4_final:
-                        return: c.apr_md4_final(sys\storage(digest), context)
+                        return: c.apr_md4_final(sys.storage(digest), context)
             ---
             mixed_unsigned_char_array_APR_MD5_DIGESTSIZE_const_void_ptr_apr_size_t:
                 digest_input_inputLen_to_apr_status_t:
@@ -319,7 +319,7 @@ hash:
                     # MD5 in one step
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_1ab1e4ac11333a53
                     md5:
-                        return: c.apr_md5(sys\storage(digest), input, inputLen)
+                        return: c.apr_md5(sys.storage(digest), input, inputLen)
             ---
             mixed_unsigned_char_array_APR_MD5_DIGESTSIZE_ref_apr_md5_ctx_t:
                 digest_context_to_apr_status_t:
@@ -332,7 +332,7 @@ hash:
                     # MD5 finalization. Ends an MD5 message-digest operation, writing the message digest and zeroing the context
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_a44d7ef737ab2cb6
                     md5_final:
-                        return: c.apr_md5_final(sys\storage(digest), context)
+                        return: c.apr_md5_final(sys.storage(digest), context)
             ---
             mixed_unsigned_char_array_APR_SHA1_DIGESTSIZE_ref_apr_sha1_ctx_t:
                 digest_context_to_void:
@@ -344,7 +344,7 @@ hash:
                     # Finish computing the SHA digest
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_b728ed9a844c0ca4
                     sha1_final:
-                        c.apr_sha1_final(sys\storage(digest), context)
+                        c.apr_sha1_final(sys.storage(digest), context)
             ---
             mixed_unsigned_char_array_APR_SIPHASH_DSIZE_const_void_ptr_apr_size_84483fbd977b:
                 out_src_len_key_to_void:
@@ -363,7 +363,7 @@ hash:
                     # Result: The hash value as a 64bit unsigned integer
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_f7bcfdebf05b8cca
                     siphash24_auth:
-                        c.apr_siphash24_auth(sys\storage(out), src, len, sys\storage(key))
+                        c.apr_siphash24_auth(sys.storage(out), src, len, sys.storage(key))
                     # Arguments:
                     #   out (unsigned char [ APR_SIPHASH_DSIZE ]): The output buffer (or MAC)
                     #   src (const void *): The message
@@ -375,7 +375,7 @@ hash:
                     # Result: The hash value as a 64bit unsigned integer
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_806be4195b2a6f08
                     siphash48_auth:
-                        c.apr_siphash48_auth(sys\storage(out), src, len, sys\storage(key))
+                        c.apr_siphash48_auth(sys.storage(out), src, len, sys.storage(key))
             ---
             mixed_unsigned_char_array_APR_SIPHASH_DSIZE_const_void_ptr_apr_size_ddfaad2fbc53:
                 out_src_len_key_c_d_to_void:
@@ -397,7 +397,7 @@ hash:
                     # Result: The hash value as a 64bit unsigned integer
                     # Usage and sources: help/platform_extra_apr_util.md#method-capi_e9ac09439bcd11b0
                     siphash_auth:
-                        c.apr_siphash_auth(sys\storage(out), src, len, sys\storage(key), c, d)
+                        c.apr_siphash_auth(sys.storage(out), src, len, sys.storage(key), c, d)
             ---
             ref_apr_md4_ctx_t:
                 context_to_apr_status_t:

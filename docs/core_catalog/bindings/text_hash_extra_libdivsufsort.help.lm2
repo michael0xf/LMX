@@ -103,7 +103,7 @@ C99Help_text_hash_extra_libdivsufsort:
             observeLeft :@C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft
             return: int
             check:
-                throws: copy(@observeLeft\throws)
+                throws: copy(@(observeLeft\throws))
                 savedLeft :@C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft observeLeft
                 const: input00_00 :@text\search\libdivsufsort\sauchar_t T
                 input00_01 :text\search\libdivsufsort\saidx_t Tsize

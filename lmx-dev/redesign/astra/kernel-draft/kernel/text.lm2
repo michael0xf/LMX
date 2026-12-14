@@ -1,0 +1,76 @@
+include: "<stddef.h>"
+
+# The characters of a source as P0 reads them (html/LMX_grammar.en.md#identifiers, "1.2 Names";
+# html/LMX_grammar.en.md#numbers, "1.3 Numbers"; html/LMX_grammar.en.md#c-strings, "1.4 Text and character values";
+# html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source"): spaces, line ends, separators, digits and the
+# opening series of a quoted block.
+Text:
+    value:
+        value :char
+        return: int
+        is_horizontal_space:
+            return: value = ' ' || value = '\t'
+        is_line_break:
+            return: value = '\n' || value = '\r'
+        is_field_space:
+            return: is_horizontal_space() || is_line_break()
+        is_field_separator:
+            return: value = ',' || value = ';'
+        # what may follow a quoted token directly
+        is_quoted_token_boundary:
+            return: is_field_space() || is_field_separator() || value = '(' || value = ')' || value = '#'
+        is_decimal_digit:
+            return: value >= '0' && value <= '9'
+        # a sign of the data grammar: no word holds one, and each reads as an atom of its own
+        is_sign:
+            signs :@char "=:.\\?+-*/%!<>&|^~"
+            i :size_t 0U
+            while: signs[i] != 0
+                if: signs[i] = value
+                    return: 1
+                i := i + 1U
+            return: 0
+        # a byte of a bare word: any byte that is no sign and none of the grammar's structure; these two lists are the
+        # parser's only ones, and it keeps none of allowed bytes (grammar, identifiers)
+        is_word_byte:
+            structure :@char " \t\r\n,;()[]{}#`\"'"
+            i :size_t 0U
+            while: structure[i] != 0
+                if: structure[i] = value
+                    return: 0
+                i := i + 1U
+            return: value != 0 && is_sign() = 0
+        ---
+    source_byte_count_index:
+        const: source :@char
+        size_t: byte_count index
+        return: size_t
+        line_break_width_at:
+            if: index >= byte_count
+                return: 0U
+            if: source[index] = '\r'
+                if: index + 1U < byte_count && source[index + 1U] = '\n'
+                    return: 2U
+                return: 1U
+            if: source[index] = '\n'
+                return: 1U
+            return: 0U
+        ---
+    # the opening series of a quoted block: three or more of one quote character, read whole (its upper bound is judged
+    # where the diagnostic is set); 0 where no block opens
+    text_byte_count_index:
+        const: text :@char
+        size_t: byte_count index
+        return: int
+        starts_multiline_quote:
+            if: index + 2U >= byte_count
+                return: 0
+            quote :char text[index]
+            if: quote != '"' && quote != '\''
+                return: 0
+            run :size_t 0U
+            while: index + run < byte_count && text[index + run] = quote
+                run := run + 1U
+            if: run < 3U
+                return: 0
+            return: (cast: (int) run)

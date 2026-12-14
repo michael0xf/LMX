@@ -1,0 +1,46 @@
+ProducerMessage:
+    items :[]int
+    @: worker collector
+    Send:
+        worker :@
+        int: state value
+        return: int
+        send:
+            post:
+                ask:
+                    worker\Add\add(value := value)
+            ---
+            return: state
+    ---
+    start:
+        throws: copy(@(foldl\throws)) copy(@(record\throws)) copy(@(partial\throws))
+        foldl(items, (record(0)), partial(@(Send\send), (worker)))
+        post:
+            ask:
+                worker\Finish\finish()
+            answer:
+                collector\accept
+
+WorkerMessage:
+    total :int 0
+    Add:
+        value :int
+        add:
+            owner :@ parent()
+            owner\total += value
+    ---
+    Finish:
+        return: int
+        finish:
+            owner :@ parent()
+            success := 1
+            return: owner\total
+
+CollectorMessage:
+    value :int
+    result :int 0
+    completed :int 0
+    accept:
+        \result := value
+        \completed := 1
+        success := 1

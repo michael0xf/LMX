@@ -1,0 +1,861 @@
+[
+ {
+  "package": "tests/array_pointer_revision/src",
+  "programs": 9,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 10
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "001_storage_copy.lmx",
+    4,
+    "[3]int: source [7 8 9]"
+   ]
+  }
+ },
+ {
+  "package": "tests/catch_groups/src",
+  "programs": 2,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/doc_examples/retired/src",
+  "programs": 971,
+  "refused_programs": 50,
+  "hits": {
+   "R3 private receiver": 1469
+  },
+  "examples": {
+   "R3 private receiver": [
+    "02_architecture_and_boundaries__093_pipe_implementation_comparision.b01.lm3",
+    6,
+    "private:"
+   ]
+  }
+ },
+ {
+  "package": "tests/doc_examples/src",
+  "programs": 488,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/draft_examples/src/com.mtk.map/examples",
+  "programs": 2,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/draft_examples/src/com.mtk.map/p0",
+  "programs": 2,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/draft_examples/src/core_catalog",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/draft_examples/src/runtime_server",
+  "programs": 3,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/examples",
+  "programs": 2,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/p0",
+  "programs": 2,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/core_catalog",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/runtime_server",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/history/source_mirrors_2026-12-02_v5/l2/current/data_frames/src",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/history/source_mirrors_2026-12-02_v5/parser/current/data_frames",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding",
+  "programs": 3,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 4
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "010_matrix_bridge_models.lmx",
+    8,
+    "[6]double: values [1 2 3 4 5 6]"
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/bits",
+  "programs": 3,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/current/cdoor",
+  "programs": 3,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/current/data_frames/src",
+  "programs": 12,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/current/lib",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/current/native_pending",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 5,
+   "R5 carrier LMX_WALK_OP_*": 12,
+   "R5 carrier LmxOp": 2
+  },
+  "examples": {
+   "R4 predef:": [
+    "native_closure_values.lm2",
+    4,
+    "predef: \"l2src/lmx_root.lm1\""
+   ],
+   "R5 carrier LMX_WALK_OP_*": [
+    "native_closure_values.lm2",
+    387,
+    "int: add_status (cast: (int) c.lmx_walk_native_int_bin_apply(c.LMX_WALK_OP_ADD, initial, 1, @ sum))"
+   ],
+   "R5 carrier LmxOp": [
+    "native_closure_values.lm2",
+    416,
+    "@c.LmxOp: typed (cast: (@c.LmxOp) c.lmx_op_new_profiled(@ arena, c.LMX_WALK_OP_THROWS, graph))"
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/native_pending/call",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 3
+  },
+  "examples": {
+   "R4 predef:": [
+    "status_transport.lm2",
+    3,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/native_pending/child",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 3
+  },
+  "examples": {
+   "R4 predef:": [
+    "reserve_values.lm2",
+    2,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/native_pending/lib",
+  "programs": 6,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 2
+  },
+  "examples": {
+   "R4 predef:": [
+    "qualified_pointer_owner.lm2",
+    4,
+    "predef: \"l2src/lmx_call.h.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/native_pending/mail",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 3
+  },
+  "examples": {
+   "R4 predef:": [
+    "post_transport.lm2",
+    3,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/native_pending/manager",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 5
+  },
+  "examples": {
+   "R4 predef:": [
+    "running_values.lm2",
+    2,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/native_pending/settle",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 11
+  },
+  "examples": {
+   "R4 predef:": [
+    "values.lm2",
+    2,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/native_pending/sha",
+  "programs": 2,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/current/native_pending/timing",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 4
+  },
+  "examples": {
+   "R4 predef:": [
+    "values.lm2",
+    2,
+    "predef: \"l2src/lmx_clock.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/os",
+  "programs": 13,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 1
+  },
+  "examples": {
+   "R4 predef:": [
+    "os_unselected_invalid.lm2",
+    18,
+    "predef: \"l2src/l2_no_such_platform_file.h.lm2\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/current/os_twins",
+  "programs": 22,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/current/rr2",
+  "programs": 3,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/current/suite",
+  "programs": 2,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 5,
+   "R5 carrier LMX_WALK_OP_*": 12,
+   "R5 carrier LmxOp": 2
+  },
+  "examples": {
+   "R4 predef:": [
+    "native_closure_values.lm2",
+    4,
+    "predef: \"l2src/lmx_root.lm1\""
+   ],
+   "R5 carrier LMX_WALK_OP_*": [
+    "native_closure_values.lm2",
+    387,
+    "int: add_status (cast: (int) c.lmx_walk_native_int_bin_apply(c.LMX_WALK_OP_ADD, initial, 1, @ sum))"
+   ],
+   "R5 carrier LmxOp": [
+    "native_closure_values.lm2",
+    416,
+    "@c.LmxOp: typed (cast: (@c.LmxOp) c.lmx_op_new_profiled(@ arena, c.LMX_WALK_OP_THROWS, graph))"
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/call",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 3
+  },
+  "examples": {
+   "R4 predef:": [
+    "status_transport.lm2",
+    3,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/child",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 3
+  },
+  "examples": {
+   "R4 predef:": [
+    "reserve_values.lm2",
+    2,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib",
+  "programs": 2,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 2
+  },
+  "examples": {
+   "R4 predef:": [
+    "qualified_pointer_owner.lm2",
+    4,
+    "predef: \"l2src/lmx_call.h.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/manager",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 5
+  },
+  "examples": {
+   "R4 predef:": [
+    "running_values.lm2",
+    2,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/settle",
+  "programs": 1,
+  "refused_programs": 1,
+  "hits": {
+   "R4 predef:": 11
+  },
+  "examples": {
+   "R4 predef:": [
+    "values.lm2",
+    2,
+    "predef: \"l2src/lmx_root.lm1\""
+   ]
+  }
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/os",
+  "programs": 6,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins",
+  "programs": 6,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/history/array_link_revision_2026-12-02/src/rr2",
+  "programs": 2,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/l2/history/call_data_revision_2026-11-30/rr2",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/lmx_link_revision/src",
+  "programs": 10,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/current",
+  "programs": 597,
+  "refused_programs": 2,
+  "hits": {
+   "R6 fixed limit": 2,
+   "R2 type after base": 2
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "prefix_type_and_index_roles.lmx",
+    1,
+    "[5]T: items"
+   ],
+   "R2 type after base": [
+    "prefix_type_and_index_roles.lmx",
+    4,
+    "T[5]: args"
+   ]
+  }
+ },
+ {
+  "package": "tests/parser/current/call_data_revision",
+  "programs": 52,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/current/data_frames",
+  "programs": 12,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/current/dynamic_binding",
+  "programs": 12,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 4
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "010_matrix_bridge_models.lmx",
+    17,
+    "[2][3]double: values [1 2 3; 4 5 6]"
+   ]
+  }
+ },
+ {
+  "package": "tests/parser/current/imported_revision_2026-12-01/src",
+  "programs": 55,
+  "refused_programs": 7,
+  "hits": {
+   "R6 fixed limit": 9,
+   "R4 predef:": 8,
+   "R2 type after base": 1
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "01-old-worked__tests__repeat_head_groups.lmx",
+    9,
+    "[3]int: arr [1 2 3]; other [4 5 6]"
+   ],
+   "R4 predef:": [
+    "01-old-worked__tests__trans_array_reference_quoted_formal.lmx",
+    1,
+    "predef: \"lm2/own_abi.lm2\""
+   ],
+   "R2 type after base": [
+    "02-lingvamyxa__tests__l1__expr_strict_slash.lmx",
+    46,
+    "xs[add_sz\\run(0U,\\pi)]: 9U"
+   ]
+  }
+ },
+ {
+  "package": "tests/parser/current/prefix_revision_2026-12-01",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/imported/01-old-worked/tests",
+  "programs": 101,
+  "refused_programs": 1,
+  "hits": {
+   "R1 call with three arguments": 1
+  },
+  "examples": {
+   "R1 call with three arguments": [
+    "positional_skip_separator.lmx",
+    1,
+    "call(a,,c)"
+   ]
+  }
+ },
+ {
+  "package": "tests/parser/imported/01-old-worked/tests/fixtures",
+  "programs": 3,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/imported/01-old-worked/tests/p0_tree_contract",
+  "programs": 17,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/imported/02-lingvamyxa/tests",
+  "programs": 4,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/imported/02-lingvamyxa/tests/l1",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract",
+  "programs": 8,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/parser/imported/03-l1/tests/p0_tree_contract",
+  "programs": 15,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/required_actual",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/required_actual/rows",
+  "programs": 16,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/spec_revision_examples/retired/src",
+  "programs": 32,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "tests/spec_revision_examples/src",
+  "programs": 43,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 1
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "ARRAY_STORAGE_en.se18d39f55766b088.lm3",
+    2,
+    "[3]int: source [8 13 21]"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/array_expressions",
+  "programs": 7,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 14
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "flat_depth.lm3",
+    5,
+    "[2][2]int: a [1 2; 3 4]"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/array_expressions/doc_examples/src",
+  "programs": 8,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 14
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "array_expressions__004_flat_depth.lm3",
+    5,
+    "[2][2]int: a [1 2; 3 4]"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/array_expressions/negative",
+  "programs": 1,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/array_storage",
+  "programs": 15,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 13
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "001_flat_and_coordinates.lm3",
+    2,
+    "[2][2][2]int: arr"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/array_storage/doc_examples/src",
+  "programs": 23,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 17
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "array_storage__001_flat_and_coordinates.lm3",
+    2,
+    "[2][2][2]int: arr"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/array_storage/negative",
+  "programs": 8,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 4
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "013_explicit_wrong_width.lm3",
+    1,
+    "[][5]int:[1 2 3; 1 2 3; 1 2 3; 1 2 3]"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/assignment_forms",
+  "programs": 17,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 4
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "018_dynamic_depth.lm3",
+    6,
+    "[2][2]int: rows [1 2; 3 4]"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/assignment_forms/doc_examples/src",
+  "programs": 23,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 7
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "assignment_forms__018_dynamic_depth.lm3",
+    6,
+    "[2][2]int: rows [1 2; 3 4]"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/assignment_forms/negative",
+  "programs": 6,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 3
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "019_frame_mismatch.lm3",
+    5,
+    "[2][2]int: a [1 2; 3 4]"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/data_frames",
+  "programs": 12,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/data_frames/doc_examples/src",
+  "programs": 12,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/dynamic_binding",
+  "programs": 9,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/dynamic_binding/doc_examples/src",
+  "programs": 9,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/expression_slices",
+  "programs": 10,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/expression_slices/doc_examples/src",
+  "programs": 10,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/lmx_expression_revision",
+  "programs": 3,
+  "refused_programs": 0,
+  "hits": {},
+  "examples": {}
+ },
+ {
+  "package": "docs/spec/examples/operator_depth",
+  "programs": 5,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 2
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "001_nested_values.lm3",
+    5,
+    "[2][2]int: rows [1 2; 3 4]"
+   ]
+  }
+ },
+ {
+  "package": "docs/spec/examples/operator_depth/doc_examples/src",
+  "programs": 5,
+  "refused_programs": 0,
+  "hits": {
+   "R6 fixed limit": 2
+  },
+  "examples": {
+   "R6 fixed limit": [
+    "operator_depth__001_nested_values.lm3",
+    5,
+    "[2][2]int: rows [1 2; 3 4]"
+   ]
+  }
+ }
+]

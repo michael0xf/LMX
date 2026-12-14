@@ -104,7 +104,7 @@ C99Help_control_extra_fixkalman:
             observeSecondRawFixedValue :@C99Help_control_extra_fixkalman\Contracts\ObserveSecondRawFixedValue
             return: int
             check:
-                throws: copy(@observeAliasesStateVector\throws) copy(@observeMatrixRows\throws) copy(@observeMatrixColumns\throws) copy(@observeMatrixErrors\throws) copy(@observeFirstRawFixedValue\throws) copy(@observeSecondRawFixedValue\throws)
+                throws: copy(@(observeAliasesStateVector\throws)) copy(@(observeMatrixRows\throws)) copy(@(observeMatrixColumns\throws)) copy(@(observeMatrixErrors\throws)) copy(@(observeFirstRawFixedValue\throws)) copy(@(observeSecondRawFixedValue\throws))
                 savedAliasesStateVector :@C99Help_control_extra_fixkalman\Contracts\ObserveAliasesStateVector observeAliasesStateVector
                 savedMatrixRows :@C99Help_control_extra_fixkalman\Contracts\ObserveMatrixRows observeMatrixRows
                 savedMatrixColumns :@C99Help_control_extra_fixkalman\Contracts\ObserveMatrixColumns observeMatrixColumns

@@ -77,7 +77,7 @@ C99Help_extras_tiny_regex_c:
             observeMatchLength :@C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength
             return: int
             check:
-                throws: copy(@observeMatchLength\throws)
+                throws: copy(@(observeMatchLength\throws))
                 savedMatchLength :@C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength observeMatchLength
                 const: @char:
                     input00_00 := pattern

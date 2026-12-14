@@ -4,9 +4,9 @@ include: "<string.h>"
 Check:
     return: int
     run:
-        @char: s "abc"
-        @char: p 0
-        @char: q 0
+        s :@char "abc"
+        p :@char 0
+        q :@char 0
         p := c.strdup(s)
         if: p = 0
             return: 80

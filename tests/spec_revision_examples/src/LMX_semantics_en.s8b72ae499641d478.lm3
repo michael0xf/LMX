@@ -1,0 +1,8 @@
+Holder:
+    return: int
+    anon:
+        r :int 0
+        ---
+            q :int 4
+            r := q
+        return: r

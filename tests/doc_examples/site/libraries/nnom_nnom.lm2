@@ -1,5 +1,5 @@
 ImageElements:
-    @ml\nnom\nnom_3d_shape_t: shape
+    shape :@ml\nnom\nnom_3d_shape_t
     return: size_t
     run:
         return: ml\nnom\shape_size(shape)

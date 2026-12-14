@@ -1,7 +1,7 @@
 {
-  "edition": "2026-11-28",
+  "edition": "2026-12-14",
   "scope": "Documentation profiles, not runtime registration.",
-  "source_sha256": "dc1f6f1f96d1d8f4022729679925abaed25485c0ee7cc6dfd9faa8c51569f3e4",
+  "source_sha256": "a91b686badc28f9bc78a0eff94747f3531758bfff3ae0b31dcf330c92007d336",
   "canonical_spec": "spec/TENSOR_EXPRESSIONS.md",
   "forms": [
     {
@@ -14,9 +14,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`+`",
@@ -37,9 +38,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`-`",
@@ -60,9 +62,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`*`",
@@ -83,9 +86,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`/`",
@@ -106,9 +110,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`%`",
@@ -129,9 +134,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`**`",
@@ -152,9 +158,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`&`",
@@ -175,9 +182,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`|`",
@@ -198,9 +206,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`^`",
@@ -221,9 +230,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`~`",
@@ -244,9 +254,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`!`",
@@ -267,9 +278,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`<<`",
@@ -290,9 +302,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`>>`",
@@ -313,9 +326,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`=`",
@@ -336,9 +350,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`!=`",
@@ -359,9 +374,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`<`",
@@ -382,9 +398,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`<=`",
@@ -405,9 +422,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`>`",
@@ -428,9 +446,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`>=`",
@@ -452,9 +471,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`+=`",
@@ -476,9 +496,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`-=`",
@@ -500,9 +521,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`*=`",
@@ -524,9 +546,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`/=`",
@@ -548,9 +571,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`%=`",
@@ -572,9 +596,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`**=`",
@@ -596,9 +621,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`&=`",
@@ -620,9 +646,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`|=`",
@@ -644,9 +671,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`^=`",
@@ -668,9 +696,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`<<=`",
@@ -692,9 +721,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`>>=`",
@@ -716,9 +746,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`++var`",
@@ -740,9 +771,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`var++`",
@@ -764,9 +796,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`--var`",
@@ -788,9 +821,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`var--`",
@@ -812,9 +846,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`:=`",
@@ -836,9 +871,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`.:`",
@@ -859,9 +895,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`+`",
@@ -882,9 +919,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`-`",
@@ -905,9 +943,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`*`",
@@ -928,9 +967,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`/`",
@@ -951,9 +991,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`\\`",
@@ -974,9 +1015,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`**`",
@@ -997,9 +1039,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`=`",
@@ -1020,9 +1063,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`!=`",
@@ -1043,9 +1087,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "op",
@@ -1066,9 +1111,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`+`",
@@ -1089,9 +1135,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`*`",
@@ -1112,9 +1159,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`+`",
@@ -1135,9 +1183,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`*`",
@@ -1158,9 +1207,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`*`",
@@ -1181,9 +1231,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "fuse",
@@ -1206,9 +1257,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "`?:`",
@@ -1230,9 +1282,10 @@
       "depth_input": "depth",
       "operand_input_order": [
         "left",
-        "depth",
         "right"
       ],
+      "implicit_type_input": "T",
+      "depth_actual": "named, only when explicitly supplied",
       "depth_syntax": ".(general expression); absent is distinct from 0; no .op abbreviation",
       "depth_default": "selected profile; plain Map defaults to scalar cells (0)",
       "receiver": "slice",
@@ -1255,7 +1308,6 @@
       "declaration",
       "index",
       "slice",
-      "named field occurrence",
       "matrix operation"
     ],
     "spec": "spec/BRACKET_SUBPARSER.en.md#square-receiver",

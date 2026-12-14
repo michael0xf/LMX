@@ -1,0 +1,18 @@
+Example:
+    int: start stop step
+    return: @
+    run:
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(sys.resize\throws)) SequenceStep SequenceSize
+        if: step = 0
+            throw: SequenceStep()
+        out :[]int []
+        info :@ FxSeqInfo\get(out)
+        value :bigint start
+        while: (step > 0 && value < stop) || (step < 0 && value > stop)
+            if: length(out) = info\maxLength
+                throw: SequenceSize()
+            at :int length(out)
+            sys.resize(out, at + 1)
+            out[at] := value
+            value += step
+        return: out

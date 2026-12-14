@@ -5,13 +5,13 @@ include: "../bindings/extensions/netsurf_extra_libcss.lm2"
 CssStylesheet:
     return: int
     run:
-        []char: text := "h1 { color: red; font-size: 20px; }\0"
+        text :[]char "h1 { color: red; font-size: 20px; }\0"
         CssNative\Parameters: options
         Standard\memset(@options, 0, sizeof(options))
-        @document\css\libcss\css_stylesheet: sheet
-        @document\css\libcss\css_select_ctx: context
+        sheet :@document\css\libcss\css_stylesheet
+        context :@document\css\libcss\css_select_ctx
         size_t: before after
-        uint32_t: count
+        count :uint32_t
         options\params_version := CssNative\CSS_STYLESHEET_PARAMS_VERSION_1()
         options\level := CssNative\CSS_LEVEL_21()
         options\charset := "UTF-8"
@@ -19,7 +19,7 @@ CssStylesheet:
         options\resolve := CssNative\resolveUrlCallback()
         Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
-        document\css\libcss\css_error: status := document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
+        status :document\css\libcss\css_error document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
         Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
         Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)

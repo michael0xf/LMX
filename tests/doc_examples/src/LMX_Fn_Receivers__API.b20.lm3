@@ -1,0 +1,2 @@
+add5 :@ partial(@(Addition\add), prefix := (5))
+answer :int add5(7)

@@ -1,0 +1,434 @@
+{
+  "schema": "lmx-data-frame-source-sync-v1",
+  "revision": "2026-12-14",
+  "status": "SOURCE_MIRROR_SYNC",
+  "source_count": 12,
+  "markdown_places": 24,
+  "observation_count": 21,
+  "sources": [
+    {
+      "id": "001_own_and_retained_outer",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/001_own_and_retained_outer.lm3",
+      "source_sha256": "6ef6952c32f2a8107660c2ed7db933db6eebbdd2877ae1841ce4459c91a143e0",
+      "source_bytes": 1144,
+      "parser_source": "tests/parser/current/data_frames/001_own_and_retained_outer.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/001_own_and_retained_outer.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__001_own_and_retained_outer.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 1,
+      "line": 65,
+      "observations": [
+        {
+          "id": "own-versus-outer",
+          "ordinary_call": "Scope\\Main()",
+          "kind": "value",
+          "expected": 99,
+          "note_ru": "C получает 9 при автозаполнении собственного входа, Deep читает 9 во внешнем месте. Одна пара чтений не различает эти два способа."
+        },
+        {
+          "id": "outer-write",
+          "ordinary_call": "Scope\\WriteMain()",
+          "kind": "value",
+          "expected": 12,
+          "note_ru": "Deep\\write присваивает 12 внешнему x, доступному в WriteMain. В графе Scope\\x по-прежнему равно 5."
+        },
+        {
+          "id": "explicit-own-actual",
+          "ordinary_call": "Scope\\ExplicitMain()",
+          "kind": "value",
+          "expected": 29,
+          "note_ru": "C(2) вернул 2. После возврата у ExplicitMain осталось 9. Итого 2 * 10 + 9 = 29."
+        },
+        {
+          "id": "omitted-own-write",
+          "ordinary_call": "Scope\\Omitted()",
+          "kind": "value",
+          "expected": 99,
+          "note_ru": "change() получает 9, меняет собственный x на 10 и возвращает прежнее число. В Omitted осталось 9."
+        },
+        {
+          "id": "explicit-own-write",
+          "ordinary_call": "Scope\\Supplied()",
+          "kind": "value",
+          "expected": 79,
+          "note_ru": "change(7) получает 7 и присваивает собственному x. В Supplied осталось 9."
+        },
+        {
+          "id": "shadowed-outer",
+          "ordinary_call": "Scope\\Shadowed()",
+          "kind": "value",
+          "expected": 9,
+          "note_ru": "В Shadow объявлен свой x. Присваивание в Shadow\\change оставляет внешнюю девятку в покое."
+        },
+        {
+          "id": "required-after-autofill",
+          "ordinary_call": "Scope\\CheckMissing()",
+          "kind": "ordinary_refusal",
+          "expected": null,
+          "note_ru": "Достигнутая проверка required: x отвергает пропуск даже при наличии значения 9 в кадре."
+        },
+        {
+          "id": "required-explicit-zero",
+          "ordinary_call": "Scope\\CheckZero()",
+          "kind": "value",
+          "expected": 0,
+          "note_ru": "Явно поданный ноль удовлетворяет required."
+        }
+      ],
+      "structural_checks": [
+        "Each call to change has its own x, with or without an actual. The free x in Deep reaches the active outer place. The graph retains Scope\\x = 5."
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "333909aedc969891aeb002618df74067d5bccd10e915996c1a0bddfc40931aaf"
+    },
+    {
+      "id": "002_multiple_depths",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/002_multiple_depths.lm3",
+      "source_sha256": "f81818749be178bf0af0ad3ba2434b4b813e81afda1444295f0d17838e04c754",
+      "source_bytes": 533,
+      "parser_source": "tests/parser/current/data_frames/002_multiple_depths.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/002_multiple_depths.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__002_multiple_depths.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 2,
+      "line": 133,
+      "observations": [
+        {
+          "id": "three-depths",
+          "ordinary_call": "Outer\\run()",
+          "kind": "value",
+          "expected": 222,
+          "note_ru": "Два прохода прибавляют по 1 + 10 + 100. Внешний активный count сохраняется при проходе через три разных DATA-owner."
+        }
+      ],
+      "structural_checks": [],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "ad2c7798f40e0ba325108228e02232d65fad0a6109b4a9ee618aadb8dff9d3a6"
+    },
+    {
+      "id": "003_sibling_branches",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/003_sibling_branches.lm3",
+      "source_sha256": "1cac3173a4ba0a349b66f4dae59bca03240fa83c78c5f03707222254e4bed488",
+      "source_bytes": 499,
+      "parser_source": "tests/parser/current/data_frames/003_sibling_branches.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/003_sibling_branches.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__003_sibling_branches.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 3,
+      "line": 166,
+      "observations": [
+        {
+          "id": "sibling-sharing",
+          "ordinary_call": "Branches\\run()",
+          "kind": "value",
+          "expected": 12,
+          "note_ru": "Left, Right, Left меняют score соответственно на 1, 10, 1; выход из ветви не восстанавливает копию общего места."
+        }
+      ],
+      "structural_checks": [],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "2f152c25ea7fcee9f02bfa6cd6844703ba244db77ea8939cea6572bf06be038d"
+    },
+    {
+      "id": "004_recursive_own_data",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/004_recursive_own_data.lm3",
+      "source_sha256": "d9ae79c37335c4d157f6cf9baec3eaf62e56b9f24ab39720e5e26a4e852f3ef3",
+      "source_bytes": 445,
+      "parser_source": "tests/parser/current/data_frames/004_recursive_own_data.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/004_recursive_own_data.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__004_recursive_own_data.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 4,
+      "line": 203,
+      "observations": [
+        {
+          "id": "recursive-own-input",
+          "ordinary_call": "Recursion\\run()",
+          "kind": "value",
+          "expected": 64,
+          "note_ru": "После возврата из вложенного вызова n = savedN. Сумма 3 + 2 + 1 равна 6, visits равно 4. Проверка отклоняет перезапись приостановленного входа."
+        }
+      ],
+      "structural_checks": [],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "1acf1e6fd46bcac577593e2aa1c84034fa1de5b8c23f838e8623a2346986e67c"
+    },
+    {
+      "id": "005_independent_activations",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/005_independent_activations.lm3",
+      "source_sha256": "87755220819270ab39adf440db930951fe01c3d17d8075acd05fd767e8f6099f",
+      "source_bytes": 337,
+      "parser_source": "tests/parser/current/data_frames/005_independent_activations.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/005_independent_activations.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__005_independent_activations.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 5,
+      "line": 232,
+      "observations": [
+        {
+          "id": "independent-calls",
+          "ordinary_call": "Check\\run()",
+          "kind": "value",
+          "expected": [
+            2,
+            2,
+            0
+          ],
+          "note_ru": "В каждом вызове получено 2. В графе Counter\\int\\count остаётся 0."
+        }
+      ],
+      "structural_checks": [],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "2a217b799bee3610d8f7cbd619cb896f9648b5f5b62553901381a6a6ca9912ac"
+    },
+    {
+      "id": "006_inactive_intermediate",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/006_inactive_intermediate.lm3",
+      "source_sha256": "019755ce4ca7763d35cad2d018f659315045a2848c64efa142520717c528e924",
+      "source_bytes": 484,
+      "parser_source": "tests/parser/current/data_frames/006_inactive_intermediate.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/006_inactive_intermediate.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__006_inactive_intermediate.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 6,
+      "line": 259,
+      "observations": [
+        {
+          "id": "inactive-scope",
+          "ordinary_call": "Outer\\run()",
+          "kind": "value",
+          "expected": [
+            7,
+            0
+          ],
+          "note_ru": "Deep читает 7 из живого Outer; выражение инициализации unused не исполняется. Проверка вызовов ниже отдельно требует отсутствия синтетической активации Middle."
+        }
+      ],
+      "structural_checks": [
+        "The call trace contains no synthesized activation for Middle; absence of initializer effects alone does not prove this.",
+        "Only the existing active Outer DATA frame is retained. Intermediate raw graph structure remains available through ordinary lexical lookup."
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "bc0ae6c0c3c7b7798b340ba320642ad926fd1593e3f4e209f5bf90f455d98445"
+    },
+    {
+      "id": "007_code_local_isolation",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/007_code_local_isolation.lm3",
+      "source_sha256": "cbe1d7e60ab2554effb507c0d931d15070fdbc14a3b1417633c74ed35add8ca4",
+      "source_bytes": 471,
+      "parser_source": "tests/parser/current/data_frames/007_code_local_isolation.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/007_code_local_isolation.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__007_code_local_isolation.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 7,
+      "line": 294,
+      "observations": [
+        {
+          "id": "explicit-data",
+          "ordinary_call": "Positive\\run()",
+          "kind": "value",
+          "expected": [
+            9,
+            9,
+            7
+          ],
+          "note_ru": "Вход value получает значение 9. Переданная ссылка позволяет изменить поле state\\int\\value в объекте."
+        },
+        {
+          "id": "no-code-local-capture",
+          "ordinary_call": "MissingLocal\\run()",
+          "kind": "ordinary_refusal",
+          "expected": null,
+          "note_ru": "hidden объявлен только внутри CODE run. helper не может найти его как неявно захваченный лексический локал; ожидается обычный отказ разрешения имени, а не конкретный выдуманный код диагностики."
+        }
+      ],
+      "structural_checks": [],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "fda24799497b4722785baa4c9e894a406b311f552d59d3d5b1807a152283b6da"
+    },
+    {
+      "id": "008_raw_graph_modifiers",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3",
+      "source_sha256": "98a660e9bd06010aa91c855f27a999d9dfb3300adcad28c0c5dae708418f90e0",
+      "source_bytes": 421,
+      "parser_source": "tests/parser/current/data_frames/008_raw_graph_modifiers.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/008_raw_graph_modifiers.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__008_raw_graph_modifiers.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 8,
+      "line": 329,
+      "observations": [
+        {
+          "id": "raw-graph-versus-frame",
+          "ordinary_call": "Check\\run()",
+          "kind": "value",
+          "expected": [
+            5,
+            8,
+            9
+          ],
+          "note_ru": "Собственное const-место Model\\inspect содержит 5; значение поля в графе изменено до 8 по имени, затем до 9 по номеру вхождения имени value. Граф восстанавливается до 5. Физический адресный слот Structure здесь не изменяется."
+        }
+      ],
+      "structural_checks": [
+        "Model\\const\\int\\value and Model\\const\\(0)value select the same field. The occurrence index selects a name within the int Structure.",
+        "The admitted frame const value remains 5; no copy-back or publication from the frame is performed."
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "687e1b77ee99126c4142703b425686d62a9791390df6c6962a69a50555778927"
+    },
+    {
+      "id": "009_primitive_graph_records",
+      "source_role": "PURE_GRAPH",
+      "canonical_source": "docs/spec/examples/data_frames/009_primitive_graph_records.lm3",
+      "source_sha256": "c9e2468d1e343f92bdf6b1f1509fffbd551b87a09a92eea0c13e7b943764d2b2",
+      "source_bytes": 96,
+      "parser_source": "tests/parser/current/data_frames/009_primitive_graph_records.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/009_primitive_graph_records.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__009_primitive_graph_records.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 9,
+      "line": 355,
+      "observations": [],
+      "structural_checks": [
+        "PrimitiveData\\int retains the three fields empty, zero and seven in order. The graph preserves the enclosing int and const Structures through serialization.",
+        "PrimitiveData\\int\\empty has uninit:int and a zero-byte payload.",
+        "PrimitiveData\\int\\zero and PrimitiveData\\int\\seven are initialized int leaves with values 0 and 7.",
+        "PrimitiveData\\const\\int\\fixed holds 11. The visible name in a call remains fixed."
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "7abc580818dabee8feea9e3c6c789bd405784971730b17510cca3b561172e888"
+    },
+    {
+      "id": "010_root_without_data",
+      "source_role": "R0_CODE",
+      "canonical_source": "docs/spec/examples/data_frames/010_root_without_data.lm3",
+      "source_sha256": "995e8f409ac7b2f3ac58cbf1e4f37db6cbc8f25f0482b3fccfea0b54a4752ae2",
+      "source_bytes": 38,
+      "parser_source": "tests/parser/current/data_frames/010_root_without_data.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/010_root_without_data.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__010_root_without_data.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 10,
+      "line": 370,
+      "observations": [
+        {
+          "id": "r0-data-zero",
+          "ordinary_call": null,
+          "kind": "root_result",
+          "expected": 8,
+          "note_ru": "Корень имеет DATA=0; результат исполнения исходника — последнее выражение local. Объявление return для корня не создаётся."
+        }
+      ],
+      "structural_checks": [
+        "R0 has parent 0, no user actuals and no synthetic DATA frame."
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "11da0046883374e7daa075afe44fde18b050fc05c955d2f6324019ead1aea4c9"
+    },
+    {
+      "id": "011_repeated_argument_binding",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/011_repeated_argument_binding.lm3",
+      "source_sha256": "905a13fc4d62bfbefbf93788afa87cbd96cdc6d83666819e9e92790292e049d0",
+      "source_bytes": 428,
+      "parser_source": "tests/parser/current/data_frames/011_repeated_argument_binding.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/011_repeated_argument_binding.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__011_repeated_argument_binding.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 11,
+      "line": 386,
+      "observations": [
+        {
+          "id": "repeat-positional",
+          "ordinary_call": "SharedArguments\\positional()",
+          "kind": "value",
+          "expected": 2398,
+          "note_ru": "inspect(2 3) возвращает 23. В positional остаются x = 9 и y = 8. Получается 23 * 100 + 98."
+        },
+        {
+          "id": "repeat-named",
+          "ordinary_call": "SharedArguments\\named()",
+          "kind": "value",
+          "expected": 9498,
+          "note_ru": "inspect(y := 4) получает 9 для x и 4 для y. В named остаются x = 9 и y = 8. Получается 94 * 100 + 98."
+        },
+        {
+          "id": "repeat-admission",
+          "ordinary_call": "SharedArguments\\refused()",
+          "kind": "ordinary_refusal",
+          "expected": null,
+          "note_ru": "Строка не удовлетворяет требованию int. Явная передача не обходит проверку типа."
+        }
+      ],
+      "structural_checks": [
+        "Run positional and named mapping, binding and admission once per call. The original caller x and y retain their values."
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "f6d5c34b60db4b24f8723479305b03218d84565417a2095ab78ac557d446d71e"
+    },
+    {
+      "id": "012_code_local_and_raw_record",
+      "source_role": "DATA_FRAGMENT",
+      "canonical_source": "docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3",
+      "source_sha256": "096f361ef140d50e4c2487f98111c9d6f715abae4ab38599da1a14b63d8d1fe2",
+      "source_bytes": 207,
+      "parser_source": "tests/parser/current/data_frames/012_code_local_and_raw_record.lmx",
+      "runtime_source": "tests/l2/current/data_frames/src/012_code_local_and_raw_record.lm3",
+      "local_mirror": "docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3",
+      "markdown": "docs/spec/examples/data_frames/README.md",
+      "block": 12,
+      "line": 414,
+      "observations": [
+        {
+          "id": "code-local-versus-source",
+          "ordinary_call": "CodeGraph\\run()",
+          "kind": "value",
+          "expected": 95,
+          "note_ru": "В кадре `run` у `local` значение 9. Вызов `readSource()` читает 5 по пути `CodeGraph\\run\\local`. Поле `sourceValue` объявлено отдельно; общей головы int здесь нет."
+        }
+      ],
+      "structural_checks": [
+        "CodeGraph\\run\\(0)int\\local still holds 5. The active run keeps 9 in its local. CodeGraph\\run\\(1)int contains sourceValue."
+      ],
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "previous_source_sha256": "02364cfc82f04aa0376c748aeb6520ebea4bf51094f71ca8f8541b729d1f475b"
+    }
+  ],
+  "parser_execution": "NOT_RUN",
+  "build_execution": "NOT_RUN",
+  "runtime_execution": "NOT_RUN",
+  "check": "python docs/spec/examples/data_frames/register.py --check"
+}

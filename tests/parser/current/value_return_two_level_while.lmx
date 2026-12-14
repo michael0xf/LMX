@@ -1,6 +1,6 @@
 use:
-    size_t: a 1U
+    a :size_t 1U
     while: a
         if: a
-            size_t: v 2U
+            v :size_t 2U
     return: 1

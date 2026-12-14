@@ -3,7 +3,7 @@ L2:
         main:
             return: int
             run:
-                int: variable 17
+                variable :int 17
                 return: c.variable != 17
     end: external
 end: L2

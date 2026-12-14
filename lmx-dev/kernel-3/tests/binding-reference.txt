@@ -1,0 +1,1493 @@
+== input 63 72 0
+probe:
+    int: x 1
+    return: int
+    run:
+        return: x
+declaration int: x 1 -> variable input 0 0
+name x -> variable input 0 0
+== local 67 76 0
+probe:
+    return: int
+    run:
+        int: y 2
+        return: y
+declaration int: y 2 -> variable local 0 1 0
+name y -> variable local 0 1 0
+== before_declaration 67 19 0
+probe:
+    return: int
+    run:
+        return: y
+        int: y 2
+refused B1 0 1 0 0
+== data_after_method 71 80 0
+probe:
+    return: int
+    run:
+        return: later
+    int: later 5
+declaration int: later 5 -> variable input 0 2
+name later -> variable input 0 2
+== data_forward 80 17 0
+probe:
+    int: a b + 1
+    int: b 2
+    return: int
+    run:
+        return: a
+refused B1 0 0 1
+== data_backward 80 140 0
+probe:
+    int: a 1
+    int: b a + 1
+    return: int
+    run:
+        return: b
+declaration int: a 1 -> variable input 0 0
+declaration int: -> variable input 0 1
+name a -> variable input 0 0
+name b -> variable input 0 1
+== shadow 80 119 0
+probe:
+    int: x 1
+    return: int
+    run:
+        int: x 2
+        return: x
+declaration int: x 1 -> variable input 0 0
+declaration int: x 2 -> variable local 0 2 0
+name x -> variable local 0 2 0
+== duplicate 84 17 0
+probe:
+    return: int
+    run:
+        int: x 1
+        int: x 2
+        return: x
+refused B4 0 1 1
+== module_before 74 26 0
+Other:
+    int: k 1
+probe:
+    return: int
+    run:
+        return: Other
+name Other -> structure 0
+== module_after 74 26 0
+probe:
+    return: int
+    run:
+        return: Later
+Later:
+    int: k 1
+name Later -> structure 1
+== type_word 60 40 0
+probe:
+    return: int
+    run:
+        return: sizeof(int)
+call sizeof: -> system
+name int -> type
+== door_word 70 97 0
+probe:
+    return: int
+    run:
+        int: r 0
+        r := c.errno
+declaration int: r 0 -> variable local 0 1 0
+name r -> variable local 0 1 0
+name c.errno -> door
+== unknown 56 19 0
+probe:
+    return: int
+    run:
+        return: nothere
+refused B1 0 1 0 0
+== layout_type 92 44 0
+layout:
+    Rec:
+        int: a
+probe:
+    return: int
+    run:
+        return: sizeof(Rec)
+call sizeof: -> system
+name Rec -> type 0 0
+== modifier 79 85 0
+probe:
+    const: int: limit 10
+    return: int
+    run:
+        return: limit
+declaration int: limit 10 -> variable input 0 0 0
+name limit -> variable input 0 0 0
+== duplicate_data 76 19 0
+probe:
+    int: x 1
+    int: x 2
+    return: int
+    run:
+        return: x
+refused B5 0 3 0 0
+== member_structure_bare_in_code 111 19 0
+probe:
+    s:
+        int: f 1
+        f:
+            return: int
+    return: int
+    run:
+        return: s\f
+refused B5 0 2 0 2
+== block_scope 85 19 0
+probe:
+    return: int
+    run:
+        if: 1
+            int: z 1
+        return: z
+refused B1 0 1 1 0
+== block_outer 85 76 0
+probe:
+    return: int
+    run:
+        int: z 1
+        if: 1
+            return: z
+declaration int: z 1 -> variable local 0 1 0
+name z -> variable local 0 1 0
+== later_outer 85 23 0
+probe:
+    return: int
+    run:
+        if: 1
+            return: z
+        int: z 1
+refused B1 0 1 0 1 0 0
+== shadow_block 106 129 0
+probe:
+    return: int
+    run:
+        int: x 1
+        if: 1
+            int: x 2
+            return: x
+declaration int: x 1 -> variable local 0 1 0
+declaration int: x 2 -> variable local 0 1 1 1 0
+name x -> variable local 0 1 1 1 0
+== modifier_local 74 80 0
+probe:
+    return: int
+    run:
+        const: int: y 3
+        return: y
+declaration int: y 3 -> variable local 0 1 0 0
+name y -> variable local 0 1 0 0
+== alias 83 68 0
+probe:
+    Pair :: (int int)
+    return: int
+    run:
+        return: sizeof(Pair)
+alias Pair -> type 0 0
+call sizeof: -> system
+name Pair -> type 0 0
+== group_variable 96 34 0
+Outer:
+    int: shared 1
+    probe:
+        return: int
+        run:
+            return: shared
+name shared -> variable group 0 0
+== module_variable 59 28 0
+int: g 7
+probe:
+    return: int
+    run:
+        return: g
+name g -> variable module 0
+== type_path 178 242 0
+Calls:
+    Host:
+        int: n
+    Body:
+        int: m
+probe:
+    int: x 1
+    @Calls\Host: entry
+    return: int
+    run:
+        @Calls\Body: action @x
+        return: entry
+declaration int: x 1 -> variable input 1 0
+name @Calls -> structure 0
+declaration Host: -> variable input 1 3
+name @Calls -> structure 0
+declaration Body: -> variable local 1 5 2
+name @x -> variable input 1 0
+name entry -> variable input 1 3
+== pointer_word 82 146 0
+probe:
+    int: x 1
+    return: int
+    run:
+        @int: p @x
+        return: p
+declaration int: x 1 -> variable input 0 0
+declaration @int: -> variable local 0 2 0
+name @x -> variable input 0 0
+name p -> variable local 0 2 0
+== labels 141 186 0
+probe:
+    int: p 1
+    int: q 2
+    f:
+        int: a
+        int: b
+        return: int
+    return: int
+    run:
+        f(a := p, b := q)
+declaration int: p 1 -> variable input 0 0
+declaration int: q 2 -> variable input 0 1
+call f: -> method 0 2 formals p q returns
+name p -> variable input 0 0
+name q -> variable input 0 1
+== door_type 194 165 0
+layout:
+    timespec:
+        foreign: "<time.h>"
+        long: tv_sec
+probe:
+    return: int
+    run:
+        c.timespec: spec sys\c\zero(c.timespec)
+        spec\tv_sec := 1
+        return: 0
+declaration c.timespec: -> variable local 1 1 0
+name sys -> system
+name c.timespec -> type 0 0
+name spec -> variable local 1 1 0
+name tv_sec -> variable field 0 0 1
+== label 105 112 0
+probe:
+    int: p 1
+    f:
+        int: a
+        return: int
+    return: int
+    run:
+        f(a := p)
+declaration int: p 1 -> variable input 0 0
+call f: -> method 0 1 formals p returns
+name p -> variable input 0 0
+== path_structure 84 59 0
+probe:
+    inner:
+        int: a 1
+    return: int
+    run:
+        return: inner\a
+name inner -> structure 0 0
+name a -> variable field 0 0 0
+== path_record 122 104 0
+layout:
+    Rec:
+        int: left
+        int: right
+probe:
+    @Rec: p
+    return: int
+    run:
+        return: p\right
+declaration @Rec: -> variable input 1 0
+name p -> variable input 1 0
+name right -> variable field 0 0 1
+== path_chain 139 137 0
+layout:
+    Inner:
+        int: n
+    Outer:
+        @Inner: inner
+probe:
+    @Outer: o
+    return: int
+    run:
+        return: o\inner\n
+declaration @Outer: -> variable input 1 0
+name o -> variable input 1 0
+name inner -> variable field 0 1 0
+name n -> variable field 0 0 0
+== path_system 145 151 0
+layout:
+    lmx:
+        @lmx: parent
+        size_t: length
+probe:
+    @lmx: child
+    return: int
+    run:
+        return: child\parent\length
+declaration @lmx: child -> variable input 1 0
+name child -> variable input 1 0
+name parent -> variable field 0 0 0
+name length -> variable field 0 0 1
+== path_missing 104 19 0
+layout:
+    Rec:
+        int: left
+probe:
+    @Rec: p
+    return: int
+    run:
+        return: p\middle
+refused B2 1 2 0 2
+== path_missing_system 112 19 0
+layout:
+    lmx:
+        size_t: length
+probe:
+    @lmx: child
+    return: int
+    run:
+        return: child\x
+refused B2 1 2 0 2
+== path_scalar 72 19 0
+probe:
+    int: d 1
+    return: int
+    run:
+        return: d\anything
+refused B3 0 2 0 2
+== path_scalar_absent 73 19 0
+probe:
+    ulong: limit
+    return: int
+    run:
+        return: limit\x
+refused B3 0 2 0 2
+== path_deep 105 19 0
+layout:
+    Rec:
+        int: left
+probe:
+    @@Rec: pp
+    return: int
+    run:
+        return: pp\left
+refused B3 1 2 0 2
+== path_ambiguous 129 19 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\f
+refused B5 0 2 0 2
+== path_occurrence 132 53 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[1]f
+name s -> structure 0 0
+name [1]f -> structure 0 0 1
+== path_occurrence_call 126 59 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        s\[0]f()
+name s -> structure 0 0
+call [0]f: -> method 0 0 0 formals
+== path_occurrence_missing 97 19 0
+probe:
+    s:
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[3]f
+refused B2 0 2 0 2
+== path_occurrence_sum 171 57 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[1 + 1]f
+name s -> structure 0 0
+name [1 + 1]f -> structure 0 0 2
+== path_occurrence_product_call 165 63 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        s\[2 * 1]f()
+name s -> structure 0 0
+call [2 * 1]f: -> method 0 0 2 formals
+== path_occurrence_group 173 59 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[(3 - 2)]f
+name s -> structure 0 0
+name [(3 - 2)]f -> structure 0 0 1
+== path_occurrence_beyond 171 19 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[1 + 2]f
+refused B2 0 2 0 2
+== path_occurrence_not_defined 171 20 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[1 / 0]f
+refused E18 0 2 0 2
+== refuse_negative 171 19 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[0 - 1]f
+refused B2 0 2 0 2
+== refuse_floating 169 19 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[1.5]f
+refused B2 0 2 0 2
+== path_occurrence_word 145 161 0
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    int: k 1
+    return: int
+    run:
+        return: s\[k]f
+declaration int: k 1 -> variable input 0 1
+name s -> structure 0 0
+name [k]f -> structure 0 0 0 name f among 2 selected at run time
+name k -> variable input 0 1
+== path_occurrence_structure_beyond 236 19 0
+probe:
+    D:
+        int: field 10
+        int: a 100
+        int: field 20
+        int: field 30
+        int: b 200
+        int: field 40
+        int: field 50
+        int: field 60
+    return: int
+    run:
+        return: D\[6]field
+refused B2 0 2 0 2
+== path_keyword 106 56 0
+probe:
+    inner:
+        end:
+            return: int
+    return: int
+    run:
+        return: inner\end
+name inner -> structure 0 0
+name end -> structure 0 0 0
+== path_index 124 75 0
+layout:
+    Pages:
+        @uintptr_t: keys
+probe:
+    @Pages: pages
+    return: int
+    run:
+        return: pages\keys[0]
+declaration @Pages: -> variable input 1 0
+name pages -> variable input 1 0
+== path_index_missing 126 19 0
+layout:
+    Pages:
+        @uintptr_t: keys
+probe:
+    @Pages: pages
+    return: int
+    run:
+        return: pages\nokeys[0]
+refused B2 1 2 0 2
+== path_unchecked 286 176 0
+probe:
+    plat:
+        os:
+            win:
+                ms:
+                    return: int
+            default:
+                ms:
+                    return: int
+    int: v 1
+    return: int
+    run:
+        sys\changeParent(v v)
+        plat\ms()
+        return: (v)\anything
+declaration int: v 1 -> variable input 0 1
+name sys -> system
+name v -> variable input 0 1
+name v -> variable input 0 1
+name plat -> structure 0 0
+name v -> variable input 0 1
+== sys_module_method 159 153 0
+sys:
+    @lmx: operand
+    return: @lmx
+    fromLmx:
+        return: operand
+probe:
+    @lmx: text
+    return: @lmx
+    run:
+        return: sys\fromLmx(text)
+declaration @lmx: text -> variable input 1 0
+name sys -> structure 0
+call fromLmx: -> method 0 2 formals operand returns
+name text -> variable input 1 0
+== sys_receiver_with_module 115 41 0
+sys:
+    @lmx: operand
+    return: @lmx
+probe:
+    return: int
+    run:
+        sys\alignof(int)
+        return: 0
+name sys -> structure 0
+name int -> type
+== call_head 100 76 0
+probe:
+    f:
+        int: x
+        return: int
+    return: int
+    run:
+        f(1)
+        f: 2
+call f: -> method 0 0 formals returns
+call f: -> method 0 0 formals returns
+== call_path 125 188 0
+probe:
+    g:
+        h:
+            return: int
+    return: int
+    run:
+        int: x 0
+        g\h(1)
+        x := g\h()
+declaration int: x 0 -> variable local 0 2 0
+name g -> structure 0 0
+call h: -> method 0 0 0 formals
+name x -> variable local 0 2 0
+name g -> structure 0 0
+call h: -> method 0 0 0 formals
+== call_pointer 63 78 0
+probe:
+    @lmx: link
+    return: int
+    run:
+        link(1)
+declaration @lmx: link -> variable input 0 0
+call link: -> variable input 0 0
+== call_door_system 72 61 0
+probe:
+    return: int
+    run:
+        c.puts("x")
+        sizeof(int)
+call c.puts: -> door
+call sizeof: -> system
+name int -> type
+== call_unknown 51 17 0
+probe:
+    return: int
+    run:
+        nothere(1)
+refused B1 0 1 0
+== call_number 58 17 0
+probe:
+    int: v 5
+    return: int
+    run:
+        v(1)
+refused B6 0 2 0
+== call_record 79 17 0
+layout:
+    Rec:
+        int: a
+probe:
+    return: int
+    run:
+        Rec(1)
+refused B6 1 1 0
+== call_alias 72 17 0
+probe:
+    Pair :: (int int)
+    return: int
+    run:
+        Pair(1 2)
+refused B6 0 4 0
+== call_step 116 104 0
+layout:
+    Rec:
+        int: left
+        @lmx: link
+probe:
+    @Rec: p
+    return: int
+    run:
+        p\link(1)
+declaration @Rec: -> variable input 1 0
+name p -> variable input 1 0
+call link: -> variable field 0 0 1
+== call_step_number 97 17 0
+layout:
+    Rec:
+        int: left
+probe:
+    @Rec: p
+    return: int
+    run:
+        p\left(1)
+refused B6 1 2 2
+== type_then_path 138 192 0
+layout:
+    Rec:
+        @lmx: entries
+probe:
+    @Rec: fields
+    return: int
+    run:
+        @lmx: held (cast: (@lmx) \fields\entries)
+declaration @Rec: -> variable input 1 0
+declaration @lmx: -> variable local 1 2 0
+call cast: -> system
+name @lmx -> type
+name fields -> variable input 1 0
+name entries -> variable field 0 0 0
+== type_then_unknown 83 23 0
+probe:
+    return: int
+    run:
+        @lmx: held (cast: (@lmx) \nothere\entries)
+refused B1 0 1 0 1 0 2
+== outside_call 47 17 0
+probe:
+    return: int
+    run:
+        for: 1
+refused B9 0 1 0
+== outside_modifier 61 17 0
+probe:
+    return: int
+    run:
+        context: int: q := 1
+refused B9 0 1 0
+== outside_name 53 19 0
+probe:
+    return: int
+    run:
+        return: node
+refused B9 0 1 0 0
+== os_named 150 105 3
+probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            default:
+                int: z 2
+        return: z
+os -> branch 0 1 0 0
+declaration int: z 1 -> variable local 0 1 0 0 0
+name z -> variable local 0 1 0 0 0
+win== os_default 150 105 5
+probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            default:
+                int: z 2
+        return: z
+os -> branch 0 1 0 1
+declaration int: z 2 -> variable local 0 1 0 1 0
+name z -> variable local 0 1 0 1 0
+linux== os_unread 152 105 3
+probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            default:
+                nothere(1)
+        return: z
+os -> branch 0 1 0 0
+declaration int: z 1 -> variable local 0 1 0 0 0
+name z -> variable local 0 1 0 0 0
+win== os_nothing 106 0 5
+probe:
+    return: int
+    run:
+        os:
+            win:
+                nothere(1)
+        return: 5
+linux== os_no_target 86 17 0
+probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+refused B8 0 1 0
+== os_repeated 128 19 3
+probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            win:
+                int: z 2
+refused B8 0 1 0 1
+win== os_bare_branch 106 19 3
+probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            default
+refused B8 0 1 0 1
+win== os_member 214 64 3
+probe:
+    plat:
+        os:
+            win:
+                ms:
+                    return: int
+            default:
+                us:
+                    return: int
+    return: int
+    run:
+        plat\ms()
+name plat -> structure 0 0
+call ms: -> method 0 0 0 0 0 formals
+win== os_member_missing 214 17 5
+probe:
+    plat:
+        os:
+            win:
+                ms:
+                    return: int
+            default:
+                us:
+                    return: int
+    return: int
+    run:
+        plat\ms()
+refused B2 0 2 2
+linux== formals_group 152 74 0
+probe:
+    adder:
+        int: a
+        @lmx: b
+        return: int
+        add:
+            return: a
+    return: int
+    run:
+        adder\add(1 2)
+name adder -> structure 0 0
+call add: -> method 0 0 3 formals a b returns
+== formals_modifier 137 66 0
+probe:
+    adder:
+        const: int: a 1
+        int: b
+        add:
+            return: a
+    return: int
+    run:
+        adder\add()
+name adder -> structure 0 0
+call add: -> method 0 0 2 formals a b
+== formals_win 194 64 3
+probe:
+    adder:
+        os:
+            win:
+                int: w
+            default:
+                int: d
+        add:
+            return: 0
+    return: int
+    run:
+        adder\add()
+name adder -> structure 0 0
+call add: -> method 0 0 1 formals w
+win== formals_default 194 64 5
+probe:
+    adder:
+        os:
+            win:
+                int: w
+            default:
+                int: d
+        add:
+            return: 0
+    return: int
+    run:
+        adder\add()
+name adder -> structure 0 0
+call add: -> method 0 0 1 formals d
+linux== signature_forms 209 90 0
+probe:
+    SumData:
+        int: a
+        return: int
+    Sum :: @SumData
+    Sig :: (int: a; int: b; return: int)
+    Fun :: int -> (int int)
+    Pair :: (int int)
+    return: int
+    run:
+        return: 0
+alias Sum -> type 0 1
+alias Sig -> type 0 4
+alias Fun -> type 0 7
+alias Pair -> type 0 12
+== self_in_data 82 137 0
+probe:
+    int: v probe\w
+    int: w 2
+    return: int
+    run:
+        return: 0
+declaration int: -> variable input 0 0
+name probe -> structure 0
+name w -> variable field 0 1
+declaration int: w 2 -> variable input 0 1
+== signature_forward 98 15 0
+probe:
+    Sum :: @SumData
+    SumData:
+        int: a
+    return: int
+    run:
+        return: 0
+refused B1 0 2
+== signature_path 104 22 0
+probe:
+    Sum :: @probe\SumData
+    SumData:
+        int: a
+    return: int
+    run:
+        return: 0
+alias Sum -> type 0 0
+== signature_value 63 15 0
+probe:
+    Sum :: 5
+    return: int
+    run:
+        return: 0
+refused B7 0 2
+== signature_call 65 15 0
+probe:
+    Sum :: f()
+    return: int
+    run:
+        return: 0
+refused B7 0 2
+== signature_operation 71 15 0
+probe:
+    Sum :: int + int
+    return: int
+    run:
+        return: 0
+refused B7 0 3
+== model_step 100 106 0
+probe:
+    Api:
+        int: count
+    @Api: api
+    return: int
+    run:
+        return: api\count
+declaration @Api: -> variable input 0 1
+name api -> variable input 0 1
+name count -> variable field 0 0 0
+== model_missing 102 19 0
+probe:
+    Api:
+        int: count
+    @Api: api
+    return: int
+    run:
+        return: api\nothere
+refused B2 0 3 0 2
+== signature_template_formals 179 147 0
+probe:
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    API:
+        @Add: add
+    @API: api
+    return: int
+    run:
+        api\add(1 2)
+alias Add -> type 0 1
+declaration @API: -> variable input 0 7
+name api -> variable input 0 7
+call add: -> variable field 0 6 0 formals a b returns
+== signature_group_formals 135 147 0
+probe:
+    Add :: (int: a; int: b; return: int)
+    API:
+        @Add: add
+    @API: api
+    return: int
+    run:
+        api\add(1 2)
+alias Add -> type 0 0
+declaration @API: -> variable input 0 4
+name api -> variable input 0 4
+call add: -> variable field 0 3 0 formals a b returns
+== index_base 70 79 0
+probe:
+    return: int
+    run:
+        int: a 0
+        return: a[1]
+declaration int: a 0 -> variable local 0 1 0
+index a[] -> variable local 0 1 0
+== index_unknown 59 19 0
+probe:
+    return: int
+    run:
+        return: nothere[1]
+refused B1 0 1 0 0
+== head_square_word 63 116 0
+probe:
+    int: k 3
+    return: int
+    run:
+        [k]int: z
+declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k]int: -> variable local 0 2 0
+== head_square_unknown 51 17 0
+probe:
+    return: int
+    run:
+        [kk]int: z
+refused B1 0 1 0
+== head_square_own_name 50 17 0
+probe:
+    return: int
+    run:
+        [z]int: z
+refused B1 0 1 0
+== head_square_group 69 122 0
+probe:
+    int: k 3
+    return: int
+    run:
+        [(k + 1)]int: z
+declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [(k + 1)]int: -> variable local 0 2 0
+== head_square_two_axes 66 119 0
+probe:
+    int: k 3
+    return: int
+    run:
+        [k][2]int: z
+declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k][2]int: -> variable local 0 2 0
+== head_square_empty 49 45 0
+probe:
+    return: int
+    run:
+        []int: z
+declaration []int: z -> variable local 0 1 0
+== head_square_call 81 71 0
+probe:
+    lo:
+        return: int
+    return: int
+    run:
+        [lo()]int: z
+frame lo: -> method 0 0
+declaration [lo()]int: -> variable local 0 2 0
+== head_square_in_data 79 114 0
+probe:
+    int: k 3
+    [k]int: arr
+    return: int
+    run:
+        return: 0
+declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k]int: -> variable input 0 1
+== head_square_forward 79 15 0
+probe:
+    [k]int: arr
+    int: k 3
+    return: int
+    run:
+        return: 0
+refused B1 0 0
+== frame_head 104 103 0
+probe:
+    lo:
+        return: int
+    return: int
+    run:
+        int: v 0
+        return: v[lo(): 2]
+declaration int: v 0 -> variable local 0 2 0
+index v[] -> variable local 0 2 0
+frame lo: -> method 0 0
+== frame_unknown 81 21 0
+probe:
+    return: int
+    run:
+        int: v 0
+        return: v[nothere(): 2]
+refused B1 0 1 1 0 0
+== frame_value_head 94 221 0
+probe:
+    int: a 1
+    int: b 2
+    int: v 3
+    return: int
+    run:
+        return: v[a:b]
+declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+declaration int: v 3 -> variable input 0 2
+index v[] -> variable input 0 2
+frame a: -> variable input 0 0
+name b -> variable input 0 1
+== square_operation_sign_frame 87 144 0
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        return: a [*: 1:0] b
+declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+name a -> variable input 0 0
+name b -> variable input 0 1
+== square_operation_settings 117 220 0
+probe:
+    int: a 1
+    int: b 2
+    int: min 3
+    return: int
+    run:
+        return: a [+: 1:0; reduce := min] b
+declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+declaration int: min 3 -> variable input 0 2
+name a -> variable input 0 0
+name min -> variable input 0 2
+name b -> variable input 0 1
+== square_operation_group 87 144 0
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        return: a [*(1:0)] b
+declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+name a -> variable input 0 0
+name b -> variable input 0 1
+== square_operation_as_extent 70 18 0
+probe:
+    int: a 1
+    return: int
+    run:
+        [*: 1:0]int: z a
+refused E14 0 2 0
+== path_through_group_of_own_data 155 96 0
+Clock:
+    ulong:
+        return: int
+        now:
+            return: 1
+    probe:
+        return: int
+        run:
+            return: Clock\ulong\now()
+name Clock -> structure 0
+name ulong -> structure 0 0
+call now: -> method 0 0 1 formals returns
+== path_through_group_from_sibling 139 96 0
+Clock:
+    ulong:
+        return: int
+        now:
+            return: 1
+probe:
+    return: int
+    run:
+        return: Clock\ulong\now()
+name Clock -> structure 0
+name ulong -> structure 0 0
+call now: -> method 0 0 1 formals returns
+== type_named_group_in_data 112 17 0
+probe:
+    ulong:
+        now:
+            return: 1
+    return: int
+    run:
+        return: probe\ulong\now()
+refused B6 0 0 0
+== operator_binary 151 156 0
+probe:
+    lmx: Z
+    int: first
+    operatorPriority: "+"
+    int: last
+    return: int
+    plus:
+        return: 1
+    run:
+        return: 1 plus 2
+declaration lmx: Z -> variable input 0 0
+declaration int: first -> variable input 0 1
+declaration int: last -> variable input 0 3
+name plus -> operator 0 5
+== operator_prefix 132 110 0
+probe:
+    lmx: Z
+    operatorPriority: "+"
+    int: last
+    return: int
+    neg:
+        return: 1
+    run:
+        return: neg 2
+declaration lmx: Z -> variable input 0 0
+declaration int: last -> variable input 0 2
+name neg -> operator 0 4
+== operator_path 180 60 0
+Percent:
+    lmx: Z
+    int: first
+    operatorPriority: "+"
+    int: last
+    addPercent:
+        return: 1
+probe:
+    return: int
+    run:
+        return: 1 Percent\addPercent 2
+name Percent -> structure 0
+name addPercent -> operator 0 4
+== operator_path_goes_on 177 92 0
+Percent:
+    lmx: Z
+    int: first
+    operatorPriority: "+"
+    int: last
+    addPercent:
+        int: n 1
+probe:
+    return: int
+    run:
+        return: Percent\addPercent\n
+name Percent -> structure 0
+name addPercent -> structure 0 4
+name n -> variable field 0 4 0
+== operator_missing_lmx 140 116 0
+probe:
+    int: left
+    operatorPriority: "+"
+    int: right
+    return: int
+    plus:
+        return: 1
+    run:
+        return: 1 plus 2
+declaration int: left -> variable input 0 0
+declaration int: right -> variable input 0 2
+name plus -> structure 0 4
+== declaration_initializer_deref 81 144 0
+probe:
+    int: q 5
+    return: int
+    run:
+        int: z \q
+        return: z
+declaration int: q 5 -> variable input 0 0
+declaration int: -> variable local 0 2 0
+name q -> variable input 0 0
+name z -> variable local 0 2 0
+== outside_declared 73 82 0
+probe:
+    return: int
+    run:
+        int: test 1
+        return: test
+declaration int: test 1 -> variable local 0 1 0
+name test -> variable local 0 1 0
+== cast_type_path_deref 124 176 0
+API:
+    int: a
+    Host:
+        int: b
+probe:
+    int: v 1
+    return: int
+    run:
+        int: z (cast: (@API\Host) \v)
+declaration int: v 1 -> variable input 1 0
+declaration int: -> variable local 1 2 0
+call cast: -> system
+name @API -> type 0
+name Host -> type 0 1
+name v -> variable input 1 0
+== type_no_name 46 17 0
+probe:
+    return: int
+    run:
+        int()
+refused B6 0 1 0
+== type_not_name 47 19 0
+probe:
+    return: int
+    run:
+        int: 5
+refused B6 0 1 0 0
+== type_not_portable 52 17 0
+probe:
+    return: int
+    run:
+        int: ёж 1
+refused S9 0 1 0
+== cast_type_role 81 83 0
+API:
+    int: a
+probe:
+    return: int
+    run:
+        @int: p (cast: (@API) 0)
+declaration @int: -> variable local 1 1 0
+call cast: -> system
+name @API -> type 0
+== if_args 85 101 0
+probe:
+    int: a 1
+    return: int
+    run:
+        if: a = 1
+            return: a
+declaration int: a 1 -> variable input 0 0
+name a -> variable input 0 0
+name a -> variable input 0 0
+== data_member_unread 85 0 0
+probe:
+    inner:
+        return: nothere
+    return: int
+    run:
+        return: 0
+== unknown_dotted 61 19 0
+probe:
+    return: int
+    run:
+        return: nothing.here
+refused B1 0 1 0 0
+== quoted_head 47 17 0
+probe:
+    return: int
+    run:
+        "s": 1
+refused B1 0 1 0
+== door_type_places 301 372 0
+layout:
+    timespec:
+        foreign: "<time.h>"
+        long: tv_sec
+probe:
+    return: int
+    run:
+        c.timespec: spec sys\c\zero(c.timespec)
+        size_t: width sizeof(c.timespec)
+        size_t: bound sys\alignof(c.timespec)
+        size_t: value sys\c\zero(c.timespec)
+        return: 0
+declaration c.timespec: -> variable local 1 1 0
+name sys -> system
+name c.timespec -> type 0 0
+declaration size_t: -> variable local 1 1 1
+call sizeof: -> system
+name c.timespec -> type 0 0
+declaration size_t: -> variable local 1 1 2
+name sys -> system
+name c.timespec -> type 0 0
+declaration size_t: -> variable local 1 1 3
+name sys -> system
+name c.timespec -> type 0 0
+== sys_first_argument_is_a_type 185 188 0
+Rec:
+    int: m 1
+probe:
+    return: int
+    run:
+        sys\alignof(int)
+        sys\alignof(@)
+        sys\alignof(Rec)
+        sys\c\zero(Rec)
+        sizeof(Rec)
+        return: 0
+name sys -> system
+name int -> type
+name sys -> system
+name @ -> type
+name sys -> system
+name Rec -> type 0
+name sys -> system
+name Rec -> type 0
+call sizeof: -> system
+name Rec -> type 0
+== sys_callback_second_argument_is_a_value 91 120 0
+probe:
+    int: v 1
+    return: int
+    run:
+        sys\c\callback(v v)
+        return: 0
+declaration int: v 1 -> variable input 0 0
+name sys -> system
+name v -> variable input 0 0
+name v -> variable input 0 0
+== sys_unknown_step 70 17 0
+probe:
+    return: int
+    run:
+        sys\typo(1)
+        return: 0
+refused B2 0 1 2
+== sys_unknown_member 110 17 0
+sys:
+    @lmx: operand
+    return: @lmx
+probe:
+    return: int
+    run:
+        sys\typo(1)
+        return: 0
+refused B2 1 1 2
+== sys_unknown_second_step 72 17 0
+probe:
+    return: int
+    run:
+        sys\c\typo(1)
+        return: 0
+refused B2 0 1 4
+== signature_path_place 185 147 0
+probe:
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    API:
+        @probe\Add: add
+    @API: api
+    return: int
+    run:
+        api\add(1 2)
+alias Add -> type 0 1
+declaration @API: -> variable input 0 7
+name api -> variable input 0 7
+call add: -> variable field 0 6 2 formals a b returns

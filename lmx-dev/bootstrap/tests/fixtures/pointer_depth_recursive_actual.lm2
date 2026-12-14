@@ -1,0 +1,22 @@
+probe:
+    Node:
+        left :@Node 0
+        right :@Node 0
+    tree:
+        item:
+            item :@Node
+            return: int
+            count:
+                here :@Node item
+                total :int 1
+                if: here\left != 0
+                    total := total + count(@(here\left))
+                return: total
+    ---
+    n1 :@Node copy(@Node)
+    n2 :@Node copy(@Node)
+    Seen:
+        total :int 0
+    run:
+        n1\left := n2
+        Seen\total := tree\item\count(n1)

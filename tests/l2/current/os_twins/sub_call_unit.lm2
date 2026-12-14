@@ -5,7 +5,7 @@
 OsTwin:
     return: int
     State:
-        int: hits 0
+        hits :int 0
     Tick:
         run:
             State\hits := State\hits + 1

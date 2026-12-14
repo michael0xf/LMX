@@ -1,0 +1,6 @@
+Original:
+    x :int 5
+    y :int 8
+
+Copied:
+    copy(@(Original\int))

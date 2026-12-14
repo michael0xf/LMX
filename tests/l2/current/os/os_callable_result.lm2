@@ -5,11 +5,11 @@
 # Merge clones the method and its DATA through one map; no CODE-local capture is used.
 OsCase:
     return: int
-    UnaryInt :: (int: x; return: int)
+    UnaryInt :: (x :int; return: int)
     AdderProduct:
-        int: offset 0
+        offset :int 0
         Apply:
-            int: x
+            x :int
             return: int
             run:
                 return: offset + x
@@ -19,11 +19,11 @@ OsCase:
     os:
         win:
             Make:
-                int: n
+                n :int
                 return: @UnaryInt
                 run:
-                    @: product (merge(@AdderProduct, ()))
-                    @: owner parent(@product\Apply)
+                    product :@ (merge(@AdderProduct, ()))
+                    owner :@ parent(@(product\Apply))
                     owner\offset := n
                     return: @product\Apply\run
                 end: run
@@ -31,11 +31,11 @@ OsCase:
         end: win
         default:
             Make:
-                int: n
+                n :int
                 return: @UnaryInt
                 run:
-                    @: product (merge(@AdderProduct, ()))
-                    @: owner parent(@product\Apply)
+                    product :@ (merge(@AdderProduct, ()))
+                    owner :@ parent(@(product\Apply))
                     owner\offset := n
                     return: @product\Apply\run
                 end: run
@@ -43,8 +43,8 @@ OsCase:
         end: default
     end: os
     run:
-        @UnaryInt: add5 Make\run(5)
-        @UnaryInt: add9 Make\run(9)
+        add5 :@UnaryInt Make\run(5)
+        add9 :@UnaryInt Make\run(9)
         if: add5(2) != 7
             return: 81
         if: add9(2) != 11

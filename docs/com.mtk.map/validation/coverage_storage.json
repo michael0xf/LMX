@@ -58,7 +58,7 @@
         {
           "declaration": "MapVector\\contains",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 659
+          "line": 616
         }
       ]
     },
@@ -80,12 +80,12 @@
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -107,12 +107,12 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\ensureSlot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 650
+          "line": 607
         }
       ]
     },
@@ -133,7 +133,7 @@
         {
           "declaration": "MapVector\\copy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 661
+          "line": 618
         }
       ]
     },
@@ -154,7 +154,7 @@
         {
           "declaration": "MapVector\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 662
+          "line": 619
         }
       ]
     },
@@ -177,17 +177,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -210,17 +210,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -242,12 +242,12 @@
         {
           "declaration": "MapVector\\copyTo",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 645
+          "line": 602
         },
         {
           "declaration": "MapVector\\range",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 660
+          "line": 617
         }
       ]
     },
@@ -269,12 +269,12 @@
         {
           "declaration": "MapVector\\copyTo",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 645
+          "line": 602
         },
         {
           "declaration": "MapVector\\range",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 660
+          "line": 617
         }
       ]
     },
@@ -296,12 +296,12 @@
         {
           "declaration": "MapVector\\copyTo",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 645
+          "line": 602
         },
         {
           "declaration": "MapVector\\range",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 660
+          "line": 617
         }
       ]
     },
@@ -322,7 +322,7 @@
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -343,7 +343,7 @@
         {
           "declaration": "MapVector\\insertArray",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 665
+          "line": 622
         }
       ]
     },
@@ -364,7 +364,7 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         }
       ]
     },
@@ -385,7 +385,7 @@
         {
           "declaration": "MapVector\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 670
+          "line": 627
         }
       ]
     },
@@ -406,7 +406,7 @@
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         }
       ]
     },
@@ -427,7 +427,7 @@
         {
           "declaration": "MapIterator\\hasNext",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 704
+          "line": 661
         }
       ]
     },
@@ -448,7 +448,7 @@
         {
           "declaration": "MapIterator\\next",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 705
+          "line": 662
         }
       ]
     },
@@ -469,7 +469,7 @@
         {
           "declaration": "MapIterator\\reset",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 706
+          "line": 663
         }
       ]
     },
@@ -492,17 +492,17 @@
         {
           "declaration": "MapIterator\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 703
+          "line": 660
         },
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -525,17 +525,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -558,17 +558,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -591,17 +591,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -624,17 +624,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -657,17 +657,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -688,7 +688,7 @@
         {
           "declaration": "MapVector\\size",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 652
+          "line": 609
         }
       ]
     },
@@ -709,7 +709,7 @@
         {
           "declaration": "MapVector\\optional",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 649
+          "line": 606
         }
       ]
     },
@@ -730,7 +730,7 @@
         {
           "declaration": "MapVector\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 669
+          "line": 626
         }
       ]
     },
@@ -751,7 +751,7 @@
         {
           "declaration": "MapVector\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 662
+          "line": 619
         }
       ]
     },
@@ -772,7 +772,7 @@
         {
           "declaration": "MapVector\\capacity",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 648
+          "line": 605
         }
       ]
     },
@@ -793,7 +793,7 @@
         {
           "declaration": "MapVector\\addElement",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 643
+          "line": 600
         }
       ]
     },
@@ -814,7 +814,7 @@
         {
           "declaration": "MapVector\\move",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 666
+          "line": 623
         }
       ]
     },
@@ -835,7 +835,7 @@
         {
           "declaration": "MapVector\\size",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 652
+          "line": 609
         }
       ]
     },
@@ -858,17 +858,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -889,7 +889,7 @@
         {
           "declaration": "MapVector\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 655
+          "line": 612
         }
       ]
     },
@@ -910,7 +910,7 @@
         {
           "declaration": "MapVector\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 657
+          "line": 614
         }
       ]
     },
@@ -931,7 +931,7 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         }
       ]
     },
@@ -952,7 +952,7 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         }
       ]
     },
@@ -975,17 +975,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -1008,17 +1008,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -1040,12 +1040,12 @@
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -1067,12 +1067,12 @@
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -1094,12 +1094,12 @@
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -1120,7 +1120,7 @@
         {
           "declaration": "MapVector\\removeValue",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 671
+          "line": 628
         }
       ]
     },
@@ -1141,7 +1141,7 @@
         {
           "declaration": "MapVector\\pop",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 668
+          "line": 625
         }
       ]
     },
@@ -1162,7 +1162,7 @@
         {
           "declaration": "MapVector\\setExtended",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 644
+          "line": 601
         }
       ]
     },
@@ -1183,7 +1183,7 @@
         {
           "declaration": "MapVector\\copy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 661
+          "line": 618
         }
       ]
     },
@@ -1204,7 +1204,7 @@
         {
           "declaration": "MapVector\\offset",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 642
+          "line": 599
         }
       ]
     },
@@ -1226,12 +1226,12 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\setLength",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 840
+          "line": 805
         }
       ]
     },
@@ -1252,7 +1252,7 @@
         {
           "declaration": "MapNodeModel\\capacity",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 45
+          "line": 53
         }
       ]
     },
@@ -1273,7 +1273,7 @@
         {
           "declaration": "MapTree\\setLength",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 840
+          "line": 805
         }
       ]
     },
@@ -1294,7 +1294,7 @@
         {
           "declaration": "MapTree\\ensureSlot",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 834
+          "line": 799
         }
       ]
     },
@@ -1316,12 +1316,12 @@
         {
           "declaration": "MapStorage\\moveAnchor",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 867
+          "line": 832
         },
         {
           "declaration": "MapStorage\\insertChild",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 864
+          "line": 829
         }
       ]
     },
@@ -1343,12 +1343,12 @@
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -1370,12 +1370,12 @@
         {
           "declaration": "MapVector\\compact",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 646
+          "line": 603
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         }
       ]
     },
@@ -1397,12 +1397,12 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBranch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 838
+          "line": 803
         }
       ]
     },
@@ -1424,12 +1424,12 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBranch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 838
+          "line": 803
         }
       ]
     },
@@ -1451,12 +1451,12 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBranch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 838
+          "line": 803
         }
       ]
     },
@@ -1478,12 +1478,12 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBranch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 838
+          "line": 803
         }
       ]
     },
@@ -1504,7 +1504,7 @@
         {
           "declaration": "MapStorage\\unlinkNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 865
+          "line": 830
         }
       ]
     },
@@ -1525,7 +1525,7 @@
         {
           "declaration": "MapNodeModel\\capacity",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 45
+          "line": 53
         }
       ]
     },
@@ -1546,7 +1546,7 @@
         {
           "declaration": "MapStorage\\ensureParent",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 863
+          "line": 828
         }
       ]
     },
@@ -1569,17 +1569,17 @@
         {
           "declaration": "MapVector\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 657
+          "line": 614
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         },
         {
           "declaration": "MapStorage\\unlinkNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 865
+          "line": 830
         }
       ]
     },
@@ -1602,17 +1602,17 @@
         {
           "declaration": "MapVector\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 657
+          "line": 614
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         },
         {
           "declaration": "MapStorage\\unlinkNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 865
+          "line": 830
         }
       ]
     },
@@ -1634,12 +1634,12 @@
         {
           "declaration": "MapVector\\set",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 654
+          "line": 611
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         }
       ]
     },
@@ -1661,12 +1661,12 @@
         {
           "declaration": "MapVector\\move",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 666
+          "line": 623
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         }
       ]
     },
@@ -1689,17 +1689,17 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         },
         {
           "declaration": "MapStorage\\unlinkNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 865
+          "line": 830
         }
       ]
     },
@@ -1721,12 +1721,12 @@
         {
           "declaration": "MapTree\\erase",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 851
+          "line": 816
         },
         {
           "declaration": "MapStorage\\unlinkNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 865
+          "line": 830
         }
       ]
     },
@@ -1748,12 +1748,12 @@
         {
           "declaration": "MapTree\\erase",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 851
+          "line": 816
         },
         {
           "declaration": "MapStorage\\unlinkNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 865
+          "line": 830
         }
       ]
     },
@@ -1775,12 +1775,12 @@
         {
           "declaration": "MapVector\\pop",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 668
+          "line": 625
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         }
       ]
     },
@@ -1801,7 +1801,7 @@
         {
           "declaration": "MapDocumentModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 34
+          "line": 42
         }
       ]
     },
@@ -1822,7 +1822,7 @@
         {
           "declaration": "MapNodeModel\\document",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 47
+          "line": 55
         }
       ]
     },
@@ -1843,7 +1843,7 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         }
       ]
     },
@@ -1865,12 +1865,12 @@
         {
           "declaration": "MapTree\\newBranch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 838
+          "line": 803
         },
         {
           "declaration": "MapStorage\\ensureParent",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 863
+          "line": 828
         }
       ]
     },
@@ -1891,7 +1891,7 @@
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         }
       ]
     },
@@ -1912,7 +1912,7 @@
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         }
       ]
     },
@@ -1934,12 +1934,12 @@
         {
           "declaration": "MapVector\\optional",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 649
+          "line": 606
         },
         {
           "declaration": "MapTree\\newBranch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 838
+          "line": 803
         }
       ]
     },
@@ -1960,7 +1960,7 @@
         {
           "declaration": "MapStorage\\insertChild",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 864
+          "line": 829
         }
       ]
     },
@@ -1981,7 +1981,7 @@
         {
           "declaration": "MapStorage\\insertChild",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 864
+          "line": 829
         }
       ]
     },
@@ -2003,12 +2003,12 @@
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         }
       ]
     },
@@ -2030,12 +2030,12 @@
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapTree\\setLength",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 840
+          "line": 805
         }
       ]
     },
@@ -2056,7 +2056,7 @@
         {
           "declaration": "MapTree\\ensureSlot",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 834
+          "line": 799
         }
       ]
     },
@@ -2077,7 +2077,7 @@
         {
           "declaration": "MapStorage\\unlinkNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 865
+          "line": 830
         }
       ]
     },
@@ -2098,7 +2098,7 @@
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         }
       ]
     },
@@ -2119,7 +2119,7 @@
         {
           "declaration": "MapNodeModel\\index",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 46
+          "line": 54
         }
       ]
     },
@@ -2140,7 +2140,7 @@
         {
           "declaration": "MapNodeModel\\parent",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 48
+          "line": 56
         }
       ]
     },
@@ -2161,7 +2161,7 @@
         {
           "declaration": "MapTree\\level",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 841
+          "line": 806
         }
       ]
     },
@@ -2182,7 +2182,7 @@
         {
           "declaration": "MapTree\\packedAddress",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 843
+          "line": 808
         }
       ]
     },
@@ -2203,7 +2203,7 @@
         {
           "declaration": "MapTree\\path",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 842
+          "line": 807
         }
       ]
     },
@@ -2224,7 +2224,7 @@
         {
           "declaration": "MapTree\\path",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 842
+          "line": 807
         }
       ]
     },
@@ -2247,17 +2247,17 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         },
         {
           "declaration": "MapBunchModel",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 80
+          "line": 88
         }
       ]
     },
@@ -2278,7 +2278,7 @@
         {
           "declaration": "MapDocumentModel\\first",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 22
+          "line": 30
         }
       ]
     },
@@ -2299,7 +2299,7 @@
         {
           "declaration": "MapDocumentModel\\last",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 23
+          "line": 31
         }
       ]
     },
@@ -2320,7 +2320,7 @@
         {
           "declaration": "MapTree\\sameBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 854
+          "line": 819
         }
       ]
     },
@@ -2341,7 +2341,7 @@
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -2362,7 +2362,7 @@
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -2383,7 +2383,7 @@
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         }
       ]
     },
@@ -2404,7 +2404,7 @@
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         }
       ]
     },
@@ -2425,7 +2425,7 @@
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -2446,7 +2446,7 @@
         {
           "declaration": "MapBytes\\copyFrom",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 985
+          "line": 938
         }
       ]
     },
@@ -2467,7 +2467,7 @@
         {
           "declaration": "MapBytes\\set",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 975
+          "line": 928
         }
       ]
     },
@@ -2488,7 +2488,7 @@
         {
           "declaration": "MapBytes\\find",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 992
+          "line": 945
         }
       ]
     },
@@ -2509,7 +2509,7 @@
         {
           "declaration": "MapBytes\\find",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 992
+          "line": 945
         }
       ]
     },
@@ -2531,12 +2531,12 @@
         {
           "declaration": "MapBytes\\retarget",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 980
+          "line": 933
         },
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         }
       ]
     },
@@ -2557,7 +2557,7 @@
         {
           "declaration": "MapBytes\\shift",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 983
+          "line": 936
         }
       ]
     },
@@ -2578,7 +2578,7 @@
         {
           "declaration": "MapBytes\\setOffset",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 982
+          "line": 935
         }
       ]
     },
@@ -2599,7 +2599,7 @@
         {
           "declaration": "MapBytes\\clone",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 977
+          "line": 930
         }
       ]
     },
@@ -2620,7 +2620,7 @@
         {
           "declaration": "MapBytes\\clear",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 979
+          "line": 932
         }
       ]
     },
@@ -2642,12 +2642,12 @@
         {
           "declaration": "MapBytes\\retarget",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 980
+          "line": 933
         },
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         }
       ]
     },
@@ -2668,7 +2668,7 @@
         {
           "declaration": "MapBytesModel\\utf16",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 136
+          "line": 144
         }
       ]
     },
@@ -2690,12 +2690,12 @@
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         },
         {
           "declaration": "MapBytes\\toText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1012
+          "line": 965
         }
       ]
     },
@@ -2717,12 +2717,12 @@
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         },
         {
           "declaration": "MapBytes\\toText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1012
+          "line": 965
         }
       ]
     },
@@ -2743,7 +2743,7 @@
         {
           "declaration": "MapBytes\\appendLegacyUnit",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1010
+          "line": 963
         }
       ]
     },
@@ -2764,7 +2764,7 @@
         {
           "declaration": "MapBytes\\append",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 984
+          "line": 937
         }
       ]
     },
@@ -2785,7 +2785,7 @@
         {
           "declaration": "MapBytes\\getSigned",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 974
+          "line": 927
         }
       ]
     },
@@ -2808,17 +2808,17 @@
         {
           "declaration": "MapBytes\\equal",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 988
+          "line": 941
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -2840,12 +2840,12 @@
         {
           "declaration": "MapBytes\\get",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 973
+          "line": 926
         },
         {
           "declaration": "MapBytes\\append",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 984
+          "line": 937
         }
       ]
     },
@@ -2868,17 +2868,17 @@
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         },
         {
           "declaration": "MapBytes\\allocate",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 971
+          "line": 924
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -2901,17 +2901,17 @@
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         },
         {
           "declaration": "MapBytes\\allocate",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 971
+          "line": 924
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -2932,7 +2932,7 @@
         {
           "declaration": "MapBytes\\setLength",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 981
+          "line": 934
         }
       ]
     },
@@ -2953,7 +2953,7 @@
         {
           "declaration": "MapBytesModel\\count",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 135
+          "line": 143
         }
       ]
     },
@@ -2974,7 +2974,7 @@
         {
           "declaration": "MapBytesModel\\begin",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 134
+          "line": 142
         }
       ]
     },
@@ -2995,7 +2995,7 @@
         {
           "declaration": "MapBytes\\hash",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1006
+          "line": 959
         }
       ]
     },
@@ -3039,17 +3039,17 @@
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         },
         {
           "declaration": "MapBytes\\escapeHtml",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1013
+          "line": 966
         },
         {
           "declaration": "MapBytes\\toText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1012
+          "line": 965
         }
       ]
     },
@@ -3070,7 +3070,7 @@
         {
           "declaration": "MapBytes\\indexIn",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 966
+          "line": 919
         }
       ]
     },
@@ -3091,7 +3091,7 @@
         {
           "declaration": "MapBytes\\parseInt",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1003
+          "line": 956
         }
       ]
     },
@@ -3112,7 +3112,7 @@
         {
           "declaration": "MapBytes\\parseInt",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1003
+          "line": 956
         }
       ]
     },
@@ -3133,7 +3133,7 @@
         {
           "declaration": "MapBytes\\get",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 973
+          "line": 926
         }
       ]
     },
@@ -3154,7 +3154,7 @@
         {
           "declaration": "MapBytes\\setLength",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 981
+          "line": 934
         }
       ]
     },
@@ -3175,7 +3175,7 @@
         {
           "declaration": "MapBytes\\setOffset",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 982
+          "line": 935
         }
       ]
     },
@@ -3196,7 +3196,7 @@
         {
           "declaration": "MapBytes\\clear",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 979
+          "line": 932
         }
       ]
     },
@@ -3219,17 +3219,17 @@
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         },
         {
           "declaration": "MapBytes\\allocate",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 971
+          "line": 924
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -3252,17 +3252,17 @@
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         },
         {
           "declaration": "MapBytes\\allocate",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 971
+          "line": 924
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -3285,17 +3285,17 @@
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         },
         {
           "declaration": "MapBytes\\allocate",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 971
+          "line": 924
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -3316,7 +3316,7 @@
         {
           "declaration": "MapBytes\\parseLittleEndian",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1005
+          "line": 958
         }
       ]
     },
@@ -3338,12 +3338,12 @@
         {
           "declaration": "MapBytes\\retarget",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 980
+          "line": 933
         },
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         }
       ]
     },
@@ -3366,17 +3366,17 @@
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         },
         {
           "declaration": "MapBytes\\allocate",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 971
+          "line": 924
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -3398,12 +3398,12 @@
         {
           "declaration": "MapBytes\\retarget",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 980
+          "line": 933
         },
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         }
       ]
     },
@@ -3425,12 +3425,12 @@
         {
           "declaration": "MapVector\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 653
+          "line": 610
         },
         {
           "declaration": "MapBytesModel\\units",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 133
+          "line": 141
         }
       ]
     },
@@ -3451,7 +3451,7 @@
         {
           "declaration": "MapBytes\\set",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 975
+          "line": 928
         }
       ]
     },
@@ -3473,12 +3473,12 @@
         {
           "declaration": "MapBytes\\get",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 973
+          "line": 926
         },
         {
           "declaration": "MapBytes\\set",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 975
+          "line": 928
         }
       ]
     },
@@ -3499,7 +3499,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -3520,7 +3520,7 @@
         {
           "declaration": "MapBytes\\find",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 992
+          "line": 945
         }
       ]
     },
@@ -3541,7 +3541,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -3562,7 +3562,7 @@
         {
           "declaration": "MapBytes\\find",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 992
+          "line": 945
         }
       ]
     },
@@ -3583,7 +3583,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -3604,7 +3604,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -3625,7 +3625,7 @@
         {
           "declaration": "MapBytes\\findClass",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 993
+          "line": 946
         }
       ]
     },
@@ -3646,7 +3646,7 @@
         {
           "declaration": "MapBytes\\findClass",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 993
+          "line": 946
         }
       ]
     },
@@ -3667,7 +3667,7 @@
         {
           "declaration": "MapBytes\\allInSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 994
+          "line": 947
         }
       ]
     },
@@ -3688,7 +3688,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -3709,7 +3709,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -3731,12 +3731,12 @@
         {
           "declaration": "MapBytes\\equal",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 988
+          "line": 941
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -3758,12 +3758,12 @@
         {
           "declaration": "MapBytes\\equal",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 988
+          "line": 941
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -3785,12 +3785,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -3812,12 +3812,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -3839,12 +3839,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -3866,12 +3866,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -3893,12 +3893,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -3919,7 +3919,7 @@
         {
           "declaration": "MapBytes\\wordMatches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 989
+          "line": 942
         }
       ]
     },
@@ -3941,12 +3941,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -3967,7 +3967,7 @@
         {
           "declaration": "MapBytes\\foldAscii",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 986
+          "line": 939
         }
       ]
     },
@@ -3988,7 +3988,7 @@
         {
           "declaration": "MapBytesFindClass\\findClass",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 379
+          "line": 356
         }
       ]
     },
@@ -4009,7 +4009,7 @@
         {
           "declaration": "MapBytes\\collapse",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 995
+          "line": 948
         }
       ]
     },
@@ -4030,7 +4030,7 @@
         {
           "declaration": "MapBytes\\replaceAll",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 997
+          "line": 950
         }
       ]
     },
@@ -4053,17 +4053,17 @@
         {
           "declaration": "MapBytes\\equal",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 988
+          "line": 941
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -4084,7 +4084,7 @@
         {
           "declaration": "MapBytes\\replaceEntities",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1014
+          "line": 967
         }
       ]
     },
@@ -4106,12 +4106,12 @@
         {
           "declaration": "MapBytes\\findSequence",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 990
+          "line": 943
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -4133,12 +4133,12 @@
         {
           "declaration": "MapBytes\\findSequence",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 990
+          "line": 943
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -4160,12 +4160,12 @@
         {
           "declaration": "MapBytes\\findSequence",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 990
+          "line": 943
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -4186,7 +4186,7 @@
         {
           "declaration": "MapBytes\\findClass",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 993
+          "line": 946
         }
       ]
     },
@@ -4208,12 +4208,12 @@
         {
           "declaration": "MapBytes\\divide",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1000
+          "line": 953
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -4234,7 +4234,7 @@
         {
           "declaration": "MapBytes\\divideAt",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 967
+          "line": 920
         }
       ]
     },
@@ -4255,7 +4255,7 @@
         {
           "declaration": "MapBytes\\trim",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 998
+          "line": 951
         }
       ]
     },
@@ -4276,7 +4276,7 @@
         {
           "declaration": "MapBytes\\trim",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 998
+          "line": 951
         }
       ]
     },
@@ -4297,7 +4297,7 @@
         {
           "declaration": "MapBytes\\removeFirstLine",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1001
+          "line": 954
         }
       ]
     },
@@ -4318,7 +4318,7 @@
         {
           "declaration": "MapBytes\\takeWord",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 968
+          "line": 921
         }
       ]
     },
@@ -4339,7 +4339,7 @@
         {
           "declaration": "MapBytes\\takeWord",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 968
+          "line": 921
         }
       ]
     },
@@ -4360,7 +4360,7 @@
         {
           "declaration": "MapBytes\\takeWord",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 968
+          "line": 921
         }
       ]
     },
@@ -4381,7 +4381,7 @@
         {
           "declaration": "MapBytes\\htmlFind",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 969
+          "line": 922
         }
       ]
     },
@@ -4403,12 +4403,12 @@
         {
           "declaration": "MapLiveEntryModel\\value",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 155
+          "line": 163
         },
         {
           "declaration": "MapCellModel\\value",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 58
+          "line": 66
         }
       ]
     },
@@ -4429,7 +4429,7 @@
         {
           "declaration": "MapCursor\\position",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 551
+          "line": 516
         }
       ]
     },
@@ -4450,7 +4450,7 @@
         {
           "declaration": "MapCursor\\path",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 553
+          "line": 518
         }
       ]
     },
@@ -4472,12 +4472,12 @@
         {
           "declaration": "MapCursor\\create",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 549
+          "line": 514
         },
         {
           "declaration": "MapCursor\\cloneAt",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 547
+          "line": 512
         }
       ]
     },
@@ -4499,12 +4499,12 @@
         {
           "declaration": "MapCursor\\create",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 549
+          "line": 514
         },
         {
           "declaration": "MapCursor\\cloneAt",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 547
+          "line": 512
         }
       ]
     },
@@ -4526,12 +4526,12 @@
         {
           "declaration": "MapCursor\\create",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 549
+          "line": 514
         },
         {
           "declaration": "MapCursor\\cloneAt",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 547
+          "line": 512
         }
       ]
     },
@@ -4553,12 +4553,12 @@
         {
           "declaration": "MapCursor\\create",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 549
+          "line": 514
         },
         {
           "declaration": "MapCursor\\cloneAt",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 547
+          "line": 512
         }
       ]
     },
@@ -4579,7 +4579,7 @@
         {
           "declaration": "MapStorage\\moveAnchor",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 867
+          "line": 832
         }
       ]
     },
@@ -4600,7 +4600,7 @@
         {
           "declaration": "MapCursor\\release",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 555
+          "line": 520
         }
       ]
     },
@@ -4621,7 +4621,7 @@
         {
           "declaration": "MapCursor\\release",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 555
+          "line": 520
         }
       ]
     },
@@ -4642,7 +4642,7 @@
         {
           "declaration": "MapStorage\\moveAnchor",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 867
+          "line": 832
         }
       ]
     },
@@ -4663,7 +4663,7 @@
         {
           "declaration": "MapCursorModel\\slot",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 67
+          "line": 75
         }
       ]
     },
@@ -4684,7 +4684,7 @@
         {
           "declaration": "MapCursorModel\\leaf",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 66
+          "line": 74
         }
       ]
     },
@@ -4705,7 +4705,7 @@
         {
           "declaration": "MapCursor\\inside",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 562
+          "line": 527
         }
       ]
     },
@@ -4726,7 +4726,7 @@
         {
           "declaration": "MapCursor\\address",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 552
+          "line": 517
         }
       ]
     },
@@ -4747,7 +4747,7 @@
         {
           "declaration": "MapCursor\\path",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 553
+          "line": 518
         }
       ]
     },
@@ -4771,22 +4771,22 @@
         {
           "declaration": "MapCursor\\cloneAt",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 547
+          "line": 512
         },
         {
           "declaration": "MapCursor\\next",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 559
+          "line": 524
         },
         {
           "declaration": "MapCursor\\position",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 551
+          "line": 516
         },
         {
           "declaration": "MapCursor\\release",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 555
+          "line": 520
         }
       ]
     },
@@ -4810,22 +4810,22 @@
         {
           "declaration": "MapCursor\\cloneAt",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 547
+          "line": 512
         },
         {
           "declaration": "MapCursor\\prev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 560
+          "line": 525
         },
         {
           "declaration": "MapCursor\\position",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 551
+          "line": 516
         },
         {
           "declaration": "MapCursor\\release",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 555
+          "line": 520
         }
       ]
     },
@@ -4846,7 +4846,7 @@
         {
           "declaration": "MapCursor\\read",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 557
+          "line": 522
         }
       ]
     },
@@ -4867,7 +4867,7 @@
         {
           "declaration": "MapCursor\\previousValue",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 558
+          "line": 523
         }
       ]
     },
@@ -4891,22 +4891,22 @@
         {
           "declaration": "MapCursor\\cloneAt",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 547
+          "line": 512
         },
         {
           "declaration": "MapCursor\\next",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 559
+          "line": 524
         },
         {
           "declaration": "MapCursorModel\\leaf",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 66
+          "line": 74
         },
         {
           "declaration": "MapCursor\\release",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 555
+          "line": 520
         }
       ]
     },
@@ -4930,22 +4930,22 @@
         {
           "declaration": "MapCursor\\cloneAt",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 547
+          "line": 512
         },
         {
           "declaration": "MapCursor\\prev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 560
+          "line": 525
         },
         {
           "declaration": "MapCursorModel\\leaf",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 66
+          "line": 74
         },
         {
           "declaration": "MapCursor\\release",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 555
+          "line": 520
         }
       ]
     },
@@ -4967,12 +4967,12 @@
         {
           "declaration": "MapCursor\\valuesUntil",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 563
+          "line": 528
         },
         {
           "declaration": "MapBytes\\toText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1012
+          "line": 965
         }
       ]
     },
@@ -4994,12 +4994,12 @@
         {
           "declaration": "MapCursor\\compare",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 561
+          "line": 526
         },
         {
           "declaration": "MapCursor\\position",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 551
+          "line": 516
         }
       ]
     },
@@ -5021,12 +5021,12 @@
         {
           "declaration": "MapCursor\\compare",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 561
+          "line": 526
         },
         {
           "declaration": "MapCursor\\position",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 551
+          "line": 516
         }
       ]
     },
@@ -5048,12 +5048,12 @@
         {
           "declaration": "MapCursor\\compare",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 561
+          "line": 526
         },
         {
           "declaration": "MapCursor\\position",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 551
+          "line": 516
         }
       ]
     },
@@ -5074,7 +5074,7 @@
         {
           "declaration": "MapCursor\\next",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 559
+          "line": 524
         }
       ]
     },
@@ -5097,17 +5097,17 @@
         {
           "declaration": "MapStorage\\moveAnchor",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 867
+          "line": 832
         },
         {
           "declaration": "MapCursor\\next",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 559
+          "line": 524
         },
         {
           "declaration": "MapCursor\\prev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 560
+          "line": 525
         }
       ]
     },
@@ -5128,7 +5128,7 @@
         {
           "declaration": "MapCursor\\prev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 560
+          "line": 525
         }
       ]
     },
@@ -5151,17 +5151,17 @@
         {
           "declaration": "MapStorage\\moveAnchor",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 867
+          "line": 832
         },
         {
           "declaration": "MapCursor\\next",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 559
+          "line": 524
         },
         {
           "declaration": "MapCursor\\prev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 560
+          "line": 525
         }
       ]
     },
@@ -5182,7 +5182,7 @@
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         }
       ]
     },
@@ -5203,7 +5203,7 @@
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         }
       ]
     },
@@ -5224,7 +5224,7 @@
         {
           "declaration": "MapCursorModel",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 63
+          "line": 71
         }
       ]
     },
@@ -5246,12 +5246,12 @@
         {
           "declaration": "MapCursor\\read",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 557
+          "line": 522
         },
         {
           "declaration": "MapCursor\\next",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 559
+          "line": 524
         }
       ]
     },
@@ -5273,12 +5273,12 @@
         {
           "declaration": "MapCursor\\read",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 557
+          "line": 522
         },
         {
           "declaration": "MapCursor\\next",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 559
+          "line": 524
         }
       ]
     },
@@ -5299,7 +5299,7 @@
         {
           "declaration": "MapCursorModel\\released",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 69
+          "line": 77
         }
       ]
     },
@@ -5321,12 +5321,12 @@
         {
           "declaration": "MapCursor\\move",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 554
+          "line": 519
         },
         {
           "declaration": "MapCursor\\rehome",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 546
+          "line": 511
         }
       ]
     },
@@ -5348,12 +5348,12 @@
         {
           "declaration": "MapCursor\\move",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 554
+          "line": 519
         },
         {
           "declaration": "MapCursor\\rehome",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 546
+          "line": 511
         }
       ]
     },
@@ -5374,7 +5374,7 @@
         {
           "declaration": "MapStorage\\moveAnchor",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 867
+          "line": 832
         }
       ]
     },
@@ -5397,17 +5397,17 @@
         {
           "declaration": "MapStorage\\moveAnchor",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 867
+          "line": 832
         },
         {
           "declaration": "MapCursor\\next",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 559
+          "line": 524
         },
         {
           "declaration": "MapCursor\\prev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 560
+          "line": 525
         }
       ]
     },
@@ -5428,7 +5428,7 @@
         {
           "declaration": "MapCursorModel\\document",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 65
+          "line": 73
         }
       ]
     },
@@ -5449,7 +5449,7 @@
         {
           "declaration": "MapCursor\\addPrev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 564
+          "line": 529
         }
       ]
     },
@@ -5470,7 +5470,7 @@
         {
           "declaration": "MapCursor\\addNext",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 565
+          "line": 530
         }
       ]
     },
@@ -5491,7 +5491,7 @@
         {
           "declaration": "MapCursor\\removeNext",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 566
+          "line": 531
         }
       ]
     },
@@ -5512,7 +5512,7 @@
         {
           "declaration": "MapCursor\\removePrev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 567
+          "line": 532
         }
       ]
     },
@@ -5533,7 +5533,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -5554,7 +5554,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -5575,7 +5575,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -5596,7 +5596,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -5618,12 +5618,12 @@
         {
           "declaration": "MapVector\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 653
+          "line": 610
         },
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -5644,7 +5644,7 @@
         {
           "declaration": "MapTable\\pop",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 685
+          "line": 642
         }
       ]
     },
@@ -5665,7 +5665,7 @@
         {
           "declaration": "MapTable\\pop",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 685
+          "line": 642
         }
       ]
     },
@@ -5687,12 +5687,12 @@
         {
           "declaration": "MapVector\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 653
+          "line": 610
         },
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -5713,7 +5713,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -5734,7 +5734,7 @@
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -5755,7 +5755,7 @@
         {
           "declaration": "MapTable\\index",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 688
+          "line": 645
         }
       ]
     },
@@ -5776,7 +5776,7 @@
         {
           "declaration": "MapTable\\index",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 688
+          "line": 645
         }
       ]
     },
@@ -5798,12 +5798,12 @@
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -5824,7 +5824,7 @@
         {
           "declaration": "MapTable\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 689
+          "line": 646
         }
       ]
     },
@@ -5845,7 +5845,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -5866,7 +5866,7 @@
         {
           "declaration": "MapTable\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 690
+          "line": 647
         }
       ]
     },
@@ -5887,7 +5887,7 @@
         {
           "declaration": "MapTable\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 691
+          "line": 648
         }
       ]
     },
@@ -5908,7 +5908,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -5929,7 +5929,7 @@
         {
           "declaration": "MapIndex\\check",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 944
+          "line": 901
         }
       ]
     },
@@ -5952,17 +5952,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -5985,17 +5985,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -6018,17 +6018,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -6051,17 +6051,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -6084,17 +6084,17 @@
         {
           "declaration": "MapBytes\\hash",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1006
+          "line": 959
         },
         {
           "declaration": "MapNumber\\hash",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 929
+          "line": 886
         },
         {
           "declaration": "MapIndexPut\\code",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 847
+          "line": 804
         }
       ]
     },
@@ -6115,7 +6115,7 @@
         {
           "declaration": "MapIndex\\getLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 939
+          "line": 896
         }
       ]
     },
@@ -6136,7 +6136,7 @@
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         }
       ]
     },
@@ -6161,27 +6161,27 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         },
         {
           "declaration": "MapVector\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 653
+          "line": 610
         }
       ]
     },
@@ -6202,7 +6202,7 @@
         {
           "declaration": "MapIndex\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 941
+          "line": 898
         }
       ]
     },
@@ -6223,7 +6223,7 @@
         {
           "declaration": "MapOrdered\\lowerBound",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 675
+          "line": 632
         }
       ]
     },
@@ -6247,22 +6247,22 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -6286,22 +6286,22 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -6322,7 +6322,7 @@
         {
           "declaration": "MapOrdered\\lowerBound",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 675
+          "line": 632
         }
       ]
     },
@@ -6343,7 +6343,7 @@
         {
           "declaration": "MapOrdered\\upperBound",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 676
+          "line": 633
         }
       ]
     },
@@ -6364,7 +6364,7 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         }
       ]
     },
@@ -6385,7 +6385,7 @@
         {
           "declaration": "MapIndex\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 938
+          "line": 895
         }
       ]
     },
@@ -6406,7 +6406,7 @@
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         }
       ]
     },
@@ -6427,7 +6427,7 @@
         {
           "declaration": "MapIndex\\getLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 939
+          "line": 896
         }
       ]
     },
@@ -6448,7 +6448,7 @@
         {
           "declaration": "MapIndex\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 941
+          "line": 898
         }
       ]
     },
@@ -6472,22 +6472,22 @@
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 657
+          "line": 614
         },
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         },
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -6508,7 +6508,7 @@
         {
           "declaration": "MapIndex\\rekey",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 943
+          "line": 900
         }
       ]
     },
@@ -6529,7 +6529,7 @@
         {
           "declaration": "MapIndex\\removeRange",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 942
+          "line": 899
         }
       ]
     },
@@ -6550,7 +6550,7 @@
         {
           "declaration": "MapIndex\\removeRange",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 942
+          "line": 899
         }
       ]
     },
@@ -6571,7 +6571,7 @@
         {
           "declaration": "MapIndex\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 940
+          "line": 897
         }
       ]
     },
@@ -6592,7 +6592,7 @@
         {
           "declaration": "MapIndex\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 940
+          "line": 897
         }
       ]
     },
@@ -6616,22 +6616,22 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -6654,17 +6654,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -6687,17 +6687,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -6718,7 +6718,7 @@
         {
           "declaration": "MapIndex\\getLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 939
+          "line": 896
         }
       ]
     },
@@ -6741,17 +6741,17 @@
         {
           "declaration": "MapBytes\\hash",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1006
+          "line": 959
         },
         {
           "declaration": "MapNumber\\hash",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 929
+          "line": 886
         },
         {
           "declaration": "MapIndexPut\\code",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 847
+          "line": 804
         }
       ]
     },
@@ -6772,7 +6772,7 @@
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         }
       ]
     },
@@ -6797,27 +6797,27 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         },
         {
           "declaration": "MapVector\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 653
+          "line": 610
         }
       ]
     },
@@ -6838,7 +6838,7 @@
         {
           "declaration": "MapOrdered\\lowerBound",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 675
+          "line": 632
         }
       ]
     },
@@ -6862,22 +6862,22 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -6898,7 +6898,7 @@
         {
           "declaration": "MapOrdered\\lowerBound",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 675
+          "line": 632
         }
       ]
     },
@@ -6919,7 +6919,7 @@
         {
           "declaration": "MapOrdered\\upperBound",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 676
+          "line": 633
         }
       ]
     },
@@ -6940,7 +6940,7 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         }
       ]
     },
@@ -6961,7 +6961,7 @@
         {
           "declaration": "MapIndex\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 938
+          "line": 895
         }
       ]
     },
@@ -6982,7 +6982,7 @@
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         }
       ]
     },
@@ -7003,7 +7003,7 @@
         {
           "declaration": "MapIndex\\getLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 939
+          "line": 896
         }
       ]
     },
@@ -7024,7 +7024,7 @@
         {
           "declaration": "MapIndex\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 941
+          "line": 898
         }
       ]
     },
@@ -7048,22 +7048,22 @@
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 657
+          "line": 614
         },
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         },
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -7084,7 +7084,7 @@
         {
           "declaration": "MapIndex\\rekey",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 943
+          "line": 900
         }
       ]
     },
@@ -7105,7 +7105,7 @@
         {
           "declaration": "MapIndex\\removeRange",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 942
+          "line": 899
         }
       ]
     },
@@ -7126,7 +7126,7 @@
         {
           "declaration": "MapIndex\\removeRange",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 942
+          "line": 899
         }
       ]
     },
@@ -7147,7 +7147,7 @@
         {
           "declaration": "MapIndex\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 940
+          "line": 897
         }
       ]
     },
@@ -7168,7 +7168,7 @@
         {
           "declaration": "MapBytes\\get",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 973
+          "line": 926
         }
       ]
     },
@@ -7189,7 +7189,7 @@
         {
           "declaration": "MapBytesModel\\count",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 135
+          "line": 143
         }
       ]
     },
@@ -7210,7 +7210,7 @@
         {
           "declaration": "MapBytesModel\\begin",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 134
+          "line": 142
         }
       ]
     },
@@ -7232,12 +7232,12 @@
         {
           "declaration": "MapBytes\\get",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 973
+          "line": 926
         },
         {
           "declaration": "MapBytes\\set",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 975
+          "line": 928
         }
       ]
     },
@@ -7258,7 +7258,7 @@
         {
           "declaration": "MapBytes\\set",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 975
+          "line": 928
         }
       ]
     },
@@ -7280,12 +7280,12 @@
         {
           "declaration": "MapBytes\\retarget",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 980
+          "line": 933
         },
         {
           "declaration": "MapBytes\\view",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 970
+          "line": 923
         }
       ]
     },
@@ -7306,7 +7306,7 @@
         {
           "declaration": "MapBytesModel\\units",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 133
+          "line": 141
         }
       ]
     },
@@ -7327,7 +7327,7 @@
         {
           "declaration": "MapBytes\\find",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 992
+          "line": 945
         }
       ]
     },
@@ -7348,7 +7348,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -7369,7 +7369,7 @@
         {
           "declaration": "MapBytes\\find",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 992
+          "line": 945
         }
       ]
     },
@@ -7390,7 +7390,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -7411,7 +7411,7 @@
         {
           "declaration": "MapBytes\\findClass",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 993
+          "line": 946
         }
       ]
     },
@@ -7432,7 +7432,7 @@
         {
           "declaration": "MapBytes\\findClass",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 993
+          "line": 946
         }
       ]
     },
@@ -7453,7 +7453,7 @@
         {
           "declaration": "MapBytes\\findClass",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 993
+          "line": 946
         }
       ]
     },
@@ -7474,7 +7474,7 @@
         {
           "declaration": "MapBytes\\allInSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 994
+          "line": 947
         }
       ]
     },
@@ -7495,7 +7495,7 @@
         {
           "declaration": "MapBytes\\getSigned",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 974
+          "line": 927
         }
       ]
     },
@@ -7516,7 +7516,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -7537,7 +7537,7 @@
         {
           "declaration": "MapBytes\\findSet",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 991
+          "line": 944
         }
       ]
     },
@@ -7559,12 +7559,12 @@
         {
           "declaration": "MapBytes\\equal",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 988
+          "line": 941
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7586,12 +7586,12 @@
         {
           "declaration": "MapBytes\\equal",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 988
+          "line": 941
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7613,12 +7613,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7640,12 +7640,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7667,12 +7667,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7694,12 +7694,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7721,12 +7721,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7747,7 +7747,7 @@
         {
           "declaration": "MapBytes\\wordMatches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 989
+          "line": 942
         }
       ]
     },
@@ -7769,12 +7769,12 @@
         {
           "declaration": "MapBytes\\matches",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 987
+          "line": 940
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7795,7 +7795,7 @@
         {
           "declaration": "MapBytes\\collapse",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 995
+          "line": 948
         }
       ]
     },
@@ -7816,7 +7816,7 @@
         {
           "declaration": "MapBytes\\replaceAll",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 997
+          "line": 950
         }
       ]
     },
@@ -7839,17 +7839,17 @@
         {
           "declaration": "MapBytes\\equal",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 988
+          "line": 941
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7870,7 +7870,7 @@
         {
           "declaration": "MapBytes\\replaceEntities",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1014
+          "line": 967
         }
       ]
     },
@@ -7892,12 +7892,12 @@
         {
           "declaration": "MapBytes\\findSequence",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 990
+          "line": 943
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7919,12 +7919,12 @@
         {
           "declaration": "MapBytes\\findSequence",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 990
+          "line": 943
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7946,12 +7946,12 @@
         {
           "declaration": "MapBytes\\findSequence",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 990
+          "line": 943
         },
         {
           "declaration": "MapBytes\\fromText",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 972
+          "line": 925
         }
       ]
     },
@@ -7972,7 +7972,7 @@
         {
           "declaration": "MapBytes\\findClass",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 993
+          "line": 946
         }
       ]
     },
@@ -7994,12 +7994,12 @@
         {
           "declaration": "MapBytes\\divide",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1000
+          "line": 953
         },
         {
           "declaration": "MapBytes\\slice",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 976
+          "line": 929
         }
       ]
     },
@@ -8021,12 +8021,12 @@
         {
           "declaration": "MapBytes\\divide",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1000
+          "line": 953
         },
         {
           "declaration": "MapBytes\\parseInt",
           "file": "docs/com.mtk.map/src/bytes.lmx",
-          "line": 1003
+          "line": 956
         }
       ]
     },
@@ -8047,7 +8047,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -8068,7 +8068,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -8089,7 +8089,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -8110,7 +8110,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -8131,7 +8131,7 @@
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -8152,7 +8152,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -8173,7 +8173,7 @@
         {
           "declaration": "MapTable\\truncate",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 686
+          "line": 643
         }
       ]
     },
@@ -8194,7 +8194,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -8215,7 +8215,7 @@
         {
           "declaration": "MapTable\\indexInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 693
+          "line": 650
         }
       ]
     },
@@ -8236,7 +8236,7 @@
         {
           "declaration": "MapTable\\getInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 694
+          "line": 651
         }
       ]
     },
@@ -8257,7 +8257,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -8278,7 +8278,7 @@
         {
           "declaration": "MapTable\\putInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 695
+          "line": 652
         }
       ]
     },
@@ -8299,7 +8299,7 @@
         {
           "declaration": "MapTable\\removeInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 696
+          "line": 653
         }
       ]
     },
@@ -8320,7 +8320,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -8341,7 +8341,7 @@
         {
           "declaration": "MapCursorModel",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 63
+          "line": 71
         }
       ]
     },
@@ -8362,7 +8362,7 @@
         {
           "declaration": "MapCursorModel\\document",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 65
+          "line": 73
         }
       ]
     },
@@ -8383,7 +8383,7 @@
         {
           "declaration": "MapCursorModel\\released",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 69
+          "line": 77
         }
       ]
     },
@@ -8404,7 +8404,7 @@
         {
           "declaration": "MapVector\\optional",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 649
+          "line": 606
         }
       ]
     },
@@ -8425,7 +8425,7 @@
         {
           "declaration": "MapVector\\addElement",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 643
+          "line": 600
         }
       ]
     },
@@ -8446,7 +8446,7 @@
         {
           "declaration": "MapVector\\size",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 652
+          "line": 609
         }
       ]
     },
@@ -8467,7 +8467,7 @@
         {
           "declaration": "MapVector\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 655
+          "line": 612
         }
       ]
     },
@@ -8488,7 +8488,7 @@
         {
           "declaration": "MapVector\\setExtended",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 644
+          "line": 601
         }
       ]
     },
@@ -8509,7 +8509,7 @@
         {
           "declaration": "MapVector\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 657
+          "line": 614
         }
       ]
     },
@@ -8530,7 +8530,7 @@
         {
           "declaration": "MapVector\\contains",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 659
+          "line": 616
         }
       ]
     },
@@ -8551,7 +8551,7 @@
         {
           "declaration": "MapVector\\copy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 661
+          "line": 618
         }
       ]
     },
@@ -8573,12 +8573,12 @@
         {
           "declaration": "MapVector\\copyTo",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 645
+          "line": 602
         },
         {
           "declaration": "MapVector\\range",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 660
+          "line": 617
         }
       ]
     },
@@ -8599,7 +8599,7 @@
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -8620,7 +8620,7 @@
         {
           "declaration": "MapVector\\insertArray",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 665
+          "line": 622
         }
       ]
     },
@@ -8641,7 +8641,7 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         }
       ]
     },
@@ -8662,7 +8662,7 @@
         {
           "declaration": "MapVector\\copy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 661
+          "line": 618
         }
       ]
     },
@@ -8683,7 +8683,7 @@
         {
           "declaration": "MapVector\\move",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 666
+          "line": 623
         }
       ]
     },
@@ -8704,7 +8704,7 @@
         {
           "declaration": "MapVector\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 670
+          "line": 627
         }
       ]
     },
@@ -8725,7 +8725,7 @@
         {
           "declaration": "MapVector\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 662
+          "line": 619
         }
       ]
     },
@@ -8748,17 +8748,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -8779,7 +8779,7 @@
         {
           "declaration": "MapVector\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 670
+          "line": 627
         }
       ]
     },
@@ -8802,17 +8802,17 @@
         {
           "declaration": "MapIterator\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 703
+          "line": 660
         },
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -8835,17 +8835,17 @@
         {
           "declaration": "MapIterator\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 703
+          "line": 660
         },
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -8868,17 +8868,17 @@
         {
           "declaration": "MapIterator\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 703
+          "line": 660
         },
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -8901,17 +8901,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -8934,17 +8934,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -8967,17 +8967,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -8999,12 +8999,12 @@
         {
           "declaration": "MapVector\\copyTo",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 645
+          "line": 602
         },
         {
           "declaration": "MapVector\\range",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 660
+          "line": 617
         }
       ]
     },
@@ -9025,7 +9025,7 @@
         {
           "declaration": "MapVector\\size",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 652
+          "line": 609
         }
       ]
     },
@@ -9046,7 +9046,7 @@
         {
           "declaration": "MapVector\\optional",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 649
+          "line": 606
         }
       ]
     },
@@ -9067,7 +9067,7 @@
         {
           "declaration": "MapVector\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 669
+          "line": 626
         }
       ]
     },
@@ -9088,7 +9088,7 @@
         {
           "declaration": "MapVector\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 662
+          "line": 619
         }
       ]
     },
@@ -9109,7 +9109,7 @@
         {
           "declaration": "MapVector\\push",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 656
+          "line": 613
         }
       ]
     },
@@ -9130,7 +9130,7 @@
         {
           "declaration": "MapVector\\move",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 666
+          "line": 623
         }
       ]
     },
@@ -9151,7 +9151,7 @@
         {
           "declaration": "MapVector\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 655
+          "line": 612
         }
       ]
     },
@@ -9172,7 +9172,7 @@
         {
           "declaration": "MapVector\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 657
+          "line": 614
         }
       ]
     },
@@ -9194,12 +9194,12 @@
         {
           "declaration": "MapVector\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 655
+          "line": 612
         },
         {
           "declaration": "MapVector\\setExtended",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 644
+          "line": 601
         }
       ]
     },
@@ -9221,12 +9221,12 @@
         {
           "declaration": "MapVector\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 655
+          "line": 612
         },
         {
           "declaration": "MapVector\\setExtended",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 644
+          "line": 601
         }
       ]
     },
@@ -9247,7 +9247,7 @@
         {
           "declaration": "MapNumber\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 930
+          "line": 887
         }
       ]
     },
@@ -9268,7 +9268,7 @@
         {
           "declaration": "MapNumber\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 932
+          "line": 889
         }
       ]
     },
@@ -9289,7 +9289,7 @@
         {
           "declaration": "MapVector\\pop",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 668
+          "line": 625
         }
       ]
     },
@@ -9310,7 +9310,7 @@
         {
           "declaration": "MapVector\\setExtended",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 644
+          "line": 601
         }
       ]
     },
@@ -9331,7 +9331,7 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         }
       ]
     },
@@ -9352,7 +9352,7 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         }
       ]
     },
@@ -9373,7 +9373,7 @@
         {
           "declaration": "MapIterator\\dispose",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 700
+          "line": 657
         }
       ]
     },
@@ -9394,7 +9394,7 @@
         {
           "declaration": "MapIteratorModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 123
+          "line": 131
         }
       ]
     },
@@ -9415,7 +9415,7 @@
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         }
       ]
     },
@@ -9437,12 +9437,12 @@
         {
           "declaration": "MapIteratorModel\\begin",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 124
+          "line": 132
         },
         {
           "declaration": "MapIteratorModel\\end",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 125
+          "line": 133
         }
       ]
     },
@@ -9463,7 +9463,7 @@
         {
           "declaration": "MapIteratorModel\\position",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 126
+          "line": 134
         }
       ]
     },
@@ -9484,7 +9484,7 @@
         {
           "declaration": "MapIteratorModel\\position",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 126
+          "line": 134
         }
       ]
     },
@@ -9505,7 +9505,7 @@
         {
           "declaration": "MapIterator\\next",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 705
+          "line": 662
         }
       ]
     },
@@ -9526,7 +9526,7 @@
         {
           "declaration": "MapIterator\\previous",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 707
+          "line": 664
         }
       ]
     },
@@ -9547,7 +9547,7 @@
         {
           "declaration": "MapIterator\\toFirst",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 701
+          "line": 658
         }
       ]
     },
@@ -9568,7 +9568,7 @@
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -9589,7 +9589,7 @@
         {
           "declaration": "MapIterator\\toFirst",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 701
+          "line": 658
         }
       ]
     },
@@ -9610,7 +9610,7 @@
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -9631,7 +9631,7 @@
         {
           "declaration": "MapIterator\\dispose",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 700
+          "line": 657
         }
       ]
     },
@@ -9652,7 +9652,7 @@
         {
           "declaration": "MapIteratorModel\\position",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 126
+          "line": 134
         }
       ]
     },
@@ -9673,7 +9673,7 @@
         {
           "declaration": "MapIteratorModel\\position",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 126
+          "line": 134
         }
       ]
     },
@@ -9694,7 +9694,7 @@
         {
           "declaration": "MapIterator\\next",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 705
+          "line": 662
         }
       ]
     },
@@ -9715,7 +9715,7 @@
         {
           "declaration": "MapIterator\\previous",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 707
+          "line": 664
         }
       ]
     },
@@ -9737,12 +9737,12 @@
         {
           "declaration": "MapIteratorModel\\begin",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 124
+          "line": 132
         },
         {
           "declaration": "MapIteratorModel\\end",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 125
+          "line": 133
         }
       ]
     },
@@ -9765,17 +9765,17 @@
         {
           "declaration": "MapIterator\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 703
+          "line": 660
         },
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -9798,17 +9798,17 @@
         {
           "declaration": "MapIterator\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 703
+          "line": 660
         },
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -9831,17 +9831,17 @@
         {
           "declaration": "MapIterator\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 703
+          "line": 660
         },
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -9862,7 +9862,7 @@
         {
           "declaration": "MapIterator\\next",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 705
+          "line": 662
         }
       ]
     },
@@ -9883,7 +9883,7 @@
         {
           "declaration": "MapIterator\\previous",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 707
+          "line": 664
         }
       ]
     },
@@ -9904,7 +9904,7 @@
         {
           "declaration": "MapIteratorModel\\position",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 126
+          "line": 134
         }
       ]
     },
@@ -9925,7 +9925,7 @@
         {
           "declaration": "MapIteratorModel\\position",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 126
+          "line": 134
         }
       ]
     },
@@ -9946,7 +9946,7 @@
         {
           "declaration": "MapIterator\\toFirst",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 701
+          "line": 658
         }
       ]
     },
@@ -9967,7 +9967,7 @@
         {
           "declaration": "MapIterator\\toLast",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 702
+          "line": 659
         }
       ]
     },
@@ -9988,7 +9988,7 @@
         {
           "declaration": "MapIterator\\dispose",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 700
+          "line": 657
         }
       ]
     },
@@ -10010,12 +10010,12 @@
         {
           "declaration": "MapIteratorModel\\begin",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 124
+          "line": 132
         },
         {
           "declaration": "MapIteratorModel\\end",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 125
+          "line": 133
         }
       ]
     },
@@ -10036,7 +10036,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -10057,7 +10057,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -10078,7 +10078,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -10099,7 +10099,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -10120,7 +10120,7 @@
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -10141,7 +10141,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -10162,7 +10162,7 @@
         {
           "declaration": "MapTable\\truncate",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 686
+          "line": 643
         }
       ]
     },
@@ -10183,7 +10183,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -10204,7 +10204,7 @@
         {
           "declaration": "MapTable\\indexInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 693
+          "line": 650
         }
       ]
     },
@@ -10225,7 +10225,7 @@
         {
           "declaration": "MapTable\\getInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 694
+          "line": 651
         }
       ]
     },
@@ -10246,7 +10246,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -10267,7 +10267,7 @@
         {
           "declaration": "MapTable\\putInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 695
+          "line": 652
         }
       ]
     },
@@ -10288,7 +10288,7 @@
         {
           "declaration": "MapTable\\removeInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 696
+          "line": 653
         }
       ]
     },
@@ -10309,7 +10309,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -10330,7 +10330,7 @@
         {
           "declaration": "MapTable\\pop",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 685
+          "line": 642
         }
       ]
     },
@@ -10351,7 +10351,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -10372,7 +10372,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -10393,7 +10393,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -10414,7 +10414,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -10435,7 +10435,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -10456,7 +10456,7 @@
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -10477,7 +10477,7 @@
         {
           "declaration": "MapTable\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 689
+          "line": 646
         }
       ]
     },
@@ -10498,7 +10498,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -10519,7 +10519,7 @@
         {
           "declaration": "MapTable\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 690
+          "line": 647
         }
       ]
     },
@@ -10540,7 +10540,7 @@
         {
           "declaration": "MapTable\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 684
+          "line": 641
         }
       ]
     },
@@ -10561,7 +10561,7 @@
         {
           "declaration": "MapTable\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 691
+          "line": 648
         }
       ]
     },
@@ -10582,7 +10582,7 @@
         {
           "declaration": "MapTable\\removeInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 696
+          "line": 653
         }
       ]
     },
@@ -10603,7 +10603,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -10624,7 +10624,7 @@
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         }
       ]
     },
@@ -10646,12 +10646,12 @@
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\erase",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 851
+          "line": 816
         }
       ]
     },
@@ -10674,17 +10674,17 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -10705,7 +10705,7 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         }
       ]
     },
@@ -10728,17 +10728,17 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -10759,7 +10759,7 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         }
       ]
     },
@@ -10782,17 +10782,17 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -10814,12 +10814,12 @@
         {
           "declaration": "MapVector\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 670
+          "line": 627
         },
         {
           "declaration": "MapDocumentModel\\last",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 23
+          "line": 31
         }
       ]
     },
@@ -10841,12 +10841,12 @@
         {
           "declaration": "MapVector\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 669
+          "line": 626
         },
         {
           "declaration": "MapDocumentModel\\first",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 22
+          "line": 30
         }
       ]
     },
@@ -10868,12 +10868,12 @@
         {
           "declaration": "MapTree\\erase",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 851
+          "line": 816
         },
         {
           "declaration": "MapCursor\\removePrev",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 567
+          "line": 532
         }
       ]
     },
@@ -10895,12 +10895,12 @@
         {
           "declaration": "MapTree\\erase",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 851
+          "line": 816
         },
         {
           "declaration": "MapCursor\\removeNext",
           "file": "docs/com.mtk.map/src/cursor.lmx",
-          "line": 566
+          "line": 531
         }
       ]
     },
@@ -10922,12 +10922,12 @@
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         }
       ]
     },
@@ -10949,12 +10949,12 @@
         {
           "declaration": "MapNodeModel\\capacity",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 45
+          "line": 53
         },
         {
           "declaration": "MapNodeModel\\slots",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 49
+          "line": 57
         }
       ]
     },
@@ -10975,7 +10975,7 @@
         {
           "declaration": "MapTree\\replace",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 852
+          "line": 817
         }
       ]
     },
@@ -10998,17 +10998,17 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         },
         {
           "declaration": "MapBunchModel",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 80
+          "line": 88
         }
       ]
     },
@@ -11031,17 +11031,17 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         },
         {
           "declaration": "MapBunchModel",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 80
+          "line": 88
         }
       ]
     },
@@ -11064,17 +11064,17 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         },
         {
           "declaration": "MapBunchModel",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 80
+          "line": 88
         }
       ]
     },
@@ -11097,17 +11097,17 @@
         {
           "declaration": "MapStorage\\newNode",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 861
+          "line": 826
         },
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         },
         {
           "declaration": "MapBunchModel",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 80
+          "line": 88
         }
       ]
     },
@@ -11129,12 +11129,12 @@
         {
           "declaration": "MapVector\\compact",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 646
+          "line": 603
         },
         {
           "declaration": "MapStorage\\renumber",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 862
+          "line": 827
         }
       ]
     },
@@ -11155,7 +11155,7 @@
         {
           "declaration": "MapNodeModel\\prev",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 51
+          "line": 59
         }
       ]
     },
@@ -11176,7 +11176,7 @@
         {
           "declaration": "MapNodeModel\\next",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 52
+          "line": 60
         }
       ]
     },
@@ -11197,7 +11197,7 @@
         {
           "declaration": "MapDocumentModel\\first",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 22
+          "line": 30
         }
       ]
     },
@@ -11218,7 +11218,7 @@
         {
           "declaration": "MapDocumentModel\\last",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 23
+          "line": 31
         }
       ]
     },
@@ -11239,7 +11239,7 @@
         {
           "declaration": "MapTree\\sameBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 854
+          "line": 819
         }
       ]
     },
@@ -11260,7 +11260,7 @@
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -11283,17 +11283,17 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -11314,7 +11314,7 @@
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -11337,17 +11337,17 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -11368,7 +11368,7 @@
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         }
       ]
     },
@@ -11389,7 +11389,7 @@
         {
           "declaration": "MapTree\\newBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 839
+          "line": 804
         }
       ]
     },
@@ -11410,7 +11410,7 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         }
       ]
     },
@@ -11431,7 +11431,7 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         }
       ]
     },
@@ -11453,12 +11453,12 @@
         {
           "declaration": "MapNodeModel\\prev",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 51
+          "line": 59
         },
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         }
       ]
     },
@@ -11480,12 +11480,12 @@
         {
           "declaration": "MapNodeModel\\next",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 52
+          "line": 60
         },
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         }
       ]
     },
@@ -11507,12 +11507,12 @@
         {
           "declaration": "MapTree\\erase",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 851
+          "line": 816
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         }
       ]
     },
@@ -11535,17 +11535,17 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -11567,12 +11567,12 @@
         {
           "declaration": "MapTree\\erase",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 851
+          "line": 816
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         }
       ]
     },
@@ -11595,17 +11595,17 @@
         {
           "declaration": "MapStorage\\splitLeaf",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 868
+          "line": 833
         },
         {
           "declaration": "MapStorage\\dropEmpty",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 870
+          "line": 835
         },
         {
           "declaration": "MapTree\\splitBunch",
           "file": "docs/com.mtk.map/src/storage.lmx",
-          "line": 855
+          "line": 820
         }
       ]
     },
@@ -11627,12 +11627,12 @@
         {
           "declaration": "MapTag\\at",
           "file": "docs/com.mtk.map/src/tags.lmx",
-          "line": 585
+          "line": 568
         },
         {
           "declaration": "MapQuery\\lookup",
           "file": "docs/com.mtk.map/src/tags.lmx",
-          "line": 574
+          "line": 557
         }
       ]
     },
@@ -11653,7 +11653,7 @@
         {
           "declaration": "MapLive\\enumerate",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1333
+          "line": 1268
         }
       ]
     },
@@ -11674,7 +11674,7 @@
         {
           "declaration": "MapLive\\detach",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1337
+          "line": 1272
         }
       ]
     },
@@ -11695,7 +11695,7 @@
         {
           "declaration": "MapLive\\detach",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1337
+          "line": 1272
         }
       ]
     },
@@ -11716,7 +11716,7 @@
         {
           "declaration": "MapLive\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1340
+          "line": 1275
         }
       ]
     },
@@ -11738,12 +11738,12 @@
         {
           "declaration": "MapLive\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1331
+          "line": 1266
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -11765,12 +11765,12 @@
         {
           "declaration": "MapLive\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1331
+          "line": 1266
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -11792,12 +11792,12 @@
         {
           "declaration": "MapLive\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1331
+          "line": 1266
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -11819,12 +11819,12 @@
         {
           "declaration": "MapLive\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1331
+          "line": 1266
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -11845,7 +11845,7 @@
         {
           "declaration": "MapLive\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1340
+          "line": 1275
         }
       ]
     },
@@ -11866,7 +11866,7 @@
         {
           "declaration": "MapLive\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1343
+          "line": 1278
         }
       ]
     },
@@ -11887,7 +11887,7 @@
         {
           "declaration": "MapLive\\enumerate",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1333
+          "line": 1268
         }
       ]
     },
@@ -11908,7 +11908,7 @@
         {
           "declaration": "MapLive\\enumerate",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1333
+          "line": 1268
         }
       ]
     },
@@ -11929,7 +11929,7 @@
         {
           "declaration": "MapLive\\nilling",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1334
+          "line": 1269
         }
       ]
     },
@@ -11950,7 +11950,7 @@
         {
           "declaration": "MapLive\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1336
+          "line": 1271
         }
       ]
     },
@@ -11971,7 +11971,7 @@
         {
           "declaration": "MapLive\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1339
+          "line": 1274
         }
       ]
     },
@@ -11992,7 +11992,7 @@
         {
           "declaration": "MapLive\\set",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1338
+          "line": 1273
         }
       ]
     },
@@ -12013,7 +12013,7 @@
         {
           "declaration": "MapLive\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1335
+          "line": 1270
         }
       ]
     },
@@ -12034,7 +12034,7 @@
         {
           "declaration": "MapLive\\swap",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1342
+          "line": 1277
         }
       ]
     },
@@ -12055,7 +12055,7 @@
         {
           "declaration": "MapLive\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1335
+          "line": 1270
         }
       ]
     },
@@ -12076,7 +12076,7 @@
         {
           "declaration": "MapLive\\move",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1341
+          "line": 1276
         }
       ]
     },
@@ -12097,7 +12097,7 @@
         {
           "declaration": "MapVector\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 662
+          "line": 619
         }
       ]
     },
@@ -12120,17 +12120,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -12151,7 +12151,7 @@
         {
           "declaration": "MapVector\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 670
+          "line": 627
         }
       ]
     },
@@ -12174,17 +12174,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -12207,17 +12207,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -12240,17 +12240,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapVector\\copyFrom",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 664
+          "line": 621
         }
       ]
     },
@@ -12272,12 +12272,12 @@
         {
           "declaration": "MapVector\\copyTo",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 645
+          "line": 602
         },
         {
           "declaration": "MapVector\\range",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 660
+          "line": 617
         }
       ]
     },
@@ -12298,7 +12298,7 @@
         {
           "declaration": "MapVector\\size",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 652
+          "line": 609
         }
       ]
     },
@@ -12319,7 +12319,7 @@
         {
           "declaration": "MapVector\\optional",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 649
+          "line": 606
         }
       ]
     },
@@ -12340,7 +12340,7 @@
         {
           "declaration": "MapVector\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 669
+          "line": 626
         }
       ]
     },
@@ -12361,7 +12361,7 @@
         {
           "declaration": "MapVector\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 662
+          "line": 619
         }
       ]
     },
@@ -12382,7 +12382,7 @@
         {
           "declaration": "MapVector\\push",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 656
+          "line": 613
         }
       ]
     },
@@ -12403,7 +12403,7 @@
         {
           "declaration": "MapVector\\move",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 666
+          "line": 623
         }
       ]
     },
@@ -12424,7 +12424,7 @@
         {
           "declaration": "MapVector\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 655
+          "line": 612
         }
       ]
     },
@@ -12445,7 +12445,7 @@
         {
           "declaration": "MapVector\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 657
+          "line": 614
         }
       ]
     },
@@ -12467,12 +12467,12 @@
         {
           "declaration": "MapVector\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 655
+          "line": 612
         },
         {
           "declaration": "MapVector\\setExtended",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 644
+          "line": 601
         }
       ]
     },
@@ -12494,12 +12494,12 @@
         {
           "declaration": "MapVector\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 655
+          "line": 612
         },
         {
           "declaration": "MapVector\\setExtended",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 644
+          "line": 601
         }
       ]
     },
@@ -12520,7 +12520,7 @@
         {
           "declaration": "MapLong\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1133
+          "line": 1080
         }
       ]
     },
@@ -12541,7 +12541,7 @@
         {
           "declaration": "MapLong\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1134
+          "line": 1081
         }
       ]
     },
@@ -12562,7 +12562,7 @@
         {
           "declaration": "MapVector\\pop",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 668
+          "line": 625
         }
       ]
     },
@@ -12583,7 +12583,7 @@
         {
           "declaration": "MapVector\\setExtended",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 644
+          "line": 601
         }
       ]
     },
@@ -12604,7 +12604,7 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         }
       ]
     },
@@ -12625,7 +12625,7 @@
         {
           "declaration": "MapVector\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 663
+          "line": 620
         }
       ]
     },
@@ -12648,17 +12648,17 @@
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         },
         {
           "declaration": "MapLive\\entry",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 1332
+          "line": 1267
         }
       ]
     },
@@ -12679,7 +12679,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -12700,7 +12700,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -12721,7 +12721,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -12742,7 +12742,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -12763,7 +12763,7 @@
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -12784,7 +12784,7 @@
         {
           "declaration": "MapTableModel\\values2",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 120
+          "line": 128
         }
       ]
     },
@@ -12805,7 +12805,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -12826,7 +12826,7 @@
         {
           "declaration": "MapTable\\indexInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 693
+          "line": 650
         }
       ]
     },
@@ -12847,7 +12847,7 @@
         {
           "declaration": "MapTable\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 690
+          "line": 647
         }
       ]
     },
@@ -12868,7 +12868,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -12889,7 +12889,7 @@
         {
           "declaration": "MapTable\\pop",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 685
+          "line": 642
         }
       ]
     },
@@ -12910,7 +12910,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -12931,7 +12931,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -12952,7 +12952,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -12973,7 +12973,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -12994,7 +12994,7 @@
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -13015,7 +13015,7 @@
         {
           "declaration": "MapTable\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 689
+          "line": 646
         }
       ]
     },
@@ -13036,7 +13036,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -13057,7 +13057,7 @@
         {
           "declaration": "MapTable\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 690
+          "line": 647
         }
       ]
     },
@@ -13078,7 +13078,7 @@
         {
           "declaration": "MapTable\\erase",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 684
+          "line": 641
         }
       ]
     },
@@ -13099,7 +13099,7 @@
         {
           "declaration": "MapTable\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 691
+          "line": 648
         }
       ]
     },
@@ -13120,7 +13120,7 @@
         {
           "declaration": "MapTable\\removeInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 696
+          "line": 653
         }
       ]
     },
@@ -13141,7 +13141,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -13162,7 +13162,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -13183,7 +13183,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -13204,7 +13204,7 @@
         {
           "declaration": "MapTable\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 687
+          "line": 644
         }
       ]
     },
@@ -13225,7 +13225,7 @@
         {
           "declaration": "MapTable\\clear",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 692
+          "line": 649
         }
       ]
     },
@@ -13246,7 +13246,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -13267,7 +13267,7 @@
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -13288,7 +13288,7 @@
         {
           "declaration": "MapTable\\index",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 688
+          "line": 645
         }
       ]
     },
@@ -13310,12 +13310,12 @@
         {
           "declaration": "MapIterator\\snapshot",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 699
+          "line": 656
         },
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -13336,7 +13336,7 @@
         {
           "declaration": "MapTable\\getInt",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 694
+          "line": 651
         }
       ]
     },
@@ -13357,7 +13357,7 @@
         {
           "declaration": "MapTable\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 689
+          "line": 646
         }
       ]
     },
@@ -13378,7 +13378,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -13399,7 +13399,7 @@
         {
           "declaration": "MapTable\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 690
+          "line": 647
         }
       ]
     },
@@ -13420,7 +13420,7 @@
         {
           "declaration": "MapTable\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 691
+          "line": 648
         }
       ]
     },
@@ -13441,7 +13441,7 @@
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         }
       ]
     },
@@ -13464,17 +13464,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -13497,17 +13497,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -13531,22 +13531,22 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -13570,22 +13570,22 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -13606,7 +13606,7 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         }
       ]
     },
@@ -13627,7 +13627,7 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         }
       ]
     },
@@ -13651,22 +13651,22 @@
         {
           "declaration": "MapVector\\copy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 661
+          "line": 618
         },
         {
           "declaration": "MapVector\\copyTo",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 645
+          "line": 602
         },
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         },
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -13690,22 +13690,22 @@
         {
           "declaration": "MapVector\\copy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 661
+          "line": 618
         },
         {
           "declaration": "MapVector\\copyTo",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 645
+          "line": 602
         },
         {
           "declaration": "MapTableModel\\keys",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 118
+          "line": 126
         },
         {
           "declaration": "MapTableModel\\values",
           "file": "docs/com.mtk.map/src/contracts.lmx",
-          "line": 119
+          "line": 127
         }
       ]
     },
@@ -13728,17 +13728,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -13761,17 +13761,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -13792,7 +13792,7 @@
         {
           "declaration": "MapIndex\\get",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 938
+          "line": 895
         }
       ]
     },
@@ -13813,7 +13813,7 @@
         {
           "declaration": "MapOrdered\\lowerBound",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 675
+          "line": 632
         }
       ]
     },
@@ -13834,7 +13834,7 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         }
       ]
     },
@@ -13855,7 +13855,7 @@
         {
           "declaration": "MapIndex\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 941
+          "line": 898
         }
       ]
     },
@@ -13876,7 +13876,7 @@
         {
           "declaration": "MapIndex\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 941
+          "line": 898
         }
       ]
     },
@@ -13897,7 +13897,7 @@
         {
           "declaration": "MapIndex\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 940
+          "line": 897
         }
       ]
     },
@@ -13920,17 +13920,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -13953,17 +13953,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -13986,17 +13986,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -14019,17 +14019,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -14050,7 +14050,7 @@
         {
           "declaration": "MapIndex\\remove",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 941
+          "line": 898
         }
       ]
     },
@@ -14071,7 +14071,7 @@
         {
           "declaration": "MapIndex\\put",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 940
+          "line": 897
         }
       ]
     },
@@ -14095,22 +14095,22 @@
         {
           "declaration": "MapIndex\\first",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 936
+          "line": 893
         },
         {
           "declaration": "MapIndex\\last",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 937
+          "line": 894
         },
         {
           "declaration": "MapVector\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 658
+          "line": 615
         },
         {
           "declaration": "MapVector\\indexBy",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 641
+          "line": 598
         }
       ]
     },
@@ -14133,17 +14133,17 @@
         {
           "declaration": "MapIndex\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 935
+          "line": 892
         },
         {
           "declaration": "MapVector\\create",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 651
+          "line": 608
         },
         {
           "declaration": "MapVector\\reserve",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 647
+          "line": 604
         }
       ]
     },
@@ -14164,7 +14164,7 @@
         {
           "declaration": "MapOrdered\\lowerBound",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 675
+          "line": 632
         }
       ]
     },
@@ -14185,7 +14185,7 @@
         {
           "declaration": "MapOrdered\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 677
+          "line": 634
         }
       ]
     },
@@ -14207,12 +14207,12 @@
         {
           "declaration": "MapOrdered\\indexOf",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 677
+          "line": 634
         },
         {
           "declaration": "MapOrdered\\eraseRange",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 679
+          "line": 636
         }
       ]
     },
@@ -14233,7 +14233,7 @@
         {
           "declaration": "MapOrdered\\insert",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 678
+          "line": 635
         }
       ]
     },
@@ -14254,7 +14254,7 @@
         {
           "declaration": "MapOrdered\\replace",
           "file": "docs/com.mtk.map/src/collections.lmx",
-          "line": 680
+          "line": 637
         }
       ]
     }

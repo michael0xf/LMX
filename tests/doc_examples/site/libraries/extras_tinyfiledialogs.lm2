@@ -1,6 +1,6 @@
 UnknownOption:
-    const: @char: name
+    const: name :@char
     return: int
     run:
-        int: option := ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
+        option :int ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
         return: option = -1

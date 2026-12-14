@@ -1,6 +1,0 @@
-Context:
-    int: n
-    return: int
-    put:
-        return: n
-    Batch(put: 7)

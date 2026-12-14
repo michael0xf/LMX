@@ -1,2 +1,2 @@
-int: interval := 1
-native_bool: accepted := ui\window\sdl\GL_SetSwapInterval(interval)
+interval :int 1
+accepted :native_bool ui\window\sdl\GL_SetSwapInterval(interval)

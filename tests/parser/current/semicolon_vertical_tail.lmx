@@ -7,9 +7,9 @@ print:
  q w e
  D E f;
 
-print: \
+print:
  a b c;
- q w e\
+ q w e
  D E f;
 
 print:

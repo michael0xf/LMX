@@ -1,0 +1,17 @@
+Counter:
+    calls :int 0
+
+Producer:
+    counter :@
+    value :int
+    return: int
+    produce:
+        counter\calls += 1
+        return: value
+
+Example:
+    value :int
+    return: @
+    run:
+        counter :@ (calls :int 0)
+        return: (Producer\produce(counter value) * 2; counter\calls)

@@ -244,7 +244,7 @@ throughout, that of the semantics: `Pair :: @a_b`, `plus :@Pair @(a_b\add)`.
 | A static helper | A method of a nested subgroup ([§0.3](#nested-subgroups)) |
 | A type told by the address of a record or by its pool | The TypeRef that stands before the value; ready static types share descriptions; computed types have frame-local descriptions |
 | An integer code of a type, a name or an operation | The address of the canonical description or of the canonical string |
-| A row of place or name codes beside the graph | The table `{slot address → name}` and the Structures of the clean graph |
+| A row of place or name codes beside the graph | The table `{value address → name}` and the Structures of the clean graph |
 | A header field for a native implementation or for a reserve | A row of the arena table found by the address of the Structure |
 | A second description of the program built for translation | The clean graph itself, read through the common resolver and admission |
 | A declaration printed as text by the build tool | A record of the C interface and a receiver of `sys.c\…` |
@@ -426,7 +426,7 @@ actually contradict one another, with both clauses and the distinguishing case.
 
 The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `x :int (2 + 2)` yields a leaf `x` holding `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`. The write to `x` and the call to `f` await execution. In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at execution. [Primitives in the graph](LMX_semantics.en.md#primitive-graph-values).
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `(i)name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common value-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. When the builder replaces an intermediate `literal_spelling` with a numeric record, it explicitly transfers the name to the new value address. The ordinary `(i)name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 

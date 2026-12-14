@@ -1,6 +1,6 @@
 # ТЗ для Fable: пустая строка завершает синтаксический блок
 
-**Историческая постановка.** Текст и примеры ниже сохраняют свою прежнюю редакцию; они не задают текущую норму языка и не подтверждают исполнение после ремонта. Действуют [последние правила](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) и [статус архива](README.md#current-repair-status). Эта проверка документации не переносит прежние PASS на новую реализацию.
+**Рабочая редакция · 14 декабря 2026.** Требования и примеры ниже согласованы с [правилами ремонта](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md). Датированные результаты отдельно сохраняют свой прежний охват; новая runtime-приёмка ими не подтверждается. [Проверки текущей миграции](../MIGRATION_2026-12-14_DRAFTS.ru.md).
 
 > **Исторические пометки · 27 ноября 2026.** Ограничение пустой строки хвостом уровня 1 и необходимость видимого `---` на этой границе исторические. Само правило виртуального уровня −1 действует. Сравниваются варианты с избыточным отсекателем и без него. [Действующие правила](README.md#standalone-status)
 
@@ -97,17 +97,17 @@ Mix по действующей грамматике разбирается те
 
 ```lmx
 Product:
-    int: payload
+    payload :int
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            node\payload := 10
+            \payload := 10
             return: (copy(Product))
         large:
-            node\payload := 20
+            \payload := 20
             return: (copy(Product))
 
 add1:
@@ -120,8 +120,8 @@ Demo:
     return: int
     run:
         import: Product add1
-        int: first execute(create\small())
-        int: second execute(create\large())
+        first :int execute(create\small())
+        second :int execute(create\large())
         return: first + second
 ```
 

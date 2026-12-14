@@ -9,4 +9,4 @@ if (-not (Test-Path -LiteralPath $lmxDevPython)) {
 & $lmxDevPython -m pip install -r (Join-Path $PSScriptRoot 'requirements.txt')
 if ($LASTEXITCODE -ne 0) { throw 'dependency installation failed' }
 Write-Host "Installed. MCP stdio: $lmxDevPython $PSScriptRoot/entry.py serve"
-Write-Host 'New-source checks use lmx-dev/bootstrap automatically. Legacy compiler/build actions retain their permit.'
+Write-Host 'Default stdio uses Python stdlib. Syntax uses Node.js; static/translate use the partial bootstrap. Legacy native actions retain their permit.'

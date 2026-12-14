@@ -4,7 +4,7 @@ end: L1
 L2:
     table:
         name: p1ModuleCSurfaceCollision
-        columns: (int: value)
+        columns: (value :int)
         rows:
                  7
     end: table

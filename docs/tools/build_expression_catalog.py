@@ -2,13 +2,16 @@
 from pathlib import Path
 import hashlib
 import json
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "core_catalog/tools"))
+from lmx_declarations import single
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'core_catalog/core'
 SOURCE='spec/patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx'
 ROWS=[]
 def add(name,family,roles,body,surface=None,contract='spec/TENSOR_EXPRESSIONS.md'):
     ROWS.append(dict(name=name,family=family,roles=roles,expression_form=surface or name,
-        depth_input='depth',operand_input_order=['left','depth','right'],
+        depth_input='depth',operand_input_order=['left','right'],implicit_type_input='T',depth_actual='named, only when explicitly supplied',
         depth_syntax='.(general expression); absent is distinct from 0; no .op abbreviation',
         depth_default='selected profile; plain Map defaults to scalar cells (0)',
         receiver=f'`{name}`' if not name.isidentifier() else name,
@@ -30,12 +33,12 @@ add('?:','lazy-conditional',['VALUE','RAW','RAW'],'existing conditional demand',
 add('slice','signed-strided-slice',['VALUE','VALUE'],'shared slice normalization',contract='spec/TERNARY_AND_SLICES.en.md#slice-receiver')
 def build():
     OUT.mkdir(parents=True,exist_ok=True)
-    data=dict(edition='2026-11-28',scope='Documentation profiles, not runtime registration.',source_sha256=hashlib.sha256((ROOT/SOURCE).read_bytes()).hexdigest(),canonical_spec='spec/TENSOR_EXPRESSIONS.md',forms=ROWS,note='Ordinary LMX configuration; absent depth and axisRules remain absent; exact names are opaque.')
+    data=dict(edition='2026-12-14',scope='Documentation profiles, not runtime registration.',source_sha256=hashlib.sha256((ROOT/SOURCE).read_bytes()).hexdigest(),canonical_spec='spec/TENSOR_EXPRESSIONS.md',forms=ROWS,note='Ordinary LMX configuration; absent depth and axisRules remain absent; exact names are opaque.')
     data["square_receiver"] = {
         "key": "`[]`",
         "key_hex": "60 5B 5D 60",
         "contracts": ["TYPE", "VALUE", "DATA", "declaration", "index", "slice",
-                      "named field occurrence", "matrix operation"],
+                      "matrix operation"],
         "spec": "spec/BRACKET_SUBPARSER.en.md#square-receiver",
         "production_binding": "NOT_RUN",
     }
@@ -44,8 +47,8 @@ def build():
     for i,row in enumerate(ROWS,1):
         lines.append(f'    entry{i:03}:')
         for key in ['name','family','receiver','expression_form','depth_input','depth_syntax','depth_default','implementation','source','contract','status','production_binding']:
-            lines.append(f'        []char: {key} {json.dumps(row[key],ensure_ascii=False)}')
-        lines.append('        int: executed 0')
+            lines.append('        ' + single(key, '[]char', json.dumps(row[key],ensure_ascii=False)))
+        lines.append('        executed :int 0')
     (OUT/'array_expression_forms.lmx').write_text('\n'.join(lines)+'\n', encoding='utf-8', newline='\n')
     text=r'''# Массивные, индексные и матричные профили
 
@@ -64,8 +67,7 @@ def build():
 профили.
 
 Все структурные применения квадратных скобок идут через общий P0 и
-[единый подпарсер](../../spec/BRACKET_SUBPARSER.ru.md). Для индексов, срезов,
-вхождения поля, TYPE, VALUE, DATA, голов объявлений и матричных операций
+[единый подпарсер](../../spec/BRACKET_SUBPARSER.ru.md). Для индексов, срезов, TYPE, VALUE, DATA, голов объявлений и матричных операций
 явный [ресивер `` `[]` ``](../../spec/BRACKET_SUBPARSER.ru.md#square-receiver)
 использует ключ `60 5B 5D 60`. Каждая пара записей разделяет подготовку и
 выбранное тело своего договора.
@@ -77,7 +79,7 @@ default суммирования; для `+`, `&`, `^` reducer не угадыв
 `[*: 1:]` — произведение, `[+: 0:1]` — след. Пустые axisRules дают внешнее
 произведение и не совпадают с отсутствующим списком в `[*]`.
 
-**left, depth, right** сохраняют отсутствие actual. `.(depth)` задаёт глубину обхода внешних осей; 0 означает максимум. `.op` не является
+**left и right** задают стороны применения; тип подаётся общим механизмом, а depth — именованным actual только при явном указании. Отсутствие стороны сохраняется для required. `.(depth)` задаёт глубину обхода внешних осей; 0 означает максимум. `.op` не является
 сокращением. Структурные вызовы используют базовое имя с формалом depth.
 Конфигурация профиля — обычная LMX-структура; методы — обычные ссылки.
 

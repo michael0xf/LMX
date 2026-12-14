@@ -1,0 +1,25 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/document.lm2"
+
+  JanssonDeepCopy:
+      return: int
+      run:
+          []char:
+              settingsJson := "{\"settings\":{\"retries\":3}}\0"
+              settingsKey := "settings\0"
+              retriesKey := "retries\0"
+          original :@document\json\jansson\json_t document\json\loads(@settingsJson[0], 0, 0)
+          Standard\assert(original != 0)
+          copy :@document\json\jansson\json_t document\json\deep_copy(original)
+          Standard\assert(copy != 0)
+          settings :@document\json\jansson\json_t document\json\object_get(copy, @settingsKey[0])
+          Standard\assert(settings != 0)
+          replacement :@document\json\jansson\json_t document\json\integer(7)
+          Standard\assert(replacement != 0)
+          Standard\assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+          Standard\assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+          Standard\assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
+          document\json\decref(copy)
+          document\json\decref(original)
+          Standard\puts("retries: original 3, copy 7")
+          return: 0

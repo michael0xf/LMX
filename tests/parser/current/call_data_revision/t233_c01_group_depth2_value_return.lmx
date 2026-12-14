@@ -1,6 +1,5 @@
 Owner:
     return: int
     run:
-        @@(Model):
-            x 1
+        x :@@(Model) 1
         return: 1

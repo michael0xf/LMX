@@ -1,2 +1,2 @@
-x, int: n 0
-\p := m
+x, n :int 0
+p@ := m

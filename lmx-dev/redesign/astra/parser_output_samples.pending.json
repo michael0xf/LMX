@@ -1,0 +1,165 @@
+{
+  "format": "lmx-pending-parser-samples-1",
+  "samples": [
+    {
+      "name": "words",
+      "source": "D:\n    x: a + b\n    p\\field\n    f: g () (a b)\n",
+      "sourceSha256": "9350c109810f6538b3df5e71372e3ec76209aa084feb41a52baf22c622b10b1a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "literals",
+      "source": "D:\n    x: 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\"\n",
+      "sourceSha256": "ce6e756b50ee266be5bb5e0b6ac7edaffd49d5dbd9766b6fdfcfa85320a47b86",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "calls",
+      "source": "D:\n    f(a,,c)\n    g()\n    h: a b\n",
+      "sourceSha256": "edc6d770caa18c1852359d5d534b6e90bd949f45872c0d749973c2c8a1a7cb1a",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "squares",
+      "source": "D:\n    x: [1 2]\n    y: a [i]\n",
+      "sourceSha256": "d9d758ce4021021fd33d214152e37c390078b25f2fb0cac787671cb22bac036e",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "records",
+      "source": "D:\n    x :int 5\n    n :int -5\n    c :char 'a'\n    u :int\n    pp :@@int\n    q :@\n    m :lmx\n    a :[2]int\n    s :[]char \"ab\"\n",
+      "sourceSha256": "f70aee7ee0011a93a5c3fda6ad160f6887429a1e1fafefe53f9e1b419844ed95",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "trees",
+      "source": "D:\n    x :int f()\n    s :@char \"ab\"\n    a :[]int [1 2]\n    c :char 300\n    v :uint -1\n    b :bool 2\n    p :@int 0\n",
+      "sourceSha256": "9022d1456d19748109a81f392d481215eaf3c312393c3e950c1c3f5edecf378f",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "heads",
+      "source": "D:\n    m :@Model\n    a :[n + 1]int\n",
+      "sourceSha256": "ca757576f3ade3574d373a26a39279b832598a6eca63c4dcf4b48775cc517bb5",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "comment",
+      "source": "# top\nD:\n    # inner\n    f: a # tail\n",
+      "sourceSha256": "654a2d6b32ed3df6654ec832667835cadd33a90d064e99faddebdfd51f7cf1be",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "depth",
+      "source": "D:\n    x: a .(d)+ b\n",
+      "sourceSha256": "f7086af6c07c8ef31d0c8d9e9340cc4e5159af742e912c7a1327f85f2e746c68",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "paths",
+      "source": "D:\n    x: a\\b(1)\n",
+      "sourceSha256": "a0589ba4d4d35ce4c9810c253808d75a71213bd54f57b59de42207d1732ece33",
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "syntax": {
+    "parser": "lmx-dev/js-parser",
+    "profile": "repair-2026-12-14",
+    "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+    "results": [
+      {
+        "source": "words",
+        "status": "parsed",
+        "statements": 4,
+        "tokens": 19,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "literals",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 12,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "calls",
+        "status": "parsed",
+        "statements": 4,
+        "tokens": 16,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "squares",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 14,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "records",
+        "status": "parsed",
+        "statements": 10,
+        "tokens": 41,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "trees",
+        "status": "parsed",
+        "statements": 8,
+        "tokens": 40,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "heads",
+        "status": "parsed",
+        "statements": 3,
+        "tokens": 14,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "comment",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 5,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "depth",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 11,
+        "errors": [],
+        "unsupported": []
+      },
+      {
+        "source": "paths",
+        "status": "parsed",
+        "statements": 2,
+        "tokens": 10,
+        "errors": [],
+        "unsupported": []
+      }
+    ],
+    "execution": "completed"
+  },
+  "historicalSource": "lmx-dev/old/redesign/sonnet/parser-port/parser_output_samples.py",
+  "kernel3GoldenGenerated": false
+}

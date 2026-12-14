@@ -1,0 +1,17 @@
+ProjectionMessage:
+    total :int 0
+    last :int 0
+    seq :int
+    delta :int
+    return: int
+    apply:
+        throws: Gap
+        if: seq <= \last
+            return: query()
+        if: seq != \last + 1
+            throw: Gap()
+        \total += delta
+        \last := seq
+        return: query()
+    query:
+        return: \total

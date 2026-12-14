@@ -35,8 +35,8 @@ class SpecTests(unittest.TestCase):
                     "retained DATA frame": "binding.retained_data",
                     "чистый граф и исполнение": "graph.pure_graph", "краткие правила LMX": "guide.short",
                     "краткая грамматика": "guide.grammar", "краткая семантика": "guide.semantics",
-                    "первый этап": "plan.stages", "очередь грамматики": "plan.grammar",
-                    "приёмка общего кадра DATA": "plan.retained_data", "тесты кадров DATA": "tests.data_frames",
+                    "тесты кадров DATA": "tests.data_frames", "новые правила LMX": "astra.repair",
+                    "одиночное объявление": "astra.declarations", "таблицы модификаторов": "astra.modifiers",
                     "callback reentry tests": "tests.reentry", "миграция тестов L2": "tests.l2_migration",
                     "выборка P0": "tests.p0_migration"}
         for query, rule in expected.items():
@@ -47,6 +47,9 @@ class SpecTests(unittest.TestCase):
                 source = answer["source"]
                 lines = (ROOT / source["file"]).read_bytes().decode("utf-8-sig").splitlines(keepends=True)
                 self.assertEqual(answer["text"], "".join(lines[source["lineStart"]-1:source["lineEnd"]]))
+        for rule in ("plan.stages", "plan.grammar", "plan.retained_data"):
+            with self.subTest(retired_rule=rule):
+                self.assertEqual(index.search(rule)["status"], "notFound")
         for topic, examples in (("tensor.depth", (".(2)op", ".(0)op")),
                                 ("tensor.assignment", ("(a b c) := f()", ".:", "broadcast"))):
             with self.subTest(topic=topic):
@@ -87,7 +90,7 @@ class SpecTests(unittest.TestCase):
                 "# Coordination\n"
                 "References: `design/stage-3-translator/DESIGN.md#selected-call-translation`, "
                 "`design/stage-3-translator/DESIGN.md#missing-anchor`, and "
-                "`lmx-dev/kernel-draft/VERIFICATION.md#selected-calls-20261211`.\n"
+                "`lmx-dev/kernel-3/VERIFICATION.md#selected-calls-20261211`.\n"
                 "plan-only free lookup phrase\n"
                 + ("padding " * 400),
                 encoding="utf-8",
@@ -128,7 +131,7 @@ class SpecTests(unittest.TestCase):
 
             with self.subTest(query="unindexed referenced path"):
                 answer = index.search(
-                    "lmx-dev/kernel-draft/VERIFICATION.md#selected-calls-20261211", 1000)
+                    "lmx-dev/kernel-3/VERIFICATION.md#selected-calls-20261211", 1000)
                 self.assertEqual(answer["status"], "notFound", answer)
             with self.subTest(query="indexed path and anchor"):
                 answer = index.search("design/stage-3-translator/DESIGN.md#selected-call-translation", 1000)
@@ -230,7 +233,7 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(self.run_fixture()["execution"], "unavailable")
             # A second Python process must see the exact same atomic lock.
             cmd = [sys.executable, "-m", "tools.lmx_dev", "--root", str(self.root), "--config", str(self.config),
-                   "check", str(self.source)]
+                   "check", str(self.source), "--closure", "accepted"]
             p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             self.assertIn("Pipeline busy", json.loads(p.stdout)["message"])
         (self.root / "busy").touch()
@@ -265,27 +268,26 @@ class RunnerTests(unittest.TestCase):
 
 class ProtocolTests(unittest.IsolatedAsyncioTestCase):
     async def test_mcp_cancellation_persists_receipt_and_kills_child(self):
-        from fastmcp import Client
-        import mcp.types
-        from tools.lmx_dev.server import create_server
+        from tools.lmx_dev.stdio_client import Client
         fixture = RunnerTests()
         fixture.setUp()
         try:
             fixture.configure("tree", timeout=15)
-            server = create_server(fixture.runner)
-            async with Client(server) as client:
+            async with Client(fixture.root, fixture.config) as client:
                 # asyncio task cancellation alone is not an MCP cancellation notification.
-                # The SDK allocates this monotonically increasing ID to the next request.
-                request_id = client.session._request_id
-                task = asyncio.create_task(client.call_tool("check_file", {"file": str(fixture.source)}))
+                request_id = client.sequence + 1
+                task = asyncio.create_task(client.call_tool("check_file", {"file": str(fixture.source),
+                                                                          "closure": "accepted"}))
                 deadline = time.monotonic() + 8
                 while not list((fixture.root / "runs").glob("*/result.txt")):
                     if time.monotonic() > deadline:
                         self.fail("Fixture never started")
                     await asyncio.sleep(.05)
-                await client.session.send_notification(mcp.types.ClientNotification(
-                    mcp.types.CancelledNotification(params=mcp.types.CancelledNotificationParams(
-                        requestId=request_id, reason="test cancellation"))))
+                await client.notify("notifications/cancelled", {"requestId": request_id,
+                                                                "reason": "test cancellation"})
+                # The protocol sends no reply for a cancelled call. Stop the local reader;
+                # the persisted receipt below proves the worker performed cleanup.
+                task.cancel()
                 await asyncio.wait_for(asyncio.gather(task, return_exceptions=True), timeout=8)
                 receipt = next((fixture.root / "runs").glob("*/receipt.json"))
                 while json.loads(receipt.read_text())["execution"] == "running":
@@ -302,32 +304,29 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
             fixture.tearDown()
 
     async def test_stdio_real_handshake_and_tools(self):
-        from fastmcp import Client
-        from fastmcp.client.transports import StdioTransport
+        from tools.lmx_dev.stdio_client import Client
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         config = Path(temp.name) / "unconfigured.json"
-        transport = StdioTransport(command=sys.executable,
-                                   args=["-m", "tools.lmx_dev", "--config", str(config), "serve"],
-                                   cwd=str(ROOT))
-        async with Client(transport) as client:
-            names = {tool.name for tool in await client.list_tools()}
+        async with Client(ROOT, config) as client:
+            names = {tool["name"] for tool in await client.list_tools()}
             self.assertEqual(names, {"get_spec_rule", "check_file", "bootstrap", "service_status", "check_docs_edit",
                                      "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"})
             result = await client.call_tool("get_spec_rule", {"topic": "R0"})
-            self.assertEqual(result.data["ruleId"], "program.root_startup")
+            self.assertEqual(result["ruleId"], "program.root_startup")
             result = await client.call_tool("get_spec_rule", {"topic": "[5]type"})
-            self.assertEqual(result.data["ruleId"], "types.prefix")
+            self.assertEqual(result["ruleId"], "types.prefix")
             result = await client.call_tool("get_spec_rule", {
                 "topic": "work_plan.md#not-a-real-anchor", "max_chars": 1000})
-            self.assertEqual(result.data["status"], "notFound", result.data)
-            result = await client.call_tool("get_spec_rule", {"topic": "work_plan.md#coordination-20261211"})
-            self.assertEqual(result.data["status"], "found", result.data)
-            self.assertEqual(result.data["source"]["file"], "work_plan.md")
+            self.assertEqual(result["status"], "notFound", result)
+            result = await client.call_tool("get_spec_rule", {"topic": "astra.declarations", "max_chars": 80000})
+            self.assertEqual(result["status"], "found", result)
+            self.assertEqual(result["source"]["file"], "lmx-dev/redesign/astra/01-LMX-rules.ru.md")
             result = await client.call_tool("get_spec_rule", {"topic": "then"})
-            self.assertEqual(result.data["status"], "ambiguous", result.data)
-            result = await client.call_tool("check_file", {"file": "missing.lm2", "phase": "static"})
-            self.assertEqual(result.data["execution"], "unavailable")
+            self.assertEqual(result["status"], "ambiguous", result)
+            reply = await client.call_tool("check_file", {"file": "missing.lm2", "phase": "static"}, raw=True)
+            self.assertTrue(reply["isError"])
+            self.assertEqual(reply["structuredContent"]["execution"], "unavailable")
 
 
 if __name__ == "__main__":

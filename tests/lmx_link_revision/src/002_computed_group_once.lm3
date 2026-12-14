@@ -1,13 +1,13 @@
 Parts: 2 + 3
 Factory:
-    int: calls 0
+    calls :int 0
     return: lmx
     produce:
-        node\calls += 1
+        \calls += 1
         return: @Parts
 
 Sink:
-    int: value
+    value :int
     return: int
     read:
         return: value
@@ -15,5 +15,5 @@ Sink:
 Probe:
     return: int
     run:
-        int: value Sink\read(10 * Factory\produce())
+        value :int Sink\read(10 * Factory\produce())
         return: value * 10 + Factory\calls

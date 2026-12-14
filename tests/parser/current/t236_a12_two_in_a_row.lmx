@@ -1,2 +1,2 @@
-@int: a x
-@char: b y
+a :@int x
+b :@char y

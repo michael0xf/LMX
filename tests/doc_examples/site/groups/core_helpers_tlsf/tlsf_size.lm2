@@ -1,2 +1,2 @@
-size_t: measured := os\memory\tlsf\tlsf_size()
-int: atLeast16 := measured >= 16
+measured :size_t os\memory\tlsf\tlsf_size()
+atLeast16 :int (measured >= 16)

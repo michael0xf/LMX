@@ -1,5 +1,5 @@
 ExternalContext:
-    context: int: x
+    context: x :int
     Worker:
         write:
             x := 9
@@ -7,6 +7,6 @@ ExternalContext:
 RunExternalPlace:
     return: int
     run:
-        context: int: x := 5
+        context: x :int 5
         ExternalContext\Worker\write()
         return: x

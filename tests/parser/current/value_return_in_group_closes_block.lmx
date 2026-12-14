@@ -1,6 +1,6 @@
 D: (
     Point:
-        size_t: x 4U
+        x :size_t 4U
     return: 9
-    size_t: y 2U
+    y :size_t 2U
 )

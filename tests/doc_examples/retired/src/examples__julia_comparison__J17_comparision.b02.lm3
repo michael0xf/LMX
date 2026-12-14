@@ -1,7 +1,0 @@
-Example:
-    @: target
-    @: values
-    return: @
-    run:
-        throws: copy(append\throws)
-        return: append(target; values)

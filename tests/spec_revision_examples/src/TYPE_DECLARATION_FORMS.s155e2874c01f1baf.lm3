@@ -1,0 +1,4 @@
+value :int 7
+p1 :@int @value
+p2 :@@int @p1
+p3 :@@@int @p2

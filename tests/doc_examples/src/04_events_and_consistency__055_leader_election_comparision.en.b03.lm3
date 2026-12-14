@@ -1,0 +1,11 @@
+CandidateMessage:
+    @: coordinator resource
+    id :int
+    return: int
+    attempt:
+        token :int coordinator\acquire(id)
+        if: token = 0
+            return: 0
+        result :int resource\writeIfCurrent(token id)
+        coordinator\release(id token)
+        return: result

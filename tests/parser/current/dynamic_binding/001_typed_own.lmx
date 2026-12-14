@@ -1,5 +1,5 @@
 TypedInput:
-    context: int: x
+    context: x :int
     return: int
     write:
         x := 9

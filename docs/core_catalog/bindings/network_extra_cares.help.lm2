@@ -100,7 +100,7 @@ C99Help_network_extra_cares:
             observeAddressByte3 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte3
             return: int
             check:
-                throws: copy(@observeAddressByte0\throws) copy(@observeAddressByte1\throws) copy(@observeAddressByte2\throws) copy(@observeAddressByte3\throws)
+                throws: copy(@(observeAddressByte0\throws)) copy(@(observeAddressByte1\throws)) copy(@(observeAddressByte2\throws)) copy(@(observeAddressByte3\throws))
                 savedAddressByte0 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte0 observeAddressByte0
                 savedAddressByte1 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte1 observeAddressByte1
                 savedAddressByte2 :@C99Help_network_extra_cares\Contracts\ObserveAddressByte2 observeAddressByte2

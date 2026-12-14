@@ -16,7 +16,7 @@ from .new_sources import source_set,settings
 from .process import execute
 from .runner import Runner,Unavailable,machine_lock,sha,snapshot,write_json
 from .source_catalogue import SourceCatalogue,producer_hash,page
-from .tree_selection import DEFAULT_TREE,KERNEL2_TREE,select_tree
+from .tree_selection import DEFAULT_TREE,DRAFT_TREE,select_tree
 
 
 class ScopeConflict(ValueError):
@@ -49,19 +49,19 @@ class GraphTools:
 
     def _scope(self,scope,tree_root=DEFAULT_TREE,entry_override='',require_entry=True):
         tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
-        kernel2=self.root/KERNEL2_TREE
-        values=[scope] if isinstance(scope,str) else list(scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/']))
+        kernel2=self.root/DRAFT_TREE
+        values=[scope] if isinstance(scope,str) else list(scope or ([tree.name] if tree.name == DRAFT_TREE else ['src/','lmx-dev/']))
         files=set();entries=set();model={'data_model':'lp64','target_os':'linux'}; manifests=[];profiles=set()
         for value in values:
             lexical=Path(os.path.abspath(self.root/value)) if isinstance(value,str) else self.root
             path=self._path(value)
-            if tree.name == KERNEL2_TREE and (not lexical.is_relative_to(tree.path) or not path.is_relative_to(tree.path)):
+            if tree.name == DRAFT_TREE and (not lexical.is_relative_to(tree.path) or not path.is_relative_to(tree.path)):
                 raise ValueError('Catalogue scope must stay in the selected tree')
             if tree.name == DEFAULT_TREE and (lexical.is_relative_to(kernel2) or path.is_relative_to(kernel2)):
-                raise ValueError('Select kernel-2 to index its sources')
+                raise ValueError('Select kernel-draft explicitly to index its sources')
             manifest=path if path.name=='bootstrap-check.json' else path/'bootstrap-check.json' if path.is_dir() else None
             if manifest and manifest.is_file():
-                if tree.name == KERNEL2_TREE and (manifest != tree.manifest or manifest.resolve() != tree.manifest):
+                if tree.name == DRAFT_TREE and (manifest != tree.manifest or manifest.resolve() != tree.manifest):
                     raise ValueError('The selected tree must use its own bootstrap-check manifest')
                 data=json.loads(manifest.read_text(encoding='utf-8-sig'))
                 candidates=[]
@@ -91,7 +91,7 @@ class GraphTools:
         names=[]
         for path in sorted(files):
             actual=self._path(path.relative_to(self.root).as_posix())
-            if tree.name == KERNEL2_TREE and not actual.is_relative_to(tree.path):
+            if tree.name == DRAFT_TREE and not actual.is_relative_to(tree.path):
                 raise ValueError('Catalogue input escapes the selected tree')
             if tree.name == DEFAULT_TREE and actual.is_relative_to(kernel2):
                 raise ValueError('Another kernel tree requires its own catalogue')
@@ -187,7 +187,7 @@ class GraphTools:
                     'items':[],'truncated':False,'nextOffset':None}
         if phase!='syntax' and not (entry or manifest_entry):
             return {'result':'notRun','message':'Static/translate inventory needs an explicit entry or a closure manifest entry.','items':[],'truncated':False,'nextOffset':None}
-        actual_scope=scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/'])
+        actual_scope=scope or ([tree.name] if tree.name == DRAFT_TREE else ['src/','lmx-dev/'])
         return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,**model,'scope':actual_scope,'treeRoot':tree.name},manifests,offset=offset,limit=limit)
 
     def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000,tree_root=DEFAULT_TREE):

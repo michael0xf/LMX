@@ -1,5 +1,5 @@
 TileNumber:
     return: int
     run:
-        int: encodedTile := 0x40000007
+        encodedTile :int 0x40000007
         return: document\map\cute_tiled\cute_tiled_unset_flags(encodedTile)

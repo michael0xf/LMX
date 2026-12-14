@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := os\time\sdl\GetCurrentTime(ticks)
+matches :int 0
+flag :native_bool os\time\sdl\GetCurrentTime(ticks)
 if: flag
     matches += 1

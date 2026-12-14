@@ -53,16 +53,16 @@
         "content": [
           {
             "type": "text",
-            "text": "int: result 3"
+            "text": "result :int 3"
           },
           {
             "type": "text",
-            "text": "{\"format\":\"application/lmx\",\"document\":\"int: result 3\"}"
+            "text": "{\"format\":\"application/lmx\",\"document\":\"result :int 3\"}"
           }
         ],
         "structuredContent": {
           "format": "application/lmx",
-          "document": "int: result 3"
+          "document": "result :int 3"
         },
         "isError": false
       }

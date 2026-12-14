@@ -1,0 +1,16 @@
+stream:
+    reads :int 0
+    return: int
+    next:
+        \reads += 1
+        if: \reads <= 3
+            return: \reads * 5
+        return: -1
+
+scanning:
+    return: int
+    demo:
+        int: c := 0, total := 0
+        while: (c := stream\next()) != -1
+            total += c
+        return: total * 100 + stream\reads * 10 + (c = -1)

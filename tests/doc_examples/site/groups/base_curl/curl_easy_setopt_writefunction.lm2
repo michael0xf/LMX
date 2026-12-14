@@ -1,2 +1,2 @@
-net\curl\CURLcode: status := net\curl\curl_easy_setopt_writefunction(easy receiveBody)
-int: receiverReady := status = 0
+status :net\curl\CURLcode net\curl\curl_easy_setopt_writefunction(easy receiveBody)
+receiverReady :int (status = 0)

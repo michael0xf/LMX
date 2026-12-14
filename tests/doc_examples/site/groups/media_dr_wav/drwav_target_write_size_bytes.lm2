@@ -1,8 +1,8 @@
 ReadDrwavTargetWriteSizeBytes:
-    const: @audio\dr_wav\drwav_data_format: pFormat
-    audio\dr_wav\drwav_uint64: totalFrameCount
-    @audio\dr_wav\drwav_metadata: pMetadata
-    audio\dr_wav\drwav_uint32: metadataCount
+    const: pFormat :@audio\dr_wav\drwav_data_format
+    totalFrameCount :audio\dr_wav\drwav_uint64
+    pMetadata :@audio\dr_wav\drwav_metadata
+    metadataCount :audio\dr_wav\drwav_uint32
     return: audio\dr_wav\drwav_uint64
     run:
         return: audio\dr_wav\drwav_target_write_size_bytes(pFormat totalFrameCount pMetadata metadataCount)

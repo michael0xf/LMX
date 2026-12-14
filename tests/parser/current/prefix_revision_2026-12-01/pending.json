@@ -1,6 +1,6 @@
 {
   "schema": "lmx-prefix-fixtures-pending-v1",
-  "revision": "2026-12-01",
+  "revision": "2026-12-14",
   "authority": [
     "docs/spec/TYPE_DECLARATION_FORMS.md",
     "docs/spec/LMX_grammar.en.md"
@@ -21,7 +21,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "0f7119b1dcc70bd1b3ede0f69f583b0360497521ceee18f39b08a2ee47d63e0d"
+      "source_sha256": "0f7119b1dcc70bd1b3ede0f69f583b0360497521ceee18f39b08a2ee47d63e0d",
+      "source_sha256_before_repair": "0f7119b1dcc70bd1b3ede0f69f583b0360497521ceee18f39b08a2ee47d63e0d",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 202,
@@ -35,7 +37,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "af7f698baa3f91d6b42fa9b2cda2f75cf4a76c90dcb0ded22121eec69a6b1ece"
+      "source_sha256": "f9c5a3296858df3e26ae020711126b6b244174853301016eceb25c23c2e35498",
+      "source_sha256_before_repair": "af7f698baa3f91d6b42fa9b2cda2f75cf4a76c90dcb0ded22121eec69a6b1ece",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 203,
@@ -49,7 +53,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "bd207602b172c7d4a205ad454292082be13557b84141fdd8289fc9407f1fcdd0"
+      "source_sha256": "45e98436caa756c491104be53a0b96d00015346644d2651526e6cbda42712004",
+      "source_sha256_before_repair": "bd207602b172c7d4a205ad454292082be13557b84141fdd8289fc9407f1fcdd0",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 204,
@@ -63,7 +69,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "7437cb66bb4637238cf4abc15dea3a4fa35a5f0e8d816f841fcf7afae73f4713"
+      "source_sha256": "3e4ae3637f6e7251dcb60facaecdca9dfe16b3a065764247c2327c1568844edf",
+      "source_sha256_before_repair": "7437cb66bb4637238cf4abc15dea3a4fa35a5f0e8d816f841fcf7afae73f4713",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 205,
@@ -77,7 +85,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "68d9ee2cf1e80c3ec50926045c5f317982bf01e81a4e46708684c12b6983654c"
+      "source_sha256": "1d633851a8a7a28d0d6537f696007ec099e9e21e8476bac0dd5893b4d35523e2",
+      "source_sha256_before_repair": "68d9ee2cf1e80c3ec50926045c5f317982bf01e81a4e46708684c12b6983654c",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 207,
@@ -91,7 +101,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f"
+      "source_sha256": "2b4aca7dd2a48248cae0d9b53368e4a2751e3e2e9c949881b2645497cf4ebe74",
+      "source_sha256_before_repair": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 208,
@@ -105,7 +117,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "ba83d560455c9bbec0714840b1bdf85dd6ced102fe2e17c846fe766323bf3a47"
+      "source_sha256": "345d0e1800d6c203fa19996c8e00c15f1fd68ac68499e5b82feb3fb4bce98e5c",
+      "source_sha256_before_repair": "ba83d560455c9bbec0714840b1bdf85dd6ced102fe2e17c846fe766323bf3a47",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 209,
@@ -119,7 +133,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e"
+      "source_sha256": "b7a932ae4e1285afb60f5cac8dc83e0d6140fbe972c3bde86631c92ed3eba86d",
+      "source_sha256_before_repair": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 214,
@@ -133,7 +149,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "de954ba625b8ed2feffac4ccc855532397d930525d2e66dd55641e5057216700"
+      "source_sha256": "d4eeb68dfec44d4a8875a9340cd21c091095abe5553e03e1af92557f4d0ee09d",
+      "source_sha256_before_repair": "de954ba625b8ed2feffac4ccc855532397d930525d2e66dd55641e5057216700",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 215,
@@ -147,7 +165,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "e9e31669fc824bf1bfd9e3367f157f0a1ee96ff7ef2b2cb8d2554f8d32d3fc55"
+      "source_sha256": "97972c95bee7150ce2982ac593a404405e0904810faf3a9939aabda93292c10e",
+      "source_sha256_before_repair": "e9e31669fc824bf1bfd9e3367f157f0a1ee96ff7ef2b2cb8d2554f8d32d3fc55",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 216,
@@ -161,7 +181,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "5911e8d1f0df56cefb2f5a2814bf9d62a6cfa3d21684ae0f4c5bf41425629109"
+      "source_sha256": "6d602861c91c361fdc4e5a3dcb3c0a6e35e3bc45ff3fe82c186c4c57ad606850",
+      "source_sha256_before_repair": "5911e8d1f0df56cefb2f5a2814bf9d62a6cfa3d21684ae0f4c5bf41425629109",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 217,
@@ -175,7 +197,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "d6747ee17bc98c1d89bda7fd6bfcfe00f5b19a4d99493db6846c2f2ad3201f35"
+      "source_sha256": "5dcc25aa1a4b7c8d09d4f9d295ee03370ee5a55053cd55e8a3df957805a7bd0e",
+      "source_sha256_before_repair": "d6747ee17bc98c1d89bda7fd6bfcfe00f5b19a4d99493db6846c2f2ad3201f35",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 220,
@@ -189,7 +213,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "7785f11d5cb88d7468c41b6c4309b82c561c5787f7c0f6ebd05e288afc198eef"
+      "source_sha256": "7785f11d5cb88d7468c41b6c4309b82c561c5787f7c0f6ebd05e288afc198eef",
+      "source_sha256_before_repair": "7785f11d5cb88d7468c41b6c4309b82c561c5787f7c0f6ebd05e288afc198eef",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 221,
@@ -203,7 +229,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "ade93e89529f7c78f258152bafa95f00c30697f2a74083a8fa6cbd30a7e2fdc7"
+      "source_sha256": "6d97cfc95a08ca0af9d56c207068d423373c0324bda4eed1a09831b7b63de9ac",
+      "source_sha256_before_repair": "ade93e89529f7c78f258152bafa95f00c30697f2a74083a8fa6cbd30a7e2fdc7",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 222,
@@ -217,7 +245,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "b0ab9b1717e0bdfd37d40870e7e096ada1ff7fbad9d2ff64e82a11a1bdfad284"
+      "source_sha256": "50050e8f3c3c472cf105f910c47adcb89d0960ce75356056ba14e451ee2e12c0",
+      "source_sha256_before_repair": "b0ab9b1717e0bdfd37d40870e7e096ada1ff7fbad9d2ff64e82a11a1bdfad284",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 225,
@@ -231,7 +261,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "0ce234754cfc14341be88bc0b7e320beec3ba9e1e4d62ac14683aed337d2f626"
+      "source_sha256": "ee9b74ba7212772dcef659ced9b09ae10183f9501d68dcff4e4309f46b99ac75",
+      "source_sha256_before_repair": "0ce234754cfc14341be88bc0b7e320beec3ba9e1e4d62ac14683aed337d2f626",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 226,
@@ -245,7 +277,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "1656828c41cff97098da3cf0160bd8bc85c2269fc51a1716d623d5643f1d2335"
+      "source_sha256": "1a642f5c7542afb3ad4d7c13e560a2fdebc4627d41565a7a289f2614343b3e5b",
+      "source_sha256_before_repair": "1656828c41cff97098da3cf0160bd8bc85c2269fc51a1716d623d5643f1d2335",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 232,
@@ -259,7 +293,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "13ff2e5ab26e7d4de39b58d4f60f53e0643a3abadb6376e822d123c97e90c278"
+      "source_sha256": "619257527c5815c99a9e1137bf566ca0974298a6bd0df3b546c1f540b3cd8d5d",
+      "source_sha256_before_repair": "13ff2e5ab26e7d4de39b58d4f60f53e0643a3abadb6376e822d123c97e90c278",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 233,
@@ -273,7 +309,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "26618c76795d8f540a84abdf4f3e6e59583cfee2e87652973af4fa34b51006a2"
+      "source_sha256": "8e9a5bc6a6e6b4471755d3fca1475be0d547ae2d3fbc76bcf7f252888168c445",
+      "source_sha256_before_repair": "26618c76795d8f540a84abdf4f3e6e59583cfee2e87652973af4fa34b51006a2",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 234,
@@ -287,7 +325,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "81bdd57ecb818b90e58f525fcb9fb783465900c0dad4d1bd83c6ae9dd827af63"
+      "source_sha256": "e809e5aeb51a8bb0d4f3d8a13b214a1538f139d155036d8d2216e1282c96759a",
+      "source_sha256_before_repair": "81bdd57ecb818b90e58f525fcb9fb783465900c0dad4d1bd83c6ae9dd827af63",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 235,
@@ -301,7 +341,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "0e8748ce4333e8803c383926a1d263df2d9b04aed031f18d8c0aef713f0392bb"
+      "source_sha256": "5b0d6e3537fa737c24d2707f3bc625dcab8ba499ca959117def831cc74edd954",
+      "source_sha256_before_repair": "0e8748ce4333e8803c383926a1d263df2d9b04aed031f18d8c0aef713f0392bb",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 236,
@@ -315,7 +357,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f"
+      "source_sha256": "2b4aca7dd2a48248cae0d9b53368e4a2751e3e2e9c949881b2645497cf4ebe74",
+      "source_sha256_before_repair": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 237,
@@ -329,7 +373,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e"
+      "source_sha256": "b7a932ae4e1285afb60f5cac8dc83e0d6140fbe972c3bde86631c92ed3eba86d",
+      "source_sha256_before_repair": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 238,
@@ -343,7 +389,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "335e4822ae854526b1fbdc2784109b88ca562cdba063b022efa907889e3c1fdf"
+      "source_sha256": "3cf9cf6a059886b48e397a04574e2d6b42dbefe72da73eca014d5bc6cef11fd2",
+      "source_sha256_before_repair": "335e4822ae854526b1fbdc2784109b88ca562cdba063b022efa907889e3c1fdf",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 239,
@@ -369,7 +417,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f8d7396af1718f8ffb9a2fd4e1ca94f60413343751fbbdb4657f7c085f7bf2a7"
+      "source_sha256": "95d9c969ac211dd3f9efa6e648ca8b2e89cf3134a41688e53582df103a408aff",
+      "source_sha256_before_repair": "f8d7396af1718f8ffb9a2fd4e1ca94f60413343751fbbdb4657f7c085f7bf2a7",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 241,
@@ -407,7 +457,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "7e3bf9c4fd994f5285ff0f1ca258ba273e010c152cd482b2aefb7c99158990bd"
+      "source_sha256": "b66b19a0fbd70af5f4e9f99eb5ea438d70e6b326c552adb6f94d1da11f33c51a",
+      "source_sha256_before_repair": "7e3bf9c4fd994f5285ff0f1ca258ba273e010c152cd482b2aefb7c99158990bd",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 244,
@@ -421,7 +473,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "5b55d81d4f21412b9763e1ff50d23715ca0ccc2dd0faca1d8bc7d845a4b9ed51"
+      "source_sha256": "5b55d81d4f21412b9763e1ff50d23715ca0ccc2dd0faca1d8bc7d845a4b9ed51",
+      "source_sha256_before_repair": "5b55d81d4f21412b9763e1ff50d23715ca0ccc2dd0faca1d8bc7d845a4b9ed51",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 245,
@@ -435,7 +489,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "ffc16987d607636a82b3eb863f6060734dc2e0aa234e9ef83fdf3227d37c2654"
+      "source_sha256": "ffc16987d607636a82b3eb863f6060734dc2e0aa234e9ef83fdf3227d37c2654",
+      "source_sha256_before_repair": "ffc16987d607636a82b3eb863f6060734dc2e0aa234e9ef83fdf3227d37c2654",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 246,
@@ -449,7 +505,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "b8c134167b9d21715972bcfd4a6e1a350f3a5290575b4459c0d221a314a94754"
+      "source_sha256": "b8c134167b9d21715972bcfd4a6e1a350f3a5290575b4459c0d221a314a94754",
+      "source_sha256_before_repair": "b8c134167b9d21715972bcfd4a6e1a350f3a5290575b4459c0d221a314a94754",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 249,
@@ -463,7 +521,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e"
+      "source_sha256": "b7a932ae4e1285afb60f5cac8dc83e0d6140fbe972c3bde86631c92ed3eba86d",
+      "source_sha256_before_repair": "921e9303c339c5feb246618e28e4cf704f87a73fa8b80eac5063a9d5010dc72e",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 251,
@@ -477,7 +537,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "0d160a55d36cd3de06c20694dda8d0906ddab1502946ccc7b8fb6c2c53c2e069"
+      "source_sha256": "cbaa2779c4e14d5021d26c0dcc3b0549a8a89e7cb519dec04b3014a59392a690",
+      "source_sha256_before_repair": "0d160a55d36cd3de06c20694dda8d0906ddab1502946ccc7b8fb6c2c53c2e069",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 252,
@@ -491,7 +553,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "1f1e1a7929eaa229e3ffc5c0bc536ea9a411bab1feaa93678562d4aaab5257b8"
+      "source_sha256": "384eacc12f7384f45f419ba7f4ceb5922e032ec8f614af1ad84161ae9c0708f5",
+      "source_sha256_before_repair": "1f1e1a7929eaa229e3ffc5c0bc536ea9a411bab1feaa93678562d4aaab5257b8",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 262,
@@ -505,7 +569,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f45d336caf1f6f53d46140184e88386a9e05b72b477e27f87c54ba5c47fe4c90"
+      "source_sha256": "438cf98c1d267f1c13670616c1501e18d97d8de28918a8ee3466c44d08b02927",
+      "source_sha256_before_repair": "f45d336caf1f6f53d46140184e88386a9e05b72b477e27f87c54ba5c47fe4c90",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 268,
@@ -531,7 +597,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "1da17d6f1b854908dcbbbac415aebb84a8347315df301a92e364f43056174d4c"
+      "source_sha256": "1da17d6f1b854908dcbbbac415aebb84a8347315df301a92e364f43056174d4c",
+      "source_sha256_before_repair": "1da17d6f1b854908dcbbbac415aebb84a8347315df301a92e364f43056174d4c",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 276,
@@ -545,7 +613,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "95a97077b89d39de37981e3e1a4cc4c4c5e75db5d3e658678da9cee04f35f154"
+      "source_sha256": "95a97077b89d39de37981e3e1a4cc4c4c5e75db5d3e658678da9cee04f35f154",
+      "source_sha256_before_repair": "95a97077b89d39de37981e3e1a4cc4c4c5e75db5d3e658678da9cee04f35f154",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 277,
@@ -559,7 +629,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "0b97414a8bd5d911b6a78e5e05ee8a9838a904a04f0978aca240f49f01085d17"
+      "source_sha256": "0b97414a8bd5d911b6a78e5e05ee8a9838a904a04f0978aca240f49f01085d17",
+      "source_sha256_before_repair": "0b97414a8bd5d911b6a78e5e05ee8a9838a904a04f0978aca240f49f01085d17",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 279,
@@ -573,7 +645,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "c7c12d6f168d51f22269a6e3a01fa521dfa5b7901b7523ce4ad3cee617e6d469"
+      "source_sha256": "c7c12d6f168d51f22269a6e3a01fa521dfa5b7901b7523ce4ad3cee617e6d469",
+      "source_sha256_before_repair": "c7c12d6f168d51f22269a6e3a01fa521dfa5b7901b7523ce4ad3cee617e6d469",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 282,
@@ -611,7 +685,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "e9226ee71c2d9ba680a5b9dfed25a45b0863d3c111b9e89e600dc12e1a39ec54"
+      "source_sha256": "e9226ee71c2d9ba680a5b9dfed25a45b0863d3c111b9e89e600dc12e1a39ec54",
+      "source_sha256_before_repair": "e9226ee71c2d9ba680a5b9dfed25a45b0863d3c111b9e89e600dc12e1a39ec54",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 286,
@@ -649,7 +725,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "a4db77df4cfd2a0100de14807d588b7703f637513b0e5f9a142ce8e42f4acb55"
+      "source_sha256": "99f9e4d122ec5b79e20f958888b6aafd52ece234f3feb7076eda82b8e8e317b5",
+      "source_sha256_before_repair": "a4db77df4cfd2a0100de14807d588b7703f637513b0e5f9a142ce8e42f4acb55",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 292,
@@ -663,7 +741,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f49148d2b3ffc3d4cfef3d425b549ad92001a6743f2d97281f20ab47206df14f"
+      "source_sha256": "f49148d2b3ffc3d4cfef3d425b549ad92001a6743f2d97281f20ab47206df14f",
+      "source_sha256_before_repair": "f49148d2b3ffc3d4cfef3d425b549ad92001a6743f2d97281f20ab47206df14f",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 293,
@@ -703,7 +783,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "fa753709d1bbe0222d096a3562f5459f818ae36a7e94282c3a4e47717bdd54bf"
+      "source_sha256": "90c35063930522421336984cfcbb280422801c1cf03533cf5a91ac607244135a",
+      "source_sha256_before_repair": "fa753709d1bbe0222d096a3562f5459f818ae36a7e94282c3a4e47717bdd54bf",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 304,
@@ -755,7 +837,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "cd9e876bdf4edd09d57b37f13df330e2fc665494c50f497303cf6c01b5347108"
+      "source_sha256": "9639c47c33ce146ad02320d3af9a0e4995db6ec3ef80f65192ae16496ceed62d",
+      "source_sha256_before_repair": "cd9e876bdf4edd09d57b37f13df330e2fc665494c50f497303cf6c01b5347108",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 308,
@@ -771,7 +855,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "dab169b10eed5a313657317d156deb4b5e029b320c346e597fcff8942a6ac22d"
+      "source_sha256": "472ea29ba5993c2531fbe45e4d86c7683dae6907dfe0f012e49b04d6a643cfa7",
+      "source_sha256_before_repair": "dab169b10eed5a313657317d156deb4b5e029b320c346e597fcff8942a6ac22d",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 309,
@@ -787,7 +873,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "3afeda173f148be1355ffea11e7251e28c375f7d6e5b391c9b16b0ed231a987f"
+      "source_sha256": "52a822177b3d0cd5cb980f269b94bee25a1bf9c1f4933a4d23985b10458bca6d",
+      "source_sha256_before_repair": "3afeda173f148be1355ffea11e7251e28c375f7d6e5b391c9b16b0ed231a987f",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 310,
@@ -803,7 +891,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "60e9d66c7e7349ea79a3b383d5582451831f8b756ae8966a0cc19210a88c18a8"
+      "source_sha256": "2a5fdcbf41bdf6bd9c3788cd7bdad839f6982b7551be5f1eb8f9cda5a9a66da6",
+      "source_sha256_before_repair": "60e9d66c7e7349ea79a3b383d5582451831f8b756ae8966a0cc19210a88c18a8",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 311,
@@ -819,7 +909,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "5976c028816dc65a0c2ad58071c57b80650f46d1827ce766f958b3f290d01c93"
+      "source_sha256": "1cf314553a32b1ca09a59d147b7bab90b837209ac3a6f654911628ac23181f2a",
+      "source_sha256_before_repair": "5976c028816dc65a0c2ad58071c57b80650f46d1827ce766f958b3f290d01c93",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 312,
@@ -835,7 +927,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f"
+      "source_sha256": "2b4aca7dd2a48248cae0d9b53368e4a2751e3e2e9c949881b2645497cf4ebe74",
+      "source_sha256_before_repair": "296ca5a15ebfb5962868b9453dd2e5309322ef7e4e5c70bd9c42ffe6bb93542f",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 313,
@@ -851,7 +945,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "3dff765226bf3726d73c88ddf8ab4c36e7fe346a6060c77eef81e96d055cf272"
+      "source_sha256": "dbc6364e78efe50efcd850f6d035a8e02f3358958865f600c903a0985f115984",
+      "source_sha256_before_repair": "3dff765226bf3726d73c88ddf8ab4c36e7fe346a6060c77eef81e96d055cf272",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 314,
@@ -867,7 +963,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "6a9629cf4ae35f96aa86b5b3b44701e9ca4de76362e2f08e52ab59cdc3bc6838"
+      "source_sha256": "6a9629cf4ae35f96aa86b5b3b44701e9ca4de76362e2f08e52ab59cdc3bc6838",
+      "source_sha256_before_repair": "6a9629cf4ae35f96aa86b5b3b44701e9ca4de76362e2f08e52ab59cdc3bc6838",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 315,
@@ -883,7 +981,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "6c926d642b9bceaa8d16391913f079fa1999ad9f047489f6cd1fcbdf8794b4e9"
+      "source_sha256": "59d2980dd2c6250aee8f2fa56ce2739d1920eb8fd12ee255444faa1785a7baf8",
+      "source_sha256_before_repair": "6c926d642b9bceaa8d16391913f079fa1999ad9f047489f6cd1fcbdf8794b4e9",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 316,
@@ -899,7 +999,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f050899065b7e24503c641be6e63d945f70cec0e1c11e60802978e111ebe4825"
+      "source_sha256": "d4fde2ac706b579a6f38c54822892095b1d87dfaaca0eff0c483a250bb76dc21",
+      "source_sha256_before_repair": "f050899065b7e24503c641be6e63d945f70cec0e1c11e60802978e111ebe4825",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 317,
@@ -915,7 +1017,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "60c9cff9268c681a0c3b6acbc2bc001be059a0a57b79c648e9815b65a26edbf1"
+      "source_sha256": "475642b9eda5715daf64cbf36590b704700f9524b8605106037433eedf8f0292",
+      "source_sha256_before_repair": "60c9cff9268c681a0c3b6acbc2bc001be059a0a57b79c648e9815b65a26edbf1",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 318,
@@ -931,7 +1035,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "52edb3ee3c5d5b2d4535490f3258abb5b16c6c15632a8f44e3478b4e4186cb93"
+      "source_sha256": "067568165be5a4fc1c652aa3a6906cae9784972b1407b529a751e7df0930de71",
+      "source_sha256_before_repair": "52edb3ee3c5d5b2d4535490f3258abb5b16c6c15632a8f44e3478b4e4186cb93",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 319,
@@ -947,7 +1053,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "b058219e70813c8d4c60d4d8cffe79dd828cd86d91cb5a72e4689b55d16ca124"
+      "source_sha256": "5c6d7324f28ccb5760171e4b26a0b5f10b887fb5542f902ed7cc99ea180fe728",
+      "source_sha256_before_repair": "b058219e70813c8d4c60d4d8cffe79dd828cd86d91cb5a72e4689b55d16ca124",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 320,
@@ -963,7 +1071,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "61efbae6ee5c209c04a296c0765aa86a0dd6d56b154e6eb2b590e941ed3767ff"
+      "source_sha256": "b037f295807e73120c7aa5fbee7135b53dba796e6a424c884d736586cbfc04a0",
+      "source_sha256_before_repair": "61efbae6ee5c209c04a296c0765aa86a0dd6d56b154e6eb2b590e941ed3767ff",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 322,
@@ -979,7 +1089,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "d9f8c6d7e66ae55af764a2c26dea1fb0f4b490ae3f6667b82513917021c08b4c"
+      "source_sha256": "735da559fa915708ef431eb91bdae26f41c3559110187bfc959d1ea1f33e1f9a",
+      "source_sha256_before_repair": "d9f8c6d7e66ae55af764a2c26dea1fb0f4b490ae3f6667b82513917021c08b4c",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 323,
@@ -995,7 +1107,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "2c3452ee24b0d1d514c1a760866873a7a80387c19294fb7667749f0e0d4e3022"
+      "source_sha256": "fec3122b5b6e6720bb1684b9c9094a0ffeb9b140febeb0d9c1fdf95ba978ceb2",
+      "source_sha256_before_repair": "2c3452ee24b0d1d514c1a760866873a7a80387c19294fb7667749f0e0d4e3022",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 324,
@@ -1011,7 +1125,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "640a62af3d36c7230454725e0945191cf0be5db09e6524fd5b4d8c5192212ef6"
+      "source_sha256": "e69468671e133440eaa0e95206f4d860b149d703c943d704dd9ed1ff81dfdcd3",
+      "source_sha256_before_repair": "640a62af3d36c7230454725e0945191cf0be5db09e6524fd5b4d8c5192212ef6",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 325,
@@ -1027,7 +1143,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "0fd1ef970f7d2b0a69e6e5109eb2718c4fed4d5dfdd74bf5e28ee267f24b79b5"
+      "source_sha256": "2b6c15ee0a4ae1cefa3600985c845d446007b04bcaf5cd78e65df1144866dd8f",
+      "source_sha256_before_repair": "0fd1ef970f7d2b0a69e6e5109eb2718c4fed4d5dfdd74bf5e28ee267f24b79b5",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 326,
@@ -1043,7 +1161,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "34a905f7e48ca5d53e0cded8333ece1d00e8d30ab9d24925f0dd1f754afa478c"
+      "source_sha256": "2f06567b45724d2c2b1cc153ba499596d71c360df6773cc4f29c720bab87bd09",
+      "source_sha256_before_repair": "34a905f7e48ca5d53e0cded8333ece1d00e8d30ab9d24925f0dd1f754afa478c",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 327,
@@ -1059,7 +1179,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "5041a94b8b4271e1fbb938b47a2b07a2cf1e500fde981ce75fcc6535e3b505bd"
+      "source_sha256": "0a6de62aebd1ba7982d521cdd1a265808814a290a0028f552427c1404b71e0bb",
+      "source_sha256_before_repair": "5041a94b8b4271e1fbb938b47a2b07a2cf1e500fde981ce75fcc6535e3b505bd",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 328,
@@ -1075,7 +1197,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "58e23eee8dc184385b11bb8eeead6ca56cfae7e4dfab992d1cebebaf5e9258d4"
+      "source_sha256": "a52b0073a81c77168a768cd837a22e367eb933bd54389ad0e596991d5306cad9",
+      "source_sha256_before_repair": "58e23eee8dc184385b11bb8eeead6ca56cfae7e4dfab992d1cebebaf5e9258d4",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 329,
@@ -1091,7 +1215,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "fdc9f7126e23bc3cf998caec22a14e4181cfcce4221401d42adba9a7468ba907"
+      "source_sha256": "7c52e7cb0ba1263b06b56fcb50facbdecc4c23c558a4a13e8e6bd3b76be67071",
+      "source_sha256_before_repair": "fdc9f7126e23bc3cf998caec22a14e4181cfcce4221401d42adba9a7468ba907",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 330,
@@ -1107,7 +1233,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "49326d85e5da9799f7514f7053523ace710f44a2d15211efbf0f0a472e8ce9a9"
+      "source_sha256": "cd520ac6f6827d34387a5c2016fd5e65d488f4ba2030e59e6f180ad6d40d72f3",
+      "source_sha256_before_repair": "49326d85e5da9799f7514f7053523ace710f44a2d15211efbf0f0a472e8ce9a9",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 333,
@@ -1123,7 +1251,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "20b312729a2804cd44b86ef1bf3341e9da5bd1a830d3c24ba335ed4915d4fa15"
+      "source_sha256": "4ad01dea00dfb0237e9f230c0b530713a74a8b0c29eca9243cceff6228b33c35",
+      "source_sha256_before_repair": "20b312729a2804cd44b86ef1bf3341e9da5bd1a830d3c24ba335ed4915d4fa15",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 334,
@@ -1139,7 +1269,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "150854fc225ee5f7f8b6c132b64efc1a6091970f0ded0b692adc90038e60be15"
+      "source_sha256": "0dc9b70404446b290e4b5bc5fb9f26a8711149927597c8c0fff2ac97fe45d0ef",
+      "source_sha256_before_repair": "150854fc225ee5f7f8b6c132b64efc1a6091970f0ded0b692adc90038e60be15",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 335,
@@ -1155,7 +1287,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f310e83b880e564d48fd0c5c7dac7cbbb4f48efdd58470f1667c188be97cad30"
+      "source_sha256": "f310e83b880e564d48fd0c5c7dac7cbbb4f48efdd58470f1667c188be97cad30",
+      "source_sha256_before_repair": "f310e83b880e564d48fd0c5c7dac7cbbb4f48efdd58470f1667c188be97cad30",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 336,
@@ -1171,7 +1305,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "625480e75927ca8902e0dd029638e2cc53d6ac1359a4dcbce4fce4d1740f09a2"
+      "source_sha256": "625480e75927ca8902e0dd029638e2cc53d6ac1359a4dcbce4fce4d1740f09a2",
+      "source_sha256_before_repair": "625480e75927ca8902e0dd029638e2cc53d6ac1359a4dcbce4fce4d1740f09a2",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 337,
@@ -1243,7 +1379,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "ff79332e340b26cc6a5c382b28e8013abd93d979735442a782a195a976788e6d"
+      "source_sha256": "ff79332e340b26cc6a5c382b28e8013abd93d979735442a782a195a976788e6d",
+      "source_sha256_before_repair": "ff79332e340b26cc6a5c382b28e8013abd93d979735442a782a195a976788e6d",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 342,
@@ -1259,7 +1397,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "d79444dbab09ff5b54b8845354fa87a3def6a9052324b501cd477e48433f89cb"
+      "source_sha256": "d79444dbab09ff5b54b8845354fa87a3def6a9052324b501cd477e48433f89cb",
+      "source_sha256_before_repair": "d79444dbab09ff5b54b8845354fa87a3def6a9052324b501cd477e48433f89cb",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 343,
@@ -1337,7 +1477,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "ede164edccabcf3a7098696fb228d44f34a585962598dcd78e8069e01c3e9ba2"
+      "source_sha256": "87c79707b3952a34b487c60decd5eb3f7571528c2646c986742aef3080c17558",
+      "source_sha256_before_repair": "ede164edccabcf3a7098696fb228d44f34a585962598dcd78e8069e01c3e9ba2",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 349,
@@ -1387,7 +1529,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "ddfd148aa0a15777d4481fe91526605688f67e77734739ad9c5fc81f4a949e77"
+      "source_sha256": "ddfd148aa0a15777d4481fe91526605688f67e77734739ad9c5fc81f4a949e77",
+      "source_sha256_before_repair": "ddfd148aa0a15777d4481fe91526605688f67e77734739ad9c5fc81f4a949e77",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 353,
@@ -1401,7 +1545,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "0913d2d230628d0ea8baa63e72589d401280aeefa7efe4fb5594711846d65125"
+      "source_sha256": "dbf2d4439e4a63e15fcafb84578b085e41c58f3a0f4391ee28a02faccfe9aa48",
+      "source_sha256_before_repair": "0913d2d230628d0ea8baa63e72589d401280aeefa7efe4fb5594711846d65125",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 358,
@@ -1415,7 +1561,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "fe7e95ca4a51e31461fe774f46e4af5507ee3a61df5f8025d3885214c53a99c6"
+      "source_sha256": "2c4dd0b05878e96c4c8b96943b74da33ed8b9362c9db3dad4268e5a0d2a1f6c2",
+      "source_sha256_before_repair": "fe7e95ca4a51e31461fe774f46e4af5507ee3a61df5f8025d3885214c53a99c6",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 361,
@@ -1429,7 +1577,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "4417412c4b2d3452079240c0d4e85be1f6e1376d04f9a9b8956b3a1122a549dc"
+      "source_sha256": "707b4b5fa8273f4cbf879f6e8922dbc876b327a69e50912266e151fa5548fe17",
+      "source_sha256_before_repair": "4417412c4b2d3452079240c0d4e85be1f6e1376d04f9a9b8956b3a1122a549dc",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 363,
@@ -1445,7 +1595,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "4711d393809f423fc52690badba38d3288f86ebc42bfb074d5ebec0fe45361a8"
+      "source_sha256": "4711d393809f423fc52690badba38d3288f86ebc42bfb074d5ebec0fe45361a8",
+      "source_sha256_before_repair": "4711d393809f423fc52690badba38d3288f86ebc42bfb074d5ebec0fe45361a8",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 364,
@@ -1461,7 +1613,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "274a8e3d675ebf55193d39d5abcae087c474986a4c4593236a04d9415a6797e9"
+      "source_sha256": "23ebbe15ae8349b01ee4cc7f7723cd012e130065eaee759e3381f313bf65d9f2",
+      "source_sha256_before_repair": "274a8e3d675ebf55193d39d5abcae087c474986a4c4593236a04d9415a6797e9",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 365,
@@ -1477,7 +1631,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "9e65586d6ee7162d1da1f5dcfb86a577d05f805157ddc97969534a8c67f0efb9"
+      "source_sha256": "8d6c59e962825865bb014bef65ab7293b84e73886c7c06bcbabc439006b45d07",
+      "source_sha256_before_repair": "9e65586d6ee7162d1da1f5dcfb86a577d05f805157ddc97969534a8c67f0efb9",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 366,
@@ -1493,7 +1649,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "d79444dbab09ff5b54b8845354fa87a3def6a9052324b501cd477e48433f89cb"
+      "source_sha256": "d79444dbab09ff5b54b8845354fa87a3def6a9052324b501cd477e48433f89cb",
+      "source_sha256_before_repair": "d79444dbab09ff5b54b8845354fa87a3def6a9052324b501cd477e48433f89cb",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 367,
@@ -1509,7 +1667,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "83e393d6809b3f3834c414c9f82d344ec0bdba58d6e80bac571c07eea537aefa"
+      "source_sha256": "f08d930e441ac74fe7a81d4569c9c415cb2071a6deddbc5a0608b65da42c81a4",
+      "source_sha256_before_repair": "83e393d6809b3f3834c414c9f82d344ec0bdba58d6e80bac571c07eea537aefa",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 368,
@@ -1525,7 +1685,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "d3192b82766d6d72e0e5b4c2f844c1f49e5388dd3a101aa7a09cd9f732585cb2"
+      "source_sha256": "d3192b82766d6d72e0e5b4c2f844c1f49e5388dd3a101aa7a09cd9f732585cb2",
+      "source_sha256_before_repair": "d3192b82766d6d72e0e5b4c2f844c1f49e5388dd3a101aa7a09cd9f732585cb2",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 371,
@@ -1541,7 +1703,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "2b35f31119a37b1e2342717e56d102172f43c011eca8a934d9d1b9b9bd43a215"
+      "source_sha256": "b4ba7f43808d734f3fc75e38935d09bde6d83327e14af8734ca5c21d6f564c50",
+      "source_sha256_before_repair": "2b35f31119a37b1e2342717e56d102172f43c011eca8a934d9d1b9b9bd43a215",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 372,
@@ -1557,7 +1721,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "444e0de35eda773b1e7fb4d871435f3284c183f20701552f936fc908ddb9f255"
+      "source_sha256": "c3bcef7930f6be3261f96ebf2dc16961e5d3b878c23bee1e0af531056f7993b5",
+      "source_sha256_before_repair": "444e0de35eda773b1e7fb4d871435f3284c183f20701552f936fc908ddb9f255",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 373,
@@ -1573,7 +1739,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "0325219ff5079f5fd0856cae25fee70fba9f07035f4299ad2c29d8e418c38466"
+      "source_sha256": "8e810d1c7311cac82f82f6932e3024164b537496fa856bfeddee4860d60a1df0",
+      "source_sha256_before_repair": "0325219ff5079f5fd0856cae25fee70fba9f07035f4299ad2c29d8e418c38466",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 374,
@@ -1603,7 +1771,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "d8b8cdfaf60ccc6f966c895ce31a9316c0d1cd9c9123d95a0a899ef484dadab7"
+      "source_sha256": "d8abb9b2512499a58417270c1ec2499b02e666a50c87ac1baa056f4c2e35c891",
+      "source_sha256_before_repair": "d8b8cdfaf60ccc6f966c895ce31a9316c0d1cd9c9123d95a0a899ef484dadab7",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 379,
@@ -1619,7 +1789,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc"
+      "source_sha256": "7d6240e3278c839335d12ffe0edfe5761d78b377360dbc5558e562e81560266a",
+      "source_sha256_before_repair": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 380,
@@ -1635,7 +1807,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc"
+      "source_sha256": "7d6240e3278c839335d12ffe0edfe5761d78b377360dbc5558e562e81560266a",
+      "source_sha256_before_repair": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 383,
@@ -1665,7 +1839,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "a9908886ade8b67724861a6741635ac284c1a20821f43ad1a113d15d1dfd4ee9"
+      "source_sha256": "d6042bcc6be44fca0bea25a39fe24fe6da1a9756894bab18d32e85e18df03d2b",
+      "source_sha256_before_repair": "a9908886ade8b67724861a6741635ac284c1a20821f43ad1a113d15d1dfd4ee9",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 387,
@@ -1682,7 +1858,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc"
+      "source_sha256": "7d6240e3278c839335d12ffe0edfe5761d78b377360dbc5558e562e81560266a",
+      "source_sha256_before_repair": "f0483b446b1785d62a0dab2937cb47cbb9ef076ec6490d72c93e63b277a2d4cc",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 388,
@@ -1699,7 +1877,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "1e973a60f78d18cb32d973a029121977c9a306fba29e8e7bdd7e86b535abace2"
+      "source_sha256": "35ac03268f7aaf17ab3d7e44e709f3b397e7af3f8f052c4136569ea7ba773117",
+      "source_sha256_before_repair": "1e973a60f78d18cb32d973a029121977c9a306fba29e8e7bdd7e86b535abace2",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 389,
@@ -1713,7 +1893,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "f21b4f4b51fdbcad324cdac80b5a3e0e65090cc03f688ca984aab9fa998f5c85"
+      "source_sha256": "a6fcd15ffd47adaee2811665da37a1ee48877a3f9a3fa9afdfe33fb96013d240",
+      "source_sha256_before_repair": "f21b4f4b51fdbcad324cdac80b5a3e0e65090cc03f688ca984aab9fa998f5c85",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 390,
@@ -1727,7 +1909,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "9407081b6b857069efe12b5186e7d8472d6c69330bccb06f4b3b0f1989fb9675"
+      "source_sha256": "9407081b6b857069efe12b5186e7d8472d6c69330bccb06f4b3b0f1989fb9675",
+      "source_sha256_before_repair": "9407081b6b857069efe12b5186e7d8472d6c69330bccb06f4b3b0f1989fb9675",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 418,
@@ -1743,7 +1927,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "754331b1e61f76dd7c6f3784e647398ff2f35a64a06f1cb5b1dd275c131939ae"
+      "source_sha256": "754331b1e61f76dd7c6f3784e647398ff2f35a64a06f1cb5b1dd275c131939ae",
+      "source_sha256_before_repair": "754331b1e61f76dd7c6f3784e647398ff2f35a64a06f1cb5b1dd275c131939ae",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 580,
@@ -1757,7 +1943,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "ed7c35a6bfa653cd56c8c39f60d283eabaecc29d759bde97c3f498b5f86a3305"
+      "source_sha256": "29984b248253ef4ef90581b11e07a327d6eed13e836c5062b302e5375723dd22",
+      "source_sha256_before_repair": "ed7c35a6bfa653cd56c8c39f60d283eabaecc29d759bde97c3f498b5f86a3305",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 598,
@@ -1771,7 +1959,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c"
+      "source_sha256": "2656e08c387f44c352a8858866c6cf4c9395395e34721f9bae7a678d4e12bac7",
+      "source_sha256_before_repair": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 599,
@@ -1787,7 +1977,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c"
+      "source_sha256": "2656e08c387f44c352a8858866c6cf4c9395395e34721f9bae7a678d4e12bac7",
+      "source_sha256_before_repair": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 600,
@@ -1803,7 +1995,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c"
+      "source_sha256": "2656e08c387f44c352a8858866c6cf4c9395395e34721f9bae7a678d4e12bac7",
+      "source_sha256_before_repair": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 601,
@@ -1819,7 +2013,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c"
+      "source_sha256": "2656e08c387f44c352a8858866c6cf4c9395395e34721f9bae7a678d4e12bac7",
+      "source_sha256_before_repair": "9c1e7d9479c2374db6756e57d1876e44fb73d8e1bac8657b9630538a4519e99c",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original_case_index": 602,
@@ -1835,7 +2031,9 @@
       "source_role": "P0_GRAPH_INPUT",
       "status": "CURRENT_PENDING",
       "intent": "Preserve the original graph/declaration/type-expression scenario using the current prefix contract.",
-      "source_sha256": "ed7c35a6bfa653cd56c8c39f60d283eabaecc29d759bde97c3f498b5f86a3305"
+      "source_sha256": "29984b248253ef4ef90581b11e07a327d6eed13e836c5062b302e5375723dd22",
+      "source_sha256_before_repair": "ed7c35a6bfa653cd56c8c39f60d283eabaecc29d759bde97c3f498b5f86a3305",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "source": "tests/parser/current/catch_then_bare_return_is_item.lmx",
@@ -1846,11 +2044,13 @@
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
       "historical_expectation_sha256": "d477d902ccc9fef4a58146bc53e619d2c6781f92e2fc3ee76037474ada366e9a",
-      "intent": "Catch DATA is the actual parent of each named handler CODE; preserve ordinary return and structural boundaries."
+      "intent": "Catch DATA is the actual parent of each named handler CODE; preserve ordinary return and structural boundaries.",
+      "source_sha256_before_repair": "a82379265afd22e58d35e9ea90c1784e80b4ebd756f33943d518d4cd8e5b5fa6",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "source": "tests/parser/current/prefix_revision_2026-12-01/named_signature_reference.lmx",
-      "source_sha256": "454bae1656039a3ab6d496944d0a596298b90ad496ce7cf65219619da23b1a56",
+      "source_sha256": "6c934b9acecf261a72f268a25ade9894c8fb934a0104cd5d17fe51f5aee9178a",
       "source_role": "DATA_FRAGMENT",
       "status": "CURRENT_PENDING",
       "ordinary_call": "Checks\\demo()",
@@ -1859,7 +2059,9 @@
       "runtime_execution": "NOT_RUN",
       "intent": "A signature-typed reference admits the selected callable and passes named actuals by name; its declared formal order does not replace Backend DATA order.",
       "expected_property": "With the written named actuals the selected encode CODE computes 7 * 10 + 2.",
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. The semicolon on line 14 delimits anonymous Structures: two anonymous Structures (lead's decision 1; §2.3 line 332, graph rule line 1441)."
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. The semicolon on line 14 delimits anonymous Structures: two anonymous Structures (lead's decision 1; §2.3 line 332, graph rule line 1441).",
+      "source_sha256_before_repair": "454bae1656039a3ab6d496944d0a596298b90ad496ce7cf65219619da23b1a56",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "source": "tests/parser/current/t233_f07_glued_both_sides.lmx",
@@ -1874,7 +2076,7 @@
     {
       "source": "tests/parser/current/t233_a22_empty_suffix_space.lmx",
       "incoming_source_sha256": "58a7df82d47d9cec35673441141b859e2affe02c4a25c99ac106f4f79f14e1bf",
-      "source_sha256": "60c9da140c0c3337bcd3f5606ff221c9753f61d786e5edae1f367d8d5e09fb25",
+      "source_sha256": "6ceb48c1601d9895e1a6a7da8af42fd7b6928bebd123e1c004829e4ac22ee7f3",
       "historical_expectation_sha256": "e2888429b8792a40822e81494ea3d32385acc8fd1b846a16292c56b9dea6d3f0",
       "modes": {},
       "source_role": "P0_GRAPH_INPUT",
@@ -1882,7 +2084,9 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "intent": "A declaration uses a complete prefix TYPE; preserve the literal space inside its empty square region."
+      "intent": "A declaration uses a complete prefix TYPE; preserve the literal space inside its empty square region.",
+      "source_sha256_before_repair": "60c9da140c0c3337bcd3f5606ff221c9753f61d786e5edae1f367d8d5e09fb25",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "source": "tests/parser/current/t233_a23_empty_suffix_comment.lmx",
@@ -1895,7 +2099,9 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "intent": "A declaration uses a complete prefix TYPE; preserve the literal inline comment and newline inside its empty square region."
+      "intent": "A declaration uses a complete prefix TYPE; preserve the literal inline comment and newline inside its empty square region.",
+      "source_sha256_before_repair": "ff049500de6e84eb91407e0db374b3171c3fd74e4011b172b2f4e1ac0328ed24",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "source": "tests/parser/current/t233_e03_suffix_space.lmx",
@@ -1908,7 +2114,9 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "intent": "A complete prefix TYPE expression retains the literal space inside its empty square region; P0 preserves it without constructing a TYPE."
+      "intent": "A complete prefix TYPE expression retains the literal space inside its empty square region; P0 preserves it without constructing a TYPE.",
+      "source_sha256_before_repair": "3743e17a6d2b141883ad0eafe3a9d96981d45142adc7470b7503275f7e9a733d",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "source": "tests/parser/current/t233_e04_suffix_comment.lmx",
@@ -1921,7 +2129,10 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "intent": "A complete prefix TYPE expression retains its inline comment and newline; P0 preserves the boundary and the following base name without constructing a TYPE."
+      "intent": "A complete prefix TYPE expression retains its inline comment and newline; P0 preserves the boundary and the following base name without constructing a TYPE.",
+      "source_sha256_before_repair": "ccacf42983bd72a1714dcec0a07caf8380ab7d95760858b95a1093b95b4b75a5",
+      "expectation_status": "PENDING_KERNEL3"
     }
-  ]
+  ],
+  "source_profile": "repair-2026-12-14"
 }

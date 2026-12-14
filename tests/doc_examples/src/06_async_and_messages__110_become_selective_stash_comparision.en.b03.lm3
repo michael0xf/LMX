@@ -1,0 +1,63 @@
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
+# Only queued work is deferred. Control, queries and replies keep their routes.
+SelectiveMessage:
+    int: requestId value mode
+    @: selfAddress events
+    phase :int 0
+    head :int 0
+    count :int 0
+    ids :[]int [0 0]
+    values :[]int [0 0]
+    work:
+        if: \phase = 2
+            events\rejected(requestId 2)
+            return
+        if: \phase = 1 && \count = 0
+            events\finished(requestId, value * 2)
+            return
+        if: \count = 2
+            events\rejected(requestId 1)
+            return
+        index :int ((\head + \count) % 2)
+        \ids[index] := requestId
+        \values[index] := value
+        \count += 1
+        if: \phase = 1
+            post:
+                ask:
+                    selfAddress\pump()
+    become:
+        if: \phase = 2 || mode < 0 || mode > 1
+            return
+        \phase := mode
+        if: \phase = 1 && \count > 0
+            post:
+                ask:
+                    selfAddress\pump()
+    pump:
+        if: \phase != 1 || \count = 0
+            return
+        int:
+            id := \ids[\head]
+            nextValue := \values[\head]
+        \head := (\head + 1) % 2
+        \count -= 1
+        events\finished(id, nextValue * 2)
+        if: \count > 0
+            post:
+                ask:
+                    selfAddress\pump()
+    reply:
+        events\replySeen(requestId value)
+    query:
+        events\status(\phase \count)
+    stop:
+        if: \phase = 2
+            return
+        \phase := 2
+        while: \count > 0
+            id :int \ids[\head]
+            \head := (\head + 1) % 2
+            \count -= 1
+            events\rejected(id 2)
+        events\stopped()

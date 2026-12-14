@@ -1,0 +1,194 @@
+include: "<float.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Memory and atomic access for the rest of the kernel. The C door stands only in these bodies: the same methods are the
+# ones L3 provides without it. C takes a valid pointer for every argument of memcpy, memmove, memset and memcmp, even
+# where it reads or writes no byte (7.24.1); a count of 0 therefore does nothing, whatever the pointers are.
+Memory:
+    destination_source_count:
+        @: destination source
+        count :size_t
+        copy:
+            if: count != 0U
+                c.memcpy(destination source count)
+        move:
+            if: count != 0U
+                c.memmove(destination source count)
+        ---
+    destination_value_count:
+        destination :@
+        value :int
+        count :size_t
+        fill:
+            if: count != 0U
+                c.memset(destination value count)
+        ---
+    left_right_count:
+        @: left right
+        count :size_t
+        return: int
+        compare:
+            if: count = 0U
+                return: 0
+            return: c.memcmp(left right count)
+        ---
+    left_right:
+        @char: left right
+        return: int
+        compare:
+            return: c.strcmp(left right)
+        ---
+    text:
+        text :@char
+        return: size_t
+        measure:
+            return: c.strlen(text)
+        ---
+    # a floating value written at the start of text, and where its spelling ends
+    text_end_to_double:
+        text :@char
+        end :@@char
+        return: double
+        parse:
+            return: c.strtod(text end)
+        ---
+    text_end_to_float:
+        text :@char
+        end :@@char
+        return: float
+        parse:
+            return: c.strtof(text end)
+        ---
+    text_end_to_ldouble:
+        text :@char
+        end :@@char
+        return: ldouble
+        parse:
+            return: c.strtold(text end)
+        ---
+    # the digits of the mantissa of ldouble: 64 in the x87 extended format, which holds a value in 10 of its bytes
+    ldouble_format:
+        return: int
+        digits:
+            mantissa :int c.LDBL_MANT_DIG
+            return: mantissa
+        ---
+    # a floating value written into buffer with precision significant digits, or in hexadecimal
+    buffer_count_precision_value:
+        buffer :@char
+        count :size_t
+        precision :int
+        value :ldouble
+        return: int
+        digits:
+            return: c.snprintf(buffer count "%.*Lg" precision value)
+        hexadecimal:
+            return: c.snprintf(buffer count "%La" value)
+        ---
+    count_size:
+        size_t: count size
+        return: @
+        allocate:
+            Memory\observed\allocation()
+            return: c.calloc(count size)
+        ---
+    bytes:
+        bytes :size_t
+        return: @
+        allocate:
+            Memory\observed\allocation()
+            return: c.malloc(bytes)
+        ---
+    address:
+        address :@
+        free:
+            c.free(address)
+        ---
+    # what the checks count on this OS thread: the heap taken (by the kernel and for activation contexts), the part of it
+    # a collection scratch outgrew its earlier size by, the searches (walks of a table or of a chunk chain), and the rows
+    # of name tables looked at
+    statistics:
+        return: size_t
+        allocations:
+            return: Counts\value\run(0)
+        growth:
+            return: Counts\value\run(1)
+        searches:
+            return: Counts\value\run(2)
+        name_rows:
+            return: Counts\value\run(3)
+        unattributed:
+            return: Counts\value\run(4)
+        ---
+    observed:
+        allocation:
+            Counts\add\run(0)
+        growth:
+            Counts\add\run(1)
+        search:
+            Counts\add\run(2)
+        name_row:
+            Counts\add\run(3)
+        ---
+    # Supply the providers with the actual size, aligned place, and typed local buffers.
+    flag:
+        flag :@int
+        return: int
+        load:
+            loaded :int 0
+            c.LMX_ATOMIC_LOAD(sizeof(int) flag @loaded c.LMX_ATOMIC_RELAXED)
+            return: loaded
+        acquire:
+            loaded :int 0
+            c.LMX_ATOMIC_LOAD(sizeof(int) flag @loaded c.LMX_ATOMIC_ACQUIRE)
+            return: loaded
+        ---
+    flag_value:
+        flag :@int
+        value :int
+        store:
+            c.LMX_ATOMIC_STORE(sizeof(int) flag @value c.LMX_ATOMIC_RELAXED)
+        release:
+            c.LMX_ATOMIC_STORE(sizeof(int) flag @value c.LMX_ATOMIC_RELEASE)
+        ---
+    flag_value_to_int:
+        flag :@int
+        value :int
+        return: int
+        exchange:
+            previous :int 0
+            c.LMX_ATOMIC_EXCHANGE(sizeof(int) flag @value @previous c.LMX_ATOMIC_ACQUIRE)
+            return: previous
+        ---
+    counter:
+        counter :@size_t
+        return: size_t
+        load:
+            loaded :size_t 0
+            c.LMX_ATOMIC_LOAD(sizeof(size_t) counter @loaded c.LMX_ATOMIC_RELAXED)
+            return: loaded
+        ---
+    counter_value:
+        counter :@size_t
+        value :size_t
+        store:
+            c.LMX_ATOMIC_STORE(sizeof(size_t) counter @value c.LMX_ATOMIC_RELAXED)
+        ---
+    cell:
+        cell :@
+        return: @
+        load:
+            loaded :@ 0
+            c.LMX_ATOMIC_LOAD(sizeof(@) (cast: (@@) cell) @loaded c.LMX_ATOMIC_RELAXED)
+            return: loaded
+        acquire:
+            loaded :@ 0
+            c.LMX_ATOMIC_LOAD(sizeof(@) (cast: (@@) cell) @loaded c.LMX_ATOMIC_ACQUIRE)
+            return: loaded
+        ---
+    cell_value:
+        @: cell value
+        release:
+            c.LMX_ATOMIC_STORE(sizeof(@) (cast: (@@) cell) @value c.LMX_ATOMIC_RELEASE)

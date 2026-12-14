@@ -1,0 +1,5 @@
+probe:
+    Rec:
+        x :int 0
+    run:
+        Rec: r sys.c\zero(Rec)

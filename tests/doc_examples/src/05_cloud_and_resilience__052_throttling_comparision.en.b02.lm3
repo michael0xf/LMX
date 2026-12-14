@@ -1,0 +1,14 @@
+ThrottleMessage:
+    now :int
+    window :int -1
+    count :int 0
+    return: int
+    allow:
+        current :int (now / 10)
+        if: current != \window
+            \window := current
+            \count := 0
+        if: \count >= 2
+            return: 0
+        \count += 1
+        return: 1

@@ -1,0 +1,46 @@
+{
+  "format": "lmx-final-restoration-check-1",
+  "baseCommit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+  "manifest": "lmx-dev/redesign/astra/restoration_manifest.json",
+  "restoredFiles": 1165,
+  "sourceSha256Mismatches": [],
+  "sourceSha256FieldsPreserved": true,
+  "activeMetadataUpdates": [
+    {
+      "target": "lmx-dev/bootstrap/README.md",
+      "previousActiveSha256": "72bcb4911777a1a3ef66551413bdbb404b5894febef9e21887ebfa795b688f3f",
+      "activeSha256": "19abf61515e825e1d3319f88b1e429cc711b7d06e569ec294e9408cffd70af9f",
+      "activeDiffersFromArchive": true
+    },
+    {
+      "target": "lmx-dev/bootstrap/completion.py",
+      "previousActiveSha256": "2dfd6bdd27681e6ec7cf60606611c4ae9bb87e33c439eb18554995cef7f744ee",
+      "activeSha256": "ebc0c797b767da6e9b83654ff01d99ab3874bca6776eb24d2ac5e28b01aa4ccf",
+      "activeDiffersFromArchive": true
+    }
+  ],
+  "activeMissing": [],
+  "activeComparedWithArchive": {
+    "changed": 888,
+    "byte_identical": 277
+  },
+  "alignment": {
+    "path": "lmx-dev/redesign/astra/kernel_draft_alignment.json",
+    "pairs": 418,
+    "mismatches": [],
+    "modified": false
+  },
+  "archive": {
+    "path": "lmx-dev/old",
+    "expectedFiles": 1165,
+    "actualFiles": 1165,
+    "missing": [],
+    "extra": [],
+    "changedBytesOrMode": [],
+    "expectedTree": "16e33bdca2f1fbe7ae28199a882ee528626b6347",
+    "actualTree": "16e33bdca2f1fbe7ae28199a882ee528626b6347",
+    "byteAndTreeUnchanged": true,
+    "verification": "Raw filesystem bytes/modes hashed as Git blobs and subtree independently reconstructed; no index changes"
+  },
+  "runtimeStatus": "NOT_INFERRED_FROM_SOURCE_CHECKS"
+}

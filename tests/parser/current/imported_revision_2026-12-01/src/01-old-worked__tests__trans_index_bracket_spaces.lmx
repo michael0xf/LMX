@@ -3,8 +3,8 @@ L2:
         main:
             return: int
             run:
-                [4]int: values [10 20 30 40]
-                int: index 2
+                values :[4]int [10 20 30 40]
+                index :int 2
                 values[index - 1] := 99
                 return: values[index - 1] != 99
     end: external

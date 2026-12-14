@@ -1,5 +1,5 @@
 ReadCssRoundFixed:
-    document\css\libcss\css_fixed: givenValue
+    givenValue :document\css\libcss\css_fixed
     return: document\css\libcss\css_fixed
     run:
         return: document\css\libcss\css_round_fixed(givenValue)

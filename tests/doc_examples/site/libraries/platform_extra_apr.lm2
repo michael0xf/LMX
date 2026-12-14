@@ -1,5 +1,5 @@
 DictionarySize:
-    @seq\apr\apr_hash_t: dictionary
+    dictionary :@seq\apr\apr_hash_t
     return: uint
     run:
         return: seq\apr\hash_count(dictionary)

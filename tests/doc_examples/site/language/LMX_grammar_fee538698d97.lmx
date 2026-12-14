@@ -1,0 +1,4 @@
+volume :[](3)int
+shaped :[](sizes)int
+plane :[]([2 3])int
+pointer :@(depth)Model

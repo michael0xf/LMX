@@ -2,12 +2,12 @@ L2:
     table:
         source
         name: int8
-        columns: (class: class) (int8: `context literal`)
+        columns: (class: class) (`context literal` :int8)
         rows:
     end: table
     join: (int8) Boolean
         source
-        columns: (class: class) (int8: `context literal`)
+        columns: (class: class) (`context literal` :int8)
         rows:
                  None    -1
                  false   0

@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := fs\sdl\CloseStorage(storage)
+matches :int 0
+flag :native_bool fs\sdl\CloseStorage(storage)
 if: flag
     matches += 1

@@ -1,0 +1,20 @@
+# Legacy bootstrap probe, syntax and observed behavior of 6 December 2026.
+# New target: result 1. Setting x to 5 in Group.run before set() must give 5.
+# See REPORT.md for the version comparison.
+probe:
+    Group:
+        x :int 1
+        return: int
+        set:
+            x := 2
+            return: x
+        read:
+            return: x
+        run:
+            set()
+            return: read()
+    ---
+    Seen:
+        result :int 0
+    run:
+        Seen\result := Group\run()

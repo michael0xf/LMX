@@ -1,0 +1,3 @@
+SumSignature :: (int: a b; return: int)
+SameSignature :: (int: first := 7, second := computeDefault(); return: int)
+WithHelper :: (x :int computeDefault(); Helper: internal :int 3; return: int)

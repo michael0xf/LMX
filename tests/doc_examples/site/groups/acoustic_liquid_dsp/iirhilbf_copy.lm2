@@ -1,5 +1,5 @@
 ReadIirhilbfCopy:
-    audio\dsp\liquid_dsp\iirhilbf: _q
+    _q :audio\dsp\liquid_dsp\iirhilbf
     return: audio\dsp\liquid_dsp\iirhilbf
     run:
         return: audio\dsp\liquid_dsp\iirhilbf_copy(_q)

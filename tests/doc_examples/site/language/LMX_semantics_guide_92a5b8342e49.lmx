@@ -1,0 +1,2 @@
+result :@ trampoline(first)
+answer :int result@

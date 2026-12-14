@@ -1,0 +1,74 @@
+include: "<stdlib.h>"
+
+Checkpoint:
+    scratch_arena:
+        @KernelArena: scratch arena
+        return: @KernelLmx
+        mark:
+            if: scratch = 0 || arena = 0 || scratch = arena || arena\root = 0 || arena\last = 0
+                return: 0
+            if: Types\arena_to_ref_KernelArena\canonical(arena) = arena
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            point :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(CheckpointFields) / sizeof(@))
+            if: point = 0
+                return: 0
+            saved :@CheckpointFields (cast: (@CheckpointFields) point\storage)
+            saved\arena := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena)
+            saved\last := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\last)
+            saved\used := RuntimeRecords\arena_value_to_ref_size_t\make(scratch arena\last\used)
+            saved\owned := RuntimeRecords\arena_value_to_ref_size_t\make(scratch arena\last\owned)
+            saved\root := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\root)
+            saved\ready := RuntimeRecords\arena_value_to_ref_int\make(scratch arena\ready)
+            saved\names := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\names)@)
+            saved\native := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\native)@)
+            saved\reserves := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\reserves)@)
+            saved\owner := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\owner)@)
+            saved\thread := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\thread)@)
+            saved\execution_roots := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\execution_roots)@)
+            saved\opened := RuntimeRecords\arena_value_to_ref_int\make(scratch, (roots\opened)@)
+            if: RuntimeRecords\item\complete(point) = 0
+                return: 0
+            return: point
+        ---
+    arena_point:
+        arena :@KernelArena
+        point :@KernelLmx
+        return: int
+        revert:
+            if: arena = 0 || point = 0 || length(point) != sizeof(CheckpointFields) / sizeof(@) || point\storage = 0
+                return: 1
+            if: Types\arena_to_ref_KernelArena\canonical(arena) = arena
+                return: 1
+            saved :@CheckpointFields (cast: (@CheckpointFields) point\storage)
+            if: (saved\arena)@ != arena || (saved\root)@ != arena\root || (saved\last)@ = 0
+                return: 1
+            @KernelChunk: last := (cast: (@KernelChunk) (saved\last)@), scan := arena\first
+            while: scan != 0 && scan != last
+                scan := scan\next
+            if: scan = 0 || (saved\used)@ > last\used || (saved\used)@ > last\capacity
+                return: 1
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            if: (roots\execution_roots)@ != (saved\execution_roots)@
+                return: 1
+            chunk :@KernelChunk last\next
+            Memory\cell_value\release(@(last\next) 0)
+            arena\last := last
+            last\used := (saved\used)@
+            last\owned := (saved\owned)@
+            while: chunk != 0
+                next :@KernelChunk chunk\next
+                Memory\address\free(chunk\bytes)
+                Memory\address\free(chunk)
+                chunk := next
+            Arena\arena\reindex(arena)
+            arena\root := (cast: (@KernelLmx) (saved\root)@)
+            arena\ready := (saved\ready)@,
+            (roots\names)@ := (saved\names)@,
+            (roots\native)@ := (saved\native)@,
+            (roots\reserves)@ := (saved\reserves)@,
+            (roots\owner)@ := (saved\owner)@,
+            (roots\thread)@ := (saved\thread)@,
+            (roots\opened)@ := (saved\opened)@
+            # the saved indexes predate the point; their buckets are made again from the rows that remain
+            return: 0

@@ -1,0 +1,18 @@
+probe:
+    walk:
+        depth :int 3
+        f0 :int
+        never :int
+        return: int
+        step:
+            if: depth = 0
+                return: 0
+            if: depth > 0
+                f0 := 1
+                return: step(depth - 1) + 1
+            return: never
+    ---
+    Seen:
+        total :int 0
+    run:
+        Seen\total := walk\step()

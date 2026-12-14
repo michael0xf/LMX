@@ -1,0 +1,280 @@
+include: "<stddef.h>"
+
+TranslationService:
+    request_fields:
+        number :size_t 0U
+        roots :size_t 1U
+        target :size_t 2U
+        nodes :size_t 3U
+        entries :size_t 4U
+        count :size_t 5U
+    reply_fields:
+        service :size_t 0U
+        number :size_t 1U
+        result :size_t 2U
+        count :size_t 3U
+    match_fields:
+        asker :size_t 0U
+        service :size_t 1U
+        number :size_t 2U
+        count :size_t 3U
+    arena_asker_service_number:
+        arena :@KernelArena
+        @KernelLmx: asker service
+        number :size_t
+        return: @KernelLmx
+        model:
+            if: arena = 0 || asker = 0 || service = 0 || number = 0U
+                return: 0
+            result :@KernelLmx Graph\arena_parent_count\create(arena 0 TranslationService\match_fields\count)
+            if: result = 0
+                return: 0
+            slots :@@ (cast: (@@) result\storage)
+            slots[TranslationService\match_fields\asker] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\thread_pointer(arena) @asker)
+            slots[TranslationService\match_fields\service] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\thread_pointer(arena) @service)
+            slots[TranslationService\match_fields\number] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @number)
+            if: slots[TranslationService\match_fields\asker] = 0 || slots[TranslationService\match_fields\service] = 0 || slots[TranslationService\match_fields\number] = 0
+                return: 0
+            return: result
+        ---
+    owned_reply:
+        home :@KernelArena
+        letter :@KernelLmx
+        receiver :@KernelArena
+        model :@KernelLmx
+        return: int
+        # Called only by Post.select_owned while the mailbox owns and guards home. Nothing borrowed escapes.
+        match:
+            if: receiver = 0 || model = 0 || Arena\arena_address\held_value(receiver (cast: (@byte) model)) = 0 || Retention\owner_value\read(receiver (cast: (@byte) model)) != Types\arena_to_ref_lmx\structure(receiver) || length(model) != TranslationService\match_fields\count || Arena\arena_address_count\held(receiver (cast: (@byte) model\storage) TranslationService\match_fields\count * sizeof(@)) = 0
+                return: 0
+            slots :@@ (cast: (@@) model\storage)
+            @byte:
+                asker_record := (cast: (@byte) slots[TranslationService\match_fields\asker])
+                service_record := (cast: (@byte) slots[TranslationService\match_fields\service])
+                number_record := (cast: (@byte) slots[TranslationService\match_fields\number])
+            if: asker_record = 0 || service_record = 0 || number_record = 0 || Retention\owner_value\read(receiver asker_record) != Types\arena_to_ref_lmx\thread_pointer(receiver) || Retention\owner_value\read(receiver service_record) != Types\arena_to_ref_lmx\thread_pointer(receiver) || Retention\owner_value\read(receiver number_record) != Types\arena_to_ref_lmx\size(receiver)
+                return: 0
+            @KernelLmx:
+                asker := Deliver\record_to_ref_lmx\thread(asker_record)
+                service := Deliver\record_to_ref_lmx\thread(service_record)
+            number :size_t (cast: (@size_t) number_record)@
+            return: (cast: (int) (TranslationService\arena_letter_asker_service_number\payload(home letter asker service number) != 0))
+        ---
+    arena_asker_service_number_result:
+        arena :@KernelArena
+        @KernelLmx: asker service
+        number :size_t
+        result :@@
+        return: int
+        # Wait for this reply only. An attach refusal is returned distinctly from a timeout or unmatched mailbox.
+        awaited:
+            if: result = 0
+                return: Post\status\invalid
+            result@ := 0
+            if: arena = 0 || asker = 0 || service = 0 || number = 0U || Thread\ref_lmx\current() != asker || Thread\item_to_ref_KernelArena\arena(asker) != arena
+                return: Post\status\invalid
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
+            schedule :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(asker))
+            model :@KernelLmx TranslationService\arena_asker_service_number\model(arena, asker, service, number)
+            if: fields = 0 || (fields\mail)@ = 0 || schedule = 0 || model = 0
+                return: Post\status\invalid
+            box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+            started :ulong Clock\ulong\now()
+            while: 1
+                letter :@KernelLmx 0
+                status :int Post\arena_box_model_match_result\select_owned(arena, box, model, @(TranslationService\owned_reply\match), (cast: (@@) @letter))
+                if: status = Post\status\ok
+                    payload :@KernelLmx TranslationService\arena_letter_asker_service_number\payload(arena, letter, asker, service, number)
+                    if: payload = 0
+                        return: Post\status\invalid
+                    result@ := payload
+                    return: Post\status\ok
+                if: status != Post\status\empty
+                    return: status
+                if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= (schedule\limit)@
+                    return: Post\status\empty
+                Platform\ms\milliseconds(1U)
+            return: Post\status\invalid
+        ---
+    start_status:
+        ok :int 0
+        refused :int 1
+        cleanup_refused :int 2
+    arena_parent_result_remainder:
+        arena :@KernelArena
+        parent :@KernelLmx
+        result :@@KernelLmx
+        remainder :@@KernelArena
+        return: int
+        # The caller is the parent in its own turn. On cleanup_refused the caller receives the still-live arena and,
+        # if one was made, its service; it must not treat the attempt as a fully rolled-back refusal. The service's
+        # parent and mailbox fields show whether removal and close completed; a possibly running lane must be joined.
+        start:
+            if: result = 0 || remainder = 0
+                return: start_status\refused
+            result@ := 0,
+            remainder@ := 0
+            if: arena = 0 || parent = 0 || Thread\ref_lmx\current() != parent || Thread\item_to_ref_KernelArena\arena(parent) != arena
+                return: start_status\refused
+            children :@KernelLmx Thread\item_to_ref_lmx\children(parent)
+            if: children = 0 || length(children) > (cast: (size_t) -1) - 2U
+                return: start_status\refused
+            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            if: own = 0
+                return: start_status\refused
+            @KernelLmx:
+                graph := Graph\arena_parent_count\create(own 0 0U)
+                service := Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
+            if: service = 0
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 0 result remainder)
+            if: Calls\arena_graph_body\put(own graph @(TranslationService\arena_lexical_result\serve)) != 0
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 0 result remainder)
+            schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+            if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 0 result remainder)
+            # Keep one spare child position after append, so the capacity row needed by removal already exists.
+            if: Thread\arena_parent_count\reserve(arena parent 2U) != Thread\status\ok || Thread\arena_parent_child\add(arena parent service) != Thread\status\ok
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 0 result remainder)
+            if: Thread\parent_child\keep(parent service) != Thread\status\ok
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 1 result remainder)
+            if: RunningLane\arena_schedule\start(own schedule) != Manager\status\ok
+                return: TranslationService\arena_parent_service_joined_result_remainder\abandon(own parent service 1 result remainder)
+            slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            if: slot = 0 || (slot\lane)@ = 0
+                # Once start has returned success, an invalid observation cannot prove that no carrier was launched.
+                result@ := service,
+                remainder@ := own
+                return: start_status\cleanup_refused
+            result@ := service
+            return: start_status\ok
+    ---
+    arena_parent_service_joined_result_remainder:
+        own :@KernelArena
+        @KernelLmx: parent service
+        joined :int
+        result :@@KernelLmx
+        remainder :@@KernelArena
+        return: int
+        abandon:
+            if: joined != 0 && Thread\parent_child\remove(parent service) != Thread\status\ok
+                result@ := service,
+                remainder@ := own
+                return: start_status\cleanup_refused
+            if: service != 0 && ThreadMail\arena_item\close(own service) != Post\status\ok
+                result@ := service,
+                remainder@ := own
+                return: start_status\cleanup_refused
+            if: Ownership\arena\release(own) != 0
+                result@ := service,
+                remainder@ := own
+                return: start_status\cleanup_refused
+            return: start_status\refused
+    ---
+    arena_lexical_result:
+        arena :@KernelArena
+        lexical :@KernelLmx
+        result :@int
+        return: int
+        serve:
+            service :@KernelLmx Thread\ref_lmx\current()
+            while: 1
+                letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+                if: letter = 0
+                    break
+                TranslationService\arena_service_letter\answer(arena service letter)
+            result@ := 0
+            return: 0
+    ---
+    arena_service_letter:
+        arena :@KernelArena
+        @KernelLmx: service letter
+        return: int
+        answer:
+            asker :@KernelLmx Deliver\letter\read(letter)
+            if: asker = 0
+                return: 1
+            message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
+            if: message = 0
+                return: 1
+            @KernelLmx:
+                envelope := (cast: (@KernelLmx) (message\graph)@)
+                request := (cast: (@KernelLmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+            donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            if: donor = 0
+                return: 1
+            @KernelLmx:
+                payload := TranslationService\arena_output_service_request\reply(arena donor service request)
+                answered := 0
+            if: payload != 0
+                answered := Deliver\arena_destination_payload\create(donor asker payload)
+            if: answered = 0 || Deliver\arena_postman_letter_destination_donor\send(arena service answered asker donor) != Deliver\status\ok
+                Ownership\arena\release(donor)
+                return: 1
+            return: 0
+    ---
+    arena_output_service_request:
+        @KernelArena: arena output
+        @KernelLmx: service request
+        return: @KernelLmx
+        reply:
+            if: arena = 0 || output = 0 || service = 0
+                return: 0
+            number :size_t 0U
+            translated :@KernelLmx 0
+            valid :int 0
+            if: request != 0 && Arena\arena_address\held_value(arena (cast: (@byte) request)) != 0 && Retention\owner_value\read(arena (cast: (@byte) request)) = Types\arena_to_ref_lmx\structure(arena) && length(request) > 0U && Arena\arena_address_count\held(arena (cast: (@byte) request\storage) sizeof(@)) != 0
+                asked :@@ (cast: (@@) request\storage)
+                number_record :@byte (cast: (@byte) asked[TranslationService\request_fields\number])
+                if: number_record != 0 && Arena\arena_address\held_value(arena number_record) != 0 && Retention\owner_value\read(arena number_record) = Types\arena_to_ref_lmx\size(arena)
+                    number := (cast: (@size_t) number_record)@
+                    if: number != 0U && length(request) = TranslationService\request_fields\count && Arena\arena_address_count\held(arena (cast: (@byte) request\storage) TranslationService\request_fields\count * sizeof(@)) != 0
+                        valid := 1
+                        target :@KernelLmx (cast: (@KernelLmx) asked[TranslationService\request_fields\target])
+                        if: target != 0 && Retention\owner_value\read(arena (cast: (@byte) target)) = Types\arena_to_ref_lmx\absent_pointer(arena)
+                            target := 0
+                        translated := TranslationWorker\arena_result_roots_target_nodes_entries_to_ref_lmx\translate(arena output (cast: (@KernelLmx) asked[TranslationService\request_fields\roots]) target (cast: (@KernelLmx) asked[TranslationService\request_fields\nodes]) (cast: (@KernelLmx) asked[TranslationService\request_fields\entries]))
+            if: valid = 0
+                translated := TranslationWorker\arena_rule_to_ref_lmx\refused(output "request_incomplete")
+            if: translated = 0
+                return: 0
+            payload :@KernelLmx Graph\arena_parent_count\create(output 0 TranslationService\reply_fields\count)
+            if: payload = 0
+                return: 0
+            slots :@@ (cast: (@@) payload\storage)
+            slots[TranslationService\reply_fields\service] := Records\arena_description_source\write(output Types\arena_to_ref_lmx\thread_pointer(output) @service)
+            slots[TranslationService\reply_fields\number] := Records\arena_description_source\write(output Types\arena_to_ref_lmx\size(output) @number)
+            slots[TranslationService\reply_fields\result] := translated
+            if: slots[TranslationService\reply_fields\service] = 0 || slots[TranslationService\reply_fields\number] = 0
+                return: 0
+            return: payload
+    ---
+    arena_letter_asker_service_number:
+        arena :@KernelArena
+        @KernelLmx: letter asker service
+        number :size_t
+        return: @KernelLmx
+        payload:
+            if: arena = 0 || asker = 0 || service = 0 || number = 0U || letter = 0 || Arena\arena_address\held_value(arena (cast: (@byte) letter)) = 0 || Retention\owner_value\read(arena (cast: (@byte) letter)) != Types\arena_to_ref_lmx\message(arena)
+                return: 0
+            message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
+            if: message = 0
+                return: 0
+            envelope :@KernelLmx (cast: (@KernelLmx) (message\graph)@)
+            if: envelope = 0 || Arena\arena_address\held_value(arena (cast: (@byte) envelope)) = 0 || Retention\owner_value\read(arena (cast: (@byte) envelope)) != Types\arena_to_ref_lmx\structure(arena) || length(envelope) != Deliver\envelope_fields\count || Arena\arena_address_count\held(arena (cast: (@byte) envelope\storage) Deliver\envelope_fields\count * sizeof(@)) = 0
+                return: 0
+            address :@byte (cast: (@byte) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\address))
+            if: address = 0 || Retention\owner_value\read(arena address) != Types\arena_to_ref_lmx\thread_pointer(arena) || Deliver\record_to_ref_lmx\thread(address) != asker
+                return: 0
+            payload :@KernelLmx (cast: (@KernelLmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+            if: payload = 0 || Arena\arena_address\held_value(arena (cast: (@byte) payload)) = 0 || Retention\owner_value\read(arena (cast: (@byte) payload)) != Types\arena_to_ref_lmx\structure(arena) || length(payload) != TranslationService\reply_fields\count
+                return: 0
+            if: Arena\arena_address_count\held(arena (cast: (@byte) payload\storage) length(payload) * sizeof(@)) = 0
+                return: 0
+            slots :@@ (cast: (@@) payload\storage)
+            service_record :@byte (cast: (@byte) slots[TranslationService\reply_fields\service])
+            if: service_record = 0 || Arena\arena_address\held_value(arena service_record) = 0 || Retention\owner_value\read(arena service_record) != Types\arena_to_ref_lmx\thread_pointer(arena) || Deliver\record_to_ref_lmx\thread(service_record) != service
+                return: 0
+            number_record :@byte (cast: (@byte) slots[TranslationService\reply_fields\number])
+            if: number_record = 0 || Arena\arena_address\held_value(arena number_record) = 0 || Retention\owner_value\read(arena number_record) != Types\arena_to_ref_lmx\size(arena) || (cast: (@size_t) number_record)@ != number
+                return: 0
+            return: payload

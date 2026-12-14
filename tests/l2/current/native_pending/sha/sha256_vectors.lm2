@@ -4,13 +4,13 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<stdio.h>"
 check:
-    @char: data
-    size_t: n
-    @char: want
-    int: code
+    data :@char
+    n :size_t
+    want :@char
+    code :int
     return: int
     run:
-        @char: got c.calloc(65U, 1U)
+        got :@char c.calloc(65U, 1U)
         if: got = 0
             return: code
         if: sha256_bytes(data, n, got) != 0
@@ -26,10 +26,10 @@ check:
 run:
     return: int
     run:
-        @char: a c.malloc(1000000U)
-        @char: all c.malloc(256U)
-        int: i 0
-        int: r 0
+        a :@char c.malloc(1000000U)
+        all :@char c.malloc(256U)
+        i :int 0
+        r :int 0
         if: a = 0 || all = 0
             return: 80
         c.memset(a, 97, 1000000U)

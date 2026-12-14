@@ -455,48 +455,47 @@ class ClosureCase(unittest.TestCase):
         self.assertIn("stageManifest is required", broken["problem"])
 
     def test_mcp_takes_a_registered_name_only(self):
-        from fastmcp import Client
-        from tools.lmx_dev.server import create_server
+        from tools.lmx_dev.stdio_client import Client
         self.admitted([CANDIDATE])
-        server = create_server(self.runner)
 
         async def scenario():
-            async with Client(server) as client:
+            async with Client(self.root, self.config) as client:
                 tools = await client.list_tools()
-                self.assertEqual({tool.name for tool in tools}, TOOLS, "no tool opens the window")
-                schema = next(tool for tool in tools if tool.name == "check_file").inputSchema
+                self.assertEqual({tool["name"] for tool in tools}, TOOLS, "no tool opens the window")
+                schema = next(tool for tool in tools if tool["name"] == "check_file")["inputSchema"]
                 self.assertEqual(schema["properties"]["closure"]["type"], "string")
                 answer = (await client.call_tool("check_file", {"file": str(self.source), "phase": "syntax",
-                                                                "closure": CANDIDATE})).data
+                                                                "closure": CANDIDATE}))
                 self.assertEqual((answer["result"], answer["closure"]["name"], answer["closure"]["producers"]["operation"]),
                                  ("passed", CANDIDATE, "graph"))
                 self.mark_runs()
                 for bad in ("nope", "../../elsewhere", "C:/Windows/notepad.exe", "--closure=x"):
-                    answer = (await client.call_tool("check_file", {"file": str(self.source), "phase": "syntax",
-                                                                    "closure": bad})).data
+                    reply = await client.call_tool("check_file", {"file": str(self.source), "phase": "syntax",
+                                                                   "closure": bad}, raw=True)
+                    self.assertTrue(reply["isError"])
+                    answer = reply["structuredContent"]
                     self.assertNothingStarted(answer, "Unknown producer closure")
-                status = (await client.call_tool("service_status", {})).data
+                status = await client.call_tool("service_status", {})
                 self.assertEqual(list(status["closures"]), [DEFAULT_CLOSURE, CANDIDATE])
         asyncio.run(scenario())
         self.assertEqual(len(self.runs()), 1, "an unknown name started nothing")
 
     def test_stdio_server_with_an_isolated_configuration(self):
-        from fastmcp import Client
-        from fastmcp.client.transports import StdioTransport
+        from tools.lmx_dev.stdio_client import Client
         self.admitted()  # the accepted bundle only: the candidate is refused through the real server too
-        transport = StdioTransport(command=sys.executable,
-                                   args=["-m", "tools.lmx_dev", "--root", str(self.root), "--config", str(self.config), "serve"],
-                                   cwd=str(ROOT))
 
         async def scenario():
-            async with Client(transport) as client:
+            async with Client(self.root, self.config) as client:
                 tools = await client.list_tools()
-                self.assertEqual({tool.name for tool in tools}, TOOLS)
-                answer = (await client.call_tool("check_file", {"file": str(self.source), "phase": "syntax",
-                                                                "closure": CANDIDATE})).data
+                self.assertEqual({tool["name"] for tool in tools}, TOOLS)
+                reply = await client.call_tool("check_file", {"file": str(self.source), "phase": "syntax",
+                                                               "closure": CANDIDATE}, raw=True)
+                self.assertTrue(reply["isError"])
+                answer = reply["structuredContent"]
                 self.assertNothingStarted(answer, "does not admit closure")
-                answer = (await client.call_tool("check_file", {"file": str(self.source), "phase": "syntax"})).data
-                self.assertEqual((answer["result"], answer["closure"]["selection"]), ("passed", "default"))
+                answer = await client.call_tool("check_file", {"file": str(self.source), "phase": "syntax",
+                                                              "closure": DEFAULT_CLOSURE})
+                self.assertEqual((answer["result"], answer["closure"]["selection"]), ("passed", "explicit"))
         asyncio.run(scenario())
         self.assertEqual(len(self.runs()), 1)
 
@@ -519,7 +518,7 @@ class ClosureCase(unittest.TestCase):
         code, answer = cli("permit", "--seconds", "60", "--reason", "fixture", "--closure", CANDIDATE)
         self.assertEqual((code, answer["closures"]), (0, [CANDIDATE]))
         self.assertNotIn("configHash", json.loads(self.permit.read_text(encoding="utf-8")))
-        code, answer = cli("check", str(self.source), "--phase", "syntax")
+        code, answer = cli("check", str(self.source), "--phase", "syntax", "--closure", DEFAULT_CLOSURE)
         self.assertEqual((code, answer["execution"]), (1, "unavailable"))
         self.assertIn("does not admit closure 'accepted'", answer["message"])
         code, answer = cli("check", str(self.source), "--phase", "syntax", "--closure", CANDIDATE)

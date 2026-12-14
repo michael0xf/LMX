@@ -1,2 +1,2 @@
-const: @char: address := net\dns\cares\ares_dns_class_tostr(qclass)
-int: hasAddress := address != 0
+const: address :@char net\dns\cares\ares_dns_class_tostr(qclass)
+hasAddress :int (address != 0)

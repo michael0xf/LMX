@@ -1,2 +1,2 @@
-size_t: measured := text\unicode\sdl\wcslen(wstr)
-int: atLeast16 := measured >= 16
+measured :size_t text\unicode\sdl\wcslen(wstr)
+atLeast16 :int (measured >= 16)

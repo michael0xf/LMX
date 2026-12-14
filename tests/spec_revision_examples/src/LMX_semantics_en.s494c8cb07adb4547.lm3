@@ -1,0 +1,5 @@
+Replacement:
+    y :int 9
+
+Combined:
+    merge(@Original @Replacement)

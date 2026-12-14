@@ -1,0 +1,22 @@
+bridge:
+    level :int
+    output :@
+    return: int
+    radio:
+        return: level * 2
+    speaker:
+        return: level * 3
+    basic:
+        return: output(level)
+    boost:
+        return: output(level + 1)
+    demo:
+        control :@ @basic
+        output := @radio
+        total :int control(4 output)
+        output := @speaker
+        total += control(4 output)
+        control := @boost
+        total += control(4 output)
+        output := @radio
+        return: total + control(4 output)

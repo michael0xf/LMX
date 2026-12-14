@@ -1,0 +1,15 @@
+Library:
+    x :int 10
+    Reader:
+        return: int
+        lexical:
+            return: x
+        fromCaller:
+            context: x :int
+            return: x
+
+Run:
+    return: int
+    run:
+        x :int 21
+        return: Library\Reader\lexical() + Library\Reader\fromCaller()

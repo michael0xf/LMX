@@ -1,0 +1,4 @@
+savedType :lmx type(obj)
+@:
+    typeInfo := sys.descriptor(savedType)
+    currentTypeInfo := sys.descriptor(type(obj))

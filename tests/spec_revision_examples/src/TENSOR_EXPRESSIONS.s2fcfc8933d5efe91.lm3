@@ -1,0 +1,9 @@
+FuseMinimum:
+    scalar :int 1
+    map :int 1
+    mapReduce :int 0
+    contractionMap :int 0
+    streamingWrite :int 0
+    preserveScalarTypes :int 1
+    preserveDemand :int 1
+    reassociate :int 0

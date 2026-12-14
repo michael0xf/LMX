@@ -1,0 +1,26 @@
+# Legacy bootstrap probe, syntax and observed behavior of 6 December 2026.
+# New target: print 7, seen 7. f2 receives its own i with value 7, program\int\i remains 5.
+# See REPORT.md for the version comparison.
+# Bootstrap probe, rung 16: the author's example of 6 Dec 2026, placed in a package. The author's text:
+#     program:
+#      int: i 5
+#      f2:
+#       print: i
+#      f:
+#       i += 1
+#       f2()
+#     #program\f(6) is correct and prints 7
+probe:
+    Seen:
+        seen :int 0
+    program:
+        i :int 5
+        f2:
+            Seen\seen := i
+            print: i
+        f:
+            i += 1
+            f2()
+    ---
+    run:
+        program\f(6)

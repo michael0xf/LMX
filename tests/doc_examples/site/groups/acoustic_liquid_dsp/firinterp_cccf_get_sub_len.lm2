@@ -1,2 +1,2 @@
-uint: measured := audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
-int: atLeast16 := measured >= 16
+measured :uint audio\dsp\liquid_dsp\firinterp_cccf_get_sub_len(_q)
+atLeast16 :int (measured >= 16)

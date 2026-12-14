@@ -1,0 +1,13 @@
+probe:
+    Seen:
+        total :int 0
+        after :int 0
+    Sum:
+        x :int
+        y :int 3
+        add:
+            probe\Seen\total += x + y
+    run:
+        # grammar 2.3: the semicolon ends the short add form before 7, so add takes 5 and keeps y; 7 stands alone
+        Sum\add: 5; 7
+        probe\Seen\after := 1

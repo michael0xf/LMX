@@ -1,0 +1,26 @@
+meter:
+    calls :int 0
+    return: int
+    next:
+        \calls += 1
+        return: \calls
+
+selection_ops:
+    T :lmx
+    @: left right
+    required: left right
+    return: int
+    select_value:
+        alternatives :@ right@
+        if: sys.eval(left)
+            return: sys.eval(alternatives[0])
+        return: sys.eval(alternatives[1])
+
+selection:
+    return: int
+    first:
+        import: selection_ops
+        return: 1 select_value (19 meter\next())
+    second:
+        import: selection_ops
+        return: 0 select_value (meter\next() 23)

@@ -1,3 +1,0 @@
-[][sizes[axis]]int: matrix
-[][length(row)]int: another
-[rows()][cols + 1]int: measured

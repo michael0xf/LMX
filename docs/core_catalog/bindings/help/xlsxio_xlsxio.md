@@ -181,7 +181,7 @@ sa: xlsxiowrite_get_version()
 
 **C implementation:** [xlsxio_read.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-150)
 
-Source: [xlsxio_read.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=en#line-88) · [xlsxio_read.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=en#line-92)
+Source: [xlsxio_read.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=en#line-88) · [LMX description: xlsxio_xlsxio.lmx:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_xlsxio.lmx&lang=en#line-50) · [xlsxio_read.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=en#line-92) · [LMX description: xlsxio_xlsxio.lmx:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_xlsxio.lmx&lang=en#line-50)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Office Open XML](https://en.wikipedia.org/wiki/Office_Open_XML) · [Repository: xlsxio](https://github.com/brechtsanders/xlsxio)
 
@@ -1315,7 +1315,7 @@ sa: xlsxiowrite_get_version()
 
 **C implementation:** [xlsxio_write.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-84)
 
-Source: [xlsxio_write.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=en#line-73) · [xlsxio_write.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=en#line-77)
+Source: [xlsxio_write.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=en#line-73) · [LMX description: xlsxio_xlsxio.lmx:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_xlsxio.lmx&lang=en#line-80) · [xlsxio_write.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=en#line-77) · [LMX description: xlsxio_xlsxio.lmx:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_xlsxio.lmx&lang=en#line-80)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Office Open XML](https://en.wikipedia.org/wiki/Office_Open_XML) · [Repository: xlsxio](https://github.com/brechtsanders/xlsxio)
 

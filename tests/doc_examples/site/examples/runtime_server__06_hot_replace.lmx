@@ -4,10 +4,10 @@
 # compiled entries remain unchanged. No automatic invalidation is claimed.
 
 LmxServerExampleTextOnlyHandler:
-    @LmxServerRuntimePort: runtime
-    @: scope
-    int: sourceKind
-    @: source
+    runtime :@LmxServerRuntimePort
+    scope :@
+    sourceKind :int
+    source :@
     return: @LmxServerReceipt
     execute:
         throws: copy(@LmxServerPortThrows)
@@ -16,25 +16,25 @@ LmxServerExampleTextOnlyHandler:
         return: LmxServerDispatch\execute(runtime := runtime, scope := scope, sourceKind := sourceKind, source := source)
 
 LmxServerExampleReplace:
-    @LmxServerService: service
+    service :@LmxServerService
     return: @LmxServerReceipt
     replace:
         throws: copy(@LmxServerPortThrows)
-        return: service\replaceHandler(replacement := @LmxServerExampleTextOnlyHandler\execute)
+        return: service\replaceHandler(replacement := @(LmxServerExampleTextOnlyHandler\execute))
 
 # A local agent posts the stable replace entry to the Service owner lane.
 # Calls subsequently reaching submitText/submitGraph read the new slot there.
 # A request that already selected the old CODE keeps that selected reference.
 LmxServerExamplePostReplace:
-    @LmxServerService: service
-    @: sink
+    service :@LmxServerService
+    sink :@
     replace:
         post:
             ask:
-                service\replaceHandler(replacement := @LmxServerExampleTextOnlyHandler\execute)
+                service\replaceHandler(replacement := @(LmxServerExampleTextOnlyHandler\execute))
             answer:
                 sink\Receiver\accept
             catch:
-                @: cause
+                cause :@
                 LmxServerPortFailure:
                     sink\Failure\accept(cause := cause)

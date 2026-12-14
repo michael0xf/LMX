@@ -41,7 +41,7 @@ const source = [
   "#define BYTE_WRITTEN 0x00",
   "",
 ].join("\r\n");
-const lmx = 'root:\n    int: x 42\n    text: "value"\n    run:\n        local(x + 1)\n        return: c.f(x) # note\n';
+const lmx = 'root:\n    x :int 42\n    text: "value"\n    run:\n        local(x + 1)\n        return: c.f(x) # note\n';
 const other = 'first = "literal <script>"\n\n    second = 42\nlast = "😀"\n';
 const cpp = '#include <functional>\nstruct Stop {};\nstruct Numbers {\n    int position = 0;\n    int next() {\n        if (position >= 3) throw Stop{};\n        return ++position;\n    }\n};\nint demo() { Numbers numbers; return numbers.next(); }\n';
 const markdown = "# Viewer regression\n\n```C99\n" + source.replaceAll("\r\n", "\n")

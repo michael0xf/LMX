@@ -7378,7 +7378,7 @@ os:
                     # Result: standard Unix main return value.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_d2a983008b88633a
                     EnterAppMainCallbacks:
-                        return: c.SDL_EnterAppMainCallbacks(argc, sys\storage(argv), appinit, appiter, appevent, appquit)
+                        return: c.SDL_EnterAppMainCallbacks(argc, sys.storage(argv), appinit, appiter, appevent, appquit)
             ---
             mixed_int_char_ptr_array_parameter_SDL_main_func_ref_:
                 argc_argv_mainFunction_reserved:
@@ -7402,7 +7402,7 @@ os:
                     # information on the failure.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_58b8860345fb186f
                     RunApp:
-                        return: c.SDL_RunApp(argc, sys\storage(argv), mainFunction, reserved)
+                        return: c.SDL_RunApp(argc, sys.storage(argv), mainFunction, reserved)
             ---
             mixed_ref_SDL_Environment_const_char_ptr:
                 env_name_to_const_char_ptr:

@@ -1,2 +1,2 @@
-const: @char: address := document\config\tomlc99\toml_array_key(arr)
-int: hasAddress := address != 0
+const: address :@char document\config\tomlc99\toml_array_key(arr)
+hasAddress :int (address != 0)

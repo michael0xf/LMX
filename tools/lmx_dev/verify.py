@@ -8,8 +8,9 @@ import json
 from pathlib import Path
 import sys
 
-from fastmcp import Client
-from fastmcp.client.transports import StdioTransport
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.lmx_dev.stdio_client import Client
 
 
 async def verify(root: Path, rules: list[str]) -> dict:
@@ -19,16 +20,17 @@ async def verify(root: Path, rules: list[str]) -> dict:
     unknown = set(chosen) - set(sources)
     if unknown:
         raise ValueError("Unknown rules: " + ", ".join(sorted(unknown)))
-    transport = StdioTransport(command=sys.executable,
-                               args=["-B", str(root / "tools/lmx_dev/entry.py"), "--root", str(root), "serve"],
-                               cwd=str(root))
-    async with Client(transport) as client:
-        tools = {tool.name for tool in await client.list_tools()}
+    async with Client(root) as client:
+        tools = {tool["name"] for tool in await client.list_tools()}
         assert tools == {"get_spec_rule", "check_file", "bootstrap", "service_status", "check_docs_edit",
                          "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"}, tools
-        status = (await client.call_tool("service_status", {})).data
+        status = await client.call_tool("service_status", {})
         for name in chosen:
-            reply = (await client.call_tool("get_spec_rule", {"topic": name, "max_chars": 80000})).data
+            # Verifying the catalogue also verifies deliberately historical
+            # entries. This explicit audit must opt in to them; ordinary rule
+            # lookup continues to hide historical sources by default.
+            reply = await client.call_tool("get_spec_rule", {"topic": name, "max_chars": 80000,
+                                                             "include_history": True})
             assert reply["status"] == "found", (name, reply)
             source = reply["source"]
             expected = sources[name]
@@ -39,7 +41,7 @@ async def verify(root: Path, rules: list[str]) -> dict:
             assert reply["sectionHash"] == hashlib.sha256(body.encode()).hexdigest(), (name, "hash differs")
     return {"transport": "MCP stdio", "server": "Python", "rulesVerified": len(chosen),
             "compilerWindow": status["compilerWindow"], "sourceChecks": status["sourceChecks"],
-            "programsExecuted": False}
+            "historicalEntriesExplicitlyIncluded": True, "programsExecuted": False}
 
 
 def main() -> int:

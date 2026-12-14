@@ -1,5 +1,5 @@
 ReadSgMakeShader:
-    const: @image\gpu\sokol\sg_shader_desc: desc
+    const: desc :@image\gpu\sokol\sg_shader_desc
     return: image\gpu\sokol\sg_shader
     run:
         return: image\gpu\sokol\sg_make_shader(desc)

@@ -1,9 +1,9 @@
-# Negative DATA fragment: ordinary handler invocation cannot capture CODE locals.
-# Production parser, admission and runtime: NOT_RUN. No exact diagnostic claimed.
+# A nested ordinary method reads its active lexical owner's local variable.
+# The historical filename is retained; production admission/runtime are NOT_RUN.
 NoCapture:
     return: int
     run:
-        int: secret := 7
+        secret :int 7
         catch:
             return: int
             Probe:

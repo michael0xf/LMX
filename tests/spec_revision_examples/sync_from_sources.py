@@ -63,6 +63,13 @@ def load_known(root: Path, manifest: dict) -> dict:
     return known
 
 
+def removed_sources(root: Path) -> dict:
+    path = root / DIRECTORY / 'removed_sources.json'
+    if not path.is_file():
+        return {}
+    return {entry['id']: entry for entry in json.loads(path.read_text())['sources']}
+
+
 def snapshot(hashes: dict, selection_hash: str) -> str:
     return sha(json.dumps({'documents': hashes, 'selection': selection_hash},
                           sort_keys=True, separators=(',', ':')).encode())
@@ -73,7 +80,9 @@ def summary_readme(manifest: dict) -> bytes:
     text = f'''# Тестовые зеркала изменённых блоков спецификации
 
 Редакция {manifest['revision']}: **{counts[0]} различных текстов**, **{counts[1]} действующих мест**
-и **{counts[2]} текстов в истории без действующего места**. Идентичный код EN/RU
+и **{counts[2]} временных retired-копий**. В [removed_sources.json](removed_sources.json)
+учтены **{manifest.get('removed_fixtures', 0)} снятых исходников** по commit/path/hash.
+Идентичный код EN/RU
 может иметь один тестовый исходник и несколько точных мест происхождения.
 Примеры из `patterns`, `comparision` и `ARROW_EXAMPLES.md` входят в отдельный каталог [tests/doc_examples](../doc_examples/README.md).
 
@@ -86,8 +95,10 @@ def summary_readme(manifest: dict) -> bytes:
 
 Номер блока — текущая позиция, а не идентификатор примера. Перемещение блока
 обновляет его происхождение после сравнения всех байтов. Изменённый или снятый
-текст сохраняется в retired/src с прежним ID и
-[историческим происхождением](retired_manifest.json). Новый код получает новый
+текст не становится текущим тестом. После завершённой миграции его ID и
+[историческое происхождение](removed_sources.json) сохраняются без живой копии
+отменённого синтаксиса. `retired_manifest.json` может временно перечислять
+тексты, для которых ещё требуется такое решение. Новый код получает новый
 ID; старые нормативные наблюдения и результаты исполнения ему не приписываются.
 Идентификаторы с суффиксом .s и частью SHA-256 являются непрозрачными ключами
 текста и не означают номер блока. Исходные manifests сохранены без изменения
@@ -134,7 +145,9 @@ def plan(root: Path, baseline: Path, revision: str) -> tuple[dict, set, dict, di
     selection_raw = (directory / 'source_selection.json').read_bytes()
     selection = json.loads(selection_raw)
     extractor_path, module = extractor(root)
-    known = load_known(baseline, baseline_manifest)
+    removed = removed_sources(root)
+    known = {ident: item for ident, item in load_known(baseline, baseline_manifest).items()
+             if ident not in removed}
     for ident, entry in load_known(root, current_manifest).items():
         if ident in known and known[ident][1] != entry[1]:
             raise ValueError('An existing ID was reused for a different text: ' + ident)
@@ -201,13 +214,15 @@ def plan(root: Path, baseline: Path, revision: str) -> tuple[dict, set, dict, di
         groups[sha(selected[key]['data'])].append(key)
     active, active_ids, outputs = [], set(), {}
     for digest, keys in sorted(groups.items(), key=lambda item: item[1][0]):
+        if digest in {entry['sha256'] for entry in removed.values()}:
+            raise ValueError('A retired obsolete source returned to active documentation: ' + keys[0][0])
         first = keys[0]
         data = selected[first]['data']
         ident = by_hash.get(digest)
         if ident is None:
             prefix = re.sub(r'[^A-Za-z0-9_-]', '_', Path(first[0]).stem)
             ident = prefix + '.s' + digest[:16]
-            if ident in known:
+            if ident in known or ident in removed:
                 raise ValueError('Truncated hash identity collision: ' + ident)
             fixture = copy.deepcopy(metadata[first])
             fixture.update(id=ident, sha256=digest)
@@ -259,6 +274,7 @@ def plan(root: Path, baseline: Path, revision: str) -> tuple[dict, set, dict, di
                 'extractor_sha256': sha(extractor_path.read_bytes()),
                 'source_places': len(selected), 'distinct_fixtures': len(active),
                 'retired_fixtures': len(retired),
+                'removed_fixtures': len(removed),
                 **{field: 'NOT_RUN' for field in EXECUTION_FIELDS},
                 'fixtures': sorted(active, key=lambda f: f['id'])}
     outputs[directory / 'manifest.json'] = encoded(manifest)

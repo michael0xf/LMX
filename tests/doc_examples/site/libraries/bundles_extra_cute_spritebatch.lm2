@@ -1,5 +1,5 @@
 FlushEmptyBatch:
-    @image\sprite\cute_spritebatch\spritebatch_t: batch
+    batch :@image\sprite\cute_spritebatch\spritebatch_t
     return: int
     run:
         return: image\sprite\cute_spritebatch\spritebatch_flush(batch)

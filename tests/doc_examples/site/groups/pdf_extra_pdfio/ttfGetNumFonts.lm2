@@ -1,2 +1,2 @@
-size_t: measured := document\pdf\pdfio\ttfGetNumFonts(font)
-int: atLeast16 := measured >= 16
+measured :size_t document\pdf\pdfio\ttfGetNumFonts(font)
+atLeast16 :int (measured >= 16)

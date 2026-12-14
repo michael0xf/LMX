@@ -1,0 +1,14 @@
+ClientMessage:
+    @: service sink
+    start:
+        post:
+            ask:
+                service\compute(value := 6)
+            answer:
+                sink\accept
+
+ServiceMessage:
+    value :int
+    return: int
+    compute:
+        return: value * 2

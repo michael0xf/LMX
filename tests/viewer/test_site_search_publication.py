@@ -37,7 +37,7 @@ class SearchPublicationTests(unittest.TestCase):
         self.assertEqual(reasons["html/source-files.json"], "generated_navigation_or_source_provenance")
 
     def test_current_git_blob_proof_pins_lmx_but_never_guesses_changed_content(self):
-        body = b"root:\n    int: x := 42\n"
+        body = b"root:\n    x :int 42\n"
         names = [self.put("examples/exact.lmx", body), self.put("examples/changed.lm2", body + b"# changed\n")]
         blob = hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
         document, unpinned = site.source_files_document(self.root, {"entries": {}, "source_files": {}}, names,
@@ -61,7 +61,7 @@ class SearchPublicationTests(unittest.TestCase):
             site.source_files_document(self.root, index, [path], "a" * 40, {str(path): blob})
 
     def test_head_advance_keeps_identical_source_manifest_and_rejects_unproven_old_pin(self):
-        body = b"root:\n    int: value := 42\n"
+        body = b"root:\n    value :int 42\n"
         path = self.put("examples/demo.lm2", body)
         blob = hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
         empty = {"entries": {}, "source_files": {}}

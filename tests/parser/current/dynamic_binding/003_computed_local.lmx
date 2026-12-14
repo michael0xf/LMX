@@ -1,5 +1,5 @@
 LocalReader:
-    int: sample
+    sample :int
     return: int
     read:
         context: type(sample): x

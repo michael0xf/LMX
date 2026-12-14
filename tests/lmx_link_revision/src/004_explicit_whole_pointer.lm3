@@ -1,6 +1,6 @@
 Parts: 2 7
 Sink:
-    @: value
+    value :@
     return: int
     size:
         return: length(value)

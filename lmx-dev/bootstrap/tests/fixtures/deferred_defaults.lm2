@@ -1,0 +1,26 @@
+probe:
+    Seen:
+        ticks :int 0
+        unused :int 0
+        explicit_value :int 0
+        after_explicit :int 0
+        default_value :int 0
+    source:
+        return: int
+        next:
+            Seen\ticks := Seen\ticks + 1
+            return: 7
+    ---
+    group:
+        value :int source\next()
+        return: int
+        unused:
+            return: 3
+        read:
+            return: value
+    ---
+    run:
+        Seen\unused := group\unused()
+        Seen\explicit_value := group\read(value := 0)
+        Seen\after_explicit := Seen\ticks
+        Seen\default_value := group\read()

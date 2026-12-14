@@ -1,0 +1,5 @@
+# row 3: the receiver private
+Sample:
+    private: x
+    run:
+        private(y)

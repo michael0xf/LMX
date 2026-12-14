@@ -1,2 +1,2 @@
-@os\sdl\SDL_SharedObject: address := os\sdl\LoadObject(sofile)
-int: hasAddress := address != 0
+address :@os\sdl\SDL_SharedObject os\sdl\LoadObject(sofile)
+hasAddress :int (address != 0)

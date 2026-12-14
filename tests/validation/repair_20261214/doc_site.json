@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "places": 10908,
+  "distinct": 3350,
+  "new_mirrors": 2663,
+  "sections": {
+    "examples": 108,
+    "paired": 225,
+    "patterns": 506,
+    "negative": 17,
+    "language": 172,
+    "fragments": 471,
+    "libraries": 181,
+    "groups": 1670
+  },
+  "function_groups": 1570,
+  "group_examples": 1670,
+  "group_displays": 6680,
+  "call_forms": 131134,
+  "reference_pages": 860,
+  "changed": 1,
+  "differences": [],
+  "unreferenced": []
+}

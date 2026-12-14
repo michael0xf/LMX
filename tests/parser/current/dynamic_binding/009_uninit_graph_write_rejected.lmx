@@ -1,8 +1,8 @@
 # Expected ordinary refusal of the reached graph write, not a P0 syntax error.
 UninitializedGraphTarget:
-    int: value
+    value :int
     return: int
     refused:
         value := 7
-        UninitializedGraphTarget\int\value := value
+        UninitializedGraphTarget\value := value
         return: value

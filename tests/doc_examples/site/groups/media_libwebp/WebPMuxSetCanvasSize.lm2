@@ -1,5 +1,5 @@
 ReadWebPMuxSetCanvasSize:
-    @image\libwebp\WebPMux: mux
+    mux :@image\libwebp\WebPMux
     int: width height
     return: image\libwebp\WebPMuxError
     run:

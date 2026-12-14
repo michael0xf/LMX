@@ -1,2 +1,2 @@
-int: parameter := 1
-double: epsilon := math\fit\cminpack\dpmpar(parameter)
+parameter :int 1
+epsilon :double math\fit\cminpack\dpmpar(parameter)

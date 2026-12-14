@@ -1,2 +1,2 @@
-@image\svg\libsvgtiny\struct_svgtiny_diagram: address := image\svg\libsvgtiny\svgtiny_create()
-int: hasAddress := address != 0
+address :@image\svg\libsvgtiny\struct_svgtiny_diagram image\svg\libsvgtiny\svgtiny_create()
+hasAddress :int (address != 0)

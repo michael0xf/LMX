@@ -1,14 +1,14 @@
 PointerArrayStoreAndRebind:
     return: int
     run:
-        [3]int: first [1 2 3]
-        [3]int: source [4 5 6]
-        [3]int: other [7 8 9]
-        @[3]int: selected @first
-        @: original selected
-        @: firstStorage sys\storage(first)
+        first :[3]int [1 2 3]
+        source :[3]int [4 5 6]
+        other :[3]int [7 8 9]
+        selected :@[3]int @first
+        original :@ selected
+        firstStorage :@ sys.storage(first)
         selected := source
-        if: selected != original || sys\storage(first) != firstStorage
+        if: selected != original || sys.storage(first) != firstStorage
             return: 81
         if: first[0] != 4 || first[1] != 5 || first[2] != 6
             return: 82

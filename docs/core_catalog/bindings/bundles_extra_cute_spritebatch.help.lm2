@@ -69,7 +69,7 @@ C99Help_bundles_extra_cute_spritebatch:
             observeCallbackInvocations :@C99Help_bundles_extra_cute_spritebatch\Contracts\ObserveCallbackInvocations
             return: int
             check:
-                throws: copy(@observeCallbackInvocations\throws)
+                throws: copy(@(observeCallbackInvocations\throws))
                 savedCallbackInvocations :@C99Help_bundles_extra_cute_spritebatch\Contracts\ObserveCallbackInvocations observeCallbackInvocations
                 input00_00 :@image\sprite\cute_spritebatch\spritebatch_t sb
                 actual00 :int C99Help_bundles_extra_cute_spritebatch\Examples\usage\run(input00_00)

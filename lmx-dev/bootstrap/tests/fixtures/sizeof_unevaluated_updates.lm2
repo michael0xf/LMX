@@ -1,0 +1,8 @@
+probe:
+    Seen:
+        after :int 0
+    run:
+        n :int 0
+        m :size_t sizeof(n++)
+        m := sizeof(n--)
+        probe\Seen\after := n

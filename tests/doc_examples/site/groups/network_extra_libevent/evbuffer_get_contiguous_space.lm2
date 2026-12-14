@@ -1,2 +1,2 @@
-size_t: observed := net\event\libevent\evbuffer_get_contiguous_space(buf)
-int: matches := observed = expected
+observed :size_t net\event\libevent\evbuffer_get_contiguous_space(buf)
+matches :int (observed = expected)

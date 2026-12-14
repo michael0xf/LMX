@@ -1,4 +1,4 @@
-# Array, pointer and lmx-link acceptance scenarios — 2026-12-02
+# Array, pointer and lmx-link acceptance scenarios — repair 2026-12-14
 
 These are new **pending** LMX sources for the author's current contracts in
 [the revision map](../../docs/spec/REVISION_2026-12-02_ARRAYS.md). They have no
@@ -15,13 +15,15 @@ reference for implementation work, not a parser or runtime acceptance oracle.
 | --- | --- |
 | `001_storage_copy.lmx` | Array assignment preserves destination descriptor, storage, TYPE, length and reserve; target aliases see its writes and source elements remain independent. |
 | `002_pointer_store_and_rebind.lmx` | An Array RHS copies into the existing pointed Array; `@other` instead rebinds the pointer. |
-| `003_declared_array_exists.lmx` | Fixed, dynamic and zero-length fixed declarations already have instance descriptors. Fixed storage is filled before any element is read; no zero-fill assumption is made. |
+| `003_declared_array_exists.lmx` | Fixed, dynamic and zero-length fixed declarations acquire instance descriptors through ordinary filling. The written defaults supply their values explicitly. |
 | `004_pointer_zero_and_value.lmx` | Ordinary zero-address admission preserves pointer TYPE; explicit dereference writes the int; a bare pointer accepts numeric address 16384 without dereferencing it. |
 | `005_numeric_address_admission.lmx` | Numeric RHS is checked as an address. Two controlled address environments distinguish admission from refusal; there is no ordinary portable-run result for this source. |
-| `006_link_target_address.lmx` | `@selected` for an lmx-link has the target's address and operates on that Structure, not a second pointer cell. |
+| `006_link_target_address.lmx` | `@selected` addresses the lmx variable's record; `@selected@` restores its pointer value. There is no special target-address rule for lmx variables. |
 | `007_fixed_capacity_refused.lmx` | A fixed Array has no capacity; querying it is an ordinary contract refusal. |
 | `008_shape_change_refused.lmx` | Assignment cannot resize an existing Array to accept a different shape. |
 | `009_copy_and_merge_targets.lmx` | Shallow `copy` preserves the referenced mutable field; two deep `merge` results have independent fields. |
+| `010_missing_array_source.lmx` | A mandatory local Array with no actual, available binding or default is refused by ordinary filling. |
+| `011_actual_suppresses_default.lmx` | The actual `[3 4]` suppresses the Array default's side effect; the result is 7 and the default call count remains zero. |
 
 For case 005, do not dereference arbitrary process memory or manufacture a
 PASS by letting the process fault. The admitted scenario requires an actual

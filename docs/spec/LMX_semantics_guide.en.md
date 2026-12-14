@@ -804,7 +804,7 @@ Array construction follows the declaration rules. Passing a pointer preserves it
 
 Active outer DATA owners remain available through calls at any depth, including across branches of their descendants. An own nested declaration shadows a more distant owner. Inactive intermediate DATA is not initialized merely to search for a name.
 
-This relationship lasts while the original frame lives. A CODE reference does not retain a completed frame, so a separate later call does not reuse it. CODE contains neither lexical nested-function declarations nor implicit capture of local variables without `context`.
+This relationship lasts while the original frame lives. A CODE reference does not retain a completed frame, so a separate later call does not reuse it. Free names in nested CODE may access already reached places in an active lexical frame. This is ordinary lexical binding and needs no `context`; it does not automatically extend the lifetime of a completed frame.
 
 Explicitly supplied values, references, addresses and bodies with their source context follow their own contracts. The [DATA frame rules](LMX_semantics.en.md#retained-data-frame) and [paired example](examples/data_frames/README.md#own-and-retained-outer) show which places are retained and which are created anew.
 
@@ -829,7 +829,7 @@ needed and then calls the selected function. A direct source path only inspects 
 it neither obtains a transformed namespace result nor runs a method. A computed declaration `field :int f()` is
 stored at `D\field`.
 
-DATA variables, const and Structure/callable declarations become visible from their declaration onward in the lexical DATA scope and below. A CODE local is visible within that activation’s reached control scopes, not as a captured field for another call; bare-name two-way visibility exists neither in DATA nor in CODE. A new branch local does not escape
+DATA variables, const and Structure/callable declarations become visible from their declaration onward in the lexical DATA scope and below. A reached CODE local is visible in its scope and to a lexically nested call while its frame is active; a nested call’s own declaration shadows it. Bare-name two-way visibility exists neither in DATA nor in CODE. A new branch local does not escape
 the branch. Previously written code does not resolve a bare name to a later declaration; a written forward reference
 or cycle is built only by direct hops from an accessible base over fields/slots, e.g.
 
@@ -847,7 +847,7 @@ the value into the `{type value}` record of the addressed field under the normal
 field without a value and for the Structure of a computed declaration such a write is impossible.
 
 For a computed namespace input `x :int next()`, `@x` obtains its value and the local cell's address. By contrast,
-`@(D\int)` with source `field :int getValue()` addresses the original declaration record, the Structure `int`, not the result of
+`@(D\field)` with source `field :int getValue()` addresses the original named record `field`, not the result of
 `getValue()`. Terminal primitive places are already direct typed values. Address-taking never extends lifetime.
 
 <a id="declaration-arguments"></a>

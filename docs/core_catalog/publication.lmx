@@ -1,10 +1,10 @@
 # Actual source aliases are in bindings/*.lm2; native acceptance remains per entry.
 C99PublicationPlan:
-    []char: source "bindings/source/catalog/*.lmx"
-    []char: bindings "bindings/*.lm2"
-    []char: index "bindings/index.json.gz"
-    []char: defaults "bindings/defaults.lmx"
-    []char: libraryPath "package + library + operation; names are ordinary DATA"
-    []char: bodyPath "bindings/index.json.gz entries.body_path; identical complete native DATA is shared"
-    []char: nativeDeclarations "bindings/native/*.lmx"
-    []char: status "source aliases generated; native admission per entry; runtime NOT_RUN"
+    source :[]char "bindings/source/catalog/*.lmx"
+    bindings :[]char "bindings/*.lm2"
+    index :[]char "bindings/index.json.gz"
+    defaults :[]char "bindings/defaults.lmx"
+    libraryPath :[]char "package + library + operation; names are ordinary DATA"
+    bodyPath :[]char "bindings/index.json.gz entries.body_path; identical complete native DATA is shared"
+    nativeDeclarations :[]char "bindings/native/*.lmx"
+    status :[]char "source aliases generated; native admission per entry; runtime NOT_RUN"

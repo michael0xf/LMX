@@ -2018,7 +2018,7 @@ geo:
                     # A simple interface for computing the area of a geodesic polygon.
                     # Usage and sources: help/geospatial_geodesic.md#method-capi_5d48fa951877e053
                     geod_polygonarea:
-                        return: c.geod_polygonarea(g, sys\storage(lats), sys\storage(lons), n, pA, pP)
+                        return: c.geod_polygonarea(g, sys.storage(lats), sys.storage(lons), n, pA, pP)
             ---
             mixed_ref_const_struct_geod_geodesic_double_double_double_double_ref_169197bfeff8:
                 g_lat1_lon1_azi1_s12_plat2_plon2_pazi2_to_void_GEOD_DLL:
@@ -3683,7 +3683,7 @@ geo:
                     # Determine talker identifier.
                     # Usage and sources: help/geospatial_minmea.md#method-capi_567659d9bef60a12
                     minmea_talker_id:
-                        return: c.minmea_talker_id(sys\storage(talker), sentence)
+                        return: c.minmea_talker_id(sys.storage(talker), sentence)
             ---
             mixed_const_char_ptr_native_bool:
                 sentence_strict_to_enum_minmea_sentence_id:

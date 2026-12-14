@@ -1,5 +1,5 @@
 prepared:
     args:
-        size_t: a 2U
+        a :size_t 2U
     end: args
     return: int

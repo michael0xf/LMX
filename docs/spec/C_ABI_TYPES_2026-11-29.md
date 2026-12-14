@@ -174,7 +174,7 @@ Qualifier, pointer depth, Array shape и выбранный native профил�
 capacity ни output scalar, ни output buffer/length не публикуют частичный
 результат. `_Bool` принимает только численные 0 и 1 в этом checked adapter.
 
-LMX-обёртки берут Array storage через штатный `sys\descriptor`, удерживают
+LMX-обёртки берут Array storage через штатный `sys.descriptor`, удерживают
 `[]char` на время синхронного native вызова и не позволяют C сохранить
 этот pointer. Обратное преобразование копирует готовые символы в новый LMX
 Array и освобождает native allocation через существующий `finally`.

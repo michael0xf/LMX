@@ -1,5 +1,5 @@
 ReadWebPValidateConfig:
-    const: @image\libwebp\WebPConfig: config
+    const: config :@image\libwebp\WebPConfig
     return: image\libwebp\WEBP_NODISCARD_int
     run:
         return: image\libwebp\WebPValidateConfig(config)

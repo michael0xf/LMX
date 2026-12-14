@@ -2212,7 +2212,7 @@ crypto:
                     #   alg (int): Password-hashing algorithm identifier selecting the derivation variant.
                     # Usage and sources: help/base_libsodium.md#method-capi_c3d97821a6b58b39
                     crypto_pwhash_str_alg:
-                        return: c.crypto_pwhash_str_alg(sys\storage(out), passwd, passwdlen, opslimit, memlimit, alg)
+                        return: c.crypto_pwhash_str_alg(sys.storage(out), passwd, passwdlen, opslimit, memlimit, alg)
             ---
             mixed_char_array_crypto_pwhash_STRBYTES_const_char_ptr_const_ulonglong_ulonglong_size_t:
                 out_passwd_passwdlen_opslimit_memlimit_to_int:
@@ -2232,7 +2232,7 @@ crypto:
                     # is all that has to be stored in order to verify a password.
                     # Usage and sources: help/base_libsodium.md#method-capi_fa4a2d7eb34af807
                     crypto_pwhash_str:
-                        return: c.crypto_pwhash_str(sys\storage(out), passwd, passwdlen, opslimit, memlimit)
+                        return: c.crypto_pwhash_str(sys.storage(out), passwd, passwdlen, opslimit, memlimit)
             ---
             mixed_char_array_crypto_pwhash_argon2i_STRBYTES_const_char_ptr_const_074ef52c7e42:
                 out_passwd_passwdlen_opslimit_memlimit_to_int:
@@ -2250,7 +2250,7 @@ crypto:
                     #   memlimit (size_t): Memory-use limit for the password-hashing operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_e45c94511910ca69
                     crypto_pwhash_argon2i_str:
-                        return: c.crypto_pwhash_argon2i_str(sys\storage(out), passwd, passwdlen, opslimit, memlimit)
+                        return: c.crypto_pwhash_argon2i_str(sys.storage(out), passwd, passwdlen, opslimit, memlimit)
             ---
             mixed_char_array_crypto_pwhash_argon2id_STRBYTES_const_char_ptr_cons_4c35991b528e:
                 out_passwd_passwdlen_opslimit_memlimit_to_int:
@@ -2268,7 +2268,7 @@ crypto:
                     #   memlimit (size_t): Memory-use limit for the password-hashing operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_092e8b9e2219a0a2
                     crypto_pwhash_argon2id_str:
-                        return: c.crypto_pwhash_argon2id_str(sys\storage(out), passwd, passwdlen, opslimit, memlimit)
+                        return: c.crypto_pwhash_argon2id_str(sys.storage(out), passwd, passwdlen, opslimit, memlimit)
             ---
             mixed_char_array_crypto_pwhash_scryptsalsa208sha256_STRBYTES_const_c_72a5de0c457d:
                 out_passwd_passwdlen_opslimit_memlimit_to_int:
@@ -2286,7 +2286,7 @@ crypto:
                     #   memlimit (size_t): Memory-use limit for the password-hashing operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_59713471c680310c
                     crypto_pwhash_scryptsalsa208sha256_str:
-                        return: c.crypto_pwhash_scryptsalsa208sha256_str(sys\storage(out), passwd, passwdlen, opslimit, memlimit)
+                        return: c.crypto_pwhash_scryptsalsa208sha256_str(sys.storage(out), passwd, passwdlen, opslimit, memlimit)
             ---
             mixed_char_ptr_const_const_size_t_const_uchar_ptr_const_const_size_t:
                 hex_hex_maxlen_bin_bin_len_to_ref_char:
@@ -2572,7 +2572,7 @@ crypto:
                     #   bin (const unsigned char [ 16 ]): 16-byte binary IP-address representation to format as text.
                     # Usage and sources: help/base_libsodium.md#method-capi_67d48b9107110418
                     bin2ip:
-                        return: c.sodium_bin2ip(ip, ip_maxlen, sys\storage(bin))
+                        return: c.sodium_bin2ip(ip, ip_maxlen, sys.storage(bin))
             ---
             mixed_ref_const_crypto_core_keccak1600_state_ref_uchar_size_t_size_t:
                 state_bytes_offset_length_to_void:
@@ -2993,7 +2993,7 @@ crypto:
                     #   expansion.
                     # Usage and sources: help/base_libsodium.md#method-capi_7f65557ae95be84a
                     crypto_kdf_hkdf_sha256_extract_final:
-                        return: c.crypto_kdf_hkdf_sha256_extract_final(state, sys\storage(prk))
+                        return: c.crypto_kdf_hkdf_sha256_extract_final(state, sys.storage(prk))
             ---
             mixed_ref_crypto_kdf_hkdf_sha512_state_const_uchar_ptr_size_t:
                 state_ikm_ikm_len_to_int:
@@ -3033,7 +3033,7 @@ crypto:
                     #   expansion.
                     # Usage and sources: help/base_libsodium.md#method-capi_9a1a650d1b46a55c
                     crypto_kdf_hkdf_sha512_extract_final:
-                        return: c.crypto_kdf_hkdf_sha512_extract_final(state, sys\storage(prk))
+                        return: c.crypto_kdf_hkdf_sha512_extract_final(state, sys.storage(prk))
             ---
             mixed_ref_crypto_onetimeauth_poly1305_state_const_uchar_ptr:
                 state_key_to_int:
@@ -3132,7 +3132,7 @@ crypto:
                     #   selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_53d0f60891f050ae
                     crypto_secretstream_xchacha20poly1305_init_pull:
-                        return: c.crypto_secretstream_xchacha20poly1305_init_pull(state, sys\storage(header), sys\storage(k))
+                        return: c.crypto_secretstream_xchacha20poly1305_init_pull(state, sys.storage(header), sys.storage(k))
             ---
             mixed_ref_crypto_secretstream_xchacha20poly1305_state_ref_uchar_ref_ae665d9ac1ac:
                 state_m_mlen_p_tag_p_c_clen_ad_adlen_to_int:
@@ -3197,7 +3197,7 @@ crypto:
                     #   selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_b64db7543d27a40d
                     crypto_secretstream_xchacha20poly1305_init_push:
-                        return: c.crypto_secretstream_xchacha20poly1305_init_push(state, sys\storage(header), sys\storage(k))
+                        return: c.crypto_secretstream_xchacha20poly1305_init_push(state, sys.storage(header), sys.storage(k))
             ---
             mixed_ref_crypto_sign_ed25519ph_state_const_uchar_ptr_const_uchar_ptr:
                 state_sig_pk_to_int:
@@ -5478,7 +5478,7 @@ crypto:
                     #   extraction or key generation.
                     # Usage and sources: help/base_libsodium.md#method-capi_56e834be3ed0327a
                     crypto_kdf_hkdf_sha256_expand:
-                        return: c.crypto_kdf_hkdf_sha256_expand(out, out_len, ctx, ctx_len, sys\storage(prk))
+                        return: c.crypto_kdf_hkdf_sha256_expand(out, out_len, ctx, ctx_len, sys.storage(prk))
             ---
             mixed_ref_uchar_size_t_const_char_ptr_size_t_const_unsigned_char_arr_dd7a41c99460:
                 out_out_len_ctx_ctx_len_prk_to_int:
@@ -5497,7 +5497,7 @@ crypto:
                     #   extraction or key generation.
                     # Usage and sources: help/base_libsodium.md#method-capi_81291d6bfcce8a79
                     crypto_kdf_hkdf_sha512_expand:
-                        return: c.crypto_kdf_hkdf_sha512_expand(out, out_len, ctx, ctx_len, sys\storage(prk))
+                        return: c.crypto_kdf_hkdf_sha512_expand(out, out_len, ctx, ctx_len, sys.storage(prk))
             ---
             mixed_ref_uchar_size_t_const_uchar_ptr_ulonglong:
                 out_outlen_in_inlen_to_int:
@@ -5612,7 +5612,7 @@ crypto:
                     #   key (const unsigned char [ crypto_kdf_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_c1263ef774ba3c78
                     crypto_kdf_derive_from_key:
-                        return: c.crypto_kdf_derive_from_key(subkey, subkey_len, subkey_id, sys\storage(ctx), sys\storage(key))
+                        return: c.crypto_kdf_derive_from_key(subkey, subkey_len, subkey_id, sys.storage(ctx), sys.storage(key))
             ---
             mixed_ref_uchar_size_t_uint64_t_const_char_array_crypto_kdf_blake2b_96cff4fd70d6:
                 subkey_subkey_len_subkey_id_ctx_key_to_int:
@@ -5631,7 +5631,7 @@ crypto:
                     #   key (const unsigned char [ crypto_kdf_blake2b_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_d7718089b83fb59d
                     crypto_kdf_blake2b_derive_from_key:
-                        return: c.crypto_kdf_blake2b_derive_from_key(subkey, subkey_len, subkey_id, sys\storage(ctx), sys\storage(key))
+                        return: c.crypto_kdf_blake2b_derive_from_key(subkey, subkey_len, subkey_id, sys.storage(ctx), sys.storage(key))
             ---
             mixed_ref_uchar_ulonglong_const_uchar_ptr_const_uchar_ptr:
                 c_clen_n_k_to_int:
@@ -5733,7 +5733,7 @@ crypto:
                     #   ip_len_ (size_t): Length or extent of the data referenced by `ip`.
                     # Usage and sources: help/base_libsodium.md#method-capi_2d54bcb671634013
                     ip2bin:
-                        return: c.sodium_ip2bin(sys\storage(bin), ip, ip_len_)
+                        return: c.sodium_ip2bin(sys.storage(bin), ip, ip_len_)
             ---
             mixed_uchar_ptr_const_const_size_t_const_char_ptr_const_const_size_t_a554bfc185ec:
                 bin_bin_maxlen_hex_hex_len_ignore_bin_len_hex_end_to_int:
@@ -5864,7 +5864,7 @@ crypto:
                     #   k (const unsigned char [ crypto_ipcrypt_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_180b17e032fbbb4d
                     crypto_ipcrypt_decrypt:
-                        c.crypto_ipcrypt_decrypt(sys\storage(out), sys\storage(in), sys\storage(k))
+                        c.crypto_ipcrypt_decrypt(sys.storage(out), sys.storage(in), sys.storage(k))
                     # Arguments:
                     #   out (unsigned char [ crypto_ipcrypt_BYTES ]): Destination for the encrypted binary IP-address representation.
                     #   in (const unsigned char [ crypto_ipcrypt_BYTES ]): Input bytes processed by the cryptographic or encoding
@@ -5872,7 +5872,7 @@ crypto:
                     #   k (const unsigned char [ crypto_ipcrypt_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_7725907f9c1986f2
                     crypto_ipcrypt_encrypt:
-                        c.crypto_ipcrypt_encrypt(sys\storage(out), sys\storage(in), sys\storage(k))
+                        c.crypto_ipcrypt_encrypt(sys.storage(out), sys.storage(in), sys.storage(k))
             ---
             mixed_unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES_const_unsign_2e7edba9c3ff:
                 out_in_k_to_void:
@@ -5886,7 +5886,7 @@ crypto:
                     #   k (const unsigned char [ crypto_ipcrypt_NDX_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_5c078d34cbb36e4b
                     crypto_ipcrypt_ndx_decrypt:
-                        c.crypto_ipcrypt_ndx_decrypt(sys\storage(out), sys\storage(in), sys\storage(k))
+                        c.crypto_ipcrypt_ndx_decrypt(sys.storage(out), sys.storage(in), sys.storage(k))
             ---
             mixed_unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES_const_unsig_d4257a1d3b98:
                 out_in_t_k_to_void:
@@ -5902,7 +5902,7 @@ crypto:
                     #   k (const unsigned char [ crypto_ipcrypt_NDX_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_5848ac0a9e01802c
                     crypto_ipcrypt_ndx_encrypt:
-                        c.crypto_ipcrypt_ndx_encrypt(sys\storage(out), sys\storage(in), sys\storage(t), sys\storage(k))
+                        c.crypto_ipcrypt_ndx_encrypt(sys.storage(out), sys.storage(in), sys.storage(t), sys.storage(k))
             ---
             mixed_unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES_const_unsigne_46b7e017b021:
                 out_in_k_to_void:
@@ -5916,7 +5916,7 @@ crypto:
                     #   k (const unsigned char [ crypto_ipcrypt_ND_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_908093c40f7c9ee1
                     crypto_ipcrypt_nd_decrypt:
-                        c.crypto_ipcrypt_nd_decrypt(sys\storage(out), sys\storage(in), sys\storage(k))
+                        c.crypto_ipcrypt_nd_decrypt(sys.storage(out), sys.storage(in), sys.storage(k))
             ---
             mixed_unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES_const_unsign_1a87d9df3d72:
                 out_in_t_k_to_void:
@@ -5932,7 +5932,7 @@ crypto:
                     #   k (const unsigned char [ crypto_ipcrypt_ND_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_79ae2369ce33cd86
                     crypto_ipcrypt_nd_encrypt:
-                        c.crypto_ipcrypt_nd_encrypt(sys\storage(out), sys\storage(in), sys\storage(t), sys\storage(k))
+                        c.crypto_ipcrypt_nd_encrypt(sys.storage(out), sys.storage(in), sys.storage(t), sys.storage(k))
             ---
             mixed_unsigned_char_array_crypto_ipcrypt_PFX_BYTES_const_unsigned_ch_d377a180b425:
                 out_in_k_to_void:
@@ -5946,7 +5946,7 @@ crypto:
                     #   k (const unsigned char [ crypto_ipcrypt_PFX_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_2858feb66334b31d
                     crypto_ipcrypt_pfx_decrypt:
-                        c.crypto_ipcrypt_pfx_decrypt(sys\storage(out), sys\storage(in), sys\storage(k))
+                        c.crypto_ipcrypt_pfx_decrypt(sys.storage(out), sys.storage(in), sys.storage(k))
                     # Arguments:
                     #   out (unsigned char [ crypto_ipcrypt_PFX_BYTES ]): Destination for the encrypted binary IP-address
                     #   representation.
@@ -5955,7 +5955,7 @@ crypto:
                     #   k (const unsigned char [ crypto_ipcrypt_PFX_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_836944de67556f55
                     crypto_ipcrypt_pfx_encrypt:
-                        c.crypto_ipcrypt_pfx_encrypt(sys\storage(out), sys\storage(in), sys\storage(k))
+                        c.crypto_ipcrypt_pfx_encrypt(sys.storage(out), sys.storage(in), sys.storage(k))
             ---
             mixed_unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES_const_ucha_e5f23600c5f1:
                 prk_salt_salt_len_ikm_ikm_len_to_int:
@@ -5974,7 +5974,7 @@ crypto:
                     #   ikm_len (size_t): Length or extent of the data referenced by `ikm`.
                     # Usage and sources: help/base_libsodium.md#method-capi_5b94c12038119255
                     crypto_kdf_hkdf_sha256_extract:
-                        return: c.crypto_kdf_hkdf_sha256_extract(sys\storage(prk), salt, salt_len, ikm, ikm_len)
+                        return: c.crypto_kdf_hkdf_sha256_extract(sys.storage(prk), salt, salt_len, ikm, ikm_len)
             ---
             mixed_unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES_const_ucha_2021d8c1ae23:
                 prk_salt_salt_len_ikm_ikm_len_to_int:
@@ -5993,7 +5993,7 @@ crypto:
                     #   ikm_len (size_t): Length or extent of the data referenced by `ikm`.
                     # Usage and sources: help/base_libsodium.md#method-capi_f291b5b86eade9f6
                     crypto_kdf_hkdf_sha512_extract:
-                        return: c.crypto_kdf_hkdf_sha512_extract(sys\storage(prk), salt, salt_len, ikm, ikm_len)
+                        return: c.crypto_kdf_hkdf_sha512_extract(sys.storage(prk), salt, salt_len, ikm, ikm_len)
             ---
             mixed_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES_unsign_767fba05643e:
                 ct_ss_pk_to_int:
@@ -6009,7 +6009,7 @@ crypto:
                     #   operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_73cc8b943eab5831
                     crypto_kem_mlkem768_enc:
-                        return: c.crypto_kem_mlkem768_enc(sys\storage(ct), sys\storage(ss), sys\storage(pk))
+                        return: c.crypto_kem_mlkem768_enc(sys.storage(ct), sys.storage(ss), sys.storage(pk))
             ---
             mixed_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES_unsign_8c7c891ddeb4:
                 ct_ss_pk_seed_to_int:
@@ -6026,7 +6026,7 @@ crypto:
                     #   seed (const unsigned char [ 32 ]): Seed material used to generate deterministic cryptographic state or keys.
                     # Usage and sources: help/base_libsodium.md#method-capi_103a5f7c66edaf53
                     crypto_kem_mlkem768_enc_deterministic:
-                        return: c.crypto_kem_mlkem768_enc_deterministic(sys\storage(ct), sys\storage(ss), sys\storage(pk), sys\storage(seed))
+                        return: c.crypto_kem_mlkem768_enc_deterministic(sys.storage(ct), sys.storage(ss), sys.storage(pk), sys.storage(seed))
             ---
             mixed_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES_unsigne_04323ab9d2b6:
                 pk_sk_seed_to_int:
@@ -6041,7 +6041,7 @@ crypto:
                     #   cryptographic state or keys.
                     # Usage and sources: help/base_libsodium.md#method-capi_f34c612a1c149b22
                     crypto_kem_mlkem768_seed_keypair:
-                        return: c.crypto_kem_mlkem768_seed_keypair(sys\storage(pk), sys\storage(sk), sys\storage(seed))
+                        return: c.crypto_kem_mlkem768_seed_keypair(sys.storage(pk), sys.storage(sk), sys.storage(seed))
             ---
             mixed_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES_unsigne_f40944651f63:
                 pk_sk_to_int:
@@ -6053,7 +6053,7 @@ crypto:
                     #   operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_0fdce1470adf3ae8
                     crypto_kem_mlkem768_keypair:
-                        return: c.crypto_kem_mlkem768_keypair(sys\storage(pk), sys\storage(sk))
+                        return: c.crypto_kem_mlkem768_keypair(sys.storage(pk), sys.storage(sk))
             ---
             mixed_unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES_cons_eb338261ecab:
                 ss_ct_sk_to_int:
@@ -6069,7 +6069,7 @@ crypto:
                     #   operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_7a6c23682ed7acc3
                     crypto_kem_mlkem768_dec:
-                        return: c.crypto_kem_mlkem768_dec(sys\storage(ss), sys\storage(ct), sys\storage(sk))
+                        return: c.crypto_kem_mlkem768_dec(sys.storage(ss), sys.storage(ct), sys.storage(sk))
             ---
             mixed_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES_unsigned_5c30851f2be1:
                 ct_ss_pk_to_int:
@@ -6084,7 +6084,7 @@ crypto:
                     #   pk (const unsigned char [ crypto_kem_xwing_PUBLICKEYBYTES ]): Public key used by the cryptographic operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_c14754f4454be148
                     crypto_kem_xwing_enc:
-                        return: c.crypto_kem_xwing_enc(sys\storage(ct), sys\storage(ss), sys\storage(pk))
+                        return: c.crypto_kem_xwing_enc(sys.storage(ct), sys.storage(ss), sys.storage(pk))
             ---
             mixed_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES_unsigned_fe8700197327:
                 ct_ss_pk_seed_to_int:
@@ -6100,7 +6100,7 @@ crypto:
                     #   seed (const unsigned char [ 64 ]): Seed material used to generate deterministic cryptographic state or keys.
                     # Usage and sources: help/base_libsodium.md#method-capi_083a3b5cf25a3772
                     crypto_kem_xwing_enc_deterministic:
-                        return: c.crypto_kem_xwing_enc_deterministic(sys\storage(ct), sys\storage(ss), sys\storage(pk), sys\storage(seed))
+                        return: c.crypto_kem_xwing_enc_deterministic(sys.storage(ct), sys.storage(ss), sys.storage(pk), sys.storage(seed))
             ---
             mixed_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES_unsigned_c_48dfc2994b39:
                 pk_sk_seed_to_int:
@@ -6115,7 +6115,7 @@ crypto:
                     #   cryptographic state or keys.
                     # Usage and sources: help/base_libsodium.md#method-capi_c44e11a3866f420b
                     crypto_kem_xwing_seed_keypair:
-                        return: c.crypto_kem_xwing_seed_keypair(sys\storage(pk), sys\storage(sk), sys\storage(seed))
+                        return: c.crypto_kem_xwing_seed_keypair(sys.storage(pk), sys.storage(sk), sys.storage(seed))
             ---
             mixed_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES_unsigned_c_bd8db2b0996e:
                 pk_sk_to_int:
@@ -6127,7 +6127,7 @@ crypto:
                     #   operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_955b1af980cf9e49
                     crypto_kem_xwing_keypair:
-                        return: c.crypto_kem_xwing_keypair(sys\storage(pk), sys\storage(sk))
+                        return: c.crypto_kem_xwing_keypair(sys.storage(pk), sys.storage(sk))
             ---
             mixed_unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES_const_u_7e2fbac40630:
                 ss_ct_sk_to_int:
@@ -6143,7 +6143,7 @@ crypto:
                     #   operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_e249b994dbd2e30a
                     crypto_kem_xwing_dec:
-                        return: c.crypto_kem_xwing_dec(sys\storage(ss), sys\storage(ct), sys\storage(sk))
+                        return: c.crypto_kem_xwing_dec(sys.storage(ss), sys.storage(ct), sys.storage(sk))
             ---
             mixed_unsigned_char_array_crypto_kx_PUBLICKEYBYTES_unsigned_char_arr_26060fe0efb8:
                 pk_sk_to_int:
@@ -6154,7 +6154,7 @@ crypto:
                     #   sk (unsigned char [ crypto_kx_SECRETKEYBYTES ]): Secret/private key used by the cryptographic operation.
                     # Usage and sources: help/base_libsodium.md#method-capi_7d50767ae7769312
                     crypto_kx_keypair:
-                        return: c.crypto_kx_keypair(sys\storage(pk), sys\storage(sk))
+                        return: c.crypto_kx_keypair(sys.storage(pk), sys.storage(sk))
             ---
             mixed_unsigned_char_array_crypto_kx_PUBLICKEYBYTES_unsigned_char_arr_6a4c0d277a24:
                 pk_sk_seed_to_int:
@@ -6168,7 +6168,7 @@ crypto:
                     #   state or keys.
                     # Usage and sources: help/base_libsodium.md#method-capi_ea00f13feea4d622
                     crypto_kx_seed_keypair:
-                        return: c.crypto_kx_seed_keypair(sys\storage(pk), sys\storage(sk), sys\storage(seed))
+                        return: c.crypto_kx_seed_keypair(sys.storage(pk), sys.storage(sk), sys.storage(seed))
             ---
             mixed_unsigned_char_array_crypto_kx_SESSIONKEYBYTES_unsigned_char_ar_9ca1f349141a:
                 rx_tx_client_pk_client_sk_server_pk_to_int:
@@ -6187,7 +6187,7 @@ crypto:
                     #   derivation.
                     # Usage and sources: help/base_libsodium.md#method-capi_71772a08077e8b9b
                     crypto_kx_client_session_keys:
-                        return: c.crypto_kx_client_session_keys(sys\storage(rx), sys\storage(tx), sys\storage(client_pk), sys\storage(client_sk), sys\storage(server_pk))
+                        return: c.crypto_kx_client_session_keys(sys.storage(rx), sys.storage(tx), sys.storage(client_pk), sys.storage(client_sk), sys.storage(server_pk))
                 ---
                 rx_tx_server_pk_server_sk_client_pk_to_int:
                     @[]uchar: rx tx
@@ -6205,7 +6205,7 @@ crypto:
                     #   derivation.
                     # Usage and sources: help/base_libsodium.md#method-capi_cfdebc6301b469e8
                     crypto_kx_server_session_keys:
-                        return: c.crypto_kx_server_session_keys(sys\storage(rx), sys\storage(tx), sys\storage(server_pk), sys\storage(server_sk), sys\storage(client_pk))
+                        return: c.crypto_kx_server_session_keys(sys.storage(rx), sys.storage(tx), sys.storage(server_pk), sys.storage(server_sk), sys.storage(client_pk))
             ---
             mixed_void_ptr_const_const_size_t:
                 addr_len_to_int:
@@ -8372,7 +8372,7 @@ crypto:
                     #   key. Requires crypto_aead_aegis128l_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_de6a1d52380ed173
                     crypto_aead_aegis128l_keygen:
-                        c.crypto_aead_aegis128l_keygen(sys\storage(k))
+                        c.crypto_aead_aegis128l_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_aead_aegis256_KEYBYTES_arguments:
                 k_to_void:
@@ -8382,7 +8382,7 @@ crypto:
                     #   key. Requires crypto_aead_aegis256_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_729726f8cfa5fa76
                     crypto_aead_aegis256_keygen:
-                        c.crypto_aead_aegis256_keygen(sys\storage(k))
+                        c.crypto_aead_aegis256_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_aead_aes256gcm_KEYBYTES_arguments:
                 k_to_void:
@@ -8392,7 +8392,7 @@ crypto:
                     #   key. Requires crypto_aead_aes256gcm_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_5add172d04cf8753
                     crypto_aead_aes256gcm_keygen:
-                        c.crypto_aead_aes256gcm_keygen(sys\storage(k))
+                        c.crypto_aead_aes256gcm_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_aead_chacha20poly1305_KEYBYTES_arguments:
                 k_to_void:
@@ -8402,7 +8402,7 @@ crypto:
                     #   secret key. Requires crypto_aead_chacha20poly1305_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_8c3d884aa974354e
                     crypto_aead_chacha20poly1305_keygen:
-                        c.crypto_aead_chacha20poly1305_keygen(sys\storage(k))
+                        c.crypto_aead_chacha20poly1305_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_aead_chacha20poly1305_ietf_KEYBYTES_arguments:
                 k_to_void:
@@ -8412,7 +8412,7 @@ crypto:
                     #   generated secret key. Requires crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_ef5575b85e0ed58f
                     crypto_aead_chacha20poly1305_ietf_keygen:
-                        c.crypto_aead_chacha20poly1305_ietf_keygen(sys\storage(k))
+                        c.crypto_aead_chacha20poly1305_ietf_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_aead_xchacha20poly1305_ietf_KEYBYTES_arguments:
                 k_to_void:
@@ -8422,7 +8422,7 @@ crypto:
                     #   generated secret key. Requires crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_163470819bd10f6a
                     crypto_aead_xchacha20poly1305_ietf_keygen:
-                        c.crypto_aead_xchacha20poly1305_ietf_keygen(sys\storage(k))
+                        c.crypto_aead_xchacha20poly1305_ietf_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_auth_KEYBYTES_arguments:
                 k_to_void:
@@ -8432,7 +8432,7 @@ crypto:
                     #   Requires crypto_auth_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_e85cab647dfbc680
                     crypto_auth_keygen:
-                        c.crypto_auth_keygen(sys\storage(k))
+                        c.crypto_auth_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_auth_hmacsha256_KEYBYTES_arguments:
                 k_to_void:
@@ -8442,7 +8442,7 @@ crypto:
                     #   key. Requires crypto_auth_hmacsha256_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_af1b42114e9ab769
                     crypto_auth_hmacsha256_keygen:
-                        c.crypto_auth_hmacsha256_keygen(sys\storage(k))
+                        c.crypto_auth_hmacsha256_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_auth_hmacsha512256_KEYBYTES_arguments:
                 k_to_void:
@@ -8452,7 +8452,7 @@ crypto:
                     #   secret key. Requires crypto_auth_hmacsha512256_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_0b8db7c5fdf895ec
                     crypto_auth_hmacsha512256_keygen:
-                        c.crypto_auth_hmacsha512256_keygen(sys\storage(k))
+                        c.crypto_auth_hmacsha512256_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_auth_hmacsha512_KEYBYTES_arguments:
                 k_to_void:
@@ -8462,7 +8462,7 @@ crypto:
                     #   key. Requires crypto_auth_hmacsha512_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_0cf75ed2c27946a2
                     crypto_auth_hmacsha512_keygen:
-                        c.crypto_auth_hmacsha512_keygen(sys\storage(k))
+                        c.crypto_auth_hmacsha512_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_generichash_KEYBYTES_arguments:
                 k_to_void:
@@ -8471,7 +8471,7 @@ crypto:
                     #   k (unsigned char [ crypto_generichash_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_de3b10edf5ccb5fc
                     crypto_generichash_keygen:
-                        c.crypto_generichash_keygen(sys\storage(k))
+                        c.crypto_generichash_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_generichash_blake2b_KEYBYTES_arguments:
                 k_to_void:
@@ -8480,7 +8480,7 @@ crypto:
                     #   k (unsigned char [ crypto_generichash_blake2b_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_2df59edb54659bf3
                     crypto_generichash_blake2b_keygen:
-                        c.crypto_generichash_blake2b_keygen(sys\storage(k))
+                        c.crypto_generichash_blake2b_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_ipcrypt_KEYBYTES_arguments:
                 k_to_void:
@@ -8489,7 +8489,7 @@ crypto:
                     #   k (unsigned char [ crypto_ipcrypt_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_9dbeffaef6d6af8e
                     crypto_ipcrypt_keygen:
-                        c.crypto_ipcrypt_keygen(sys\storage(k))
+                        c.crypto_ipcrypt_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES_arguments:
                 k_to_void:
@@ -8498,7 +8498,7 @@ crypto:
                     #   k (unsigned char [ crypto_ipcrypt_NDX_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_7816aec9fbf3eee4
                     crypto_ipcrypt_ndx_keygen:
-                        c.crypto_ipcrypt_ndx_keygen(sys\storage(k))
+                        c.crypto_ipcrypt_ndx_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES_arguments:
                 k_to_void:
@@ -8507,7 +8507,7 @@ crypto:
                     #   k (unsigned char [ crypto_ipcrypt_ND_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_f8cbc26f3cf5851d
                     crypto_ipcrypt_nd_keygen:
-                        c.crypto_ipcrypt_nd_keygen(sys\storage(k))
+                        c.crypto_ipcrypt_nd_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES_arguments:
                 k_to_void:
@@ -8516,7 +8516,7 @@ crypto:
                     #   k (unsigned char [ crypto_ipcrypt_PFX_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_e8b665ff16308ba6
                     crypto_ipcrypt_pfx_keygen:
-                        c.crypto_ipcrypt_pfx_keygen(sys\storage(k))
+                        c.crypto_ipcrypt_pfx_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_kdf_KEYBYTES_arguments:
                 k_to_void:
@@ -8525,7 +8525,7 @@ crypto:
                     #   k (unsigned char [ crypto_kdf_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_d93ab2862c3b5409
                     crypto_kdf_keygen:
-                        c.crypto_kdf_keygen(sys\storage(k))
+                        c.crypto_kdf_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES_arguments:
                 prk_to_void:
@@ -8535,7 +8535,7 @@ crypto:
                     #   expansion.
                     # Usage and sources: help/base_libsodium.md#method-capi_431bfc436726991f
                     crypto_kdf_hkdf_sha256_keygen:
-                        c.crypto_kdf_hkdf_sha256_keygen(sys\storage(prk))
+                        c.crypto_kdf_hkdf_sha256_keygen(sys.storage(prk))
             ---
             unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES_arguments:
                 prk_to_void:
@@ -8545,7 +8545,7 @@ crypto:
                     #   expansion.
                     # Usage and sources: help/base_libsodium.md#method-capi_d44998fee53d5486
                     crypto_kdf_hkdf_sha512_keygen:
-                        c.crypto_kdf_hkdf_sha512_keygen(sys\storage(prk))
+                        c.crypto_kdf_hkdf_sha512_keygen(sys.storage(prk))
             ---
             unsigned_char_array_crypto_onetimeauth_KEYBYTES_arguments:
                 k_to_void:
@@ -8555,7 +8555,7 @@ crypto:
                     #   Requires crypto_onetimeauth_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_70e827b411095391
                     crypto_onetimeauth_keygen:
-                        c.crypto_onetimeauth_keygen(sys\storage(k))
+                        c.crypto_onetimeauth_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_onetimeauth_poly1305_KEYBYTES_arguments:
                 k_to_void:
@@ -8565,7 +8565,7 @@ crypto:
                     #   secret key. Requires crypto_onetimeauth_poly1305_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_25cf44e617415305
                     crypto_onetimeauth_poly1305_keygen:
-                        c.crypto_onetimeauth_poly1305_keygen(sys\storage(k))
+                        c.crypto_onetimeauth_poly1305_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_secretbox_KEYBYTES_arguments:
                 k_to_void:
@@ -8575,7 +8575,7 @@ crypto:
                     #   Requires crypto_secretbox_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_0e5f28845d38ea58
                     crypto_secretbox_keygen:
-                        c.crypto_secretbox_keygen(sys\storage(k))
+                        c.crypto_secretbox_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_secretbox_xsalsa20poly1305_KEYBYTES_arguments:
                 k_to_void:
@@ -8585,7 +8585,7 @@ crypto:
                     #   generated secret key. Requires crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_7d1155d5b06310e4
                     crypto_secretbox_xsalsa20poly1305_keygen:
-                        c.crypto_secretbox_xsalsa20poly1305_keygen(sys\storage(k))
+                        c.crypto_secretbox_xsalsa20poly1305_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES_arguments:
                 k_to_void:
@@ -8595,7 +8595,7 @@ crypto:
                     #   algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_e7e41a104bdb9b2b
                     crypto_secretstream_xchacha20poly1305_keygen:
-                        c.crypto_secretstream_xchacha20poly1305_keygen(sys\storage(k))
+                        c.crypto_secretstream_xchacha20poly1305_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_shorthash_KEYBYTES_arguments:
                 k_to_void:
@@ -8604,7 +8604,7 @@ crypto:
                     #   k (unsigned char [ crypto_shorthash_KEYBYTES ]): Cryptographic key used by the selected algorithm.
                     # Usage and sources: help/base_libsodium.md#method-capi_94ae35f17f5baa62
                     crypto_shorthash_keygen:
-                        c.crypto_shorthash_keygen(sys\storage(k))
+                        c.crypto_shorthash_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_stream_KEYBYTES_arguments:
                 k_to_void:
@@ -8614,7 +8614,7 @@ crypto:
                     #   Requires crypto_stream_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_56570987913717a4
                     crypto_stream_keygen:
-                        c.crypto_stream_keygen(sys\storage(k))
+                        c.crypto_stream_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_stream_chacha20_KEYBYTES_arguments:
                 k_to_void:
@@ -8624,7 +8624,7 @@ crypto:
                     #   key. Requires crypto_stream_chacha20_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_1c603cdfcc8b93a8
                     crypto_stream_chacha20_keygen:
-                        c.crypto_stream_chacha20_keygen(sys\storage(k))
+                        c.crypto_stream_chacha20_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_stream_chacha20_ietf_KEYBYTES_arguments:
                 k_to_void:
@@ -8634,7 +8634,7 @@ crypto:
                     #   secret key. Requires crypto_stream_chacha20_ietf_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_f2bc6d32c93487a0
                     crypto_stream_chacha20_ietf_keygen:
-                        c.crypto_stream_chacha20_ietf_keygen(sys\storage(k))
+                        c.crypto_stream_chacha20_ietf_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_stream_salsa2012_KEYBYTES_arguments:
                 k_to_void:
@@ -8644,7 +8644,7 @@ crypto:
                     #   key. Requires crypto_stream_salsa2012_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_b261ded5f138e606
                     crypto_stream_salsa2012_keygen:
-                        c.crypto_stream_salsa2012_keygen(sys\storage(k))
+                        c.crypto_stream_salsa2012_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_stream_salsa208_KEYBYTES_arguments:
                 k_to_void:
@@ -8654,7 +8654,7 @@ crypto:
                     #   key. Requires crypto_stream_salsa208_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_4df8cba490295d0d
                     crypto_stream_salsa208_keygen:
-                        c.crypto_stream_salsa208_keygen(sys\storage(k))
+                        c.crypto_stream_salsa208_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_stream_salsa20_KEYBYTES_arguments:
                 k_to_void:
@@ -8664,7 +8664,7 @@ crypto:
                     #   key. Requires crypto_stream_salsa20_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_fb35c69ad7695ce3
                     crypto_stream_salsa20_keygen:
-                        c.crypto_stream_salsa20_keygen(sys\storage(k))
+                        c.crypto_stream_salsa20_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_stream_xchacha20_KEYBYTES_arguments:
                 k_to_void:
@@ -8674,7 +8674,7 @@ crypto:
                     #   key. Requires crypto_stream_xchacha20_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_ceb4864399c58710
                     crypto_stream_xchacha20_keygen:
-                        c.crypto_stream_xchacha20_keygen(sys\storage(k))
+                        c.crypto_stream_xchacha20_keygen(sys.storage(k))
             ---
             unsigned_char_array_crypto_stream_xsalsa20_KEYBYTES_arguments:
                 k_to_void:
@@ -8684,7 +8684,7 @@ crypto:
                     #   key. Requires crypto_stream_xsalsa20_KEYBYTES bytes.
                     # Usage and sources: help/base_libsodium.md#method-capi_847fef1b6787e704
                     crypto_stream_xsalsa20_keygen:
-                        c.crypto_stream_xsalsa20_keygen(sys\storage(k))
+                        c.crypto_stream_xsalsa20_keygen(sys.storage(k))
         ---
         crypto_aead_aes256gcm_state:
             lmxType :[]char "crypto_aead_aes256gcm_state"
@@ -10000,14 +10000,14 @@ crypto:
                     # Result: 0 is parity was ok, 1 if parity was not correct.
                     # Usage and sources: help/base_mbedtls.md#method-capi_6dab15e1dc48b479
                     mbedtls_des_key_check_key_parity:
-                        return: c.mbedtls_des_key_check_key_parity(sys\storage(key))
+                        return: c.mbedtls_des_key_check_key_parity(sys.storage(key))
                     # Arguments:
                     #   key (const unsigned char [ MBEDTLS_DES_KEY_SIZE ]): 8-byte secret key
                     # Check that key is not a weak or semi-weak DES key
                     # Result: 0 if no weak key was found, 1 if a weak key was identified.
                     # Usage and sources: help/base_mbedtls.md#method-capi_bb7e243644fc8284
                     mbedtls_des_key_check_weak:
-                        return: c.mbedtls_des_key_check_weak(sys\storage(key))
+                        return: c.mbedtls_des_key_check_weak(sys.storage(key))
             ---
             int:
                 error_code_to_const_char_ptr:
@@ -10579,7 +10579,7 @@ crypto:
                     # block counter wrap. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_55e8cc6a33d71901
                     mbedtls_chacha20_crypt:
-                        return: c.mbedtls_chacha20_crypt(sys\storage(key), sys\storage(nonce), counter, size, input, output)
+                        return: c.mbedtls_chacha20_crypt(sys.storage(key), sys.storage(nonce), counter, size, input, output)
             ---
             mixed_const_uchar_array_32_parameter_const_uchar_ptr_size_t_uchar_array_16_parameter:
                 key_input_ilen_mac_to_int:
@@ -10598,7 +10598,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_d2b29457685d772b
                     mbedtls_poly1305_mac:
-                        return: c.mbedtls_poly1305_mac(sys\storage(key), input, ilen, sys\storage(mac))
+                        return: c.mbedtls_poly1305_mac(sys.storage(key), input, ilen, sys.storage(mac))
             ---
             mixed_const_uchar_ptr_size_t_const_uchar_ptr_size_t_uchar_array_16_parameter:
                 key_key_len_input_in_len_output_to_int:
@@ -10620,7 +10620,7 @@ crypto:
                     # Result: `0` on success.
                     # Usage and sources: help/base_mbedtls.md#method-capi_8ac0e16b86dc86be
                     mbedtls_aes_cmac_prf_128:
-                        return: c.mbedtls_aes_cmac_prf_128(key, key_len, input, in_len, sys\storage(output))
+                        return: c.mbedtls_aes_cmac_prf_128(key, key_len, input, in_len, sys.storage(output))
             ---
             mixed_const_uchar_ptr_size_t_ref_uchar_int:
                 input_ilen_output_is224_to_int:
@@ -10675,7 +10675,7 @@ crypto:
                     # Result: 0 if successful
                     # Usage and sources: help/base_mbedtls.md#method-capi_efb58874df2e76df
                     mbedtls_md5:
-                        return: c.mbedtls_md5(input, ilen, sys\storage(output))
+                        return: c.mbedtls_md5(input, ilen, sys.storage(output))
             ---
             mixed_const_uchar_ptr_size_t_uchar_array_20_parameter:
                 input_ilen_output_to_int:
@@ -10691,7 +10691,7 @@ crypto:
                     # Result: 0 if successful
                     # Usage and sources: help/base_mbedtls.md#method-capi_7d092b325eaa8d1b
                     mbedtls_ripemd160:
-                        return: c.mbedtls_ripemd160(input, ilen, sys\storage(output))
+                        return: c.mbedtls_ripemd160(input, ilen, sys.storage(output))
                     # Arguments:
                     #   input (const unsigned char *): The buffer holding the input data. This must be a readable buffer of length
                     #   `ilen` Bytes.
@@ -10701,7 +10701,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_6397ebecfa78b385
                     mbedtls_sha1:
-                        return: c.mbedtls_sha1(input, ilen, sys\storage(output))
+                        return: c.mbedtls_sha1(input, ilen, sys.storage(output))
             ---
             mixed_const_uint8_t_ptr_size_t:
                 perso_perso_size_to_psa_status_t:
@@ -13523,7 +13523,7 @@ crypto:
                     # Result: `0` on success.
                     # Usage and sources: help/base_mbedtls.md#method-capi_439eb0c478ea8d86
                     mbedtls_internal_aes_decrypt:
-                        return: c.mbedtls_internal_aes_decrypt(ctx, sys\storage(input), sys\storage(output))
+                        return: c.mbedtls_internal_aes_decrypt(ctx, sys.storage(input), sys.storage(output))
                     # Arguments:
                     #   ctx (mbedtls_aes_context *): The AES context to use for encryption.
                     #   input (const unsigned char [ 16 ]): The plaintext block.
@@ -13533,7 +13533,7 @@ crypto:
                     # Result: `0` on success.
                     # Usage and sources: help/base_mbedtls.md#method-capi_2230c161b42b3d79
                     mbedtls_internal_aes_encrypt:
-                        return: c.mbedtls_internal_aes_encrypt(ctx, sys\storage(input), sys\storage(output))
+                        return: c.mbedtls_internal_aes_encrypt(ctx, sys.storage(input), sys.storage(output))
             ---
             mixed_ref_mbedtls_aes_context_const_uchar_ptr_uint:
                 ctx_key_keybits_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -13581,7 +13581,7 @@ crypto:
                     # Result: `0` on success.
                     # Usage and sources: help/base_mbedtls.md#method-capi_cafd740030aaebb8
                     mbedtls_aes_crypt_ecb:
-                        return: c.mbedtls_aes_crypt_ecb(ctx, mode, sys\storage(input), sys\storage(output))
+                        return: c.mbedtls_aes_crypt_ecb(ctx, mode, sys.storage(input), sys.storage(output))
             ---
             mixed_ref_mbedtls_aes_context_int_size_t_ref_size_t_uchar_array_16_p_529ce3c03b7f:
                 ctx_mode_length_iv_off_iv_input_output_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -13608,7 +13608,7 @@ crypto:
                     # Result: `0` on success.
                     # Usage and sources: help/base_mbedtls.md#method-capi_2cea451c30b00df4
                     mbedtls_aes_crypt_cfb128:
-                        return: c.mbedtls_aes_crypt_cfb128(ctx, mode, length, iv_off, sys\storage(iv), input, output)
+                        return: c.mbedtls_aes_crypt_cfb128(ctx, mode, length, iv_off, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_aes_context_int_size_t_uchar_array_16_parameter_co_3a69f8eed88b:
                 ctx_mode_length_iv_input_output_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -13634,7 +13634,7 @@ crypto:
                     # Result: `0` on success. #MBEDTLS_ERR_AES_INVALID_INPUT_LENGTH on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_82f7693205ec1a29
                     mbedtls_aes_crypt_cbc:
-                        return: c.mbedtls_aes_crypt_cbc(ctx, mode, length, sys\storage(iv), input, output)
+                        return: c.mbedtls_aes_crypt_cbc(ctx, mode, length, sys.storage(iv), input, output)
                     # Arguments:
                     #   ctx (mbedtls_aes_context *): The AES context to use for encryption or decryption. It must be initialized and
                     #   bound to a key.
@@ -13649,7 +13649,7 @@ crypto:
                     # Result: `0` on success.
                     # Usage and sources: help/base_mbedtls.md#method-capi_e769ee4d89ffbb02
                     mbedtls_aes_crypt_cfb8:
-                        return: c.mbedtls_aes_crypt_cfb8(ctx, mode, length, sys\storage(iv), input, output)
+                        return: c.mbedtls_aes_crypt_cfb8(ctx, mode, length, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_aes_context_size_t_ref_size_t_uchar_array_16_param_2ada15b6b30d:
                 ctx_length_nc_off_nonce_counter_stream_block_input_output_to_MBEDTLS_53b447d18aa5:
@@ -13677,7 +13677,7 @@ crypto:
                     # Result: `0` on success.
                     # Usage and sources: help/base_mbedtls.md#method-capi_461e675f1a073c66
                     mbedtls_aes_crypt_ctr:
-                        return: c.mbedtls_aes_crypt_ctr(ctx, length, nc_off, sys\storage(nonce_counter), sys\storage(stream_block), input, output)
+                        return: c.mbedtls_aes_crypt_ctr(ctx, length, nc_off, sys.storage(nonce_counter), sys.storage(stream_block), input, output)
             ---
             mixed_ref_mbedtls_aes_context_size_t_ref_size_t_uchar_array_16_param_a2bd3de866c9:
                 ctx_length_iv_off_iv_input_output_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -13702,7 +13702,7 @@ crypto:
                     # Result: `0` on success.
                     # Usage and sources: help/base_mbedtls.md#method-capi_271050a513a0e30f
                     mbedtls_aes_crypt_ofb:
-                        return: c.mbedtls_aes_crypt_ofb(ctx, length, iv_off, sys\storage(iv), input, output)
+                        return: c.mbedtls_aes_crypt_ofb(ctx, length, iv_off, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_aes_xts_context_const_uchar_ptr_uint:
                 ctx_key_keybits_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -13760,7 +13760,7 @@ crypto:
                     # (16 Bytes) or if \p length is larger than 2^20 blocks (16 MiB).
                     # Usage and sources: help/base_mbedtls.md#method-capi_cc5f330f87ccbc3b
                     mbedtls_aes_crypt_xts:
-                        return: c.mbedtls_aes_crypt_xts(ctx, mode, length, sys\storage(data_unit), input, output)
+                        return: c.mbedtls_aes_crypt_xts(ctx, mode, length, sys.storage(data_unit), input, output)
             ---
             mixed_ref_mbedtls_aria_context_const_uchar_ptr_uint:
                 ctx_key_keybits_to_int:
@@ -13804,7 +13804,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_b712ef48deda7271
                     mbedtls_aria_crypt_ecb:
-                        return: c.mbedtls_aria_crypt_ecb(ctx, sys\storage(input), sys\storage(output))
+                        return: c.mbedtls_aria_crypt_ecb(ctx, sys.storage(input), sys.storage(output))
             ---
             mixed_ref_mbedtls_aria_context_int_size_t_ref_size_t_unsigned_char_a_0d1088927ef3:
                 ctx_mode_length_iv_off_iv_input_output_to_int:
@@ -13833,7 +13833,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_9e5688e2f9083a9c
                     mbedtls_aria_crypt_cfb128:
-                        return: c.mbedtls_aria_crypt_cfb128(ctx, mode, length, iv_off, sys\storage(iv), input, output)
+                        return: c.mbedtls_aria_crypt_cfb128(ctx, mode, length, iv_off, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_aria_context_int_size_t_unsigned_char_array_MBEDTL_24e863326c9d:
                 ctx_mode_length_iv_input_output_to_int:
@@ -13860,7 +13860,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_6b01b7bf9726a40e
                     mbedtls_aria_crypt_cbc:
-                        return: c.mbedtls_aria_crypt_cbc(ctx, mode, length, sys\storage(iv), input, output)
+                        return: c.mbedtls_aria_crypt_cbc(ctx, mode, length, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_aria_context_size_t_ref_size_t_unsigned_char_array_cdd68969954a:
                 ctx_length_nc_off_nonce_counter_stream_block_input_output_to_int:
@@ -13889,7 +13889,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_3eb4d3122a8ba7ad
                     mbedtls_aria_crypt_ctr:
-                        return: c.mbedtls_aria_crypt_ctr(ctx, length, nc_off, sys\storage(nonce_counter), sys\storage(stream_block), input, output)
+                        return: c.mbedtls_aria_crypt_ctr(ctx, length, nc_off, sys.storage(nonce_counter), sys.storage(stream_block), input, output)
             ---
             mixed_ref_mbedtls_asn1_buf_const_char_ptr_size_t:
                 oid_oid_str_size_to_int:
@@ -14016,7 +14016,7 @@ crypto:
                     # Result: `0` if successful. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_bd9a7eed8a22efbb
                     mbedtls_camellia_crypt_ecb:
-                        return: c.mbedtls_camellia_crypt_ecb(ctx, mode, sys\storage(input), sys\storage(output))
+                        return: c.mbedtls_camellia_crypt_ecb(ctx, mode, sys.storage(input), sys.storage(output))
             ---
             mixed_ref_mbedtls_camellia_context_int_size_t_ref_size_t_uchar_array_0738c40244b2:
                 ctx_mode_length_iv_off_iv_input_output_to_int:
@@ -14044,7 +14044,7 @@ crypto:
                     # Result: `0` if successful. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_2c9cd82bd5d275f2
                     mbedtls_camellia_crypt_cfb128:
-                        return: c.mbedtls_camellia_crypt_cfb128(ctx, mode, length, iv_off, sys\storage(iv), input, output)
+                        return: c.mbedtls_camellia_crypt_cfb128(ctx, mode, length, iv_off, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_camellia_context_int_size_t_uchar_array_16_paramet_71581a50ae60:
                 ctx_mode_length_iv_input_output_to_int:
@@ -14069,7 +14069,7 @@ crypto:
                     # Result: `0` if successful. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_c299aef477e9f6dd
                     mbedtls_camellia_crypt_cbc:
-                        return: c.mbedtls_camellia_crypt_cbc(ctx, mode, length, sys\storage(iv), input, output)
+                        return: c.mbedtls_camellia_crypt_cbc(ctx, mode, length, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_camellia_context_size_t_ref_size_t_uchar_array_16_5d076ad15696:
                 ctx_length_nc_off_nonce_counter_stream_block_input_output_to_int:
@@ -14095,7 +14095,7 @@ crypto:
                     # Result: `0` if successful. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_8ae42bb16e1d543e
                     mbedtls_camellia_crypt_ctr:
-                        return: c.mbedtls_camellia_crypt_ctr(ctx, length, nc_off, sys\storage(nonce_counter), sys\storage(stream_block), input, output)
+                        return: c.mbedtls_camellia_crypt_ctr(ctx, length, nc_off, sys.storage(nonce_counter), sys.storage(stream_block), input, output)
             ---
             mixed_ref_mbedtls_ccm_context_const_uchar_ptr_size_t:
                 ctx_ad_ad_len_to_int:
@@ -14356,7 +14356,7 @@ crypto:
                     # Result: `0` on success. #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA if ctx or nonce is NULL.
                     # Usage and sources: help/base_mbedtls.md#method-capi_f7ab7013c4080ff2
                     mbedtls_chacha20_starts:
-                        return: c.mbedtls_chacha20_starts(ctx, sys\storage(nonce), counter)
+                        return: c.mbedtls_chacha20_starts(ctx, sys.storage(nonce), counter)
             ---
             mixed_ref_mbedtls_chacha20_context_const_uchar_array_32_parameter:
                 ctx_key_to_int:
@@ -14371,7 +14371,7 @@ crypto:
                     # Result: `0` on success. #MBEDTLS_ERR_CHACHA20_BAD_INPUT_DATA if ctx or key is NULL.
                     # Usage and sources: help/base_mbedtls.md#method-capi_a48325d93201f6e7
                     mbedtls_chacha20_setkey:
-                        return: c.mbedtls_chacha20_setkey(ctx, sys\storage(key))
+                        return: c.mbedtls_chacha20_setkey(ctx, sys.storage(key))
             ---
             mixed_ref_mbedtls_chacha20_context_size_t_const_uchar_ptr_ref_uchar:
                 ctx_size_input_output_to_int:
@@ -14411,7 +14411,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_90086349242cccab
                     mbedtls_chachapoly_starts:
-                        return: c.mbedtls_chachapoly_starts(ctx, sys\storage(nonce), mode)
+                        return: c.mbedtls_chachapoly_starts(ctx, sys.storage(nonce), mode)
             ---
             mixed_ref_mbedtls_chachapoly_context_const_uchar_array_32_parameter:
                 ctx_key_to_int:
@@ -14426,7 +14426,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_fc8ba7588a1e548d
                     mbedtls_chachapoly_setkey:
-                        return: c.mbedtls_chachapoly_setkey(ctx, sys\storage(key))
+                        return: c.mbedtls_chachapoly_setkey(ctx, sys.storage(key))
             ---
             mixed_ref_mbedtls_chachapoly_context_const_uchar_ptr_size_t:
                 ctx_aad_aad_len_to_int:
@@ -14477,7 +14477,7 @@ crypto:
                     # Another negative error code on other kinds of failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_c1bb3fc667f9c8c7
                     mbedtls_chachapoly_auth_decrypt:
-                        return: c.mbedtls_chachapoly_auth_decrypt(ctx, length, sys\storage(nonce), aad, aad_len, sys\storage(tag), input, output)
+                        return: c.mbedtls_chachapoly_auth_decrypt(ctx, length, sys.storage(nonce), aad, aad_len, sys.storage(tag), input, output)
             ---
             mixed_ref_mbedtls_chachapoly_context_size_t_const_uchar_array_12_par_6a9cc4a8627c:
                 ctx_length_nonce_aad_aad_len_input_output_tag_to_int:
@@ -14509,7 +14509,7 @@ crypto:
                     # block counter wrap. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_bca474ceb7b98998
                     mbedtls_chachapoly_encrypt_and_tag:
-                        return: c.mbedtls_chachapoly_encrypt_and_tag(ctx, length, sys\storage(nonce), aad, aad_len, input, output, sys\storage(tag))
+                        return: c.mbedtls_chachapoly_encrypt_and_tag(ctx, length, sys.storage(nonce), aad, aad_len, input, output, sys.storage(tag))
             ---
             mixed_ref_mbedtls_chachapoly_context_size_t_const_uchar_ptr_ref_uchar:
                 ctx_len_input_output_to_int:
@@ -14546,7 +14546,7 @@ crypto:
                     # finished. Another negative error code on other kinds of failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_c33ca3b1bc59eabc
                     mbedtls_chachapoly_finish:
-                        return: c.mbedtls_chachapoly_finish(ctx, sys\storage(mac))
+                        return: c.mbedtls_chachapoly_finish(ctx, sys.storage(mac))
             ---
             mixed_ref_mbedtls_cipher_context_t_const_uchar_ptr_int_const_mbedtls_operation_t:
                 ctx_key_key_bitlen_operation_to_int:
@@ -15067,7 +15067,7 @@ crypto:
                     # Result: 0 if successful
                     # Usage and sources: help/base_mbedtls.md#method-capi_e7059e8ef9a328bd
                     mbedtls_des3_crypt_ecb:
-                        return: c.mbedtls_des3_crypt_ecb(ctx, sys\storage(input), sys\storage(output))
+                        return: c.mbedtls_des3_crypt_ecb(ctx, sys.storage(input), sys.storage(output))
             ---
             mixed_ref_mbedtls_des3_context_const_unsigned_char_array_MBEDTLS_DES_KEY_SIZE_ptr_2:
                 ctx_key_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -15081,7 +15081,7 @@ crypto:
                     # Result: 0
                     # Usage and sources: help/base_mbedtls.md#method-capi_907770f0981a5656
                     mbedtls_des3_set2key_dec:
-                        return: c.mbedtls_des3_set2key_dec(ctx, sys\storage(key))
+                        return: c.mbedtls_des3_set2key_dec(ctx, sys.storage(key))
                     # Arguments:
                     #   ctx (mbedtls_des3_context *): 3DES context to be initialized
                     #   key (const unsigned char [ MBEDTLS_DES_KEY_SIZE * 2 ]): 16-byte secret key
@@ -15089,7 +15089,7 @@ crypto:
                     # Result: 0
                     # Usage and sources: help/base_mbedtls.md#method-capi_34586ce921fb7f56
                     mbedtls_des3_set2key_enc:
-                        return: c.mbedtls_des3_set2key_enc(ctx, sys\storage(key))
+                        return: c.mbedtls_des3_set2key_enc(ctx, sys.storage(key))
             ---
             mixed_ref_mbedtls_des3_context_const_unsigned_char_array_MBEDTLS_DES_KEY_SIZE_ptr_3:
                 ctx_key_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -15103,7 +15103,7 @@ crypto:
                     # Result: 0
                     # Usage and sources: help/base_mbedtls.md#method-capi_02c1e63c8fdb90f5
                     mbedtls_des3_set3key_dec:
-                        return: c.mbedtls_des3_set3key_dec(ctx, sys\storage(key))
+                        return: c.mbedtls_des3_set3key_dec(ctx, sys.storage(key))
                     # Arguments:
                     #   ctx (mbedtls_des3_context *): 3DES context to be initialized
                     #   key (const unsigned char [ MBEDTLS_DES_KEY_SIZE * 3 ]): 24-byte secret key
@@ -15111,7 +15111,7 @@ crypto:
                     # Result: 0
                     # Usage and sources: help/base_mbedtls.md#method-capi_229cbe434f3ec066
                     mbedtls_des3_set3key_enc:
-                        return: c.mbedtls_des3_set3key_enc(ctx, sys\storage(key))
+                        return: c.mbedtls_des3_set3key_enc(ctx, sys.storage(key))
             ---
             mixed_ref_mbedtls_des3_context_int_size_t_uchar_array_8_parameter_co_525fabfe17d0:
                 ctx_mode_length_iv_input_output_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -15133,7 +15133,7 @@ crypto:
                     # Result: 0 if successful, or MBEDTLS_ERR_DES_INVALID_INPUT_LENGTH
                     # Usage and sources: help/base_mbedtls.md#method-capi_dd23677cfb29aefc
                     mbedtls_des3_crypt_cbc:
-                        return: c.mbedtls_des3_crypt_cbc(ctx, mode, length, sys\storage(iv), input, output)
+                        return: c.mbedtls_des3_crypt_cbc(ctx, mode, length, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_des_context_const_uchar_array_8_parameter_uchar_array_8_parameter:
                 ctx_input_output_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -15149,7 +15149,7 @@ crypto:
                     # Result: 0 if successful
                     # Usage and sources: help/base_mbedtls.md#method-capi_3d81a5e1347a6a7f
                     mbedtls_des_crypt_ecb:
-                        return: c.mbedtls_des_crypt_ecb(ctx, sys\storage(input), sys\storage(output))
+                        return: c.mbedtls_des_crypt_ecb(ctx, sys.storage(input), sys.storage(output))
             ---
             mixed_ref_mbedtls_des_context_const_unsigned_char_array_MBEDTLS_DES_KEY_SIZE:
                 ctx_key_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -15163,7 +15163,7 @@ crypto:
                     # Result: 0
                     # Usage and sources: help/base_mbedtls.md#method-capi_89987a4d8ec29086
                     mbedtls_des_setkey_dec:
-                        return: c.mbedtls_des_setkey_dec(ctx, sys\storage(key))
+                        return: c.mbedtls_des_setkey_dec(ctx, sys.storage(key))
                     # Arguments:
                     #   ctx (mbedtls_des_context *): DES context to be initialized
                     #   key (const unsigned char [ MBEDTLS_DES_KEY_SIZE ]): 8-byte secret key
@@ -15171,7 +15171,7 @@ crypto:
                     # Result: 0
                     # Usage and sources: help/base_mbedtls.md#method-capi_a09e28d08e980d39
                     mbedtls_des_setkey_enc:
-                        return: c.mbedtls_des_setkey_enc(ctx, sys\storage(key))
+                        return: c.mbedtls_des_setkey_enc(ctx, sys.storage(key))
             ---
             mixed_ref_mbedtls_des_context_int_size_t_uchar_array_8_parameter_con_ddf134d2e452:
                 ctx_mode_length_iv_input_output_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -15192,7 +15192,7 @@ crypto:
                     # DES-CBC buffer encryption/decryption
                     # Usage and sources: help/base_mbedtls.md#method-capi_009465f4070500e7
                     mbedtls_des_crypt_cbc:
-                        return: c.mbedtls_des_crypt_cbc(ctx, mode, length, sys\storage(iv), input, output)
+                        return: c.mbedtls_des_crypt_cbc(ctx, mode, length, sys.storage(iv), input, output)
             ---
             mixed_ref_mbedtls_dhm_context_const_char_ptr:
                 dhm_path_to_int:
@@ -16725,7 +16725,7 @@ crypto:
                     # Result: 0 if successful
                     # Usage and sources: help/base_mbedtls.md#method-capi_6079a66a6ea08f46
                     mbedtls_internal_md5_process:
-                        return: c.mbedtls_internal_md5_process(ctx, sys\storage(data))
+                        return: c.mbedtls_internal_md5_process(ctx, sys.storage(data))
             ---
             mixed_ref_mbedtls_md5_context_const_uchar_ptr_size_t:
                 ctx_input_ilen_to_int:
@@ -16767,7 +16767,7 @@ crypto:
                     # Result: 0 if successful
                     # Usage and sources: help/base_mbedtls.md#method-capi_8b0f459c60e80d0d
                     mbedtls_md5_finish:
-                        return: c.mbedtls_md5_finish(ctx, sys\storage(output))
+                        return: c.mbedtls_md5_finish(ctx, sys.storage(output))
             ---
             mixed_ref_mbedtls_md_context_t_const_uchar_ptr_size_t:
                 ctx_input_ilen_to_MBEDTLS_CHECK_RETURN_TYPICAL_int:
@@ -17840,7 +17840,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_ebfd5a517c50cc22
                     mbedtls_poly1305_starts:
-                        return: c.mbedtls_poly1305_starts(ctx, sys\storage(key))
+                        return: c.mbedtls_poly1305_starts(ctx, sys.storage(key))
             ---
             mixed_ref_mbedtls_poly1305_context_const_uchar_ptr_size_t:
                 ctx_input_ilen_to_int:
@@ -17873,7 +17873,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_eef6f051b9d161c1
                     mbedtls_poly1305_finish:
-                        return: c.mbedtls_poly1305_finish(ctx, sys\storage(mac))
+                        return: c.mbedtls_poly1305_finish(ctx, sys.storage(mac))
             ---
             mixed_ref_mbedtls_psa_external_random_context_t_ref_uint8_t_size_t_ref_size_t:
                 context_output_output_size_output_length_to_psa_status_t:
@@ -17913,7 +17913,7 @@ crypto:
                     # Result: 0 if successful
                     # Usage and sources: help/base_mbedtls.md#method-capi_505a6f56bf5019c7
                     mbedtls_internal_ripemd160_process:
-                        return: c.mbedtls_internal_ripemd160_process(ctx, sys\storage(data))
+                        return: c.mbedtls_internal_ripemd160_process(ctx, sys.storage(data))
             ---
             mixed_ref_mbedtls_ripemd160_context_const_uchar_ptr_size_t:
                 ctx_input_ilen_to_int:
@@ -17955,7 +17955,7 @@ crypto:
                     # Result: 0 if successful
                     # Usage and sources: help/base_mbedtls.md#method-capi_ee0abe73fa8af672
                     mbedtls_ripemd160_finish:
-                        return: c.mbedtls_ripemd160_finish(ctx, sys\storage(output))
+                        return: c.mbedtls_ripemd160_finish(ctx, sys.storage(output))
             ---
             mixed_ref_mbedtls_rsa_context_const_uchar_ptr_ref_uchar:
                 ctx_input_output_to_int:
@@ -18442,7 +18442,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_c7a49e2983da107b
                     mbedtls_internal_sha1_process:
-                        return: c.mbedtls_internal_sha1_process(ctx, sys\storage(data))
+                        return: c.mbedtls_internal_sha1_process(ctx, sys.storage(data))
             ---
             mixed_ref_mbedtls_sha1_context_const_uchar_ptr_size_t:
                 ctx_input_ilen_to_int:
@@ -18486,7 +18486,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_522831cbcb0b2f6d
                     mbedtls_sha1_finish:
-                        return: c.mbedtls_sha1_finish(ctx, sys\storage(output))
+                        return: c.mbedtls_sha1_finish(ctx, sys.storage(output))
             ---
             mixed_ref_mbedtls_sha256_context_const_uchar_array_64_parameter:
                 ctx_data_to_int:
@@ -18502,7 +18502,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_9b109b89716dca82
                     mbedtls_internal_sha256_process:
-                        return: c.mbedtls_internal_sha256_process(ctx, sys\storage(data))
+                        return: c.mbedtls_internal_sha256_process(ctx, sys.storage(data))
             ---
             mixed_ref_mbedtls_sha256_context_const_uchar_ptr_size_t:
                 ctx_input_ilen_to_int:
@@ -18637,7 +18637,7 @@ crypto:
                     # Result: `0` on success. A negative error code on failure.
                     # Usage and sources: help/base_mbedtls.md#method-capi_63412c52608a7fb8
                     mbedtls_internal_sha512_process:
-                        return: c.mbedtls_internal_sha512_process(ctx, sys\storage(data))
+                        return: c.mbedtls_internal_sha512_process(ctx, sys.storage(data))
             ---
             mixed_ref_mbedtls_sha512_context_const_uchar_ptr_size_t:
                 ctx_input_ilen_to_int:
@@ -20716,7 +20716,7 @@ crypto:
                     # Internal function for key expansion. (Only exposed to allow overriding it, see MBEDTLS_DES_SETKEY_ALT)
                     # Usage and sources: help/base_mbedtls.md#method-capi_ac827f391b4c7af5
                     mbedtls_des_setkey:
-                        c.mbedtls_des_setkey(sys\storage(SK), sys\storage(key))
+                        c.mbedtls_des_setkey(sys.storage(SK), sys.storage(key))
             ---
             mixed_uint_psa_key_id_t:
                 unused_key_id_to_mbedtls_svc_key_id_t:
@@ -22829,7 +22829,7 @@ crypto:
                     # Set key parity on the given key to odd.
                     # Usage and sources: help/base_mbedtls.md#method-capi_8645e35c3965a0e6
                     mbedtls_des_key_set_parity:
-                        c.mbedtls_des_key_set_parity(sys\storage(key))
+                        c.mbedtls_des_key_set_parity(sys.storage(key))
         ---
         int_MBEDTLS_DEPRECATED:
             lmxType :[]char "int_MBEDTLS_DEPRECATED"
@@ -25613,7 +25613,7 @@ crypto:
                     #   b (const uint8_t [ 16 ]): One of the two fixed-length byte sequences compared for equality.
                     # Usage and sources: help/systems_monocypher.md#method-capi_4413cc7f1b85b981
                     crypto_verify16:
-                        return: c.crypto_verify16(sys\storage(a), sys\storage(b))
+                        return: c.crypto_verify16(sys.storage(a), sys.storage(b))
             ---
             const_uint8_t_array_32_parameter:
                 ab_to_int:
@@ -25624,7 +25624,7 @@ crypto:
                     #   b (const uint8_t [ 32 ]): One of the two fixed-length byte sequences compared for equality.
                     # Usage and sources: help/systems_monocypher.md#method-capi_b5bd910ce5815e10
                     crypto_verify32:
-                        return: c.crypto_verify32(sys\storage(a), sys\storage(b))
+                        return: c.crypto_verify32(sys.storage(a), sys.storage(b))
             ---
             const_uint8_t_array_64_parameter:
                 ab_to_int:
@@ -25635,7 +25635,7 @@ crypto:
                     #   b (const uint8_t [ 64 ]): One of the two fixed-length byte sequences compared for equality.
                     # Usage and sources: help/systems_monocypher.md#method-capi_ef1a6a609a38235d
                     crypto_verify64:
-                        return: c.crypto_verify64(sys\storage(a), sys\storage(b))
+                        return: c.crypto_verify64(sys.storage(a), sys.storage(b))
             ---
             mixed_const_uint8_t_array_64_parameter_const_uint8_t_array_32_parame_3b68e9ef6312:
                 signature_public_key_message_hash_to_int:
@@ -25648,7 +25648,7 @@ crypto:
                     #   signature variant.
                     # Usage and sources: help/systems_monocypher.md#method-capi_a78da4aa22380e2d
                     crypto_ed25519_ph_check:
-                        return: c.crypto_ed25519_ph_check(sys\storage(signature), sys\storage(public_key), sys\storage(message_hash))
+                        return: c.crypto_ed25519_ph_check(sys.storage(signature), sys.storage(public_key), sys.storage(message_hash))
             ---
             mixed_const_uint8_t_array_64_parameter_const_uint8_t_array_32_parame_46446ec34c8f:
                 signature_public_key_h_ram_to_int:
@@ -25661,7 +25661,7 @@ crypto:
                     #   key and message.
                     # Usage and sources: help/systems_monocypher.md#method-capi_dae24583143a317a
                     crypto_eddsa_check_equation:
-                        return: c.crypto_eddsa_check_equation(sys\storage(signature), sys\storage(public_key), sys\storage(h_ram))
+                        return: c.crypto_eddsa_check_equation(sys.storage(signature), sys.storage(public_key), sys.storage(h_ram))
             ---
             mixed_const_uint8_t_array_64_parameter_const_uint8_t_array_32_parame_81ba9526f959:
                 signature_public_key_message_message_size_to_int:
@@ -25676,7 +25676,7 @@ crypto:
                     #   message_size (size_t): Length or extent of the data referenced by `message`.
                     # Usage and sources: help/systems_monocypher.md#method-capi_6149a30314b9161b
                     crypto_ed25519_check:
-                        return: c.crypto_ed25519_check(sys\storage(signature), sys\storage(public_key), message, message_size)
+                        return: c.crypto_ed25519_check(sys.storage(signature), sys.storage(public_key), message, message_size)
                     # Arguments:
                     #   signature (const uint8_t [ 64 ]): 64-byte digital signature whose validity is checked.
                     #   public_key (const uint8_t [ 32 ]): Signer's 32-byte public key used to verify the signature.
@@ -25684,7 +25684,7 @@ crypto:
                     #   message_size (size_t): Length or extent of the data referenced by `message`.
                     # Usage and sources: help/systems_monocypher.md#method-capi_b2fea0e053aea5d6
                     crypto_eddsa_check:
-                        return: c.crypto_eddsa_check(sys\storage(signature), sys\storage(public_key), message, message_size)
+                        return: c.crypto_eddsa_check(sys.storage(signature), sys.storage(public_key), message, message_size)
             ---
             mixed_ref__size_t:
                 secret_size_to_void:
@@ -25707,7 +25707,7 @@ crypto:
                     #   nonce (const uint8_t [ 24 ]): 24-byte nonce selecting this XChaCha20 message or stream under the key.
                     # Usage and sources: help/systems_monocypher.md#method-capi_9651e5e3be7c7a79
                     crypto_aead_init_x:
-                        c.crypto_aead_init_x(ctx, sys\storage(key), sys\storage(nonce))
+                        c.crypto_aead_init_x(ctx, sys.storage(key), sys.storage(nonce))
             ---
             mixed_ref_crypto_aead_ctx_const_uint8_t_array_32_parameter_const_uin_f5cb94db688c:
                 ctx_key_nonce_to_void:
@@ -25719,7 +25719,7 @@ crypto:
                     #   nonce (const uint8_t [ 8 ]): 8-byte nonce selecting this authenticated stream under the key.
                     # Usage and sources: help/systems_monocypher.md#method-capi_65d0083669bd7a23
                     crypto_aead_init_djb:
-                        c.crypto_aead_init_djb(ctx, sys\storage(key), sys\storage(nonce))
+                        c.crypto_aead_init_djb(ctx, sys.storage(key), sys.storage(nonce))
             ---
             mixed_ref_crypto_aead_ctx_const_uint8_t_array_32_parameter_const_uin_fa3968eff1fa:
                 ctx_key_nonce_to_void:
@@ -25731,7 +25731,7 @@ crypto:
                     #   nonce (const uint8_t [ 12 ]): 12-byte nonce selecting this authenticated stream under the key.
                     # Usage and sources: help/systems_monocypher.md#method-capi_9d25129663d315e5
                     crypto_aead_init_ietf:
-                        c.crypto_aead_init_ietf(ctx, sys\storage(key), sys\storage(nonce))
+                        c.crypto_aead_init_ietf(ctx, sys.storage(key), sys.storage(nonce))
             ---
             mixed_ref_crypto_aead_ctx_ref_uint8_t_const_uint8_t_array_16_paramet_da0a1aaa06fd:
                 ctx_plain_text_mac_ad_ad_size_cipher_text_text_size_to_int:
@@ -25754,7 +25754,7 @@ crypto:
                     #   text_size (size_t): Length of the plaintext and ciphertext buffers in bytes.
                     # Usage and sources: help/systems_monocypher.md#method-capi_0316a740b1025af2
                     crypto_aead_read:
-                        return: c.crypto_aead_read(ctx, plain_text, sys\storage(mac), ad, ad_size, cipher_text, text_size)
+                        return: c.crypto_aead_read(ctx, plain_text, sys.storage(mac), ad, ad_size, cipher_text, text_size)
             ---
             mixed_ref_crypto_aead_ctx_ref_uint8_t_uint8_t_array_16_parameter_con_da5e81a45fdf:
                 ctx_cipher_text_mac_ad_ad_size_plain_text_text_size_to_void:
@@ -25776,7 +25776,7 @@ crypto:
                     #   text_size (size_t): Length of the plaintext and ciphertext buffers in bytes.
                     # Usage and sources: help/systems_monocypher.md#method-capi_8a83be9eb1a02676
                     crypto_aead_write:
-                        c.crypto_aead_write(ctx, cipher_text, sys\storage(mac), ad, ad_size, plain_text, text_size)
+                        c.crypto_aead_write(ctx, cipher_text, sys.storage(mac), ad, ad_size, plain_text, text_size)
             ---
             mixed_ref_crypto_blake2b_ctx_const_uint8_t_ptr_size_t:
                 ctx_message_message_size_to_void:
@@ -25843,7 +25843,7 @@ crypto:
                     #   key (const uint8_t [ 32 ]): 32-byte one-time authentication key for Poly1305.
                     # Usage and sources: help/systems_monocypher.md#method-capi_b62de33bdd3f09f5
                     crypto_poly1305_init:
-                        c.crypto_poly1305_init(ctx, sys\storage(key))
+                        c.crypto_poly1305_init(ctx, sys.storage(key))
             ---
             mixed_ref_crypto_poly1305_ctx_const_uint8_t_ptr_size_t:
                 ctx_message_message_size_to_void:
@@ -25870,7 +25870,7 @@ crypto:
                     #   mac (uint8_t [ 16 ]): Destination for the 16-byte Poly1305 message authentication tag.
                     # Usage and sources: help/systems_monocypher.md#method-capi_3d051ae3f26dc6ff
                     crypto_poly1305_final:
-                        c.crypto_poly1305_final(ctx, sys\storage(mac))
+                        c.crypto_poly1305_final(ctx, sys.storage(mac))
             ---
             mixed_ref_crypto_sha512_ctx_const_uint8_t_ptr_size_t:
                 ctx_message_message_size_to_void:
@@ -25897,7 +25897,7 @@ crypto:
                     #   hash (uint8_t [ 64 ]): Destination for the 64-byte SHA-512 digest.
                     # Usage and sources: help/systems_monocypher.md#method-capi_a027cc20a641bf6a
                     crypto_sha512_final:
-                        c.crypto_sha512_final(ctx, sys\storage(hash))
+                        c.crypto_sha512_final(ctx, sys.storage(hash))
             ---
             mixed_ref_crypto_sha512_hmac_ctx_const_uint8_t_ptr_size_t:
                 ctx_key_key_size_to_void:
@@ -25934,7 +25934,7 @@ crypto:
                     #   hmac (uint8_t [ 64 ]): Destination for the 64-byte HMAC-SHA-512 authentication code.
                     # Usage and sources: help/systems_monocypher.md#method-capi_05e5221c2744eeae
                     crypto_sha512_hmac_final:
-                        c.crypto_sha512_hmac_final(ctx, sys\storage(hmac))
+                        c.crypto_sha512_hmac_final(ctx, sys.storage(hmac))
             ---
             mixed_ref_uint8_t_const_uint8_t_array_16_parameter_const_uint8_t_arr_8dbee7fecd61:
                 plain_text_mac_key_nonce_ad_ad_size_cipher_text_text_size_to_int:
@@ -25957,7 +25957,7 @@ crypto:
                     #   text_size (size_t): Length of the plaintext and ciphertext buffers in bytes.
                     # Usage and sources: help/systems_monocypher.md#method-capi_7adfb907ea5532f1
                     crypto_aead_unlock:
-                        return: c.crypto_aead_unlock(plain_text, sys\storage(mac), sys\storage(key), sys\storage(nonce), ad, ad_size, cipher_text, text_size)
+                        return: c.crypto_aead_unlock(plain_text, sys.storage(mac), sys.storage(key), sys.storage(nonce), ad, ad_size, cipher_text, text_size)
             ---
             mixed_ref_uint8_t_const_uint8_t_ptr_size_t_const_uint8_t_array_32_pa_0b97110b3861:
                 cipher_text_plain_text_text_size_key_nonce_ctr_to_uint32_t:
@@ -25983,7 +25983,7 @@ crypto:
                     # is not an authentication result.
                     # Usage and sources: help/systems_monocypher.md#method-capi_bfa8ba0694e99bdb
                     crypto_chacha20_ietf:
-                        return: c.crypto_chacha20_ietf(cipher_text, plain_text, text_size, sys\storage(key), sys\storage(nonce), ctr)
+                        return: c.crypto_chacha20_ietf(cipher_text, plain_text, text_size, sys.storage(key), sys.storage(nonce), ctr)
             ---
             mixed_ref_uint8_t_const_uint8_t_ptr_size_t_const_uint8_t_array_32_pa_69cda66757f7:
                 cipher_text_plain_text_text_size_key_nonce_ctr_to_uint64_t:
@@ -26009,7 +26009,7 @@ crypto:
                     # is not an authentication result.
                     # Usage and sources: help/systems_monocypher.md#method-capi_de3740ee022f0358
                     crypto_chacha20_djb:
-                        return: c.crypto_chacha20_djb(cipher_text, plain_text, text_size, sys\storage(key), sys\storage(nonce), ctr)
+                        return: c.crypto_chacha20_djb(cipher_text, plain_text, text_size, sys.storage(key), sys.storage(nonce), ctr)
             ---
             mixed_ref_uint8_t_const_uint8_t_ptr_size_t_const_uint8_t_array_32_pa_9c68016ca98d:
                 cipher_text_plain_text_text_size_key_nonce_ctr_to_uint64_t:
@@ -26035,7 +26035,7 @@ crypto:
                     # is not an authentication result.
                     # Usage and sources: help/systems_monocypher.md#method-capi_013c815f79d9dcfb
                     crypto_chacha20_x:
-                        return: c.crypto_chacha20_x(cipher_text, plain_text, text_size, sys\storage(key), sys\storage(nonce), ctr)
+                        return: c.crypto_chacha20_x(cipher_text, plain_text, text_size, sys.storage(key), sys.storage(nonce), ctr)
             ---
             mixed_ref_uint8_t_size_t_const_uint8_t_ptr_size_t:
                 hash_hash_size_message_message_size_to_void:
@@ -26154,7 +26154,7 @@ crypto:
                     #   text_size (size_t): Length of the plaintext and ciphertext buffers in bytes.
                     # Usage and sources: help/systems_monocypher.md#method-capi_227491c20a823ef3
                     crypto_aead_lock:
-                        c.crypto_aead_lock(cipher_text, sys\storage(mac), sys\storage(key), sys\storage(nonce), ad, ad_size, plain_text, text_size)
+                        c.crypto_aead_lock(cipher_text, sys.storage(mac), sys.storage(key), sys.storage(nonce), ad, ad_size, plain_text, text_size)
             ---
             mixed_uint8_t_array_16_parameter_const_uint8_t_ptr_size_t_const_uint_4d777d478401:
                 mac_message_message_size_key_to_void:
@@ -26171,7 +26171,7 @@ crypto:
                     # Poly 1305 ---------
                     # Usage and sources: help/systems_monocypher.md#method-capi_e42d998e7a39d1a6
                     crypto_poly1305:
-                        c.crypto_poly1305(sys\storage(mac), message, message_size, sys\storage(key))
+                        c.crypto_poly1305(sys.storage(mac), message, message_size, sys.storage(key))
             ---
             mixed_uint8_t_array_32_parameter_const_uint8_t_array_32_parameter:
                 curve_hidden_to_void:
@@ -26182,7 +26182,7 @@ crypto:
                     #   hidden (const uint8_t [ 32 ]): 32-byte Elligator representative to map to a curve point.
                     # Usage and sources: help/systems_monocypher.md#method-capi_df3d146475a350d5
                     crypto_elligator_map:
-                        c.crypto_elligator_map(sys\storage(curve), sys\storage(hidden))
+                        c.crypto_elligator_map(sys.storage(curve), sys.storage(hidden))
                 ---
                 eddsa_x25519_to_void:
                     eddsa :@[]uint8_t
@@ -26193,7 +26193,7 @@ crypto:
                     # Conversion to EdDSA
                     # Usage and sources: help/systems_monocypher.md#method-capi_5ded4ce4c812af2e
                     crypto_x25519_to_eddsa:
-                        c.crypto_x25519_to_eddsa(sys\storage(eddsa), sys\storage(x25519))
+                        c.crypto_x25519_to_eddsa(sys.storage(eddsa), sys.storage(x25519))
                 ---
                 out_in_to_void:
                     out :@[]uint8_t
@@ -26204,7 +26204,7 @@ crypto:
                     # EdDSA building blocks
                     # Usage and sources: help/systems_monocypher.md#method-capi_afb124e58d90502c
                     crypto_eddsa_trim_scalar:
-                        c.crypto_eddsa_trim_scalar(sys\storage(out), sys\storage(in))
+                        c.crypto_eddsa_trim_scalar(sys.storage(out), sys.storage(in))
                 ---
                 pk_sk_to_void:
                     pk :@[]uint8_t
@@ -26214,14 +26214,14 @@ crypto:
                     #   sk (const uint8_t [ 32 ]): Secret scalar used by the Elligator-compatible public-key calculation.
                     # Usage and sources: help/systems_monocypher.md#method-capi_1016e58fc612ff24
                     crypto_x25519_dirty_fast:
-                        c.crypto_x25519_dirty_fast(sys\storage(pk), sys\storage(sk))
+                        c.crypto_x25519_dirty_fast(sys.storage(pk), sys.storage(sk))
                     # Arguments:
                     #   pk (uint8_t [ 32 ]): Destination for the public curve point suitable for Elligator reverse mapping.
                     #   sk (const uint8_t [ 32 ]): Secret scalar used by the Elligator-compatible public-key calculation.
                     # "Dirty" versions of x25519_public_key(). Use with crypto_elligator_rev(). Leaks 3 bits of the private key.
                     # Usage and sources: help/systems_monocypher.md#method-capi_bff702dac6edc445
                     crypto_x25519_dirty_small:
-                        c.crypto_x25519_dirty_small(sys\storage(pk), sys\storage(sk))
+                        c.crypto_x25519_dirty_small(sys.storage(pk), sys.storage(sk))
                 ---
                 point_scalar_to_void:
                     point :@[]uint8_t
@@ -26232,7 +26232,7 @@ crypto:
                     #   scalar (const uint8_t [ 32 ]): 32-byte scalar multiplier of the curve's base point.
                     # Usage and sources: help/systems_monocypher.md#method-capi_b08c4fc83c8e243d
                     crypto_eddsa_scalarbase:
-                        c.crypto_eddsa_scalarbase(sys\storage(point), sys\storage(scalar))
+                        c.crypto_eddsa_scalarbase(sys.storage(point), sys.storage(scalar))
                 ---
                 public_key_secret_key_to_void:
                     public_key :@[]uint8_t
@@ -26243,7 +26243,7 @@ crypto:
                     # Key exchange (X-25519) ----------------------
                     # Usage and sources: help/systems_monocypher.md#method-capi_ed05323c05397ef7
                     crypto_x25519_public_key:
-                        c.crypto_x25519_public_key(sys\storage(public_key), sys\storage(secret_key))
+                        c.crypto_x25519_public_key(sys.storage(public_key), sys.storage(secret_key))
                 ---
                 x25519_eddsa_to_void:
                     x25519 :@[]uint8_t
@@ -26254,7 +26254,7 @@ crypto:
                     # Conversion to X25519
                     # Usage and sources: help/systems_monocypher.md#method-capi_1a96c4d4019746d8
                     crypto_eddsa_to_x25519:
-                        c.crypto_eddsa_to_x25519(sys\storage(x25519), sys\storage(eddsa))
+                        c.crypto_eddsa_to_x25519(sys.storage(x25519), sys.storage(eddsa))
             ---
             mixed_uint8_t_array_32_parameter_const_uint8_t_array_32_parameter_co_63c487d5e950:
                 blind_salt_private_key_curve_point_to_void:
@@ -26268,7 +26268,7 @@ crypto:
                     # exchange.
                     # Usage and sources: help/systems_monocypher.md#method-capi_9b94762901977381
                     crypto_x25519_inverse:
-                        c.crypto_x25519_inverse(sys\storage(blind_salt), sys\storage(private_key), sys\storage(curve_point))
+                        c.crypto_x25519_inverse(sys.storage(blind_salt), sys.storage(private_key), sys.storage(curve_point))
                 ---
                 raw_shared_secret_your_secret_key_their_public_key_to_void:
                     raw_shared_secret :@[]uint8_t
@@ -26279,7 +26279,7 @@ crypto:
                     #   their_public_key (const uint8_t [ 32 ]): Remote participant's 32-byte encoded public curve point.
                     # Usage and sources: help/systems_monocypher.md#method-capi_fcbcd438516c5b1d
                     crypto_x25519:
-                        c.crypto_x25519(sys\storage(raw_shared_secret), sys\storage(your_secret_key), sys\storage(their_public_key))
+                        c.crypto_x25519(sys.storage(raw_shared_secret), sys.storage(your_secret_key), sys.storage(their_public_key))
             ---
             mixed_uint8_t_array_32_parameter_const_uint8_t_array_32_parameter_co_87a494eea88f:
                 rabc_to_void:
@@ -26292,7 +26292,7 @@ crypto:
                     #   c (const uint8_t [ 32 ]): Input scalar added to the product a × b before reduction.
                     # Usage and sources: help/systems_monocypher.md#method-capi_00f4586875e3d90b
                     crypto_eddsa_mul_add:
-                        c.crypto_eddsa_mul_add(sys\storage(r), sys\storage(a), sys\storage(b), sys\storage(c))
+                        c.crypto_eddsa_mul_add(sys.storage(r), sys.storage(a), sys.storage(b), sys.storage(c))
             ---
             mixed_uint8_t_array_32_parameter_const_uint8_t_array_32_parameter_co_a7d9113030ae:
                 out_key_in_to_void:
@@ -26307,7 +26307,7 @@ crypto:
                     # Result: No C return value; the result is written to out.
                     # Usage and sources: help/systems_monocypher.md#method-capi_3ad2ad99796abd31
                     crypto_chacha20_h:
-                        c.crypto_chacha20_h(sys\storage(out), sys\storage(key), sys\storage(in))
+                        c.crypto_chacha20_h(sys.storage(out), sys.storage(key), sys.storage(in))
             ---
             mixed_uint8_t_array_32_parameter_const_uint8_t_array_32_parameter_uint8_t:
                 hidden_curve_tweak_to_int:
@@ -26321,7 +26321,7 @@ crypto:
                     #   tweak (uint8_t): Bit choices selecting an inverse representative and the two padding bits of its encoding.
                     # Usage and sources: help/systems_monocypher.md#method-capi_96bd24b8a048b54f
                     crypto_elligator_rev:
-                        return: c.crypto_elligator_rev(sys\storage(hidden), sys\storage(curve), tweak)
+                        return: c.crypto_elligator_rev(sys.storage(hidden), sys.storage(curve), tweak)
             ---
             mixed_uint8_t_array_32_parameter_const_uint8_t_array_64_parameter:
                 reduced_expanded_to_void:
@@ -26332,7 +26332,7 @@ crypto:
                     #   expanded (const uint8_t [ 64 ]): Input 64-byte little-endian integer to reduce modulo the group order.
                     # Usage and sources: help/systems_monocypher.md#method-capi_4be0922f97fad5d2
                     crypto_eddsa_reduce:
-                        c.crypto_eddsa_reduce(sys\storage(reduced), sys\storage(expanded))
+                        c.crypto_eddsa_reduce(sys.storage(reduced), sys.storage(expanded))
             ---
             mixed_uint8_t_array_64_parameter_const_uint8_t_array_64_parameter_co_78821675257e:
                 signature_secret_key_message_message_size_to_void:
@@ -26347,7 +26347,7 @@ crypto:
                     #   message_size (size_t): Length or extent of the data referenced by `message`.
                     # Usage and sources: help/systems_monocypher.md#method-capi_01844052d53afd94
                     crypto_ed25519_sign:
-                        c.crypto_ed25519_sign(sys\storage(signature), sys\storage(secret_key), message, message_size)
+                        c.crypto_ed25519_sign(sys.storage(signature), sys.storage(secret_key), message, message_size)
                     # Arguments:
                     #   signature (uint8_t [ 64 ]): Destination for the 64-byte digital signature.
                     #   secret_key (const uint8_t [ 64 ]): Signer's 64-byte secret-key representation used to create the signature.
@@ -26355,7 +26355,7 @@ crypto:
                     #   message_size (size_t): Length or extent of the data referenced by `message`.
                     # Usage and sources: help/systems_monocypher.md#method-capi_b38ee4947a17e7c4
                     crypto_eddsa_sign:
-                        c.crypto_eddsa_sign(sys\storage(signature), sys\storage(secret_key), message, message_size)
+                        c.crypto_eddsa_sign(sys.storage(signature), sys.storage(secret_key), message, message_size)
             ---
             mixed_uint8_t_array_64_parameter_const_uint8_t_array_64_parameter_co_f5a82c5e54bf:
                 signature_secret_key_message_hash_to_void:
@@ -26369,7 +26369,7 @@ crypto:
                     # Pre-hash variants
                     # Usage and sources: help/systems_monocypher.md#method-capi_a587bd3d7d067776
                     crypto_ed25519_ph_sign:
-                        c.crypto_ed25519_ph_sign(sys\storage(signature), sys\storage(secret_key), sys\storage(message_hash))
+                        c.crypto_ed25519_ph_sign(sys.storage(signature), sys.storage(secret_key), sys.storage(message_hash))
             ---
             mixed_uint8_t_array_64_parameter_const_uint8_t_ptr_size_t:
                 hash_message_message_size_to_void:
@@ -26383,7 +26383,7 @@ crypto:
                     #   message_size (size_t): Length or extent of the data referenced by `message`.
                     # Usage and sources: help/systems_monocypher.md#method-capi_e861f9254ba496e9
                     crypto_sha512:
-                        c.crypto_sha512(sys\storage(hash), message, message_size)
+                        c.crypto_sha512(sys.storage(hash), message, message_size)
             ---
             mixed_uint8_t_array_64_parameter_const_uint8_t_ptr_size_t_const_uint8_t_ptr_size_t:
                 hmac_key_key_size_message_message_size_to_void:
@@ -26401,7 +26401,7 @@ crypto:
                     #   message_size (size_t): Length or extent of the data referenced by `message`.
                     # Usage and sources: help/systems_monocypher.md#method-capi_cf86fd4fb260b8f1
                     crypto_sha512_hmac:
-                        c.crypto_sha512_hmac(sys\storage(hmac), key, key_size, message, message_size)
+                        c.crypto_sha512_hmac(sys.storage(hmac), key, key_size, message, message_size)
             ---
             mixed_uint8_t_array_64_parameter_uint8_t_array_32_parameter_uint8_t_array_32_parameter:
                 secret_key_public_key_seed_to_void:
@@ -26412,14 +26412,14 @@ crypto:
                     #   seed (uint8_t [ 32 ]): Mutable 32-byte random seed from which the key pair is derived.
                     # Usage and sources: help/systems_monocypher.md#method-capi_4b0dd7136ba9083e
                     crypto_ed25519_key_pair:
-                        c.crypto_ed25519_key_pair(sys\storage(secret_key), sys\storage(public_key), sys\storage(seed))
+                        c.crypto_ed25519_key_pair(sys.storage(secret_key), sys.storage(public_key), sys.storage(seed))
                     # Arguments:
                     #   secret_key (uint8_t [ 64 ]): Destination for the generated 64-byte signing secret-key representation.
                     #   public_key (uint8_t [ 32 ]): Destination for the generated 32-byte signing public key.
                     #   seed (uint8_t [ 32 ]): Mutable 32-byte random seed from which the key pair is derived.
                     # Usage and sources: help/systems_monocypher.md#method-capi_8b14b575f514e503
                     crypto_eddsa_key_pair:
-                        c.crypto_eddsa_key_pair(sys\storage(secret_key), sys\storage(public_key), sys\storage(seed))
+                        c.crypto_eddsa_key_pair(sys.storage(secret_key), sys.storage(public_key), sys.storage(seed))
             ---
             ref_crypto_sha512_ctx:
                 ctx_to_void:
@@ -26443,7 +26443,7 @@ crypto:
                     # Easy to use key pair generation
                     # Usage and sources: help/systems_monocypher.md#method-capi_cce8dc061933a130
                     crypto_elligator_key_pair:
-                        c.crypto_elligator_key_pair(sys\storage(hidden), sys\storage(secret_key), sys\storage(seed))
+                        c.crypto_elligator_key_pair(sys.storage(hidden), sys.storage(secret_key), sys.storage(seed))
         ---
         crypto_aead_ctx:
             lmxType :[]char "crypto_aead_ctx"

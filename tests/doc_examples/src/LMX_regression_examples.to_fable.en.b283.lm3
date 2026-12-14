@@ -1,0 +1,15 @@
+SelectionSignature :: (count :int; text :[]char; return: int)
+
+Compatible:
+    n :int
+    s :[]char
+    return: int
+    choose:
+        return: n
+
+Reordered:
+    text :[]char
+    count :int
+    return: int
+    choose:
+        return: count

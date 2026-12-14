@@ -1,5 +1,4 @@
 Owner:
     run:
-        @@(Model):
-            x 1
+        x :@@(Model) 1
         return

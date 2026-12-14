@@ -1,0 +1,25 @@
+Rectangle:
+    width :int 0
+    height :int 0
+    return: int
+    area:
+        return: width * height
+
+Square:
+    side :int 0
+    return: int
+    area:
+        return: side * side
+
+Example:
+    int: width height side
+    return: @
+    run:
+        rectangle :@ (merge(@Rectangle, ()))
+        rectangle := parent(@(rectangle\area))
+        square :@ (merge(@Square, ()))
+        square := parent(@(square\area))
+        rectangle\width := width
+        rectangle\height := height
+        square\side := side
+        return: (rectangle\area(); square\area())

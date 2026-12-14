@@ -1,2 +1,2 @@
-document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_select_element_set_size(ele size)
-int: matched := observed = expectedStatus
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_select_element_set_size(ele size)
+matched :int (observed = expectedStatus)

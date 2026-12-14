@@ -9,7 +9,7 @@ KissfftLinearConvolution:
             taps := [1.0, -1.0, 0.0, 0.0]
             expected := [1.0, 1.0, 1.0, -3.0]
         [4]math\transform\kissfft\kiss_fft_cpx: input filter a b product output
-        int: i := 0
+        i :int 0
         while: i < 4
             input[i]\r := values[i]
             input[i]\i := 0.0

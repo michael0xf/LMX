@@ -1,0 +1,6 @@
+PairData:
+    count :int
+    return:
+        int: x y
+
+PairSignature :: @PairData

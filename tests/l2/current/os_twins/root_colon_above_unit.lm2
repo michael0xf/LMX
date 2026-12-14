@@ -5,13 +5,13 @@
 OsTwin:
     return: int
     State:
-        int: hits 0
+        hits :int 0
     run:
         State\hits := 0
         Bump\run: 3
         return: Count\run() + 4
     Bump:
-        int: v
+        v :int
         return: int
         run:
             State\hits := State\hits + v

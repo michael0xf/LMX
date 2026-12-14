@@ -1,7 +1,0 @@
-Worker:
-    return: int
-    work:
-        int: x := 5
-        if: x = 5
-            int: missing seen := missing
-        return: x

@@ -1,0 +1,4 @@
+Model:
+    a :int 1
+Holder:
+    model :@Model @Model

@@ -94,7 +94,7 @@ C99Help_graphics_msf_gif:
             observeHeaderHeight :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderHeight
             return: int
             check:
-                throws: copy(@observeHeaderBytes\throws) copy(@observeHeaderWidth\throws) copy(@observeHeaderHeight\throws)
+                throws: copy(@(observeHeaderBytes\throws)) copy(@(observeHeaderWidth\throws)) copy(@(observeHeaderHeight\throws))
                 savedHeaderBytes :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderBytes observeHeaderBytes
                 savedHeaderWidth :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderWidth observeHeaderWidth
                 savedHeaderHeight :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderHeight observeHeaderHeight

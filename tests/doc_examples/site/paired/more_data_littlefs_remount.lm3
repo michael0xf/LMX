@@ -5,9 +5,9 @@ include: "../bindings/extensions/storage_extra_littlefs.lm2"
 LittlefsRemount:
     return: int
     run:
-        fs\littlefs\lfs_t: filesystem
-        fs\littlefs\lfs_file_t: file
-        [7]char: output
+        filesystem :fs\littlefs\lfs_t
+        file :fs\littlefs\lfs_file_t
+        output :[7]char
         Standard\memset(@output[0], 0, 7)
         LittlefsNative\resetMemoryDevice()
         Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)

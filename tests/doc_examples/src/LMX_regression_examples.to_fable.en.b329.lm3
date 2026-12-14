@@ -1,0 +1,26 @@
+Cursor:
+    value :int
+    state :int 0
+    return: int
+    set:
+        \state := value
+    read:
+        return: \state
+    history:
+        snapshot :@
+        return: Cursor
+        save:
+            return: (merge(@Cursor, ()))
+        restore:
+            Cursor\state := snapshot\state
+    ---
+    demo:
+        set(4)
+        first :@ history\save()
+        set(8)
+        second :@ history\save()
+        set(12)
+        history\restore(snapshot := second)
+        restored_second :int read()
+        history\restore(snapshot := first)
+        return: restored_second * 10 + read()

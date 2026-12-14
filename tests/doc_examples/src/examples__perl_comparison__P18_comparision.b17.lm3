@@ -1,0 +1,16 @@
+CountedReplacement:
+    state :@
+    matched :@Match
+    return: []char
+    make:
+        state\changed += 1
+        return: state\body
+
+Example:
+    []char: text needle replacement
+    return: @
+    run:
+        throws: copy(@(byteText\throws)) copy(@(replace\throws)) copy(@(partial\throws))
+        state :@ (body :[]char replacement; changed :int 0)
+        out :[]char replace(byteText(text), needle, partial(@(CountedReplacement\make), (state)))
+        return: (out; state\changed)

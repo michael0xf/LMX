@@ -92,7 +92,7 @@ C99Help_science_extra_liblsoda:
             observeT :@C99Help_science_extra_liblsoda\Contracts\ObserveT
             return: int
             check:
-                throws: copy(@observeY0\throws) copy(@observeT\throws)
+                throws: copy(@(observeY0\throws)) copy(@(observeT\throws))
                 savedY0 :@C99Help_science_extra_liblsoda\Contracts\ObserveY0 observeY0
                 savedT :@C99Help_science_extra_liblsoda\Contracts\ObserveT observeT
                 input00_00 :@math\ode\liblsoda\struct_lsoda_context_t ctx

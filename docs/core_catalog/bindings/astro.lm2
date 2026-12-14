@@ -336,7 +336,7 @@ astro:
                     #   amb (double [ 2 ] [ 3 ]): [out] a - b
                     # Usage and sources: help/science_extra_erfa.md#method-capi_1650c429e91e1fce
                     eraPvmpv:
-                        c.eraPvmpv(sys\storage(a), sys\storage(b), sys\storage(amb))
+                        c.eraPvmpv(sys.storage(a), sys.storage(b), sys.storage(amb))
                 ---
                 a_b_apb_to_void:
                     @[][3]double: a b apb
@@ -346,7 +346,7 @@ astro:
                     #   apb (double [ 2 ] [ 3 ]): [out] a + b
                     # Usage and sources: help/science_extra_erfa.md#method-capi_fc091eb467fb53e6
                     eraPvppv:
-                        c.eraPvppv(sys\storage(a), sys\storage(b), sys\storage(apb))
+                        c.eraPvppv(sys.storage(a), sys.storage(b), sys.storage(apb))
                 ---
                 a_b_axb_to_void:
                     @[][3]double: a b axb
@@ -356,7 +356,7 @@ astro:
                     #   axb (double [ 2 ] [ 3 ]): [out] a x b
                     # Usage and sources: help/science_extra_erfa.md#method-capi_62a289c32c42fc7f
                     eraPvxpv:
-                        c.eraPvxpv(sys\storage(a), sys\storage(b), sys\storage(axb))
+                        c.eraPvxpv(sys.storage(a), sys.storage(b), sys.storage(axb))
                 ---
                 pv_c_to_void:
                     @[][3]double: pv c
@@ -365,7 +365,7 @@ astro:
                     #   c (double [ 2 ] [ 3 ]): [out] copy
                     # Usage and sources: help/science_extra_erfa.md#method-capi_1a7bf4f302bc16f0
                     eraCpv:
-                        c.eraCpv(sys\storage(pv), sys\storage(c))
+                        c.eraCpv(sys.storage(pv), sys.storage(c))
                 ---
                 pv_to_void:
                     pv :@[][3]double
@@ -373,7 +373,7 @@ astro:
                     #   pv (double [ 2 ] [ 3 ]): [out] zero pv-vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_5d0bd9d99c1e60d3
                     eraZpv:
-                        c.eraZpv(sys\storage(pv))
+                        c.eraZpv(sys.storage(pv))
             ---
             double_array_3_by_3_parameter:
                 a_b_atb_to_void:
@@ -385,7 +385,7 @@ astro:
                     # VectorMatrix/MatrixOps
                     # Usage and sources: help/science_extra_erfa.md#method-capi_9d724135dc16fb82
                     eraRxr:
-                        c.eraRxr(sys\storage(a), sys\storage(b), sys\storage(atb))
+                        c.eraRxr(sys.storage(a), sys.storage(b), sys.storage(atb))
                 ---
                 r_rt_to_void:
                     @[][3]double: r rt
@@ -394,7 +394,7 @@ astro:
                     #   rt (double [ 3 ] [ 3 ]): [out] transpose
                     # Usage and sources: help/science_extra_erfa.md#method-capi_fe6e091c5096977d
                     eraTr:
-                        c.eraTr(sys\storage(r), sys\storage(rt))
+                        c.eraTr(sys.storage(r), sys.storage(rt))
                 ---
                 r_to_void:
                     r :@[][3]double
@@ -403,12 +403,12 @@ astro:
                     # VectorMatrix/Initialization
                     # Usage and sources: help/science_extra_erfa.md#method-capi_7448f064615586d6
                     eraIr:
-                        c.eraIr(sys\storage(r))
+                        c.eraIr(sys.storage(r))
                     # Arguments:
                     #   r (double [ 3 ] [ 3 ]): [out] r-matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_b944969d956b00fb
                     eraZr:
-                        c.eraZr(sys\storage(r))
+                        c.eraZr(sys.storage(r))
                 ---
                 rc_to_void:
                     @[][3]double: r c
@@ -417,7 +417,7 @@ astro:
                     #   c (double [ 3 ] [ 3 ]): [out] copy
                     # Usage and sources: help/science_extra_erfa.md#method-capi_0c4ddeb7a8f5c811
                     eraCr:
-                        c.eraCr(sys\storage(r), sys\storage(c))
+                        c.eraCr(sys.storage(r), sys.storage(c))
             ---
             double_array_3_parameter:
                 a_b_amb_to_void:
@@ -428,7 +428,7 @@ astro:
                     #   amb (double [ 3 ]): [out] a - b
                     # Usage and sources: help/science_extra_erfa.md#method-capi_89c0a274ef433bf9
                     eraPmp:
-                        c.eraPmp(sys\storage(a), sys\storage(b), sys\storage(amb))
+                        c.eraPmp(sys.storage(a), sys.storage(b), sys.storage(amb))
                 ---
                 a_b_apb_to_void:
                     @[]double: a b apb
@@ -438,7 +438,7 @@ astro:
                     #   apb (double [ 3 ]): [out] a + b
                     # Usage and sources: help/science_extra_erfa.md#method-capi_5aea49dd05f0f6a2
                     eraPpp:
-                        c.eraPpp(sys\storage(a), sys\storage(b), sys\storage(apb))
+                        c.eraPpp(sys.storage(a), sys.storage(b), sys.storage(apb))
                 ---
                 a_b_axb_to_void:
                     @[]double: a b axb
@@ -448,7 +448,7 @@ astro:
                     #   axb (double [ 3 ]): [out] a x b
                     # Usage and sources: help/science_extra_erfa.md#method-capi_914b5519b824f9c3
                     eraPxp:
-                        c.eraPxp(sys\storage(a), sys\storage(b), sys\storage(axb))
+                        c.eraPxp(sys.storage(a), sys.storage(b), sys.storage(axb))
                 ---
                 ab_to_double:
                     @[]double: a b
@@ -459,20 +459,20 @@ astro:
                     # VectorMatrix/SeparationAndAngle
                     # Usage and sources: help/science_extra_erfa.md#method-capi_a0caf67b36370b1e
                     eraPap:
-                        return: c.eraPap(sys\storage(a), sys\storage(b))
+                        return: c.eraPap(sys.storage(a), sys.storage(b))
                     # Arguments:
                     #   a (double [ 3 ]): [in] first p-vector
                     #   b (double [ 3 ]): [in] second p-vector
                     # VectorMatrix/VectorOps
                     # Usage and sources: help/science_extra_erfa.md#method-capi_46012da0a9b23792
                     eraPdp:
-                        return: c.eraPdp(sys\storage(a), sys\storage(b))
+                        return: c.eraPdp(sys.storage(a), sys.storage(b))
                     # Arguments:
                     #   a (double [ 3 ]): [in] first p-vector (not necessarily unit length)
                     #   b (double [ 3 ]): [in] second p-vector (not necessarily unit length)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_790e032e5187fc2c
                     eraSepp:
-                        return: c.eraSepp(sys\storage(a), sys\storage(b))
+                        return: c.eraSepp(sys.storage(a), sys.storage(b))
                 ---
                 p_to_double:
                     p :@[]double
@@ -481,7 +481,7 @@ astro:
                     #   p (double [ 3 ]): [in] p-vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_1211587f2ddd1f98
                     eraPm:
-                        return: c.eraPm(sys\storage(p))
+                        return: c.eraPm(sys.storage(p))
                 ---
                 p_to_void:
                     p :@[]double
@@ -489,7 +489,7 @@ astro:
                     #   p (double [ 3 ]): [out] zero p-vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_4066e082bc59350a
                     eraZp:
-                        c.eraZp(sys\storage(p))
+                        c.eraZp(sys.storage(p))
                 ---
                 pc_to_void:
                     @[]double: p c
@@ -499,7 +499,7 @@ astro:
                     # VectorMatrix/CopyExtendExtract
                     # Usage and sources: help/science_extra_erfa.md#method-capi_f257df4a71838d8e
                     eraCp:
-                        c.eraCp(sys\storage(p), sys\storage(c))
+                        c.eraCp(sys.storage(p), sys.storage(c))
             ---
             mixed_char_int_int_double_ref_double:
                 s_ideg_iamin_asec_rad_to_int:
@@ -642,7 +642,7 @@ astro:
                     # Astronomy/Timescales
                     # Usage and sources: help/science_extra_erfa.md#method-capi_84563a7958ef2fa5
                     eraD2dtf:
-                        return: c.eraD2dtf(scale, ndp, d1, d2, iy, im, id, sys\storage(ihmsf))
+                        return: c.eraD2dtf(scale, ndp, d1, d2, iy, im, id, sys.storage(ihmsf))
             ---
             mixed_const_char_ptr_int_int_int_int_int_double_ref_double_ref_double:
                 scale_iy_im_id_ihr_imn_sec_d1_d2_to_int:
@@ -675,7 +675,7 @@ astro:
                     #   adb (double [ 2 ]): [out] a . b (see note)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_924e83b3e06c27a0
                     eraPvdpv:
-                        c.eraPvdpv(sys\storage(a), sys\storage(b), sys\storage(adb))
+                        c.eraPvdpv(sys.storage(a), sys.storage(b), sys.storage(adb))
             ---
             mixed_double_array_2_by_3_parameter_double_array_3_parameter:
                 pv_p_to_void:
@@ -686,7 +686,7 @@ astro:
                     #   p (double [ 3 ]): [out] p-vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_ccea65c4d349e75f
                     eraPv2p:
-                        c.eraPv2p(sys\storage(pv), sys\storage(p))
+                        c.eraPv2p(sys.storage(pv), sys.storage(p))
             ---
             mixed_double_array_2_by_3_parameter_ref_double_ref_double:
                 pv_r_s_to_void:
@@ -698,7 +698,7 @@ astro:
                     #   s (double *): [out] modulus of velocity component
                     # Usage and sources: help/science_extra_erfa.md#method-capi_f30f3d104f504308
                     eraPvm:
-                        c.eraPvm(sys\storage(pv), r, s)
+                        c.eraPvm(sys.storage(pv), r, s)
             ---
             mixed_double_array_2_by_3_parameter_ref_double_ref_double_ref_double_4bd33b13ff04:
                 pv_ra_dec_pmr_pmd_px_rv_to_int:
@@ -716,7 +716,7 @@ astro:
                     # Astronomy/SpaceMotion
                     # Usage and sources: help/science_extra_erfa.md#method-capi_247e308844c15175
                     eraPvstar:
-                        return: c.eraPvstar(sys\storage(pv), ra, dec, pmr, pmd, px, rv)
+                        return: c.eraPvstar(sys.storage(pv), ra, dec, pmr, pmd, px, rv)
                 ---
                 pv_theta_phi_r_td_pd_rd_to_void:
                     pv :@[][3]double
@@ -731,7 +731,7 @@ astro:
                     #   rd (double *): [out] rate of change of r
                     # Usage and sources: help/science_extra_erfa.md#method-capi_72c52fa57a85e345
                     eraPv2s:
-                        c.eraPv2s(sys\storage(pv), theta, phi, r, td, pd, rd)
+                        c.eraPv2s(sys.storage(pv), theta, phi, r, td, pd, rd)
             ---
             mixed_double_array_3_by_3_parameter_double:
                 rnpb_s_to_double:
@@ -743,7 +743,7 @@ astro:
                     #   s (double): [in] the quantity s (the CIO locator) in radians
                     # Usage and sources: help/science_extra_erfa.md#method-capi_c424759edced09b1
                     eraEors:
-                        return: c.eraEors(sys\storage(rnpb), s)
+                        return: c.eraEors(sys.storage(rnpb), s)
             ---
             mixed_double_array_3_by_3_parameter_double_array_2_by_3_parameter_do_cb1170ba3822:
                 r_pv_rpv_to_void:
@@ -754,7 +754,7 @@ astro:
                     #   rpv (double [ 2 ] [ 3 ]): [out] r * pv
                     # Usage and sources: help/science_extra_erfa.md#method-capi_d4b1dfb196dac001
                     eraRxpv:
-                        c.eraRxpv(sys\storage(r), sys\storage(pv), sys\storage(rpv))
+                        c.eraRxpv(sys.storage(r), sys.storage(pv), sys.storage(rpv))
                 ---
                 r_pv_trpv_to_void:
                     @[][3]double: r pv trpv
@@ -764,7 +764,7 @@ astro:
                     #   trpv (double [ 2 ] [ 3 ]): [out] r^T * pv
                     # Usage and sources: help/science_extra_erfa.md#method-capi_39e7252d42c6300e
                     eraTrxpv:
-                        c.eraTrxpv(sys\storage(r), sys\storage(pv), sys\storage(trpv))
+                        c.eraTrxpv(sys.storage(r), sys.storage(pv), sys.storage(trpv))
             ---
             mixed_double_array_3_by_3_parameter_double_array_3_parameter:
                 r5h_s5h_to_void:
@@ -775,7 +775,7 @@ astro:
                     #   s5h (double [ 3 ]): [out] r-vector: FK5 spin wrt Hipparcos
                     # Usage and sources: help/science_extra_erfa.md#method-capi_8e7131031ffefe61
                     eraFk5hip:
-                        c.eraFk5hip(sys\storage(r5h), sys\storage(s5h))
+                        c.eraFk5hip(sys.storage(r5h), sys.storage(s5h))
                 ---
                 rw_to_void:
                     r :@[][3]double
@@ -786,7 +786,7 @@ astro:
                     # VectorMatrix/RotationVectors
                     # Usage and sources: help/science_extra_erfa.md#method-capi_0003c13aa1446c24
                     eraRm2v:
-                        c.eraRm2v(sys\storage(r), sys\storage(w))
+                        c.eraRm2v(sys.storage(r), sys.storage(w))
             ---
             mixed_double_array_3_by_3_parameter_double_array_3_parameter_double_array_3_parameter:
                 r_p_rp_to_void:
@@ -799,7 +799,7 @@ astro:
                     # VectorMatrix/MatrixVectorProducts
                     # Usage and sources: help/science_extra_erfa.md#method-capi_13a0b2a5781299af
                     eraRxp:
-                        c.eraRxp(sys\storage(r), sys\storage(p), sys\storage(rp))
+                        c.eraRxp(sys.storage(r), sys.storage(p), sys.storage(rp))
                 ---
                 r_p_trp_to_void:
                     r :@[][3]double
@@ -810,7 +810,7 @@ astro:
                     #   trp (double [ 3 ]): [out] r^T * p
                     # Usage and sources: help/science_extra_erfa.md#method-capi_e40fc85faea00690
                     eraTrxp:
-                        c.eraTrxp(sys\storage(r), sys\storage(p), sys\storage(trp))
+                        c.eraTrxp(sys.storage(r), sys.storage(p), sys.storage(trp))
             ---
             mixed_double_array_3_by_3_parameter_double_double_array_3_by_3_param_9773dc124717:
                 rbpn_gst_rpom_rc2t_to_void:
@@ -824,7 +824,7 @@ astro:
                     #   rc2t (double [ 3 ] [ 3 ]): [out] celestial-to-terrestrial matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_ffbb72c297b40898
                     eraC2teqx:
-                        c.eraC2teqx(sys\storage(rbpn), gst, sys\storage(rpom), sys\storage(rc2t))
+                        c.eraC2teqx(sys.storage(rbpn), gst, sys.storage(rpom), sys.storage(rc2t))
                 ---
                 rc2i_era_rpom_rc2t_to_void:
                     rc2i :@[][3]double
@@ -837,7 +837,7 @@ astro:
                     #   rc2t (double [ 3 ] [ 3 ]): [out] celestial-to-terrestrial matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_20856b3514f7a915
                     eraC2tcio:
-                        c.eraC2tcio(sys\storage(rc2i), era, sys\storage(rpom), sys\storage(rc2t))
+                        c.eraC2tcio(sys.storage(rc2i), era, sys.storage(rpom), sys.storage(rc2t))
             ---
             mixed_double_array_3_by_3_parameter_ref_double_ref_double:
                 rbpn_x_y_to_void:
@@ -849,7 +849,7 @@ astro:
                     #   y (double *): [out] Celestial Intermediate Pole (argument 2 of the source group `x, y`).
                     # Usage and sources: help/science_extra_erfa.md#method-capi_e6cd1feb1ba521aa
                     eraBpn2xy:
-                        c.eraBpn2xy(sys\storage(rbpn), x, y)
+                        c.eraBpn2xy(sys.storage(rbpn), x, y)
             ---
             mixed_double_array_3_parameter_double_array_2_by_3_parameter:
                 p_pv_to_void:
@@ -860,7 +860,7 @@ astro:
                     #   pv (double [ 2 ] [ 3 ]): [out] pv-vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_03f0bbbee1018129
                     eraP2pv:
-                        c.eraP2pv(sys\storage(p), sys\storage(pv))
+                        c.eraP2pv(sys.storage(p), sys.storage(pv))
             ---
             mixed_double_array_3_parameter_double_array_3_by_3_parameter:
                 wr_to_void:
@@ -871,7 +871,7 @@ astro:
                     #   r (double [ 3 ] [ 3 ]): [out] rotation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_1aad26e2bf9fe3b5
                     eraRv2m:
-                        c.eraRv2m(sys\storage(w), sys\storage(r))
+                        c.eraRv2m(sys.storage(w), sys.storage(r))
             ---
             mixed_double_array_3_parameter_double_array_3_parameter_double_doubl_93aa9497a46f:
                 pnat_v_s_bm1_ppr_to_void:
@@ -887,7 +887,7 @@ astro:
                     # Astronomy/Astrometry
                     # Usage and sources: help/science_extra_erfa.md#method-capi_ff365e3a0423b5da
                     eraAb:
-                        c.eraAb(sys\storage(pnat), sys\storage(v), s, bm1, sys\storage(ppr))
+                        c.eraAb(sys.storage(pnat), sys.storage(v), s, bm1, sys.storage(ppr))
             ---
             mixed_double_array_3_parameter_double_array_3_parameter_double_double_array_3_parameter:
                 p_e_em_p1_to_void:
@@ -901,7 +901,7 @@ astro:
                     #   p1 (double [ 3 ]): [out] observer to deflected star (unit vector)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_10be2e4f54b9597d
                     eraLdsun:
-                        c.eraLdsun(sys\storage(p), sys\storage(e), em, sys\storage(p1))
+                        c.eraLdsun(sys.storage(p), sys.storage(e), em, sys.storage(p1))
             ---
             mixed_double_array_3_parameter_double_array_3_parameter_ref_double_ref_double:
                 v_v0_xi_eta_to_int:
@@ -915,7 +915,7 @@ astro:
                     #   eta (double *): [out] tangent plane coordinates of star (argument 2 of the source group `xi, eta`).
                     # Usage and sources: help/science_extra_erfa.md#method-capi_2748d3262367a39b
                     eraTpxev:
-                        return: c.eraTpxev(sys\storage(v), sys\storage(v0), xi, eta)
+                        return: c.eraTpxev(sys.storage(v), sys.storage(v0), xi, eta)
             ---
             mixed_double_array_3_parameter_double_double_array_3_parameter_double_array_3_parameter:
                 a_s_b_apsb_to_void:
@@ -929,7 +929,7 @@ astro:
                     #   apsb (double [ 3 ]): [out] a + s*b
                     # Usage and sources: help/science_extra_erfa.md#method-capi_14a5de8fcc65b38e
                     eraPpsp:
-                        c.eraPpsp(sys\storage(a), s, sys\storage(b), sys\storage(apsb))
+                        c.eraPpsp(sys.storage(a), s, sys.storage(b), sys.storage(apsb))
             ---
             mixed_double_array_3_parameter_ref_double_double_array_3_parameter:
                 pru_to_void:
@@ -942,7 +942,7 @@ astro:
                     #   u (double [ 3 ]): [out] unit vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_58a213635e1f3c33
                     eraPn:
-                        c.eraPn(sys\storage(p), r, sys\storage(u))
+                        c.eraPn(sys.storage(p), r, sys.storage(u))
             ---
             mixed_double_array_3_parameter_ref_double_ref_double:
                 p_theta_phi_to_void:
@@ -955,7 +955,7 @@ astro:
                     # VectorMatrix/SphericalCartesian
                     # Usage and sources: help/science_extra_erfa.md#method-capi_e197142b743eb051
                     eraC2s:
-                        c.eraC2s(sys\storage(p), theta, phi)
+                        c.eraC2s(sys.storage(p), theta, phi)
             ---
             mixed_double_array_3_parameter_ref_double_ref_double_ref_double:
                 p_theta_phi_r_to_void:
@@ -968,7 +968,7 @@ astro:
                     #   r (double *): [out] radial distance
                     # Usage and sources: help/science_extra_erfa.md#method-capi_fddd09db243795cd
                     eraP2s:
-                        c.eraP2s(sys\storage(p), theta, phi, r)
+                        c.eraP2s(sys.storage(p), theta, phi, r)
             ---
             mixed_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter:
                 dt_pv_upv_to_void:
@@ -980,7 +980,7 @@ astro:
                     #   upv (double [ 2 ] [ 3 ]): [out] p updated, v unchanged
                     # Usage and sources: help/science_extra_erfa.md#method-capi_6255a08c7a492a19
                     eraPvu:
-                        c.eraPvu(dt, sys\storage(pv), sys\storage(upv))
+                        c.eraPvu(dt, sys.storage(pv), sys.storage(upv))
                 ---
                 s_pv_spv_to_void:
                     s :double
@@ -991,7 +991,7 @@ astro:
                     #   spv (double [ 2 ] [ 3 ]): [out] s * pv
                     # Usage and sources: help/science_extra_erfa.md#method-capi_013c165b836e2c08
                     eraSxpv:
-                        c.eraSxpv(s, sys\storage(pv), sys\storage(spv))
+                        c.eraSxpv(s, sys.storage(pv), sys.storage(spv))
             ---
             mixed_double_double_array_2_by_3_parameter_double_array_3_parameter:
                 dt_pv_p_to_void:
@@ -1004,7 +1004,7 @@ astro:
                     #   p (double [ 3 ]): [out] p-vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_173cbac2f675ecbe
                     eraPvup:
-                        c.eraPvup(dt, sys\storage(pv), sys\storage(p))
+                        c.eraPvup(dt, sys.storage(pv), sys.storage(p))
             ---
             mixed_double_double_array_3_by_3_parameter:
                 epj_rm_to_void:
@@ -1015,7 +1015,7 @@ astro:
                     #   rm (double [ 3 ] [ 3 ]): [out] ICRS to ecliptic rotation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_b0646f3beb0ed6da
                     eraLtecm:
-                        c.eraLtecm(epj, sys\storage(rm))
+                        c.eraLtecm(epj, sys.storage(rm))
                 ---
                 epj_rp_to_void:
                     epj :double
@@ -1025,7 +1025,7 @@ astro:
                     #   rp (double [ 3 ] [ 3 ]): [out] precession matrix, J2000.0 to date
                     # Usage and sources: help/science_extra_erfa.md#method-capi_b7f2f61b98cebd22
                     eraLtp:
-                        c.eraLtp(epj, sys\storage(rp))
+                        c.eraLtp(epj, sys.storage(rp))
                 ---
                 epj_rpb_to_void:
                     epj :double
@@ -1035,7 +1035,7 @@ astro:
                     #   rpb (double [ 3 ] [ 3 ]): [out] precession+bias matrix, J2000.0 to date
                     # Usage and sources: help/science_extra_erfa.md#method-capi_8e021044852681f3
                     eraLtpb:
-                        c.eraLtpb(epj, sys\storage(rpb))
+                        c.eraLtpb(epj, sys.storage(rpb))
                 ---
                 phi_r_to_void:
                     phi :double
@@ -1046,7 +1046,7 @@ astro:
                     # VectorMatrix/BuildRotations
                     # Usage and sources: help/science_extra_erfa.md#method-capi_ffafccf0aa489ca5
                     eraRx:
-                        c.eraRx(phi, sys\storage(r))
+                        c.eraRx(phi, sys.storage(r))
                 ---
                 psi_r_to_void:
                     psi :double
@@ -1056,7 +1056,7 @@ astro:
                     #   r (double [ 3 ] [ 3 ]): [in,out] r-matrix, rotated
                     # Usage and sources: help/science_extra_erfa.md#method-capi_7af55ce6e6145a79
                     eraRz:
-                        c.eraRz(psi, sys\storage(r))
+                        c.eraRz(psi, sys.storage(r))
                 ---
                 theta_r_to_void:
                     theta :double
@@ -1066,7 +1066,7 @@ astro:
                     #   r (double [ 3 ] [ 3 ]): [in,out] r-matrix, rotated
                     # Usage and sources: help/science_extra_erfa.md#method-capi_2878fa4197ef9687
                     eraRy:
-                        c.eraRy(theta, sys\storage(r))
+                        c.eraRy(theta, sys.storage(r))
             ---
             mixed_double_double_array_3_parameter:
                 epj_vec_to_void:
@@ -1077,7 +1077,7 @@ astro:
                     #   vec (double [ 3 ]): [out] ecliptic pole unit vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_d686904272bfb00e
                     eraLtpecl:
-                        c.eraLtpecl(epj, sys\storage(vec))
+                        c.eraLtpecl(epj, sys.storage(vec))
                 ---
                 epj_veq_to_void:
                     epj :double
@@ -1087,7 +1087,7 @@ astro:
                     #   veq (double [ 3 ]): [out] equator pole unit vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_c98496e6d1d2fc6d
                     eraLtpequ:
-                        c.eraLtpequ(epj, sys\storage(veq))
+                        c.eraLtpequ(epj, sys.storage(veq))
             ---
             mixed_double_double_array_3_parameter_double_array_3_parameter:
                 s_p_sp_to_void:
@@ -1099,7 +1099,7 @@ astro:
                     #   sp (double [ 3 ]): [out] s * p
                     # Usage and sources: help/science_extra_erfa.md#method-capi_3e7ffb75bee67400
                     eraSxp:
-                        c.eraSxp(s, sys\storage(p), sys\storage(sp))
+                        c.eraSxp(s, sys.storage(p), sys.storage(sp))
             ---
             mixed_double_double_array_3_parameter_double_array_3_parameter_doubl_6cab40351d59:
                 bm_p_q_e_em_dlim_p1_to_void:
@@ -1117,7 +1117,7 @@ astro:
                     #   p1 (double [ 3 ]): [out] observer to deflected source (unit vector)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_e5e07e6896ff9648
                     eraLd:
-                        c.eraLd(bm, sys\storage(p), sys\storage(q), sys\storage(e), em, dlim, sys\storage(p1))
+                        c.eraLd(bm, sys.storage(p), sys.storage(q), sys.storage(e), em, dlim, sys.storage(p1))
             ---
             mixed_double_double_double_array_2_by_3_parameter:
                 date1_date2_pv_to_void:
@@ -1129,7 +1129,7 @@ astro:
                     #   pv (double [ 2 ] [ 3 ]): [out] Moon p,v, GCRS (au, au/d, Note 5)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_efc8851b3578c9d6
                     eraMoon98:
-                        c.eraMoon98(date1, date2, sys\storage(pv))
+                        c.eraMoon98(date1, date2, sys.storage(pv))
             ---
             mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_1de953b4a0bc:
                 date1_date2_pv_ebpv_ehp_astrom_to_void:
@@ -1146,7 +1146,7 @@ astro:
                     #   astrom (eraASTROM *): [out] star-independent astrometry parameters:
                     # Usage and sources: help/science_extra_erfa.md#method-capi_11f913ec19c559ef
                     eraApcs:
-                        c.eraApcs(date1, date2, sys\storage(pv), sys\storage(ebpv), sys\storage(ehp), astrom)
+                        c.eraApcs(date1, date2, sys.storage(pv), sys.storage(ebpv), sys.storage(ehp), astrom)
             ---
             mixed_double_double_double_array_2_by_3_parameter_double_array_2_by_3_parameter:
                 date1_date2_pvh_pvb_to_int:
@@ -1161,7 +1161,7 @@ astro:
                     # Astronomy/Ephemerides
                     # Usage and sources: help/science_extra_erfa.md#method-capi_a181ee2fab5178d3
                     eraEpv00:
-                        return: c.eraEpv00(date1, date2, sys\storage(pvh), sys\storage(pvb))
+                        return: c.eraEpv00(date1, date2, sys.storage(pvh), sys.storage(pvb))
                 ---
                 s1_s2_pv_spv_to_void:
                     double: s1 s2
@@ -1173,7 +1173,7 @@ astro:
                     #   spv (double [ 2 ] [ 3 ]): [out] pv-vector: p scaled by s1, v scaled by s2
                     # Usage and sources: help/science_extra_erfa.md#method-capi_42e45fe6f38ba8f1
                     eraS2xpv:
-                        c.eraS2xpv(s1, s2, sys\storage(pv), sys\storage(spv))
+                        c.eraS2xpv(s1, s2, sys.storage(pv), sys.storage(spv))
             ---
             mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_055611415c04:
                 date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void:
@@ -1202,7 +1202,7 @@ astro:
                     #   astrom (eraASTROM *): [out] star-independent astrometry parameters:
                     # Usage and sources: help/science_extra_erfa.md#method-capi_2cabe8723cb5562f
                     eraApco:
-                        c.eraApco(date1, date2, sys\storage(ebpv), sys\storage(ehp), x, y, s, theta, elong, phi, hm, xp, yp, sp, refa, refb, astrom)
+                        c.eraApco(date1, date2, sys.storage(ebpv), sys.storage(ehp), x, y, s, theta, elong, phi, hm, xp, yp, sp, refa, refb, astrom)
             ---
             mixed_double_double_double_array_2_by_3_parameter_double_array_3_par_8afc87e20d8d:
                 date1_date2_ebpv_ehp_x_y_s_astrom_to_void:
@@ -1222,7 +1222,7 @@ astro:
                     #   astrom (eraASTROM *): [out] star-independent astrometry parameters:
                     # Usage and sources: help/science_extra_erfa.md#method-capi_b1ce12b61a28f528
                     eraApci:
-                        c.eraApci(date1, date2, sys\storage(ebpv), sys\storage(ehp), x, y, s, astrom)
+                        c.eraApci(date1, date2, sys.storage(ebpv), sys.storage(ehp), x, y, s, astrom)
             ---
             mixed_double_double_double_array_2_by_3_parameter_double_array_3_parameter_ref_eraASTROM:
                 date1_date2_ebpv_ehp_astrom_to_void:
@@ -1238,7 +1238,7 @@ astro:
                     #   astrom (eraASTROM *): [out] star-independent astrometry parameters:
                     # Usage and sources: help/science_extra_erfa.md#method-capi_9641288de014e81e
                     eraApcg:
-                        c.eraApcg(date1, date2, sys\storage(ebpv), sys\storage(ehp), astrom)
+                        c.eraApcg(date1, date2, sys.storage(ebpv), sys.storage(ehp), astrom)
             ---
             mixed_double_double_double_array_2_by_3_parameter_ref_eraASTROM:
                 date1_date2_pv_astrom_to_void:
@@ -1252,7 +1252,7 @@ astro:
                     #   astrom (eraASTROM *): [out] star-independent astrometry parameters:
                     # Usage and sources: help/science_extra_erfa.md#method-capi_b997d9b7d2b39929
                     eraApcs13:
-                        c.eraApcs13(date1, date2, sys\storage(pv), astrom)
+                        c.eraApcs13(date1, date2, sys.storage(pv), astrom)
             ---
             mixed_double_double_double_array_3_by_3_parameter:
                 date1_date2_rbp_to_void:
@@ -1264,14 +1264,14 @@ astro:
                     #   rbp (double [ 3 ] [ 3 ]): [out] bias-precession matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_725fd345760f7b12
                     eraPmat00:
-                        c.eraPmat00(date1, date2, sys\storage(rbp))
+                        c.eraPmat00(date1, date2, sys.storage(rbp))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   rbp (double [ 3 ] [ 3 ]): [out] bias-precession matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_e13128b09ebee9e1
                     eraPmat06:
-                        c.eraPmat06(date1, date2, sys\storage(rbp))
+                        c.eraPmat06(date1, date2, sys.storage(rbp))
                 ---
                 date1_date2_rbpn_to_void:
                     double: date1 date2
@@ -1282,14 +1282,14 @@ astro:
                     #   rbpn (double [ 3 ] [ 3 ]): [out] bias-precession-nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_3a564a5b0ac52a3a
                     eraPnm00a:
-                        c.eraPnm00a(date1, date2, sys\storage(rbpn))
+                        c.eraPnm00a(date1, date2, sys.storage(rbpn))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   rbpn (double [ 3 ] [ 3 ]): [out] bias-precession-nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_c3b1c88c57b0326e
                     eraPnm00b:
-                        c.eraPnm00b(date1, date2, sys\storage(rbpn))
+                        c.eraPnm00b(date1, date2, sys.storage(rbpn))
                 ---
                 date1_date2_rc2i_to_void:
                     double: date1 date2
@@ -1300,21 +1300,21 @@ astro:
                     #   rc2i (double [ 3 ] [ 3 ]): [out] celestial-to-intermediate matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_0d6bcb59a4b60397
                     eraC2i00a:
-                        c.eraC2i00a(date1, date2, sys\storage(rc2i))
+                        c.eraC2i00a(date1, date2, sys.storage(rc2i))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   rc2i (double [ 3 ] [ 3 ]): [out] celestial-to-intermediate matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_b926a4079219f0dd
                     eraC2i00b:
-                        c.eraC2i00b(date1, date2, sys\storage(rc2i))
+                        c.eraC2i00b(date1, date2, sys.storage(rc2i))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   rc2i (double [ 3 ] [ 3 ]): [out] celestial-to-intermediate matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_a604c98d74210608
                     eraC2i06a:
-                        c.eraC2i06a(date1, date2, sys\storage(rc2i))
+                        c.eraC2i06a(date1, date2, sys.storage(rc2i))
                 ---
                 date1_date2_rm_to_void:
                     double: date1 date2
@@ -1325,7 +1325,7 @@ astro:
                     #   rm (double [ 3 ] [ 3 ]): [out] ICRS to ecliptic rotation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_a140c0a9261f6966
                     eraEcm06:
-                        c.eraEcm06(date1, date2, sys\storage(rm))
+                        c.eraEcm06(date1, date2, sys.storage(rm))
                 ---
                 date1_date2_rmatn_to_void:
                     double: date1 date2
@@ -1336,28 +1336,28 @@ astro:
                     #   rmatn (double [ 3 ] [ 3 ]): [out] nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_04dbe3231e82a72c
                     eraNum00a:
-                        c.eraNum00a(date1, date2, sys\storage(rmatn))
+                        c.eraNum00a(date1, date2, sys.storage(rmatn))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   rmatn (double [ 3 ] [ 3 ]): [out] nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_46e1a617821dc77c
                     eraNum00b:
-                        c.eraNum00b(date1, date2, sys\storage(rmatn))
+                        c.eraNum00b(date1, date2, sys.storage(rmatn))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   rmatn (double [ 3 ] [ 3 ]): [out] nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_7fb9df4aa33a644a
                     eraNum06a:
-                        c.eraNum06a(date1, date2, sys\storage(rmatn))
+                        c.eraNum06a(date1, date2, sys.storage(rmatn))
                     # Arguments:
                     #   date1 (double): [in] TDB date (argument 1 of the source group `date1, date2`).
                     #   date2 (double): [in] TDB date (argument 2 of the source group `date1, date2`).
                     #   rmatn (double [ 3 ] [ 3 ]): [out] nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_bcd9d64dcb182e0b
                     eraNutm80:
-                        c.eraNutm80(date1, date2, sys\storage(rmatn))
+                        c.eraNutm80(date1, date2, sys.storage(rmatn))
                 ---
                 date1_date2_rmatp_to_void:
                     double: date1 date2
@@ -1368,7 +1368,7 @@ astro:
                     #   rmatp (double [ 3 ] [ 3 ]): [out] precession matrix, J2000.0 -> date1+date2
                     # Usage and sources: help/science_extra_erfa.md#method-capi_431601e72cc80bd3
                     eraPmat76:
-                        c.eraPmat76(date1, date2, sys\storage(rmatp))
+                        c.eraPmat76(date1, date2, sys.storage(rmatp))
                 ---
                 date1_date2_rmatpn_to_void:
                     double: date1 date2
@@ -1379,7 +1379,7 @@ astro:
                     #   rmatpn (double [ 3 ] [ 3 ]): [out] combined precession/nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_bb18df9a705af6c8
                     eraPnm80:
-                        c.eraPnm80(date1, date2, sys\storage(rmatpn))
+                        c.eraPnm80(date1, date2, sys.storage(rmatpn))
                 ---
                 date1_date2_rnpb_to_void:
                     double: date1 date2
@@ -1390,7 +1390,7 @@ astro:
                     #   rnpb (double [ 3 ] [ 3 ]): [out] bias-precession-nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_467676fb91f33166
                     eraPnm06a:
-                        c.eraPnm06a(date1, date2, sys\storage(rnpb))
+                        c.eraPnm06a(date1, date2, sys.storage(rnpb))
             ---
             mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_3_parameter:
                 date1_date2_rbpn_rc2i_to_void:
@@ -1403,7 +1403,7 @@ astro:
                     #   rc2i (double [ 3 ] [ 3 ]): [out] celestial-to-intermediate matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_eefcf8047ca96e1b
                     eraC2ibpn:
-                        c.eraC2ibpn(date1, date2, sys\storage(rbpn), sys\storage(rc2i))
+                        c.eraC2ibpn(date1, date2, sys.storage(rbpn), sys.storage(rc2i))
             ---
             mixed_double_double_double_array_3_by_3_parameter_double_array_3_by_a6c97bdab488:
                 date1_date2_rb_rp_rbp_to_void:
@@ -1417,7 +1417,7 @@ astro:
                     #   rbp (double [ 3 ] [ 3 ]): [out] bias-precession matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_0f1392ca24809929
                     eraBp00:
-                        c.eraBp00(date1, date2, sys\storage(rb), sys\storage(rp), sys\storage(rbp))
+                        c.eraBp00(date1, date2, sys.storage(rb), sys.storage(rp), sys.storage(rbp))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -1426,7 +1426,7 @@ astro:
                     #   rbp (double [ 3 ] [ 3 ]): [out] bias-precession matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_cae8a0298ff8d917
                     eraBp06:
-                        c.eraBp06(date1, date2, sys\storage(rb), sys\storage(rp), sys\storage(rbp))
+                        c.eraBp06(date1, date2, sys.storage(rb), sys.storage(rp), sys.storage(rbp))
             ---
             mixed_double_double_double_array_3_parameter:
                 theta_phi_c_to_void:
@@ -1438,7 +1438,7 @@ astro:
                     #   c (double [ 3 ]): [out] direction cosines
                     # Usage and sources: help/science_extra_erfa.md#method-capi_00e949a4d10d7562
                     eraS2c:
-                        c.eraS2c(theta, phi, sys\storage(c))
+                        c.eraS2c(theta, phi, sys.storage(c))
             ---
             mixed_double_double_double_array_3_parameter_double_array_3_paramete_b10d892096d0:
                 xi_eta_v_v01_v02_to_int:
@@ -1453,7 +1453,7 @@ astro:
                     #   v02 (double [ 3 ]): [out] tangent point's direction cosines, Solution 2
                     # Usage and sources: help/science_extra_erfa.md#method-capi_a55945cd2b0f7321
                     eraTporv:
-                        return: c.eraTporv(xi, eta, sys\storage(v), sys\storage(v01), sys\storage(v02))
+                        return: c.eraTporv(xi, eta, sys.storage(v), sys.storage(v01), sys.storage(v02))
             ---
             mixed_double_double_double_array_3_parameter_double_array_3_parameter:
                 xi_eta_v0_v_to_void:
@@ -1466,7 +1466,7 @@ astro:
                     #   v (double [ 3 ]): [out] star's direction cosines
                     # Usage and sources: help/science_extra_erfa.md#method-capi_1a3f84e6700c045c
                     eraTpstv:
-                        c.eraTpstv(xi, eta, sys\storage(v0), sys\storage(v))
+                        c.eraTpstv(xi, eta, sys.storage(v0), sys.storage(v))
             ---
             mixed_double_double_double_array_3_parameter_ref_double_ref_double_ref_double:
                 a_f_xyz_elong_phi_height_to_int:
@@ -1483,7 +1483,7 @@ astro:
                     #   height (double *): [out] height above ellipsoid (geodetic, Note 4)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_38e80c6131081f35
                     eraGc2gde:
-                        return: c.eraGc2gde(a, f, sys\storage(xyz), elong, phi, height)
+                        return: c.eraGc2gde(a, f, sys.storage(xyz), elong, phi, height)
             ---
             mixed_double_double_double_double_array_3_by_3_parameter:
                 epsa_dpsi_deps_rmatn_to_void:
@@ -1496,7 +1496,7 @@ astro:
                     #   rmatn (double [ 3 ] [ 3 ]): [out] nutation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_f7e99c4c45207030
                     eraNumat:
-                        c.eraNumat(epsa, dpsi, deps, sys\storage(rmatn))
+                        c.eraNumat(epsa, dpsi, deps, sys.storage(rmatn))
                 ---
                 x_y_s_rc2i_to_void:
                     double: x y s
@@ -1508,7 +1508,7 @@ astro:
                     #   rc2i (double [ 3 ] [ 3 ]): [out] celestial-to-intermediate matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_3985e7f0805b1e70
                     eraC2ixys:
-                        c.eraC2ixys(x, y, s, sys\storage(rc2i))
+                        c.eraC2ixys(x, y, s, sys.storage(rc2i))
                 ---
                 xp_yp_sp_rpom_to_void:
                     double: xp yp sp
@@ -1520,7 +1520,7 @@ astro:
                     #   rpom (double [ 3 ] [ 3 ]): [out] polar-motion matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_630ad5a4c70b413d
                     eraPom00:
-                        c.eraPom00(xp, yp, sp, sys\storage(rpom))
+                        c.eraPom00(xp, yp, sp, sys.storage(rpom))
             ---
             mixed_double_double_double_double_array_3_parameter:
                 theta_phi_r_p_to_void:
@@ -1533,7 +1533,7 @@ astro:
                     #   p (double [ 3 ]): [out] Cartesian coordinates
                     # Usage and sources: help/science_extra_erfa.md#method-capi_3c83e5d66dd6caa0
                     eraS2p:
-                        c.eraS2p(theta, phi, r, sys\storage(p))
+                        c.eraS2p(theta, phi, r, sys.storage(p))
             ---
             mixed_double_double_double_double_double_array_3_by_3_parameter:
                 date1_date2_x_y_rc2i_to_void:
@@ -1547,7 +1547,7 @@ astro:
                     #   rc2i (double [ 3 ] [ 3 ]): [out] celestial-to-intermediate matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_bd77b5e2a75decb6
                     eraC2ixy:
-                        c.eraC2ixy(date1, date2, x, y, sys\storage(rc2i))
+                        c.eraC2ixy(date1, date2, x, y, sys.storage(rc2i))
                 ---
                 gamb_phib_psi_eps_r_to_void:
                     double: gamb phib psi eps
@@ -1560,7 +1560,7 @@ astro:
                     #   r (double [ 3 ] [ 3 ]): [out] rotation matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_4309205f39b217ca
                     eraFw2m:
-                        c.eraFw2m(gamb, phib, psi, eps, sys\storage(r))
+                        c.eraFw2m(gamb, phib, psi, eps, sys.storage(r))
                 ---
                 uta_utb_tta_ttb_rnpb:
                     double: uta utb tta ttb
@@ -1574,7 +1574,7 @@ astro:
                     #   rnpb (double [ 3 ] [ 3 ]): [in] nutation x precession x bias matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_a8489185266070a3
                     eraGst06:
-                        return: c.eraGst06(uta, utb, tta, ttb, sys\storage(rnpb))
+                        return: c.eraGst06(uta, utb, tta, ttb, sys.storage(rnpb))
             ---
             mixed_double_double_double_double_double_double_array_3_parameter:
                 a_f_elong_phi_height_xyz_to_int:
@@ -1590,7 +1590,7 @@ astro:
                     #   xyz (double [ 3 ]): [out] geocentric vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_8a269af365036b05
                     eraGd2gce:
-                        return: c.eraGd2gce(a, f, elong, phi, height, sys\storage(xyz))
+                        return: c.eraGd2gce(a, f, elong, phi, height, sys.storage(xyz))
             ---
             mixed_double_double_double_double_double_double_double_array_2_by_3_parameter:
                 ra_dec_pmr_pmd_px_rv_pv_to_int:
@@ -1607,7 +1607,7 @@ astro:
                     #   pv (double [ 2 ] [ 3 ]): [out] pv-vector (au, au/day)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_e1de34387e2598da
                     eraStarpv:
-                        return: c.eraStarpv(ra, dec, pmr, pmd, px, rv, sys\storage(pv))
+                        return: c.eraStarpv(ra, dec, pmr, pmd, px, rv, sys.storage(pv))
                 ---
                 theta_phi_r_td_pd_rd_pv_to_void:
                     double: theta phi r td pd rd
@@ -1622,7 +1622,7 @@ astro:
                     #   pv (double [ 2 ] [ 3 ]): [out] pv-vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_b60d234589f2793a
                     eraS2pv:
-                        c.eraS2pv(theta, phi, r, td, pd, rd, sys\storage(pv))
+                        c.eraS2pv(theta, phi, r, td, pd, rd, sys.storage(pv))
             ---
             mixed_double_double_double_double_double_double_double_array_3_by_3_parameter:
                 tta_ttb_uta_utb_xp_yp_rc2t_to_void:
@@ -1638,7 +1638,7 @@ astro:
                     #   rc2t (double [ 3 ] [ 3 ]): [out] celestial-to-terrestrial matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_d026b92b33e5e607
                     eraC2t00a:
-                        c.eraC2t00a(tta, ttb, uta, utb, xp, yp, sys\storage(rc2t))
+                        c.eraC2t00a(tta, ttb, uta, utb, xp, yp, sys.storage(rc2t))
                     # Arguments:
                     #   tta (double): [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`.
                     #   ttb (double): [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`.
@@ -1649,7 +1649,7 @@ astro:
                     #   rc2t (double [ 3 ] [ 3 ]): [out] celestial-to-terrestrial matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_80cce4532c2f5aa0
                     eraC2t00b:
-                        c.eraC2t00b(tta, ttb, uta, utb, xp, yp, sys\storage(rc2t))
+                        c.eraC2t00b(tta, ttb, uta, utb, xp, yp, sys.storage(rc2t))
                     # Arguments:
                     #   tta (double): [in] First part of TT as a 2-part Julian Date; the date is `tta + ttb`.
                     #   ttb (double): [in] Second part of TT as a 2-part Julian Date; the date is `tta + ttb`.
@@ -1660,7 +1660,7 @@ astro:
                     #   rc2t (double [ 3 ] [ 3 ]): [out] celestial-to-terrestrial matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_322d0f7f73d34ac8
                     eraC2t06a:
-                        c.eraC2t06a(tta, ttb, uta, utb, xp, yp, sys\storage(rc2t))
+                        c.eraC2t06a(tta, ttb, uta, utb, xp, yp, sys.storage(rc2t))
             ---
             mixed_double_double_double_double_double_double_double_double_array_2_by_3_parameter:
                 elong_phi_height_xp_yp_sp_theta_pv_to_void:
@@ -1677,7 +1677,7 @@ astro:
                     #   pv (double [ 2 ] [ 3 ]): [out] position/velocity vector (m, m/s, CIRS)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_6f80fdd849af0442
                     eraPvtob:
-                        c.eraPvtob(elong, phi, height, xp, yp, sp, theta, sys\storage(pv))
+                        c.eraPvtob(elong, phi, height, xp, yp, sp, theta, sys.storage(pv))
             ---
             mixed_double_double_double_double_double_double_double_double_array_5e47dad537b1:
                 rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void:
@@ -1695,7 +1695,7 @@ astro:
                     #   pco (double [ 3 ]): [out] coordinate direction (BCRS unit vector)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_9146216701150a2b
                     eraPmpx:
-                        c.eraPmpx(rc, dc, pr, pd, px, rv, pmt, sys\storage(pob), sys\storage(pco))
+                        c.eraPmpx(rc, dc, pr, pd, px, rv, pmt, sys.storage(pob), sys.storage(pco))
             ---
             mixed_double_double_double_double_double_double_double_double_double_1fefc541c34c:
                 tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void:
@@ -1713,7 +1713,7 @@ astro:
                     #   rc2t (double [ 3 ] [ 3 ]): [out] celestial-to-terrestrial matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_a8e722688b787874
                     eraC2tpe:
-                        c.eraC2tpe(tta, ttb, uta, utb, dpsi, deps, xp, yp, sys\storage(rc2t))
+                        c.eraC2tpe(tta, ttb, uta, utb, dpsi, deps, xp, yp, sys.storage(rc2t))
                 ---
                 tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void:
                     double: tta ttb uta utb x y xp yp
@@ -1730,7 +1730,7 @@ astro:
                     #   rc2t (double [ 3 ] [ 3 ]): [out] celestial-to-terrestrial matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_aaa8b17238543440
                     eraC2txy:
-                        c.eraC2txy(tta, ttb, uta, utb, x, y, xp, yp, sys\storage(rc2t))
+                        c.eraC2txy(tta, ttb, uta, utb, x, y, xp, yp, sys.storage(rc2t))
             ---
             mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19:
                 ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int:
@@ -2058,7 +2058,7 @@ astro:
                     #   di (double *): [out] CIRS Dec (radians)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_e79a904e5f5a16e2
                     eraAtciqn:
-                        c.eraAtciqn(rc, dc, pr, pd, px, rv, astrom, n, sys\storage(b), ri, di)
+                        c.eraAtciqn(rc, dc, pr, pd, px, rv, astrom, n, sys.storage(b), ri, di)
             ---
             mixed_double_double_double_double_double_double_ref_eraASTROM_ref_double_ref_double:
                 rc_dc_pr_pd_px_rv_astrom_ra_da_to_void:
@@ -2115,7 +2115,7 @@ astro:
                     #   rbpn (double [ 3 ] [ 3 ]): [out] GCRS-to-true matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_31173781bb289bc3
                     eraPn00:
-                        c.eraPn00(date1, date2, dpsi, deps, epsa, sys\storage(rb), sys\storage(rp), sys\storage(rbp), sys\storage(rn), sys\storage(rbpn))
+                        c.eraPn00(date1, date2, dpsi, deps, epsa, sys.storage(rb), sys.storage(rp), sys.storage(rbp), sys.storage(rn), sys.storage(rbpn))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -2129,7 +2129,7 @@ astro:
                     #   rbpn (double [ 3 ] [ 3 ]): [out] GCRS-to-true matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_2b0c4287886e31d5
                     eraPn06:
-                        c.eraPn06(date1, date2, dpsi, deps, epsa, sys\storage(rb), sys\storage(rp), sys\storage(rbp), sys\storage(rn), sys\storage(rbpn))
+                        c.eraPn06(date1, date2, dpsi, deps, epsa, sys.storage(rb), sys.storage(rp), sys.storage(rbp), sys.storage(rn), sys.storage(rbpn))
             ---
             mixed_double_double_double_double_ref_double_ref_double:
                 a_b_a0_b0_xi_eta_to_int:
@@ -2514,7 +2514,7 @@ astro:
                     #   pv (double [ 2 ] [ 3 ]): [out] planet p,v (heliocentric, J2000.0, au,au/d)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_2e4a79ca59c0ab83
                     eraPlan94:
-                        return: c.eraPlan94(date1, date2, np, sys\storage(pv))
+                        return: c.eraPlan94(date1, date2, np, sys.storage(pv))
             ---
             mixed_double_double_ref_double_ref_double:
                 date1_date2_dpsi_deps_to_void:
@@ -2769,7 +2769,7 @@ astro:
                     #   rbpn (double [ 3 ] [ 3 ]): [out] GCRS-to-true matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_dd5b54774aeb471d
                     eraPn00a:
-                        c.eraPn00a(date1, date2, dpsi, deps, epsa, sys\storage(rb), sys\storage(rp), sys\storage(rbp), sys\storage(rn), sys\storage(rbpn))
+                        c.eraPn00a(date1, date2, dpsi, deps, epsa, sys.storage(rb), sys.storage(rp), sys.storage(rbp), sys.storage(rn), sys.storage(rbpn))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -2783,7 +2783,7 @@ astro:
                     #   rbpn (double [ 3 ] [ 3 ]): [out] GCRS-to-true matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_bbfb71eb1e1cf729
                     eraPn00b:
-                        c.eraPn00b(date1, date2, dpsi, deps, epsa, sys\storage(rb), sys\storage(rp), sys\storage(rbp), sys\storage(rn), sys\storage(rbpn))
+                        c.eraPn00b(date1, date2, dpsi, deps, epsa, sys.storage(rb), sys.storage(rp), sys.storage(rbp), sys.storage(rn), sys.storage(rbpn))
                     # Arguments:
                     #   date1 (double): [in] First part of TT as a 2-part Julian Date; the date is `date1 + date2`.
                     #   date2 (double): [in] Second part of TT as a 2-part Julian Date; the date is `date1 + date2`.
@@ -2797,7 +2797,7 @@ astro:
                     #   rbpn (double [ 3 ] [ 3 ]): [out] GCRS-to-true matrix
                     # Usage and sources: help/science_extra_erfa.md#method-capi_f31af7d836933260
                     eraPn06a:
-                        c.eraPn06a(date1, date2, dpsi, deps, epsa, sys\storage(rb), sys\storage(rp), sys\storage(rbp), sys\storage(rn), sys\storage(rbpn))
+                        c.eraPn06a(date1, date2, dpsi, deps, epsa, sys.storage(rb), sys.storage(rp), sys.storage(rbp), sys.storage(rn), sys.storage(rbpn))
             ---
             mixed_double_double_ref_double_ref_double_ref_double_ref_double:
                 date1_date2_gamb_phib_psib_epsa_to_void:
@@ -2881,7 +2881,7 @@ astro:
                     #   dc (double *): [out] ICRS astrometric Dec (radians)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_677019739754799e
                     eraAticqn:
-                        c.eraAticqn(ri, di, astrom, n, sys\storage(b), rc, dc)
+                        c.eraAticqn(ri, di, astrom, n, sys.storage(b), rc, dc)
             ---
             mixed_double_double_ref_eraASTROM_ref_double:
                 date1_date2_astrom_eo_to_void:
@@ -3009,7 +3009,7 @@ astro:
                     #   height (double *): [out] height above ellipsoid (geodetic, Notes 2,3)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_9319bd88f71867a4
                     eraGc2gd:
-                        return: c.eraGc2gd(n, sys\storage(xyz), elong, phi, height)
+                        return: c.eraGc2gd(n, sys.storage(xyz), elong, phi, height)
             ---
             mixed_int_double_double_double_double_array_3_parameter:
                 n_elong_phi_height_xyz:
@@ -3025,7 +3025,7 @@ astro:
                     #   xyz (double [ 3 ]): [out] geocentric vector
                     # Usage and sources: help/science_extra_erfa.md#method-capi_001e11d2b327849b
                     eraGd2gc:
-                        return: c.eraGd2gc(n, elong, phi, height, sys\storage(xyz))
+                        return: c.eraGd2gc(n, elong, phi, height, sys.storage(xyz))
             ---
             mixed_int_double_double_int_array_4_parameter:
                 ndp_dj1_dj2_iymdf:
@@ -3040,7 +3040,7 @@ astro:
                     #   iymdf (int [ 4 ]): [out] year, month, day, fraction in Gregorian calendar
                     # Usage and sources: help/science_extra_erfa.md#method-capi_9ddad21dc7040360
                     eraJdcalf:
-                        return: c.eraJdcalf(ndp, dj1, dj2, sys\storage(iymdf))
+                        return: c.eraJdcalf(ndp, dj1, dj2, sys.storage(iymdf))
             ---
             mixed_int_double_ref_char_int_array_4_parameter:
                 ndp_angle_sign_idmsf_to_void:
@@ -3056,7 +3056,7 @@ astro:
                     # VectorMatrix/AngleOps
                     # Usage and sources: help/science_extra_erfa.md#method-capi_bde448c0023b3706
                     eraA2af:
-                        c.eraA2af(ndp, angle, sign, sys\storage(idmsf))
+                        c.eraA2af(ndp, angle, sign, sys.storage(idmsf))
                 ---
                 ndp_angle_sign_ihmsf_to_void:
                     ndp :int
@@ -3070,7 +3070,7 @@ astro:
                     #   ihmsf (int [ 4 ]): [out] hours, minutes, seconds, fraction
                     # Usage and sources: help/science_extra_erfa.md#method-capi_3ea308b92df3baa5
                     eraA2tf:
-                        c.eraA2tf(ndp, angle, sign, sys\storage(ihmsf))
+                        c.eraA2tf(ndp, angle, sign, sys.storage(ihmsf))
                 ---
                 ndp_days_sign_ihmsf_to_void:
                     ndp :int
@@ -3084,7 +3084,7 @@ astro:
                     #   ihmsf (int [ 4 ]): [out] hours, minutes, seconds, fraction
                     # Usage and sources: help/science_extra_erfa.md#method-capi_cc8390b8546f6d6f
                     eraD2tf:
-                        c.eraD2tf(ndp, days, sign, sys\storage(ihmsf))
+                        c.eraD2tf(ndp, days, sign, sys.storage(ihmsf))
             ---
             mixed_int_eraLDBODY_array_double_array_3_parameter_double_array_3_pa_0195c76efdab:
                 n_b_ob_sc_sn_to_void:
@@ -3099,7 +3099,7 @@ astro:
                     #   sn (double [ 3 ]): [out] observer to deflected star (unit vector)
                     # Usage and sources: help/science_extra_erfa.md#method-capi_60fe4944af12c910
                     eraLdn:
-                        c.eraLdn(n, sys\storage(b), sys\storage(ob), sys\storage(sc), sys\storage(sn))
+                        c.eraLdn(n, sys.storage(b), sys.storage(ob), sys.storage(sc), sys.storage(sn))
             ---
             mixed_int_int_int_double_ref_double:
                 iy_im_id_fd_deltat:

@@ -9,7 +9,7 @@ L2:
         main:
             return: int
             run:
-                @char: name "PATH"
+                name :@char "PATH"
                 if: lm_test_letters\run()[0] != 'A'
                     return: 1
                 if: lm_test_letters\run()[2] != 'C'

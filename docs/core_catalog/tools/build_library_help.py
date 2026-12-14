@@ -367,7 +367,7 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
             lines.append(f'            @{root}\\Contracts\\Observe{item["token"]}: {item["formal"]}')
         lines += ['            return: int', '            check:']
         if observer_entries:
-            lines.append('                throws: ' + ' '.join(f'copy(@{item["formal"]}\\throws)' for item in observer_entries))
+            lines.append('                throws: ' + ' '.join(f'copy(@({item["formal"]}\\throws))' for item in observer_entries))
         if fixture_expected:
             lines.append(f'                {fixture_expected["type"]}: wanted := {fixture_expected["name"]}')
             if fixture_expected.get('minimum_lmx') is not None:

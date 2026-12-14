@@ -1,0 +1,239 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<limits.h>"
+include: "<dirent.h>"
+os:
+    win:
+        include: "<windows.h>"
+        include: "<direct.h>"
+    default:
+        include: "<pthread.h>"
+        include: "<sched.h>"
+        include: "<time.h>"
+        include: "<unistd.h>"
+
+Platform:
+    text:
+        text :@char
+        line:
+            c.puts(text)
+        abort:
+            c.fputs(text c.stderr)
+            c.fflush(c.NULL)
+            c.abort()
+        ---
+    text_count:
+        text :@char
+        count :size_t
+        line:
+            if: count != 0U
+                Platform\stream_bytes_count\write(c.stdout text count)
+            c.putchar('\n')
+        ---
+    text_code:
+        text :@char
+        code :int
+        line:
+            c.printf("%s %d\n" text code)
+        ---
+    code:
+        code :int
+        exit:
+            c.exit(code)
+        ---
+    name:
+        name :@char
+        return: @char
+        environment:
+            return: c.getenv(name)
+        ---
+    uint:
+        return: uint
+        maximum:
+            return: (cast: (uint) c.UINT_MAX)
+        ---
+    path_mode:
+        @char: path mode
+        return: @
+        open:
+            return: c.fopen(path mode)
+        ---
+    stream:
+        stream :@
+        close:
+            c.fclose(stream)
+        rewind:
+            c.rewind(stream)
+        ---
+    stream_bytes_count:
+        @: stream bytes
+        count :size_t
+        return: size_t
+        read:
+            return: c.fread(bytes 1U count stream)
+        write:
+            return: c.fwrite(bytes 1U count stream)
+        ---
+    stream_text:
+        stream :@
+        text :@char
+        return: int
+        write:
+            return: c.fputs(text stream)
+        ---
+    path:
+        path :@char
+        return: @
+        open_directory:
+            return: c.opendir(path)
+        ---
+    directory:
+        directory :@
+        close:
+            c.closedir(directory)
+        ---
+    # the next name of an open directory, or 0; it stays valid until the next call on the same directory
+    directory_to_ref_char:
+        directory :@
+        return: @char
+        next_name:
+            entry :@c.dirent c.readdir(directory)
+            if: entry = 0
+                return: 0
+            return: entry\d_name
+        ---
+    path_line_text_detail:
+        path :@char
+        line :size_t
+        @char: text detail
+        report:
+            c.printf("%s:%lu: %s%s\n", path, (cast: (ulong) line), text, detail)
+        ---
+    callback_release:
+        callback :@
+        return: int
+        release:
+            c.lmx_callback_release(callback)
+            return: 0
+        ---
+    os:
+        win:
+            size_t:
+                return: size_t
+                id:
+                    return: (cast: (size_t) c.GetCurrentThreadId())
+                ---
+            uint64_t:
+                return: uint64_t
+                read:
+                    return: (cast: (uint64_t) c.GetTickCount64())
+                ---
+            ms:
+                ms :uint
+                return: int
+                returned:
+                    return: int
+                    yield:
+                        c.Sleep(0U)
+                        return: 0
+                    ---
+                milliseconds:
+                    if: ms = 0U
+                        return: returned\yield()
+                    c.Sleep(ms)
+                    return: 0
+                ---
+            ref:
+                return: @
+                create:
+                    return: Memory\count_size\allocate(1U sizeof(c.HANDLE))
+                ---
+            carrier_callback:
+                carrier :@
+                callback :@c.LmxCallback
+                return: int
+                start:
+                    slot :@c.HANDLE (cast: (@c.HANDLE) carrier)
+                    slot@ := c.CreateThread(c.NULL 0U c.lmx_callback_win32 callback 0U c.NULL)
+                    created :@ (cast: (@) slot@)
+                    return: (cast: (int) (created = 0))
+                ---
+            carrier:
+                carrier :@
+                return: int
+                join:
+                    slot :@c.HANDLE (cast: (@c.HANDLE) carrier)
+                    ulong:
+                        waited := (cast: (ulong) c.WaitForSingleObject(slot@ c.INFINITE))
+                        done := (cast: (ulong) c.WAIT_OBJECT_0)
+                    if: waited != done
+                        return: 1
+                    c.CloseHandle(slot@)
+                    Memory\destination_value_count\fill(carrier 0 sizeof(c.HANDLE))
+                    return: 0
+                ---
+            buffer_size:
+                buffer :@char
+                size :size_t
+                return: @char
+                current:
+                    return: c._getcwd(buffer, (cast: (int) size))
+                ---
+            ---
+        default:
+            size_t:
+                return: size_t
+                id:
+                    return: (cast: (size_t) c.pthread_self())
+                ---
+            uint64_t:
+                return: uint64_t
+                read:
+                    c.timespec: reading := sys.c\zero(c.timespec)
+                    if: c.clock_gettime(c.CLOCK_MONOTONIC @reading) != 0
+                        return: 0U
+                    return: (cast: (uint64_t) reading\tv_sec) * 1000U + (cast: (uint64_t) reading\tv_nsec) / 1000000U
+                ---
+            ms:
+                ms :uint
+                return: int
+                returned:
+                    return: int
+                    yield:
+                        return: c.sched_yield()
+                    ---
+                milliseconds:
+                    if: ms = 0U
+                        return: returned\yield()
+                    c.timespec: interval := sys.c\zero(c.timespec)
+                    interval\tv_sec := (cast: (c.time_t) (ms / 1000U))
+                    interval\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))
+                    c.nanosleep(@interval c.NULL)
+                    return: 0
+                ---
+            ref:
+                return: @
+                create:
+                    return: Memory\count_size\allocate(1U sizeof(c.pthread_t))
+                ---
+            carrier_callback:
+                carrier :@
+                callback :@c.LmxCallback
+                return: int
+                start:
+                    handle :@c.pthread_t (cast: (@c.pthread_t) carrier)
+                    return: c.pthread_create(handle c.NULL c.lmx_callback_posix callback)
+                ---
+            carrier:
+                carrier :@
+                return: int
+                join:
+                    handle :@c.pthread_t (cast: (@c.pthread_t) carrier)
+                    return: c.pthread_join(handle@ c.NULL)
+                ---
+            buffer_size:
+                buffer :@char
+                size :size_t
+                return: @char
+                current:
+                    return: c.getcwd(buffer size)

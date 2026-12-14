@@ -1,5 +1,0 @@
-ComputedInput:
-    dynamic: x
-    return: int
-    read:
-        return: x + 1

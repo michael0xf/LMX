@@ -5,11 +5,11 @@
 OsCase:
     return: int
     Box:
-        int: v 3
+        v :int 3
     end: Box
-    UnaryInt :: (int: x; return: int)
+    UnaryInt :: (x :int; return: int)
     Inc:
-        int: x
+        x :int
         return: int
         run:
             return: x + 1
@@ -18,23 +18,23 @@ OsCase:
     os:
         win:
             Peek:
-                @Box: b
+                b :@Box
                 return: int
                 run:
                     return: b\v
                 end: run
             end: Peek
             Named:
-                @UnaryInt: g
-                int: x
+                g :@UnaryInt
+                x :int
                 return: int
                 run:
                     return: g(x)
                 end: run
             end: Named
             Apply:
-                @UnaryInt: op
-                int: value
+                op :@UnaryInt
+                value :int
                 return: int
                 run:
                     return: op(value)
@@ -43,28 +43,28 @@ OsCase:
         end: win
         default:
             Apply:
-                @UnaryInt: op
-                int: value
+                op :@UnaryInt
+                value :int
                 return: int
                 run:
-                    int: r op(value)
+                    r :int op(value)
                     return: r
                 end: run
             end: Apply
             Named:
-                @UnaryInt: g
-                int: x
+                g :@UnaryInt
+                x :int
                 return: int
                 run:
-                    int: r g(x)
+                    r :int g(x)
                     return: r
                 end: run
             end: Named
             Peek:
-                @Box: b
+                b :@Box
                 return: int
                 run:
-                    int: v b\v
+                    v :int b\v
                     return: v
                 end: run
             end: Peek
@@ -73,9 +73,9 @@ OsCase:
     run:
         if: Peek\run(@Box) != 3
             return: 81
-        if: Named\run(@Inc\run 4) != 5
+        if: Named\run(@(Inc\run) 4) != 5
             return: 82
-        if: Apply\run(@Inc\run 10) != 11
+        if: Apply\run(@(Inc\run) 10) != 11
             return: 83
         return: 7
 end: OsCase

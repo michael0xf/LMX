@@ -1,0 +1,21 @@
+Leaf:
+    value :int
+    return: int
+    total:
+        return: value
+
+Pair:
+    @:
+        left
+        right
+    return: int
+    total:
+        return: left\total() + right\total()
+    demo:
+        @:
+            a := derive(@Leaf, (value :int 2))
+            b := derive(@Leaf, (value :int 3))
+            c := derive(@Leaf, (value :int 5))
+            inner := derive(@Pair, (@: left := b, right := c))
+            tree := derive(@Pair, (@: left := a, right := inner))
+        return: tree\total()

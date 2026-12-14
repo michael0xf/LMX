@@ -1,5 +1,5 @@
 ReadXmlNanoHTTPContentLength:
-    @: ctx
+    ctx :@
     return: document\xml\libxml2\XML_DEPRECATED_int
     run:
         return: document\xml\libxml2\xmlNanoHTTPContentLength(ctx)

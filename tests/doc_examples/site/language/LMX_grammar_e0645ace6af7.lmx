@@ -1,5 +1,0 @@
-SquareData:
-    int: x
-    return: int
-    square:
-        return: x * x

@@ -1,0 +1,24 @@
+FxEqualityTypes:
+    array:
+        value :[]
+
+FxValueSame:
+    @: first second same := 0
+    return: int
+    test:
+        throws: copy(@(FxThrows\predicate))
+        if: same != 0
+            return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
+        firstArray :int FxKernel\acceptsRequirement(
+            candidate := first,
+            requirement := FxEqualityTypes\array[0]
+        )
+        secondArray :int FxKernel\acceptsRequirement(
+            candidate := second,
+            requirement := FxEqualityTypes\array[0]
+        )
+        if: firstArray != secondArray
+            return: 0
+        if: firstArray != 0
+            return: FxEqualFields\equalFields(first second)
+        return: \first = \second

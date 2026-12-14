@@ -1,0 +1,134 @@
+probe:
+    pointer_consumer:
+        values :@[]int
+        expected :@[]int
+        return: int
+        change:
+            if: values != expected
+                return: -1
+            values[0] := 42
+            return: values[0]
+    ---
+    value_consumer:
+        values :[]int
+        return: int
+        change:
+            values[0] := 42
+            return: values[0]
+    ---
+    PointerCall :: @pointer_consumer
+    pointer_change :@PointerCall @(pointer_consumer\change)
+    seed:
+        return: int
+        next:
+            Seen\initializer_calls := Seen\initializer_calls + 1
+            return: 17
+    ---
+    store:
+        values :[]int [seed\next() 23]
+        read:
+            Seen\lazy_changed := pointer_consumer\change(values @values)
+            Seen\lazy_original := values[0]
+            Seen\lazy_second := values[1]
+    ---
+    maker:
+        return: []int
+        make:
+            Seen\make_calls := Seen\make_calls + 1
+            Seen\order := Seen\order * 10 + 1
+            made :[]int [31 47]
+            Seen\returned := @made
+            return: made
+    ---
+    ordering:
+        return: int
+        after:
+            Seen\order := Seen\order * 10 + 2
+            return: 8
+    ---
+    observer:
+        values :@[]int
+        later :int
+        return: int
+        read:
+            Seen\seen_first := values[0]
+            Seen\seen_second := values[1]
+            Seen\callee_order := Seen\order
+            Seen\same_returned := values = Seen\returned
+            values[0] := 59
+            return: values[0] + later
+    ---
+    reader:
+        values :@[]int
+        return: int
+        first:
+            return: values[0]
+    ---
+    Seen:
+        implicit_changed :int 0
+        implicit_original :int 0
+        implicit_second :int 0
+        explicit_changed :int 0
+        explicit_original :int 0
+        explicit_second :int 0
+        value_changed :int 0
+        value_original :int 0
+        value_second :int 0
+        initializer_calls :int 0
+        lazy_changed :int 0
+        lazy_original :int 0
+        lazy_second :int 0
+        indirect_changed :int 0
+        indirect_original :int 0
+        pointer_changed :int 0
+        pointer_original :int 0
+        returned :@[]int 0
+        order :int 0
+        make_calls :int 0
+        seen_first :int 0
+        seen_second :int 0
+        callee_order :int 0
+        same_returned :int 0
+        literal_value :int 0
+        literal_first :int 0
+        literal_second :int 0
+        literal_order :int 0
+        computed_value :int 0
+        computed_first :int 0
+        computed_second :int 0
+        computed_order :int 0
+        computed_identity :int 0
+        computed_after :int 0
+    run:
+        implicit :[]int [17 23]
+        explicit :[]int [17 23]
+        by_value :[]int [17 23]
+        indirect :[]int [17 23]
+        pointer_source :[]int [17 23]
+        pointer :@[]int @pointer_source
+        Seen\implicit_changed := pointer_consumer\change(implicit @implicit)
+        Seen\implicit_original := implicit[0]
+        Seen\implicit_second := implicit[1]
+        Seen\explicit_changed := pointer_consumer\change(@explicit @explicit)
+        Seen\explicit_original := explicit[0]
+        Seen\explicit_second := explicit[1]
+        Seen\value_changed := value_consumer\change(by_value)
+        Seen\value_original := by_value[0]
+        Seen\value_second := by_value[1]
+        Seen\indirect_changed := pointer_change(indirect @indirect)
+        Seen\indirect_original := indirect[0]
+        Seen\pointer_changed := pointer_consumer\change(pointer @pointer_source)
+        Seen\pointer_original := pointer_source[0]
+        store\read()
+        Seen\order := 0
+        Seen\literal_value := observer\read([1 2] ordering\after())
+        Seen\literal_first := Seen\seen_first
+        Seen\literal_second := Seen\seen_second
+        Seen\literal_order := Seen\callee_order
+        Seen\order := 0
+        Seen\computed_value := observer\read(maker\make() ordering\after())
+        Seen\computed_first := Seen\seen_first
+        Seen\computed_second := Seen\seen_second
+        Seen\computed_order := Seen\callee_order
+        Seen\computed_identity := Seen\same_returned
+        Seen\computed_after := reader\first(Seen\returned)

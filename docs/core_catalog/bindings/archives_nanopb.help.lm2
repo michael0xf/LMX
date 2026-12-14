@@ -82,7 +82,7 @@ C99Help_archives_nanopb:
             observeBytesWritten :@C99Help_archives_nanopb\Contracts\ObserveBytesWritten
             return: int
             check:
-                throws: copy(@observeOutputBytes\throws) copy(@observeBytesWritten\throws)
+                throws: copy(@(observeOutputBytes\throws)) copy(@(observeBytesWritten\throws))
                 savedOutputBytes :@C99Help_archives_nanopb\Contracts\ObserveOutputBytes observeOutputBytes
                 savedBytesWritten :@C99Help_archives_nanopb\Contracts\ObserveBytesWritten observeBytesWritten
                 input00_00 :@document\binary\nanopb\pb_ostream_t stream

@@ -1,5 +1,5 @@
 ReadGlCheckFramebufferStatus:
-    image\gpu\sdl\GLenum: target
+    target :image\gpu\sdl\GLenum
     return: image\gpu\sdl\GLAPI_GLenum_APIENTRY
     run:
         return: image\gpu\sdl\glCheckFramebufferStatus(target)

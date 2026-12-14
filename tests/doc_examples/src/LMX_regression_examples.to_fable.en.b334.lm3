@@ -1,0 +1,31 @@
+Room:
+    control:
+        enabled :int 0
+        toggle:
+            \enabled := 1 - \enabled
+            notify(event := 1)
+    ---
+    fan:
+        running :int 0
+        stop:
+            \running := 0
+            notify(event := 2)
+    ---
+    event :int
+    notify:
+        if: event = 1
+            fan\running := control\enabled
+        if: event = 2
+            control\enabled := 0
+
+Rooms:
+    return: int
+    demo:
+        @: first := (merge(@Room, ())), second := (merge(@Room, ()))
+        first\control\toggle()
+        on :int (first\control\enabled * 10 + first\fan\running)
+        first\control\toggle()
+        first\fan\stop()
+        if: second\control\enabled != 0 || second\fan\running != 0
+            return: -1
+        return: on

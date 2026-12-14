@@ -1,0 +1,7 @@
+Row:
+    db :@
+    id :int 7
+    cents :int 150
+    return: int
+    update:
+        return: \db\execute("UPDATE account SET cents = ? WHERE id = ?" \cents \id)

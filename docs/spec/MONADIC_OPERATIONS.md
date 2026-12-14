@@ -26,7 +26,7 @@ return: some(x) bind @half bind @half
 | Result, `ok`, `err`, `bind` | [containers.lmx](patterns/LMX_Fn_Receivers/src/containers.lmx) | Сохранить отдельный результат с причиной неуспеха. |
 | Типизированный захват значения | `FxCaptureOne` и `FxCaptureValue` в [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) | Передать вычисленный тип и значение в обобщённый метод. |
 | Построение обычного callable | `FxSignatures`, `FxBuild` и `FxKernel\signatureData` | Создавать обычный узел DATA → CODE с точным входным типом. |
-| Исторический операнд `bind` | Альтернативный вариант 091 в 22-Nov: `MaybeOps`, `copy: sys\OPERANDS_TEMPLATE`, `bind` | Обобщить уже существовавшую форму и связать её с общими реализациями. |
+| Исторический операнд `bind` | Альтернативный вариант 091 в 22-Nov: `MaybeOps`, `copy: sys.OPERANDS_TEMPLATE`, `bind` | Обобщить уже существовавшую форму и связать её с общими реализациями. |
 | Pattern-операнд `then` | [regex/operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) | Сохранить его значение; обобщение источников — в разделе общих операций. |
 | Общий шаблон операнда | [семантика операндов](LMX_semantics.en.md#operand-receiver) | Форма и стороны заданы регистрацией в `sys.operators`; аргумент типа подставляется по общим правилам вызова. Только при явной глубине последним идёт `depth := val`. |
 | Контекст преобразований | [контекст Message](LMX_semantics.en.md#conversion-context) | Подключить адаптивный вход публичных конструкторов к доступному контексту актора. |

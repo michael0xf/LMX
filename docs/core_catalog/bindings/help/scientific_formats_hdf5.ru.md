@@ -7546,7 +7546,7 @@ H5_DLL herr_t H5Epush2 ( hid_t err_stack , const char * file , const char * func
 
 **Реализация C:** [H5E.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-530)
 
-Источник: [H5Epublic.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-442) · [H5Epublic.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-475)
+Источник: [H5Epublic.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-442) · [Описание LMX: scientific_formats_hdf5.lmx:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_hdf5.lmx&lang=ru#line-624) · [H5Epublic.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-475) · [Описание LMX: scientific_formats_hdf5.lmx:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_hdf5.lmx&lang=ru#line-624)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 

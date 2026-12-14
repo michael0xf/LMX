@@ -1,0 +1,44 @@
+Probe:
+    Seen:
+        trace :int 0
+    Actions:
+        return: int
+        mark:
+            Seen\trace := Seen\trace * 10 + 1
+            return: 0
+        f:
+            Seen\trace := Seen\trace * 10 + 2
+            return: 7
+    Worker:
+        a :int Actions\f()
+        flag :int 0
+        return: int
+        run:
+            Actions\mark()
+            if: flag != 0
+                return: a
+            return: -1
+    Verify:
+        return: int
+        run:
+            Seen\trace := 0
+            if: Worker\run(flag := 0) != -1
+                return: 11
+            if: Seen\trace != 1
+                return: 12
+            Seen\trace := 0
+            if: Worker\run(flag := 1) != 7
+                return: 21
+            if: Seen\trace != 12
+                return: 22
+            Seen\trace := 0
+            if: Worker\run(a := 0, flag := 0) != -1
+                return: 31
+            if: Seen\trace != 1
+                return: 32
+            Seen\trace := 0
+            if: Worker\run(a := 0, flag := 1) != 0
+                return: 41
+            if: Seen\trace != 1
+                return: 42
+            return: 0

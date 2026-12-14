@@ -23,7 +23,8 @@ def main():
     current = [row for row in records if row.get("current")]
     absent = [row for row in records if not row.get("current")]
     value = {
-        "schema": "lmx-current-l2-migration-v1", "revision": "2026-12-02",
+        "schema": "lmx-current-l2-migration-v1", "revision": "2026-12-14",
+        "source_profile": "repair-2026-12-14",
         "input_archive": "LMX-30-Nov-2026-2.tar.gz", "inputs": inputs,
         "source_count": len(records), "current_counterparts": len(current),
         "without_current_source": len(absent), "parser_execution": "NOT_RUN",
@@ -31,6 +32,7 @@ def main():
         "selection": "Only explicitly listed non-blocked current source paths are current L2 candidates. BLOCKED_CURRENT_ABI entries retain legacy native integration scenarios and are not current language-conformance tests. Retired hashes and TSV lists are not a current runner selection. Pending DATA fragments require ordinary R0/setup and their recorded ordinary call.",
         "review_archive": "LMX-2-Dec-2026-5.tar.gz",
         "review_lineage": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+        "retired_source_registry": "tests/retired_source_files.json",
         "blocked_current_abi": sum(row.get("migration_status") == "BLOCKED_CURRENT_ABI" for row in current),
         "history_manifest": "tests/l2/history/call_data_revision_2026-11-30/manifest.json",
         "new_data_frame_cohort": "tests/l2/current/data_frames/expectations.pending.json",

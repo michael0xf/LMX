@@ -23,6 +23,11 @@ def table(header, rows):
 
 def expected_files(docs_only=False):
     catalogue = json.loads((HERE / "cases.json").read_text(encoding="utf-8"))
+    pending = ROOT / "tests/parser/current/data_frames/pending.json"
+    previous_sources = {}
+    if not docs_only and pending.is_file():
+        previous_sources = {row['id']: row for row in
+                            json.loads(pending.read_text(encoding='utf-8'))['sources']}
     outputs, places, rows, sources = {}, [], [], []
     readme = (HERE / "README.md").read_text(encoding="utf-8").split(BEGIN)[0].rstrip()
     readme += "\n\n" + BEGIN + "\n\n## Полные канонические исходники\n"
@@ -66,6 +71,10 @@ def expected_files(docs_only=False):
             "observations": case["observations"], "structural_checks": case["structural_checks"],
             "parser_execution": "NOT_RUN", "build_execution": "NOT_RUN", "runtime_execution": "NOT_RUN",
         })
+        previous = previous_sources.get(case['id'])
+        if previous:
+            sources[-1]['previous_source_sha256'] = previous.get(
+                'previous_source_sha256', previous['source_sha256'])
     readme += "\n" + END + "\n"
     outputs[HERE / "README.md"] = readme
     outputs[HERE / "doc_examples/places.tsv"] = table(["id", "doc", "kind", "block", "line"], places)
@@ -82,32 +91,28 @@ def expected_files(docs_only=False):
 """
     common = {
         "schema": "lmx-data-frame-pending-v1", "revision": catalogue["revision"],
+        "source_profile": "repair-2026-12-14",
         "source_count": len(sources), "observation_count": observations,
         "parser_execution": "NOT_RUN", "build_execution": "NOT_RUN", "runtime_execution": "NOT_RUN",
         "execution_rule": catalogue["execution_rule"], "rules": catalogue["rules"],
         "canonical_catalogue": (HERE / "cases.json").relative_to(ROOT).as_posix(),
         "sources": sources,
     }
-    pending = ROOT / "tests/parser/current/data_frames/pending.json"
     parser_sources = [dict(row) for row in sources]
-    if not docs_only and pending.is_file():
-        # The parser review describes particular source bytes. Moving a Markdown
-        # block leaves it valid. Editing the example requires a fresh review.
-        previous = json.loads(pending.read_text(encoding="utf-8"))
-        reviews = {(s["id"], s["source_sha256"]): s["h27"]
-                   for s in previous["sources"] if "h27" in s}
-        for row in parser_sources:
-            key = (row["id"], row["source_sha256"])
-            if key in reviews:
-                row["h27"] = reviews[key]
+    for row in parser_sources:
+        previous = previous_sources.get(row['id'], {})
+        review = previous.get('historical_h27', previous.get('h27'))
+        if review:
+            # Source identity does not make a previous grammar edition current.
+            row['historical_h27'] = review
     outputs[pending] = encoded({
         **common, "kind": "pending_production_parser_inputs", "registered_in_current_expectations": False,
         "sources": parser_sources,
         "required_checks": [
             "Parse the exact sources with production P0 and record actual trees or ordinary diagnostics.",
-            "Preserve source graph DATA/CODE structure; no fn lowering or implicit CODE-local capture.",
+            "Preserve own call formals and free lexical access to the active DATA or CODE owner; a CODE address alone does not retain a completed frame.",
             "Negative runtime observations are not invented P0 errors.",
-            "Observe the primitive arena records separately from ordinary written modifier Structures.",
+            "Observe named primitive records and true-only modifier address membership; do not invent shadow name or occurrence tables.",
         ],
     })
     outputs[ROOT / "tests/l2/current/data_frames/expectations.pending.json"] = encoded({

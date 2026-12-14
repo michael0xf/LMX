@@ -1,0 +1,12 @@
+Context:
+    context: x :int
+    Writer:
+        increment:
+            x += 1
+
+Example:
+    return: int
+    run:
+        context: x :int 10
+        Context\Writer\increment()
+        return: x

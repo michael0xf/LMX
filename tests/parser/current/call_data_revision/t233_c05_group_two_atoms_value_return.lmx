@@ -1,6 +1,5 @@
 Owner:
     return: int
     run:
-        @(A B):
-            x 1
+        x :@(A B) 1
         return: 1

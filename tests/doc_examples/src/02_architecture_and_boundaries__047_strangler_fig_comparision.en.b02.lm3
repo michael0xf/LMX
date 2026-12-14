@@ -1,0 +1,21 @@
+Backends:
+    route :int
+    return: int
+    legacy:
+        return: 100 + route
+    modern:
+        return: 200 + route
+
+Router:
+    migrated :int 0
+    route :int
+    return: int
+    handle:
+        if: route = 1 && \migrated != 0
+            return: Backends\modern(route)
+        return: Backends\legacy(route)
+    demo:
+        \migrated := 0
+        before :int handle(route := 1)
+        \migrated := 1
+        return: before + handle(route := 1) + handle(route := 2)

@@ -4,72 +4,72 @@
 # or object-ID registry. All integration providers are declared in ports.lmx.
 
 LmxServerApply:
-    @LmxServerRuntimePort: runtime
-    @LmxServerStage: stage
+    runtime :@LmxServerRuntimePort
+    stage :@LmxServerStage
     return: @LmxServerReceipt
     apply:
         throws: copy(@LmxServerPortThrows)
-        if: stage\int\ready = 0
-            return: stage\@\payload
-        if: stage\int\ready = 1
-            return: runtime\@LmxServerExecuteAPI\execute(prepared := stage\@\payload)
+        if: stage\ready = 0
+            return: stage\payload
+        if: stage\ready = 1
+            return: runtime\execute(prepared := stage\payload)
         throw: LmxServerPortFailure(stage)
 
 LmxServerDispatch:
-    @LmxServerRuntimePort: runtime
-    @: scope
-    int: sourceKind
-    @: source
+    runtime :@LmxServerRuntimePort
+    scope :@
+    sourceKind :int
+    source :@
     return: @LmxServerReceipt
     execute:
         throws: copy(@LmxServerPortThrows)
         if: sourceKind = 0
-            @LmxServerStage: stage := runtime\@LmxServerPrepareTextAPI\prepareText(source := \source, scope := scope)
+            stage :@LmxServerStage runtime\prepareText(source := source@, scope := scope)
             return: LmxServerApply\apply(runtime := runtime, stage := stage)
         if: sourceKind = 1
-            @LmxServerStage: stage := runtime\@LmxServerPrepareGraphAPI\prepareGraph(graph := source, scope := scope)
+            stage :@LmxServerStage runtime\prepareGraph(graph := source, scope := scope)
             return: LmxServerApply\apply(runtime := runtime, stage := stage)
-        @: diagnostic := (merge(@LmxServerSourceDiagnostic, ()))
-        diagnostic\int\sourceKind := sourceKind
-        diagnostic\@\source := source
+        diagnostic :@ (merge(@LmxServerSourceDiagnostic, ()))
+        diagnostic\sourceKind := sourceKind
+        diagnostic\source := source
         throw: LmxServerPortFailure(diagnostic)
 
 # The mutable slot contains the selected CODE itself, not its DATA owner.
-# These entries execute on this Service's owner lane. Read node\[0]@LmxServerHandlerAPI\handler here,
+# These entries execute on this Service's owner lane. Read \handler here,
 # after delivery; a sender must post submitText/submitGraph, not the slot.
 # The physical fields are ordinary graph state. They are not security secrets.
 LmxServerService:
-    @LmxServerRuntimePort: runtime := 0
-    @: scope := 0
-    @LmxServerHandlerAPI: handler := @LmxServerDispatch\execute
-    []char: source
-    @: graph
-    @LmxServerHandlerAPI: replacement
+    runtime :@LmxServerRuntimePort 0
+    scope :@ 0
+    handler :@LmxServerHandlerAPI @(LmxServerDispatch\execute)
+    source :[]char
+    graph :@
+    replacement :@LmxServerHandlerAPI
     return: @LmxServerReceipt
     submitText:
         throws: copy(@LmxServerPortThrows)
-        @LmxServerHandlerAPI: selected := node\[0]@LmxServerHandlerAPI\handler
-        return: selected(runtime := node\@LmxServerRuntimePort\runtime, scope := node\[0]@\scope, sourceKind := 0, source := source)
+        selected :@LmxServerHandlerAPI \handler
+        return: selected(runtime := \runtime, scope := \scope, sourceKind := 0, source := source)
     submitGraph:
         throws: copy(@LmxServerPortThrows)
-        @LmxServerHandlerAPI: selected := node\[0]@LmxServerHandlerAPI\handler
-        return: selected(runtime := node\@LmxServerRuntimePort\runtime, scope := node\[0]@\scope, sourceKind := 1, source := graph)
+        selected :@LmxServerHandlerAPI \handler
+        return: selected(runtime := \runtime, scope := \scope, sourceKind := 1, source := graph)
     replaceHandler:
         throws: copy(@LmxServerPortThrows)
-        @LmxServerHandlerAPI: admitted := node\@LmxServerRuntimePort\runtime\@LmxServerAdmitHandlerAPI\admitHandler(candidate := replacement, scope := node\[0]@\scope)
-        node\[0]@LmxServerHandlerAPI\handler := admitted
-        return: LmxServerReceiptMake\make(ok := 1, payload := node\[0]@LmxServerHandlerAPI\handler)
+        admitted :@LmxServerHandlerAPI \runtime\admitHandler(candidate := replacement, scope := \scope)
+        \handler := admitted
+        return: LmxServerReceiptMake\make(ok := 1, payload := \handler)
 
 LmxServerCreate:
-    @LmxServerRuntimePort: runtime
-    @: scope
+    runtime :@LmxServerRuntimePort
+    scope :@
     return: @LmxServerService
     create:
         throws: copy(@LmxServerPortThrows)
-        @: service := (merge(@LmxServerService, ()))
-        service\@LmxServerRuntimePort\runtime := runtime
-        service\[0]@\scope := scope
-        service\[0]@LmxServerHandlerAPI\handler := runtime\@LmxServerAdmitHandlerAPI\admitHandler(candidate := @LmxServerDispatch\execute, scope := scope)
+        service :@ (merge(@LmxServerService, ()))
+        service\runtime := runtime
+        service\scope := scope
+        service\handler := runtime\admitHandler(candidate := @(LmxServerDispatch\execute), scope := scope)
         return: service
 
 # Ordinary application facades from normative section 36.
@@ -77,34 +77,34 @@ LmxServerCreate:
 # copyTo means ordinary copy plus explicit placement, not a transaction.
 # step acts on the supplied execution, not on an implicit global debugger.
 LmxServerInspect:
-    @LmxServerRuntimePort: runtime
+    runtime :@LmxServerRuntimePort
     @: scope target projection
     return: @LmxServerReceipt
     inspect:
-        throws: copy(@runtime\@LmxServerInspectAPI\inspect\throws)
-        return: runtime\@LmxServerInspectAPI\inspect(scope := scope, target := target, projection := projection)
+        throws: copy(@(runtime\inspect\throws))
+        return: runtime\inspect(scope := scope, target := target, projection := projection)
 
 LmxServerInsert:
-    @LmxServerRuntimePort: runtime
+    runtime :@LmxServerRuntimePort
     @: scope target source
     return: @LmxServerReceipt
     insert:
-        throws: copy(@runtime\@LmxServerInsertAPI\insert\throws)
-        return: runtime\@LmxServerInsertAPI\insert(scope := scope, target := target, source := source)
+        throws: copy(@(runtime\insert\throws))
+        return: runtime\insert(scope := scope, target := target, source := source)
 
 LmxServerCopyTo:
-    @LmxServerRuntimePort: runtime
+    runtime :@LmxServerRuntimePort
     @: scope target source
     return: @LmxServerReceipt
     copyTo:
-        throws: copy(@runtime\@LmxServerCopyToAPI\copyTo\throws)
-        return: runtime\@LmxServerCopyToAPI\copyTo(scope := scope, target := target, source := source)
+        throws: copy(@(runtime\copyTo\throws))
+        return: runtime\copyTo(scope := scope, target := target, source := source)
 
 LmxServerStep:
-    @LmxServerRuntimePort: runtime
+    runtime :@LmxServerRuntimePort
     @: scope execution
-    []char: action
+    action :[]char
     return: @LmxServerReceipt
     step:
-        throws: copy(@runtime\@LmxServerStepAPI\step\throws)
-        return: runtime\@LmxServerStepAPI\step(scope := scope, execution := execution, action := action)
+        throws: copy(@(runtime\step\throws))
+        return: runtime\step(scope := scope, execution := execution, action := action)

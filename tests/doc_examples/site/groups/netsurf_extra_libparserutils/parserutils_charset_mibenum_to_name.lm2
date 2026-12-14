@@ -1,2 +1,2 @@
-const: @char: address := text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
-int: hasAddress := address != 0
+const: address :@char text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+hasAddress :int (address != 0)

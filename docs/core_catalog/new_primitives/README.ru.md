@@ -155,7 +155,7 @@ NaN/infinity, signed zero, NaN payload и decimal quantum не считаютс�
 между всеми backend по умолчанию. LibBF имеет свои специальные значения,
 но не обещает сохранить произвольный IEEE NaN payload. Такой format-sensitive
 обмен использует fixed-format слова или явно отказывается. Собственный
-[sys\toLmx](../../spec/LMX_semantics.en.md#source-codec) должен вызывать числовой
+[sys.toLmx](../../spec/LMX_semantics.en.md#source-codec) должен вызывать числовой
 codec и штатное восстановление names/links; этот пример не заменяет весь codec
 ядра и не делает JSON частью языка.
 

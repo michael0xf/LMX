@@ -1,0 +1,101 @@
+diff --git a/lmx-dev/bootstrap/check_kernel_draft.py b/lmx-dev/bootstrap/check_kernel_draft.py
+index a879ad686..c16b55e7c 100644
+--- a/lmx-dev/bootstrap/check_kernel_draft.py
++++ b/lmx-dev/bootstrap/check_kernel_draft.py
+@@ -70,6 +70,7 @@ CASES = {
+     "ownership": "OwnershipCheck\\run",
+     "child": "ChildCheck\\run",
+     "callback": "CallbackCheck\\check\\run",
++    "literal": "LiteralCheck\\check\\run",
+     "running_message": "RunningMessageCheck\\run",
+     "thread_leave": "ThreadLeaveCheck\\run",
+     "collect_current": "CollectCurrentCheck\\run",
+diff --git a/lmx-dev/kernel-draft/kernel/builder.lm2 b/lmx-dev/kernel-draft/kernel/builder.lm2
+index a9898cb3b..863bf645e 100644
+--- a/lmx-dev/kernel-draft/kernel/builder.lm2
++++ b/lmx-dev/kernel-draft/kernel/builder.lm2
+@@ -290,6 +290,12 @@ Builder:
+                 written := 2U
+                 written_name := Names\arena_slot\lookup(arena @slots[2])
+             ---
++            # the written initializer of a declared floating TYPE is read at that TYPE's precision from its spelling (semantics 2.5);
++            # where the spelling is no such literal, the tree of the literal keeps its own TYPE below
++            if: written_name != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
++                @byte: exact Literal\arena_declared\record(arena, type, written_name, negate)
++                if: exact != 0
++                    return: exact
+             @byte: literal Builder\arena_value_name_negate\literal_value(arena, (cast: (@byte) slots[written]), written_name, @negate)
+             if: literal = 0
+                 return: 0
+diff --git a/lmx-dev/kernel-draft/kernel/literal.lm2 b/lmx-dev/kernel-draft/kernel/literal.lm2
+index b35bb1234..19dfad00c 100644
+--- a/lmx-dev/kernel-draft/kernel/literal.lm2
++++ b/lmx-dev/kernel-draft/kernel/literal.lm2
+@@ -227,6 +227,54 @@ Literal:
+             if: text[count - 1U] = '\''
+                 return: Literal\arena_literal_text_count\character(arena literal text count)
+             return: Literal\arena_literal_text_count\wide(arena literal text count)
++        # a written decimal or hexadecimal floating spelling with no suffix is of TYPE double. As the written initializer of a declared
++        # floating TYPE it is read at that TYPE's precision (strtof, strtod or strtold), with its sign, so the decimal rounds once to
++        # the place (semantics 2.5). The record of that TYPE is made here; 0 where the spelling is no such literal, or without memory
++    ---
++    arena_declared:
++        @KernelArena: arena
++        @lmx: type
++        @lmx: name
++        int: negate
++        return: @byte
++        record:
++            const: @char: text (cast: (@char) name\storage)
++            size_t: count length(name)
++            if: count = 0U || Scan\text_end_index_start_to_int\number_at(text count 0U) = 0
++                return: 0
++            if: text[count - 1U] = 'f' || text[count - 1U] = 'F' || text[count - 1U] = 'l' || text[count - 1U] = 'L'
++                return: 0
++            if: Literal\text_count\floating_form(text count) = 0
++                return: 0
++            size_t: width Types\item\bytes(type)
++            size_t: offset 0U
++            @char: copy (cast: (@char) Memory\bytes\allocate(count + 2U))
++            if: copy = 0
++                return: 0
++            if: negate != 0
++                copy[0] := '-'
++                offset := 1U
++            Memory\destination_source_count\copy((copy + offset) text count)
++            copy[offset + count] := 0
++            @char: end 0
++            float: single 0
++            double: twice 0
++            ldouble: longest 0
++            @: source @longest
++            if: width = sizeof(float)
++                single := (cast: (float) Memory\text_end_to_float\parse(copy @end))
++                source := @single
++            else:
++                if: width = sizeof(double)
++                    twice := (cast: (double) Memory\text_end_to_double\parse(copy @end))
++                    source := @twice
++                else:
++                    longest := Memory\text_end_to_ldouble\parse(copy @end)
++            int: whole end = copy + offset + count
++            Memory\address\free(copy)
++            if: whole = 0
++                return: 0
++            return: Records\arena_description_source\write(arena type source)
+     ---
+     arena_literal_text_count:
+         @KernelArena: arena
+diff --git a/lmx-dev/kernel-draft/tests/acceptance.lm2 b/lmx-dev/kernel-draft/tests/acceptance.lm2
+index 80c7c146f..3515851cb 100644
+--- a/lmx-dev/kernel-draft/tests/acceptance.lm2
++++ b/lmx-dev/kernel-draft/tests/acceptance.lm2
+@@ -63,6 +63,8 @@ DraftAcceptance:
+             return: ChildCheck\run()
+         if: Memory\left_right\compare(selected "callback") = 0
+             return: CallbackCheck\check\run()
++        if: Memory\left_right\compare(selected "literal") = 0
++            return: LiteralCheck\check\run()
+         if: Memory\left_right\compare(selected "running_message") = 0
+             return: RunningMessageCheck\run()
+         if: Memory\left_right\compare(selected "thread_leave") = 0

@@ -1,0 +1,17 @@
+source:
+    reads :int 0
+    return: int
+    next:
+        \reads += 1
+        return: \reads
+
+sink:
+    int: x scratch := 100
+    return: int
+    inspect:
+        return: x * 100 + scratch
+
+demand:
+    return: int
+    demo:
+        return: sink\inspect(10 * scratch := source\next() + 3)

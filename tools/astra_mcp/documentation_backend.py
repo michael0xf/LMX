@@ -18,7 +18,9 @@ FENCE = re.compile(r"^[ \t]{0,3}(\x60{3,}|~{3,})[ \t]*(lmx|lm2|lm3)(?:[ \t].*)?$
 
 def read_rule(root, arguments):
     from tools.lmx_dev.spec import SpecIndex
-    catalogue = Path(__file__).with_name("catalogue.json")
+    catalogue = Path(root) / "tools/lmx_dev/catalogue.json"
+    if not catalogue.is_file():
+        catalogue = Path(__file__).with_name("catalogue.json")
     index = SpecIndex(Path(root), catalogue)
     return index.search(arguments["topic"], arguments.get("max_chars", 2600),
                         arguments.get("include_history", False))

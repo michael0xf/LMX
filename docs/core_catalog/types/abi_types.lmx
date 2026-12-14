@@ -94,7 +94,7 @@ BridgeAbiIntegerMake:
         if: BridgeAbiIntegerText\valid(text) = 0
             throw: BridgeAbiError(1 "Expected canonical decimal integer")
         value :@ (merge(@(BridgeAbi\Integer), ()))
-        sys\resize(value\decimal, length(text))
+        sys.resize(value\decimal, length(text))
         value\decimal := text
         return: value
 

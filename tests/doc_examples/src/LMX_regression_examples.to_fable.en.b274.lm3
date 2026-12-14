@@ -1,0 +1,21 @@
+Own:
+    context: y :int
+    step:
+        y += 3
+
+Free:
+    context: y :int
+    Action:
+        step:
+            y += 3
+
+Checks:
+    return: int
+    own_copy:
+        y :int 0
+        Own\step()
+        return: y
+    caller_place:
+        context: y :int 0
+        Free\Action\step()
+        return: y

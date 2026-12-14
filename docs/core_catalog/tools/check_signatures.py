@@ -19,6 +19,7 @@ import build_c_catalog as catalog
 import build_adapter_drafts as adapters
 import signature_callbacks as callbacks
 import build_signatures as generator
+from lmx_declarations import inspection_line
 
 
 ENTRY_COLUMNS = ("symbol", "classification", "facade", "native", "callback",
@@ -69,6 +70,7 @@ def read_source(path, ci):
                 "shared": "C99SignatureShared_" + ci, "data": "C99SignatureData_" + ci,
                 "signatures": "C99Signatures_" + ci}
     for line in path.read_text(encoding="utf-8").splitlines():
+        line = inspection_line(line)
         head = re.fullmatch(r"([A-Za-z_]\w*):", line)
         if head:
             root, section = head[1], ""
@@ -100,7 +102,7 @@ def read_source(path, ci):
                 shape["return"] = returned[1]
             elif formal:
                 shape["parameters"].extend((name, formal[1]) for name in formal[2].split())
-        row = re.fullmatch(r"( *)@: ([A-Za-z_]\w*) (.+)", line)
+        row = re.fullmatch(r"( *)@: ([A-Za-z_]\w*) (?:\:= )?(.+)", line)
         if not row:
             continue
         indent, key, encoded = len(row[1]), row[2], row[3]
@@ -242,13 +244,11 @@ def run(root, project):
         if wrapper.is_file():
             builder_text = read(wrapper)
             builder_definitions, builder_signatures = simple_definitions(builder_text)
-            # Use declaration order from the retained source, independent of the
-            # generator's sort. Repeated @ heads need zero-based indices.
+            # Published evidence rows are direct named fields.
             evidence_rows = data["evidence"]
             paths = set()
-            for position, key in enumerate(evidence_rows):
-                head = f"[{position}]@" if len(evidence_rows) > 1 else "@"
-                paths.add("\\".join(("C99SignatureEvidence_" + ci, head, key)))
+            for key in evidence_rows:
+                paths.add("\\".join(("C99SignatureEvidence_" + ci, key)))
             targets = re.findall(r"sourceContract := ([^,]+),", builder_text)
             check(len(targets) == builder_text.count("sourceId := "),
                   ci + ": missing callback evidence argument")
@@ -369,22 +369,20 @@ def run(root, project):
     # examples. This inventory does not attempt full lexical/runtime lookup.
     profiles = read(root / "matrix/backend_profiles.lmx")
     declared_profiles = set()
-    for name, ci, number, eid in re.findall(
-            r"^    (\w+):\n(?:        #[^\n]*\n)*        @MatrixNativeCallAPI: call\n"
-            r"        @:\n"
-            r"            catalog := @C99Catalog_(\w+)\n"
-            r"            entry := @C99Catalog_\2\\Entries\\\[(\d+)\]@\\(capi_\w+)$",
+    for name, ci, eid in re.findall(
+            r"^    (\w+):\n(?:        #[^\n]*\n)*        call :@MatrixNativeCallAPI\n"
+            r"        catalog :@ @C99Catalog_(\w+)\n"
+            r"        entry :@ C99Catalog_\2\\Entries\\(capi_\w+)$",
             profiles, re.M):
         source = read(root / "bindings/source/catalog" / (ci + ".lmx"))
-        entries = re.findall(r"^        @: (capi_\w+) ", source.split("    Entries:\n", 1)[-1], re.M)
-        check(int(number) < len(entries) and entries[int(number)] == eid,
-              name + ": profile points outside its catalogue entry")
+        entries = re.findall(r"^        (capi_\w+) :@ ", source.split("    Entries:\n", 1)[-1], re.M)
+        check(eid in entries, name + ": profile points outside its catalogue entry")
         declared_profiles.add(name)
         counts["matrix_entry_paths"] += 1
-    check(counts["matrix_entry_paths"] == profiles.count("@MatrixNativeCallAPI: call") > 0,
+    check(counts["matrix_entry_paths"] == profiles.count("call :@MatrixNativeCallAPI") > 0,
           "Matrix profile is missing a catalogue path")
     methods = read(root / "matrix/calls.lm2")
-    for name in re.findall(r"MatrixBackendProfiles\\(\w+)\\@MatrixNativeCallAPI\\call\(", methods):
+    for name in re.findall(r"MatrixBackendProfiles\\(\w+)\\call\(", methods):
         check(name in declared_profiles, name + ": reference to missing matrix profile")
         counts["matrix_call_paths"] += 1
     check(counts["matrix_call_paths"] == methods.count("return: MatrixBackendProfiles\\") > 0,

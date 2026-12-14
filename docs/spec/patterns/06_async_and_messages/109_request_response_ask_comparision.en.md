@@ -10,12 +10,12 @@ Each request has a unique `token`. A reply with token 1 is late, while the reply
 
 ## LMX
 
-**Status:** OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.
+**Status:** Published state fields have direct paths. Runtime validation of the revised example remains NOT_RUN.
 
 The timer sends `expire(token)` as a separate message. A service reply reaches `received`. Both handlers check the token against the active request. In `finished`, status 0 means success and 1 means timeout. The value field is meaningful only on success.
 
 ```lmx
-# OCC occurrence selection requires new P0 support; not yet validated.
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
 # Handle one pending business request. Ordinary post owns transport correlation.
 AskReply:
     token :i64 0
@@ -27,37 +27,36 @@ AskClientMessage:
     response :@AskReply
     @: service timer selfAddress events
     active :int 0
-    i64:
-        next := 0
-        current := 0
+    next :i64 0
+    current :i64 0
     start:
-        if: \(1)int\active = 1
+        if: \active = 1
             events\rejected(1)
             return
-        if: \(1)i64\next = 9223372036854775807
+        if: \next = 9223372036854775807
             events\rejected(2)
             return
-        \(1)i64\next += 1
-        \(1)i64\current := \(1)i64\next
-        \(1)int\active := 1
-        timer\schedule(\(1)i64\current selfAddress)
+        \next += 1
+        \current := \next
+        \active := 1
+        timer\schedule(\current selfAddress)
         post:
             ask:
-                service\compute(token := \(1)i64\current, value := value)
+                service\compute(token := \current, value := value)
             answer:
                 selfAddress\received
     received:
-        if: \(1)int\active = 0 || response\token != \(1)i64\current
+        if: \active = 0 || response\token != \current
             return
-        \(1)int\active := 0
+        \active := 0
         events\finished(response\token 0 response\value)
     expire:
-        if: \(1)int\active = 0 || token != \(1)i64\current
+        if: \active = 0 || token != \current
             return
-        \(1)int\active := 0
+        \active := 0
         events\finished(token 1 0)
     query:
-        events\status(\(1)int\active \(1)i64\current)
+        events\status(\active \current)
 
 AskServiceMessage:
     token :i64

@@ -1,2 +1,2 @@
-@@net\curl\CURL: address := net\curl\curl_multi_get_handles(m)
-int: hasAddress := address != 0
+address :@@net\curl\CURL net\curl\curl_multi_get_handles(m)
+hasAddress :int (address != 0)

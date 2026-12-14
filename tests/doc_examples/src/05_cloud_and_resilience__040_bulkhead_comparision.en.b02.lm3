@@ -1,0 +1,11 @@
+BulkheadMessage:
+    used :int 0
+    return: int
+    acquire:
+        if: \used = 1
+            return: 0
+        \used := 1
+        return: 1
+    release:
+        \used := 0
+        return: 1

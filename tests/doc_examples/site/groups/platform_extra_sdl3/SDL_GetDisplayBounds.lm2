@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := ui\window\sdl\GetDisplayBounds(displayID rect)
+matches :int 0
+flag :native_bool ui\window\sdl\GetDisplayBounds(displayID rect)
 if: flag
     matches += 1

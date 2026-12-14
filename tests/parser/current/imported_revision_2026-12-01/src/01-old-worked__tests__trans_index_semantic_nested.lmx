@@ -1,13 +1,13 @@
 L2:
     pick:
-        int: value
+        value :int
         return: int
         run:
             return: value
     ---
     offset:
-        int: value
-        int: delta
+        value :int
+        delta :int
         return: int
         run:
             return: value + delta
@@ -16,10 +16,10 @@ L2:
         main:
             return: int
             run:
-                [5]int: values [0 10 20 30 40]
-                [3]int: indices [0 1 2]
-                int: base 1
-                int: result 0
+                values :[5]int [0 10 20 30 40]
+                indices :[3]int [0 1 2]
+                base :int 1
+                result :int 0
                 result := values[indices[offset\run(base, 1)] + pick\run(1)]
                 if: result != 30
                     return: 1

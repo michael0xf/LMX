@@ -1,2 +1,2 @@
-uint: measured := image\lodepng\lodepng_chunk_length(chunk)
-int: atLeast16 := measured >= 16
+measured :uint image\lodepng\lodepng_chunk_length(chunk)
+atLeast16 :int (measured >= 16)

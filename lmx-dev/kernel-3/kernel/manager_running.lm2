@@ -1,0 +1,93 @@
+RunningManager:
+    API:
+        init :@Manager\Init @(RunningManager\item_to_int\init)
+        add :@Manager\Pair @(RunningManager\item_schedule\add)
+        remove :@Manager\Pair @(RunningManager\item_schedule\remove)
+        take :@Manager\Take @(RunningManager\item_to_ref_lmx\take)
+        count :@Manager\Count @(RunningManager\item_to_size_t\count)
+        step :@Manager\Step @(RunningManager\item_now\step)
+        round :@Manager\Round @(RunningManager\item_ticks_now\run)
+    item_to_int:
+        item :@KernelLmx
+        return: int
+        init:
+            fields :@ManagerFields Manager\item_to_ref_ManagerFields\fields(item)
+            if: fields = 0
+                return: Manager\status\invalid
+            (fields\api)@ := @API
+            return: Manager\item_to_int\init(item)
+        close:
+            fields :@ManagerFields Manager\item_to_ref_ManagerFields\fields(item)
+            if: fields = 0
+                return: Manager\status\invalid
+            owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
+            index :size_t 0U
+            while: owner != 0 && index < Thread\item_to_size_t\count(owner)
+                child :@KernelLmx Thread\item_index\at(owner index)
+                if: child = 0
+                    return: Manager\status\invalid
+                if: RunningLane\schedule\join(Thread\item_to_ref_lmx\schedule(child)) != Manager\status\ok
+                    return: Manager\status\invalid
+                index += 1U
+            (fields\cursor)@ := 0U
+            return: Manager\status\ok
+        ---
+    item_schedule:
+        @KernelLmx: item schedule
+        return: int
+        add:
+            return: Manager\item_schedule\add(item schedule)
+        remove:
+            return: Manager\item_schedule\remove(item schedule)
+        ---
+    item_to_ref_lmx:
+        item :@KernelLmx
+        return: @KernelLmx
+        take:
+            return: Manager\item_to_ref_lmx\take(item)
+        ---
+    item_to_size_t:
+        item :@KernelLmx
+        return: size_t
+        count:
+            return: Manager\item_to_size_t\count(item)
+        ---
+    item_now:
+        item :@KernelLmx
+        now :ulong
+        return: int
+        step:
+            fields :@ManagerFields Manager\item_to_ref_ManagerFields\fields(item)
+            if: fields = 0
+                return: Manager\status\invalid
+            owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
+            index :size_t 0U
+            while: owner != 0 && index < Thread\item_to_size_t\count(owner)
+                @KernelLmx:
+                    child := Thread\item_index\at(owner index)
+                    schedule := Thread\item_to_ref_lmx\schedule(child)
+                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0
+                    return: Manager\status\invalid
+                if: RunningLane\arena_schedule\start((cast: (@KernelArena) (slot\arena)@) schedule) != Manager\status\ok
+                    return: Manager\status\invalid
+                if: RunningLane\schedule\reap(schedule) != Manager\status\ok
+                    return: Manager\status\invalid
+                index += 1U
+            return: Manager\status\ok
+        ---
+    item_ticks_now:
+        item :@KernelLmx
+        ticks :uint
+        now :ulong
+        return: int
+        run:
+            if: item = 0 || ticks = 0U
+                return: Manager\status\invalid
+            index :uint 0U
+            while: index < ticks
+                outcome :int item_now\step(item now)
+                if: outcome != Manager\status\ok
+                    return: outcome
+                index += 1U
+            return: Manager\status\ok

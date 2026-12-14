@@ -1,0 +1,22 @@
+Model:
+    count :int 5
+
+Screen:
+    shown :int 0
+    value :int
+    show:
+        \shown := value
+
+Presenter:
+    @: model := @Model, view := @Screen
+    delta :int
+    click:
+        model\count += delta
+        view\show(value := model\count)
+
+Demo:
+    return: int
+    run:
+        Model\count := 5
+        Presenter\click(delta := 2)
+        return: Model\count * 10 + Screen\shown

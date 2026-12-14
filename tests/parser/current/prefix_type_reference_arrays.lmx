@@ -2,8 +2,8 @@ u([]@)
 s([5]@)
 n([](2)@(3))
 r([][]@@@)
-[]@: voidarray
-[5]@: voidarray
+voidarray :[]@
+voidarray :[5]@
 [](2)@(3): arr
-[][]@@@: alias
+alias :[][]@@@
 p(@(name))

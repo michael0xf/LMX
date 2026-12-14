@@ -1,6 +1,6 @@
 DetectWebm:
-    const: @uchar: header
+    const: header :@uchar
     return: int
     run:
-        size_t: length := 4
+        length :size_t 4
         return: video\nestegg\nestegg_sniff_webm(header length)

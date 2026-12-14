@@ -1,2 +1,0 @@
-@: replacement (copy(@Source))
-destinationPointer := replacement

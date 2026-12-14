@@ -113,7 +113,7 @@ C99Help_media_jo_gif:
             observeTrailer :@C99Help_media_jo_gif\Contracts\ObserveTrailer
             return: int
             check:
-                throws: copy(@observeWidth\throws) copy(@observeHeaderBytes\throws) copy(@observeHeight\throws) copy(@observeTrailer\throws)
+                throws: copy(@(observeWidth\throws)) copy(@(observeHeaderBytes\throws)) copy(@(observeHeight\throws)) copy(@(observeTrailer\throws))
                 savedWidth :@C99Help_media_jo_gif\Contracts\ObserveWidth observeWidth
                 savedHeaderBytes :@C99Help_media_jo_gif\Contracts\ObserveHeaderBytes observeHeaderBytes
                 savedHeight :@C99Help_media_jo_gif\Contracts\ObserveHeight observeHeight

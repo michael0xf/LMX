@@ -1,0 +1,19 @@
+Example:
+    []int: quantities prices
+    return: @
+    run:
+        throws: copy(@(sys.resize\throws))
+        count :int length(quantities)
+        if: length(prices) < count
+            count := length(prices)
+        totals :[]int []
+        sys.resize(totals count)
+        int:
+            total := 0
+            i := 0
+        while: i < count
+            value :int (quantities[i] * prices[i])
+            totals[i] := value
+            total += value
+            i += 1
+        return: (totals; total; length(quantities) - count; length(prices) - count)

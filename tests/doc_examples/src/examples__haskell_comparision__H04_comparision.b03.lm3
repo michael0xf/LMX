@@ -1,0 +1,19 @@
+Addition:
+    int: x y
+    return: int
+    add:
+        return: x + y
+
+DefaultProbe:
+    return: int
+    run:
+        y :int 100
+        @:
+            fiveContext := (merge(@Addition, (y :int 5)))
+            add5 := fiveContext\add
+        int:
+            first := add5(1)
+            second := add5(1, y := 25)
+            third := add5(1, y := 0)
+            fourth := add5(1)
+        return: first * 1000000 + second * 10000 + third * 100 + fourth

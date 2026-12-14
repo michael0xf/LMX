@@ -1,6 +1,6 @@
 IsNonblocking:
-    @net\ssh\libssh2\LIBSSH2_SESSION: session
+    session :@net\ssh\libssh2\LIBSSH2_SESSION
     return: int
     run:
-        int: blocking := net\ssh\libssh2\session_get_blocking(session)
+        blocking :int net\ssh\libssh2\session_get_blocking(session)
         return: blocking = 0

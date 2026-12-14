@@ -1,2 +1,2 @@
-const: @char: address := document\pdf\pdfio\ttfGetVersion(font)
-int: hasAddress := address != 0
+const: address :@char document\pdf\pdfio\ttfGetVersion(font)
+hasAddress :int (address != 0)

@@ -1,0 +1,2945 @@
+include: "<stddef.h>"
+
+# Binding, the third stage of the translator (design/stage-3-translator/P3-BINDING.md): it reads the clean graph of a method, the
+# fields of its DATA and those of its CODE, and gives each word its kind and its target: a Structure the program declares, a
+# variable, a TYPE, a form of the language, a door. The graph is read as it is written (the author, 9 December: «транслятор
+# потребляет уже готовый граф и по общим правилам»): a Frame's head is found by its name, and the fields of its body are the
+# arguments of what the head names, read by one mechanism. What differs is the receiver: in the role of DATA a receiver is
+# executed, so that `int: x 5` declares x, while a Structure of the program stays data; a TYPE reads the NAME it declares as its
+# first argument, cast and sizeof a TYPE, a modifier the declarations it holds, an os receiver the branch the target takes, and
+# the rest of the language receives its arguments as a call of the program does (the table of the receivers, Binding\receivers). A
+# word is looked up in the graph itself, from the Structure it stands in upward, then in the other modules and the records of their
+# layout; the results are the translator's own, in a table of its walk, keyed by the slot of the node. A step of a path, the field
+# after a \ that stands between two values, is a member of what the step before it denotes (a Structure, or the record of the TYPE
+# of a variable, one pointer level at most); it is refused where it names no member (B2), goes through a value that has none (B3)
+# or repeats its name without an occurrence (B5); a word seen nowhere is refused (B1), a variable declared twice at one level (B4),
+# a head that cannot be called, among them a TYPE with no NAME (B6), a description that describes no DATA (B7), an os receiver whose
+# branches are not platforms (B8) and a word outside the first build (B9). A step written with an occurrence, S\[N]f, selects among the same-named
+# members of what the step before it denotes: the square carries the member in its closer and the number in its body; a constant beyond the members,
+# or no nonnegative integer, is refused (B2), and a number written as an expression is bound with the mark of the run-time selection (Binding
+# selections), which no consumer reads as a statically selected member. It executes nothing and keeps its own stack.
+Binding:
+    # what a word denotes, and where a variable stands: the words of the kinds and of the places of the results
+    denotes:
+        variable :int 1
+        structure :int 2
+        type :int 3
+        system :int 4
+        door :int 5
+        method :int 6
+        branch :int 7
+        operator :int 8
+    ---
+    stands:
+        input :int 1
+        group :int 2
+        module :int 3
+        local :int 4
+        field :int 5
+    ---
+    # what the TYPE of a variable is, for the steps through it and the calls of it
+    shapes:
+        unknown :int 0
+        record :int 1
+        number :int 2
+        nothing :int 3
+        link :int 4
+        model :int 5
+        signature :int 6
+    ---
+    # how the fields of a list are read, by the receiver they are the arguments of
+    classes:
+        plain :int 0
+        actuals :int 1
+        declaring :int 2
+        typed :int 3
+        modifier :int 4
+        args :int 5
+    ---
+    # what a Frame's head is, by its word
+    receivers:
+        structure :int 0
+        declaring :int 1
+        modifier :int 2
+        plain :int 3
+        platform :int 4
+        typed :int 5
+        system :int 6
+    ---
+    # how a node was bound
+    nouns:
+        name :int 1
+        declaration :int 2
+        call :int 3
+        alias :int 4
+        os :int 5
+        index :int 6
+        sliced :int 7
+    ---
+    # how a list was opened
+    openings:
+        group :int 1
+        frame :int 2
+        depth :int 3
+        head :int 4
+    ---
+    # how a step written with an occurrence, S\[N]f, was selected: by a constant number checked against the members, or by an
+    # expression, whose selection happens at run time (K50: no consumer reads it as a statically selected member)
+    selections:
+        static :int 1, expression :int 2
+    ---
+    # what a field of a list the walk read is, besides an Operand class: none of an expression, or the modifier of the operation after it
+    fields:
+        skipped :int 4
+        depth :int 5
+        qualifier :int 6
+    ---
+    int_to_char:
+        code :int
+        return: @char
+        # the word of a kind
+        kind:
+            if: code = Binding\denotes\variable
+                return: "variable"
+            if: code = Binding\denotes\structure
+                return: "structure"
+            if: code = Binding\denotes\type
+                return: "type"
+            if: code = Binding\denotes\system
+                return: "system"
+            if: code = Binding\denotes\method
+                return: "method"
+            if: code = Binding\denotes\branch
+                return: "branch"
+            if: code = Binding\denotes\operator
+                return: "operator"
+            return: "door"
+        # the word of a place
+        place:
+            if: code = Binding\stands\input
+                return: "input"
+            if: code = Binding\stands\group
+                return: "group"
+            if: code = Binding\stands\module
+                return: "module"
+            if: code = Binding\stands\field
+                return: "field"
+            return: "local"
+        # the word of a noun
+        noun:
+            if: code = Binding\nouns\declaration
+                return: "declaration"
+            if: code = Binding\nouns\call
+                return: "call"
+            if: code = Binding\nouns\alias
+                return: "alias"
+            if: code = Binding\nouns\os
+                return: "os"
+            if: code = Binding\nouns\index
+                return: "index"
+            if: code = Binding\nouns\sliced
+                return: "frame"
+            return: "name"
+    ---
+    arena_roots_target_to_ref_walk:
+        arena :@KernelArena
+        @KernelLmx: roots target
+        return: @BindingWalk
+        # the context of the readings of binding, which the walk of a method and the queries (formals, formal, result) read the graph
+        # in: the arena, the roots of the modules, the target, the word layout, room for the levels of a lookup, for the lists of the
+        # walk, for its results, the log of the fields it reads and the lists they are in, and the table of the receivers the language
+        # reads by their words. 0 where memory is short; it is freed with Binding\walk_to_int\release
+        make:
+            walk :@BindingWalk (cast: (@BindingWalk) Memory\count_size\allocate(1U sizeof(BindingWalk)))
+            if: walk = 0
+                return: 0
+            walk\arena := arena
+            walk\roots := roots
+            walk\operators := 0
+            walk\target := target
+            walk\layout := Names\arena_bytes_count\intern(arena "layout" 6U)
+            walk\capacity := 16U
+            walk\levels := (cast: (@BindingLevel) Memory\count_size\allocate(walk\capacity sizeof(BindingLevel)))
+            walk\room := 16U
+            walk\frames := (cast: (@BindingFrame) Memory\count_size\allocate(walk\room sizeof(BindingFrame)))
+            walk\contracts := (cast: (@BindingContract) Memory\count_size\allocate(32U sizeof(BindingContract)))
+            walk\field_room := 64U
+            walk\fields := (cast: (@BindingField) Memory\count_size\allocate(walk\field_room sizeof(BindingField)))
+            walk\list_room := 16U
+            walk\lists := (cast: (@BindingList) Memory\count_size\allocate(walk\list_room sizeof(BindingList)))
+            if: walk\layout = 0 || walk\levels = 0 || walk\frames = 0 || walk\contracts = 0 || walk\fields = 0 || walk\lists = 0
+                Binding\walk_to_int\release(walk)
+                return: 0
+            # the receivers that read their arguments as they come, the one that takes a branch of the target, the modifier of the first
+            # build, the four whose first argument is a TYPE (cast and sizeof, and the operators sys\alignof and sys\c\zero, which are
+            # read by the word they are called with), and the forms of the language that are called as a Structure is
+            if: Binding\walk_text_class_to_int\rows(walk "if else while until return end break continue" Binding\receivers\plain) != 0
+                Binding\walk_to_int\release(walk)
+                return: 0
+            if: Binding\walk_text_class_to_int\rows(walk "os" Binding\receivers\platform) != 0 || Binding\walk_text_class_to_int\rows(walk "const" Binding\receivers\modifier) != 0
+                Binding\walk_to_int\release(walk)
+                return: 0
+            if: Binding\walk_text_class_to_int\rows(walk "cast sizeof alignof zero" Binding\receivers\typed) != 0 || Binding\walk_text_class_to_int\rows(walk "length parent priority" Binding\receivers\system) != 0
+                Binding\walk_to_int\release(walk)
+                return: 0
+            # the receivers whose value the translator knows before the program runs: the contract marks them, and Extent reads the mark
+            if: Binding\walk_words_to_int\evaluated(walk "sizeof alignof priority") != 0
+                Binding\walk_to_int\release(walk)
+                return: 0
+            return: walk
+    ---
+    walk_words_to_int:
+        walk :@BindingWalk
+        words :@char
+        return: int
+        # marks the rows of the table of receivers for the words, separated by one space, as evaluated by the translator: sizeof and
+        # alignof are the size of a TYPE and its alignment, priority is the priority of a sign (sys\priority("+")), each a value known
+        # before the program runs; the rows must exist. 0, or 1 where a word has none or memory is short
+        evaluated:
+            arena :@KernelArena walk\arena
+            at :size_t 0U
+            while: words[at] != 0
+                end :size_t at
+                while: words[end] != 0 && words[end] != ' '
+                    end := end + 1U
+                name :@KernelLmx Names\arena_bytes_count\intern(arena words + at end - at)
+                if: name = 0
+                    return: 1
+                marked :int 0
+                i :size_t 0U
+                while: i < walk\contract_count
+                    row :@BindingContract (walk\contracts + i)
+                    if: row\name = name
+                        row\evaluated := 1
+                        marked := 1
+                    i := i + 1U
+                if: marked = 0
+                    return: 1
+                at := end
+                if: words[at] = ' '
+                    at := at + 1U
+            return: 0
+    ---
+    walk_text_class_to_int:
+        walk :@BindingWalk
+        words :@char
+        class :int
+        return: int
+        # the rows of the table of receivers for the words, separated by one space, each of the class: 0, or 1 where memory is short
+        rows:
+            arena :@KernelArena walk\arena
+            at :size_t 0U
+            while: words[at] != 0
+                end :size_t at
+                while: words[end] != 0 && words[end] != ' '
+                    end := end + 1U
+                name :@KernelLmx Names\arena_bytes_count\intern(arena words + at end - at)
+                if: name = 0
+                    return: 1
+                row :@BindingContract (walk\contracts + walk\contract_count)
+                row\name := name
+                row\class := class
+                walk\contract_count := walk\contract_count + 1U
+                at := end
+                if: words[at] = ' '
+                    at := at + 1U
+            return: 0
+    ---
+    walk_name_to_int:
+        walk :@BindingWalk
+        name :@KernelLmx
+        return: int
+        # what a Frame's head is, by its word: Binding\receivers, a Structure of the program where it is none of the language. The
+        # table of the receivers gives the words that read their arguments as they come, os, cast, sizeof and the modifier of the
+        # first build; any other modifier is one, and so is any TYPE written by its spelling or by a door that names a record
+        receiver:
+            arena :@KernelArena walk\arena
+            i :size_t 0U
+            while: i < walk\contract_count
+                row :@BindingContract (walk\contracts + i)
+                if: row\name = name
+                    return: row\class
+                i := i + 1U
+            if: Binding\arena_name_to_int\modifier(arena name) != 0
+                return: Binding\receivers\modifier
+            if: spelled() != 0
+                return: Binding\receivers\declaring
+            return: Binding\receivers\structure
+        # whether the contract of a word marks it as evaluated by the translator (sizeof, alignof, sys\priority): 1 where it does
+        evaluated:
+            i :size_t 0U
+            while: i < walk\contract_count
+                row :@BindingContract (walk\contracts + i)
+                if: row\name = name
+                    return: row\evaluated
+                i := i + 1U
+            return: 0
+        # a TYPE written by its spelling: a pointer series before a word, a prefix [...] before one, a base TYPE of the language, a
+        # door word whose tail is a record of a layout, or the word of a record that an L1 text declares
+        spelled:
+            arena :@KernelArena walk\arena
+            if: Printer\arena_name\composite(arena name) != 0
+                parts :@@ (cast: (@@) name\storage)
+                first :@KernelLmx Names\arena_slot\lookup(arena parts)
+                if: first = 0
+                    return: 0
+                if: Builder\word\ats(first) != 0U
+                    return: 1
+                return: Admission\arena_value_name\square(arena, (cast: (@byte) parts[0]), first)
+            ats :size_t Builder\word\ats(name)
+            # Any written pointer prefix is already a TYPE spelling. Do not
+            # allocate pointer TYPE records just to answer this predicate.
+            if: ats != 0U
+                return: 1
+            if: Builder\arena_word\base(arena name) != 0
+                return: 1
+            return: (cast: (int) (Binding\walk_name\door(walk name) != 0 || Binding\walk_name\declared(walk name) != 0))
+    ---
+    walk_group_code_refusal_work_to_int:
+        walk :@BindingWalk
+        @KernelLmx: group code
+        refusal :@BindingRefusal
+        work :@BindingWork
+        return: int
+        # binds the DATA of a method, the fields of group, then its CODE, the fields of code: 0 where every word is bound, 1 where one
+        # is refused, which refusal names, -1 where memory is short. The Structures the method calls, and those whose address it takes,
+        # are added to work where one is given. The results and the log of the lists stay from one call to the next: a unit that is
+        # bound from several entries is read from one walk, and what the entries bind is keyed by slots, which are not the same
+        bind:
+            walk\group := group
+            walk\code := code
+            walk\refusal := refusal
+            walk\work := work
+            outcome :int Binding\walk_list_to_int\visit(walk group 0)
+            if: outcome = 0
+                outcome := Binding\walk_list_to_int\visit(walk code 1)
+            return: outcome
+        # Only the internal generated-L1 pipeline may opt in. The ordinary source bind stays unchanged.
+        bind_l1:
+            if: walk = 0 || walk\l1_controls != 0
+                return: 1
+            walk\l1_controls := 1
+            outcome :int bind()
+            walk\l1_controls := 0
+            return: outcome
+    ---
+    walk_list_to_int:
+        walk :@BindingWalk
+        list :@KernelLmx
+        coded :int
+        return: int
+        # the fields of list and of the lists in them, depth first in the order of the graph, bound as the receivers they are the
+        # arguments of read them: 0 where all are bound, 1 where one is refused, -1 where memory is short. coded says that the list is
+        # the CODE of the method; the fields of its DATA are its members
+        visit:
+            arena :@KernelArena walk\arena
+            walk\coded := coded
+            walk\depth := 0U
+            first :@BindingFrame walk\frames
+            first\list := list
+            first\next := 0U
+            first\class := Binding\classes\plain
+            first\members := (cast: (int) (coded = 0))
+            first\opening := 0
+            first\typing := 0
+            first\yields := 1
+            first\squared := 0
+            first\opener := 0
+            first\placed := 0
+            Binding\walk_frame_to_int\clear(first)
+            first\count := 0U
+            if: Binding\walk_row_to_int\reserved(walk first) != 0
+                return: -1
+            first\rowed := 1
+            while: 1
+                top :@BindingFrame (walk\frames + walk\depth)
+                # the rows of a list are made when it is first read
+                if: top\rowed = 0
+                    top\rowed := 1
+                    if: Binding\walk_row_to_int\reserved(walk top) != 0
+                        return: -1
+                here :@KernelLmx top\list
+                limit :size_t length(here)
+                if: top\squared != 0
+                    view :int SquareParts\arena_square_end_to_int\view(arena here @limit)
+                    if: view = SquareParts\status\invalid
+                        where :@@ top\opener
+                        if: here\storage != 0 && length(here) != 0U && length(here) <= (cast: (size_t) -1) / sizeof(@)
+                            where := (cast: (@@) here\storage) + (length(here) - 1U)
+                        walk\refusal\rule := "square_invalid",
+                        walk\refusal\slot := where
+                        return: 1
+                if: top\next >= limit
+                    if: walk\depth = 0U
+                        break
+                    walk\depth := walk\depth - 1U
+                    Binding\walk_popped_to_int\closed(walk top)
+                    continue
+                index :size_t top\next
+                top\next := index + 1U
+                slot :@@ ((cast: (@@) here\storage) + index)
+                walk\push_list := 0
+                walk\head_squares := 0
+                outcome :int Binding\walk_frame_slot_to_int\read(walk top slot)
+                if: outcome != 0
+                    return: outcome
+                if: walk\push_list = 0
+                    Binding\walk_row_index_to_int\logged(walk top index)
+                # the list the field opened is read after the squares of its head: it goes first onto the stack, and the squares over it,
+                # the last of them first, so that they are read in the order they are written (their rows in the log are made when each is
+                # first read, in the order of the graph)
+                if: walk\push_list != 0
+                    if: Binding\walk_pushed_to_int\frame(walk slot here walk\push_list walk\push_class walk\push_members walk\push_opening walk\push_typing walk\push_squared walk\push_yields walk\push_member) != 0
+                        return: -1
+                head :@KernelLmx walk\head_squares
+                if: head != 0
+                    piece :size_t length(head)
+                    while: piece != 0U
+                        piece := piece - 1U
+                        held :@@ ((cast: (@@) head\storage) + piece)
+                        if: Printer\arena_place_square\square(arena held) != 0
+                            if: Binding\walk_pushed_to_int\frame(walk walk\head_opener here (cast: (@KernelLmx) held@) Binding\classes\plain 0 Binding\openings\head 0 1 1 0) != 0
+                                return: -1
+            return: 0
+    ---
+    walk_frame_to_int:
+        frame :@BindingFrame
+        return: int
+        # what stands in an expression before its next field: nothing, and no step of a path begun
+        clear:
+            frame\prev := Operand\class\absent
+            frame\step := 0
+            frame\before_kind := 0
+            frame\before_slot := 0
+            frame\before_container := 0
+            frame\pathats := 0
+            frame\path_first := 0U
+            frame\ended := 0
+            frame\operating := 0
+            return: 0
+    ---
+    walk_row_to_int:
+        walk :@BindingWalk
+        frame :@BindingFrame
+        return: int
+        # the rows of the list that frame reads: one in the table of lists, and one in the log for each of its fields, which are none of
+        # an expression until the walk reads them (Binding fields skipped). 0, or -1 where memory is short
+        reserved:
+            count :size_t length(frame\list)
+            if: walk\list_count = walk\list_room
+                list_room :size_t (2U * walk\list_room)
+                grown_lists :@BindingList (cast: (@BindingList) Memory\count_size\allocate(list_room sizeof(BindingList)))
+                if: grown_lists = 0
+                    return: -1
+                Memory\destination_source_count\copy(grown_lists walk\lists walk\list_count * sizeof(BindingList))
+                Memory\address\free(walk\lists)
+                walk\lists := grown_lists
+                walk\list_room := list_room
+            if: walk\field_count + count > walk\field_room
+                field_room :size_t (2U * walk\field_room)
+                while: walk\field_count + count > field_room
+                    field_room := 2U * field_room
+                grown_fields :@BindingField (cast: (@BindingField) Memory\count_size\allocate(field_room sizeof(BindingField)))
+                if: grown_fields = 0
+                    return: -1
+                Memory\destination_source_count\copy(grown_fields walk\fields walk\field_count * sizeof(BindingField))
+                Memory\address\free(walk\fields)
+                walk\fields := grown_fields
+                walk\field_room := field_room
+            row :@BindingList (walk\lists + walk\list_count)
+            row\list := frame\list
+            row\first := walk\field_count
+            row\count := count
+            row\class := frame\class
+            row\members := frame\members
+            row\opening := frame\opening
+            row\coded := walk\coded
+            row\squared := frame\squared
+            row\yields := frame\yields
+            row\opener := frame\opener
+            row\operation := 0
+            slots :@@ (cast: (@@) frame\list\storage)
+            i :size_t 0U
+            while: i < count
+                field :@BindingField (walk\fields + (walk\field_count + i))
+                field\slot := slots + i
+                field\class := Binding\fields\skipped
+                field\after := Binding\fields\skipped
+                field\opens := 0U
+                i := i + 1U
+            frame\first := walk\field_count
+            frame\row := walk\list_count
+            walk\field_count := walk\field_count + count
+            walk\list_count := walk\list_count + 1U
+            return: 0
+    ---
+    walk_row_index_to_int:
+        walk :@BindingWalk
+        frame :@BindingFrame
+        index :size_t
+        return: int
+        # the field at index of the list that frame reads has been read, and no list was opened by it: what stands before the next
+        # field is its class in the log, where it is a field of an expression
+        logged:
+            arena :@KernelArena walk\arena
+            field :@BindingField (walk\fields + (frame\first + index))
+            if: Binding\arena_place_to_int\skipped(arena field\slot) != 0
+                return: 0
+            field\class := frame\prev
+            field\after := frame\prev
+            # the word that ends a path and names a TYPE is a value to the step that selects it, and leaves a TYPE
+            if: frame\ended != 0
+                field\class := Operand\class\value
+                frame\ended := 0
+            return: 0
+    ---
+    walk_popped_to_int:
+        walk :@BindingWalk
+        popped :@BindingFrame
+        return: int
+        # the list that was read ends, the list that holds the field it belongs to goes on: a group that holds one expression is that
+        # expression, in class, any other list is a value; a depth modifier leaves what stood before it as it was. The field that opened the list takes its class
+        # in the log
+        closed:
+            # a square of a head is no field of the list that holds the Frame: what the Frame leaves is told by its body
+            if: popped\opening = Binding\openings\head
+                return: 0
+            parent :@BindingFrame (walk\frames + walk\depth)
+            logged :@BindingField (walk\fields + (parent\first + (parent\next - 1U)))
+            logged\opens := popped\row + 1U
+            if: popped\opening = Binding\openings\depth
+                logged\class := Binding\fields\depth
+                logged\after := Binding\fields\depth
+                return: 0
+            class :int Operand\class\value
+            if: popped\opening = Binding\openings\group && Binding\walk_popped_to_int\single(walk popped) != 0
+                class := popped\prev
+            # a free square that names an operation, by a sign alone, by a sign and the group that ends it, by a Frame or by a matrix operator,
+            # is that operation, between the values it takes
+            if: popped\squared = 1 && (popped\operating >= 2 || (popped\operating = 1 && popped\count = 1U))
+                walk\lists[popped\row]\operation := 1
+                class := Operand\class\operation
+            # a receiver that gives no value is nothing before the next field, so that a \ that starts a line is the dereference of
+            # what follows it, as a sign is where it has no left argument
+            if: popped\yields = 0
+                class := Operand\class\absent
+            logged\class := class
+            logged\after := class
+            # a member that a step selects is a member whether it gives a value or not
+            if: popped\member != 0
+                logged\class := Operand\class\value
+            parent\prev := class
+            parent\step := 0
+            parent\before_kind := 0
+            parent\before_slot := 0
+            parent\before_container := 0
+            parent\pathats := 0
+            return: 0
+        # whether the list that was read holds one expression: a field, and no second expression begins in it (a TYPE written as a
+        # path, @Calls\Host, is one, of three fields)
+        single:
+            arena :@KernelArena walk\arena
+            start :size_t Binding\arena_list_at_to_size_t\after(arena popped\list 0U)
+            if: start >= length(popped\list)
+                return: 0
+            return: (cast: (int) (Binding\arena_list_at_to_size_t\expression(arena popped\list start) >= length(popped\list)))
+    ---
+    walk_pushed_to_int:
+        walk :@BindingWalk
+        slot :@@
+        @KernelLmx: here list
+        int: class members opening typing squared yields member
+        return: int
+        # list put on the stack of the lists the walk reads, as the list that the field at slot of here opened; its rows in the log of
+        # the walk are made when it is first read: 0, or -1 where memory is short
+        frame:
+            if: walk\depth + 1U = walk\room
+                walk\room := 2U * walk\room
+                grown :@BindingFrame (cast: (@BindingFrame) Memory\count_size\allocate(walk\room sizeof(BindingFrame)))
+                if: grown = 0
+                    return: -1
+                Memory\destination_source_count\copy(grown walk\frames (walk\depth + 1U) * sizeof(BindingFrame))
+                Memory\address\free(walk\frames)
+                walk\frames := grown
+            pushed :@BindingFrame (walk\frames + (walk\depth + 1U))
+            pushed\list := list
+            pushed\next := 0U
+            pushed\class := class
+            pushed\members := members
+            pushed\opening := opening
+            pushed\typing := typing
+            pushed\squared := squared
+            pushed\yields := yields
+            pushed\member := member
+            pushed\opener := slot
+            pushed\placed := here
+            Binding\walk_frame_to_int\clear(pushed)
+            pushed\count := 0U
+            pushed\rowed := 0
+            walk\depth := walk\depth + 1U
+            return: 0
+    ---
+    walk_top_list_to_int:
+        walk :@BindingWalk
+        top :@BindingFrame
+        list :@KernelLmx
+        int: class members opening
+        return: int
+        # asks the walk to read list next, as the arguments of a receiver of class; members says that its fields are those of a DATA, and
+        # opening how it was opened. What stands in the TYPE of a cast or a sizeof stays one
+        push:
+            walk\push_list := list
+            walk\push_class := class
+            walk\push_members := members
+            walk\push_opening := opening
+            walk\push_typing := walk\typing
+            walk\push_squared := 0
+            walk\push_yields := 1
+            walk\push_member := 0
+            return: 0
+    ---
+    walk_frame_slot_to_int:
+        walk :@BindingWalk
+        top :@BindingFrame
+        slot :@@
+        return: int
+        # the field at slot of the list that top reads: 0 where it is bound, 1 where it is refused, -1 where memory is short. A list the
+        # field opens is asked of the walk (walk_top_list_to_int\push)
+        read:
+            arena :@KernelArena walk\arena
+            walk\push_list := 0
+            walk\typing := top\typing
+            kind :int Printer\arena_place\field(arena slot)
+            # a comment, a mark, a skipped position and a Structure disabled by # are no field of an expression
+            if: Binding\arena_place_to_int\skipped(arena slot) != 0
+                return: 0
+            # the depth modifier .(E) is the field of the operation or call after it: its expression is read, and nothing stands in its place
+            if: kind = Printer\field\depth
+                Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) Binding\classes\plain 0 Binding\openings\depth)
+                return: 0
+            top\count := top\count + 1U
+            # a free square names an operation by its first field, and the group that ends it; any other field after the first says it is
+            # an index or a slice, unless the first is a Frame that names it, which the settings of the operation may follow
+            if: top\squared = 1 && top\count >= 2U && kind != Printer\field\group && top\operating != 3
+                top\operating := 0
+            # a field that is no atom, a word or a sign, ends the path that a word began
+            if: kind != Printer\field\atom
+                top\path_first := 0U
+            if: top\class = Binding\classes\typed && top\count = 1U
+                walk\typing := 1
+            # the first argument of a TYPE is the NAME it declares: any field that is no word is refused by the receiver (B6)
+            if: top\class = Binding\classes\declaring && top\count = 1U && kind != Printer\field\atom
+                walk\refusal\rule := "B6"
+                walk\refusal\slot := slot
+                return: 1
+            if: kind = Printer\field\atom
+                return: atom()
+            if: kind = Printer\field\literal
+                value()
+                return: 0
+            if: kind = Printer\field\record
+                return: record()
+            if: kind = Printer\field\group
+                return: grouped()
+            if: kind = Printer\field\square
+                return: squared()
+            if: kind = Printer\field\frame
+                return: framed()
+            return: 0
+        # a value stands before the next field, and no step of a path is begun
+        value:
+            top\prev := Operand\class\value
+            top\step := 0
+            top\before_kind := 0
+            top\before_slot := 0
+            top\before_container := 0
+            top\pathats := 0
+            top\path_first := 0U
+            return: 0
+        # nothing stands before the next field: what was read gives no value
+        absent:
+            value()
+            top\prev := Operand\class\absent
+            return: 0
+        # an atom: a sign, the field of a step, a prefix of a TYPE, or a word
+        atom:
+            arena :@KernelArena walk\arena
+            if: Printer\arena_place\operator(arena slot) != 0
+                return: sign()
+            if: top\step != 0
+                return: stepped()
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0
+                return: 0
+            # a word written with a prefix of its own (@(N)x, [3]int) is read by what it is a TYPE of: nothing in it is a reference
+            if: Printer\arena_name\composite(arena name) != 0
+                value()
+                if: Binding\walk_name_to_int\spelled(walk name) != 0
+                    top\prev := Operand\class\type
+                return: 0
+            return: word()
+        # a sign: the \ that stands between a value and a word joins a step to what the path before it denotes, any other \ is the
+        # dereference of what follows it (Operand: an argument that is no value makes the operation unary), and every other sign
+        # an operation
+        sign:
+            arena :@KernelArena walk\arena
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            top\step := 0
+            if: Printer\arena_name_word\equals(arena name "\\") != 0
+                if: top\prev = Operand\class\value
+                    top\step := 1
+                else:
+                    top\before_slot := 0
+                    top\pathats := 0
+                    top\path_first := 0U
+                top\prev := Operand\class\operation
+                return: 0
+            top\prev := Operand\class\operation
+            top\before_slot := 0
+            top\pathats := 0
+            top\path_first := 0U
+            # a sign that is the first field of a free square may name an operation: the only field, or one with a group after it
+            if: top\squared = 1 && top\count = 1U && Binding\arena_name_to_int\operation_sign(arena name) != 0
+                top\operating := 1
+            return: 0
+        # a word that stands in an expression: the NAME a TYPE declares, the label of an actual, the name an alias declares, or a
+        # reference bound to what it denotes
+        word:
+            arena :@KernelArena walk\arena
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: top\class = Binding\classes\declaring && top\count = 1U
+                return: named()
+            # a receiver that reads its arguments as they come, written bare, is no reference
+            if: Binding\walk_name_to_int\receiver(walk name) = Binding\receivers\plain
+                return: value()
+            ahead :size_t Binding\arena_list_at_to_size_t\after(arena top\list top\next)
+            following :@@ 0
+            if: ahead < length(top\list)
+                following := (cast: (@@) top\list\storage) + ahead
+            int:
+                assigns := 0
+                aliases := 0
+                steps := 0
+            if: following != 0 && Printer\arena_place\field(arena following) = Printer\field\atom
+                next :@KernelLmx Names\arena_slot\lookup(arena following)
+                assigns := Printer\arena_name_word\equals(arena next ":=")
+                aliases := Printer\arena_name_word\equals(arena next "::")
+                steps := Printer\arena_name_word\equals(arena next "\\")
+            # the label of an actual names an input of what is called: no reference
+            if: assigns != 0 && (top\class = Binding\classes\actuals || top\class = Binding\classes\args) && top\prev != Operand\class\operation
+                return: value()
+            if: aliases != 0
+                return: aliased()
+            # a path begins at a word that a \ follows: the number of its field, and one, is kept for the word that ends the path
+            top\path_first := 0U
+            if: steps != 0
+                top\path_first := top\next
+            mode :int 4
+            if: steps != 0
+                mode := 0
+            outcome :int Binding\walk_slot_word_to_int\resolve(walk top\list slot name mode Binding\nouns\name)
+            if: outcome != 0
+                return: outcome
+            top\prev := Operand\class\value
+            if: walk\kind = Binding\denotes\type
+                top\prev := Operand\class\type
+            # a Structure in the place of a TYPE is the TYPE, unless a path goes on from it
+            if: walk\typing != 0 && walk\kind = Binding\denotes\structure && steps = 0
+                top\prev := Operand\class\type
+            if: walk\kind = Binding\denotes\operator
+                top\prev := Operand\class\operation
+                # the only field of a free square that names a matrix operator is the operation it names, as a sign is
+                if: top\squared = 1 && top\count = 1U && Binding\walk_to_int\matrix(walk) != 0
+                    top\operating := 1
+            top\step := 0
+            top\before_kind := walk\kind
+            top\before_slot := walk\slot
+            top\before_container := walk\container
+            top\pathats := (cast: (int) (Builder\word\ats(name) != 0U))
+            # the address of a Structure is taken by a word written with @ that no step follows
+            if: steps = 0 && top\pathats != 0 && walk\typing = 0
+                return: Binding\walk_to_int\reach(walk)
+            return: 0
+        # the word after a \ that joins a step: a member of what the path before it denotes
+        stepped:
+            arena :@KernelArena walk\arena
+            outcome :int member()
+            if: outcome = 1 || outcome < 0
+                return: outcome
+            top\step := 0
+            top\prev := Operand\class\value
+            # the member that ends a path is a TYPE where it is one (an alias of a TYPE, Calls\Host), or a Structure in the place of a TYPE
+            if: outcome = 0 && last() != 0 && (walk\kind = Binding\denotes\type || (walk\typing != 0 && walk\kind = Binding\denotes\structure))
+                top\prev := Operand\class\type
+                top\ended := 1
+            # the word that ends a path and names an operation is that operation, which the words before it only qualify
+            if: outcome = 0 && walk\kind = Binding\denotes\operator
+                top\prev := Operand\class\operation
+                qualified()
+            if: outcome = 0
+                top\before_kind := walk\kind
+                top\before_slot := walk\slot
+                top\before_container := walk\container
+                # the last step of a path whose first word is written with @ takes the address of what it names
+                ahead :size_t Binding\arena_list_at_to_size_t\after(arena top\list top\next)
+                if: top\pathats != 0 && walk\typing = 0 && (ahead >= length(top\list) || Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) = 0)
+                    return: Binding\walk_to_int\reach(walk)
+                return: 0
+            top\before_slot := 0
+            top\before_container := 0
+            top\pathats := 0
+            return: 0
+        # a step of a path: the field at slot selects a member of what the step before it denotes, and is bound to it. A step
+        # written with an occurrence, S\[N]f, is the square that carries the member in its closer: the number the body holds is
+        # checked against the count of the same-named members, a constant beyond them or no nonnegative integer is refused B2
+        # (the bracket contract, section 10: an invalid occurrence number is rejected by the consumer; K50), and a number written
+        # as an expression is bound with the mark of the run-time selection (Binding selections). 0 where it is bound, 2 where
+        # neither the language nor the TYPE of the step before tells what it selects from (a head that is not a word, a door, a
+        # TYPE written as a path) or the step is read by an operator, 1 where it is refused (B2, B3, B5, B6), -1 where memory is
+        # short
+        member:
+            arena :@KernelArena walk\arena
+            word :@KernelLmx
+            word := Names\arena_slot\lookup(arena slot)
+            int:
+                field := Printer\arena_place\field(arena slot)
+                called := (cast: (int) (field = Printer\field\frame))
+                indexed := (cast: (int) (field = Printer\field\square))
+            if: word = 0 || top\before_slot = 0
+                # sys read as the word of the language (the program holds no module of that name) has no slot: the steps under it are those the language tells, any other is no member of it, B2
+                if: word != 0 && Binding\walk_list_slot_to_int\sys_step(walk top\list slot) = 0
+                    walk\refusal\rule := "B2"
+                    walk\refusal\slot := slot
+                    return: 1
+                return: 2
+            # a step written with an occurrence, S\[N]f() or S\[N]f, is a square whose closer holds the word: the member that
+            # the number its body selects, counted among the same-named members of the owner from zero (the bracket contract,
+            # section 9). The word is the terminal's, the number is the body's (walk_square_slot_to_int\member_number); the
+            # former composite name of two parts, [N]f, is read as before
+            square :@KernelLmx 0
+            size_t: occurrence := 0U, end := 0U
+            int: written := 0, by_expression := 0
+            if: indexed != 0
+                if: SquareParts\arena_square_end_to_int\view(arena (cast: (@KernelLmx) slot@) @end) = SquareParts\status\present
+                    square := (cast: (@KernelLmx) slot@)
+            if: square = 0 && word != 0 && Printer\arena_name\composite(arena word) != 0
+                pieces :@@ (cast: (@@) word\storage)
+                if: length(word) = 1U && Printer\arena_place_square\square(arena pieces) != 0
+                    if: SquareParts\arena_square_end_to_int\view(arena (cast: (@KernelLmx) pieces@) @end) = SquareParts\status\present
+                        square := (cast: (@KernelLmx) pieces@)
+            if: square != 0
+                base :@KernelLmx 0
+                named :int
+                named := SquareParts\arena_square_output_to_int\base(arena square @base)
+                if: named = SquareParts\status\allocation
+                    return: -1
+                if: named != 0
+                    return: 2
+                word := base
+                written := 1
+                counted :int Binding\walk_square_slot_to_int\member_number(walk square slot @occurrence @by_expression)
+                if: counted != 0
+                    return: counted
+            # a step glued to a square, keys[i], is the member keys, and what is taken of it is for the operator that reads the square
+            if: indexed != 0 && square = 0
+                word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
+                if: word = 0
+                    return: -1
+            selects :int Binding\walk_before_to_int\owner(walk top\before_kind top\before_slot top\before_container)
+            if: selects < 0
+                return: -1
+            if: selects = 0
+                # sys read as the word of the language (the program holds no module of that name): the steps under it are those the language tells, any other is no member of it, B2
+                if: Binding\walk_list_slot_to_int\sys_step(walk top\list slot) = 0
+                    walk\refusal\rule := "B2"
+                    walk\refusal\slot := slot
+                    return: 1
+                return: 2
+            if: selects = 2
+                walk\refusal\rule := "B3"
+                walk\refusal\slot := slot
+                return: 1
+            found :size_t Binding\walk_level_word_occurrence\count(walk walk\owner word occurrence 0)
+            if: found = (cast: (size_t) -1)
+                return: -1
+            if: found = 0U || occurrence >= found
+                # an os receiver holds the members of the platforms it names: what it does not tell is not refused
+                if: walk\guarded != 0
+                    return: 2
+                # the module sys holds the methods a program adds to the language; what it does not hold is a receiver of the language, sys\alignof(T) or
+                # sys\c\zero(T), which sys_step tells by the word; a word the language does not tell under sys is no member of it, B2
+                if: found = 0U && Binding\walk_list_slot_to_int\sys_step(walk top\list slot) = 1
+                    return: 2
+                walk\refusal\rule := "B2"
+                walk\refusal\slot := slot
+                return: 1
+            if: written = 0 && found > 1U
+                walk\refusal\rule := "B5"
+                walk\refusal\slot := slot
+                return: 1
+            # a step glued to a square names the member, and what is taken of it is for the operator that reads the square; a
+            # step written with an occurrence is bound as the member it names, the selection said in the result
+            if: indexed != 0 && square = 0
+                return: 2
+            if: square != 0
+                walk\selection := Binding\selections\static
+                if: by_expression != 0
+                    walk\selection := Binding\selections\expression
+                walk\member_word := word
+                walk\member_count := found
+                walk\member_occurrence := occurrence
+            Binding\walk_slot_to_int\found(walk walk\slot)
+            noun :int Binding\nouns\name
+            # the word that ends a path names an operation where the Structure it names declares the template of one in its DATA
+            if: called = 0 && written = 0 && top\path_first != 0U && top\pathats = 0 && walk\kind = Binding\denotes\structure && ending() != 0
+                walk\kind := Binding\denotes\operator
+            # a step that heads a call must be one that can be called
+            if: called != 0
+                noun := Binding\nouns\call
+                refused :int Binding\walk_to_int\callable(walk)
+                if: refused < 0
+                    return: -1
+                if: refused != 0
+                    walk\refusal\rule := "B6"
+                    walk\refusal\slot := slot
+                    return: 1
+                if: walk\kind = Binding\denotes\structure
+                    walk\kind := Binding\denotes\method
+            if: Binding\walk_slot_int_to_int\bound(walk slot noun) = 0
+                return: -1
+            return: 0
+        # whether the word being read ends its path: no \ follows it
+        last:
+            arena :@KernelArena walk\arena
+            ahead :size_t Binding\arena_list_at_to_size_t\after(arena top\list top\next)
+            if: ahead < length(top\list) && Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) != 0
+                return: 0
+            return: 1
+        # whether the word being read ends its path and names a Structure whose DATA declares the template of an operation; the steps
+        # before it only name where it is
+        ending:
+            if: last() = 0
+                return: 0
+            return: Binding\walk_to_int\operator(walk)
+        # the fields of the path before the word that names an operation qualify it: they are no operands of an expression, and the log
+        # says so (Binding fields qualifier)
+        qualified:
+            if: top\path_first = 0U
+                return: 0
+            i :size_t (top\path_first - 1U)
+            while: i + 1U < top\next
+                row :@BindingField (walk\fields + (top\first + i))
+                row\class := Binding\fields\qualifier
+                row\after := Binding\fields\qualifier
+                i := i + 1U
+            top\path_first := 0U
+            return: 0
+        # the first field of the arguments of a TYPE: the NAME it declares, a word, bound as the declaration of the Frame it is the
+        # first field of; where the first field is no word the receiver refuses it (B6), and so it does where the name is not of the
+        # portable form (S9). A declaration leaves no value before the initializer that follows it: `int: x -1` and `int: p \q` begin
+        # an expression of their own after the NAME, which is a field of its own
+        named:
+            arena :@KernelArena walk\arena
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: Printer\arena_place\field(arena slot) != Printer\field\atom || Printer\arena_place\operator(arena slot) != 0 || name = 0 || Printer\arena_name\composite(arena name) != 0
+                walk\refusal\rule := "B6"
+                walk\refusal\slot := slot
+                return: 1
+            at :size_t Binding\arena_list_slot_to_size_t\index(arena top\placed top\opener)
+            outcome :int Binding\walk_container_at_to_int\declare(walk top\placed at)
+            if: outcome != 0
+                return: outcome
+            return: absent()
+        # a name and :: and a description: the name is a TYPE alias, which is bound; the description is what the alias stands for, one
+        # DATA (B7: a value, a call or an operation of values describes none), its words looked up as every word is, and is no part
+        # of the fields the walk goes on with
+        aliased:
+            arena :@KernelArena walk\arena
+            container :@KernelLmx top\list
+            size_t: sign past
+            sign := Binding\arena_list_at_to_size_t\after(arena container top\next)
+            past := Binding\arena_list_at_to_size_t\expression(arena container sign + 1U)
+            walk\kind := Binding\denotes\type
+            walk\place := 0
+            walk\slot := slot
+            walk\container := container
+            if: Binding\walk_slot_int_to_int\bound(walk slot Binding\nouns\alias) = 0
+                return: -1
+            outcome :int Binding\walk_container_from_past_to_int\described(walk container sign + 1U past)
+            if: outcome != 0
+                return: outcome
+            top\next := past
+            return: value()
+        # a field that is a record: a declaration of the variable it names
+        record:
+            arena :@KernelArena walk\arena
+            at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
+            outcome :int Binding\walk_container_at_to_int\declare(walk top\list at)
+            if: outcome != 0
+                return: outcome
+            return: absent()
+        # a group: a Structure of its own, an expression that a comma ends, the fields of which are read as those of the list it is in, a
+        # group among the actuals of a call being one of them
+        grouped:
+            arena :@KernelArena walk\arena
+            class :int Binding\classes\plain
+            if: top\class = Binding\classes\actuals
+                class := Binding\classes\actuals
+            # the group that ends a free square whose first field is a sign holds the arguments of the operation the square names
+            if: top\squared = 1 && top\operating = 1 && top\count = 2U && Binding\arena_list_at_to_size_t\after(arena top\list top\next) >= length(top\list)
+                class := Binding\classes\args
+                top\operating := 2
+            else:
+                if: top\squared = 1 && top\operating != 3
+                    top\operating := 0
+            Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) class 0 Binding\openings\group)
+            return: 0
+        # a [...]: a free square, an Array or a slice, or one glued after the word that it takes an index of, which is bound as a word is
+        squared:
+            arena :@KernelArena walk\arena
+            word :@KernelLmx
+            word := Names\arena_slot\lookup(arena slot)
+            int: outcome := 0, selected := 0
+            # a selected occurrence after a known path, S\[N]f, is a member that the number in the square selects: member binds
+            # it at the step, and the body of the square is still read as the list it is, the terminal excluded from it, so that
+            # the one grouper sees the number (the occurrence graph of the bracket contract, section 7)
+            if: top\step != 0 && top\before_slot != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@KernelLmx) slot@)) != 0
+                outcome := member()
+                if: outcome = 1 || outcome < 0
+                    return: outcome
+                selected := 1
+            if: word != 0 && length(word) > 1U
+                if: top\step != 0
+                    outcome := member()
+                    if: outcome = 1 || outcome < 0
+                        return: outcome
+                else:
+                    outcome := Binding\walk_slot_word_to_int\resolve(walk top\list slot word 2 Binding\nouns\index)
+                    if: outcome != 0
+                        return: outcome
+            Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) Binding\classes\plain 0 Binding\openings\frame)
+            walk\push_squared := 1
+            # a member that a step selects leaves a value where the list it opens is closed (walk_popped_to_int\closed), whether
+            # it gives a value of its own or not
+            if: selected != 0
+                walk\push_member := 1
+            if: word != 0 && length(word) > 1U
+                walk\push_squared := 2
+            return: 0
+        # a Frame: its head is found by its word, and the fields of its body are the arguments of what the head names, read by one
+        # mechanism. A head after a \ is a step of a path. In the role of DATA a receiver is executed and a Structure of the program stays
+        # data; the receivers of the language read their arguments by their contracts (Binding\receivers), and what is called of the
+        # program, a pointer to one or a door gets actuals
+        framed:
+            arena :@KernelArena walk\arena
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: head = 0
+                return: 0
+            if: top\step != 0
+                return: stepping()
+            if: walk\l1_controls != 0 && walk\coded != 0 && top\members = 0 && (Printer\arena_name_word\equals(arena head "l1_label") != 0 || Printer\arena_name_word\equals(arena head "l1_jump") != 0)
+                # A label is syntax, not a variable, call, or worklist entry. P2 checks definitions and targets.
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                first :size_t Binding\arena_list_at_to_size_t\after(arena body 0U)
+                if: top\members != 0 || top\class != Binding\classes\plain || first >= length(body)
+                    walk\refusal\rule := "l1_control_form",
+                    walk\refusal\slot := slot
+                    return: 1
+                name_slot :@@ ((cast: (@@) body\storage) + first)
+                if: Printer\arena_place\field(arena name_slot) != Printer\field\atom || Binding\arena_name_to_int\portable(arena Names\arena_slot\lookup(arena name_slot)) = 0 || Binding\arena_list_at_to_size_t\after(arena body first + 1U) != length(body)
+                    walk\refusal\rule := "l1_control_form",
+                    walk\refusal\slot := slot
+                    return: 1
+                collision :int BindingControl\walk_code_list_slot_name_live_to_int\visible(walk walk\code top\list slot head 1)
+                if: collision = -1
+                    return: -1
+                if: collision < 0
+                    walk\refusal\rule := "l1_control_context",
+                    walk\refusal\slot := slot
+                    return: 1
+                if: collision != 0
+                    walk\refusal\rule := "l1_control_reserved",
+                    walk\refusal\slot := slot
+                    return: 1
+                return: absent()
+            # an operation where the extent of a TYPE is written: [*: 1:0]int: a (E14)
+            if: Printer\arena_name\composite(arena head) != 0
+                parts :@@ (cast: (@@) head\storage)
+                if: length(head) != 0U && Printer\arena_place_square\square(arena parts) != 0 && Binding\arena_square_to_int\operation(arena (cast: (@KernelLmx) parts@)) != 0
+                    walk\refusal\rule := "E14"
+                    walk\refusal\slot := slot
+                    return: 1
+                # the squares of a head are read as any square is, in the list that holds the Frame, where the Frame stands; what the place
+                # asks of them (one value) is checked after
+                walk\head_squares := head
+                walk\head_opener := slot
+            # a Frame headed by a sign in a free square names an operation with arguments
+            if: top\squared = 1 && Binding\arena_name_to_int\operation_sign(arena head) != 0
+                return: operating()
+            receiver :int Binding\walk_name_to_int\receiver(walk head)
+            if: top\members != 0 && Printer\arena_name_word\equals(arena head "required") != 0
+                return: absent()
+            if: top\members != 0 && receiver = Binding\receivers\structure && Operand\arena_data_name_to_int\computed(arena top\list head) != 0
+                return: declaring()
+            if: top\members != 0 && receiver = Binding\receivers\structure
+                # in the role of DATA a Structure of the program stays data, and its name is of the portable form (S9)
+                if: Printer\arena_name\composite(arena head) = 0 && Binding\arena_name_to_int\portable(arena head) = 0
+                    walk\refusal\rule := "S9"
+                    walk\refusal\slot := slot
+                    return: 1
+                return: absent()
+            if: receiver = Binding\receivers\declaring
+                return: declaring()
+            if: receiver = Binding\receivers\modifier
+                return: modifying()
+            if: receiver = Binding\receivers\platform
+                return: platforming()
+            # the result description of a DATA is read by the one that reads the DATA; in CODE the arguments of these come as they are written
+            if: receiver = Binding\receivers\plain
+                if: top\members != 0
+                    return: absent()
+                Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) Binding\classes\plain 0 Binding\openings\frame)
+                walk\push_yields := 0
+                return: 0
+            if: top\members != 0
+                return: absent()
+            if: receiver = Binding\receivers\typed || receiver = Binding\receivers\system
+                return: systemic()
+            return: calling()
+        # a Frame after a \: a TYPE written as a path under a pointer series, @Name\Name: x, declares the NAME its body starts with;
+        # any other is a member of what the path before it denotes, called with actuals. Either is the member that the step selects
+        # (a member list is logged for its step as a value, whatever it leaves before the next field). A head written with an
+        # occurrence, S\[N]f(), is the same member called: its head is a composite name of one square, whose terminal holds the
+        # word, and member reads it as it reads the step square (the head_squares of a square of a head are read as any square is)
+        stepping:
+            arena :@KernelArena walk\arena
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: top\pathats != 0
+                first :size_t Binding\arena_list_at_to_size_t\after(arena body 0U)
+                if: first < length(body)
+                    opening :@@ ((cast: (@@) body\storage) + first)
+                    if: Printer\arena_place\field(arena opening) = Printer\field\atom && Printer\arena_place\operator(arena opening) = 0
+                        declared :int declaring()
+                        walk\push_member := 1
+                        return: declared
+            outcome :int member()
+            if: outcome = 1 || outcome < 0
+                return: outcome
+            # a step that no declaration of the program tells, sys\alignof(T) and sys\c\zero(T), reads its first argument as a TYPE where the
+            # table of the receivers says the operator takes one
+            class :int Binding\classes\actuals
+            if: outcome = 2 && Binding\walk_name_to_int\receiver(walk Names\arena_slot\lookup(arena slot)) = Binding\receivers\typed
+                class := Binding\classes\typed
+            Binding\walk_top_list_to_int\push(walk top body class 0 Binding\openings\frame)
+            walk\push_member := 1
+            if: outcome = 0
+                walk\push_yields := Binding\walk_to_int\yields(walk)
+            return: 0
+        # a TYPE: its first argument is the NAME it declares, and the rest is the initializer; the declaration is bound where the NAME
+        # is read, at the Frame. A TYPE with no argument names nothing: B6
+        declaring:
+            arena :@KernelArena walk\arena
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: Binding\arena_list_at_to_size_t\after(arena body 0U) >= length(body)
+                walk\refusal\rule := "B6"
+                walk\refusal\slot := slot
+                return: 1
+            Binding\walk_top_list_to_int\push(walk top body Binding\classes\declaring 0 Binding\openings\frame)
+            walk\push_yields := 0
+            return: 0
+        # a modifier: the declarations it holds, read in the role of the list it stands in; one outside the first build is refused
+        # where it is written (B9)
+        modifying:
+            arena :@KernelArena walk\arena
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: Binding\arena_name_to_int\outside(arena head) != 0
+                walk\refusal\rule := "B9"
+                walk\refusal\slot := slot
+                return: 1
+            Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) Binding\classes\modifier top\members Binding\openings\frame)
+            walk\push_yields := 0
+            return: 0
+        # an os receiver: refused (B8) where no target is given, where a branch is no Structure that a platform names or where one is
+        # repeated; else bound to the branch the target takes, which is the field named as the target, or default, and read in the place
+        # of the receiver. Nothing is bound where none is taken
+        platforming:
+            arena :@KernelArena walk\arena
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: walk\target = 0
+                walk\refusal\rule := "B8"
+                walk\refusal\slot := slot
+                return: 1
+            fields :@@
+            fields := (cast: (@@) body\storage)
+            i :size_t 0U
+            while: i < length(body)
+                if: Binding\arena_place_to_int\skipped(arena fields + i) = 0
+                    name :@KernelLmx Names\arena_slot\lookup(arena fields + i)
+                    before :size_t 0U
+                    while: before < i && (Binding\arena_place_to_int\skipped(arena fields + before) != 0 || Names\arena_slot\lookup(arena fields + before) != name)
+                        before := before + 1U
+                    if: Printer\arena_place\field(arena fields + i) != Printer\field\frame || name = 0 || before < i
+                        walk\refusal\rule := "B8"
+                        walk\refusal\slot := fields + i
+                        return: 1
+                i := i + 1U
+            taken :@@ Binding\walk_receiver_to_ref\chosen(walk body)
+            if: taken = 0
+                return: absent()
+            walk\kind := Binding\denotes\branch
+            walk\place := 0
+            walk\slot := taken
+            walk\container := body
+            if: Binding\walk_slot_int_to_int\bound(walk slot Binding\nouns\os) = 0
+                return: -1
+            Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) taken@) Binding\classes\plain top\members Binding\openings\frame)
+            walk\push_yields := 0
+            return: 0
+        # cast and sizeof (and alignof and zero, called as a step under sys), whose first argument is a TYPE, and length and parent,
+        # whose arguments come as they are written: the head is bound as a word of the language is
+        systemic:
+            arena :@KernelArena walk\arena
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            outcome :int Binding\walk_slot_word_to_int\resolve(walk top\list slot head 1 Binding\nouns\call)
+            if: outcome != 0
+                return: outcome
+            class :int Binding\classes\plain
+            if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\typed
+                class := Binding\classes\typed
+            Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) class 0 Binding\openings\frame)
+            return: 0
+        # a Structure of the program, a pointer to one, a door: called, its head seen like any word, its fields the actuals; a Frame in a
+        # square may start a slice as well, and is refused by nothing
+        calling:
+            arena :@KernelArena walk\arena
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            int: mode := 1, noun := Binding\nouns\call
+            if: top\squared != 0
+                mode := 3
+                noun := Binding\nouns\sliced
+            outcome :int Binding\walk_slot_word_to_int\resolve(walk top\list slot head mode noun)
+            if: outcome != 0
+                return: outcome
+            # in a square the Frame is what its head is: the operation with arguments where the head names a matrix operator, a call
+            # where it names a method, and where it names a value the start of a slice, which the rest of the square goes on with
+            int: class := Binding\classes\actuals, matrix := 0
+            if: top\squared = 1 && top\count = 1U && walk\kind = Binding\denotes\method && Binding\walk_to_int\matrix(walk) != 0
+                class := Binding\classes\args
+                matrix := 1
+                top\operating := 3
+                top\class := Binding\classes\args
+            starts :int 0
+            if: top\squared != 0 && walk\kind = Binding\denotes\variable
+                class := Binding\classes\plain
+                starts := 1
+            Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) class 0 Binding\openings\frame)
+            walk\push_yields := Binding\walk_to_int\yields(walk)
+            if: matrix != 0
+                walk\push_yields := 0
+            if: starts != 0
+                walk\push_squared := 3
+            return: 0
+        # a Frame in a free square that is headed by a sign: the operation with arguments the square names. Its head is bound to nothing,
+        # and its body is read as the arguments the template of the operator takes: their words are references and their labels are
+        # not. A sign is no head of a Frame anywhere else (B6)
+        operating:
+            if: top\count != 1U
+                walk\refusal\rule := "B6"
+                walk\refusal\slot := slot
+                return: 1
+            top\operating := 3
+            top\class := Binding\classes\args
+            Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) Binding\classes\args 0 Binding\openings\frame)
+            walk\push_yields := 0
+            return: 0
+    ---
+    arena_place_to_int:
+        arena :@KernelArena
+        place :@@
+        return: int
+        # a comment, a Mix mark, a skipped position or a Structure disabled by #: no field of an expression
+        skipped:
+            kind :int Printer\arena_place\field(arena place)
+            if: kind = Printer\field\comment || kind = Printer\field\mark || kind = Printer\field\string_mark || kind = Printer\field\skip
+                return: 1
+            if: kind = Printer\field\disabled_group || kind = Printer\field\disabled_square || kind = Printer\field\disabled_mark
+                return: 1
+            if: kind != Printer\field\frame
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena place)
+            return: Printer\arena_name\composite(arena name) = 0 && length(name) != 0U && ((cast: (@char) name\storage))@ = '#'
+        # the sign \ alone, which joins the steps of a path
+        backslash:
+            return: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena place), "\\") != 0
+    ---
+    # whether the name is one of the words of a text, separated by one space: 1, or 0
+    arena_name_text_to_int:
+        arena :@KernelArena
+        name :@KernelLmx
+        words :@char
+        return: int
+        listed:
+            if: name = 0
+                return: 0
+            spelled :@char (cast: (@char) name\storage)
+            at :size_t 0U
+            while: words[at] != 0
+                end :size_t at
+                while: words[end] != 0 && words[end] != ' '
+                    end := end + 1U
+                if: end - at = length(name) && Memory\left_right_count\compare(spelled words + at end - at) = 0
+                    return: 1
+                at := end
+                if: words[at] = ' '
+                    at := at + 1U
+            return: 0
+    ---
+    walk_square_slot_to_int:
+        walk :@BindingWalk
+        square :@KernelLmx
+        slot :@@
+        number :@size_t
+        by_expression :@int
+        return: int
+        # the number of the occurrence that the body of a square with a terminal holds: 0 written, 1 where the step is refused
+        # (the refusal of the walk says the rule and the slot), -1 where memory is short. A literal of an integer TYPE is read
+        # from its record alone; any other body is read as an expression of records alone is (Extent, with the one grouper and
+        # Static): its static integer is the number where it is defined, nonnegative and a size_t, an undefined one is E18
+        # (Static says by which rule), a body of records alone that holds no such number, -1 or 1.5, names no member either (B2,
+        # K50: the quiet acceptance of a number that is no occurrence is abolished), and a body with a word of the program is no
+        # constant at all: the number is evaluated at run time (by_expression)
+        member_number:
+            arena :@KernelArena walk\arena
+            body :size_t SquareParts\arena_square_to_size_t\index_count(arena square)
+            if: body = 0U
+                walk\refusal\rule := "B2"
+                walk\refusal\slot := slot
+                return: 1
+            if: body = 1U && Binding\arena_value_size_t_to_int\number(arena, (cast: (@byte) (cast: (@@) square\storage)[0]) number) != 0
+                return: 0
+            found :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: found = 0
+                return: -1
+            state :int Extent\arena_square_first_result_to_int\evaluate(arena square 0U found)
+            if: state = Static\states\undefined
+                walk\refusal\rule := "E18"
+                if: found\rule != 0
+                    walk\refusal\rule := found\rule
+                walk\refusal\slot := slot
+                Memory\address\free(found)
+                return: 1
+            if: state = Static\states\known && found\negative = 0 && found\magnitude <= (cast: (ulonglong) (cast: (size_t) -1))
+                number@ := (cast: (size_t) found\magnitude)
+                Memory\address\free(found)
+                return: 0
+            alone :int Extent\arena_square_to_int\records(arena square)
+            Memory\address\free(found)
+            if: alone < 0
+                return: -1
+            if: alone = 0
+                walk\refusal\rule := "B2"
+                walk\refusal\slot := slot
+                return: 1
+            by_expression@ := 1
+            return: 0
+    ---
+    walk_list_slot_to_int:
+        walk :@BindingWalk
+        list :@KernelLmx
+        slot :@@
+        return: int
+        # whether the step at slot of list stands under sys, and is a word the language tells there: the path before it, back to its first word, is sys, with one word
+        # more (sys\alignof) or two (sys\c\zero, sys\resize\throws). 1 where the word is in the list of the language (the operators of the book, L2 and the
+        # coding instruction: sys\priority, name, typeof, descriptor, storage, native, capacity, reserve, resize, indexof, changeParent, assert, eval, toLmx, fromLmx, check,
+        # checkL3, translate, compile, endturn, alignof, offsetof, the namespace c, and the loader bindNatives of P5; under c zero, callback, layout, tls, include; under
+        # resize and reserve throws), 0 where the path is under sys and the word is not there, -1 where it is not under sys
+        sys_step:
+            arena :@KernelArena walk\arena
+            if: list = 0 || slot = 0
+                return: -1
+            at :size_t Binding\arena_list_slot_to_size_t\index(arena list slot)
+            if: at >= length(list)
+                return: -1
+            items :@@ (cast: (@@) list\storage)
+            back :size_t at
+            while: back >= 2U && Binding\arena_place_to_int\backslash(arena items + (back - 1U)) != 0 && (Printer\arena_place\field(arena items + (back - 2U)) = Printer\field\atom || Printer\arena_place\field(arena items + (back - 2U)) = Printer\field\frame)
+                back := back - 2U
+            distance :size_t (at - back)
+            if: distance != 2U && distance != 4U
+                return: -1
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + back) "sys") = 0
+                return: -1
+            word :@KernelLmx Names\arena_slot\lookup(arena items + at)
+            if: distance = 2U
+                return: Binding\arena_name_text_to_int\listed(arena word "alignof offsetof priority name typeof descriptor storage native capacity reserve resize indexof changeParent bindNatives assert eval toLmx fromLmx check checkL3 translate compile endturn installTensorParent c")
+            middle :@KernelLmx Names\arena_slot\lookup(arena items + (back + 2U))
+            if: Printer\arena_name_word\equals(arena middle "c") != 0
+                return: Binding\arena_name_text_to_int\listed(arena word "zero callback layout tls include")
+            if: Printer\arena_name_word\equals(arena middle "resize") != 0 || Printer\arena_name_word\equals(arena middle "reserve") != 0
+                return: Binding\arena_name_text_to_int\listed(arena word "throws")
+            return: 0
+    ---
+    arena_list_slot_to_size_t:
+        arena :@KernelArena
+        list :@KernelLmx
+        slot :@@
+        return: size_t
+        # the number of the field of list that slot is
+        index:
+            return: (cast: (size_t) (slot - (cast: (@@) list\storage)))
+    ---
+    arena_list_at_to_size_t:
+        arena :@KernelArena
+        list :@KernelLmx
+        from :size_t
+        return: size_t
+        # the number of the first field of list from there on that is no comment, mark, skipped position or disabled Structure: the
+        # length of the list where there is none
+        after:
+            slots :@@ (cast: (@@) list\storage)
+            i :size_t from
+            while: i < length(list) && Binding\arena_place_to_int\skipped(arena slots + i) != 0
+                i := i + 1U
+            return: i
+        # past the expression that starts at the first field from there on: where the next field is a value and the one before it is
+        # one too, a second expression begins (EXPRESSION_GROUPING); a depth modifier is the field of the operation after it, and
+        # begins none. The length of the list where it goes to the end
+        expression:
+            slots :@@ (cast: (@@) list\storage)
+            i :size_t after()
+            value :int 0
+            while: i < length(list)
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\depth
+                    i := Binding\arena_list_at_to_size_t\after(arena list i + 1U)
+                    continue
+                sign :int Printer\arena_place\operator(arena slots + i)
+                if: sign = 0 && value != 0
+                    break
+                value := (cast: (int) (sign = 0))
+                i := Binding\arena_list_at_to_size_t\after(arena list i + 1U)
+            return: i
+    ---
+    walk_receiver_to_ref:
+        walk :@BindingWalk
+        receiver :@KernelLmx
+        return: @@
+        # the branch of an os receiver that the target takes: the field of os named as the target, else the one named default; 0
+        # where there is none, or no target is given
+        chosen:
+            if: walk\target = 0
+                return: 0
+            arena :@KernelArena walk\arena
+            default :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)
+            if: default = 0 && walk\lookup_failed != 0
+                (walk\lookup_failed)@ := 1
+            @@: slots := (cast: (@@) receiver\storage), found := 0
+            i :size_t 0U
+            while: i < length(receiver)
+                if: Binding\arena_place_to_int\skipped(arena slots + i) = 0 && Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                    name :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                    if: name = walk\target
+                        return: slots + i
+                    if: name = default && found = 0
+                        found := slots + i
+                i := i + 1U
+            return: found
+    ---
+    walk_slot_word_to_int:
+        walk :@BindingWalk
+        container :@KernelLmx
+        slot :@@
+        word :@KernelLmx
+        int: mode noun
+        return: int
+        # a word that is a reference or the head of a call: it is looked up from the Structure it stands in, and bound at its slot to what
+        # it denotes, or refused where it is seen nowhere (B1, or B9 where it is a word outside the first build) or, as a head, cannot
+        # be called (B6). mode says how it stands: 0 as a reference, 1 as the head of a call, 2 as the word an index starts with, 3 as
+        # the head of a Frame in a square, 4 as a word that stands alone in an expression, which names an operation where what it
+        # denotes takes the template of one. 0 where it is bound, 1 where it is refused, -1 where memory is short
+        resolve:
+            arena :@KernelArena walk\arena
+            if: word = 0
+                return: 0
+            # an index is written glued to its word: a[ is the word a with the square that follows it
+            if: mode = 2 && length(word) > 1U && (cast: (@char) word\storage)[length(word) - 1U] = '['
+                word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
+                if: word = 0
+                    return: -1
+            found :int Binding\walk_word_container_first\lookup(walk word container slot)
+            if: found < 0
+                return: -1
+            if: found = 0
+                walk\refusal\rule := "B1"
+                if: Binding\arena_name_to_int\outside(arena word) != 0
+                    walk\refusal\rule := "B9"
+                walk\refusal\slot := slot
+                return: 1
+            if: mode = 1
+                refused :int Binding\walk_to_int\callable(walk)
+                if: refused < 0
+                    return: -1
+                if: refused != 0
+                    walk\refusal\rule := "B6"
+                    walk\refusal\slot := slot
+                    return: 1
+            # the members of one level that carry the word are its occurrences (the bracket contract, section 10): a word that
+            # does not say which one it wants is refused (B5), as a step without its occurrence is (member). A call of CODE is
+            # not a member: where the word was found in a level of CODE, only its declarations are counted
+            if: walk\kind = Binding\denotes\variable && walk\slot != 0 && walk\container != 0
+                # the count of the members is kept in walk\slot of the scan: what the lookup found is held while it runs
+                kept :@@ walk\slot
+                guarded :int walk\guarded
+                # the flag is the nature of the level the word was FOUND in, not of the list the step stands in:
+                # walk_slot_level\found sets walk\place to stands\local exactly when the found level is CODE,
+                # in the same step that sets walk\container to that level (binding.lm2, walk_slot_level\found)
+                coded :int 0
+                if: walk\place = Binding\stands\local
+                    coded := 1
+                members :size_t Binding\walk_level_word_occurrence\count(walk walk\container word (cast: (size_t) -1) coded)
+                walk\slot := kept
+                walk\guarded := guarded
+                if: members = (cast: (size_t) -1)
+                    return: -1
+                if: members > 1U
+                    walk\refusal\rule := "B5"
+                    walk\refusal\slot := slot
+                    return: 1
+            if: (mode = 1 || mode = 3) && walk\kind = Binding\denotes\structure
+                walk\kind := Binding\denotes\method
+            if: mode = 4 && walk\kind = Binding\denotes\structure && Builder\word\ats(word) = 0U && Binding\walk_to_int\operator(walk) != 0
+                walk\kind := Binding\denotes\operator
+            if: Binding\walk_slot_int_to_int\bound(walk slot noun) = 0
+                return: -1
+            return: 0
+    ---
+    walk_slot_int_to_int:
+        walk :@BindingWalk
+        key :@@
+        noun :int
+        return: int
+        # the result of a node, in the table of the walk: the noun it was bound as, and what walk\kind, walk\place and walk\slot say it
+        # denotes, the Structure walk\container holding that slot. A Structure that stands in a TYPE is the TYPE. A step written with
+        # an occurrence carries its selection (Binding selections), the member word it names, and the number of the same-named members
+        # of its owner with the number it selects, which the walk holds for it alone; the marks are cleared here, so that no later
+        # result carries them. 1 where it is kept, 0 where memory is short
+        bound:
+            arena :@KernelArena walk\arena
+            if: walk\result_count = walk\result_room
+                room :size_t 64U
+                if: walk\result_room != 0U
+                    room := 2U * walk\result_room
+                grown :@BindingResult (cast: (@BindingResult) Memory\count_size\allocate(room sizeof(BindingResult)))
+                if: grown = 0
+                    return: 0
+                if: walk\result_count != 0U
+                    Memory\destination_source_count\copy(grown walk\results walk\result_count * sizeof(BindingResult))
+                Memory\address\free(walk\results)
+                walk\results := grown
+                walk\result_room := room
+            made :@BindingResult (walk\results + walk\result_count)
+            made\key := key
+            made\noun := noun
+            made\kind := walk\kind
+            # a Structure that stands in a TYPE is the TYPE, though the steps of a path through it are its members as before
+            if: walk\typing != 0 && walk\kind = Binding\denotes\structure
+                made\kind := Binding\denotes\type
+            made\place := walk\place
+            made\selection := walk\selection
+            made\word := walk\member_word
+            made\count := walk\member_count
+            made\occurrence := walk\member_occurrence
+            walk\selection := 0
+            walk\member_word := 0
+            walk\member_count := 0U
+            walk\member_occurrence := 0U
+            made\target := walk\slot
+            made\container := walk\container
+            walk\result_count := walk\result_count + 1U
+            # a Structure that is called is a method of the call tree
+            if: walk\kind = Binding\denotes\method && walk\typing = 0
+                if: Binding\walk_to_int\reach(walk) < 0
+                    return: 0
+            return: 1
+    ---
+    walk_container_at_coded_to_int:
+        walk :@BindingWalk
+        container :@KernelLmx
+        at :size_t
+        coded :int
+        return: int
+        # what the field at at of container declares: 1 a variable (a record, a Frame that starts with the name it declares), 2 a
+        # Structure (in DATA only: a Frame in CODE is a call), 3 a TYPE alias (a name before ::), 4 a modifier, whose body declares, 5 an
+        # os receiver, whose branch that the target takes does, 0 nothing
+        declares:
+            arena :@KernelArena walk\arena
+            @@: slots := (cast: (@@) container\storage), place := slots + at
+            kind :int Printer\arena_place\field(arena place)
+            if: kind = Printer\field\record
+                return: 1
+            if: kind = Printer\field\atom
+                if: Printer\arena_place\operator(arena place) != 0 || Printer\arena_name\composite(arena Names\arena_slot\lookup(arena place)) != 0
+                    return: 0
+                sign :size_t Binding\arena_list_at_to_size_t\after(arena container at + 1U)
+                if: sign + 1U < length(container) && Printer\arena_place\field(arena slots + sign) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + sign) "::") != 0
+                    return: 3
+                return: 0
+            if: kind != Printer\field\frame
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena place)
+            if: Printer\arena_name_word\equals(arena head "os") != 0
+                return: 5
+            receiver :int Binding\walk_name_to_int\receiver(walk head)
+            if: receiver = Binding\receivers\plain
+                return: 0
+            if: receiver = Binding\receivers\modifier
+                return: 4
+            if: Binding\walk_container_at_to_int\typed(walk container at) != 0
+                return: 1
+            if: coded != 0
+                return: 0
+            return: 2
+    ---
+    walk_container_at_to_int:
+        walk :@BindingWalk
+        container :@KernelLmx
+        at :size_t
+        return: int
+        # whether the Frame at at of container declares the name its body starts with: its head is a TYPE, or it ends a TYPE written as a
+        # path under a pointer series, @Name\Name: x
+        typed:
+            arena :@KernelArena walk\arena
+            @@: slots := (cast: (@@) container\storage), place := slots + at
+            if: Printer\arena_place\field(arena place) != Printer\field\frame || opened() = 0
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena place)
+            if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
+                return: 1
+            if: at != 0U && Operand\arena_data_name_to_int\computed(arena container head) != 0
+                return: 1
+            back :size_t at
+            while: back >= 2U && Binding\arena_place_to_int\backslash(arena slots + (back - 1U)) != 0 && Printer\arena_place\field(arena slots + (back - 2U)) = Printer\field\atom && Printer\arena_place\operator(arena slots + (back - 2U)) = 0
+                back := back - 2U
+            if: back = at
+                return: 0
+            first :@KernelLmx Names\arena_slot\lookup(arena slots + back)
+            return: (cast: (int) (first != 0 && length(first) != 0U && ((cast: (@char) first\storage))@ = '@'))
+        # whether the body of the Frame at at starts with a word, the name it declares
+        opened:
+            arena :@KernelArena walk\arena
+            place :@@ ((cast: (@@) container\storage) + at)
+            body :@KernelLmx (cast: (@KernelLmx) place@)
+            name :size_t Binding\arena_list_at_to_size_t\after(arena body 0U)
+            return: (cast: (int) (name < length(body) && Printer\arena_place\field(arena (cast: (@@) body\storage) + name) = Printer\field\atom))
+        # the declaration of the field at at of container, bound at it: to the field itself, or refused (B4) where the level declares its
+        # name before; 0 where the field declares no variable, -1 where memory is short
+        declare:
+            arena :@KernelArena walk\arena
+            if: Binding\walk_container_at_coded_to_int\declares(walk container at walk\coded) != 1
+                return: 0
+            word :@KernelLmx Binding\walk_container_at_to_lmx\declared(walk container at)
+            if: word = 0
+                return: 0
+            first :@@ ((cast: (@@) container\storage) + at)
+            if: Binding\arena_name_to_int\portable(arena word) = 0
+                walk\refusal\rule := "S9"
+                walk\refusal\slot := first
+                return: 1
+            scan_failed :int 0
+            earlier :@@ Binding\walk_level_limit_word_coded_checked\find(walk container at word walk\coded @scan_failed)
+            if: scan_failed != 0
+                return: -1
+            if: earlier != 0 && walk\coded != 0
+                # two same-named places of one DATA are the same-named members of the bracket contract, section 10: the
+                # declaration binds, and the access without its occurrence is refused by the count of the members (B5). The
+                # redeclaration of one local of the CODE stays B4
+                before :size_t Binding\arena_list_slot_to_size_t\index(arena walk\container earlier)
+                if: Binding\walk_container_at_coded_to_int\declares(walk walk\container before walk\coded) = 1
+                    walk\refusal\rule := "B4"
+                    walk\refusal\slot := first
+                    return: 1
+            walk\kind := Binding\denotes\variable
+            walk\place := Binding\stands\input
+            if: walk\coded != 0
+                walk\place := Binding\stands\local
+            walk\slot := first
+            walk\container := container
+            if: Binding\walk_slot_int_to_int\bound(walk first Binding\nouns\declaration) = 0
+                return: -1
+            return: 0
+    ---
+    walk_container_at_to_lmx:
+        walk :@BindingWalk
+        container :@KernelLmx
+        at :size_t
+        return: @KernelLmx
+        # the name the field at at of container declares: that of a record, of an alias or of a member Structure, the first name in the
+        # body of a TYPE; 0 where there is none
+        declared:
+            arena :@KernelArena walk\arena
+            place :@@ ((cast: (@@) container\storage) + at)
+            kind :int Printer\arena_place\field(arena place)
+            if: kind = Printer\field\record || kind = Printer\field\atom
+                return: Names\arena_slot\lookup(arena place)
+            if: Binding\walk_container_at_to_int\typed(walk container at) = 0
+                return: Names\arena_slot\lookup(arena place)
+            body :@KernelLmx (cast: (@KernelLmx) place@)
+            name :size_t Binding\arena_list_at_to_size_t\after(arena body 0U)
+            if: name >= length(body)
+                return: 0
+            return: Names\arena_slot\lookup(arena (cast: (@@) body\storage) + name)
+    ---
+    walk_container_from_past_to_int:
+        walk :@BindingWalk
+        container :@KernelLmx
+        size_t: from past
+        return: int
+        # the description a name :: stands for, the fields of container from there to past: one DATA, a group of declarations or of TYPEs,
+        # or the address of a template, or TYPEs joined by ->; a value, a call or an operation of values is refused (B7), 1 with the
+        # refusal made, 0 otherwise, -1 where memory is short. Its words are looked up as every word is, back and up (B1 where none is
+        # seen, B9 outside the first build): a template that comes later is reached by a path through \
+        described:
+            arena :@KernelArena walk\arena
+            fields :@@
+            fields := (cast: (@@) container\storage)
+            i :size_t from
+            step :int 0
+            while: i < past
+                side :@@ (fields + i)
+                if: Binding\arena_place_to_int\skipped(arena side) != 0
+                    i := i + 1U
+                    continue
+                kind :int Printer\arena_place\field(arena side)
+                # a \ makes the word after it a member of what the path before it names, not a word looked up
+                if: Binding\arena_place_to_int\backslash(arena side) != 0
+                    step := 1
+                    i := i + 1U
+                    continue
+                if: step != 0
+                    step := 0
+                    i := i + 1U
+                    continue
+                value :int (cast: (int) (kind = Printer\field\literal || kind = Printer\field\record || kind = Printer\field\frame))
+                if: kind = Printer\field\atom && Printer\arena_place\operator(arena side) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena side) "->") = 0
+                    value := 1
+                if: value != 0
+                    walk\refusal\rule := "B7"
+                    walk\refusal\slot := side
+                    return: 1
+                # the words of the description are looked up as every word is: backward and upward from where they stand
+                if: kind = Printer\field\atom && Printer\arena_place\operator(arena side) = 0
+                    word :@KernelLmx Names\arena_slot\lookup(arena side)
+                    found :int Binding\walk_word_container_first\lookup(walk word container side)
+                    if: found < 0
+                        return: -1
+                    if: found = 0
+                        walk\refusal\rule := "B1"
+                        if: Binding\arena_name_to_int\outside(arena word) != 0
+                            walk\refusal\rule := "B9"
+                        walk\refusal\slot := side
+                        return: 1
+                i := i + 1U
+            return: 0
+    ---
+    walk_word_container_first:
+        walk :@BindingWalk
+        @KernelLmx: word container
+        first :@@
+        return: int
+        # looks word up from the Structure it stands in: the @ it starts with are pointers taken of what it goes on with, which
+        # is looked up in the Structures that hold the word, then in the other modules, in the records of the layout of each,
+        # and among the words of the language: 1 and walk\kind, walk\place and walk\slot where it is found, 0 where it is not,
+        # -1 where memory is short
+        lookup:
+            arena :@KernelArena walk\arena
+            ats :size_t Builder\word\ats(word)
+            tail :@KernelLmx word
+            if: ats != 0U && ats < length(word)
+                tail := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + ats length(word) - ats)
+                if: tail = 0
+                    return: -1
+            walk\place := 0
+            walk\slot := 0
+            walk\container := 0
+            # in the place of a TYPE, the first argument of cast and sizeof, a word spelled as a system TYPE, a pointer series before it
+            # or not, is that TYPE, and no Structure of the program hides it, as none does at the head of a declaration (Binding\receivers)
+            if: walk\typing != 0 && Types\arena_spelling\system(arena tail) != 0
+                walk\kind := Binding\denotes\type
+                return: 1
+            # a program that holds a module named sys (sys.lm2) has that Structure: its members are bound as the members of any Structure, a method such as
+            # sys\fromLmx is called as any is, and only what it does not hold is a receiver (member)
+            if: ats = 0U || ats < length(word)
+                found :int Binding\walk_tail_container_first\named(walk tail container first)
+                if: found != 0
+                    return: found
+            # sys is a root of the language that a program adds to: where the program holds no module of that name the steps under it are the words the language tells (member)
+            if: Printer\arena_name_word\equals(arena tail "sys") != 0
+                walk\kind := Binding\denotes\system
+                return: 1
+            if: Builder\arena_word\base(arena word) != 0
+                walk\kind := Binding\denotes\type
+                return: 1
+            if: Binding\arena_name_to_int\system(arena tail) != 0
+                walk\kind := Binding\denotes\system
+                return: 1
+            if: Binding\arena_name_to_int\door(arena word) != 0
+                # a door names a TYPE where its tail is a record of a layout, as c.timespec does
+                walk\slot := Binding\walk_name\door(walk word)
+                walk\kind := Binding\denotes\type
+                if: walk\slot = 0
+                    walk\kind := Binding\denotes\door
+                return: 1
+            return: 0
+    ---
+    walk_tail_container_first:
+        walk :@BindingWalk
+        @KernelLmx: tail container
+        first :@@
+        return: int
+        # a name looked up in the graph: in the Structures that hold the word, from the Structure it stands in up to the root of
+        # its module, then in the roots of the other modules and the layout records of each; 1 and walk\kind, walk\place and
+        # walk\slot where it is found, 0 where it is not, -1 where memory is short
+        named:
+            arena :@KernelArena walk\arena
+            if: Binding\walk_container_first_to_int\levels(walk container first) = 0
+                return: -1
+            i :size_t 0U
+            while: i < walk\count
+                level :@BindingLevel (walk\levels + i)
+                # the declarations of the DATA of the method are all seen from its CODE, a later one of CODE is not; the Structure
+                # that holds the word is seen by name, as every lexical ancestor is, wherever it stands in its own level
+                limit :size_t level\at
+                # a Structure above sees the field that holds the way down to the word, as a lexical ancestor is seen by name, but not the
+                # Frame whose head holds the square the word stands in: the extent is obtained before the declaration is made
+                if: i != 0U && level\before = 0
+                    limit := limit + 1U
+                if: level\coded = 0 && walk\coded != 0
+                    limit := length(level\structure)
+                scan_failed :int 0
+                slot :@@ Binding\walk_level_limit_word_coded_checked\find(walk level\structure limit tail level\coded @scan_failed)
+                if: scan_failed != 0
+                    return: -1
+                if: slot != 0
+                    Binding\walk_slot_level\found(walk slot level)
+                    return: 1
+                i := i + 1U
+            outer :@BindingLevel (walk\levels + (walk\count - 1U))
+            modules :@@ (cast: (@@) walk\roots\storage)
+            m :size_t 0U
+            while: m < length(walk\roots)
+                module :@KernelLmx (cast: (@KernelLmx) modules[m])
+                if: module != outer\structure
+                    # the roots of the other modules hold Structures, found by their names
+                    slot :@@ Names\arena_structure_name_index\field(arena module tail 0U)
+                    declares :int 0
+                    if: slot != 0
+                        declares := Binding\walk_container_at_coded_to_int\declares(walk module Binding\arena_list_slot_to_size_t\index(arena module slot) 0)
+                    if: slot != 0 && declares != 0 && declares != 5
+                        walk\container := module
+                        Binding\walk_slot_level\found(walk slot outer)
+                        if: walk\kind = Binding\denotes\variable
+                            walk\place := Binding\stands\module
+                        return: 1
+                m := m + 1U
+            # a record of a layout is a TYPE of the language
+            record :@@ Binding\walk_name\record(walk tail)
+            if: record = 0
+                return: 0
+            walk\kind := Binding\denotes\type
+            walk\place := 0
+            walk\slot := record
+            return: 1
+    ---
+    walk_name:
+        walk :@BindingWalk
+        name :@KernelLmx
+        return: @@
+        # the slot of the record of a layout that name is, looked for in the layout of each module; 0 where it is none
+        record:
+            arena :@KernelArena walk\arena
+            modules :@@ (cast: (@@) walk\roots\storage)
+            m :size_t 0U
+            while: m < length(walk\roots)
+                registry :@@ Names\arena_structure_name_index\field(arena (cast: (@KernelLmx) modules[m]) walk\layout 0U)
+                if: registry != 0
+                    slot :@@ Names\arena_structure_name_index\field(arena (cast: (@KernelLmx) registry@) name 0U)
+                    if: slot != 0
+                        walk\container := (cast: (@KernelLmx) registry@)
+                        return: slot
+                m := m + 1U
+            return: Binding\walk_name\declared(walk name)
+        # the record that an L1 text declares: its unit holds the records of its frames and its context as the items `struct: Name` of its
+        # declarations, the first word of an item names the record, and the lines under it are the group that follows the word, whose fields
+        # are those of the record; a function pointer type, the item `fnptr: Name (parameters) result`, is named the same way, and the group
+        # that follows its name is the parameters; the slot of that group, 0 where no item is named so
+        declared:
+            # only the root the driver named holds the declarations of an L1 text: a program of L2 names none, and asks nothing of the roots
+            if: walk\declarations = 0
+                return: 0
+            arena :@KernelArena walk\arena
+            @KernelLmx:
+                item := Names\arena_bytes_count\intern(arena "struct" 6U)
+                pointer_item := Names\arena_bytes_count\intern(arena "fnptr" 5U)
+            if: item = 0 || pointer_item = 0
+                if: walk\lookup_failed != 0
+                    (walk\lookup_failed)@ := 1
+                return: 0
+            root :@KernelLmx walk\declarations
+            cells :@@ (cast: (@@) root\storage)
+            c :size_t 0U
+            while: c < length(root)
+                if: (Names\arena_slot\lookup(arena cells + c) = item || Names\arena_slot\lookup(arena cells + c) = pointer_item) && Records\value\type_of((cast: (@byte) cells[c])) = Types\arena_to_ref_lmx\structure(arena)
+                    declared :@KernelLmx (cast: (@KernelLmx) cells[c])
+                    if: length(declared) >= 2U && Names\arena_slot\lookup(arena (cast: (@@) declared\storage)) = name && Records\value\type_of((cast: (@byte) (cast: (@@) declared\storage)[1])) = Types\arena_to_ref_lmx\structure(arena)
+                        walk\container := declared
+                        return: (cast: (@@) declared\storage) + 1U
+                c := c + 1U
+            return: 0
+        # the record of a layout that a door word names by its tail, `c.` or `py.` before it; 0 where it names none
+        door:
+            arena :@KernelArena walk\arena
+            from :size_t (cast: (size_t) Binding\arena_name_to_int\door(arena name))
+            if: from = 0U || from >= length(name)
+                return: 0
+            tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) + from length(name) - from)
+            if: tail = 0
+                if: walk\lookup_failed != 0
+                    (walk\lookup_failed)@ := 1
+                return: 0
+            return: Binding\walk_name\record(walk tail)
+    ---
+    walk_slot_level:
+        walk :@BindingWalk
+        slot :@@
+        level :@BindingLevel
+        # what the slot a word was found at declares, into walk\kind, walk\place and walk\slot: a variable stands where its
+        # level is, in the DATA of the method (input), in a Structure above it (group), at the root of a module, or in CODE
+        found:
+            arena :@KernelArena walk\arena
+            declares :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container slot) level\coded)
+            walk\slot := slot
+            walk\place := 0
+            walk\kind := Binding\denotes\structure
+            if: declares = 3
+                walk\kind := Binding\denotes\type
+            if: declares != 1
+                return
+            walk\kind := Binding\denotes\variable
+            if: level\coded != 0
+                walk\place := Binding\stands\local
+            else:
+                walk\place := Binding\stands\group
+                if: level\structure = walk\group
+                    walk\place := Binding\stands\input
+                if: level\structure\parent = 0
+                    walk\place := Binding\stands\module
+    ---
+    walk_container_first_to_int:
+        walk :@BindingWalk
+        container :@KernelLmx
+        first :@@
+        return: int
+        # the Structures a word stands in, into walk\levels, from the Structure it stands in upward to the root of its module,
+        # each with the number of the field that holds the way down to the word; 0 where memory is short
+        levels:
+            arena :@KernelArena walk\arena
+            walk\count := 0U
+            level :@KernelLmx container
+            at :size_t (cast: (size_t) (first - (cast: (@@) level\storage)))
+            int: coded := walk\coded, entered := 0
+            while: level != 0
+                if: walk\count = walk\capacity
+                    walk\capacity := 2U * walk\capacity
+                    grown :@BindingLevel (cast: (@BindingLevel) Memory\count_size\allocate(walk\capacity sizeof(BindingLevel)))
+                    if: grown = 0
+                        return: 0
+                    Memory\destination_source_count\copy(grown walk\levels walk\count * sizeof(BindingLevel))
+                    Memory\address\free(walk\levels)
+                    walk\levels := grown
+                made :@BindingLevel (walk\levels + walk\count)
+                made\structure := level
+                made\at := at
+                made\coded := coded
+                made\before := entered
+                entered := 0
+                walk\count := walk\count + 1U
+                if: level = walk\code
+                    coded := 0
+                above :@KernelLmx level\parent
+                if: above != 0
+                    at := Binding\arena_list_child_to_size_t\position(arena above level)
+                if: above = 0
+                    above := Binding\walk_level_to_ref_lmx\bridged(walk level)
+                    at := walk\bridge_at
+                    entered := 1
+                if: above = 0
+                    break
+                level := above
+            return: 1
+    ---
+    arena_value_size_t_to_int:
+        arena :@KernelArena
+        value :@byte
+        result :@size_t
+        return: int
+        # the number a literal record holds, as an occurrence: 1 and result where it is a number of an integer TYPE written in
+        # decimal, hexadecimal or octal, 0 for any other record
+        number:
+            type :@KernelLmx Records\value\type_of(value)
+            family :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: family\family != Types\arena_to_ref_lmx\decimal(arena) && family\family != Types\arena_to_ref_lmx\hex(arena) && family\family != Types\arena_to_ref_lmx\octal(arena)
+                return: 0
+            cell :@KernelLmx (cast: (@KernelLmx) family\target)
+            if: cell = 0
+                return: 0
+            target :@KernelLmx (cast: (@KernelLmx) (cast: (@@) cell)[0])
+            if: target = 0
+                return: 0
+            numeric :@KernelLmx Types\item_to_ref_lmx\numeric(target)
+            if: numeric != Types\arena_to_ref_lmx\signed_class(arena) && numeric != Types\arena_to_ref_lmx\unsigned_class(arena)
+                return: 0
+            result@ := (cast: (size_t) Printer\source_width\read(value, Types\item\bytes(target)))
+            return: 1
+    ---
+    walk_before_to_int:
+        walk :@BindingWalk
+        kind :int
+        target :@@
+        container :@KernelLmx
+        return: int
+        # what the steps after a node bound to the slot target of container select from: 1 and walk\owner, the Structure it denotes, or
+        # the record its TYPE names, one pointer level at most; 2 where it is a value that no step goes through (B3); 0 where it is no
+        # more than a word of the language, a door or a TYPE that tells nothing; -1 where memory is short
+        owner:
+            arena :@KernelArena walk\arena
+            if: target = 0
+                return: 0
+            walk\slot := target
+            walk\container := container
+            if: kind = Binding\denotes\variable
+                return: Binding\walk_slot_to_int\owner(walk target)
+            if: (kind = Binding\denotes\structure || kind = Binding\denotes\type) && Binding\walk_container_at_coded_to_int\declares(walk container Binding\arena_list_slot_to_size_t\index(arena container target) 0) = Binding\denotes\structure
+                walk\owner := (cast: (@KernelLmx) target@)
+                return: 1
+            return: 0
+    ---
+    walk_slot_to_int:
+        walk :@BindingWalk
+        slot :@@
+        return: int
+        # what a step through the variable declared at a slot selects from, as walk_before_to_int says: a record of the layout, or
+        # lmx, whose record is that of the layout, or a Structure that is its TYPE, one pointer level at most; a number, or a
+        # pointer to nothing, selects nothing
+        owner:
+            if: Binding\walk_slot_to_int\shape(walk slot) < 0
+                return: -1
+            if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\link || walk\shape = Binding\shapes\model
+                if: walk\pointers > 1U
+                    return: 2
+                return: 1
+            if: walk\shape = Binding\shapes\number || walk\shape = Binding\shapes\nothing
+                return: 2
+            return: 0
+        # what the TYPE of the variable declared at a slot is, as Binding\shapes numbers it, into walk\shape, with the levels of
+        # pointer into walk\pointers and, where it is a record of the layout, lmx, or a Structure, that into walk\owner, and where it
+        # is a named signature, its slot into walk\alias: a Frame names the TYPE in its head, the @ it starts with are pointers to
+        # it, and a record of a layout, or a door that names one, is the record; a Structure or a signature is looked up as every
+        # word is, back and up from the declaration; -1 where memory is short
+        shape:
+            arena :@KernelArena walk\arena
+            walk\shape := Binding\shapes\unknown
+            walk\pointers := 0U
+            field :int Printer\arena_place\field(arena slot)
+            if: field = Printer\field\record
+                return: Binding\walk_type_to_int\shape(walk Records\value\type_of((cast: (@byte) slot@)))
+            if: field != Printer\field\frame
+                return: 0
+            # a TYPE written as a path, @Name\Name: x, is no TYPE that its Frame names alone: path reads it
+            if: walk\container != 0
+                at :size_t Binding\arena_list_slot_to_size_t\index(arena walk\container slot)
+                if: at >= 1U && at < length(walk\container) && Binding\arena_place_to_int\backslash(arena (cast: (@@) walk\container\storage) + (at - 1U)) != 0
+                    return: Binding\walk_slot_to_int\path(walk slot)
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: head = 0 || Printer\arena_name\composite(arena head) != 0
+                return: 0
+            ats :size_t Builder\word\ats(head)
+            if: ats = length(head)
+                return: 0
+            base :@KernelLmx head
+            if: ats != 0U
+                base := Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + ats length(head) - ats)
+                if: base = 0
+                    return: -1
+            record :@@ Binding\walk_name\record(walk base)
+            if: record = 0 && Binding\arena_name_to_int\door(arena base) != 0
+                record := Binding\walk_name\door(walk base)
+            if: record != 0
+                walk\shape := Binding\shapes\record
+                walk\pointers := ats
+                walk\owner := (cast: (@KernelLmx) record@)
+                return: 0
+            if: Binding\walk_type_to_int\shape(walk Types\arena_spelling\system(arena base)) < 0
+                return: -1
+            walk\pointers := walk\pointers + ats
+            if: walk\shape != Binding\shapes\unknown || Builder\arena_word\base(arena base) != 0
+                return: 0
+            return: Binding\walk_slot_base_to_int\named(walk slot base)
+        # what a TYPE written as a path, @Name\Name: x, is, as shape says: the words that stand before the Frame at slot in walk\container, each followed by a
+        # backslash, the first with the @ of the pointer, looked up as every word is, back and up from where it stands, and each next one a Structure that is a member of
+        # the one before; the name the Frame starts with is then a member of the last, and where it is a TYPE alias of the program, a name before ::, the shape is
+        # signature, with the pointers the first word has and the alias (shape and walk\alias; the rest of the walk is left as it was). A path that names no such alias
+        # leaves the shape unknown. 0, or -1 where memory is short
+        path:
+            arena :@KernelArena walk\arena
+            list :@KernelLmx walk\container
+            at :size_t Binding\arena_list_slot_to_size_t\index(arena list slot)
+            items :@@ (cast: (@@) list\storage)
+            back :size_t at
+            while: back >= 2U && Binding\arena_place_to_int\backslash(arena items + (back - 1U)) != 0 && (Printer\arena_place\field(arena items + (back - 2U)) = Printer\field\atom || Printer\arena_place\field(arena items + (back - 2U)) = Printer\field\frame)
+                back := back - 2U
+            first :@KernelLmx Names\arena_slot\lookup(arena items + back)
+            pointers :size_t Builder\word\ats(first)
+            if: first = 0 || back = at || pointers = 0U || pointers >= length(first)
+                return: 0
+            base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) first\storage) + pointers length(first) - pointers)
+            if: base = 0
+                return: -1
+            int: kind := walk\kind, place := walk\place
+            held :@@ walk\slot
+            held_container :@KernelLmx walk\container
+            coded :int walk\coded
+            walk\coded := 0
+            current :@KernelLmx 0
+            if: Binding\walk_word_container_first\lookup(walk base list items + back) > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
+                current := (cast: (@KernelLmx) (walk\slot)@)
+            i :size_t (back + 2U)
+            while: current != 0 && i < at
+                word :@KernelLmx Names\arena_slot\lookup(arena items + i)
+                made :size_t Binding\walk_level_word_occurrence\count(walk current word 0U 0)
+                step :@@ walk\slot
+                step_container :@KernelLmx walk\container
+                current := 0
+                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = 2
+                    current := (cast: (@KernelLmx) step@)
+                i := i + 2U
+            alias :@@ 0
+            alias_container :@KernelLmx 0
+            if: current != 0
+                made_alias :size_t Binding\walk_level_word_occurrence\count(walk current Names\arena_slot\lookup(arena slot) 0U 0)
+                if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0 && Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0) = 3
+                    alias := walk\slot
+                    alias_container := walk\container
+            walk\kind := kind
+            walk\place := place
+            walk\slot := held
+            walk\container := held_container
+            walk\coded := coded
+            if: alias = 0
+                return: 0
+            walk\shape := Binding\shapes\signature
+            walk\pointers := pointers
+            walk\alias := alias
+            walk\alias_container := alias_container
+            return: 0
+        # whether the DATA of the Structure at a slot, called, declares a result: a field return, or one in the branch of an os receiver
+        # that the target takes; 1 where its DATA is not found
+        returns:
+            arena :@KernelArena walk\arena
+            data :@KernelLmx Binding\walk_slot_to_lmx\data(walk slot)
+            if: data = 0
+                return: 1
+            slots :@@ (cast: (@@) data\storage)
+            i :size_t 0U
+            while: i < length(data)
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                    head :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                    if: Printer\arena_name_word\equals(arena head "return") != 0
+                        return: 1
+                    if: Printer\arena_name_word\equals(arena head "os") != 0
+                        taken :@@ Binding\walk_receiver_to_ref\chosen(walk (cast: (@KernelLmx) slots[i]))
+                        if: taken != 0
+                            branch :@KernelLmx (cast: (@KernelLmx) taken@)
+                            inside :@@ (cast: (@@) branch\storage)
+                            j :size_t 0U
+                            while: j < length(branch)
+                                if: Printer\arena_place\field(arena inside + j) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inside + j) "return") != 0
+                                    return: 1
+                                j := j + 1U
+                i := i + 1U
+            return: 0
+        # what the field at a slot is, bound as a member: a variable that is a field, a Structure, or a TYPE alias
+        found:
+            arena :@KernelArena walk\arena
+            walk\place := 0
+            walk\kind := Binding\denotes\structure
+            declares :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container slot) 0)
+            if: declares = 3
+                walk\kind := Binding\denotes\type
+            if: declares = 1
+                walk\kind := Binding\denotes\variable
+                walk\place := Binding\stands\field
+            walk\slot := slot
+            return: 0
+    ---
+    walk_slot_base_to_int:
+        walk :@BindingWalk
+        slot :@@
+        base :@KernelLmx
+        return: int
+        # where the TYPE word of the variable declared at a slot, a Frame, names a Structure or a named signature, looked up back and
+        # up from where it is declared: the shape model, with the Structure in walk\owner, or signature, with the alias in
+        # walk\alias; the rest of the walk is left as it was. 0 where it names neither, -1 where memory is short
+        named:
+            arena :@KernelArena walk\arena
+            if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            @KernelLmx: frame := (cast: (@KernelLmx) slot@), container := frame\parent
+            if: container = 0
+                return: 0
+            int: kind := walk\kind, place := walk\place
+            held :@@ walk\slot
+            held_container :@KernelLmx walk\container
+            coded :int walk\coded
+            walk\coded := 0
+            int:
+                found := Binding\walk_word_container_first\lookup(walk base container slot)
+                seen := walk\kind
+            target :@@ walk\slot
+            target_container :@KernelLmx walk\container
+            walk\kind := kind
+            walk\place := place
+            walk\slot := held
+            walk\container := held_container
+            walk\coded := coded
+            if: found < 0
+                return: -1
+            if: found = 0 || target = 0
+                return: 0
+            declares :int Binding\walk_container_at_coded_to_int\declares(walk target_container Binding\arena_list_slot_to_size_t\index(arena target_container target) 0)
+            if: seen = Binding\denotes\structure && declares = Binding\denotes\structure
+                walk\shape := Binding\shapes\model
+                walk\owner := (cast: (@KernelLmx) target@)
+            if: seen = Binding\denotes\type && declares = 3
+                walk\shape := Binding\shapes\signature
+                walk\alias := target
+                walk\alias_container := target_container
+            return: 0
+    ---
+    walk_slot_to_lmx:
+        walk :@BindingWalk
+        slot :@@
+        return: @KernelLmx
+        # the DATA of the Structure at a slot, called: the Structure above it, or the one above the receiver where that Structure is a
+        # branch of an os receiver, which stands in the place of the receiver
+        data:
+            arena :@KernelArena walk\arena
+            @KernelLmx: callee := (cast: (@KernelLmx) slot@), level := callee\parent
+            while: level != 0 && level\parent != 0 && level\parent\parent != 0
+                @KernelLmx: receiver := level\parent, above := receiver\parent
+                at :size_t Binding\arena_list_child_to_size_t\position(arena above receiver)
+                if: at >= length(above) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at) "os") = 0
+                    break
+                level := above
+            return: level
+        # the DATA that a named signature describes, where it names one: the group of declarations it is, or the template Structure
+        # its right side names by a word or by a path from a word, looked up back and up from the signature; 0 where it names none
+        # (TYPEs joined by ->). The signature is the name at walk\alias of the Structure walk\alias_container
+        template:
+            arena :@KernelArena walk\arena
+            line :@KernelLmx walk\alias_container
+            if: line = 0
+                return: 0
+            fields :@@
+            fields := (cast: (@@) line\storage)
+            size_t:
+                at := Binding\arena_list_slot_to_size_t\index(arena line walk\alias)
+                sign := Binding\arena_list_at_to_size_t\after(arena line at + 1U)
+                i := Binding\arena_list_at_to_size_t\after(arena line sign + 1U)
+                past := Binding\arena_list_at_to_size_t\expression(arena line i)
+            if: i >= past
+                return: 0
+            kind :int Printer\arena_place\field(arena fields + i)
+            if: kind = Printer\field\group
+                return: (cast: (@KernelLmx) fields[i])
+            if: kind != Printer\field\atom || Printer\arena_place\operator(arena fields + i) != 0
+                return: 0
+            int: seen := walk\kind, place := walk\place
+            held :@@ walk\slot
+            held_container :@KernelLmx walk\container
+            coded :int walk\coded
+            walk\coded := 0
+            current :@KernelLmx 0
+            found :int Binding\walk_word_container_first\lookup(walk Names\arena_slot\lookup(arena fields + i) line fields + i)
+            if: found > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
+                current := (cast: (@KernelLmx) (walk\slot)@)
+            i := i + 1U
+            while: current != 0 && i + 1U < past && Binding\arena_place_to_int\backslash(arena fields + i) != 0
+                word :@KernelLmx Names\arena_slot\lookup(arena fields + (i + 1U))
+                made :size_t Binding\walk_level_word_occurrence\count(walk current word 0U 0)
+                step :@@ walk\slot
+                step_container :@KernelLmx walk\container
+                current := 0
+                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = Binding\denotes\structure
+                    current := (cast: (@KernelLmx) step@)
+                i := i + 2U
+            if: i < past
+                current := 0
+            walk\kind := seen
+            walk\place := place
+            walk\slot := held
+            walk\container := held_container
+            walk\coded := coded
+            return: current
+        # the method whose address the Frame at a slot has as its value: `@Name: place @Group\method`, the value a path that starts with the one @ of an address, its first word
+        # looked up as every word is, back and up from where it stands, and each next one a Structure that is a member of the one before; 0 where the value is no such path or
+        # names none. The walk is left as it was
+        referred:
+            arena :@KernelArena walk\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            frame :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: frame = 0 || length(frame) < 2U
+                return: 0
+            items :@@ (cast: (@@) frame\storage)
+            if: Printer\arena_place\field(arena items + 1U) != Printer\field\atom || Printer\arena_place\operator(arena items + 1U) != 0
+                return: 0
+            first :@KernelLmx Names\arena_slot\lookup(arena items + 1U)
+            if: first = 0 || Builder\word\ats(first) != 1U || length(first) < 2U
+                return: 0
+            base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) first\storage) + 1U length(first) - 1U)
+            if: base = 0
+                return: 0
+            int: seen := walk\kind, place := walk\place
+            held :@@ walk\slot
+            held_container :@KernelLmx walk\container
+            coded :int walk\coded
+            walk\coded := 0
+            current :@KernelLmx 0
+            if: Binding\walk_word_container_first\lookup(walk base frame items + 1U) > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
+                current := (cast: (@KernelLmx) (walk\slot)@)
+            i :size_t 2U
+            while: current != 0 && i + 1U < length(frame) && Binding\arena_place_to_int\backslash(arena items + i) != 0
+                word :@KernelLmx Names\arena_slot\lookup(arena items + (i + 1U))
+                made :size_t Binding\walk_level_word_occurrence\count(walk current word 0U 0)
+                step :@@ walk\slot
+                step_container :@KernelLmx walk\container
+                current := 0
+                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = Binding\denotes\structure
+                    current := (cast: (@KernelLmx) step@)
+                i := i + 2U
+            if: i != length(frame)
+                current := 0
+            walk\kind := seen
+            walk\place := place
+            walk\slot := held
+            walk\container := held_container
+            walk\coded := coded
+            return: current
+    ---
+    walk_type_to_int:
+        walk :@BindingWalk
+        type :@KernelLmx
+        return: int
+        # what a value of a system TYPE is, as Binding\shapes numbers it, into walk\shape, and with the pointer levels of the TYPE into
+        # walk\pointers: a scalar is a number, a pointer to nothing is none, lmx, whose record is that of the layout, is a link,
+        # any other TYPE tells nothing; -1 where memory is short
+        shape:
+            @KernelArena:
+                arena := walk\arena
+                canonical := Types\arena_to_ref_KernelArena\canonical(arena)
+            walk\shape := Binding\shapes\unknown
+            walk\pointers := 0U
+            if: type = 0
+                return: 0
+            pointers :size_t 0U
+            base :@KernelLmx type
+            # a declaration without a value is the absent record of its TYPE, which is the target of the TYPE of that record
+            written :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: written\family = Types\arena_to_ref_lmx\absent_size(arena)
+                declared :@@ (cast: (@@) written\target)
+                base := (cast: (@KernelLmx) declared@)
+            while: base != 0
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) base\storage)
+                if: shape\family != Types\arena_to_ref_lmx\pointer(arena)
+                    break
+                pointers := pointers + 1U
+                target :@@ (cast: (@@) shape\target)
+                base := (cast: (@KernelLmx) target@)
+            walk\pointers := pointers
+            if: base = 0
+                walk\shape := Binding\shapes\nothing
+                return: 0
+            if: Types\arena_type_to_int\scalar(canonical base) != 0 || Types\item_to_ref_lmx\numeric(base) != 0
+                walk\shape := Binding\shapes\number
+                return: 0
+            if: base != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            name :@KernelLmx Names\arena_bytes_count\intern(arena "lmx" 3U)
+            if: name = 0
+                return: -1
+            record :@@ Binding\walk_name\record(walk name)
+            if: record = 0
+                return: 0
+            walk\shape := Binding\shapes\link
+            walk\owner := (cast: (@KernelLmx) record@)
+            return: 0
+    ---
+    walk_to_int:
+        walk :@BindingWalk
+        return: int
+        # whether what walk\kind and walk\slot name can head a call: 0 where it can, 1 where it cannot (a TYPE, a number or a record
+        # of the layout), -1 where memory is short. Any Structure is called as it is, a pointer to one, to lmx or to nothing is the
+        # link to what it calls, and a TYPE that tells nothing is left to the types
+        callable:
+            if: walk\kind = Binding\denotes\type
+                return: 1
+            if: walk\kind != Binding\denotes\variable
+                return: 0
+            if: Binding\walk_slot_to_int\shape(walk walk\slot) < 0
+                return: -1
+            if: walk\shape = Binding\shapes\record && pointer_record() != 0
+                return: 0
+            return: (cast: (int) (walk\shape = Binding\shapes\number || walk\shape = Binding\shapes\record))
+        # whether walk\owner, the record that a TYPE names, is a function pointer type that the L1 text declares: the group of the parameters
+        # of an item `fnptr: Name (parameters) result`, which a variable of the TYPE calls as it is
+        pointer_record:
+            if: walk\declarations = 0 || walk\owner = 0 || walk\owner\parent = 0
+                return: 0
+            arena :@KernelArena walk\arena
+            pointer_item :@KernelLmx Names\arena_bytes_count\intern(arena "fnptr" 5U)
+            if: pointer_item = 0
+                return: 0
+            root :@KernelLmx walk\declarations
+            cells :@@ (cast: (@@) root\storage)
+            c :size_t 0U
+            while: c < length(root)
+                if: Names\arena_slot\lookup(arena cells + c) = pointer_item && (cast: (@KernelLmx) cells[c]) = walk\owner\parent
+                    return: 1
+                c := c + 1U
+            return: 0
+        # Registration is keyed by the method address, independent of DATA.
+        operator:
+            if: walk\slot = 0
+                return: 0
+            return: Operand\walk_operation_row_to_int\read(walk (walk\slot)@ 0) > 0
+        # whether the Structure at walk\slot is a matrix operator: the operator also declares the matrix field args
+        matrix:
+            if: operator() = 0
+                return: 0
+            arena :@KernelArena walk\arena
+            @KernelLmx:
+                data := Binding\walk_slot_to_lmx\data(walk walk\slot)
+                args := Names\arena_bytes_count\intern(arena "args" 4U)
+            if: data = 0 || args = 0
+                return: 0
+            held :@@ walk\slot
+            has :int (cast: (int) (Binding\walk_level_word_occurrence\count(walk data args 0U 0) != 0U))
+            walk\slot := held
+            return: has
+        # whether a call of what walk\kind and walk\slot name gives a value: a Structure of the program does where its DATA has a return,
+        # and what is no such Structure (a pointer, a door, a form of the language) is taken to
+        yields:
+            if: walk\kind != Binding\denotes\method
+                return: 1
+            return: Binding\walk_slot_to_int\returns(walk walk\slot)
+        # a Structure that a node is bound to, added to the work of the call tree where the walk was given one: a Structure that is
+        # called, or whose address is taken. 0, or -1 where memory is short
+        reach:
+            arena :@KernelArena walk\arena
+            if: walk\work = 0 || walk\slot = 0
+                return: 0
+            if: walk\kind != Binding\denotes\structure && walk\kind != Binding\denotes\method
+                return: 0
+            if: Records\value\type_of((cast: (@byte) (walk\slot)@)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            if: Binding\work_method\add(walk\work (cast: (@KernelLmx) (walk\slot)@)) < 0
+                return: -1
+            return: 0
+        # a context made by make, freed: 0
+        release:
+            Memory\address\free(walk\levels)
+            Memory\address\free(walk\frames)
+            Memory\address\free(walk\results)
+            Memory\address\free(walk\contracts)
+            Memory\address\free(walk\fields)
+            Memory\address\free(walk\lists)
+            Memory\address\free(walk)
+            return: 0
+    ---
+    walk_level_to_ref_lmx:
+        walk :@BindingWalk
+        level :@KernelLmx
+        return: @KernelLmx
+        # where a Structure that has no parent is read from: the head of a Frame is a Structure of its own, whose squares stand where the
+        # Frame does, so that a word in a square sees what a word sees at the field of the Frame in the list that holds it. The list,
+        # and in walk\bridge_at the number of the field; 0 where there is none
+        bridged:
+            arena :@KernelArena walk\arena
+            held :size_t (walk\depth + 1U)
+            while: held != 0U
+                held := held - 1U
+                frame :@BindingFrame (walk\frames + held)
+                if: frame\opening = Binding\openings\head && frame\opener != 0 && Names\arena_slot\lookup(arena frame\opener) = level
+                    walk\bridge_at := Binding\arena_list_slot_to_size_t\index(arena frame\placed frame\opener)
+                    return: frame\placed
+            return: 0
+    ---
+    walk_slot_to_ref_slot:
+        walk :@BindingWalk
+        slot :@@
+        return: @@
+        # the slot where a refusal at slot is told: a square of a head is no field of any list, so the refusal stands at the field of the
+        # Frame whose head holds the square, the outermost where a head stands in a square; the slot itself where it is in none
+        anchored:
+            arena :@KernelArena walk\arena
+            @@: told := slot, current := slot
+            guard :size_t 0U
+            while: guard <= walk\list_count
+                guard := guard + 1U
+                at :size_t 0U
+                found :int 0
+                while: at < walk\list_count && found = 0
+                    row :@BindingList (walk\lists + at)
+                    place :size_t (cast: (size_t) (current - (cast: (@@) row\list\storage)))
+                    if: place < length(row\list)
+                        found := 1
+                        if: row\opening = Binding\openings\head
+                            told := row\opener
+                        current := row\opener
+                    at := at + 1U
+                if: found = 0 || current = 0
+                    break
+            return: told
+    ---
+    walk_level_word_occurrence:
+        walk :@BindingWalk
+        @KernelLmx: level word
+        occurrence :size_t
+        coded :int
+        return: size_t
+        # how many fields of level declare word, those under its modifiers among them, or, where word is 0, how many variables it
+        # declares; coded says that level is the CODE of a method or a block in one: there a Frame is a call and no member
+        # Structure, so no plain Frame declares and the count is of the declarations only, as one level introduces them
+        # (declaration visibility: a declaration of a nested block or of another method is no occurrence of this level);
+        # walk\slot is the slot of the one at occurrence, 0 where there is none; the largest size_t where memory is
+        # short. A Frame after a \ is a step of a path, which declares nothing unless it ends a TYPE written as a path
+        count:
+            arena :@KernelArena walk\arena
+            room :size_t 8U
+            stack :@BindingScan (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
+            if: stack = 0
+                return: (cast: (size_t) -1)
+            walk\slot := 0
+            walk\guarded := 0
+            stack\parent := level
+            stack\next := 0U
+            size_t: depth := 0U, total := 0U
+            while: 1
+                top :@BindingScan (stack + depth)
+                here :@KernelLmx top\parent
+                if: top\next >= length(here)
+                    if: depth = 0U
+                        break
+                    depth := depth - 1U
+                    continue
+                index :size_t top\next
+                top\next := index + 1U
+                slots :@@ (cast: (@@) here\storage)
+                if: index != 0U && Binding\arena_place_to_int\backslash(arena slots + (index - 1U)) != 0 && Binding\walk_container_at_to_int\typed(walk here index) = 0
+                    continue
+                declares :int Binding\walk_container_at_coded_to_int\declares(walk here index coded)
+                # a member Structure is a declaration of the DATA alone; in CODE a Frame is a call, which declares nothing
+                if: declares = 0 && coded = 0 && Printer\arena_place\field(arena slots + index) = Printer\field\frame
+                    head :@KernelLmx Names\arena_slot\lookup(arena slots + index)
+                    if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\plain
+                        declares := 2
+                # an os receiver holds the members of the branch that the target takes; where no target is given it tells nothing
+                if: declares = 5 && walk\target = 0
+                    walk\guarded := 1
+                    continue
+                if: declares = 4 || declares = 5
+                    inside :@KernelLmx (cast: (@KernelLmx) slots[index])
+                    if: declares = 5
+                        taken :@@ Binding\walk_receiver_to_ref\chosen(walk inside)
+                        inside := 0
+                        if: taken != 0
+                            inside := (cast: (@KernelLmx) taken@)
+                    if: inside = 0
+                        continue
+                    if: depth + 1U = room
+                        room := 2U * room
+                        grown :@BindingScan (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
+                        if: grown = 0
+                            Memory\address\free(stack)
+                            return: (cast: (size_t) -1)
+                        Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(BindingScan))
+                        Memory\address\free(stack)
+                        stack := grown
+                    depth := depth + 1U
+                    pushed :@BindingScan (stack + depth)
+                    pushed\parent := inside
+                    pushed\next := 0U
+                    continue
+                # the fields named word, of any kind; where no word is given, the variables, in order
+                hit :int (cast: (int) (word = 0 && declares = 1))
+                if: word != 0 && declares != 0 && Binding\walk_container_at_to_lmx\declared(walk here index) = word
+                    hit := 1
+                if: hit != 0
+                    if: total = occurrence
+                        walk\slot := slots + index
+                        walk\container := here
+                    total := total + 1U
+            Memory\address\free(stack)
+            return: total
+    ---
+    walk_level_limit_word_coded:
+        walk :@BindingWalk
+        level :@KernelLmx
+        limit :size_t
+        word :@KernelLmx
+        coded :int
+        return: @@
+        # Preserve the original five-input API. Its temporary status is always
+        # supplied to the separate checked DATA, never inherited from a caller.
+        find:
+            ignored :int 0
+            return: Binding\walk_level_limit_word_coded_checked\find(walk level limit word coded @ignored)
+        ---
+    ---
+    walk_level_limit_word_coded_checked:
+        walk :@BindingWalk
+        level :@KernelLmx
+        limit :size_t
+        word :@KernelLmx
+        coded :int
+        failed :@int 0
+        return: @@
+        # the slot of the first declaration of word among the first limit fields of level, those of the modifiers among
+        # them; 0 where there is none. A Frame after a \ is a step of a path, which declares nothing unless it ends a TYPE written as a path
+        find:
+            arena :@KernelArena walk\arena
+            # Checked calls always supply this argument. Do not retain their
+            # possibly stack-owned status address in the active DATA record.
+            failure_out :@int failed
+            failed := 0
+            # The checked contract requires a status destination. A caller
+            # without one is refused before the scan or any allocation.
+            if: failure_out = 0
+                return: 0
+            failure_out@ := 0
+            room :size_t 8U
+            stack :@BindingScan (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
+            if: stack = 0
+                if: failure_out != 0
+                    failure_out@ := 1
+                return: 0
+            stack\parent := level
+            depth :size_t 0U
+            found :@@ 0
+            while: found = 0
+                top :@BindingScan (stack + depth)
+                here :@KernelLmx top\parent
+                end :size_t length(here)
+                if: depth = 0U && limit < end
+                    end := limit
+                if: top\next >= end
+                    if: depth = 0U
+                        break
+                    depth := depth - 1U
+                    continue
+                index :size_t top\next
+                top\next := index + 1U
+                slots :@@ (cast: (@@) here\storage)
+                if: index != 0U && Binding\arena_place_to_int\backslash(arena slots + (index - 1U)) != 0 && Binding\walk_container_at_to_int\typed(walk here index) = 0
+                    continue
+                declares :int Binding\walk_container_at_coded_to_int\declares(walk here index coded)
+                if: declares = 4 || declares = 5
+                    inside :@KernelLmx (cast: (@KernelLmx) slots[index])
+                    if: declares = 5
+                        taken :@@ Binding\walk_receiver_to_ref\chosen(walk inside)
+                        inside := 0
+                        if: taken != 0
+                            inside := (cast: (@KernelLmx) taken@)
+                    if: inside = 0
+                        continue
+                    if: depth + 1U = room
+                        if: room > (cast: (size_t) -1) / 2U || 2U * room > (cast: (size_t) -1) / sizeof(BindingScan)
+                            if: failure_out != 0
+                                failure_out@ := 1
+                            break
+                        room := 2U * room
+                        grown :@BindingScan (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
+                        if: grown = 0
+                            if: failure_out != 0
+                                failure_out@ := 1
+                            break
+                        Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(BindingScan))
+                        Memory\address\free(stack)
+                        stack := grown
+                    depth := depth + 1U
+                    pushed :@BindingScan (stack + depth)
+                    pushed\parent := inside
+                    pushed\next := 0U
+                    continue
+                if: declares != 0 && Binding\walk_container_at_to_lmx\declared(walk here index) = word
+                    found := slots + index
+                    walk\container := here
+            Memory\address\free(stack)
+            return: found
+    ---
+    arena_square_to_int:
+        arena :@KernelArena
+        square :@KernelLmx
+        return: int
+        # whether a square names an operation by a sign, as it is written without any binding: its only field is a sign, or a Frame headed
+        # by one, or a sign with a group that is the last field after it
+        operation:
+            fields :@@
+            fields := (cast: (@@) square\storage)
+            # the final ]name atom of the square is its metadata, not part of
+            # the operation written inside it
+            size_t: end := length(square), view_end := 0U
+            if: SquareParts\arena_square_end_to_int\view(arena square @view_end) = SquareParts\status\present
+                end := view_end
+            first :size_t Binding\arena_list_at_to_size_t\after(arena square 0U)
+            if: first >= end
+                return: 0
+            second :size_t Binding\arena_list_at_to_size_t\after(arena square first + 1U)
+            kind :int Printer\arena_place\field(arena fields + first)
+            head :@KernelLmx Names\arena_slot\lookup(arena fields + first)
+            if: kind = Printer\field\frame && second >= end
+                return: Binding\arena_name_to_int\operation_sign(arena head)
+            if: kind != Printer\field\atom || Printer\arena_place\operator(arena fields + first) = 0 || Binding\arena_name_to_int\operation_sign(arena head) = 0
+                return: 0
+            if: second >= end
+                return: 1
+            if: Printer\arena_place\field(arena fields + second) != Printer\field\group
+                return: 0
+            return: (cast: (int) (Binding\arena_list_at_to_size_t\after(arena square second + 1U) >= end))
+    ---
+    arena_list_child_to_size_t:
+        arena :@KernelArena
+        @KernelLmx: list child
+        return: size_t
+        # the number of the field of list that is the Structure child, the length of list where none is
+        position:
+            slots :@@ (cast: (@@) list\storage)
+            i :size_t 0U
+            while: i < length(list)
+                if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@KernelLmx) slots[i]) = child
+                    return: i
+                i := i + 1U
+            return: length(list)
+    ---
+    arena_name_to_int:
+        arena :@KernelArena
+        name :@KernelLmx
+        return: int
+        # a sign that can name an operation in a free square: any sign but the ones that are no operation, -> ? : :: and the assignments
+        operation_sign:
+            if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            first :char ((cast: (@char) name\storage))@
+            if: Text\value\is_sign(first) = 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena name "->") != 0 || Printer\arena_name_word\equals(arena name "?") != 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena name ":") != 0 || Printer\arena_name_word\equals(arena name "::") != 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena name ".:") != 0
+                return: 0
+            # an assignment ends with =, the comparisons <=, >= and != are operations
+            last :char (((cast: (@char) name\storage) + (length(name) - 1U)))@
+            if: length(name) >= 2U && last = '=' && Printer\arena_name_word\equals(arena name "<=") = 0 && Printer\arena_name_word\equals(arena name ">=") = 0 && Printer\arena_name_word\equals(arena name "!=") = 0
+                return: 0
+            return: 1
+        # a word of the language that is no Structure of the program: the system names and the forms the translator reads
+        system:
+            if: Printer\arena_name_word\equals(arena name "sys") != 0 || Printer\arena_name_word\equals(arena name "cast") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "sizeof") != 0 || Printer\arena_name_word\equals(arena name "length") != 0
+                return: 1
+            return: Printer\arena_name_word\equals(arena name "parent")
+        # a modifier, which holds declarations
+        modifier:
+            if: Printer\arena_name_word\equals(arena name "const") != 0 || Printer\arena_name_word\equals(arena name "context") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "required") != 0 || Printer\arena_name_word\equals(arena name "immutable") != 0
+                return: 1
+            return: (cast: (int) (Printer\arena_name_word\equals(arena name "independent") != 0 || Printer\arena_name_word\equals(arena name "uninit") != 0))
+        # where the tail of a door word starts, 0 where the name is none: `c.` or `py.` after a pointer series @
+        door:
+            if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            text :@char (cast: (@char) name\storage)
+            size_t: size := length(name), from := 0U
+            while: from < size && text[from] = '@'
+                from := from + 1U
+            if: size - from >= 2U && text[from] = 'c' && text[from + 1U] = '.'
+                return: (cast: (int) (from + 2U))
+            if: size - from >= 3U && text[from] = 'p' && text[from + 1U] = 'y' && text[from + 2U] = '.'
+                return: (cast: (int) (from + 3U))
+            return: 0
+        # a name of the portable form: an ASCII letter or an underscore, then letters, digits and underscores
+        portable:
+            if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            text :@char (cast: (@char) name\storage)
+            i :size_t 0U
+            while: i < length(name)
+                letter :char text[i]
+                if: !((letter >= 'a' && letter <= 'z') || (letter >= 'A' && letter <= 'Z') || letter = '_' || (i != 0U && letter >= '0' && letter <= '9'))
+                    return: 0
+                i := i + 1U
+            return: 1
+        # a word outside the first build (design/stage-3-translator/P3-BINDING.md 3.5), which is refused where it is not declared
+        outside:
+            if: Printer\arena_name_word\equals(arena name "context") != 0 || Printer\arena_name_word\equals(arena name "required") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "immutable") != 0 || Printer\arena_name_word\equals(arena name "independent") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "uninit") != 0 || Printer\arena_name_word\equals(arena name "node") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "import") != 0 || Printer\arena_name_word\equals(arena name "catch") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "throw") != 0 || Printer\arena_name_word\equals(arena name "finally") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "for") != 0 || Printer\arena_name_word\equals(arena name "switch") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "merge") != 0 || Printer\arena_name_word\equals(arena name "satisfies") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "test") != 0 || Printer\arena_name_word\equals(arena name "private") != 0
+                return: 1
+            return: Printer\arena_name_word\equals(arena name "implements")
+    ---
+    work_method:
+        work :@BindingWork
+        method :@KernelLmx
+        return: int
+        # a Structure that is called, added to the work of the call tree where it is not already there: 1 where it is added, 0 where
+        # it was there, -1 where memory is short
+        add:
+            items :@@ work\items
+            i :size_t 0U
+            while: i < work\count
+                if: (cast: (@KernelLmx) items[i]) = method
+                    return: 0
+                i := i + 1U
+            if: work\count = work\room
+                room :size_t 64U
+                if: work\room != 0U
+                    room := 2U * work\room
+                grown :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+                if: grown = 0
+                    return: -1
+                if: work\count != 0U
+                    Memory\destination_source_count\copy(grown items work\count * sizeof(@))
+                if: items != 0
+                    Memory\address\free(items)
+                items := grown
+                work\items := grown
+                work\room := room
+            items[work\count] := (cast: (@) method)
+            work\count := work\count + 1U
+            return: 1
+    ---
+    walk_result_to_lmx:
+        walk :@BindingWalk
+        result :@BindingResult
+        return: @KernelLmx
+        # the DATA of what a call is bound to: of the Structure it calls, the Structure above it, or the one above the receiver where
+        # that Structure is a branch of an os receiver; where the head is a variable that points to a named signature, the DATA the
+        # signature describes; 0 where it is bound to none
+        data:
+            if: result\target = 0
+                return: 0
+            if: result\kind = Binding\denotes\variable
+                walk\container := result\container
+                if: Binding\walk_slot_to_int\shape(walk result\target) < 0 || walk\shape != Binding\shapes\signature
+                    return: 0
+                return: Binding\walk_slot_to_lmx\template(walk walk\alias)
+            if: result\kind != Binding\denotes\method && result\kind != Binding\denotes\operator
+                return: 0
+            return: Binding\walk_slot_to_lmx\data(walk result\target)
+    ---
+    walk_result_to_int:
+        walk :@BindingWalk
+        result :@BindingResult
+        return: int
+        # how many inputs the call takes whose head is bound to the result: the variables the DATA of what it is bound to declares, those
+        # under its modifiers and under the branch its os receivers take among them; -1 where it is bound to no method (a variable, a
+        # door, a form of the language)
+        formals:
+            data :@KernelLmx Binding\walk_result_to_lmx\data(walk result)
+            if: data = 0
+                return: -1
+            total :size_t Binding\walk_level_word_occurrence\count(walk data 0 (cast: (size_t) -1) 0)
+            if: total = (cast: (size_t) -1)
+                return: -1
+            return: (cast: (int) total)
+    ---
+    walk_result_size_t_to_ref:
+        walk :@BindingWalk
+        result :@BindingResult
+        index :size_t
+        return: @@
+        # the slot of the declaration of the input at index of the call whose head is bound to the result, in walk\container: the
+        # variables of the DATA of what it is bound to, in the order of their declaration; 0 where there is none
+        formal:
+            data :@KernelLmx Binding\walk_result_to_lmx\data(walk result)
+            if: data = 0
+                return: 0
+            if: Binding\walk_level_word_occurrence\count(walk data 0 index 0) = (cast: (size_t) -1)
+                return: 0
+            return: walk\slot
+    ---
+    walk_result_to_ref:
+        walk :@BindingWalk
+        result :@BindingResult
+        return: @@
+        # the slot of the field return of the DATA of what the head is bound to, or of the branch of an os receiver of it that the
+        # target takes: the result a call gives; 0 where there is none
+        returned:
+            arena :@KernelArena walk\arena
+            data :@KernelLmx Binding\walk_result_to_lmx\data(walk result)
+            if: data = 0
+                return: 0
+            slots :@@ (cast: (@@) data\storage)
+            i :size_t 0U
+            while: i < length(data)
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                    head :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                    if: Printer\arena_name_word\equals(arena head "return") != 0
+                        return: slots + i
+                    if: Printer\arena_name_word\equals(arena head "os") != 0
+                        taken :@@ Binding\walk_receiver_to_ref\chosen(walk (cast: (@KernelLmx) slots[i]))
+                        if: taken != 0
+                            branch :@KernelLmx (cast: (@KernelLmx) taken@)
+                            inside :@@ (cast: (@@) branch\storage)
+                            j :size_t 0U
+                            while: j < length(branch)
+                                if: Printer\arena_place\field(arena inside + j) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inside + j) "return") != 0
+                                    return: inside + j
+                                j := j + 1U
+                i := i + 1U
+            return: 0
+    ---
+    walk_slot_to_ref_result:
+        walk :@BindingWalk
+        key :@@
+        return: @BindingResult
+        # the result bound at the slot of a node, the last one where it was bound twice; 0 where it was bound to none
+        result:
+            i :size_t walk\result_count
+            while: i != 0U
+                i := i - 1U
+                if: walk\results[i]\key = key
+                    return: walk\results + i
+            return: 0
+    ---
+    walk_registry:
+        walk :@BindingWalk
+        registry :@KernelLmx
+        # The entry-point preparer passes the already resolved sys.operators.
+        # Each endturn preparation installs its own graph snapshot explicitly.
+        install:
+            walk\operators := registry

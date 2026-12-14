@@ -4,24 +4,24 @@
 MatrixBackendThrows:
     BridgeLowerError
 
-MatrixNativeCallAPI :: (@BridgeData\CallRequest: request; return: @BridgeData\CallResult; throws: BridgeLowerError)
+MatrixNativeCallAPI :: (request :@BridgeData\CallRequest; return: @BridgeData\CallResult; throws: BridgeLowerError)
 
 # A prepared call retains ordinary DATA only. Native frames and leases live
 # only for the managed provider’s open, finish and release sequence.
 MatrixPreparedCall:
-    @MatrixNativeCallAPI: call
-    @BridgeData\CallRequest: request
-    @: profile context
+    call :@MatrixNativeCallAPI
+    request :@BridgeData\CallRequest
+    profile :@, context :@
 
 # operands borrows one already constructed Array. Passing its pointer does not
 # copy a variable number of elements into a retained, initially empty DATA Array.
 # The caller passes @actualOperands, or an existing pointer with that target TYPE.
-MatrixPrepareAPI :: (@: profile; @[]@: operands; @: context; return: @MatrixPreparedCall; throws: copy(@MatrixBackendThrows))
-MatrixFinishAPI :: (@MatrixPreparedCall: prepared; @BridgeData\CallResult: result; return: @BridgeData\CallResult; throws: copy(@MatrixBackendThrows))
+MatrixPrepareAPI :: (profile :@; operands :@[]@; context :@; return: @MatrixPreparedCall; throws: copy(@MatrixBackendThrows))
+MatrixFinishAPI :: (prepared :@MatrixPreparedCall; result :@BridgeData\CallResult; return: @BridgeData\CallResult; throws: copy(@MatrixBackendThrows))
 
 MatrixBackendPort:
-    @MatrixPrepareAPI: prepare
-    @MatrixFinishAPI: finish
+    prepare :@MatrixPrepareAPI
+    finish :@MatrixFinishAPI
 
 # prepare: admit the concrete selected CODE, entry, native build and operation;
 # normalize the already parsed axis plan; reuse the operand Array's actual

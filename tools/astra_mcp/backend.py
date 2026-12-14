@@ -35,21 +35,25 @@ def snapshot(paths):
 
 
 class Backend:
-    def __init__(self, root, config=None):
+    def __init__(self, root, config=None, *, implementation="astra-mcp-stdlib"):
+        self.implementation = implementation
         self.root = Path(root).resolve()
         self.config = Path(config).resolve() if config else self.root / "build/lmx_dev/config.json"
         self.code_root = self.root if (self.root / "tools/lmx_dev/worker.py").is_file() else CODE_ROOT
         self.started_at = datetime.now(timezone.utc).isoformat()
         self.loaded = [PACKAGE / name for name in ("__init__.py", "entry.py", "server.py", "tool_registry.py", "backend.py")]
         self.loaded.append(CODE_ROOT / "tools/lmx_dev/server_state.py")
+        self.loaded.append(CODE_ROOT / "tools/lmx_dev/incidents.py")
         self.loaded.append(PACKAGE / "documentation_backend.py")
-        self.loaded.append(PACKAGE / "catalogue.json")
+        self.loaded.append(self.root / "tools/lmx_dev/catalogue.json")
+        if implementation == "lmx-dev-stdlib":
+            self.loaded.extend(CODE_ROOT / "tools/lmx_dev" / name for name in ("entry.py", "__main__.py", "stdlib_server.py"))
         self.started = snapshot(self.loaded)
 
     def status(self, tools, protocol_version):
         current = snapshot(self.loaded)
         return relative_paths({
-            "implementation": "astra-mcp-stdlib", "role": "optional MCP transport; no language/reference role",
+            "implementation": self.implementation, "role": "shared current-rule and syntax service; explicit bootstrap lowering",
             "transport": "stdio", "protocolVersion": protocol_version,
             "supportedProtocolVersions": ["2025-11-25", "2025-06-18"],
             "startedAt": self.started_at, "loadedModulesSha256AtStart": self.started,
@@ -62,6 +66,8 @@ class Backend:
                         "dependencies": "existing backend/platform dependencies are unchanged (e.g. pywin32 for Windows jobs)",
                         "permissionPolicy": "existing backend permits, locks and producer pins are unchanged"},
             "documentationParser": parser_status(self.root),
+            "defaultTree": "lmx-dev/kernel-3",
+            "capabilities": {"syntax": "current JS frontend", "translation": "explicit Python bootstrap subset", "runtime": "not supplied by this MCP transport"},
             "tools": [{"name": tool["name"],
                        "descriptionSha256": hashlib.sha256(tool["description"].encode()).hexdigest(),
                        "parameters": sorted(tool["inputSchema"]["properties"]),

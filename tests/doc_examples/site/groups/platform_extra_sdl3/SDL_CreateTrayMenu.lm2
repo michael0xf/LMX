@@ -1,2 +1,2 @@
-@ui\sdl\SDL_TrayMenu: address := ui\sdl\CreateTrayMenu(tray)
-int: hasAddress := address != 0
+address :@ui\sdl\SDL_TrayMenu ui\sdl\CreateTrayMenu(tray)
+hasAddress :int (address != 0)

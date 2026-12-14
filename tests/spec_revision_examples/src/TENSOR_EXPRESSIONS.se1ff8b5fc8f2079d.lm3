@@ -1,0 +1,6 @@
+matrix :[2][3]int [1 2 3; 4 5 6]
+sameShape :[][3]int [1 2 3 4 5 6]
+runtimeSizedMatrix :[rows][cols]real
+dimensional :[](rankValue)int
+dense :[]int [1 2 3]
+free :@ [1 2 3]

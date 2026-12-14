@@ -6,7 +6,7 @@ BridgeAbiUlongRead:
     read:
         throws: BridgeAbiError
         text :[]char source\decimal
-        fields :@ sys\descriptor(text)
+        fields :@ sys.descriptor(text)
         bytes :@char (cast: (@char) (fields\storage)@)
         value :ulong 0
         status :int c.lmx_abi_read_ulong(bytes, length(text), (@value))
@@ -32,7 +32,7 @@ BridgeAbiUlongWrite:
         if: status != 0
             throw: BridgeAbiError(status "Integer text conversion failed")
         text :@ ([]char: [])
-        sys\resize(text written)
+        sys.resize(text written)
         i :size_t 0
         while: i < written
             text[i] := bytes[i]

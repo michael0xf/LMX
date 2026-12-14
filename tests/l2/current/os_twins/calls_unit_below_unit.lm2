@@ -5,9 +5,9 @@
 OsTwin:
     return: int
     State:
-        int: hits 0
+        hits :int 0
     SelectedRun:
-        int: v
+        v :int
         return: int
         run:
             Helper\run: v
@@ -15,7 +15,7 @@ OsTwin:
         end: run
     end: SelectedRun
     Helper:
-        int: v
+        v :int
         return: int
         run:
             State\hits := State\hits + v
@@ -30,5 +30,5 @@ OsTwin:
     end: Count
     run:
         State\hits := 0
-        int: z SelectedRun\run(3)
+        z :int SelectedRun\run(3)
         return: Count\run() + 4 + z

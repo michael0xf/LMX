@@ -1,4 +1,4 @@
 S:
-    size_t: v 4U
+    v :size_t 4U
 return
 return: 5

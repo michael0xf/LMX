@@ -1,0 +1,502 @@
+include: "<stdio.h>"
+include: "<stdint.h>"
+
+PhysicalCheck:
+    arena:
+        arena :@KernelArena
+        return: int
+        primary:
+            @KernelLmx:
+                meta := Types\arena_to_ref_lmx\meta(arena)
+                size_type := Types\arena_to_ref_lmx\size(arena)
+                pointer_type := Types\arena_to_ref_lmx\pointer(arena)
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            if: arena\ready != 1 || arena\root = 0 || canonical != arena || parent(arena\root) != 0 || length(arena\root) != sizeof(KernelRootFields) / sizeof(@)
+                return: 10
+            if: Types\item\bytes(meta) != sizeof(KernelLmx) || Types\item\alignment(meta) != sys.alignof(KernelLmx)
+                return: 11
+            if: Types\item\bytes(size_type) != sizeof(size_t) || Types\item\bytes(pointer_type) != sizeof(@)
+                return: 12
+            if: Types\item\bytes(Types\arena_to_ref_lmx\integer(arena)) != sizeof(int) || Types\item\bytes(Types\arena_to_ref_lmx\real(arena)) != sizeof(double)
+                return: 13
+            @KernelLmx:
+                unsigned_type := Types\arena_to_ref_lmx\unsigned_integer(arena)
+                long_type := Types\arena_to_ref_lmx\long_integer(arena)
+            if: unsigned_type = Types\arena_to_ref_lmx\integer(arena) || long_type = size_type || unsigned_type = long_type
+                return: 23
+            if: Types\item\bytes(unsigned_type) != sizeof(uint) || Types\item\alignment(unsigned_type) != sys.alignof(uint)
+                return: 24
+            if: Types\item\bytes(long_type) != sizeof(ulong) || Types\item\alignment(long_type) != sys.alignof(ulong)
+                return: 25
+            if: Types\arena_item\absent(arena unsigned_type) = 0 || Types\arena_item\absent(arena long_type) = 0
+                return: 26
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message roots\thread_type]
+            i :size_t 0U
+            while: i < 13U
+                description :@KernelLmx primary[i]
+                if: description = 0 || length(description) != sizeof(KernelTypeFields) / sizeof(@) || parent(description) != arena\root
+                    return: 14
+                if: Records\value\type_of((cast: (@byte) description)) != meta || Records\arena_item\valid(arena description) = 0
+                    return: 15
+                if: Arena\arena_address\owns_value(canonical, (cast: (@byte) description)) = 0 || Arena\arena_address\owns_address(canonical, (cast: (@byte) description\storage)) = 0
+                    return: 16
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                if: Records\value\type_of((cast: (@byte) fields\family)) != meta
+                    return: 17
+                if: Records\value\type_of((cast: (@byte) fields\bytes)) != size_type || Records\value\type_of((cast: (@byte) fields\alignment)) != size_type
+                    return: 18
+                if: Records\value\type_of((cast: (@byte) fields\target)) != pointer_type || Records\value\type_of((cast: (@byte) fields\axes)) != pointer_type || Records\value\type_of((cast: (@byte) fields\requirements)) != pointer_type || Records\value\type_of((cast: (@byte) fields\numeric)) != pointer_type
+                    return: 19
+                i += 1U
+            if: roots\message = roots\thread_type || roots\structure = roots\message
+                return: 20
+            @KernelLmx:
+                types_before := (cast: (@KernelLmx) (roots\type_rows)@)
+                a := Records\arena_description_parent_count\create(arena roots\structure arena\root 7U)
+                b := Records\arena_description_parent_count\create(arena roots\structure arena\root 51U)
+            if: a = 0 || b = 0 || length(a) != 7U || length(b) != 51U || (roots\type_rows)@ != types_before
+                return: 21
+            if: a\storage = b\storage || Arena\arena_address\owns_address(arena, (cast: (@byte) a\storage)) = 0
+                return: 22
+            return: 0
+        value_records:
+            @KernelLmx:
+                int_type := Types\arena_to_ref_lmx\integer(arena)
+                double_type := Types\arena_to_ref_lmx\real(arena)
+                pointer_type := Types\arena_to_ref_lmx\pointer(arena)
+                int_pointer := Types\arena_item\pointer(arena int_type)
+                other_pointer := Types\arena_item\pointer(arena double_type)
+                absent_int := Types\arena_item\absent(arena int_type)
+                absent_pointer := Types\arena_item\absent(arena int_pointer)
+            if: int_pointer = 0 || other_pointer = 0 || absent_int = 0 || absent_pointer = 0
+                return: 30
+            if: int_pointer != Types\arena_item\pointer(arena int_type) || int_pointer = other_pointer
+                return: 31
+            if: absent_int != Types\arena_item\absent(arena int_type) || absent_pointer != Types\arena_item\absent(arena int_pointer)
+                return: 32
+            if: Types\item\bytes(absent_int) != 0U || Types\item\bytes(absent_pointer) != 0U
+                return: 33
+            zero :@ 0
+            aligned :@byte Records\arena_description_source\write(arena pointer_type @zero)
+            if: aligned = 0
+                return: 34
+            chunk :@KernelChunk arena\last
+            if: chunk\capacity - chunk\used < 1024U
+                return: 35
+            before :size_t chunk\used
+            no_int :@byte Records\arena_description_source\write(arena absent_int 0)
+            if: no_int = 0 || arena\last != chunk || chunk\used - before != sizeof(@)
+                return: 36
+            before := chunk\used
+            no_pointer :@byte Records\arena_description_source\write(arena absent_pointer 0)
+            if: no_pointer = 0 || arena\last != chunk || chunk\used - before != sizeof(@)
+                return: 37
+            if: Records\value\type_of(no_int) != absent_int || Records\value\type_of(no_pointer) != absent_pointer
+                return: 38
+            expected_int :int -217
+            before := chunk\used
+            integer :@byte
+            integer := Records\arena_description_source\write(arena int_type @expected_int)
+            if: integer = 0 || arena\last != chunk || chunk\used - before != sizeof(@) + sizeof(int)
+                return: 39
+            if: integer != chunk\bytes + before + sizeof(@) || Records\value\type_of(integer) != int_type
+                return: 40
+            expected_real :double 9.25
+            real :@byte
+            real := Records\arena_description_source\write(arena double_type @expected_real)
+            if: real = 0 || Records\value\type_of(real) != double_type || arena\last != chunk
+                return: 41
+            if: real + sizeof(double) != chunk\bytes + chunk\used
+                return: 42
+            integer_address :@int (cast: (@int) integer)
+            pointer :@byte Records\arena_description_source\write(arena int_pointer @integer_address)
+            if: pointer = 0 || Records\value\type_of(pointer) != int_pointer || arena\last != chunk
+                return: 43
+            if: pointer + sizeof(@) != chunk\bytes + chunk\used
+                return: 44
+            pointer_alignment :size_t sys.alignof(@)
+            if: ((cast: (uintptr_t) integer) % sys.alignof(int)) != 0U || ((cast: (uintptr_t) real) % sys.alignof(double)) != 0U || ((cast: (uintptr_t) pointer) % pointer_alignment) != 0U
+                return: 45
+            if: ((cast: (uintptr_t) (integer - sizeof(@))) % pointer_alignment) != 0U || ((cast: (uintptr_t) (real - sizeof(@))) % pointer_alignment) != 0U
+                return: 46
+            restored_int :int 0
+            restored_real :double 0.0
+            restored_pointer :@int 0
+            if: Records\value_destination_capacity\read(integer @restored_int sizeof(int)) != 0 || restored_int != expected_int
+                return: 47
+            if: Records\value_destination_capacity\read(real @restored_real sizeof(double)) != 0 || restored_real != expected_real
+                return: 48
+            if: Records\value_destination_capacity\read(pointer @restored_pointer sizeof(@)) != 0 || restored_pointer != integer_address
+                return: 49
+            restored_int := 12345
+            if: Records\value_destination_capacity\read(no_int @restored_int 0U) != 0 || restored_int != 12345
+                return: 50
+            if: Records\value_destination_capacity\read(no_pointer @restored_pointer 0U) != 0 || restored_pointer != integer_address
+                return: 51
+            if: Records\value_destination_capacity\read(integer, @restored_int, sizeof(int) - 1U) = 0 || restored_int != 12345
+                return: 52
+            fake :@KernelLmx Graph\arena_parent_count\create(arena, arena\root, sizeof(KernelTypeFields) / sizeof(@))
+            if: fake = 0
+                return: 53
+            Memory\destination_source_count\copy(fake\storage int_type\storage sizeof(KernelTypeFields))
+            chunk := arena\last
+            before := chunk\used
+            if: Records\arena_item\valid(arena fake) != 0
+                return: 54
+            if: arena\last != chunk || chunk\used != before
+                return: 55
+            if: Records\arena_description_parent_count\create(arena int_type 0 6U) != 0 || Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\meta(arena) 0 5U) != 0
+                return: 56
+            if: Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), 0, (cast: (size_t) -1)) != 0 || arena\last != chunk || chunk\used != before
+                return: 57
+            ending_value :@byte (chunk\bytes + chunk\capacity)
+            meta :@KernelLmx Types\arena_to_ref_lmx\meta(arena)
+            Memory\destination_source_count\copy(ending_value - sizeof(@), @meta, sizeof(@))
+            if: Records\arena_item\valid(arena, (cast: (@KernelLmx) ending_value)) != 0
+                return: 68
+            if: Arena\arena_address_count\owns(arena ending_value 0U) != 1 || Arena\arena_address_count\owns(arena ending_value 1U) != 0
+                return: 69
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) 1U)) != 0
+                return: 70
+            tiny :@KernelArena Arena\chunk_size\create(2U * sizeof(@))
+            if: tiny = 0 || Types\arena_canonical\start(tiny arena) != 0
+                return: 58
+            @byte:
+                padding := Arena\arena_count_alignment\allocate(tiny sizeof(@) sys.alignof(@))
+                boundary := Records\arena_description_source\write(tiny absent_int 0)
+            ending :@KernelChunk tiny\last
+            if: padding = 0 || boundary = 0 || boundary != ending\bytes + ending\capacity || ending\used != ending\capacity
+                return: 59
+            if: Arena\arena_address\owns_address(tiny boundary) != 0 || Arena\arena_address\owns_value(tiny boundary) != 1 || Records\value\type_of(boundary) != absent_int
+                return: 67
+            Arena\arena\release(tiny)
+            return: 0
+        source_count_guard:
+            @byte:
+                storage := Arena\arena_count_alignment\allocate(arena 24U sys.alignof(@))
+                expected := Arena\arena_count_alignment\allocate(arena 24U sys.alignof(@))
+                source := Arena\arena_count_alignment\allocate(arena 16U sys.alignof(@))
+            if: storage = 0 || expected = 0 || source = 0
+                return: 108
+            input :@char "ABCDEfghFGHIJklm"
+            Memory\destination_source_count\copy(source input 16U)
+            Memory\destination_value_count\fill(storage '!' 24U)
+            Memory\destination_value_count\fill(expected '!' 24U)
+            place :@byte (storage + 4U)
+            if: Records\place_source_count_bytes_held\put(place source 1U 8U 10U) != 1
+                return: 109
+            if: Memory\left_right_count\compare(storage expected 24U) != 0 || Memory\left_right_count\compare(source input 16U) != 0 || place != storage + 4U
+                return: 110
+            Memory\destination_source_count\copy(expected + 4U input 5U)
+            Memory\destination_value_count\fill(expected + 9U 0 3U)
+            Memory\destination_source_count\copy(expected + 12U, input + 8U, 5U)
+            Memory\destination_value_count\fill(expected + 17U 0 3U)
+            if: Records\place_source_count_bytes_held\put(place source 2U 8U 5U) != 0
+                return: 111
+            if: Memory\left_right_count\compare(storage expected 24U) != 0 || Memory\left_right_count\compare(source input 16U) != 0 || place != storage + 4U
+                return: 112
+            return: 0
+        growth:
+            @KernelLmx:
+                int_type := Types\arena_to_ref_lmx\integer(arena)
+                real_type := Types\arena_to_ref_lmx\real(arena)
+                pointer_type := Types\arena_item\pointer(arena int_type)
+            initial :int -701
+            fraction :double 3.5
+            first :@int (cast: (@int) Records\arena_description_source\write(arena int_type @initial))
+            second :@double (cast: (@double) Records\arena_description_source\write(arena real_type @fraction))
+            if: first = 0 || second = 0
+                return: 60
+            former_last :@KernelChunk arena\last
+            i :size_t 0U
+            last :@int first
+            while: i < 4096U
+                current :int (cast: (int) i)
+                number :double (i + 0.5)
+                saved :@int last
+                last := (cast: (@int) Records\arena_description_source\write(arena int_type @current))
+                @byte:
+                    mixed_real := Records\arena_description_source\write(arena real_type @number)
+                    mixed_pointer := Records\arena_description_source\write(arena pointer_type @saved)
+                if: last = 0 || mixed_real = 0 || mixed_pointer = 0
+                    return: 61
+                if: Records\value\type_of((cast: (@byte) last)) != int_type || Records\value\type_of(mixed_real) != real_type || Records\value\type_of(mixed_pointer) != pointer_type
+                    return: 62
+                i += 1U
+            ---
+            if: arena\last = former_last || former_last\next = 0
+                return: 63
+            if: first@ != -701 || second@ != 3.5 || last@ != 4095
+                return: 64
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) first)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) second)) = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) last)) = 0
+                return: 65
+            if: Records\value\type_of((cast: (@byte) first)) != int_type || Records\value\type_of((cast: (@byte) second)) != real_type
+                return: 66
+            return: 0
+        # the namespace of system TYPEs, the absences, the name atom and the literal TYPEs
+        system:
+            @KernelLmx: int_type := spelled\system("int"), uchar_type := spelled\system("uchar")
+            if: int_type != Types\arena_to_ref_lmx\integer(arena) || uchar_type = 0 || spelled\system("byte") != uchar_type
+                return: 80
+            if: spelled\system("int32_t") = int_type || spelled\system("lmx") != Types\arena_to_ref_lmx\structure(arena) || spelled\system("Model") != 0
+                return: 81
+            float_type :@KernelLmx spelled\system("float")
+            if: Types\item\bytes(float_type) != sizeof(float) || Types\item\bytes(spelled\system("longlong")) != sizeof(longlong) || Types\item\bytes(spelled\system("wchar_t")) != sizeof(wchar_t)
+                return: 82
+            uchar_name :@KernelLmx Names\arena_bytes_count\intern(arena "uchar" 5U)
+            if: Types\arena_type_to_ref_lmx\system_name(arena uchar_type) != uchar_name || Types\arena_type_to_ref_lmx\system_name(arena int_type) != Names\arena_bytes_count\intern(arena "int" 3U)
+                return: 83
+            @KernelLmx:
+                absent_float := Types\arena_item\absent(arena float_type)
+                absent_lmx := Types\arena_item\absent(arena Types\arena_to_ref_lmx\structure(arena))
+            if: absent_float = 0 || absent_lmx = 0 || Types\arena_item\absent(arena Types\arena_to_ref_lmx\characters(arena)) != 0
+                return: 84
+            name_type :@KernelLmx Types\arena_to_ref_lmx\name(arena)
+            atom :@byte Records\arena_description\fresh(arena name_type)
+            if: atom = 0 || atom = Records\arena_description\fresh(arena name_type) || Records\value\type_of(atom) != name_type
+                return: 85
+            @KernelLmx:
+                decimal_family := Types\arena_to_ref_lmx\decimal(arena)
+                decimal_int := Types\arena_family_target\literal(arena decimal_family int_type)
+                hex_int := Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\hex(arena) int_type)
+            if: decimal_int = 0 || decimal_int = hex_int || decimal_int != Types\arena_family_target\literal(arena decimal_family int_type) || Types\item\bytes(decimal_int) != sizeof(int)
+                return: 86
+            if: Types\arena_family_target\literal(arena decimal_family Types\arena_to_ref_lmx\structure(arena)) != 0
+                return: 87
+            characters_fields :@KernelTypeFields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
+            floats :@KernelLmx Types\arena_element_axes\intern(arena, float_type, (cast: (@KernelLmx) (characters_fields\axes)@))
+            if: floats = 0 || Arrays\arena_description\dense(arena floats) != float_type
+                return: 88
+            # the collector knows a leaf by its description: it keeps these and finds nothing in them
+            child :@KernelArena Arena\chunk_size\create(256U)
+            if: child = 0 || Types\arena_canonical\start(child arena) != 0
+                return: 89
+            graph :@KernelLmx Graph\arena_parent_count\create(child 0 3U)
+            tenth :float 0.1
+            five :int 5
+            real :@byte
+            real := Records\arena_description_source\write(child float_type @tenth)
+            literal :@byte
+            literal := Records\arena_description_source\write(child decimal_int @five)
+            named :@byte
+            named := Records\arena_description\fresh(child name_type)
+            if: graph = 0 || real = 0 || literal = 0 || named = 0 || Graph\arena_owner_index_value\put(child graph 0U real) != 0 || Graph\arena_owner_index_value\put(child graph 1U literal) != 0 || Graph\arena_owner_index_value\put(child graph 2U named) != 0
+                return: 89
+            token :@KernelLmx ExecutionRoots\arena_value\retain(child, (cast: (@byte) graph))
+            if: token = 0 || Collection\arena_thread\collect(child 0) != 0
+                return: 78
+            if: Arena\arena_address\owns_value(child, real) = 0 || Arena\arena_address\owns_value(child, literal) = 0 || Arena\arena_address\owns_value(child, named) = 0 || (cast: (@int) literal)@ != 5
+                return: 79
+            if: ExecutionRoots\arena_token\release(child token) != 0
+                return: 79
+            Arena\arena\release(child)
+            return: 0
+        # the numeric class of each system TYPE, and the exact conversion of a literal's value (Р137)
+        classes:
+            @KernelLmx:
+                signed_class := Types\arena_to_ref_lmx\signed_class(arena)
+                unsigned_class := Types\arena_to_ref_lmx\unsigned_class(arena)
+                floating_class := Types\arena_to_ref_lmx\floating_class(arena)
+            []@char:
+                signed_spellings := ["schar" "sbyte" "short" "int" "long" "longlong" "ptrdiff_t" "ssize_t" "intptr_t" "int8_t" "int16_t" "int32_t" "int64_t"]
+                unsigned_spellings := ["uchar" "byte" "ushort" "uint" "ulong" "ulonglong" "size_t" "uintptr_t" "uint8_t" "uint16_t" "uint32_t" "uint64_t"]
+                floating_spellings := ["float" "double" "ldouble"]
+            i :size_t 0U
+            while: i < length(signed_spellings)
+                if: Types\item_to_ref_lmx\numeric(spelled\system(signed_spellings[i])) != signed_class
+                    return: 90
+                i := i + 1U
+            i := 0U
+            while: i < length(unsigned_spellings)
+                if: Types\item_to_ref_lmx\numeric(spelled\system(unsigned_spellings[i])) != unsigned_class
+                    return: 91
+                i := i + 1U
+            i := 0U
+            while: i < length(floating_spellings)
+                if: Types\item_to_ref_lmx\numeric(spelled\system(floating_spellings[i])) != floating_class
+                    return: 92
+                i := i + 1U
+            if: Types\item_to_ref_lmx\numeric(spelled\system("bool")) != Types\arena_to_ref_lmx\logical_class(arena) || Types\item_to_ref_lmx\numeric(spelled\system("void")) != 0 || Types\item_to_ref_lmx\numeric(spelled\system("lmx")) != 0
+                return: 93
+            char_class :@KernelLmx unsigned_class
+            if: (cast: (int) (cast: (char) -1)) < 0
+                char_class := signed_class
+            if: Types\item_to_ref_lmx\numeric(spelled\system("char")) != char_class || Types\item_to_ref_lmx\numeric(spelled\system("wchar_t")) = 0
+                return: 94
+            return: 0
+        # the record of an integer literal written in decimal over int
+        integer:
+            integer :int
+            return: @byte
+            literal:
+                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) Types\arena_to_ref_lmx\integer(arena))
+                return: Records\arena_description_source\write(arena type @integer)
+        ---
+        real:
+            real :double
+            return: @byte
+            literal:
+                type :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) Types\arena_to_ref_lmx\real(arena))
+                return: Records\arena_description_source\write(arena type @real)
+        ---
+        word_record_negate:
+            word :@char
+            record :@byte
+            negate :int
+            return: @byte
+            admitted:
+                type :@KernelLmx spelled\system(word)
+                return: Types\arena_type_record_negate\admitted(arena type record negate)
+        ---
+        conversions:
+            @byte: five := integer\literal(5), minus_five := word_record_negate\admitted("int" five 1)
+            if: minus_five = 0 || (cast: (@int) minus_five)@ != -5
+                return: 100
+            @byte:
+                three_hundred := integer\literal(300)
+                one := integer\literal(1)
+                two := integer\literal(2)
+            if: word_record_negate\admitted("char" three_hundred 0) != 0 || word_record_negate\admitted("uint" one 1) != 0 || word_record_negate\admitted("bool" two 0) != 0
+                return: 101
+            @byte:
+                truth := word_record_negate\admitted("bool" one 0)
+                whole := word_record_negate\admitted("double" one 0)
+            if: truth = 0 || (cast: (@int) truth)@ != 1 || whole = 0 || (cast: (@double) whole)@ != 1.0
+                return: 102
+            @byte:
+                tenth := real\literal(0.1)
+                half := real\literal(1.5)
+                even := real\literal(2.0)
+                huge := real\literal(1.0e39)
+                rounded := word_record_negate\admitted("float" tenth 0)
+            if: rounded = 0 || (cast: (@float) rounded)@ != (cast: (float) 0.1) || word_record_negate\admitted("double" tenth 0) = 0 || word_record_negate\admitted("float" half 0) = 0 || word_record_negate\admitted("float" huge 0) != 0
+                return: 103
+            integral :@byte word_record_negate\admitted("short" even 1)
+            if: word_record_negate\admitted("int" half 0) != 0 || integral = 0 || (cast: (int) (cast: (@short) integral)@) != -2
+                return: 104
+            large :ulonglong 9007199254740993ULL
+            wide_literal :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) spelled\system("ulonglong"))
+            nearest :@byte word_record_negate\admitted("double" Records\arena_description_source\write(arena wide_literal @large) 0)
+            if: nearest = 0 || (cast: (@double) nearest)@ != 9007199254740992.0
+                return: 105
+            high :char (cast: (char) 255)
+            quoted_literal :@KernelLmx Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\quoted(arena) Types\arena_to_ref_lmx\character(arena))
+            quoted :@byte Records\arena_description_source\write(arena quoted_literal @high)
+            if: word_record_negate\admitted("char" quoted 0) = 0
+                return: 106
+            if: (cast: (int) high) < 0 && word_record_negate\admitted("uchar" quoted 0) != 0
+                return: 107
+            return: 0
+        spelled:
+            spelled :@char
+            return: @KernelLmx
+            system:
+                spelling :@KernelLmx Names\arena_bytes_count\intern(arena spelled Memory\text\measure(spelled))
+                return: Types\arena_spelling\system(arena spelling)
+        ---
+        check:
+            result :int primary()
+            if: result != 0
+                return: result
+            result := value_records()
+            if: result != 0
+                return: result
+            result := source_count_guard()
+            if: result != 0
+                return: result
+            result := growth()
+            if: result != 0
+                return: result
+            result := system()
+            if: result != 0
+                return: result
+            result := classes()
+            if: result != 0
+                return: result
+            return: conversions()
+    ---
+    order:
+        return: int
+        check:
+            # The base is brought up in one finite sequence (docs/spec/CORE.md#base-bring-up), steps 2 and 5:
+            # "The primary descriptions are placed at stable addresses before any other record: those that describe
+            # a type description itself, the Lmx header and the records of the service tables. Their set is fixed
+            # and is listed in the component."
+            # "Only then the first ordinary record is issued."
+            # The same section: "At no moment is there a numeric registry of types, a second writer of a leaf or
+            # a separate world of C metadata." The evidence row is in lmx-dev/redesign/haiku/stage-1/EVIDENCE.md.
+            arena :@KernelArena
+            arena := Arena\chunk_size\create(65536U)
+            if: arena = 0
+                return: 90
+            if: Types\arena_to_int\start(arena) != 0
+                Arena\arena\release(arena)
+                return: 91
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            primary :[]@KernelLmx [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message roots\thread_type]
+            @KernelLmx:
+                meta := Types\arena_to_ref_lmx\meta(arena)
+                int_type := Types\arena_to_ref_lmx\integer(arena)
+            marker :int 7
+            ordinary :@byte Records\arena_description_source\write(arena int_type @marker)
+            if: ordinary = 0
+                Arena\arena\release(arena)
+                return: 92
+            if: Records\value\type_of(ordinary) != int_type
+                Arena\arena\release(arena)
+                return: 95
+            index :size_t 0U
+            while: index < 13U
+                description :@KernelLmx primary[index]
+                if: description = 0 || Records\arena_item\valid(arena description) = 0
+                    Arena\arena\release(arena)
+                    return: 93
+                if: (cast: (uintptr_t) description\storage) + sizeof(KernelTypeFields) > (cast: (uintptr_t) (ordinary - sizeof(@)))
+                    Arena\arena\release(arena)
+                    return: 94
+                index += 1U
+            former :@KernelChunk arena\last
+            filled :size_t 0U
+            while: filled < 8192U
+                filler :@byte Records\arena_description_source\write(arena int_type @marker)
+                if: filler = 0
+                    Arena\arena\release(arena)
+                    return: 96
+                filled += 1U
+            if: arena\last = former
+                Arena\arena\release(arena)
+                return: 97
+            grown :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            after :[]@KernelLmx [grown\meta grown\size grown\pointer grown\structure grown\character grown\integer grown\unsigned_integer grown\long_integer grown\real grown\characters grown\absent_size grown\message grown\thread_type]
+            again :size_t 0U
+            while: again < 13U
+                if: after[again] != primary[again]
+                    Arena\arena\release(arena)
+                    return: 98
+                if: Records\value\type_of((cast: (@byte) after[again])) != meta
+                    Arena\arena\release(arena)
+                    return: 99
+                again += 1U
+            Arena\arena\release(arena)
+            return: 0
+    ---
+    return: int
+    run:
+        order_result :int PhysicalCheck\order\check()
+        if: order_result != 0
+            Platform\text_code\line("physical order: FAIL" order_result)
+            return: order_result
+        arena :@KernelArena
+        arena := Arena\chunk_size\create(65536U)
+        if: arena = 0
+            return: 1
+        if: Types\arena_to_int\start(arena) != 0
+            return: 2
+        result :int PhysicalCheck\arena\check(arena)
+        Arena\arena\release(arena)
+        if: result != 0
+            Platform\text_code\line("physical records: FAIL" result)
+            return: result
+        Platform\text\line("physical records: PASS")
+        return: 0

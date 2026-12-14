@@ -2,7 +2,7 @@ external:
     main:
         return: int
         run:
-            int: v 1
+            v :int 1
             v := v << 2
             if: v != 4
                 return: 1

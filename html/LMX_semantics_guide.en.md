@@ -245,7 +245,7 @@ y :int makeValue()
 
 In executable code, `mark` runs first and `y` then receives the result of `makeValue`. If `y :int makeValue()` describes a method input, the call to `makeValue` waits until the initial value of `y` is needed. Supplying an explicit argument sets `y` directly, so there is no reason to call `makeValue`.
 
-What changes if we write `y :int (2 * 3)`? The builder computes the product and stores `{int 6}` under the name `y`. In `send(2 * 3)` the argument has value 6 and name `6`. A free literal `0x6` keeps its own spelling `0x6`. In all three cases the [common name table](LMX_semantics.en.md#primitive-graph-values) gives the name for the slot address.
+What changes if we write `y :int (2 * 3)`? The builder computes the product and stores `{int 6}` under the name `y`. In `send(2 * 3)` the argument has value 6 and name `6`. A free literal `0x6` keeps its own spelling `0x6`. In all three cases the [common name table](LMX_semantics.en.md#primitive-graph-values) gives the name for the value address.
 
 What matters is where the value comes from. For numbers combined by built-in operations, the graph needs only the result. If a variable, a call or a user-defined operator is needed, the graph retains [the computation itself](LMX_semantics.en.md#primitive-declaration-is-the-element).
 
@@ -578,13 +578,13 @@ For `x :int next()` in DATA, the call retains the initializer description until 
 
 For `fptr :@ getFuncPtr()`, an explicit `fptr("hello world")` first obtains the pointer if needed and then calls its target. Obtaining the pointer itself does not call the referent.
 
-A direct graph path reads the source record. If D contains `field :int getValue()`, it is still a computation description: an int Structure accessible as `D\int`. Accordingly, `@(D\int)` addresses the declaration. For the working variable x above, `@x` instead obtains its value if needed and addresses its working cell. A primitive declaration with a ready value already stores the typed value itself.
+A direct graph path reads the source record. If D contains `field :int getValue()`, the original computation is retained at the singleton field `D\field`. Accordingly, `@(D\field)` addresses that record; a singleton declaration has no intervening int field. For the working variable x above, `@x` instead obtains its value if needed and addresses its working cell. A primitive declaration with a ready value already stores the typed value itself.
 
 Input declarations are found according to the rules of DATA, CODE and modifiers. Lookup visits the locations prescribed by those rules, rather than traversing every nested branch and reference. If import, copy or merge supplies the needed fields, the namespace obtains them from explicit sources. The method's description remains in the source graph.
 
 An already selected working value or initializer description is retained even if its source field is later replaced. If the working value is a reference, its target may still be shared with the graph: retaining a reference does not create a deep copy. Writing a local of the current call changes only that place. Writing through an admissible reference to a caller place or an explicit graph path immediately changes the corresponding cell under its type and storage rules.
 
-In executable CODE, a nested user form is applied as a call rather than declaring a new nested method. Passing state to another call requires explicit values, references or retained bodies. They retain the context prescribed by their contracts; there is no automatic capture of all locals, and a retained stack address is valid only for its place's lifetime.
+In executable CODE, a nested user form is applied as a call rather than declaring a new nested method. A free name in a lexically nested call may access an already reached local of the active owner without `context`. An own declaration in the callee shadows it. Explicit values, references and retained bodies preserve the context prescribed by their contracts; no hidden snapshot of all locals is created, and a retained stack address is valid only for its place's lifetime.
 
 <a id="working-value-example"></a>
 #### Example: a working variable and its source record
@@ -1115,12 +1115,12 @@ HeaderProbe:
         return: length(@Data)
 ```
 
-`Data\(0)int\length` gives 40. `HeaderProbe\count()` returns 2. The immediate elements of `Data` are the two occurrences of `int`.
+`Data\length` gives 40. `HeaderProbe\count()` returns 2: the immediate fields of `Data` are length and width.
 
 <a id="get-type-descriptor"></a>
 ### 6.5 Inspecting a type
 
-`type(x)` returns the `lmx` value from the `type` field of the `{type value}` record. For a frame variable this is its declared type even after structural admission. Ordinary argument rules apply. Primitives, pointers and Arrays use shared descriptors of complete types. A user Structure is its own type and needs no additional descriptor.
+`type(x)` returns the `lmx` value from the `type` field of the `{type value}` record. For a frame variable this is its declared type even after structural admission. Ordinary argument rules apply. Constant primitive, pointer and Array types use shared descriptions. Each evaluation of a computed type creates its concrete description in the current frame’s local type descriptor. A user Structure is its own type and needs no additional descriptor.
 
 In `type@(p)` the `@` touches `type`. The operation follows the entire pointer chain to the final target and returns its type. A null pointer at any step yields `nil`. For example, `type(@double)` gives `@double` and `type@(@double)` gives `double`. To name the known type simply write `double`.
 

@@ -1,0 +1,19 @@
+Leaf:
+    value :int
+    return: int
+    total:
+        return: value
+
+Pair:
+    @: left right
+    return: int
+    total:
+        return: left\total() + right\total()
+    demo:
+        @:
+            a := (merge(@Leaf, (value :int 2)))
+            b := (merge(@Leaf, (value :int 3)))
+            c := (merge(@Leaf, (value :int 5)))
+            inner := (merge(@Pair, (@: left := b, right := c)))
+            tree := (merge(@Pair, (@: left := a, right := inner)))
+        return: tree\total()

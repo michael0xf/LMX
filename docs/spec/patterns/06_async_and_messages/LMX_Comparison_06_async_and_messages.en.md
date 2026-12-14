@@ -12,7 +12,7 @@ Each number counts the non-whitespace characters in one solution. Read across a 
 | 063 | [Proactor](063_proactor_comparision.en.md) | 130 | 214 | <span style="color:#176233"><u>106</u></span> | Protocol and ports |
 | 064 | [Future / Promise](064_future_promise_comparision.en.md) | <span style="color:#176233"><u>245</u></span> | 256 | 292 | Protocol and ports |
 | 071 | [Half-Sync / Half-Async](071_half_sync_half_async_comparision.en.md) | <span style="color:#176233"><u>176</u></span> | 205 | 259 | Protocol and ports |
-| 088 | [Structured Concurrency](088_structured_concurrency_comparision.en.md) | <span style="color:#176233"><u>374</u></span> | 517 | 602 | Protocol and ports |
+| 088 | [Structured Concurrency](088_structured_concurrency_comparision.en.md) | <span style="color:#176233"><u>340</u></span> | 517 | 602 | Protocol and ports |
 | 089 | [Supervision Tree](089_supervision_tree_comparision.en.md) | 196 | <span style="color:#176233"><u>181</u></span> | 269 | Protocol and ports |
 | 090 | [MapReduce](090_map_reduce_comparision.en.md) | <span style="color:#176233"><u>204</u></span> | 290 | 267 | Protocol and ports |
 | 109 | [Request-Response / Ask](109_request_response_ask_comparision.en.md) | 897 | <span style="color:#176233"><u>799</u></span> | 1024 | Protocol and ports |

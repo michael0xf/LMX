@@ -1,2 +1,2 @@
-@ui\window\sdl\SDL_Window: address := ui\window\sdl\CreateWindowWithProperties(props)
-int: hasAddress := address != 0
+address :@ui\window\sdl\SDL_Window ui\window\sdl\CreateWindowWithProperties(props)
+hasAddress :int (address != 0)

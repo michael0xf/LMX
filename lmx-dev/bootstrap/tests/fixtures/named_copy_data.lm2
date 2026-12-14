@@ -1,0 +1,16 @@
+probe:
+    worker:
+        x :int
+        return: int
+        copy:
+            return: x
+        apply:
+            return: copy()
+    raw:
+        test:
+            copy: unknown "kept as written data"
+        context: arbitrary
+    Seen:
+        value :int 0
+    run:
+        Seen\value := worker\apply(41)

@@ -1,0 +1,3 @@
+T :lmx type(x)
+math\(choose(T))\sqrt(x)
+math\(choose(type(x)))\sqrt(x)

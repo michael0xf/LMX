@@ -3096,7 +3096,7 @@ code:
                         # Result: the test run result: 0 when all tests passed, 1 if any tests failed.
                         # Usage and sources: help/platform_extra_sdl3.md#method-capi_78dc7a18ef3c421a
                         SDLTest_CreateTestSuiteRunner:
-                            return: c.SDLTest_CreateTestSuiteRunner(state, sys\storage(testSuites))
+                            return: c.SDLTest_CreateTestSuiteRunner(state, sys.storage(testSuites))
                 ---
                 mixed_ref_SDLTest_CommonState_const_char_ptr_const_char_ptr_ptr:
                     state_argv0_options_to_void:

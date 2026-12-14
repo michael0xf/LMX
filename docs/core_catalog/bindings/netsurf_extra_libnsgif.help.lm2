@@ -85,7 +85,7 @@ C99Help_netsurf_extra_libnsgif:
             observeEntryCountUnchanged :@C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged
             return: int
             check:
-                throws: copy(@observeEntryCountUnchanged\throws)
+                throws: copy(@(observeEntryCountUnchanged\throws))
                 savedEntryCountUnchanged :@C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged observeEntryCountUnchanged
                 const: input00_00 :@image\libnsgif\nsgif_t gif
                 input00_01 :uint32_t frame

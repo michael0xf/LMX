@@ -1,0 +1,32 @@
+meter:
+    calls :int 0
+    return: int
+    next:
+        \calls += 1
+        return: \calls
+
+prepared_ops:
+    T :lmx
+    T: left right
+    required: left right
+    return: int
+    twice:
+        return: left + left
+
+raw_ops:
+    T :lmx
+    @: left right
+    required: left right
+    return: int
+    twice:
+        int: first := sys.eval(left), second := sys.eval(left)
+        return: first + second
+
+evaluation:
+    return: int
+    prepared:
+        import: prepared_ops
+        return: (meter\next() twice 0)
+    raw:
+        import: raw_ops
+        return: (meter\next() twice 0)

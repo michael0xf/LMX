@@ -269,7 +269,7 @@ video:
                     # Result: none ------------------------------------------------------------------------------
                     # Usage and sources: help/media_h264bsd.md#method-capi_15865c2a605ca3ba
                     h264bsdWriteOutputBlocks:
-                        c.h264bsdWriteOutputBlocks(image, mbNum, data, sys\storage(residual))
+                        c.h264bsdWriteOutputBlocks(image, mbNum, data, sys.storage(residual))
             ---
             mixed_ref_macroblockLayer_t_u32:
                 pMbLayer_size_to_u32:
@@ -393,7 +393,7 @@ video:
                     # ------------------------------------------------------------------------------
                     # Usage and sources: help/media_h264bsd.md#method-capi_446275260a8f3a01
                     h264bsdIntra16x16Prediction:
-                        return: c.h264bsdIntra16x16Prediction(pMb, data, sys\storage(residual), above, left, constrainedIntraPred)
+                        return: c.h264bsdIntra16x16Prediction(pMb, data, sys.storage(residual), above, left, constrainedIntraPred)
             ---
             mixed_ref_mbStorage_t_ref_u8_i32_array_array_16_ref_u8_ref_u8_u32_u32:
                 pMb_data_residual_above_left_predMode_constrainedIntraPred_to_u32:
@@ -415,7 +415,7 @@ video:
                     # ------------------------------------------------------------------------------
                     # Usage and sources: help/media_h264bsd.md#method-capi_4b894d0350c67b9c
                     h264bsdIntraChromaPrediction:
-                        return: c.h264bsdIntraChromaPrediction(pMb, data, sys\storage(residual), above, left, predMode, constrainedIntraPred)
+                        return: c.h264bsdIntraChromaPrediction(pMb, data, sys.storage(residual), above, left, predMode, constrainedIntraPred)
             ---
             mixed_ref_mbStorage_t_ref_u8_ref_macroblockLayer_t_ref_u8_ref_u8_u32:
                 pMb_data_mbLayer_above_left_constrainedIntraPred_to_u32:

@@ -1,7 +1,7 @@
 {
   "edition": "2026-12-14",
   "source": "PUBLICATION_DATA.json",
-  "source_sha256": "e066c259b481f598905f3526d4e64e7a44010ef873c924a0edbb8a7c9b1be4a2",
+  "source_sha256": "439a62c62bb45639f1354e18b1007aec313c8d7f343c739babf22a6e3e74637c",
   "files": [
     {
       "file": "01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.pdf",
@@ -30,12 +30,6 @@
     {
       "file": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience.pdf",
       "sha256": "11c3b3d542f6bba5c1c0f923c884717163ea588c418a82ebc485132782e480a6",
-      "generation_receipt": "validation/pdf_generation_20261214.json",
-      "generation_edition": "2026-12-14"
-    },
-    {
-      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
-      "sha256": "823cb9e89aa4bb99aef81171d7e659d154743639636b4d146a31ba92209da48b",
       "generation_receipt": "validation/pdf_generation_20261214.json",
       "generation_edition": "2026-12-14"
     },
@@ -88,12 +82,6 @@
       "generation_edition": "2026-12-14"
     },
     {
-      "file": "STATISTICS_2026-11-22.pdf",
-      "sha256": "bb33018c71978be71031668155e965661e527f59c74e281bf6cedc9422aa9f52",
-      "generation_receipt": "validation/pdf_generation_20261214.json",
-      "generation_edition": "2026-12-14"
-    },
-    {
       "file": "../comparision/STATISTICS.pdf",
       "sha256": "c07c34fa1489d56499c66487ba73b600560b4bc211c2ac22a082930d4d546a2f",
       "generation_receipt": "validation/pdf_generation_20261214.json",
@@ -126,6 +114,18 @@
     {
       "file": "../comparision/LMX_Examples_Statistics_2026-11-23.pdf",
       "byte_identical_to": "../comparision/STATISTICS.pdf",
+      "generation_receipt": "validation/pdf_generation_20261214.json",
+      "generation_edition": "2026-12-14"
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+      "sha256": "7efb566dd6e961aa0e76e4de3c057a590c89466c2f9326ff871b5bbd8c6c21ed",
+      "generation_receipt": "validation/pdf_generation_20261214.json",
+      "generation_edition": "2026-12-14"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sha256": "2f9b373bd6e8e4b0e5988aa7f579f9fe0e0eb92392ea4f57b1024b8f421ca3c8",
       "generation_receipt": "validation/pdf_generation_20261214.json",
       "generation_edition": "2026-12-14"
     }
@@ -492,90 +492,6 @@
           "row": 13,
           "column": 4,
           "value": 166
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
-      "sheet": "Сравнение",
-      "table": "Сравнения",
-      "rows": 15,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 2,
-          "value": 220
-        },
-        {
-          "row": 1,
-          "column": 3,
-          "value": 154
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "value": 93
-        },
-        {
-          "row": 3,
-          "column": 2,
-          "value": 141
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "value": 98
-        },
-        {
-          "row": 5,
-          "column": 4,
-          "value": 106
-        },
-        {
-          "row": 6,
-          "column": 2,
-          "value": 245
-        },
-        {
-          "row": 7,
-          "column": 2,
-          "value": 176
-        },
-        {
-          "row": 8,
-          "column": 2,
-          "value": 374
-        },
-        {
-          "row": 9,
-          "column": 3,
-          "value": 181
-        },
-        {
-          "row": 10,
-          "column": 2,
-          "value": 204
-        },
-        {
-          "row": 11,
-          "column": 3,
-          "value": 799
-        },
-        {
-          "row": 12,
-          "column": 3,
-          "value": 936
-        },
-        {
-          "row": 13,
-          "column": 3,
-          "value": 1233
-        },
-        {
-          "row": 14,
-          "column": 2,
-          "value": 808
         }
       ],
       "minimum_basis": "full source characters"
@@ -957,480 +873,6 @@
           "row": 5,
           "column": 2,
           "value": 1372
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "STATISTICS_2026-11-22.pdf",
-      "sheet": "Группы",
-      "table": "Группы сравнений",
-      "rows": 20,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 3,
-          "value": 1263
-        },
-        {
-          "row": 1,
-          "column": 9,
-          "value": 2468
-        },
-        {
-          "row": 2,
-          "column": 9,
-          "value": 246
-        },
-        {
-          "row": 3,
-          "column": 9,
-          "value": 111
-        },
-        {
-          "row": 4,
-          "column": 7,
-          "value": 542
-        },
-        {
-          "row": 5,
-          "column": 7,
-          "value": 419
-        },
-        {
-          "row": 6,
-          "column": 3,
-          "value": 2356
-        },
-        {
-          "row": 7,
-          "column": 3,
-          "value": 2153
-        },
-        {
-          "row": 8,
-          "column": 3,
-          "value": 1766
-        },
-        {
-          "row": 9,
-          "column": 7,
-          "value": 289
-        },
-        {
-          "row": 10,
-          "column": 7,
-          "value": 276
-        },
-        {
-          "row": 11,
-          "column": 3,
-          "value": 6173
-        },
-        {
-          "row": 12,
-          "column": 3,
-          "value": 727
-        },
-        {
-          "row": 13,
-          "column": 3,
-          "value": 2012
-        },
-        {
-          "row": 14,
-          "column": 7,
-          "value": 625
-        },
-        {
-          "row": 15,
-          "column": 7,
-          "value": 626
-        },
-        {
-          "row": 16,
-          "column": 7,
-          "value": 578
-        },
-        {
-          "row": 17,
-          "column": 7,
-          "value": 296
-        },
-        {
-          "row": 18,
-          "column": 9,
-          "value": 478
-        },
-        {
-          "row": 19,
-          "column": 9,
-          "value": 939
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "STATISTICS_2026-11-22.pdf",
-      "sheet": "Группы",
-      "table": "Функциональные клиенты",
-      "rows": 4,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 3,
-          "value": 125
-        },
-        {
-          "row": 1,
-          "column": 1,
-          "value": 82
-        },
-        {
-          "row": 2,
-          "column": 4,
-          "value": 521
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "value": 131
-        },
-        {
-          "row": 4,
-          "column": 4,
-          "value": 1090
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "STATISTICS_2026-11-22.pdf",
-      "sheet": "Группы",
-      "table": "Функциональные реализации",
-      "rows": 4,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 3,
-          "value": 265
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "value": 198
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "value": 390
-        },
-        {
-          "row": 3,
-          "column": 3,
-          "value": 263
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "STATISTICS_2026-11-22.pdf",
-      "sheet": "Примеры",
-      "table": "Прикладные сценарии",
-      "rows": 24,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 2,
-          "value": 197
-        },
-        {
-          "row": 0,
-          "column": 3,
-          "value": 197
-        },
-        {
-          "row": 2,
-          "column": 4,
-          "value": 137
-        },
-        {
-          "row": 3,
-          "column": 4,
-          "value": 162
-        },
-        {
-          "row": 5,
-          "column": 4,
-          "value": 67
-        },
-        {
-          "row": 18,
-          "column": 4,
-          "value": 146
-        },
-        {
-          "row": 19,
-          "column": 3,
-          "value": 287
-        },
-        {
-          "row": 20,
-          "column": 2,
-          "value": 159
-        },
-        {
-          "row": 20,
-          "column": 3,
-          "value": 159
-        },
-        {
-          "row": 21,
-          "column": 2,
-          "value": 548
-        },
-        {
-          "row": 21,
-          "column": 3,
-          "value": 548
-        },
-        {
-          "row": 22,
-          "column": 2,
-          "value": 85
-        },
-        {
-          "row": 22,
-          "column": 3,
-          "value": 85
-        },
-        {
-          "row": 24,
-          "column": 3,
-          "value": 2055
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "STATISTICS_2026-11-22.pdf",
-      "sheet": "GoF",
-      "table": "23 сравнения GoF",
-      "rows": 1,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 1,
-          "value": 5817
-        }
-      ],
-      "minimum_basis": "full source characters"
-    },
-    {
-      "file": "STATISTICS_2026-11-22.pdf",
-      "sheet": "Варианты",
-      "table": "Договор стилевой пары",
-      "rows": 24,
-      "green_cells": [
-        {
-          "row": 0,
-          "column": 1,
-          "value": 197
-        },
-        {
-          "row": 0,
-          "column": 2,
-          "value": 197
-        },
-        {
-          "row": 1,
-          "column": 2,
-          "value": 209
-        },
-        {
-          "row": 2,
-          "column": 2,
-          "value": 246
-        },
-        {
-          "row": 3,
-          "column": 2,
-          "value": 204
-        },
-        {
-          "row": 4,
-          "column": 2,
-          "value": 257
-        },
-        {
-          "row": 5,
-          "column": 2,
-          "value": 167
-        },
-        {
-          "row": 6,
-          "column": 1,
-          "value": 333
-        },
-        {
-          "row": 6,
-          "column": 2,
-          "value": 333
-        },
-        {
-          "row": 7,
-          "column": 1,
-          "value": 134
-        },
-        {
-          "row": 7,
-          "column": 2,
-          "value": 134
-        },
-        {
-          "row": 8,
-          "column": 1,
-          "value": 269
-        },
-        {
-          "row": 8,
-          "column": 2,
-          "value": 269
-        },
-        {
-          "row": 9,
-          "column": 2,
-          "value": 185
-        },
-        {
-          "row": 10,
-          "column": 1,
-          "value": 96
-        },
-        {
-          "row": 10,
-          "column": 2,
-          "value": 96
-        },
-        {
-          "row": 11,
-          "column": 1,
-          "value": 236
-        },
-        {
-          "row": 11,
-          "column": 2,
-          "value": 236
-        },
-        {
-          "row": 12,
-          "column": 1,
-          "value": 375
-        },
-        {
-          "row": 12,
-          "column": 2,
-          "value": 375
-        },
-        {
-          "row": 13,
-          "column": 1,
-          "value": 196
-        },
-        {
-          "row": 13,
-          "column": 2,
-          "value": 196
-        },
-        {
-          "row": 14,
-          "column": 1,
-          "value": 146
-        },
-        {
-          "row": 14,
-          "column": 2,
-          "value": 146
-        },
-        {
-          "row": 15,
-          "column": 1,
-          "value": 166
-        },
-        {
-          "row": 15,
-          "column": 2,
-          "value": 166
-        },
-        {
-          "row": 16,
-          "column": 1,
-          "value": 189
-        },
-        {
-          "row": 16,
-          "column": 2,
-          "value": 189
-        },
-        {
-          "row": 17,
-          "column": 1,
-          "value": 128
-        },
-        {
-          "row": 17,
-          "column": 2,
-          "value": 128
-        },
-        {
-          "row": 18,
-          "column": 2,
-          "value": 162
-        },
-        {
-          "row": 19,
-          "column": 2,
-          "value": 287
-        },
-        {
-          "row": 20,
-          "column": 1,
-          "value": 159
-        },
-        {
-          "row": 20,
-          "column": 2,
-          "value": 159
-        },
-        {
-          "row": 21,
-          "column": 1,
-          "value": 548
-        },
-        {
-          "row": 21,
-          "column": 2,
-          "value": 548
-        },
-        {
-          "row": 22,
-          "column": 1,
-          "value": 85
-        },
-        {
-          "row": 22,
-          "column": 2,
-          "value": 85
-        },
-        {
-          "row": 23,
-          "column": 1,
-          "value": 45
-        },
-        {
-          "row": 23,
-          "column": 2,
-          "value": 45
         }
       ],
       "minimum_basis": "full source characters"
@@ -2757,6 +2199,564 @@
           "row": 5,
           "column": 3,
           "value": 508
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "06_async_and_messages/LMX_Comparison_06_async_and_messages.pdf",
+      "sheet": "Сравнение",
+      "table": "Сравнения",
+      "rows": 15,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 2,
+          "value": 220
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "value": 154
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "value": 93
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "value": 141
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "value": 98
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "value": 106
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "value": 245
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "value": 176
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "value": 340
+        },
+        {
+          "row": 9,
+          "column": 3,
+          "value": 181
+        },
+        {
+          "row": 10,
+          "column": 2,
+          "value": 204
+        },
+        {
+          "row": 11,
+          "column": 3,
+          "value": 799
+        },
+        {
+          "row": 12,
+          "column": 3,
+          "value": 936
+        },
+        {
+          "row": 13,
+          "column": 3,
+          "value": 1233
+        },
+        {
+          "row": 14,
+          "column": 2,
+          "value": 808
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sheet": "Группы",
+      "table": "Группы сравнений",
+      "rows": 20,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 1263
+        },
+        {
+          "row": 1,
+          "column": 9,
+          "value": 2468
+        },
+        {
+          "row": 2,
+          "column": 9,
+          "value": 246
+        },
+        {
+          "row": 3,
+          "column": 9,
+          "value": 111
+        },
+        {
+          "row": 4,
+          "column": 7,
+          "value": 542
+        },
+        {
+          "row": 5,
+          "column": 7,
+          "value": 419
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "value": 2356
+        },
+        {
+          "row": 7,
+          "column": 3,
+          "value": 2153
+        },
+        {
+          "row": 8,
+          "column": 3,
+          "value": 1766
+        },
+        {
+          "row": 9,
+          "column": 7,
+          "value": 289
+        },
+        {
+          "row": 10,
+          "column": 7,
+          "value": 276
+        },
+        {
+          "row": 11,
+          "column": 3,
+          "value": 6139
+        },
+        {
+          "row": 12,
+          "column": 3,
+          "value": 727
+        },
+        {
+          "row": 13,
+          "column": 3,
+          "value": 2012
+        },
+        {
+          "row": 14,
+          "column": 7,
+          "value": 625
+        },
+        {
+          "row": 15,
+          "column": 7,
+          "value": 626
+        },
+        {
+          "row": 16,
+          "column": 7,
+          "value": 578
+        },
+        {
+          "row": 17,
+          "column": 7,
+          "value": 296
+        },
+        {
+          "row": 18,
+          "column": 9,
+          "value": 478
+        },
+        {
+          "row": 19,
+          "column": 9,
+          "value": 939
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sheet": "Группы",
+      "table": "Функциональные клиенты",
+      "rows": 4,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 125
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "value": 82
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "value": 521
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "value": 131
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "value": 1090
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sheet": "Группы",
+      "table": "Функциональные реализации",
+      "rows": 4,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 3,
+          "value": 265
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "value": 198
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "value": 390
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "value": 263
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sheet": "Примеры",
+      "table": "Прикладные сценарии",
+      "rows": 24,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 2,
+          "value": 197
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "value": 197
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "value": 137
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "value": 162
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "value": 67
+        },
+        {
+          "row": 18,
+          "column": 4,
+          "value": 146
+        },
+        {
+          "row": 19,
+          "column": 3,
+          "value": 287
+        },
+        {
+          "row": 20,
+          "column": 2,
+          "value": 159
+        },
+        {
+          "row": 20,
+          "column": 3,
+          "value": 159
+        },
+        {
+          "row": 21,
+          "column": 2,
+          "value": 548
+        },
+        {
+          "row": 21,
+          "column": 3,
+          "value": 548
+        },
+        {
+          "row": 22,
+          "column": 2,
+          "value": 85
+        },
+        {
+          "row": 22,
+          "column": 3,
+          "value": 85
+        },
+        {
+          "row": 24,
+          "column": 3,
+          "value": 2055
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sheet": "GoF",
+      "table": "23 сравнения GoF",
+      "rows": 1,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 1,
+          "value": 5817
+        }
+      ],
+      "minimum_basis": "full source characters"
+    },
+    {
+      "file": "STATISTICS_2026-11-22.pdf",
+      "sheet": "Варианты",
+      "table": "Договор стилевой пары",
+      "rows": 24,
+      "green_cells": [
+        {
+          "row": 0,
+          "column": 1,
+          "value": 197
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "value": 197
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "value": 209
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "value": 246
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "value": 204
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "value": 257
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "value": 167
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "value": 333
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "value": 333
+        },
+        {
+          "row": 7,
+          "column": 1,
+          "value": 134
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "value": 134
+        },
+        {
+          "row": 8,
+          "column": 1,
+          "value": 269
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "value": 269
+        },
+        {
+          "row": 9,
+          "column": 2,
+          "value": 185
+        },
+        {
+          "row": 10,
+          "column": 1,
+          "value": 96
+        },
+        {
+          "row": 10,
+          "column": 2,
+          "value": 96
+        },
+        {
+          "row": 11,
+          "column": 1,
+          "value": 236
+        },
+        {
+          "row": 11,
+          "column": 2,
+          "value": 236
+        },
+        {
+          "row": 12,
+          "column": 1,
+          "value": 375
+        },
+        {
+          "row": 12,
+          "column": 2,
+          "value": 375
+        },
+        {
+          "row": 13,
+          "column": 1,
+          "value": 196
+        },
+        {
+          "row": 13,
+          "column": 2,
+          "value": 196
+        },
+        {
+          "row": 14,
+          "column": 1,
+          "value": 146
+        },
+        {
+          "row": 14,
+          "column": 2,
+          "value": 146
+        },
+        {
+          "row": 15,
+          "column": 1,
+          "value": 166
+        },
+        {
+          "row": 15,
+          "column": 2,
+          "value": 166
+        },
+        {
+          "row": 16,
+          "column": 1,
+          "value": 189
+        },
+        {
+          "row": 16,
+          "column": 2,
+          "value": 189
+        },
+        {
+          "row": 17,
+          "column": 1,
+          "value": 128
+        },
+        {
+          "row": 17,
+          "column": 2,
+          "value": 128
+        },
+        {
+          "row": 18,
+          "column": 2,
+          "value": 162
+        },
+        {
+          "row": 19,
+          "column": 2,
+          "value": 287
+        },
+        {
+          "row": 20,
+          "column": 1,
+          "value": 159
+        },
+        {
+          "row": 20,
+          "column": 2,
+          "value": 159
+        },
+        {
+          "row": 21,
+          "column": 1,
+          "value": 548
+        },
+        {
+          "row": 21,
+          "column": 2,
+          "value": 548
+        },
+        {
+          "row": 22,
+          "column": 1,
+          "value": 85
+        },
+        {
+          "row": 22,
+          "column": 2,
+          "value": 85
+        },
+        {
+          "row": 23,
+          "column": 1,
+          "value": 45
+        },
+        {
+          "row": 23,
+          "column": 2,
+          "value": 45
         }
       ],
       "minimum_basis": "full source characters"

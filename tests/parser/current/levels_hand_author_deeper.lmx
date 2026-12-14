@@ -1,2 +1,2 @@
-int: n 0
-    \p := m
+n :int 0
+    p@ := m

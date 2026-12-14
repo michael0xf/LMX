@@ -1,0 +1,17 @@
+Pricing:
+    amount :int
+    operation :lmx @twice
+    return: int
+    twice:
+        return: amount * 2
+    thrice:
+        return: amount * 3
+    apply:
+        return: operation(amount)
+    demo:
+        selected :lmx @thrice
+        int:
+            ordinary := apply(4)
+            explicit := apply(4 selected)
+            ordinary_again := apply(4)
+        return: ordinary * 100 + explicit * 10 + ordinary_again

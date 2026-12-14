@@ -5,13 +5,13 @@ include: "../bindings/extensions/archives_nanopb.lm2"
 NanopbVarint:
     return: int
     run:
-        [16]uint8_t: bytes
-        document\binary\nanopb\pb_ostream_t: output := document\binary\pb_ostream_from_buffer(@bytes[0], 16)
-        document\binary\nanopb\pb_istream_t: input
-        document\binary\nanopb\pb_wire_type_t: wire
-        uint32_t: field
-        uint64_t: value
-        native_bool: eof
+        bytes :[16]uint8_t
+        output :document\binary\nanopb\pb_ostream_t document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+        input :document\binary\nanopb\pb_istream_t
+        wire :document\binary\nanopb\pb_wire_type_t
+        field :uint32_t
+        value :uint64_t
+        eof :native_bool
         Standard\assert(document\binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
         Standard\assert(document\binary\pb_encode_varint(@output, 150))
         Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)

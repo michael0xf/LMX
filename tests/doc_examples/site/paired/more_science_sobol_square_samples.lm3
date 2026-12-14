@@ -4,10 +4,10 @@ include: "../bindings/random.lm2"
 SobolSquareSamples:
     return: int
     run:
-        int: seed := 0
-        [2]float: point
-        [8]float: expected := [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
-        int: i := 0
+        seed :int 0
+        point :[2]float
+        expected :[8]float [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+        i :int 0
         while: i < 4
             random\lmx_sobol_i4_sobol(2 @seed @point[0])
             Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])

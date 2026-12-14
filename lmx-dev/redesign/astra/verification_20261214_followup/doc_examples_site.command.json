@@ -1,0 +1,20 @@
+{
+  "name": "doc_examples_site",
+  "cwd": "/workspace/scratch/1e645dba9ee8/LMX",
+  "argv": [
+    "python3",
+    "-B",
+    "tests/doc_examples/tools/author/merge_doc_examples.py",
+    ".",
+    "--site",
+    "--check"
+  ],
+  "started_at_utc": "2026-12-14T21:18:18.941382+00:00",
+  "finished_at_utc": "2026-12-14T21:18:35.845331+00:00",
+  "elapsed_seconds": 16.904,
+  "returncode": 0,
+  "status": "PASS",
+  "report": "/workspace/scratch/79fc3ca11f58/final-doc-checks/doc_examples_site.json",
+  "stdout_log": "/workspace/scratch/79fc3ca11f58/final-doc-checks/doc_examples_site.stdout.log",
+  "stderr_log": "/workspace/scratch/79fc3ca11f58/final-doc-checks/doc_examples_site.stderr.log"
+}

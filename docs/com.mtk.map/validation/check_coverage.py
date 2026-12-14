@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Verify exact source-to-draft inventory coverage, without claiming execution."""
 from pathlib import Path
+import argparse
 from collections import Counter
 import hashlib
 import json
 
 BASE = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--report", type=Path, default=BASE / "coverage_summary.json")
+args = parser.parse_args()
 storage = json.loads((BASE / "coverage_storage.json").read_text())["entries"]
 tags = json.loads((BASE / "coverage_tags.json").read_text())["methods"]
 inventory = json.loads((BASE / "java_method_inventory.json").read_text())["declarations"]
@@ -42,7 +46,7 @@ report = {
                                   "coverage_storage.json", "coverage_tags.json")},
     "scope": "Source-to-draft mapping completeness; not LMX compilation or runtime acceptance",
 }
-(BASE / "coverage_summary.json").write_text(
+args.report.write_text(
     json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 print(json.dumps({key: report[key] for key in ("status", "total_declarations",
       "storage_declarations", "upper_declarations", "overlap", "missing",

@@ -1,0 +1,17 @@
+probe:
+    methods:
+        return: int
+        one:
+            return: 1
+        two:
+            return: 2
+    ---
+    Signature :: @methods
+    selected :@Signature @(methods\one)
+    Seen:
+        before :int 0
+        after :int 0
+    run:
+        Seen\before := selected()
+        selected := @(methods\two)
+        Seen\after := selected()

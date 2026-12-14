@@ -1,0 +1,3 @@
+probe:
+    run:
+        name :[]char sys.name(probe)

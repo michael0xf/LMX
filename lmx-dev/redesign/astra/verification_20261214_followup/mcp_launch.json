@@ -1,0 +1,8 @@
+{
+  "command": "tools/lmx_dev/start.sh",
+  "cwd": "temporary directory outside checkout",
+  "implementation": "lmx-dev-stdlib",
+  "tools": 9,
+  "exitCode": 0,
+  "scriptSha256": "eeb3a12f864b4be8aeb803f7dfb985e1e8af4d761a0be8ee244042c208307221"
+}

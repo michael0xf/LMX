@@ -12,30 +12,29 @@ Parent-child hierarchy сама по себе не вычисляет join ре�
 
 ## LMX
 
-**Статус:** Выбор вхождения OCC требует поддержки нового P0; этот LMX-пример ещё не принят на новом синтаксисе.
+**Статус:** Публикуемые поля имеют прямые пути. Изменённый пример ещё не проверен исполнением: LMX runtime NOT_RUN.
 
 ```lmx
-# OCC occurrence selection requires new P0 support; not yet validated.
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
 ScopeMessage:
     int: childId ok value
     seen :[]int [0 0]
-    int:
-        remaining := 2
-        failed := 0
-        total := 0
+    remaining :int 2
+    failed :int 0
+    total :int 0
     @: lifecycle result
     stopped:
         if: \seen[childId] = 1
             return
         \seen[childId] := 1
         if: ok = 0
-            \(1)int\failed := 1
+            \failed := 1
             lifecycle\requestStopChildren()
         if: ok = 1
-            \(1)int\total += value
-        \(1)int\remaining -= 1
-        if: \(1)int\remaining = 0
-            result\finish(1 - \(1)int\failed, \(1)int\total)
+            \total += value
+        \remaining -= 1
+        if: \remaining = 0
+            result\finish(1 - \failed, \total)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
@@ -112,7 +111,7 @@ LMX использует уже описанную иерархию Message и �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 374 | 21 |
+| LMX | 340 | 20 |
 | Go | 517 | 20 |
 | Erlang | 602 | 18 |
 

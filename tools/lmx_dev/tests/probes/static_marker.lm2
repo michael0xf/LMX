@@ -3,7 +3,7 @@
 include: "<stdio.h>"
 
 fn: run () int
-    @: marker c.FILE c.fopen("lmx-dev-static-marker.txt", "wb")
+    marker :@ (c.FILE c.fopen("lmx-dev-static-marker.txt", "wb"))
     if: marker = 0
         return: 80
     c.fputs("the program ran\n", marker)

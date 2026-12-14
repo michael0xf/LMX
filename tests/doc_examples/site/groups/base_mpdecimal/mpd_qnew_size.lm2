@@ -1,2 +1,2 @@
-@number\decimal\mpdecimal\mpd_t: address := number\decimal\mpdecimal\qnew_size(nwords)
-int: hasAddress := address != 0
+address :@number\decimal\mpdecimal\mpd_t number\decimal\mpdecimal\qnew_size(nwords)
+hasAddress :int (address != 0)

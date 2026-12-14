@@ -1,0 +1,5 @@
+value :int 5
+p :@int @value
+pointers :[]@int
+arrayPtr :@[]int
+matrix :[][3]int

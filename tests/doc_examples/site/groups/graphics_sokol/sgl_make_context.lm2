@@ -1,5 +1,5 @@
 ReadSglMakeContext:
-    const: @image\gpu\sokol\sgl_context_desc_t: desc
+    const: desc :@image\gpu\sokol\sgl_context_desc_t
     return: image\gpu\sokol\sgl_context
     run:
         return: image\gpu\sokol\sgl_make_context(desc)

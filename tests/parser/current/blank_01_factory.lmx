@@ -1,15 +1,15 @@
 Product:
-    int: payload
+    payload :int
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            node\payload := 10
+            \payload := 10
             return: (copy(Product))
         large:
-            node\payload := 20
+            \payload := 20
             return: (copy(Product))
 
 add1:
@@ -22,6 +22,6 @@ Demo:
     return: int
     run:
         import: Product add1
-        int: first execute(create\small())
-        int: second execute(create\large())
+        first :int execute(create\small())
+        second :int execute(create\large())
         return: first + second

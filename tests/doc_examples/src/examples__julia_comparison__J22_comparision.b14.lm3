@@ -1,0 +1,7 @@
+Example:
+    text :[]char
+    return: []char
+    run:
+        throws: copy(@(compress\throws)) copy(@(last\throws))
+        digits :[]char compress(text, (text >= '0') * (text <= '9'))@
+        return: last(digits 4)@

@@ -1,0 +1,286 @@
+{
+  "revision": "2026-12-14",
+  "schema": "lmx-required-current-rows-v2",
+  "cases": [
+    {
+      "id": "explicit_positional",
+      "source": "tests/required_actual/rows/explicit_positional.lm2",
+      "source_sha256": "cbbd16315508c1205bd96d2d3ff2427c909eb4993a661339413327c23470b01e",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "return",
+        "return": 7,
+        "Observed\\entered": 1
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/explicit_positional.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "explicit_named",
+      "source": "tests/required_actual/rows/explicit_named.lm2",
+      "source_sha256": "c7a1728e9d9f307b2300acba3e0fd8fbc1b235944ac51d641b7583520c2104e1",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "return",
+        "return": 8,
+        "Observed\\entered": 1
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/explicit_named.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "explicit_expression",
+      "source": "tests/required_actual/rows/explicit_expression.lm2",
+      "source_sha256": "cfcc03d4f306de3f490388a36d1f7950ed40adac6e8ac21e90cce73d26bb972e",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "return",
+        "return": 42,
+        "Observed\\entered": 1
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/explicit_expression.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "explicit_copy",
+      "source": "tests/required_actual/rows/explicit_copy.lm2",
+      "source_sha256": "f951b6cc7c7fff98a48283a3a2d34c8cb089e1d896f04143c25488ed93a60291",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "return",
+        "return": 43,
+        "Observed\\entered": 1
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/explicit_copy.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "inline_override",
+      "source": "tests/required_actual/rows/inline_override.lm2",
+      "source_sha256": "b0a4f748a7c28499dda15c6e44724c73b5a6345ac5b5766549012a4d1dcadc67",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "return",
+        "return": 44,
+        "Observed\\entered": 1
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/inline_override.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "data_default_missing",
+      "source": "tests/required_actual/rows/data_default_missing.lm2",
+      "source_sha256": "601ce25f94736839ebeb190f03173eb8b5db50931ff44be6f1824464138d8e63",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 0
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/data_default_missing.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "inline_default_missing",
+      "source": "tests/required_actual/rows/inline_default_missing.lm2",
+      "source_sha256": "e748506077c238fca8ffc6ef2a9c2744a96ac7b1f949ab89395455899c5537a0",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 0
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/inline_default_missing.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "code_default_missing",
+      "source": "tests/required_actual/rows/code_default_missing.lm2",
+      "source_sha256": "0b010d524dc29997918a2dd38fead36565778c29e0c55bdf9c40e388186a67c9",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 0
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/code_default_missing.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "caller_visible_missing",
+      "source": "tests/required_actual/rows/caller_visible_missing.lm2",
+      "source_sha256": "663d33c5c8d0bc2d3fe32f9bb91c997d34839935a98dc3a1ea40b9ebcb8cdfa8",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 0
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/caller_visible_missing.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "retained_missing",
+      "source": "tests/required_actual/rows/retained_missing.lm2",
+      "source_sha256": "8b280cd3561a9b9ca5b7fd1f4711cf97fafb3e151afced86496243924ba042c6",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 1
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/retained_missing.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "recursive_missing",
+      "source": "tests/required_actual/rows/recursive_missing.lm2",
+      "source_sha256": "caf09c055a8ad998f51bda869fda8bb58fffab15466dd3d941d09e8012dfea6a",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "required_refusal",
+        "Observed\\entered": 1
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/recursive_missing.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "recursive_supplied",
+      "source": "tests/required_actual/rows/recursive_supplied.lm2",
+      "source_sha256": "4a00369f45b995aeb3b7db9d31e587c259594a62864c2981610578afd4e251d4",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "return",
+        "return": 0,
+        "Observed\\entered": 4
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/recursive_supplied.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "ordinary_lexical_retained",
+      "source": "tests/required_actual/rows/ordinary_lexical_retained.lm2",
+      "source_sha256": "99719f12f8fd95728c67f6024a4f03d8235daf6d32bbd5e4de88da1ec041f16e",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "return",
+        "return": 17,
+        "Observed\\entered": 0
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/ordinary_lexical_retained.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "explicit_absent_read",
+      "source": "tests/required_actual/rows/explicit_absent_read.lm2",
+      "source_sha256": "823b7aa583a91d7c1971f67f78396d2dea46b2106b22aa53302672ee4e720589",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "ordinary_absence_refusal",
+        "phase": "local declaration filling",
+        "Observed\\entered": 0
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/explicit_absent_read.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "explicit_wrong_type",
+      "source": "tests/required_actual/rows/explicit_wrong_type.lm2",
+      "source_sha256": "e0799e8bb6ac90b9277c635d92aecef29b3901ca8b8976dce18938c00b014dda",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "ordinary_type_refusal",
+        "Observed\\entered": 0
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/explicit_wrong_type.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    },
+    {
+      "id": "explicit_null",
+      "source": "tests/required_actual/rows/explicit_null.lm2",
+      "source_sha256": "4d13ffff313fd4299cdb0e6367b7486446c4532710e33bfcc800eec69d3ca97b",
+      "entry": "Wrap\\five",
+      "expected": {
+        "outcome": "return",
+        "return": "null pointer"
+      },
+      "expectation_status": "PENDING_KERNEL3",
+      "execution": "NOT_RUN",
+      "historical_stdout": {
+        "path": "tests/required_actual/rows/explicit_null.expected",
+        "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "use_as_current_oracle": false
+      }
+    }
+  ]
+}

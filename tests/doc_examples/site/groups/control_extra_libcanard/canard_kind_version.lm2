@@ -1,5 +1,5 @@
 ReadCanardKindVersion:
-    const: net\can\libcanard\canard_kind_t: kind
+    const: kind :net\can\libcanard\canard_kind_t
     return: uint_least8_t
     run:
         return: net\can\libcanard\canard_kind_version(kind)

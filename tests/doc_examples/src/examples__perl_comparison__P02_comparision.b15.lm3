@@ -1,0 +1,8 @@
+Example:
+    items :[]int
+    return: @
+    run:
+        throws: copy(@(sum\throws))
+        throws: copy(@(compress\throws))
+        accepted :@ compress(items, (items >= 0) * (items % 2 = 0))
+        return: (accepted; sum(accepted)@)

@@ -1,0 +1,8 @@
+probe:
+    Holder:
+        s :@char "abc"
+    Seen:
+        total :int 0
+    run:
+        Holder\s[0] := 'x'
+        Seen\total := Holder\s[0]

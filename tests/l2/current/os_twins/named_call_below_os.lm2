@@ -5,9 +5,9 @@
 OsTwin:
     return: int
     State:
-        int: hits 0
+        hits :int 0
     Counter:
-        int: n 3
+        n :int 3
         return: int
         run:
             Bump\run: n
@@ -17,7 +17,7 @@ OsTwin:
     os:
         win:
             Bump:
-                int: v
+                v :int
                 return: int
                 run:
                     State\hits := State\hits + v
@@ -27,7 +27,7 @@ OsTwin:
         end: win
         default:
             Bump:
-                int: v
+                v :int
                 return: int
                 run:
                     State\hits := State\hits + v + 1

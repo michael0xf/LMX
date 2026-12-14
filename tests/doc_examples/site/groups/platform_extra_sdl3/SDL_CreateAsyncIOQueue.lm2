@@ -1,2 +1,2 @@
-@io\sdl\SDL_AsyncIOQueue: address := io\sdl\CreateAsyncIOQueue()
-int: hasAddress := address != 0
+address :@io\sdl\SDL_AsyncIOQueue io\sdl\CreateAsyncIOQueue()
+hasAddress :int (address != 0)

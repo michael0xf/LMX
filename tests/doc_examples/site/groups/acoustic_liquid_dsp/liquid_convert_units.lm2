@@ -1,5 +1,5 @@
 ReadLiquidConvertUnits:
-    @float: _v
+    _v :@float
     return: char
     run:
         return: audio\dsp\liquid_dsp\liquid_convert_units(_v)

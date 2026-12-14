@@ -1,8 +1,8 @@
 D: (
     A:
-        int: x 1
+        x :int 1
     end: A
     B:
-        int: y 2
+        y :int 2
     end: B
 )

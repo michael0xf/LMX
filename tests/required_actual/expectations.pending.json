@@ -1,10 +1,10 @@
 {
   "schema": "lmx-required-actual-pending-v1",
-  "revision": "2026-12-05",
+  "revision": "2026-12-14",
   "source": "tests/required_actual/required_actual.lm2",
-  "sha256": "dfde39cf9bf5c76776edc49cea67d3f04a0dc5385720d855e5befcb59b5e3d44",
+  "sha256": "8926ea7abe293d1ad4a4e96b2dca90b52535985c581e6907430d720462700eea",
   "previous_manifest_sha256_for_source": "8e543300983ef056aab8d742dc28d20a078d5f6cc0be12c4107d4745bd46ad28",
-  "status": "PENDING_PRODUCTION",
+  "status": "PENDING_KERNEL3",
   "source_role": "DATA_FRAGMENT",
   "setup": "Load the .lm2 source by the normal source-profile mechanism; invoke the listed CODE path in a fresh graph for each case.",
   "runtime_modes_required": [
@@ -115,7 +115,7 @@
         "outcome": "required_refusal",
         "Observed\\entered": 1
       },
-      "note": "The second sibling call retains value 17 but has no current explicit actual.",
+      "note": "The outer frame receives 17. The first sibling receives its own explicit 31. The second has no explicit actual and reached CODE required rejects it; no first-callee copyback exists.",
       "execution": "NOT_RUN"
     },
     {
@@ -147,16 +147,18 @@
         "return": 17,
         "Observed\\entered": 0
       },
-      "note": "An ordinary uninit source formal preserves available lexical DATA-frame binding without required.",
+      "note": "The outer retained frame receives 17. Its first read gets explicit 31 in a separate frame; the second read obtains the available lexical 17 by ordinary filling.",
       "execution": "NOT_RUN"
     },
     {
       "id": "explicit_absent_read",
       "entry": "RequiredCases\\explicit_absent_read",
       "expected": {
-        "outcome": "ordinary_absence_refusal"
+        "outcome": "ordinary_absence_refusal",
+        "phase": "local declaration filling",
+        "Observed\\entered": 0
       },
-      "note": "The actual is explicit; ordinary receiving/reading rules, not required, reject its absent int value.",
+      "note": "The local missing :int has no actual, available binding or default. Ordinary filling refuses before the attempted actual read or RequiredCode.read body.",
       "execution": "NOT_RUN"
     },
     {
@@ -181,7 +183,8 @@
     }
   ],
   "validation": {
-    "static": "Source paths and SHA-256 checked; no replacement interpreter was used.",
-    "runtime": "NOT_RUN: lmx-dev compiler window is closed and no accepted producers are configured."
-  }
+    "static": "Source and semantic expectations revised to the current frame/declaration model; hashes checked by generator.",
+    "runtime": "NOT_RUN: new kernel-3 producer, serializer and runtime acceptance are pending."
+  },
+  "source_profile": "repair-2026-12-14"
 }

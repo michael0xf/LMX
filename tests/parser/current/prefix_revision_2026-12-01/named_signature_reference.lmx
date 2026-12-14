@@ -1,8 +1,8 @@
-PairSignature :: (int: left; int: right; return: int)
+PairSignature :: (left :int; right :int; return: int)
 
 Backend:
-    int: right
-    int: left
+    right :int
+    left :int
     return: int
     encode:
         return: right * 10 + left
@@ -10,5 +10,5 @@ Backend:
 Checks:
     return: int
     demo:
-        @PairSignature: chosen Backend\encode
+        chosen :@PairSignature Backend\encode
         return: chosen(left := 2; right := 7)

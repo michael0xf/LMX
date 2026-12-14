@@ -149,9 +149,15 @@ def declaration_items(rhs: str):
 
 
 def _end_of_declaration(source: str, start: int) -> int:
+    # A declaration tail stops at the first physical newline. Masking the
+    # complete file for every declaration made whole-tree editing quadratic.
+    # No prefix context is read below; preserve absolute coordinates at return.
+    origin = start
+    newline = source.find('\n', start)
+    source = source[start:newline + 1 if newline >= 0 else len(source)]
     mask = masked(source)
     stack = []
-    i = start
+    i = 0
     while i < len(source):
         if source[i] in '\"\'`' and mask[i] == ' ':
             i = _literal_end(source, i)
@@ -167,7 +173,7 @@ def _end_of_declaration(source: str, start: int) -> int:
         if not stack and source[i] == '#' and mask[i] == ' ':
             break
         i += 1
-    return i
+    return origin + i
 
 
 def _case_child_heads(source: str):

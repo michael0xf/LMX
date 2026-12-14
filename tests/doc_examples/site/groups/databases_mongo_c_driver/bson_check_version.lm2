@@ -2,4 +2,4 @@ int:
     major := 1
     minor := 20
     patch := 0
-native_bool: compatible := document\bson\mongo_c_driver\bson_check_version(major minor patch)
+compatible :native_bool document\bson\mongo_c_driver\bson_check_version(major minor patch)

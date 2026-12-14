@@ -1,5 +1,5 @@
 LastPixel:
-    image\olive\Olivec_Canvas: canvas
+    canvas :image\olive\Olivec_Canvas
     return: native_bool
     run:
         int: column := 1, row := 2

@@ -1,6 +1,6 @@
 DecodeInvalidHeader:
-    const: @: data
-    @image\qoi\qoi_desc: descriptor
+    const: data :@
+    descriptor :@image\qoi\qoi_desc
     return: @
     run:
         int: size := 22, channels := 4

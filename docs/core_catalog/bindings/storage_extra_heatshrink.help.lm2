@@ -78,7 +78,7 @@ C99Help_storage_extra_heatshrink:
             observeDrainedFinishStatus :@C99Help_storage_extra_heatshrink\Contracts\ObserveDrainedFinishStatus
             return: int
             check:
-                throws: copy(@observeLaterDrainedOutput\throws) copy(@observeDrainedFinishStatus\throws)
+                throws: copy(@(observeLaterDrainedOutput\throws)) copy(@(observeDrainedFinishStatus\throws))
                 savedLaterDrainedOutput :@C99Help_storage_extra_heatshrink\Contracts\ObserveLaterDrainedOutput observeLaterDrainedOutput
                 savedDrainedFinishStatus :@C99Help_storage_extra_heatshrink\Contracts\ObserveDrainedFinishStatus observeDrainedFinishStatus
                 input00_00 :@archive\heatshrink\heatshrink_decoder hsd

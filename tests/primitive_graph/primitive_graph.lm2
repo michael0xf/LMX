@@ -6,38 +6,38 @@ PrimitiveGraphCheck:
     folding:
         return: mode\run(1)
     mode:
-        int: fold
+        fold :int
         return: int
         run:
-            @KernelArena: arena := Arena\chunk_size\create(4096U)
+            arena :@KernelArena Arena\chunk_size\create(4096U)
             if: arena = 0
                 return: 1
-            int: result := 2
+            result :int 2
             if: Types\arena_to_int\start(arena) = 0
                 result := 0
                 if: fold = 0
                     result += probe\check(arena "2\n" "" "2" 0U 1U 2ULL)
                     result += probe\check(arena "0x2\n" "" "0x2" 0U 1U 2ULL)
                     result += probe\check(arena "2 2\n" "" "2" 1U 2U 2ULL)
-                    result += probe\check(arena "x + 2\n" "" "2" 0U 3U 2ULL)
+                    result += probe\check(arena "x + 2\n" "+" "2" 0U 2U 2ULL)
                 else:
                     result += probe\check(arena "2 + 2\n" "" "4" 0U 1U 4ULL)
-                    result += probe\check(arena "int: x := 2 + 2\n" "int" "x" 0U 1U 4ULL)
+                    result += probe\check(arena "x :int (2 + 2)\n" "" "x" 0U 1U 4ULL)
                     result += probe\check(arena "send(2 + 2)\n" "send" "4" 0U 1U 4ULL)
-                    result += probe\check(arena "x := 2 + 2\n" "" "4" 0U 3U 4ULL)
+                    result += probe\check(arena "x := 2 + 2\n" ":=" "4" 0U 2U 4ULL)
             Arena\arena\release(arena)
             return: result
     probe:
-        @KernelArena: arena
+        arena :@KernelArena
         @char: source wrapper key
         size_t: occurrence count
-        ulonglong: expected
+        expected :ulonglong
         return: int
         check:
-            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            document :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
             if: document = 0
                 return: 1
-            int: error := 1
+            error :int 1
             if: document\code = 0 && document\root != 0
                 error := 2
                 if: Builder\arena_root\graph(arena document\root) = 0
@@ -48,31 +48,31 @@ PrimitiveGraphCheck:
             Platform\text_code\line(source error)
             return: 1
         verify:
-            @lmx: graph
+            graph :@lmx
             return: int
             leaf:
-                @lmx: owner := graph
+                owner :@lmx graph
                 if: wrapper[0] != 0
-                    @lmx: head := Names\arena_bytes_count\intern(arena wrapper Memory\text\measure(wrapper))
-                    @@: outer := Names\arena_structure_name_index\field(arena graph head 0U)
-                    if: outer = 0 || Records\value\type_of((cast: (@byte) \outer)) != Types\arena_to_ref_lmx\structure(arena)
+                    head :@lmx Names\arena_bytes_count\intern(arena wrapper Memory\text\measure(wrapper))
+                    outer :@@ Names\arena_structure_name_index\field(arena graph head 0U)
+                    if: outer = 0 || Records\value\type_of((cast: (@byte) outer@)) != Types\arena_to_ref_lmx\structure(arena)
                         return: 3
-                    owner := (cast: (@lmx) \outer)
+                    owner := (cast: (@lmx) outer@)
                     if: parent(owner) != graph
                         return: 4
                 if: length(owner) != count
                     return: 5
-                @lmx: name := Names\arena_bytes_count\intern(arena key Memory\text\measure(key))
-                @@: slot := Names\arena_structure_name_index\field(arena owner name occurrence)
+                name :@lmx Names\arena_bytes_count\intern(arena key Memory\text\measure(key))
+                slot :@@ Names\arena_structure_name_index\field(arena owner name occurrence)
                 if: slot = 0 || Names\arena_slot\lookup(arena slot) != name
                     return: 6
                 if: slot != Records\owner_index_to_ref_ref\address(owner count - 1U)
                     return: 7
-                if: key[0] = 'x' && Records\value\type_of((cast: (@byte) \slot)) != Types\arena_to_ref_lmx\integer(arena)
+                if: key[0] = 'x' && Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\integer(arena)
                     return: 8
-                int: negative := 0
-                ulonglong: magnitude := 0ULL
-                if: Types\arena_record_to_int\integer(arena, (cast: (@byte) \slot), @negative, @magnitude) != 0
+                negative :int 0
+                magnitude :ulonglong 0ULL
+                if: Types\arena_record_to_int\integer(arena, (cast: (@byte) slot@), @negative, @magnitude) != 0
                     return: 9
                 if: negative != 0 || magnitude != expected
                     return: 10

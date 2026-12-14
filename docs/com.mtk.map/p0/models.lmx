@@ -7,110 +7,110 @@ P0MixThrows:
     P0MixPortFailure
 
 P0MixRange:
-    int: present 0
-    int: begin 0
-    int: end 0
-    int: beforeRevision 0
-    int: revision 0
-    int: sourceChanged 0
-    int: metadataChanged 0
+    present :int 0
+    begin :int 0
+    end :int 0
+    beforeRevision :int 0
+    revision :int 0
+    sourceChanged :int 0
+    metadataChanged :int 0
 
 # state is the complete saved continuation of the EXISTING P0; see README.
 # The cursor is a live boundary, not a cached absolute coordinate.
 P0MixCheckpoint:
-    @: cursor MapNil
-    @: state MapNil
-    @: ownerNode MapNil
-    @: documentScope MapNil
-    int: sourceRevision 0
-    int: valid 1
-    int: rootBoundary 0
+    cursor :@ MapNil
+    state :@ MapNil
+    ownerNode :@ MapNil
+    documentScope :@ MapNil
+    sourceRevision :int 0
+    valid :int 1
+    rootBoundary :int 0
 
 P0MixNodeBinding:
-    @: syntaxNode MapNil
-    @: sourceBegin MapNil
-    @: sourceEnd MapNil
-    @: sourceTag MapNil
-    @: entryCheckpoint MapNil
-    @: exitCheckpoint MapNil
-    @: documentScope MapNil
-    @: markAnchor MapNil
-    @: childDocument MapNil
-    int: sourceRevision 0
-    int: live 1
+    syntaxNode :@ MapNil
+    sourceBegin :@ MapNil
+    sourceEnd :@ MapNil
+    sourceTag :@ MapNil
+    entryCheckpoint :@ MapNil
+    exitCheckpoint :@ MapNil
+    documentScope :@ MapNil
+    markAnchor :@ MapNil
+    childDocument :@ MapNil
+    sourceRevision :int 0
+    live :int 1
 
 P0MixReaderModel:
-    @: document MapNil
-    @: sourceBytes MapNil
-    @: cursor MapNil
-    int: loading 0
-    int: loaded 0
-    int: nextOffset 0
-    int: bytesRead 0
-    int: jumps 0
+    document :@ MapNil
+    sourceBytes :@ MapNil
+    cursor :@ MapNil
+    loading :int 0
+    loaded :int 0
+    nextOffset :int 0
+    bytesRead :int 0
+    jumps :int 0
 
 P0MixSessionModel:
-    @: document MapNil
-    @: engine MapNil
-    @: engineContext MapNil
-    @: sink MapNil
-    @: root MapNil
-    @: reader MapNil
-    @: checkpoints MapNil
-    @: priorCheckpoints MapNil
-    @: bindings MapNil
-    @: priorBindings MapNil
-    @: lastDiagnostic MapNil
-    @: pendingRejected MapNil
-    @: rejectedPrepared MapNil
-    @: pendingRetired MapNil
-    @: pendingSemantic MapNil
-    int: semanticTarget 0
-    int: semanticRevision 0
-    int: parsedRevision -1
-    int: targetRevision -1
-    int: observedRevision 0
-    int: journalExclusive 1
-    int: acknowledgedRevision 0
-    int: subscriptionId 0
-    int: validTree 0
-    int: stale 0
+    document :@ MapNil
+    engine :@ MapNil
+    engineContext :@ MapNil
+    sink :@ MapNil
+    root :@ MapNil
+    reader :@ MapNil
+    checkpoints :@ MapNil
+    priorCheckpoints :@ MapNil
+    bindings :@ MapNil
+    priorBindings :@ MapNil
+    lastDiagnostic :@ MapNil
+    pendingRejected :@ MapNil
+    rejectedPrepared :@ MapNil
+    pendingRetired :@ MapNil
+    pendingSemantic :@ MapNil
+    semanticTarget :int 0
+    semanticRevision :int 0
+    parsedRevision :int -1
+    targetRevision :int -1
+    observedRevision :int 0
+    journalExclusive :int 1
+    acknowledgedRevision :int 0
+    subscriptionId :int 0
+    validTree :int 0
+    stale :int 0
 
 P0MixDiagnostic:
-    int: sourceRevision
-    int: beginByte
-    int: endByte
-    []char: code
-    []char: message
+    sourceRevision :int
+    beginByte :int
+    endByte :int
+    code :[]char
+    message :[]char
 
 P0MixParseResult:
-    int: syntaxValid
-    int: sourceRevision
-    @: preparedPatch
-    @: root
-    @: checkpoints
-    @: bindings
-    @: retiredBindings
-    @: retiredCheckpoints
-    @P0MixDiagnostic: diagnostic
-    int: readBytes
-    int: replacedNodes
-    int: reusedNodes
+    syntaxValid :int
+    sourceRevision :int
+    preparedPatch :@
+    root :@
+    checkpoints :@
+    bindings :@
+    retiredBindings :@
+    retiredCheckpoints :@
+    diagnostic :@P0MixDiagnostic
+    readBytes :int
+    replacedNodes :int
+    reusedNodes :int
 
 # Only values cross the notification/reply boundary; no live Cursor or session.
 P0MixReceipt:
-    int: documentId 0
-    int: revision 0
-    int: parsedRevision 0
-    int: validTree 0
-    int: stale 0
-    int: ready 0
+    documentId :int 0
+    revision :int 0
+    parsedRevision :int 0
+    validTree :int 0
+    stale :int 0
+    ready :int 0
 
 # The core freezes/compares its own state; caller code does not synthesize it.
-P0MixInitialStateAPI :: (@: context; return: @; throws: copy(@P0MixThrows))
-P0MixReadAPI :: (@: reader; int: offset; return: int; throws: copy(@P0MixThrows))
-P0MixStateEqualAPI :: (@: context; @: left; @: right; return: int; throws: copy(@P0MixThrows))
-P0MixAttachAPI :: (@: context; @: syntaxNode; @: binding; return: @; throws: copy(@P0MixThrows))
+P0MixInitialStateAPI :: (context :@; return: @; throws: copy(@P0MixThrows))
+P0MixReadAPI :: (reader :@; offset :int; return: int; throws: copy(@P0MixThrows))
+P0MixStateEqualAPI :: (context :@; left :@; right :@; return: int; throws: copy(@P0MixThrows))
+P0MixAttachAPI :: (context :@; syntaxNode :@; binding :@; return: @; throws: copy(@P0MixThrows))
 
 # resume invokes the same parser as initial parsing. checkpoint supplies the
 # retained entry state. dirtyEnd is a minimum stopping point, not a forced EOF.
@@ -122,7 +122,7 @@ P0MixAttachAPI :: (@: context; @: syntaxNode; @: binding; return: @; throws: cop
 # binding is detached; only unretained native preparation may be freed early.
 # Initial loading has an explicitly reserved dirty.revision; ordinary updates
 # use the already committed revision. The read-set covers the bounded source.
-P0MixResumeAPI :: (@: context; @: session; @P0MixReadAPI: read; @: reader; @: checkpoint; @: dirty; return: @P0MixParseResult; throws: copy(@P0MixThrows))
+P0MixResumeAPI :: (context :@; session :@; read :@P0MixReadAPI; reader :@; checkpoint :@; dirty :@; return: @P0MixParseResult; throws: copy(@P0MixThrows))
 
 # Publication is preflight + one owner-side graph splice. It checks revision,
 # old node identities and source read-set. All failure-prone preparation must
@@ -133,25 +133,25 @@ P0MixResumeAPI :: (@: context; @: session; @P0MixReadAPI: read; @: reader; @: ch
 # cleanup detaches annotations; publication cannot free it beneath those refs.
 # Invalid-result diagnostics are ordinary LMX scalar/string data. No pointer
 # into a candidate native arena may be placed in that diagnostic.
-P0MixPublishAPI :: (@: context; @: session; @P0MixParseResult: prepared; return: @; throws: copy(@P0MixThrows))
+P0MixPublishAPI :: (context :@; session :@; prepared :@P0MixParseResult; return: @; throws: copy(@P0MixThrows))
 
 # Semantic edits in both metadata-only and mixed batches invalidate dependent
 # consumers. This is idempotent invalidation by document/revision/item identity,
 # not a user callback with repeatable external side effects.
 # Returns a real result, not a success stub. Failed calls can be retried.
-P0MixMetadataAPI :: (@: context; @: session; @: changes; return: @; throws: copy(@P0MixThrows))
+P0MixMetadataAPI :: (context :@; session :@; changes :@; return: @; throws: copy(@P0MixThrows))
 # discard is idempotent for this prepared token. It runs only after associated
 # LMX annotations have been detached, never from under live binding pointers.
-P0MixDiscardAPI :: (@: context; @P0MixParseResult: prepared; return: int; throws: copy(@P0MixThrows))
+P0MixDiscardAPI :: (context :@; prepared :@P0MixParseResult; return: int; throws: copy(@P0MixThrows))
 
 P0MixEngine:
-    @P0MixInitialStateAPI: initialState
-    @P0MixResumeAPI: resume
-    @P0MixStateEqualAPI: sameState
-    @P0MixAttachAPI: attach
-    @P0MixPublishAPI: publish
-    @P0MixMetadataAPI: metadataChanged
-    @P0MixDiscardAPI: discard
+    initialState :@P0MixInitialStateAPI
+    resume :@P0MixResumeAPI
+    sameState :@P0MixStateEqualAPI
+    attach :@P0MixAttachAPI
+    publish :@P0MixPublishAPI
+    metadataChanged :@P0MixMetadataAPI
+    discard :@P0MixDiscardAPI
 
 # REQUIRE_IMPLEMENTATION: supply these actual core references at construction.
 # No default provider, foreign eval string, fake successful parse or parser copy.

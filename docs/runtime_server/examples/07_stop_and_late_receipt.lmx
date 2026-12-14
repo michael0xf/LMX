@@ -4,8 +4,8 @@
 # code, reverse earlier graph writes, release live routes or suppress late results.
 
 LmxServerExampleStop:
-    @LmxServerAgentJob: job
-    @: reason
+    job :@LmxServerAgentJob
+    reason :@
     stop:
         post:
             ask:
@@ -16,7 +16,7 @@ LmxServerExampleStop:
 # If the job is stopped, OnReceipt emits late-runtime-receipt and does not run
 # its command again. ok!=1 while active produces runtime-outcome and stops.
 LmxServerExampleObserveActualReceipt:
-    @LmxServerAgentJob: job
-    @LmxServerReceipt: receipt
+    job :@LmxServerAgentJob
+    receipt :@LmxServerReceipt
     observe:
         job\OnReceipt\accept(receipt := receipt)

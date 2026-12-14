@@ -81,7 +81,7 @@ C99Help_sqlite_vec_sqlite_vec:
             observeVecDistanceL2SQLResult :@C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult
             return: int
             check:
-                throws: copy(@observeVecDistanceL2SQLResult\throws)
+                throws: copy(@(observeVecDistanceL2SQLResult\throws))
                 savedVecDistanceL2SQLResult :@C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult observeVecDistanceL2SQLResult
                 input00_00 :@db\sql\vector\sqlite_vec\sqlite3 db
                 input00_01 :@@char pzErrMsg

@@ -508,7 +508,7 @@ random:
                     #   byte sequence.
                     # Usage and sources: help/base_libsodium.md#method-capi_fc17fa4684b3cc68
                     randombytes_buf_deterministic:
-                        c.randombytes_buf_deterministic(buf, size, sys\storage(seed))
+                        c.randombytes_buf_deterministic(buf, size, sys.storage(seed))
             ---
             none:
                 empty_to_const_char_ptr:
@@ -3299,7 +3299,7 @@ random:
                     #   table (double [ ]): [in] the table data.
                     # Usage and sources: help/base_sobol.md#method-capi_31fbb99a05d7ccf8
                     lmx_sobol_r8mat_write:
-                        c.lmx_sobol_r8mat_write(output_filename, m, n, sys\storage(table))
+                        c.lmx_sobol_r8mat_write(output_filename, m, n, sys.storage(table))
             ---
             mixed_int_int_ref_int:
                 b_c_seed:
@@ -3326,7 +3326,7 @@ random:
                     #   quasi (float [ ]): Output coordinates of the Sobol point, with dim_num components.
                     # Usage and sources: help/base_sobol.md#method-capi_21a3a5887bf50a42
                     lmx_sobol_i4_sobol:
-                        c.lmx_sobol_i4_sobol(dim_num, seed, sys\storage(quasi))
+                        c.lmx_sobol_i4_sobol(dim_num, seed, sys.storage(quasi))
             ---
             mixed_int_ref_longlong_double_array_parameter:
                 dim_num_seed_quasi_to_void:
@@ -3340,7 +3340,7 @@ random:
                     #   quasi (double [ ]): Output coordinates of the Sobol point, with dim_num components.
                     # Usage and sources: help/base_sobol.md#method-capi_ecc1af41f18c7ad4
                     lmx_sobol_i8_sobol:
-                        c.lmx_sobol_i8_sobol(dim_num, seed, sys\storage(quasi))
+                        c.lmx_sobol_i8_sobol(dim_num, seed, sys.storage(quasi))
             ---
             mixed_longlong_longlong_ref_int:
                 b_c_seed:
@@ -3424,7 +3424,7 @@ random:
                     #   than a jump polynomial.
                     # Usage and sources: help/base_xoshiro.md#method-capi_6c3cf423212f5210
                     lmx_rng_jump_n:
-                        c.lmx_rng_jump_n(rng, sys\storage(jump))
+                        c.lmx_rng_jump_n(rng, sys.storage(jump))
             ---
             mixed_ref_lmx_rng_uint64_t:
                 rng_seed_to_void:

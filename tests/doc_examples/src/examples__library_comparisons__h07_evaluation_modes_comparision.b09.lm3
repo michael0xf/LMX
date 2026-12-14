@@ -1,0 +1,15 @@
+PreparedOps:
+    T :lmx
+    @: left right
+    required: left right
+    return: int
+    twice:
+        return: left@ + left@
+
+RawOps:
+    T :lmx
+    @: left right
+    required: left right
+    return: int
+    twice:
+        return: sys.eval(left) + sys.eval(left)

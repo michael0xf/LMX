@@ -5,7 +5,7 @@ include: "../bindings/math.lm2"
 GeodesicEquatorRoundtrip:
     return: int
     run:
-        geo\geodesic\struct_geod_geodesic: earth
+        earth :geo\geodesic\struct_geod_geodesic
         double:
             distance := 0.0
             bearing := 0.0

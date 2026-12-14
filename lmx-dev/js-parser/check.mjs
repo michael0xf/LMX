@@ -34,7 +34,13 @@ function inspect(text, source) {
         const row = issue(error, "expression");
         // Arbitrary data is not necessarily an expression. Only unambiguous
         // spelling violations are language diagnostics at this stage.
-        if (/requires spaces|must adjoin|does not form a binary operator/u.test(error.message)) errors.push(row);
+        const at = node.tokens.findIndex(token => token.line === row.line && token.column === row.column);
+        const token = node.tokens[at], next = node.tokens[at + 1];
+        // An unqualified pointer TYPE may be passed as data, e.g. sizeof(@).
+        // This syntax-only service has no receiving contract, so it cannot
+        // decide that this bare TYPE token is a prefix operator missing input.
+        const barePointerType = token?.text === "@" && (!next || [")", "]", ",", ";"].includes(next.text));
+        if (/requires spaces|must adjoin|does not form a binary operator/u.test(error.message) && !barePointerType) errors.push(row);
         else unsupported.push(row);
       }
       walk(node.children);

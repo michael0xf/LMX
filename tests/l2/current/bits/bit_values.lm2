@@ -1,10 +1,10 @@
 Bits:
-    unsigned: a
-    unsigned: b
-    int: n
+    a :unsigned
+    b :unsigned
+    n :int
     return: int
     run:
-        unsigned: x a & b
+        x :unsigned (a & b)
         if: x != 0x00F000F0U
             return: 81
         if: (a | b) != 0xFFF0FFF0U
@@ -24,7 +24,7 @@ Bits:
         return: 0
 
 Ints:
-    int: m
+    m :int
     return: int
     run:
         if: (m & 3) != 2
@@ -38,7 +38,7 @@ Ints:
 Check:
     return: int
     run:
-        int: result Bits\run(0xF0F0F0F0U 0x0FF00FF0U 5)
+        result :int Bits\run(0xF0F0F0F0U 0x0FF00FF0U 5)
         if: result != 0
             return: result
         result := Ints\run(0 - 6)

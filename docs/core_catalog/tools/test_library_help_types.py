@@ -112,14 +112,15 @@ class LibraryHelpTypeTests(unittest.TestCase):
         text = help_source(value, binding=row)["fixture_demo.help.lm2"]
         self.assertEqual(data_lines(text, "C99Help_fixture_demo\\Examples\\usage"),
                          ["@api\\demo\\Thing: resource", "const: @char: text", "return: @api\\demo\\Thing"])
-        self.assertIn("ObserveValue :: (@api\\demo\\Thing: input0; const: @char: input1; "
-                      "@api\\demo\\Thing: nativeResult; return: uint32_t)", text)
-        self.assertIn("@api\\demo\\Thing: input00_00 := resource", text)
-        self.assertIn("@api\\demo\\Thing: actual00 := C99Help_fixture_demo\\Examples\\usage\\run(input00_00 input00_01)", text)
+        self.assertIn("ObserveValue :: (input0 :@api\\demo\\Thing; const: input1 :@char; "
+                      "nativeResult :@api\\demo\\Thing; return: uint32_t)", text)
+        self.assertIn("input00_00 :@api\\demo\\Thing resource", text)
+        self.assertIn("actual00 :@api\\demo\\Thing C99Help_fixture_demo\\Examples\\usage\\run(input00_00 input00_01)", text)
         self.assertIn("return: api\\demo\\consume(resource text)", text)
-        self.assertIn("[]uint8_t: observed0Bytes", text)
+        self.assertIn("observed0Bytes :[]uint8_t", text)
         self.assertIn("if: observed0Bytes[1] != 255", text)
-        self.assertIn('cDeclaration := "Thing *consume(Thing *, const char *)"', text)
+        self.assertIn('cDeclaration :[]char "Thing *consume(Thing *, const char *)"', text)
+        self.assertIn('copy(@(observeValue\\throws))', text)
         self.assertNotIn("c.lmx_", text)
         self.assertEqual(value, before)
 

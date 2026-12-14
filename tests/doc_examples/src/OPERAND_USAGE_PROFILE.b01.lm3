@@ -1,9 +1,0 @@
-operands:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    T: right
-    required: left right
-    return: T
-    add:
-        return: left + right

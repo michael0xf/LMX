@@ -5,12 +5,12 @@
 OsTwin:
     return: int
     State:
-        int: trace 0
-    UnaryInt :: (int: a; return: int)
+        trace :int 0
+    UnaryInt :: (a :int; return: int)
     os:
         win:
             Note:
-                int: a
+                a :int
                 return: int
                 run:
                     State\trace := State\trace * 10 + a
@@ -20,7 +20,7 @@ OsTwin:
         end: win
         default:
             Note:
-                int: a
+                a :int
                 return: int
                 run:
                     State\trace := State\trace * 10 + a + 1
@@ -30,11 +30,11 @@ OsTwin:
         end: default
     end: os
     Placed:
-        @UnaryInt: q
-        int: x
+        q :@UnaryInt
+        x :int
         return: int
         run:
-            int: r 0
+            r :int 0
             r := q(x)
             return: r
         end: run
@@ -47,5 +47,5 @@ OsTwin:
     end: Seen
     run:
         State\trace := 0
-        int: r1 Placed\run(@Note\run 3)
+        r1 :int Placed\run(@(Note\run) 3)
         return: r1 + Seen\run() + 1

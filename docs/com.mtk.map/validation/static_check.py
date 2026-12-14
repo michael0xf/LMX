@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Limited draft consistency checks; never a substitute for the LMX parser."""
 from __future__ import annotations
+import argparse
 import hashlib
 import json
 import re
@@ -9,6 +10,9 @@ from pathlib import Path
 from urllib.parse import unquote
 
 BASE = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--report", type=Path, default=BASE / "validation/static_report.json")
+args = parser.parse_args()
 errors: list[str] = []
 sources = sorted(p for folder in ("src", "p0", "examples")
                  for p in (BASE / folder).glob("*.lmx"))
@@ -98,7 +102,7 @@ for path in sources:
             if child:
                 definitions[current][1].add(child.group(1))
     # Qualified immutable sentinel is a value binding rather than a Structure.
-    if re.search(r"^const:\s+@:\s+MapNil\b", code, re.M):
+    if re.search(r"^const:\s+(?:@:\s+MapNil\b|MapNil\s+:@(?:\s|$))", code, re.M):
         check("MapNil" not in definitions, f"{name}: duplicate MapNil")
         definitions["MapNil"] = (name, set())
 
@@ -151,7 +155,7 @@ report = {
     "not_run": ["production LMX parsing", "LMX TYPE/effect admission",
                 "LMX interpretation/native execution", "native incremental P0 integration"],
 }
-with open(BASE / "validation/static_report.json", "w", newline="\n") as report_file:
+with open(args.report, "w", newline="\n") as report_file:
     report_file.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 print(json.dumps({k: report[k] for k in ("status", "lmx_files",
                  "project_definitions", "local_links_checked",

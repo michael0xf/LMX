@@ -237,7 +237,7 @@ Ordinary combinations of `const` and pointer levels are written directly. A sepa
 
 An adapter that uses the original Array declares a pointer to it: `@[]int: intArr`. Passing an Array to this parameter preserves its identity, including when the actual argument is written without `@`. A value parameter `[]int: intArr` instead copies elements into its own storage; it does not acquire the source descriptor.
 
-A one-dimensional C array parameter therefore has the LMX form `@[]T`. A C parameter `T[N][M]` uses `@[][M]T`: the inner dimension determines the row layout, while the written outer C bound stays in the exact C contract. Inside the adapter, `sys\storage(intArr)` supplies C with the element-storage address. A scalar pointer `@int` remains a different requirement.
+A one-dimensional C array parameter therefore has the LMX form `@[]T`. A C parameter `T[N][M]` uses `@[][M]T`: the inner dimension determines the row layout, while the written outer C bound stays in the exact C contract. Inside the adapter, `sys.storage(intArr)` supplies C with the element-storage address. A scalar pointer `@int` remains a different requirement.
 
 #### Copying and borrowing an Array
 

@@ -1,6 +1,6 @@
 HasHeader:
-    @io\sdl\SDL_IOStream: stream
+    stream :@io\sdl\SDL_IOStream
     return: int
     run:
-        io\sdl\Sint64: bytes := io\sdl\GetIOSize(stream)
+        bytes :io\sdl\Sint64 io\sdl\GetIOSize(stream)
         return: bytes >= 12

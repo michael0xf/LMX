@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := fs\sdl\RemovePath(path)
+matches :int 0
+flag :native_bool fs\sdl\RemovePath(path)
 if: flag
     matches += 1

@@ -1,0 +1,7 @@
+FxKernelArrayInfoAPI :: (source :@; return: @)
+
+FxKernelArrayReadAPI :: (source :@; index :int; return: @)
+
+FxKernelArrayAdmitAPI :: (@: target value; return: @)
+
+FxKernelArrayWriteAPI :: (target :@; index :int; value :@)

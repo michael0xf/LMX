@@ -1,9 +1,0 @@
-light:
-    int:
-        return: int
-        white:
-            return: 255
-    double:
-        return: double
-        white:
-            return: 1.0

@@ -88,7 +88,7 @@ C99Help_netsurf_extra_libwapcaplet:
             observeBytesAreLmx :@C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveBytesAreLmx
             return: int
             check:
-                throws: copy(@observeByteLength\throws) copy(@observeBytesAreLmx\throws)
+                throws: copy(@(observeByteLength\throws)) copy(@(observeBytesAreLmx\throws))
                 savedByteLength :@C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveByteLength observeByteLength
                 savedBytesAreLmx :@C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveBytesAreLmx observeBytesAreLmx
                 const: input00_00 :@char s

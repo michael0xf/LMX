@@ -4,22 +4,22 @@ include: "../bindings/standard.lm2"
 MoreSystemsJoGifFile:
     return: int
     run:
-        [64]uchar: pixels
-        int: i := 0
+        pixels :[64]uchar
+        i :int 0
         while: i < 16
             pixels[4 * i] := 255
             pixels[4 * i + 1] := 0
             pixels[4 * i + 2] := 0
             pixels[4 * i + 3] := 255
             i += 1
-        image\jo_gif\jo_gif_t: writer := image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
+        writer :image\jo_gif\jo_gif_t image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
         Standard\assert(writer\fp != 0)
         image\jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
         image\jo_gif\jo_gif_end(@writer)
-        @image\gifdec\gd_GIF: reader := image\gifdec\gd_open_gif("palette.gif")
+        reader :@image\gifdec\gd_GIF image\gifdec\gd_open_gif("palette.gif")
         Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
         Standard\assert(image\gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
-        [48]uchar: rgb
+        rgb :[48]uchar
         image\gifdec\gd_render_frame(reader @rgb[0])
         i := 0
         while: i < 16

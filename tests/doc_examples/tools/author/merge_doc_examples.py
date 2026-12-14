@@ -88,7 +88,7 @@ def refreshed_readme(path: Path, summary, revision):
     counts = ', '.join(str(value)+' с p0='+key for key, value
                        in sorted(summary['p0_recorded_not_rerun'].items()))
     generated = '\n'.join((start,
-        f"В активном каталоге **{summary['active_texts']} различных текстов** и **{summary['active_places']} действующих мест**: {summary['file_places']} файловых и {summary['block_places']} блочных. По сравнению с переданным baseline {summary['unchanged_baseline_texts']} текстов сохраняют исходные байты и идентификаторы, {summary['new_active_texts_since_baseline']} активных текстов новые. Всего в истории сохранено {summary['retired_texts_all_known_revisions']} текстов без действующего места.",
+        f"В активном каталоге **{summary['active_texts']} различных текстов** и **{summary['active_places']} действующих мест**: {summary['file_places']} файловых и {summary['block_places']} блочных. По сравнению с переданным baseline {summary['unchanged_baseline_texts']} текстов сохраняют исходные байты и идентификаторы, {summary['new_active_texts_since_baseline']} активных текстов новые. В retired осталось {summary['retired_texts_all_known_revisions']} живых копий; removed_sources.json сохраняет {summary['removed_source_identities']} снятых идентичностей и их происхождение.",
         '', 'Исторические P0-колонки активного индекса: '+counts+'. Нового запуска parser/build/runtime не было.', end))
     if start in text or end in text:
         if text.count(start) != 1 or text.count(end) != 1 or text.index(end) < text.index(start):
@@ -563,6 +563,7 @@ def merge(root: Path, baseline: Path, path_map, revision):
                'new_active_texts_since_baseline':len(set(active)-baseline_ids),
                'retired_baseline_texts':len(baseline_ids-set(active)),
                'retired_texts_all_known_revisions':len(retired_ids),
+               'removed_source_identities':len(removed),
                'new_ids_ever_allocated_since_baseline':len(set(known)-baseline_ids),
                'p0_recorded_not_rerun':dict(collections.Counter(row['p0'] for row in active.values())),
                'classes':dict(collections.Counter(row['class'] for row in active.values())),
@@ -956,6 +957,24 @@ def site_examples(root: Path, check_only: bool):
     if not check_only:
         for path in changed:
             write_if_changed(path, outputs[path])
+        # This tree is generated from the exact current selection. Keeping old
+        # source files here would publish obsolete syntax as another live test.
+        removed = []
+        for path in sorted(extra):
+            removed.append({'path': path.relative_to(root).as_posix(),
+                            'sha256': sha(path.read_bytes()),
+                            'reason': 'No current documentation occurrence selects this generated mirror.'})
+            path.unlink()
+        if removed:
+            receipt_path = root / CATALOGUE / 'site_removed_sources.json'
+            previous = json.loads(receipt_path.read_text()) if receipt_path.is_file() else {'sources': []}
+            known_removed = {(entry['path'], entry['sha256']): entry for entry in previous['sources']}
+            known_removed.update({(entry['path'], entry['sha256']): entry for entry in removed})
+            previous.update(schema='lmx-site-generated-retirements-v1',
+                            scope='Historical generated mirrors; no current execution claims.',
+                            sources=[known_removed[key] for key in sorted(known_removed)])
+            write_if_changed(receipt_path, (json.dumps(previous, ensure_ascii=False, indent=2)+'\n').encode())
+        extra = set()
     return {'status': 'FAIL' if extra or (check_only and changed) else 'PASS',
             'places': sum(map(len, places.values())), 'distinct': len(places),
             'new_mirrors': len(places.keys() - mirrors.keys()), 'sections': {k: len(v) for k, v in links.items()},

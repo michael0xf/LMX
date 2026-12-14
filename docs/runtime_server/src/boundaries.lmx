@@ -5,37 +5,37 @@
 # hidden behind these declarations. See the protocol compatibility document.
 
 LmxServerNativeCommand:
-    @LmxServerService: service
-    []char: document
+    service :@LmxServerService
+    document :[]char
     return: []char
     exchange:
         throws: copy(@LmxServerPortThrows)
-        @LmxServerReceipt: receipt := service\submitText(source := document)
-        @LmxServerRuntimePort: runtime := service\@LmxServerRuntimePort\runtime
-        return: runtime\@LmxServerPresentAPI\present(receipt := receipt)
+        receipt :@LmxServerReceipt service\submitText(source := document)
+        runtime :@LmxServerRuntimePort service\runtime
+        return: runtime\present(receipt := receipt)
 
 LmxServerMcpCommand:
-    @LmxServerService: service
-    @LmxServerMcpPort: protocol
-    @: request
+    service :@LmxServerService
+    protocol :@LmxServerMcpPort
+    request :@
     return: @
     exchange:
         throws: copy(@LmxServerPortThrows)
-        []char: document := protocol\@LmxServerMcpDecodeCommandAPI\decodeCommand(request := request)
-        @LmxServerReceipt: receipt := service\submitText(source := document)
-        return: protocol\@LmxServerMcpEncodeReceiptAPI\encodeReceipt(request := request, receipt := receipt)
+        document :[]char protocol\decodeCommand(request := request)
+        receipt :@LmxServerReceipt service\submitText(source := document)
+        return: protocol\encodeReceipt(request := request, receipt := receipt)
 
 # A single complete native exchange. A transport integration may arrange this
 # with post and use its own actual I/O implementation. readDocument returns only
 # a complete framed document; EOF/truncation is a declared failure, never a prefix.
 # This adapter introduces neither a listener loop nor an OS thread per request.
 LmxServerNativeFrame:
-    @LmxServerService: service
-    @LmxServerTransportPort: transport
-    @: connection
+    service :@LmxServerService
+    transport :@LmxServerTransportPort
+    connection :@
     exchange:
         throws: copy(@LmxServerPortThrows)
         []char:
-            document := transport\@LmxServerReadDocumentAPI\readDocument(connection := connection)
+            document := transport\readDocument(connection := connection)
             response := LmxServerNativeCommand\exchange(service := service, document := document)
-        transport\@LmxServerWriteDocumentAPI\writeDocument(connection := connection, document := response)
+        transport\writeDocument(connection := connection, document := response)

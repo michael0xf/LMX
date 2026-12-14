@@ -1,4 +1,4 @@
-@(Model): ptr
-[](Model): items
+ptr :@(Model)
+items :[](Model)
 @(name)
 [](name)

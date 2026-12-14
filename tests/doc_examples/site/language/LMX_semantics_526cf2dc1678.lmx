@@ -1,5 +1,0 @@
-Half:
-    @int: right
-    return: @int
-    half:
-        return: @(\right / 2)

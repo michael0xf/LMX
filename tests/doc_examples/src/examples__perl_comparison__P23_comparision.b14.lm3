@@ -1,0 +1,20 @@
+Squares:
+    limit :int 0
+    Next:
+        return: int
+        next:
+            throws: Stop
+            owner :@ parent()
+            i :int 0
+            while: i < owner\limit
+                yield: i * i
+                i += 1
+            throw: Stop()
+
+Example:
+    limit :int
+    return: @
+    run:
+        throws: copy(@(collect\throws))
+        source :@ (merge(@Squares, (limit :int limit)))
+        return: collect(source\Next\next)

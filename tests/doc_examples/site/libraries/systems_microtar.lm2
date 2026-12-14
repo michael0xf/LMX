@@ -1,6 +1,6 @@
 EndOfArchive:
-    @archive\microtar\mtar_t: archiveFile
-    @archive\microtar\mtar_header_t: header
+    archiveFile :@archive\microtar\mtar_t
+    header :@archive\microtar\mtar_header_t
     return: int
     run:
         return: archive\microtar\mtar_read_header(archiveFile header)

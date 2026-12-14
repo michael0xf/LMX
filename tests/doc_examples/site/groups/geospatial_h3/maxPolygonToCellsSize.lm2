@@ -1,8 +1,8 @@
 ReadMaxPolygonToCellsSize:
-    const: @geo\h3\GeoPolygon: geoPolygon
-    int: res
-    uint32_t: flags
-    @int64_t: givenOut
+    const: geoPolygon :@geo\h3\GeoPolygon
+    res :int
+    flags :uint32_t
+    givenOut :@int64_t
     return: geo\h3\H3Error
     run:
         return: geo\h3\maxPolygonToCellsSize(geoPolygon res flags givenOut)

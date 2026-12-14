@@ -1,8 +1,8 @@
 ReadShortFile:
-    @fs\fatfs\FIL: file
-    @: buffer
-    @fs\fatfs\UINT: bytesRead
+    file :@fs\fatfs\FIL
+    buffer :@
+    bytesRead :@fs\fatfs\UINT
     return: fs\fatfs\FRESULT
     run:
-        fs\fatfs\UINT: capacity := 4
+        capacity :fs\fatfs\UINT 4
         return: fs\fatfs\f_read(file buffer capacity bytesRead)

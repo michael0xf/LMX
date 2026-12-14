@@ -1,0 +1,17 @@
+Checked:
+    value :int
+    return: int
+    checked:
+        throws: InputFailure
+        if: value < 0
+            throw: InputFailure()
+        return: value * 2
+
+Example:
+    value :int
+    return: int
+    run:
+        return: Checked\checked(value)
+        catch:
+            InputFailure:
+                return: 99

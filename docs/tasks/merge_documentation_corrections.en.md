@@ -1,8 +1,8 @@
 # Composition: distinct copy and merge contracts
 
-**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+**Working revision · 14 December 2026.** This task follows the [latest author decisions](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md). The date in its filename records its origin; the previous proposal remains in Git history. Requirements and expected observations below are not a runtime receipt for the repaired implementation. See the [migration report](../MIGRATION_2026-12-14_DRAFTS.ru.md) for checks actually performed.
 
-**Reconciled on 1 December 2026.** The author's final clarification separates shallow copy from deep merge, removes W/E call selection, and forbids distinct same-level variable redeclarations. Merge retains its graph-copying map. The previous text is retained in the baseline Git snapshot; it is not an implementation requirement for the current edition.
+**Current requirements.** Copy transfers stored addresses, merge rebuilds an admitted graph through its common map, and repeated declarations are legal. Ordinary calls use one selected target and one ordered actual stream; alternative W/E selection is absent.
 
 Copy copies addresses held in storage slots into distinct receiving slots. It does not clone typed records or change target parents. Merge retains model-slot replacement within one operation; the receiving namespace is not an implicit model. Its resulting graph is deeply copied under the shared-map contract below. Independent mutable records can be built explicitly or produced by that admitted merge construction. Arena relocation under the independent/ownership protocol remains a separate operation.
 
@@ -10,8 +10,8 @@ Merge deeply copies the complete used graph, including required referenced value
 
 Pass whole named sources with `@Source`. A reached nonoperator lmx, including a computed result, expands by the common sequence mechanism. Anonymous groups stay groups. Source count and result field count remain distinct; no alternative whole/expanded interpretation selects a target.
 
-Distinct same-level variable declarations are errors. Same-named Structure definitions remain legal with explicit indexed selection. Repeated execution of one declaration and reuse of active DATA retain their established behavior.
+Distinct same-level variable and Structure declarations are legal. Select an ambiguous occurrence explicitly with `(n)name`; a path uses `S\(n)name`. Repeated execution of one declaration and reuse of active DATA retain their established behavior.
 
 Acceptance must distinguish destination-slot replacement from shared-record mutation, preserve slot-name association, show unchanged parents after copy, verify corresponding copied parents and shared/cyclic graph topology after merge, and check explicit target resolution followed by ordered DATA filling. Host checks are not a runtime receipt.
 
-[Normative composition](../spec/LMX_semantics.en.md#composition) · [current revision](../spec/REVISION_2026-12-01_LMX.md) · [storage](../spec/ARRAY_STORAGE.en.md).
+[Normative composition](../spec/LMX_semantics.en.md#composition) · [current revision](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) · [storage](../spec/ARRAY_STORAGE.en.md).

@@ -1,5 +1,5 @@
 BlackLuminance:
     return: double
     run:
-        int: sample := 0
+        sample :int 0
         return: image\tiff\libtiff\LogL10toY(sample)

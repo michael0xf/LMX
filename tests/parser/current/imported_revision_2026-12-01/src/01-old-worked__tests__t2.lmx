@@ -2,7 +2,7 @@ L2:
     table:
         source
         name: HelloConfig
-        columns: (class: class) (class: field_type) (class: owner) (char: default)
+        columns: (class: class) (class: field_type) (class: owner) (default :char)
         rows:
                  greeting  Text  owned  "Hello World"
                  maxI      int   value  3
@@ -11,7 +11,7 @@ L2:
     table:
         source
         name: HelloConfig_rules
-        columns: (class: class) (char: condition)
+        columns: (class: class) (condition :char)
         rows:
                  positiveBounds  "maxI > 0 && maxJ > 0"
     end: table
@@ -104,7 +104,7 @@ L3:
                     ---
                 end: match
             end: each
-            int: k 0
+            k :int 0
             while: k < 5
                 k := k + 1
                 if: k = 2
@@ -115,7 +115,7 @@ L3:
                 ---
                 System\out\println: ("while k: " + k)
             end: while
-            int: redoFlag 0
+            redoFlag :int 0
             while: redoFlag < 2
                 redoFlag := redoFlag + 1
                 if: redoFlag = 1
@@ -127,7 +127,7 @@ L3:
             untilDemo:
                 System\out\println: "until body executes before condition"
             until: true
-            int: attempt 0
+            attempt :int 0
             loadAttempt:
                 retryable:
                     finally: System\out\println: "--- cleanup attempt ---"

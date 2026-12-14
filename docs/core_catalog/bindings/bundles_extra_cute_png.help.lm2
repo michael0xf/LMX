@@ -86,7 +86,7 @@ C99Help_bundles_extra_cute_png:
             observeOutputBytes :@C99Help_bundles_extra_cute_png\Contracts\ObserveOutputBytes
             return: int
             check:
-                throws: copy(@observeOutputBytes\throws)
+                throws: copy(@(observeOutputBytes\throws))
                 savedOutputBytes :@C99Help_bundles_extra_cute_png\Contracts\ObserveOutputBytes observeOutputBytes
                 input00_00 :@ in
                 input00_01 :int in_bytes

@@ -1,4 +1,8 @@
-"""Run imported P0 goldens against a supplied printTree executable; never regenerate goldens."""
+"""Run exact P0 contracts; pending repair contracts never become exit-only PASS.
+
+Exit 2 means the suite contains unexecuted pending cases. Archived stdout is
+evidence for its original source revision, not an oracle for migrated input.
+"""
 import argparse
 import hashlib
 import json
@@ -9,6 +13,16 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 
+def pending_reason(expect, source_record=None, profile='current'):
+    status=expect.get('expectation_status','')
+    if status.startswith(('PENDING', 'NOT_RUN')):
+        return status
+    if profile!='current' and source_record and source_record.get('revised_by'):
+        return 'HISTORICAL_SOURCE_REVISED'
+    if not any(key in expect for key in ('stdout_exact','stdout_file','diagnostic','stdout_contains')):
+        return 'MISSING_EXACT_EXPECTATION'
+    return None
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--parser',type=Path,required=True)
@@ -17,6 +31,7 @@ def main():
     args=ap.parse_args()
     exe=args.parser.resolve(strict=True)
     records=json.loads((ROOT/'provenance/parser-tests.json').read_text(encoding='utf-8'))['files']
+    records_by_path={record['path']:record for record in records}
     def lookup(stage,path):
         matches=[r for r in records if any(o['stage']==stage and o['path']==path for o in r['origins'])]
         if len(matches)!=1:raise ValueError(f'Expected one source for {stage}:{path}, found {len(matches)}')
@@ -77,10 +92,21 @@ def main():
     for i,expect in enumerate(inputs):
         source=ROOT/expect['path']
         case={'name':expect.get('name',expect['path']),'expected_exit':expect['exit']}
+        pending=pending_reason(expect,records_by_path.get(expect['path']),args.profile)
+        if pending:
+            case.update(status=pending,passed=None,executed=False)
+            report['cases'].append(case)
+            continue
         if expect.get('diverged'):
             case['diverged']=True
         try:
+            expected_hash=expect.get('source_sha256')
+            if expected_hash and hashlib.sha256(source.read_bytes()).hexdigest()!=expected_hash:
+                case.update(passed=False,status='SOURCE_HASH_MISMATCH',executed=False)
+                report['cases'].append(case)
+                continue
             run=subprocess.run([str(exe),str(source)],cwd=ROOT,env=env,capture_output=True,timeout=15)
+            case['executed']=True
             case['exit']=run.returncode
             (args.output/f'{i:04d}.stdout').write_bytes(run.stdout)
             (args.output/f'{i:04d}.stderr').write_bytes(run.stderr)
@@ -100,22 +126,26 @@ def main():
                 actual=run.stdout.decode('utf-8').replace('\r\n','\n')
                 ok=ok and actual==expect['stdout_exact']
             case['passed']=bool(ok)
+            case['status']='PASS' if ok else 'FAIL'
         except subprocess.TimeoutExpired:
-            case.update(passed=False,error='timeout')
+            case.update(passed=False,status='FAIL',executed=True,error='timeout')
         report['cases'].append(case)
-    report['passed']=sum(c['passed'] for c in report['cases'])
-    report['failed']=len(report['cases'])-report['passed']
+    report['passed']=sum(c['passed'] is True for c in report['cases'])
+    report['failed']=sum(c['passed'] is False for c in report['cases'])
+    report['pending']=sum(c['passed'] is None for c in report['cases'])
     report['diverged']=sum(1 for c in report['cases'] if c.get('passed') and c.get('diverged'))
     (args.output/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     if args.profile=='previous-l1':
-        print(f'{args.profile}: {report["passed"]} passed ({report["diverged"]} diverged as recorded), {report["failed"]} failed')
+        print(f'{args.profile}: {report["passed"]} passed ({report["diverged"]} diverged as recorded), {report["failed"]} failed, {report["pending"]} pending')
         for case in report['cases']:
             if case.get('passed') and case.get('diverged'):
                 print('DIVERGED', case['name'])
     else:
-        print(f'{args.profile}: {report["passed"]} passed, {report["failed"]} failed')
+        print(f'{args.profile}: {report["passed"]} passed, {report["failed"]} failed, {report["pending"]} pending')
     for case in report['cases']:
-        if not case['passed']:print('FAIL',case['name'],case.get('exit'),case.get('diagnostic',''))
-    raise SystemExit(1 if report['failed'] else 0)
+        if case['passed'] is False:print('FAIL',case['name'],case.get('exit'),case.get('diagnostic',''))
+    if report['pending']:
+        print('Pending cases were not executed; report.json records the reason for every case.')
+    raise SystemExit(1 if report['failed'] else 2 if report['pending'] else 0)
 
 if __name__=='__main__':main()

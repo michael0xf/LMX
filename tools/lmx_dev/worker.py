@@ -47,6 +47,9 @@ def code_sha256() -> str:
 
 
 def _run(root: Path, config: Path, args: dict) -> dict:
+    if args["operation"] == "check:syntax" and not args.get("entry") and not args.get("closure"):
+        from tools.astra_mcp.documentation_backend import check_file
+        return check_file(root, args["file"])
     from .runner import Runner, public_result
     runner = Runner(root, config)
     return public_result(runner.run(args["operation"], args.get("file"), STOP, args.get("closure", ""),
@@ -61,6 +64,9 @@ def _docs_check(root: Path, config: Path, args: dict) -> dict:
 
 
 def _graph(root: Path, config: Path, args: dict) -> dict:
+    if args["name"] == "check_doc_examples":
+        from tools.astra_mcp.documentation_backend import check_examples
+        return check_examples(root, *args.get("arguments", []))
     from .graph_tools import GraphTools
     method = getattr(GraphTools(root, config, cancel=STOP), args["name"])
     return method(*args.get("arguments", []))
@@ -71,7 +77,7 @@ def _query(root: Path, config: Path, args: dict) -> dict:
     return GraphTools(root, config).query_catalogue(args.get("query", ""), args.get("parameters"), args.get("sql", ""),
                                                     args.get("offset", 0), args.get("limit", 100),
                                                     args.get("timeout_ms", 1000),
-                                                    args.get("tree_root", "lmx-dev/kernel-draft"))
+                                                    args.get("tree_root", "lmx-dev/kernel-3"))
 
 
 def _spec(root: Path, config: Path, args: dict) -> dict:

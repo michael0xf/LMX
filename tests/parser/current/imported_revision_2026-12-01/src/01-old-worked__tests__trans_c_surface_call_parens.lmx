@@ -9,7 +9,7 @@ L2:
     table:
         source
         name: LmBranch
-        columns: (class: class) (class: `field.class`) (size_t: `field.index`) (size_t: `field.address-depth`)
+        columns: (class: class) (class: `field.class`) (`field.index` :size_t) (`field.address-depth` :size_t)
         rows:
                  value  int  0  0
     end: table
@@ -23,21 +23,21 @@ L2:
     table:
         source
         name: `fn.thread-context.none`
-        columns: (class: class) (int: value)
+        columns: (class: class) (value :int)
         rows:
                  add   1
                  wrap  1
     end: table
     layout
     add:
-        int: left
-        int: right
+        left :int
+        right :int
         return: int
         run:
             return: left + right
     ---
     wrap:
-        int: value
+        value :int
         return: int
         run:
             return: value
@@ -46,9 +46,9 @@ L2:
         main:
             return: int
             run:
-                int: variable 5
+                variable :int 5
                 c.struct: c.LmBranch branch
-                LmBranch: branchRef @ branch
+                branchRef :LmBranch @branch
                 c.branch.value := 23
                 return: c.add(c.variable, c.wrap(c.add(2, c.branchRef->value))) != 30
     end: external

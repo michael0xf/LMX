@@ -4,19 +4,19 @@
 # The selected OS branch uses the same DATA/CODE path as the unit twin.
 OsTwin:
     return: int
-    TwiceSignature :: (int: x; return: int)
+    TwiceSignature :: (x :int; return: int)
     Early:
-        int: v
+        v :int
         return: int
         run:
-            @TwiceSignature: action @Twice\run
+            action :@TwiceSignature @(Twice\run)
             return: action(v) + 1
         end: run
     end: Early
     os:
         win:
             Twice:
-                int: x
+                x :int
                 return: int
                 run:
                     return: x + x
@@ -25,7 +25,7 @@ OsTwin:
         end: win
         default:
             Twice:
-                int: x
+                x :int
                 return: int
                 run:
                     return: x + x + 1

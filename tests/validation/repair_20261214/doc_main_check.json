@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "active_texts": 501,
+  "active_places": 1084,
+  "file_places": 358,
+  "block_places": 726,
+  "retired_texts": 0,
+  "parser_or_runtime_executed": false,
+  "snapshot_sha256": "f02ddec033a7a6a8873810f3fd047251be6fbea37e71fdd091f704fc1e5dae6a"
+}

@@ -1,6 +1,6 @@
 {
   "schema": "lmx-catch-groups-pending-v1",
-  "revision": "2026-12-13",
+  "revision": "2026-12-14",
   "status": "CURRENT_PENDING",
   "scope": "Shared catch DATA; several named CODE handlers; ordinary direct/reference calls distinct from failure delivery.",
   "execution": {
@@ -29,28 +29,30 @@
       "id": "shared_handlers",
       "source": "tests/catch_groups/src/catch_shared_handlers.lmx",
       "canonical_source": "docs/spec/examples/catch_shared_handlers.lmx",
-      "sha256": "8e9cd12a445d0d21dca22ecfa5e3e7829c343d30d6e5523b6a5d2f4aa3a558e0",
-      "bytes": 1981,
+      "sha256": "791386fafca4668bfdea64ed64b3cb481ff173525771f65562ab3d8f7cb60c8f",
+      "bytes": 1926,
       "source_role": "DATA_FRAGMENT",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
         "production_build": "NOT_RUN",
         "production_runtime": "NOT_RUN"
-      }
+      },
+      "source_sha256_before_repair": "8e9cd12a445d0d21dca22ecfa5e3e7829c343d30d6e5523b6a5d2f4aa3a558e0"
     },
     {
       "id": "no_code_local_capture",
       "source": "tests/catch_groups/src/no_code_local_capture.lmx",
-      "sha256": "5d1b6fd3b37989cb26d3a9cfb1391fba9b8816253b2c18262a7995b7e24b0cef",
-      "bytes": 370,
-      "source_role": "DATA_FRAGMENT_NEGATIVE",
+      "sha256": "b78fb87dbeb99a38f39b8dad6fbbd17b8b77474715ca514005a481c968ad6790",
+      "bytes": 360,
+      "source_role": "DATA_FRAGMENT",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
         "production_build": "NOT_RUN",
         "production_runtime": "NOT_RUN"
-      }
+      },
+      "source_sha256_before_repair": "b78fb87dbeb99a38f39b8dad6fbbd17b8b77474715ca514005a481c968ad6790"
     }
   ],
   "catch_groups": [
@@ -72,7 +74,7 @@
       "data_anchors": [
         {
           "line": 7,
-          "text": "            int: value := 0"
+          "text": "            value :int 0"
         },
         {
           "line": 8,
@@ -124,7 +126,7 @@
       "data_anchors": [
         {
           "line": 42,
-          "text": "            int: value := 9"
+          "text": "            value :int 9"
         }
       ],
       "handlers": [
@@ -318,15 +320,15 @@
         "text": "    run:"
       },
       "ordinary_call": "NoCapture\\run()",
-      "expected_property": "The ordinary invocation of NoCapture\\run\\catch\\Probe cannot resolve secret from the caller CODE-local place. Reject that unresolved ordinary-name use; never successfully return7 by hidden lexical capture.",
-      "diagnostic_text": null,
-      "diagnostic_stage": "Unspecified until accepted production admission/execution; graph syntax is not asserted to fail.",
+      "expected_property": "Probe has no local declaration of secret. Its free name resolves to the active lexical run frame and returns 7 under the ordinary variable-binding rules.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
         "production_build": "NOT_RUN",
         "production_runtime": "NOT_RUN"
-      }
+      },
+      "expected_return": 7,
+      "revision_note": "The old rejection of all CODE-local lexical access was not an author rule. Current invocation has an active owner; no new capture mechanism is introduced."
     }
   ],
   "limits": [
@@ -334,5 +336,6 @@
     "Expected values are normative scenarios, not recorded stdout or successful production runs.",
     "Source anchors and hashes check synchronization only; they do not prove semantics.",
     "The negative source is separate from the positive canonical graph and is not loaded by its positive cases."
-  ]
+  ],
+  "source_profile": "repair-2026-12-14"
 }

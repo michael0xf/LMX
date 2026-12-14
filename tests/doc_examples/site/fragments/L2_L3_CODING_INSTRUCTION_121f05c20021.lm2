@@ -1,7 +1,0 @@
-program:
-    int: i := 5
-    f2:
-        print: i
-    f:
-        i += 1
-        f2()

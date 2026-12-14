@@ -1,7 +1,7 @@
 ModbusChecksum:
-    const: @uint8_t: digits
-    @: context
+    const: digits :@uint8_t
+    context :@
     return: uint16_t
     run:
-        uint32_t: length := 9
+        length :uint32_t 9
         return: net\modbus\nanomodbus\nmbs_crc_calc(digits length context)

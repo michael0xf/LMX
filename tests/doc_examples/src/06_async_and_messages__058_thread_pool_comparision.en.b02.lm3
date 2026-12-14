@@ -1,0 +1,19 @@
+PoolMessage:
+    job :int, next :int 0
+    @: worker0 worker1
+    submit:
+        selected :@ worker0
+        if: \next = 1
+            selected := worker1
+        \next := 1 - \next
+        post:
+            ask:
+                selected\work(job := job)
+
+WorkerMessage:
+    job :int
+    collector :@
+    work:
+        post:
+            ask:
+                collector\accept(value := job * job)

@@ -8,4 +8,4 @@ Owner:
 Probe:
     return: int
     run:
-        return: Owner\[1]choose()
+        return: Owner\(1)choose()

@@ -4,40 +4,40 @@
 # No table syntax, automatic registry, padding or implicit missing cell exists.
 
 LmxServerExampleOrderA:
-    []char: id := "A-100"
-    int: quantity := 2, price := 150
+    id :[]char "A-100"
+    quantity :int 2, price :int 150
 
 LmxServerExampleOrderB:
-    []char: id := "B-200"
-    int: quantity := 3, price := 80
+    id :[]char "B-200"
+    quantity :int 3, price :int 80
 
 LmxServerExampleOrders:
-    @: columns := ("id"; "quantity"; "price")
-    []@: rows := [@LmxServerExampleOrderA @LmxServerExampleOrderB]
+    columns :@ ("id"; "quantity"; "price")
+    rows :[]@ [@LmxServerExampleOrderA @LmxServerExampleOrderB]
 
 LmxServerExampleTotal:
-    []@: rows
+    rows :[]@
     return: int
     total:
         int: result := 0, i := 0
         while: i < length(rows)
-            @: row := rows[i]
-            result += row\int\quantity * row\int\price
+            row :@ rows[i]
+            result += row\quantity * row\price
             i += 1
         return: result
 
 # Ordinary hierarchy and deliberate sharing: both paths select the same table.
 LmxServerExampleWorkspace:
-    []char: name := "orders-review"
-    @: orders := @LmxServerExampleOrders
+    name :[]char "orders-review"
+    orders :@ @LmxServerExampleOrders
     review:
-        []char: question := "Check the order total and show the data used."
-        @: evidence := @LmxServerExampleOrders
+        question :[]char "Check the order total and show the data used."
+        evidence :@ @LmxServerExampleOrders
     policy:
-        int: maxModelRounds := 4
-        @: projection := ("name"; "type"; "value")
+        maxModelRounds :int 4
+        projection :@ ("name"; "type"; "value")
 
 LmxServerExampleTableRead:
     return: int
     run:
-        return: LmxServerExampleTotal\total(rows := LmxServerExampleOrders\[]@\rows)
+        return: LmxServerExampleTotal\total(rows := LmxServerExampleOrders\rows)

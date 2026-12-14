@@ -45,7 +45,7 @@ class MethodSourceLinksTests(unittest.TestCase):
         self.assertEqual(location["path"], self.component.relative_to(self.project).as_posix())
         self.assertEqual(location["role"], "description")
         target = self.component.read_text().splitlines()[location["line"] - 1]
-        self.assertTrue(target.startswith('        @: ' + self.record["id"] + ' ("minmea_scan";'))
+        self.assertTrue(target.startswith('        ' + self.record["id"] + ' :@ ("minmea_scan";'))
         self.assertEqual(snapshots, {self.schema: self.schema_bytes, self.component: self.component_bytes})
 
     def test_an_executable_adapter_needs_no_catalogue_fallback(self):
@@ -94,7 +94,7 @@ class MethodSourceLinksTests(unittest.TestCase):
         location = output[eid]["source_catalogue"]
         self.assertEqual(location["role"], "description")
         target = snapshots[catalogue.parents[1] / location["path"]].decode().splitlines()[location["line"] - 1]
-        self.assertTrue(target.startswith('        @: ' + eid + ' ("mongoc_cursor_set_hint";'))
+        self.assertTrue(target.startswith('        ' + eid + ' :@ ("mongoc_cursor_set_hint";'))
 
     def test_component_identity_is_checked_inside_the_file(self):
         self.component.write_text(self.component.read_text().replace("geospatial:minmea", "another:minmea"))
@@ -104,7 +104,7 @@ class MethodSourceLinksTests(unittest.TestCase):
     def test_a_duplicate_catalogue_entry_cannot_choose_an_arbitrary_line(self):
         content = self.component.read_text()
         entry = next(line for line in content.splitlines()
-                     if line.startswith("        @: " + self.record["id"] + " "))
+                     if line.startswith("        " + self.record["id"] + " :@ "))
         self.component.write_text(content + entry + "\n")
         with self.assertRaisesRegex(ValueError, "Missing or duplicated source catalogue entry"):
             enrich_source_catalogue(self.records, self.catalogue)

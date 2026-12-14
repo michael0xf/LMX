@@ -1,6 +1,6 @@
 FirstCharacter:
-    const: @char: text
+    const: text :@char
     return: int
     run:
-        int: encoding := 6
+        encoding :int 6
         return: db\sql\postgresql_libpq\PQmblen(text encoding)

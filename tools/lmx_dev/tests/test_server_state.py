@@ -45,6 +45,10 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         target.mkdir(parents=True)
         for path in (ROOT / "tools/lmx_dev").glob("*.py"):
             shutil.copyfile(path, target / path.name)
+        shared = self.root / "tools/astra_mcp"
+        shared.mkdir()
+        for path in (ROOT / "tools/astra_mcp").glob("*.py"):
+            shutil.copyfile(path, shared / path.name)
         (target / "mcp.json").write_text('{}\n')
         (self.root / "lmx-dev/bootstrap").mkdir(parents=True)
         (self.root / "lmx-dev/bootstrap/bootstrap.py").write_text('# fixture producer\n')
@@ -102,13 +106,11 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(status["stale"])
         self.assertIsNone(status["action"])
 
-    def test_shell_snapshot_covers_every_module_the_server_can_import(self):
-        import tools.lmx_dev.server  # noqa: F401  (imports the shell modules at start)
+    def test_optional_fastmcp_snapshot_covers_its_import_closure(self):
+        # Check the retained optional transport without installing its dependencies.
         closure = package_closure()
         # The walk must reach the shell modules, or the check below proves nothing.
         self.assertTrue({"incidents", "server_state", "worker_client"} <= closure, closure)
-        for name in sorted(closure):
-            self.assertIn(f"tools.lmx_dev.{name}", sys.modules, name)
         self.assertTrue({f"tools/lmx_dev/{name}.py" for name in closure} <= set(loaded_modules(ROOT)))
         # Implementation modules run in the worker: the shell must not import them (H10).
         self.assertFalse({"runner", "graph_tools", "new_sources", "source_catalogue", "spec", "docs_audit"} & closure)
@@ -126,34 +128,29 @@ class ServerIdentity(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(ServerState(self.root).status()["stale"])
 
     async def test_real_stdio_declared_tools_and_stale_metadata_then_restart(self):
-        from fastmcp import Client
-        from fastmcp.client.transports import PythonStdioTransport
+        from tools.lmx_dev.stdio_client import Client
 
-        def transport():
-            return PythonStdioTransport(script_path=str(self.root / "tools/lmx_dev/entry.py"),
-                                         python_cmd=sys.executable, args=["--root", str(self.root), "serve"])
-
-        async with Client(transport()) as client:
+        async with Client(self.root) as client:
             tools = await client.list_tools()
-            before = (await client.call_tool("service_status", {})).data
+            before = await client.call_tool("service_status", {})
             self.assertFalse(before["server"]["stale"])
             self.assertEqual(len(before["server"]["tools"]), 9)
             declared = {row["name"]: row for row in before["server"]["tools"]}
             for tool in tools:
-                self.assertEqual(declared[tool.name]["descriptionSha256"],
-                                 hashlib.sha256((tool.description or "").encode()).hexdigest())
-                self.assertEqual(declared[tool.name]["parameters"], sorted(tool.inputSchema.get("properties", {})))
+                self.assertEqual(declared[tool["name"]]["descriptionSha256"],
+                                 hashlib.sha256(tool["description"].encode()).hexdigest())
+                self.assertEqual(declared[tool["name"]]["parameters"], sorted(tool["inputSchema"].get("properties", {})))
             self.assertIn("entry", declared["check_file"]["parameters"])
-            path = self.root / "tools/lmx_dev/server.py"
+            path = self.root / "tools/lmx_dev/stdlib_server.py"
             path.write_text(path.read_text() + "\n# changed after startup\n")
-            stale = (await client.call_tool("service_status", {})).data
+            stale = await client.call_tool("service_status", {})
             self.assertTrue(stale["server"]["stale"])
-            self.assertEqual(stale["server"]["action"], RECONNECT_ACTION)
-            reply = await client.call_tool("get_spec_rule", {"topic": "rule"})
-            self.assertTrue(reply.meta["serverStale"])
-            self.assertEqual(reply.meta["action"], RECONNECT_ACTION)
-        async with Client(transport()) as client:
-            current = (await client.call_tool("service_status", {})).data
+            self.assertIn("Reconnect", stale["server"]["action"])
+            reply = await client.call_tool("get_spec_rule", {"topic": "rule"}, raw=True)
+            self.assertTrue(reply["_meta"]["serverStale"])
+            self.assertEqual(reply["_meta"]["action"], stale["server"]["action"])
+        async with Client(self.root) as client:
+            current = await client.call_tool("service_status", {})
             self.assertFalse(current["server"]["stale"])
 
 

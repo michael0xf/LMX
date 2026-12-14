@@ -1,0 +1,12 @@
+Pair:
+    first :int 2
+    second :int 7
+
+StreamProbe:
+    return: int
+    run:
+        int:
+            a := 0
+            b := 0
+        (a b) := (copy(@Pair))
+        return: a * 10 + b

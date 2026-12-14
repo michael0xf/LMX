@@ -12,14 +12,14 @@ include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
 # recorded difference against the reference output.
 
 rs_buf_put:
-    @@char: data
+    data :@@char
     @size_t: len cap
-    @char: text
-    size_t: n
+    text :@char
+    n :size_t
     return: int
     run:
-        size_t: need := len[0] + n + 1U
-        @char: grown := 0
+        need :size_t (len[0] + n + 1U)
+        grown :@char 0
         if: need > cap[0]
             grown := (cast: (@char) c.realloc(data[0], need))
             if: grown = 0
@@ -36,9 +36,9 @@ rs_buf_put:
 end: rs_buf_put
 
 rs_buf_str:
-    @@char: data
+    data :@@char
     @size_t: len cap
-    @char: text
+    text :@char
     return: int
     run:
         if: rs_buf_put\run(data, len, cap, text, c.strlen(text)) != 0
@@ -49,8 +49,8 @@ end: rs_buf_str
 
 # One byte of the buffer as an unsigned value.
 rs_b:
-    @char: b
-    size_t: i
+    b :@char
+    i :size_t
     return: unsigned
     run:
         return: (cast: (unsigned) (cast: (unsigned char) b[i]))
@@ -58,14 +58,14 @@ end: rs_b
 
 # Strict UTF-8 acceptance, the same sequences the Python "utf-8" codec takes.
 rs_utf8_valid:
-    @char: b
-    size_t: n
+    b :@char
+    n :size_t
     return: int
     run:
-        size_t: i := 0U
+        i :size_t 0U
         while: i < n
-            unsigned: lead := rs_b\run(b, i)
-            size_t: need := 0U
+            lead :unsigned rs_b\run(b, i)
+            need :size_t 0U
             unsigned: lo := 0x80U, hi := 0xBFU
             if: lead < 0x80U
                 i := i + 1U
@@ -105,14 +105,14 @@ rs_utf8_valid:
                     return: 0
                 ---
                 i := i + 1U
-                unsigned: second := rs_b\run(b, i)
+                second :unsigned rs_b\run(b, i)
                 if: second < lo || second > hi
                     return: 0
                 ---
                 need := need - 1U
                 i := i + 1U
                 while: need > 0U
-                    unsigned: cont := rs_b\run(b, i)
+                    cont :unsigned rs_b\run(b, i)
                     if: cont < 0x80U || cont > 0xBFU
                         return: 0
                     ---
@@ -126,20 +126,20 @@ end: rs_utf8_valid
 
 # The name ends with ".lm3" in any letter case.
 rs_suffix_lm3:
-    @char: s
+    s :@char
     return: int
     run:
         size_t:
             n := c.strlen(s)
             base := 0U
             i := 0U
-        @char: ref := ".lm3"
+        ref :@char ".lm3"
         if: n < 4U
             return: 0
         ---
         base := n - 4U
         while: i < 4U
-            char: x := s[base + i]
+            x :char s[base + i]
             if: x >= 65 && x <= 90
                 x := (cast: (char) (x + 32))
             ---
@@ -154,9 +154,9 @@ end: rs_suffix_lm3
 # Strict read: bytes through fread with ferror checks, universal newlines
 # (CRLF and lone CR become LF), then strict UTF-8 validation.
 rs_read_text:
-    @char: path
-    @@char: out
-    @size_t: out_len
+    path :@char
+    out :@@char
+    out_len :@size_t
     return: int
     run:
         @c.FILE: f := os_file_open(path, "rb")
@@ -167,7 +167,7 @@ rs_read_text:
             got := 0U
             i := 0U
             w := 0U
-        @char: buf := 0
+        buf :@char 0
         if: f = 0
             return: 1
         raw := c.malloc(cap + 1U)
@@ -225,18 +225,18 @@ end: rs_read_text
 # The last decoded rune of a valid UTF-8 buffer: its start and code point.
 # The input is validated, so no continuation walk can run past the start.
 rs_last_rune:
-    @char: text
-    size_t: keep
-    @size_t: start
-    @unsigned: cp
+    text :@char
+    keep :size_t
+    start :@size_t
+    cp :@unsigned
     return: int
     run:
-        size_t: s := keep
-        unsigned: c := 0U
-        int: done := 0
+        s :size_t keep
+        c :unsigned 0U
+        done :int 0
         while: s > 0U && done = 0
             s := s - 1U
-            unsigned: b := rs_b\run(text, s)
+            b :unsigned rs_b\run(text, s)
             if: b < 0x80U
                 c := b
                 done := 1
@@ -250,7 +250,7 @@ rs_last_rune:
         if: done = 0
             return: 1
         ---
-        unsigned: b1 := rs_b\run(text, s)
+        b1 :unsigned rs_b\run(text, s)
         if: b1 >= 0xC2U && b1 <= 0xDFU && s + 1U < keep
             c := ((b1 - 0xC0U) * 64U) + rs_b\run(text, s + 1U) - 0x80U
         ---
@@ -266,20 +266,20 @@ end: rs_last_rune
 
 # Python str.rstrip(): trailing str.isspace characters only.
 rs_rstrip_ws:
-    @char: text
-    size_t: n
-    @size_t: out_len
+    text :@char
+    n :size_t
+    out_len :@size_t
     return: int
     run:
-        size_t: keep := n
-        int: go := 1
+        keep :size_t n
+        go :int 1
         while: keep > 0U && go != 0
-            size_t: rs := 0U
-            unsigned: cp := 0U
+            rs :size_t 0U
+            cp :unsigned 0U
             if: rs_last_rune\run(text, keep, @ rs, @ cp) != 0
                 go := 0
             else:
-                int: ws := 0
+                ws :int 0
                 if: cp >= 9U && cp <= 13U
                     ws := 1
                 ---
@@ -308,14 +308,14 @@ end: rs_rstrip_ws
 
 # Python str.rstrip("\n") plus one final LF: the cohort normalization.
 rs_normalized:
-    @char: text
-    size_t: n
-    @@char: out
-    @size_t: out_len
+    text :@char
+    n :size_t
+    out :@@char
+    out_len :@size_t
     return: int
     run:
-        size_t: keep := n
-        @char: buf := 0
+        keep :size_t n
+        buf :@char 0
         while: keep > 0U && text[(keep - 1U)] = 10
             keep := keep - 1U
         ---
@@ -335,13 +335,13 @@ end: rs_normalized
 # The number of str.splitlines() line breaks: LF, VT, FF, FS, GS, RS, NEL,
 # LS and PS. A lone CR cannot occur: every input passes universal newlines.
 rs_count_lf:
-    @char: text
-    size_t: n
+    text :@char
+    n :size_t
     return: size_t
     run:
         size_t: k := 0U, i := 0U
         while: i < n
-            unsigned: b := rs_b\run(text, i)
+            b :unsigned rs_b\run(text, i)
             if: b = 10U || b = 11U || b = 12U || b = 28U || b = 29U || b = 30U
                 k := k + 1U
             ---
@@ -361,16 +361,16 @@ end: rs_count_lf
 # ---------- csv writer (QUOTE_MINIMAL, tab delimiter, LF terminator) ----------
 
 rs_csv_field:
-    @@char: data
+    data :@@char
     @size_t: len cap
-    @char: field
+    field :@char
     return: int
     run:
         size_t: n := c.strlen(field), i := 0U
-        int: quote := 0
+        quote :int 0
         while: i < n
-            int: special := 0
-            char: b := field[i]
+            special :int 0
+            b :char field[i]
             if: b = 9 || b = 34 || b = 10
                 special := 1
             ---
@@ -402,13 +402,13 @@ rs_csv_field:
 end: rs_csv_field
 
 rs_csv_row:
-    @@char: data
+    data :@@char
     @size_t: len cap
-    @@char: fields
-    size_t: count
+    fields :@@char
+    count :size_t
     return: int
     run:
-        size_t: i := 0U
+        i :size_t 0U
         while: i < count
             if: i > 0U
                 if: rs_buf_put\run(data, len, cap, "\t", 1U) != 0
@@ -426,7 +426,7 @@ end: rs_csv_row
 # ---------- the ten cohort cases ----------
 
 rs_case_name:
-    size_t: i
+    i :size_t
     return: @char
     run:
         if: i = 0U
@@ -462,7 +462,7 @@ end: rs_case_name
 # The expected object of a case, laid out exactly as json.dumps(indent=2)
 # renders it inside the case object (members at eight spaces).
 rs_case_expected:
-    size_t: i
+    i :size_t
     return: @char
     run:
         if: i = 0U
@@ -493,7 +493,7 @@ rs_case_expected:
 end: rs_case_expected
 
 rs_case_ident:
-    size_t: i
+    i :size_t
     return: @char
     run:
         return: txt_cat3("expression_slices__", rs_case_name\run(i), "")
@@ -502,10 +502,10 @@ end: rs_case_ident
 # ---------- parent directories ----------
 
 rs_mkdir_of:
-    @char: path
+    path :@char
     return: int
     run:
-        @char: copy := txt_dup(path)
+        copy :@char txt_dup(path)
         size_t: n := c.strlen(copy), i := 1U
         if: copy = 0
             return: 1
@@ -527,7 +527,7 @@ end: rs_mkdir_of
 rs_prog_name:
     return: @char
     run:
-        @char: full := os_self\run()
+        full :@char os_self\run()
         size_t:
             n := 0U
             i := 0U
@@ -548,23 +548,23 @@ end: rs_prog_name
 
 rs_compare_or_write:
     @char: path content
-    size_t: content_len
-    int: check_flag
-    @@char: changed
-    @size_t: changed_n
-    @char: rel
+    content_len :size_t
+    check_flag :int
+    changed :@@char
+    changed_n :@size_t
+    rel :@char
     return: int
     run:
-        @char: prog := rs_prog_name\run()
-        size_t: disk_len := 0U
-        int: same := 0
-        @char: disk := 0
-        int: missing := 0
+        prog :@char rs_prog_name\run()
+        disk_len :size_t 0U
+        same :int 0
+        disk :@char 0
+        missing :int 0
         if: file_exists(path) = 0
             # a directory passes file_exists as absent; reading one is an error
-            @@char: dn := 0
-            @unsigned: dk := 0
-            size_t: dcount := 0U
+            dn :@@char 0
+            dk :@unsigned 0
+            dcount :size_t 0U
             if: os_directory_entries(path, @ dn, @ dk, @ dcount) = 0
                 c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, rel)
                 return: 1
@@ -601,7 +601,7 @@ rs_compare_or_write:
         if: content_len > 0U
             c.fwrite(content, 1U, content_len, f)
         ---
-        int: bad := c.ferror(f) != 0
+        bad :int (c.ferror(f) != 0)
         if: c.fclose(f) != 0
             bad := 1
         ---
@@ -622,8 +622,8 @@ end: rs_catalog_readme
 
 # The first index of the begin marker, or (size_t) -1 when it is absent.
 rs_find_begin:
-    @char: text
-    size_t: n
+    text :@char
+    n :size_t
     return: size_t
     run:
         size_t: mark_len := c.strlen("<!-- generated-source-blocks:start -->"), i := 0U
@@ -637,8 +637,8 @@ rs_find_begin:
 end: rs_find_begin
 
 rs_run:
-    @char: tools_dir
-    int: check_flag
+    tools_dir :@char
+    check_flag :int
     return: int
     run:
         @char:
@@ -648,34 +648,34 @@ rs_run:
             examples_dir := txt_cat3(spec_dir, "/examples/expression_slices", "")
             catalog_dir := txt_cat3(examples_dir, "/doc_examples", "")
             readme_path := txt_cat3(examples_dir, "/README.md", "")
-        @@char: names := 0
-        @unsigned: kinds := 0
-        size_t: found := 0U
-        @@char: sorted := 0
+        names :@@char 0
+        kinds :@unsigned 0
+        found :size_t 0U
+        sorted :@@char 0
         size_t: cases := 0U, i := 0U
-        @@char: codes := 0
-        @size_t: code_lens := 0
-        @@char: hexes := 0
-        @size_t: first_lines := 0
-        @@char: stems := 0
-        @size_t: expected_idx := 0
-        @char: rm_data := 0
+        codes :@@char 0
+        code_lens :@size_t 0
+        hexes :@@char 0
+        first_lines :@size_t 0
+        stems :@@char 0
+        expected_idx :@size_t 0
+        rm_data :@char 0
         size_t: rm_len := 0U, rm_cap := 0U
-        @char: readme_raw := 0
+        readme_raw :@char 0
         size_t: readme_len := 0U, begin_at := 0U
-        @char: head := 0
-        size_t: head_len := 0U
-        @char: ix_data := 0
+        head :@char 0
+        head_len :size_t 0U
+        ix_data :@char 0
         size_t: ix_len := 0U, ix_cap := 0U
-        @char: pl_data := 0
+        pl_data :@char 0
         size_t: pl_len := 0U, pl_cap := 0U
-        @char: js_data := 0
+        js_data :@char 0
         size_t: js_len := 0U, js_cap := 0U
         @@char:
             row := c.calloc(9U, sizeof(@char))
             prow := c.calloc(5U, sizeof(@char))
             changed := c.calloc(24U, sizeof(@char))
-        size_t: changed_n := 0U
+        changed_n :size_t 0U
         if: spec_dir = 0 || docs_dir = 0 || examples_dir = 0 || catalog_dir = 0 || readme_path = 0 || row = 0 || prow = 0 || changed = 0
             c.fprintf(c.stderr, "%s: error: cannot resolve the working directories\n", prog)
             return: 1
@@ -701,7 +701,7 @@ rs_run:
                     k := k + 1U
                 ---
                 at := k
-                size_t: m := cases
+                m :size_t cases
                 while: m > at
                     sorted[m] := sorted[m - 1U]
                     m := m - 1U
@@ -713,13 +713,13 @@ rs_run:
         ---
         i := 0U
         while: i < cases
-            @char: path := txt_cat3(examples_dir, "/", sorted[i])
-            size_t: raw_len := 0U
+            path :@char txt_cat3(examples_dir, "/", sorted[i])
+            raw_len :size_t 0U
             @char: raw := 0, norm := 0
             size_t: norm_len := 0U, nl := c.strlen(sorted[i])
-            @char: stem := txt_ndup(sorted[i], nl - 4U)
+            stem :@char txt_ndup(sorted[i], nl - 4U)
             size_t: j := 0U, ej := 0U
-            int: known := 0
+            known :int 0
             if: rs_read_text\run(path, @ raw, @ raw_len) != 0
                 c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, path)
                 return: 1
@@ -765,7 +765,7 @@ rs_run:
         if: head = 0
             return: 1
         ---
-        size_t: strip_n := head_len
+        strip_n :size_t head_len
         rs_rstrip_ws\run(head, strip_n, @ head_len)
         if: rs_buf_put\run(@ rm_data, @ rm_len, @ rm_cap, head, head_len) != 0
             return: 1
@@ -915,11 +915,11 @@ rs_run:
         if: rs_compare_or_write\run(readme_path, rm_data, rm_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/README.md") != 0
             return: 1
         ---
-        @char: ix_path := txt_cat3(catalog_dir, "/index.tsv", "")
+        ix_path :@char txt_cat3(catalog_dir, "/index.tsv", "")
         if: rs_compare_or_write\run(ix_path, ix_data, ix_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/index.tsv") != 0
             return: 1
         ---
-        @char: pl_path := txt_cat3(catalog_dir, "/places.tsv", "")
+        pl_path :@char txt_cat3(catalog_dir, "/places.tsv", "")
         if: rs_compare_or_write\run(pl_path, pl_data, pl_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/places.tsv") != 0
             return: 1
         ---
@@ -929,11 +929,11 @@ rs_run:
         if: rs_compare_or_write\run(crm_path, crm, c.strlen(crm), check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/README.md") != 0
             return: 1
         ---
-        @char: vj_path := txt_cat3(spec_dir, "/validation/expression_slices_examples_20261213.json", "")
+        vj_path :@char txt_cat3(spec_dir, "/validation/expression_slices_examples_20261213.json", "")
         if: rs_compare_or_write\run(vj_path, js_data, js_len, check_flag, changed, @ changed_n, "spec/validation/expression_slices_examples_20261213.json") != 0
             return: 1
         ---
-        int: failed := 0
+        failed :int 0
         if: check_flag != 0 && changed_n > 0U
             failed := 1
         ---
@@ -942,7 +942,7 @@ rs_run:
         else:
             c.fprintf(c.stdout, "{\"status\": \"PASS\", \"examples\": 10, \"locations\": 20, \"production_execution\": \"NOT_RUN\", \"changed\": [")
         ---
-        size_t: k := 0U
+        k :size_t 0U
         while: k < changed_n
             if: k > 0U
                 c.fprintf(c.stdout, ", ")
@@ -956,9 +956,9 @@ end: rs_run
 
 # The token's first n bytes equal the whole option string.
 rs_pre_is:
-    @char: a
-    size_t: n
-    @char: opt
+    a :@char
+    n :size_t
+    opt :@char
     return: int
     run:
         if: c.strlen(opt) != n
@@ -972,9 +972,9 @@ end: rs_pre_is
 
 # The token's first n bytes are a prefix of the option string.
 rs_pre_match:
-    @char: a
-    size_t: n
-    @char: opt
+    a :@char
+    n :size_t
+    opt :@char
     return: int
     run:
         if: c.strlen(opt) < n
@@ -990,7 +990,7 @@ end: rs_pre_match
 # the '=' form, long abbreviations (ambiguous -> error), the short cluster,
 # then everything unconsumed is reported as unrecognized arguments.
 rs_help_print:
-    @char: prog
+    prog :@char
     return: int
     run:
         c.fprintf(c.stdout, "usage: %s [-h] [--check]\n\nRegister the new examples in doc_examples format; never run an LMX parser.\nThis is a standalone additive cohort because the supplied docs archive does\nnot contain the project's root doc_examples directory. Its stable IDs and TSV\ncolumns can be merged into that directory without inheriting historic PASS.\n\noptions:\n  -h, --help  show this help message and exit\n  --check\n", prog)
@@ -998,12 +998,12 @@ rs_help_print:
 end: rs_help_print
 
 rs_cli:
-    int: argc
-    @@char: argv
+    argc :int
+    argv :@@char
     return: int
     run:
-        @char: full := os_self\run()
-        size_t: full_bytes := 0U
+        full :@char os_self\run()
+        full_bytes :size_t 0U
         if: full = 0 && argc > 0
             if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @ full, @ full_bytes) != 0
                 full := 0
@@ -1015,15 +1015,15 @@ rs_cli:
         ---
         @char: tools_dir := os_path_dirname(full), prog := rs_prog_name\run()
         int: check_flag := 0, i := 1
-        @@char: extras := c.calloc((cast: (size_t) argc) + 1U, sizeof(@char))
-        size_t: extras_n := 0U
-        int: after_dd := 0
+        extras :@@char c.calloc((cast: (size_t) argc) + 1U, sizeof(@char))
+        extras_n :size_t 0U
+        after_dd :int 0
         if: extras = 0 || tools_dir = 0 || prog = 0
             return: 1
         ---
         while: i < argc
-            @char: a := argv[i]
-            size_t: alen := c.strlen(a)
+            a :@char argv[i]
+            alen :size_t c.strlen(a)
             if: after_dd != 0
                 extras[extras_n] := txt_dup(a)
                 extras_n := extras_n + 1U
@@ -1052,8 +1052,8 @@ rs_cli:
                                 check_flag := 1
                             else:
                                 # split at the first '='
-                                size_t: eq := 0U
-                                int: has_eq := 0
+                                eq :size_t 0U
+                                has_eq :int 0
                                 while: eq < alen
                                     if: a[eq] = 61
                                         has_eq := 1
@@ -1061,8 +1061,8 @@ rs_cli:
                                     ---
                                     eq := eq + 1U
                                 ---
-                                size_t: pre_len := eq
-                                int: acted := 0
+                                pre_len :size_t eq
+                                acted :int 0
                                 if: has_eq != 0
                                     if: rs_pre_is\run(a, pre_len, "--check") != 0
                                         c.fprintf(c.stderr, "usage: %s [-h] [--check]\n%s: error: argument --check: ignored explicit argument '%s'\n", prog, prog, a + eq + 1U)
@@ -1074,8 +1074,8 @@ rs_cli:
                                     ---
                                 ---
                                 if: a[1] = 45
-                                    size_t: matches := 0U
-                                    int: match_check := 0
+                                    matches :size_t 0U
+                                    match_check :int 0
                                     if: rs_pre_match\run(a, pre_len, "--check") != 0
                                         matches := matches + 1U
                                         match_check := 1
@@ -1107,7 +1107,7 @@ rs_cli:
                                     if: a[1] = 104
                                         # the short cluster: only registered letters walk on;
                                         # '=' or '-' right after them is an explicit argument
-                                        size_t: ci := 2U
+                                        ci :size_t 2U
                                         while: ci < alen && a[ci] = 104
                                             ci := ci + 1U
                                         ---
@@ -1135,7 +1135,7 @@ rs_cli:
         ---
         if: extras_n > 0U
             c.fprintf(c.stderr, "usage: %s [-h] [--check]\n%s: error: unrecognized arguments:", prog, prog)
-            size_t: k := 0U
+            k :size_t 0U
             while: k < extras_n
                 c.fprintf(c.stderr, " %s", extras[k])
                 k := k + 1U
@@ -1144,7 +1144,7 @@ rs_cli:
             return: 2
         ---
         c.free(extras)
-        int: rc := rs_run\run(tools_dir, check_flag)
+        rc :int rs_run\run(tools_dir, check_flag)
         return: rc
 end: rs_cli
 
@@ -1157,7 +1157,7 @@ os:
             return: @char
             run:
                 @c.WCHAR: wide := (cast: (@c.WCHAR) pointer)
-                @char: text := 0
+                text :@char 0
                 if: fpw_from_counted(wide, c.wcslen(wide), @ text) != 0
                     return: 0
                 return: text
@@ -1165,21 +1165,21 @@ os:
         os_cwd:
             return: @char
             run:
-                unsigned: count := c.GetCurrentDirectoryW(0U, 0)
+                count :unsigned c.GetCurrentDirectoryW(0U, 0)
                 if: count = 0U
                     return: 0
                 @c.WCHAR: wide := c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
                 if: wide = 0
                     return: 0
-                unsigned: got := c.GetCurrentDirectoryW(count, wide)
-                @char: text := 0
+                got :unsigned c.GetCurrentDirectoryW(count, wide)
+                text :@char 0
                 if: got != 0U && got < count
                     text := os_from_native\run((cast: (@) wide))
                 c.free(wide)
                 return: text
         end: os_cwd
         os_dir_make:
-            @char: path
+            path :@char
             return: int
             run:
                 @c.void: wpath := os_native(path)
@@ -1194,7 +1194,7 @@ os:
             run:
                 unsigned: cap := 260U, n := 0U
                 @c.WCHAR: w := 0
-                @char: s := 0
+                s :@char 0
                 while: cap < 65536U
                     w := c.calloc((cast: (size_t) cap), c.sizeof(c.WCHAR))
                     if: w = 0
@@ -1214,25 +1214,25 @@ os:
                 return: 0
         end: os_self
         main:
-            int: ansi_count
-            @@char: ansi_args
+            ansi_count :int
+            ansi_args :@@char
             return: int
             run:
-                int: argc := 0
+                argc :int 0
                 @@c.WCHAR: wide := c.CommandLineToArgvW(c.GetCommandLineW(), @ argc)
                 if: wide = 0 || argc < 1
                     return: 1
-                @@char: argv := c.calloc((cast: (size_t) argc), sizeof(@char))
+                argv :@@char c.calloc((cast: (size_t) argc), sizeof(@char))
                 if: argv = 0
                     c.LocalFree(wide)
                     return: 1
-                int: i := 0
+                i :int 0
                 while: i < argc
                     if: fpw_from_counted(wide[i], c.wcslen(wide[i]), argv + i) != 0
                         break
                     i := i + 1
                 ---
-                int: rc := 1
+                rc :int 1
                 if: i = argc
                     rc := rs_cli\run(argc, argv)
                 while: i > 0
@@ -1251,7 +1251,7 @@ os:
                 return: fp_posix_cwd()
         end: os_cwd
         os_dir_make:
-            @char: path
+            path :@char
             return: int
             run:
                 c.mkdir(path, 493)
@@ -1263,8 +1263,8 @@ os:
                 return: 0
         end: os_self
         main:
-            int: argc
-            @@char: argv
+            argc :int
+            argv :@@char
             return: int
             run:
                 return: rs_cli\run(argc, argv)

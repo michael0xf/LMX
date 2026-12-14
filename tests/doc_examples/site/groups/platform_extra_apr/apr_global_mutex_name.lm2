@@ -1,2 +1,2 @@
-const: @char: address := os\thread\apr\global_mutex_name(mutex)
-int: hasAddress := address != 0
+const: address :@char os\thread\apr\global_mutex_name(mutex)
+hasAddress :int (address != 0)

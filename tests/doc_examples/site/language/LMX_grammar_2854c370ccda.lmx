@@ -1,0 +1,12 @@
+Percent:
+    T :lmx
+    T: left right
+    required: left right
+    return: T
+    addPercent:
+        return: left + left * right / 100
+
+Example:
+    return: int
+    run:
+        return: 200 Percent\addPercent 5 * 2

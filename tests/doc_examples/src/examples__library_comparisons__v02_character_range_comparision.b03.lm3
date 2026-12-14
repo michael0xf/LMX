@@ -1,0 +1,10 @@
+FxBetween:
+    @: left right
+    required: left right
+    return: int
+    between:
+        throws: RangeArity
+        bounds :@ right@
+        if: length(bounds) != 2
+            throw: RangeArity()
+        return: bounds[0]@ <= left@ && left@ <= bounds[1]@

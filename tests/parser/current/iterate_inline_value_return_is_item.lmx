@@ -1,6 +1,6 @@
 numbers:
     demo:
-        size_t: total 0U
-        cycles\iterate: int: item numbers\next()
-            size_t: step 2U
+        total :size_t 0U
+        cycles\iterate: item :int numbers\next()
+            step :size_t 2U
         return: total

@@ -1,0 +1,10 @@
+AccountMessage:
+    amount :int, balance :int 10
+    return: int
+    withdraw:
+        if: amount < 0 || read() < amount
+            return: 0
+        \balance -= amount
+        return: 1
+    read:
+        return: \balance

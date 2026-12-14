@@ -1,13 +1,13 @@
 # R0 supplies the common P0 adapter,
 # then calls the fixture.
 P0MixOpen:
-    @P0MixEngine: engine
-    @: engineContext
-    @: sourceBytes
+    engine :@P0MixEngine
+    engineContext :@
+    sourceBytes :@
     return: @
     open:
         throws: copy(@P0MixThrows)
-        @: session (merge(@P0MixSessionModel, ()))
+        session :@ (merge(@P0MixSessionModel, ()))
         session\document := MapTree\create(32)
         session\document\p0Source := 1
         session\engine := engine
@@ -17,18 +17,18 @@ P0MixOpen:
         session\bindings := MapVector\create()
         session\parsedRevision := 0
         session\reader := P0MixReader\create(session\document sourceBytes)
-        @: start (merge(@P0MixCheckpoint, ()))
+        start :@ (merge(@P0MixCheckpoint, ()))
         start\cursor := MapCursor\create(session\document 0 0)
         start\state := engine\initialState(engineContext)
         start\rootBoundary := 1
         MapVector\push(session\checkpoints start)
-        @: dirty (merge(@P0MixRange, ()))
+        dirty :@ (merge(@P0MixRange, ()))
         dirty\present := 1
         dirty\sourceChanged := 1
         dirty\end := length(sourceBytes)
-        @: candidate P0MixCandidate\create(session)
-        @: prepared MapNil
-        int: retained 0
+        candidate :@ P0MixCandidate\create(session)
+        prepared :@ MapNil
+        retained :int 0
         session\pendingRejected := candidate
         MapTree\begin(session\document 1)
         finally:
@@ -53,12 +53,12 @@ P0MixOpen:
         if: prepared\sourceRevision != session\document\revision
             throw: P0MixFailure("bootstrap parser revision")
         if: prepared\syntaxValid = 0
-            @: diagnosticSnapshot (merge(prepared\diagnostic, ()))
+            diagnosticSnapshot :@ (merge(prepared\diagnostic, ()))
             session\lastDiagnostic := diagnosticSnapshot
             session\stale := 1
             session\observedRevision := session\document\revision
             return: session
-        @: retired P0MixCandidate\create(session)
+        retired :@ P0MixCandidate\create(session)
         retired\bindings := prepared\retiredBindings
         retired\checkpoints := prepared\retiredCheckpoints
         session\root := engine\publish(engineContext session prepared)
@@ -81,10 +81,10 @@ P0MixOpen:
 # endpoint receives notification after commit. The Message owns session as
 # ordinary DATA; it does not receive a foreign mutable session in the letter.
 P0MixEditAtCursor:
-    @: session
-    @: cursor
-    int: replacement
-    @: parserOwner
+    session :@
+    cursor :@
+    replacement :int
+    parserOwner :@
     return: int
     replaceByte:
         throws: copy(@P0MixThrows)
@@ -92,21 +92,21 @@ P0MixEditAtCursor:
             throw: P0MixFailure("edit cursor or byte")
         if: session\journalExclusive = 0
             throw: P0MixFailure("shared owner edits use MapOwnerApply and its subscribers")
-        int: position MapCursor\position(cursor)
+        position :int MapCursor\position(cursor)
         if: position >= MapTree\length(session\document)
             throw: P0MixFailure("replace at source EOF")
         if: parserOwner\State\session != session
             throw: P0MixFailure("notification endpoint belongs to another owner session")
         # setAt/replace preflight one value replacement and its event before
         # publication. They preserve Cursor identity and require txDepth=0.
-        @: change MapCursor\replace(cursor, (replacement record))
+        change :@ MapCursor\replace(cursor, MapIntegerRecord\make(replacement))
         post:
             ask:
                 parserOwner\Changed\changed(documentId := change\documentId, revision := change\revision)
             answer:
                 parserOwner\Result\accept
             catch:
-                @: cause
+                cause :@
                 MapFailure:
                     parserOwner\Failure\accept(cause := cause)
                 ---
@@ -119,10 +119,10 @@ P0MixEditAtCursor:
         return: change\revision
 
 P0MixReceiptBuild:
-    @: session
+    session :@
     return: @P0MixReceipt
     build:
-        @: receipt (merge(@P0MixReceipt, ()))
+        receipt :@ (merge(@P0MixReceipt, ()))
         receipt\documentId := session\document\id
         receipt\revision := session\document\revision
         receipt\parsedRevision := session\parsedRevision
@@ -136,44 +136,44 @@ P0MixReceiptBuild:
 # A reply is six scalar values. No handler waits for another Message.
 P0MixOwner:
     State:
-        @: session MapNil
-        @: lastReceipt MapNil
-        @: lastFailure MapNil
+        session :@ MapNil
+        lastReceipt :@ MapNil
+        lastFailure :@ MapNil
     Changed:
-        int: documentId
-        int: revision
+        documentId :int
+        revision :int
         return: @P0MixReceipt
         changed:
             throws: copy(@P0MixThrows)
-            @: owner parent(node)
+            owner :@ parent(node)
             P0MixChangedMessage\changed(owner\State\session documentId revision)
             return: P0MixReceiptBuild\build(owner\State\session)
     ---
     Result:
-        @P0MixReceipt: receipt
+        receipt :@P0MixReceipt
         accept:
-            @: owner parent(node)
+            owner :@ parent(node)
             owner\State\lastReceipt := receipt
     ---
     Failure:
-        @: cause
+        cause :@
         accept:
-            @: owner parent(node)
+            owner :@ parent(node)
             owner\State\lastFailure := cause
 
 P0MixOwnerCreate:
-    @: session
+    session :@
     return: @
     create:
-        @: owner (merge(@P0MixOwner, ()))
+        owner :@ (merge(@P0MixOwner, ()))
         owner\State\session := session
         return: owner
 
 # Used after the matching source revision has a valid P0 tree.
 # A bounded LMX mark is an independent scan scope over the same source.
 P0MixScanChild:
-    @: session
-    @: markBinding
+    session :@
+    markBinding :@
     return: @
     scan:
         throws: copy(@P0MixThrows)

@@ -1,5 +1,5 @@
 D: (
     Point:
     end: Point
-    int: y 2
+    y :int 2
 )

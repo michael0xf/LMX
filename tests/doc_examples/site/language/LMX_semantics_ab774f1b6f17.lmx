@@ -1,0 +1,7 @@
+seen :int 0
+x :int 5
+C:
+    \seen := x
+Main:
+    x := 9
+    C()

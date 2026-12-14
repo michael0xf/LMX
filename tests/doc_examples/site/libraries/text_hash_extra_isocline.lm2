@@ -1,6 +1,6 @@
 IsDigit:
-    const: @char: text
+    const: text :@char
     return: native_bool
     run:
-        long: length := 1
+        length :long 1
         return: ui\terminal\isocline\ic_char_is_digit(text length)

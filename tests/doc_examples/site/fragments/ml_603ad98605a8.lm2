@@ -1,0 +1,7 @@
+GenannLinearExample:
+    ann :@ml\genann\const_genann
+    a :double
+    return: double
+    run:
+        linear :@C99Signatures_genann_genann\Facades\genann_act_linear ml\genann\genann_act_linear
+        return: linear(ann := ann, a := a)

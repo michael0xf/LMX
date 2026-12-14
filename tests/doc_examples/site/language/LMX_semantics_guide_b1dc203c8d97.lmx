@@ -1,0 +1,9 @@
+Source:
+    x :int 5
+    y :int 8
+
+destination :@ (copy(@Source))
+
+@[]@:
+    sourceSlots := @Source
+    destinationSlots := destination

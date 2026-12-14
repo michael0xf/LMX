@@ -1,0 +1,470 @@
+{
+  "schema": "lmx-repair-retired-source-copies-v1",
+  "revision": "2026-12-14",
+  "source_count": 33,
+  "production_execution": "NOT_RUN",
+  "sources": [
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/parser/current/data_frames/007_code_local_isolation.lmx",
+      "sha256": "07d5511f21735faa7834c7c830febab6a46712b28cdd435ef28af59a5c96b391",
+      "bytes": 547,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/data_frames/007_code_local_isolation.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/parser/current/data_frames/007_code_local_isolation.lmx",
+      "current_sha256": "cbe1d7e60ab2554effb507c0d931d15070fdbc14a3b1417633c74ed35add8ca4",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/l2/current/data_frames/src/007_code_local_isolation.lm3",
+      "sha256": "07d5511f21735faa7834c7c830febab6a46712b28cdd435ef28af59a5c96b391",
+      "bytes": 547,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/l2/current/data_frames/src/007_code_local_isolation.lm3"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/l2/current/data_frames/src/007_code_local_isolation.lm3",
+      "current_sha256": "cbe1d7e60ab2554effb507c0d931d15070fdbc14a3b1417633c74ed35add8ca4",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/runtime_server/01_table_and_tree.lmx",
+      "sha256": "18ee54fb1589c1ddd2ce2ceb7d572275098ca7da83ad9f4712e3509f80435351",
+      "bytes": 1397,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/runtime_server/01_table_and_tree.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/draft_examples/src/runtime_server/01_table_and_tree.lmx",
+      "current_sha256": "ec9ba41e180bbb2cd373cfd9c94491ef0e6141ec1f64aa61adcbecc773b102f7",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/examples/message_case.lmx",
+      "sha256": "1a777361bc9ea752d841f38bbd6115fee77a95adaaa09780645f0087a5157c99",
+      "bytes": 1566,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/examples/message_case.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/draft_examples/src/com.mtk.map/examples/message_case.lmx",
+      "current_sha256": "2b9be308f2585efc8516fe7423e3d41da0efb42352779eb1b7d28033e3899032",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/examples/tag_cases.lmx",
+      "sha256": "902caaf59451f1a83472af7c9dc85f93ad7395333d1e2a425c7e93c3ceaa824f",
+      "bytes": 7996,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/examples/tag_cases.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/draft_examples/src/com.mtk.map/examples/tag_cases.lmx",
+      "current_sha256": "5ec5cabc42f8121df29956d957589f95af7c73eb857c9a5ed31c8b9037446290",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/p0/example.lmx",
+      "sha256": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
+      "bytes": 7844,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/p0/example.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/draft_examples/src/com.mtk.map/p0/example.lmx",
+      "current_sha256": "e66e3ea51ccc11a8af7448432eea82edbb46f26bc1349c57701a5476c9e128ae",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/p0/cases.lmx",
+      "sha256": "0470eea134855268d0f203aa48d33230753af7ac2adb71996ed662e56d80e310",
+      "bytes": 3107,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/com.mtk.map/p0/cases.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/draft_examples/src/com.mtk.map/p0/cases.lmx",
+      "current_sha256": "da0aeab76a8a5073e8109a51f89c46c64da4a1807bfff5255025decba9f71808",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/core_catalog/wrapper_examples.lm3",
+      "sha256": "4e2ad3a9167f7f966abd37cdfcdb460467b674ae66d449e26bafc13af43c123e",
+      "bytes": 873,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/draft_examples/src/core_catalog/wrapper_examples.lm3"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/draft_examples/src/core_catalog/wrapper_examples.lm2",
+      "current_sha256": "679abcc9720551e6c2994ca8a1fba050db189a80380581af2ce364d86ab223d1",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/008_fused_update.lmx",
+      "sha256": "d1c522e94c6029e202f432e4380b853af9f03467f7a69e47436af4e0700056a2",
+      "bytes": 888,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/008_fused_update.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
+      "current_sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/009_fused_assignment.lmx",
+      "sha256": "27092ec3eb60a4685ecc00c3cba436844dca6049cf2f7af7e1f84fb35b592396",
+      "bytes": 247,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/009_fused_assignment.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
+      "current_sha256": "79f2911e1ee47811f8fab9b3783f0fce70ec4a9421f1994f75bfe978be50c09f",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
+      "sha256": "e743c6169fe25d60929d3ac71719836302c05f3b9f17a4002c791be53f962c6b",
+      "bytes": 2114,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/history/source_mirrors_2026-12-02_v5/parser/current/dynamic_binding/010_matrix_bridge_models.lmx"
+      },
+      "provenance_manifest": "tests/history/source_mirrors_2026-12-02_v5/manifest.json",
+      "current_counterpart": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
+      "current_sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_callable_result.lm2",
+      "sha256": "f2c2f12cca90bc5511da4390b01768d086191a5b17a8a8fa8694abc7e943ba60",
+      "bytes": 1512,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_callable_result.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os/os_callable_result.lm2",
+      "current_sha256": "69756fbacee7b28147b4816c396f22f849497b9f490e5da1174d7950a8f7aa1e",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_requirements.lm2",
+      "sha256": "51f00a290fc38b38fc01e2f2b283ad518ab4bdcfd40bd9a406731279375e6d12",
+      "bytes": 2086,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_requirements.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os/os_requirements.lm2",
+      "current_sha256": "c1efb2c01a1897160e0639c4b78e1f6797c9f1805b9d33f86772f7ca463a6d90",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_implements.lm2",
+      "sha256": "1a2f31e2c502029dced3ec941550904b8c28f7e619100d96cf64f69ba57adf8d",
+      "bytes": 906,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_implements.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os/os_implements.lm2",
+      "current_sha256": "c4b0b98b3ef96f8d4122ad948eb81d6edfa404de284a2cc8609dc63ead89528b",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_implements_refused.lm2",
+      "sha256": "1973c4f511818f6cbf45d58228a6bec19f99d44344700acebe7891a73e97221c",
+      "bytes": 881,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_implements_refused.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os/os_implements_refused.lm2",
+      "current_sha256": "c0dbf421471aad8144dbbd6dc978f2cf879362dcdcdb8033344a7e35888b87bc",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_walk_values.lm2",
+      "sha256": "d30019998797f70b1d8fdc005cf1fc338b1d5814c1ddc95794cdefe86b78acb2",
+      "bytes": 2019,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_walk_values.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os/os_walk_values.lm2",
+      "current_sha256": "5b543528501ed14cf0be5dafa4477b4cd76ebda36f0432e7ba58abc8b7b0c75d",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_walk_values_const.lm2",
+      "sha256": "4c64f2ab8904a58f8192531e5adffdc2628e10c497ba681f29b6fad25674750f",
+      "bytes": 2013,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os/os_walk_values_const.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os/os_walk_values_const.lm2",
+      "current_sha256": "2ea21bc48199b5dbd62672b0008c1e0c229a7bd0536f5d39a958d7dd13afb0a2",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/callable_value_os.lm2",
+      "sha256": "d765778e84cad981b7dee6f7f719b8654f0d9e677706f98f9256e7ecd64da656",
+      "bytes": 1329,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/callable_value_os.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os_twins/callable_value_os.lm2",
+      "current_sha256": "2b7e9ae337f697f98d5bc007b18ff325d89ba04e3dae4855d2fd8f8002a602f4",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/forward_header_os.lm2",
+      "sha256": "9ee3433179e94632d9ca0db9bd12f7c8e155960b14ce05ee168bfbf8e1847e0f",
+      "bytes": 1017,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/forward_header_os.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os_twins/forward_header_os.lm2",
+      "current_sha256": "b039b1909be369374cdc3b37571b0f4719684d78a60f2122f9aca856eabb3d8a",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/root_path_read_os.lm2",
+      "sha256": "e43f8bf99d61961081ea807be55c7a2071e8f7ba2991d921e21eddbb6faaa483",
+      "bytes": 1169,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/root_path_read_os.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os_twins/root_path_read_os.lm2",
+      "current_sha256": "3318c28c6eb07cd8e76ba29d1d24aa9e27aa6c1d2000356c045b4351887a6e12",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/callable_value_unit.lm2",
+      "sha256": "28ce2a9b01b13484a80165934b2f396dd61d0a0474f967aa830b06b219a4bb8c",
+      "bytes": 950,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/callable_value_unit.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os_twins/callable_value_unit.lm2",
+      "current_sha256": "b65d14986913f38df26cfb5fcd91b67ddac3ca3b4e7a05bbead9461f521e302d",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/forward_header_unit.lm2",
+      "sha256": "05c55b8d39529761665fbd91153efd97cfc1033370f61cfb9fc738f493b8c881",
+      "bytes": 696,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/forward_header_unit.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os_twins/forward_header_unit.lm2",
+      "current_sha256": "871200a613779c67e9b886313d6c6ec0a05f47cc0605ad800e4356cdb9ec89a6",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/root_path_read_unit.lm2",
+      "sha256": "c0c2f58c0c17f95567e371abb87fe3a1d038296c4013acedbd9206b56404c51e",
+      "bytes": 686,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/os_twins/root_path_read_unit.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/os_twins/root_path_read_unit.lm2",
+      "current_sha256": "ea32e635e2b6d590896b045ec798e9f588f68c2b24524d73998a4b827c09d2f5",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "sha256": "61d394817b937588270a7ff28fdb60c5e54a6e24eea33a62ba669d5f263bb923",
+      "bytes": 396,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/rr2/unit_rr2_qualified_merge_callable.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/rr2/unit_rr2_qualified_merge_callable.lm2",
+      "current_sha256": "8fdc6cc3b227e7f02efba82da4aac989a26aaa62ee56aac85aa843175ebb7a44",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "sha256": "a10bcd24a2cddc8551d17b78052500133f71518312f5f70443986d455438f05e",
+      "bytes": 554,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/rr2/unit_rr2_qualified_merge_immutable.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/rr2/unit_rr2_qualified_merge_immutable.lm2",
+      "current_sha256": "4e7435383eccd7af8e9cc4e42fb3e215d0b8266179c4eb630a749048c7a23641",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/lib_owner.lm2",
+      "sha256": "7813361c371f656dfcc3786c0ca58621eed72d37d704c445d1e04dbdb5a3d4e1",
+      "bytes": 6569,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/lib_owner.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/native_pending/lib/lib_owner.lm2",
+      "current_sha256": "4b25ff188e36b51b0f1b803366cf85d7c9a7a1a0d3f91d0376004f49c0762c42",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/qualified_pointer_owner.lm2",
+      "sha256": "56494a6c35d86ef4419e924641e04dbb2935f1d8dc61a9ce9c9b3d885cfe373a",
+      "bytes": 1365,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/qualified_pointer_owner.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/native_pending/lib/qualified_pointer_owner.lm2",
+      "current_sha256": "75c7bc0678d559274cd7ed17f24727541fdb1a715d519536620678fe3e1ea8e5",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/native_closure_values.lm2",
+      "sha256": "c6daa6077c698fa4342c0082c5d044b3546510bf2cbf966d66aa76b296d847f9",
+      "bytes": 45596,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/native_closure_values.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/native_pending/native_closure_values.lm2",
+      "current_sha256": "bee5b86cd1644f5c5c76ff8ecfd6b6716390fc33fef51d286bb85932fc8cb11b",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/call/status_transport.lm2",
+      "sha256": "46ed6a449c0079c32b903d5f62489e47c37aad525747a348472a8d0e5a50c6ea",
+      "bytes": 4170,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/call/status_transport.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/native_pending/call/status_transport.lm2",
+      "current_sha256": "b599d6350666b5d05c616606d74a159d7ebac9d0b186efa19256406d445a09c7",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/child/reserve_values.lm2",
+      "sha256": "e8dbae4214771112f0f6ae51f9571b9e6b412bc209d7246ab25f627e060b64fb",
+      "bytes": 6156,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/child/reserve_values.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/native_pending/child/reserve_values.lm2",
+      "current_sha256": "120915b77f3f3d6854f70c2c81e9447da1dd2d4c1757e90529de7771fb222380",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/manager/running_values.lm2",
+      "sha256": "12c5737b046eda3ca884069391647af7270bbb3da0f59e8711d85f293973b73e",
+      "bytes": 5244,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/manager/running_values.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/native_pending/manager/running_values.lm2",
+      "current_sha256": "dcc307269d3750a7f6ffdaba20cdae62efb5e1161935bfd79926f2237c4904c0",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/settle/values.lm2",
+      "sha256": "ce614f25438032d0cc78c24b1d10102ae03fcf03254bd41d311a1dc34fd89ac5",
+      "bytes": 6142,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/array_link_revision_2026-12-02/src/native_pending/settle/values.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/array_link_revision_2026-12-02/manifest.json",
+      "current_counterpart": "tests/l2/current/native_pending/settle/values.lm2",
+      "current_sha256": "be81986ec960d74c76f6b2c930daa30d06b9b2cfcdb958ceddf432d95c04bfc7",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The supported scenario is maintained in the current counterpart. Original bytes remain addressable by Git commit/path/hash; old receipts remain historical."
+    },
+    {
+      "removed_source": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_root.lm2",
+      "sha256": "dc61380145e112d5585cd50e5c2fb068312dd965b452f9e94e9b01c0a4bbc82c",
+      "bytes": 1197,
+      "source_git": {
+        "commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+        "path": "tests/l2/history/call_data_revision_2026-11-30/rr2/unit_rr2_qualified_merge_root.lm2"
+      },
+      "provenance_manifest": "tests/l2/history/call_data_revision_2026-11-30/manifest.json",
+      "current_counterpart": "tests/l2/current/rr2/unit_rr2_qualified_merge_root.lm2",
+      "current_sha256": "af5329046e5cbea7489e35e3f7f9ef1a93d3b74c2e2fa73abb803b96d3328ec2",
+      "status": "REMOVED_OBSOLETE_SOURCE_COPY",
+      "reason": "The current counterpart preserves this scenario; Git commit/path/hash retains the previous source and old receipts stay historical."
+    }
+  ]
+}

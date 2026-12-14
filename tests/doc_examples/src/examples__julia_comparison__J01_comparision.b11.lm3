@@ -1,0 +1,6 @@
+Example:
+    int: start stop step
+    return: @
+    run:
+        throws: copy(@(FxSeqRange\range\throws))
+        return: range(start stop step)

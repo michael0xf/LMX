@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from tools.lmx_dev.source_catalogue import SourceCatalogue, producer_hash
 from tools.lmx_dev.graph_tools import GraphTools
-from tools.lmx_dev.tree_selection import DEFAULT_TREE, KERNEL2_TREE, select_tree
+from tools.lmx_dev.tree_selection import DEFAULT_TREE, DRAFT_TREE, select_tree
 
 
 class KernelTreeSelection(unittest.TestCase):
@@ -18,7 +18,7 @@ class KernelTreeSelection(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name).resolve()
-        for tree in (DEFAULT_TREE, KERNEL2_TREE):
+        for tree in (DEFAULT_TREE, DRAFT_TREE):
             source = self.root / tree / 'tests' / 'same.lm2'
             source.parent.mkdir(parents=True)
             source.write_text('Old:\n' if tree == DEFAULT_TREE else 'New:\n', encoding='utf8')
@@ -26,16 +26,16 @@ class KernelTreeSelection(unittest.TestCase):
                 json.dumps({'modules': [{'source': tree, 'new': tree}]}), encoding='utf8')
 
     def test_only_two_tree_names_are_allowed(self):
-        self.assertEqual(select_tree(self.root, './lmx-dev/kernel-2/').name, KERNEL2_TREE)
+        self.assertEqual(select_tree(self.root, './lmx-dev/kernel-draft/').name, DRAFT_TREE)
         self.assertEqual(select_tree(self.root).name, DEFAULT_TREE)
-        for value in ('../lmx-dev/kernel-2', '/lmx-dev/kernel-2', 'lmx-dev/other',
-                      'lmx-dev/kernel-2/../kernel-draft', 'C:/lmx-dev/kernel-2', ''):
+        for value in ('../lmx-dev/kernel-draft', '/lmx-dev/kernel-draft', 'lmx-dev/other',
+                      'lmx-dev/kernel-draft/../kernel-draft', 'C:/lmx-dev/kernel-draft', ''):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 select_tree(self.root, value)
 
     def test_two_catalogues_and_ledgers_are_isolated_even_for_raw_sql(self):
         producer = producer_hash(self.root)
-        catalogues = [SourceCatalogue(self.root, tree) for tree in (DEFAULT_TREE, KERNEL2_TREE)]
+        catalogues = [SourceCatalogue(self.root, tree) for tree in (DEFAULT_TREE, DRAFT_TREE)]
         for catalogue in catalogues:
             name = catalogue.tree.name + '/tests/same.lm2'
             data = (self.root / name).read_bytes()
@@ -51,7 +51,7 @@ class KernelTreeSelection(unittest.TestCase):
             self.assertEqual(catalogue.query('SELECT * FROM main.file')['result'], 'rejected')
         # A legacy catalogue created before this selector existed may already
         # contain a foreign tree row. Raw SELECT must still hide it.
-        foreign = KERNEL2_TREE + '/tests/same.lm2'
+        foreign = DRAFT_TREE + '/tests/same.lm2'
         with closing(sqlite3.connect(catalogues[0].path)) as db:
             with db:
                 db.execute('INSERT INTO file(path,sha256,producer,indexedAt,phase,closure) VALUES(?,?,?,?,?,?)',
@@ -60,33 +60,33 @@ class KernelTreeSelection(unittest.TestCase):
         visible = catalogues[0].query('SELECT path FROM file')
         self.assertEqual(visible['items'], [{'path': DEFAULT_TREE + '/tests/same.lm2'}])
         self.assertEqual(visible['staleFiles'], 1)
-        (self.root / KERNEL2_TREE / 'tests/same.lm2').write_text('Changed:\n', encoding='utf8')
+        (self.root / DRAFT_TREE / 'tests/same.lm2').write_text('Changed:\n', encoding='utf8')
         self.assertEqual(len(catalogues[0].query('SELECT path FROM file')['items']), 1)
         self.assertEqual(catalogues[1].query('SELECT path FROM file')['items'], [])
 
     def test_export_cannot_smuggle_other_tree_or_closure_hash(self):
-        catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
+        catalogue = SourceCatalogue(self.root, DRAFT_TREE)
         old = DEFAULT_TREE + '/tests/same.lm2'
         export = {'format': 'lmx-source-graph-1', 'files': []}
         with self.assertRaises(ValueError):
             catalogue.ingest(export, {}, {old: '0' * 64}, producer_hash(self.root), 'syntax')
         catalogue = SourceCatalogue(self.root, DEFAULT_TREE)
         with self.assertRaises(ValueError):
-            catalogue.ingest(export, {}, {KERNEL2_TREE + '/tests/same.lm2': '0' * 64},
+            catalogue.ingest(export, {}, {DRAFT_TREE + '/tests/same.lm2': '0' * 64},
                              producer_hash(self.root), 'syntax')
 
     def test_catalogue_scope_rejects_opposite_tree(self):
         tools = GraphTools(self.root)
         with self.assertRaises(ValueError):
-            tools._scope(DEFAULT_TREE, KERNEL2_TREE)
+            tools._scope(DEFAULT_TREE, DRAFT_TREE)
         with self.assertRaises(ValueError):
-            tools._scope(KERNEL2_TREE, DEFAULT_TREE)
-        selected, _, _, _ = tools._scope(KERNEL2_TREE, KERNEL2_TREE)
-        self.assertEqual(selected, [KERNEL2_TREE + '/tests/same.lm2'])
+            tools._scope(DRAFT_TREE, DEFAULT_TREE)
+        selected, _, _, _ = tools._scope(DRAFT_TREE, DRAFT_TREE)
+        self.assertEqual(selected, [DRAFT_TREE + '/tests/same.lm2'])
 
     def test_ledger_change_during_ingestion_rolls_back_rows(self):
-        catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
-        name = KERNEL2_TREE + '/tests/same.lm2'
+        catalogue = SourceCatalogue(self.root, DRAFT_TREE)
+        name = DRAFT_TREE + '/tests/same.lm2'
         source_hash = hashlib.sha256((self.root / name).read_bytes()).hexdigest()
         ledger_hash = hashlib.sha256(catalogue.tree.ledger.read_bytes()).hexdigest()
         export = {'format': 'lmx-source-graph-1', 'files': [{
@@ -106,27 +106,27 @@ class KernelTreeSelection(unittest.TestCase):
             self.assertEqual(db.execute('SELECT count(*) FROM ledger').fetchone()[0], 0)
 
     def test_tree_root_symlink_to_other_tree_is_rejected(self):
-        selected = self.root / KERNEL2_TREE
+        selected = self.root / DRAFT_TREE
         selected.rename(selected.with_name('saved'))
         try:
             selected.symlink_to(self.root / DEFAULT_TREE, target_is_directory=True)
         except OSError as error:
             self.skipTest(f'symlinks unavailable: {error}')
         with self.assertRaises(ValueError):
-            select_tree(self.root, KERNEL2_TREE)
+            select_tree(self.root, DRAFT_TREE)
 
     def test_output_and_database_reject_aliases_in_both_directions(self):
         build = self.root / 'build'
         build.mkdir()
-        draft = build / 'kernel-draft'
-        new = build / 'kernel-2'
+        draft = build / 'kernel-3'
+        new = build / 'kernel-draft'
         draft.mkdir()
         try:
             new.symlink_to(draft, target_is_directory=True)
         except OSError as error:
             self.skipTest(f'symlinks unavailable: {error}')
         with self.assertRaises(ValueError):
-            _ = select_tree(self.root, KERNEL2_TREE).output
+            _ = select_tree(self.root, DRAFT_TREE).output
         new.unlink()
         draft.rmdir()
         new.mkdir()
@@ -137,11 +137,11 @@ class KernelTreeSelection(unittest.TestCase):
         catalogue_dir.mkdir(parents=True)
         default_db = catalogue_dir / 'catalogue.sqlite'
         default_db.write_bytes(b'placeholder')
-        k2_dir = catalogue_dir / 'kernel-2'
+        k2_dir = catalogue_dir / 'kernel-draft'
         k2_dir.mkdir()
         (k2_dir / 'catalogue.sqlite').symlink_to(default_db)
         with self.assertRaises(ValueError):
-            SourceCatalogue(self.root, KERNEL2_TREE)
+            SourceCatalogue(self.root, DRAFT_TREE)
         (k2_dir / 'catalogue.sqlite').unlink()
         default_db.unlink()
         (k2_dir / 'catalogue.sqlite').write_bytes(b'placeholder')

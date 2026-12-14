@@ -1,0 +1,6 @@
+ComputedInput:
+    T :lmx
+    context: x :T
+    return: T
+    read:
+        return: x + 1

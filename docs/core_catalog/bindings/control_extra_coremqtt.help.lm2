@@ -69,7 +69,7 @@ C99Help_control_extra_coremqtt:
             observeNextPacketId :@C99Help_control_extra_coremqtt\Contracts\ObserveNextPacketId
             return: int
             check:
-                throws: copy(@observeNextPacketId\throws)
+                throws: copy(@(observeNextPacketId\throws))
                 savedNextPacketId :@C99Help_control_extra_coremqtt\Contracts\ObserveNextPacketId observeNextPacketId
                 input00_00 :@net\mqtt\coremqtt\MQTTContext_t pContext
                 actual00 :uint16_t C99Help_control_extra_coremqtt\Examples\usage\run(input00_00)

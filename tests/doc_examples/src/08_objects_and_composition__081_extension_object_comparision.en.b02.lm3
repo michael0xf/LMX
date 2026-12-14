@@ -1,0 +1,23 @@
+Host:
+    value :int 7
+    extension :@ 0
+    addon :@
+    return: @
+    install:
+        \extension := addon
+        return: addon
+    query:
+        return: \extension
+
+Report:
+    target :@ @Host
+    return: int
+    render:
+        return: target\value * 2
+
+Demo:
+    return: int
+    run:
+        Host\install(addon := @Report)
+        report :@ Host\query()
+        return: report\render()

@@ -1,5 +1,5 @@
-[1]double_complex: roots
-uint: count := 2
+roots :[1]double_complex
+count :uint 2
 int:
     status := audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
     solved := status = 0

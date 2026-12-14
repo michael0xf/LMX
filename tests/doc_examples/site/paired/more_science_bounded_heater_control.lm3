@@ -4,7 +4,7 @@ include: "../bindings/control.lm2"
 BoundedHeaterControl:
     return: int
     run:
-        control\pid\PIDController: pid
+        pid :control\pid\PIDController
         Standard\memset(@pid 0 sizeof(pid))
         pid\Kp := 2
         pid\T := 1

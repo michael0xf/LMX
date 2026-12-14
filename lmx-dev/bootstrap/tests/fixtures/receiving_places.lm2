@@ -1,0 +1,83 @@
+probe:
+    Three:
+        x :int 0
+        b :int 0
+        a :int 0
+        return: int
+        run:
+            return: x * 10000 + b * 100 + a
+    Ten:
+        x :int 0
+        v :int 10
+        return: int
+        run:
+            return: x * 100 + v
+    Twenty:
+        x :int 0
+        v :int 20
+        return: int
+        run:
+            return: x * 100 + v + 1
+    Filled:
+        x :int 0
+        u :int
+        return: int
+        run:
+            return: x * 100 + u
+    Rows:
+        x :int 0
+        row :[2]int
+        return: int
+        run:
+            return: x * 100 + row[0] * 10 + row[1]
+    Pointed:
+        x :int 0
+        v :int 0
+        p :@int @v
+        return: int
+        run:
+            return: x * 100 + v
+    Signature :: Ten
+    Seen:
+        author_nested :int 0
+        author_flat :int 0
+        author_spaced :int 0
+        norm_six :int 0
+        norm_two :int 0
+        compound :int 0
+        first_reference :int 0
+        second_reference :int 0
+        caller_v :int 0
+        nested :int 0
+        filled :int 0
+        elements :int 0
+        through :int 0
+        compounded :int 0
+        listed :int 0
+        compound_field :int 0
+        skipped_default :int 0
+        skipped_supplied :int 0
+        conditional_write :int 0
+    run:
+        v :int 99
+        probe\Seen\author_nested := probe\Three\run(1 + (b := 2) + (a := 3) + 5)
+        probe\Seen\author_flat := probe\Three\run(11, b := 2, a := 3)
+        probe\Seen\author_spaced := probe\Three\run(11 b := 2 a := 3)
+        probe\Seen\norm_six := probe\Ten\run(1 + v := 2 + 3)
+        probe\Seen\norm_two := probe\Ten\run(1 + (v := 2) + 3)
+        probe\Seen\compound := probe\Ten\run(1 + (v += 1))
+        chosen :@Signature @(probe\Ten\run)
+        probe\Seen\first_reference := chosen(1 + (v := 2))
+        chosen := @(probe\Twenty\run)
+        probe\Seen\second_reference := chosen(1 + (v += 1))
+        probe\Seen\nested := probe\Ten\run(probe\Three\run(1 + (b := 2)) / 100 + (v := 3))
+        probe\Seen\filled := probe\Filled\run(1 + (u := 4))
+        probe\Seen\elements := probe\Rows\run(row[0] := 3, 4, row[1] := 5)
+        probe\Seen\through := probe\Pointed\run(p@ := 7, 2)
+        probe\Seen\compounded := probe\Ten\run(4, v += 1)
+        probe\Seen\listed := probe\Three\run(1, b := 2)
+        probe\Seen\compound_field := probe\Three\run(11, b += 2, 1)
+        probe\Seen\skipped_default := probe\Ten\run(1 + (0 && (v := 4)))
+        probe\Seen\skipped_supplied := probe\Ten\run(7, 1 + (0 && (x := 4)))
+        probe\Seen\conditional_write := probe\Ten\run(7, 1 + (1 && (x := 4)))
+        probe\Seen\caller_v := v

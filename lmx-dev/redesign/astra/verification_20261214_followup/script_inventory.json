@@ -1,0 +1,1742 @@
+{
+  "format": "astra-restored-tools-1",
+  "baseRevision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+  "scope": "active tool sources; old and top-level kernel drafts are excluded",
+  "sourceCounts": {
+    "PYTHON_AST_PASS": 232,
+    "JSON_PARSE_PASS": 33,
+    "SOURCE_SYNTAX_PASS": 18,
+    "UNAVAILABLE": 1
+  },
+  "files": [
+    {
+      "path": "lmx-dev/bootstrap/arrays.py",
+      "sha256": "30ffe29e0caa9a6e9b7450baf7ec23ad0a175cb953d6f18c98eab70fb1438d9b",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/atomic_provider.py",
+      "sha256": "2fe58e40efabd6c7cd36f7eacc71d37bdd84477ced3a59e1464f853a53be354e",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/batch.py",
+      "sha256": "9281460c783a05a5fb9bad5f0c100af10f6b961cda7d8891b2457f3dee6dbbed",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/batch_fork.py",
+      "sha256": "571cea2fb650774fd618d01645e2ac4cb95507677b44421dcc092c26228757a5",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/bootstrap.py",
+      "sha256": "62679a38ff4e251cc338f4ebe03eedbb0df464a0173708557d18fbbef4349596",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/catalogue.py",
+      "sha256": "126d346e8123bc0bc2a8b8883804f54ddc2adfeec7e9e0bd6c05e878e9654d6b",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/check_graph_data.py",
+      "sha256": "76a7a7e163969cc4c34e8cc8e18347c29e78e8976e8fcc66331a295e0547c12a",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/check_kernel_draft.py",
+      "sha256": "628dd154bd60243c594ab858418dc21cc586205636163c5376e8b6c97c1e8f91",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/compiler.py",
+      "sha256": "3be4b832a38b29261f5d3c59c77f434b4ca5c388c3ea97c6422e7411fc246de1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/completion.py",
+      "sha256": "ebc0c797b767da6e9b83654ff01d99ab3874bca6776eb24d2ac5e28b01aa4ccf",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/ctables.py",
+      "sha256": "162eed153256ecd2def11c5861b3520b76db4fb5e803412b6ae6f6a2681081b5",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/flow.py",
+      "sha256": "f02e012bd5b4f02db1c42c5509fbd84e1f0427502c6d6b98506788419585f6c6",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/graph.py",
+      "sha256": "de7cad335b9ae1e549679dcfd90ad303b29d1ccddf498abf295ac7637e56d774",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/graph_fold.py",
+      "sha256": "96acdb8c390adce440323599111641e2bd71ba6e8e4b4a2f1e040421d78e2595",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/graph_provenance.py",
+      "sha256": "eccdd0b284c014e39804f3d1aeb90bda37e3af01dd9f3d6a9cdd94ded53407e1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/layout.py",
+      "sha256": "95fec15793b2898caf5b3ca15e6299f89341e6f805237c5698bf909794409f29",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/model.py",
+      "sha256": "1dedf36541e1e2dd4796f16924ca6a86251ed92a9ac6b056a46e247ec0271207",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/numeric.py",
+      "sha256": "4d26793bcb7340d7ef2c833472cb00fcf20d87a6f350e6abf6ae2395d2fa8cd7",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/requirements.py",
+      "sha256": "14f67d9688ae9c36a2a48f59108d6485360a9da3ed82a7ffe97aa65abcb10762",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/runtime.py",
+      "sha256": "0f0761fa29484a1d639020cb428576935d16352a7017897e3a84cb82318365e6",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/semantic.py",
+      "sha256": "c06185a06b61120314e44f48334eeaa2e96f63f49381b9852057cd48570f14cc",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/syntax.py",
+      "sha256": "89b75e77fdd1815268f61ccdf7864e6092e44168d13de9bb42ea29080bd5a22f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/graph_walk.py",
+      "sha256": "17c50d1accf78353cc5d2dc53b19a1add2e0bc66468a413db6368752779dd567",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_arrays.py",
+      "sha256": "0c134e480ca794f850a44a39dbadfba51ccf4eb1b2335193a137c85226ef872f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_atomic_driver_policy.py",
+      "sha256": "022c5b52d3b7c4d0172e0a134a5447692438970db773be734b5a1fac8c30adfc",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_atomic_provider.py",
+      "sha256": "aab0fc71a404caf1719a29a7a6ecb887d9a48c7a1860843eee3182bf9bee70ca",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_batch.py",
+      "sha256": "eb0713a8e7a423d437a4dfe6bb572655ca8b85125718337731482d1c1dfc758e",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_batch_fork.py",
+      "sha256": "609c9a6340a8a780e4ec71eff9905e8558bfe1134ea3a9b8826ce737702b3884",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_bootstrap.py",
+      "sha256": "412f585df74fa1c95d2be9e5810eb6c4d5d4198e6213d9977cbc9b98acf06f17",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_call_refs.py",
+      "sha256": "f79e28b24e35a4410dafa97db0499d4c397634f36064972bfa52b36a0fd6c4e1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_check_kernel_draft_pools.py",
+      "sha256": "5b75b8a114256377e082c6d52aacea28f8980eb057265f226c1a18ef6aa498af",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_compiler_configuration.py",
+      "sha256": "2586d3a953d1f91be12bfb7df20cc4c7ecdef053b47978cf2c0745b67b163723",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_const.py",
+      "sha256": "f3b68a19ee6be85c455a81248a6e637ecbb177a1c0c93f5803782a165fdb1482",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_driver_profile_default.py",
+      "sha256": "bfc298e675fb9a4e9cfcfed204b63300338182f57c610958796276b5a13792b8",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_fixture_inventory.py",
+      "sha256": "0f336c46c7519d420885c22b2dee5bf254baf7f9453b06a2ef4408362475bce2",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_flow_leaf.py",
+      "sha256": "a72bc8912990f427e0fbbc3cb0de2ff1df0c46324662b409725d40fbff0321d8",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_flow_memo.py",
+      "sha256": "a9573d34236c3701b9bafc865af0bce0c4dd7e79ee5de5e0cf7bef49ef9070db",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_gate.py",
+      "sha256": "51635a62a728bd5575b8112040bdd8d8f45c729ea528753a534a0eff040e57f5",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_general_form.py",
+      "sha256": "694219aa600f17ab3074ff25879f2d76d4f34356fd3257e4f62efaa3dfbe84e9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_graph_data.py",
+      "sha256": "c02a890f0c490fc1509b466de47a306097f2ffd5966f398049817f426fd15b76",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_graph_onepass_primary.py",
+      "sha256": "63861f95f10a44df2ff255d27f440d2b69c1291dcfdb3f9a1dd1ed265e10f766",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_graph_table.py",
+      "sha256": "9911c16c90f6cad4e47daee7ad0e5e62c4e9f443472617678669f85f53edbb9f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_kernel_tree_receipt_isolation.py",
+      "sha256": "0915f5275f087af23b8de1f8c1d7306e922fee051ea3bdc29c56dec6c3e187b2",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_bare_pointer_heads.py",
+      "sha256": "3e27fff748668ce29cd91cd6ef56b5ec4d8cb53310c59ed8cffa0a2ece7a2ada",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_c_layout.py",
+      "sha256": "294cfa965d02740adc0ad5340e98d0e9de518592d95e4058bd8445c4351c6b39",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_call_node_order.py",
+      "sha256": "b128ace03a67d7a89c8192dc48f227e170eb7d895ed7e352655814a39f29d629",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_catalogue_v1_ingest.py",
+      "sha256": "85c4095c3ca8fe5fda180658ef3542fe1a5841201474bc3cff5e91fa7cd8cd96",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_const_computed.py",
+      "sha256": "508d05b71518d43775a5d650c60af99963a6a51a5a4cdedd51303f97b871a009",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_const_head_probe.py",
+      "sha256": "1d1ad6aff1c4c4fa5267274240a7a30a00c4014b3bd62d250e26607f79a9172f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_data_code_semantics.py",
+      "sha256": "f46cb107db065fe25707e1db24f68434b2538eec82497b4bed91512bc69e9bd9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_data_default_demand.py",
+      "sha256": "c23b781c99d37821f497ae7d6582b2197c9262291859c7facd993ec44c8f2f32",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_declarations.py",
+      "sha256": "cd3e9a9b8dcb5ea99faa7a9a8440864a2e41c6b4ce8eb0bbf6adc95ed9709413",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_graph_fold.py",
+      "sha256": "619025435ef3124d8c4f9ff2f21517367d0a5e6229c1992fd2adc62a36cc5138",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_graph_operations.py",
+      "sha256": "67f56c086136713ea65cc6f13da7044167da7183d47bdf20ad4ac75b9ac875f4",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_head_fields.py",
+      "sha256": "d9ad10cfb9a7bed543a5001c21ea640878379e2a4f8d140071bdcb998bca6203",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_nested_fixed_array_acceptance.py",
+      "sha256": "431f487f0b3e49eec8edec491b5154b9267c2ba06ad611597313062872ebb763",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_nested_fixed_array_fixture.py",
+      "sha256": "b32781bff78e50f306abd6aebdc55f35b33429f4a52d351ba403e9e17120b1e9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "PENDING_KERNEL3",
+      "reason": "unittest.skip: removed structure_names/slot-name native driver must use value-address-to-name"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_nested_fixed_array_trace.py",
+      "sha256": "4a1d421ba278fb08e05d1aefddb9d4f809cdc36c92034c17f0cfbd6272abb3f7",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_nested_head_places.py",
+      "sha256": "7905cecd658e808462076c7bb8eeaeff34c8eedb52f10fc0f09ac77b1e805d09",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_numeric_graph_names.py",
+      "sha256": "fd5fab1eae120c22a8a12d9cc515b5c99fdf76ca8719da6e245d1983eb6c60df",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_prelude_selection.py",
+      "sha256": "9a1ccef36e4dc3c74338920be199c8b64a5f422cff2f79750bbbcf2331a1f675",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_qualified_code_locals.py",
+      "sha256": "d8012cf980c9a445d1b811ebbc27938913b15bc784a10a51b3f8a6185456cf06",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_qualified_heads.py",
+      "sha256": "fc4c705e173a57be0fe9ce7ee0486a6d3a9265372f718d23a496c8bb46b68b66",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_record_no_creation.py",
+      "sha256": "92dcf354c50b86c8b2f959abe7d9f27c9922d4aa26df5dd71d2469d8b1cbfecb",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_record_reference_native.py",
+      "sha256": "06083aa9d6daa5f9d6b8ebc3685cab7beeb5bb52e80b43b288431532b6c23523",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_record_requirements.py",
+      "sha256": "a6196bc9a0deec24f21de11dadadc1abd6018f77eecccb90b32c37a72cf16706",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_roles.py",
+      "sha256": "097f70f9032a6cdf92771706daa0fa2d9cb2e0afcaa1909cfb9b4d8c314dc2c8",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_root_requirements.py",
+      "sha256": "05bb29b12be4007f19141977e6cf324efca0b0309ea9bf1eaa2ff72fbd1204ff",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_square_generic_heads.py",
+      "sha256": "e7efc90c75faabd7d40d5380d68c429e337c9c0e49e5c174ea0077384681e884",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_square_name_plan.py",
+      "sha256": "b7f71d419c0744588e5af11f101467a819d9ddcad0e1e6a4083c2631255a0f82",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "PENDING_KERNEL3",
+      "reason": "unittest.skip: removed structure_names/slot-name native driver must use value-address-to-name"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_typed_cast_fold.py",
+      "sha256": "72f34f24253b30407c1563affaed02b773f4af5d12e7d81706dc5493550258a9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_m1_vertical_parameters.py",
+      "sha256": "b27f43c5795484ba074eabf737a3b3de53a68cfe46e673fe7845dc304c194b0c",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_model.py",
+      "sha256": "727129734814d5f67e4f87839284d2b051eaca9a99dd6a3b31e9e4f50dce2f3f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_numeric.py",
+      "sha256": "012a0aeaf9a170c67a4a02583acf7dcdfa4eb8a6ced3f245245145f13e7ae0cc",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_one_analysis.py",
+      "sha256": "f8414238fb18165516043f4b5dc9359aeede0c3c75374bc23dc263a434448ae1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_one_reading.py",
+      "sha256": "b3f0cd3f53f15ccfaa00bfc0f1f2ab7413b233363fb15e66e7d50aa3031d3ca3",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_operator_refusal.py",
+      "sha256": "440739a4cf501a0d0404682b813e01d69ba3bdea9b26ed6e04b00acb0a5c2f03",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_platform.py",
+      "sha256": "4e9825c257354ae2923e8bcb90e2d2cf8fa9a6acb156f3fa3dc3d358107bb264",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_pointer_levels.py",
+      "sha256": "ecb01f5f57d2e8b37ef72fe7c65038e65f1ad14f3d34cb3ad817686cc0f4c154",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_projection.py",
+      "sha256": "76403f57d1798bba0b049e60e7b7b2f909f60dad287ccb048b1658066de702e9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_repair_20261214.py",
+      "sha256": "a9cb9b1c70fcbbb3482a8b6a5a831646886e04c3b75fa239cb37d7cc824d0f85",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_requirements.py",
+      "sha256": "eb34f67f4afec062576302de5154d9aedabcd09ff6637e051390a96f93752ce8",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_runtime.py",
+      "sha256": "20148a6de916b24f86fbbe2a5f997144ea13e7d4ee3a39f85be266901131438e",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_semantic.py",
+      "sha256": "a8458b5f9aed104060233873304e1d5add13ea5368deeecd4bd97de15ae44906",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_signature_targets.py",
+      "sha256": "2f039e258712e3f25120b39152eb9eb20d7eaae0941c5d76dd3bb893c19af323",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_syntax.py",
+      "sha256": "a4d39bef7e0b8b4b71333de76677b4ae771a1d4b96f31eb0c1a742941fc7e0ed",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/test_typed_slot_names.py",
+      "sha256": "1afa4703cf2532c6d344f2a09d0ab5c1833b80e7cca2f79720bb3209a292edde",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "PENDING_KERNEL3",
+      "reason": "unittest.skip: removed structure_names/slot-name native driver must use value-address-to-name"
+    },
+    {
+      "path": "lmx-dev/c99.py",
+      "sha256": "32ec3cf0e4f85d52fd2c1bcc053326d88d8ecfbbb84be369e76e3a9114a4a791",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/gate/bootstrap-check.json",
+      "sha256": "dce009489bae8d5e66fa882c726f3f5b5883a93dc60fcd1e42548a04a7e49c5c",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/check.mjs",
+      "sha256": "6b62386f85c110a6f5bf686f6da5ef42c378e6e29d78d8f4d2a13b2d876e5ac5",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/check_parity.py",
+      "sha256": "01f5d971acdafdb6ee4fd59378b0fed091749d93abcb6acf937c230e33b5cf76",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/cli.mjs",
+      "sha256": "b7b84c8126cf999ce1e30edcb68ef051c2de4d647ab0423e8500a13c0db0b43a",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/expression.mjs",
+      "sha256": "47f0cf2261d984c9e676b3e56ea33a849a91ea5a36d08978debb3a5527d474f2",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/highlight.mjs",
+      "sha256": "53d8572767d89e03d1a072a5d7dfebf48018fe9f8e2fe31b3a3cc80b08a9b753",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/index.mjs",
+      "sha256": "2992e9cffb5c563408af3360810f0eb3d649d09ceaf83379067cba37f2b678d5",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/lexer.mjs",
+      "sha256": "d09f59621e242e17b0f4f40088f97a8ba74df70ec2e76c3d286efd8d55fc743b",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/model.mjs",
+      "sha256": "0138ebd397affa2aa9a6ba804863b95a4ad195117411e3e2235270724c39e291",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/regions.mjs",
+      "sha256": "8bfa309d56be722030b5efc5c891f859dfa3a7579fb0f317d1ed25c788c24aab",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/source.mjs",
+      "sha256": "6084b8cdae29f4476bb99493bb046dc573ec2cbb60d21e603f709717b69dc55c",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/tests/highlight.test.mjs",
+      "sha256": "6145310545ff7fd104c6fbf617ff06bde94e1c2459622a60ae9ff80b1c654211",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/tests/parity_runner.mjs",
+      "sha256": "f3dfa97f8683c2cf216dddc920e3d4c6059c8508602536a066255116610cf4a7",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/tests/parser.test.mjs",
+      "sha256": "9c79fca3909dca5c51b81eb7287a170e43febee39e0f0524a214e450316cbbf8",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/tests/repair.test.mjs",
+      "sha256": "82d3a80ff92bf51e54e2ac4213c0b2c8b3019676d5e387fdc33a5ae9f273a1ee",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/js-parser/tests/viewer.test.mjs",
+      "sha256": "7161a1d89c0fa76e3739a517d4a8f48408f1a0f79724b5c50b4b3fa24dac4a96",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/bootstrap_source_migration.json",
+      "sha256": "3fdf1b75cb9baedf6bdc1be4cfba2f34d500295c9ca1af803a99a12679ed4745",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/check_restored_sources.py",
+      "sha256": "118d38586ce01269fff1d63d93a6a24e98da7476305fd95254d43f2f4c8147c2",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/check_restored_tools.py",
+      "sha256": "8d877455d6370517a0e5a2b76468cfb5837861bb287048b42b9d482b0a439af6",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/bootstrap-check.json",
+      "sha256": "6ccf5ba3a7c9586b7127642bd74cd0c243ede14e3062ccd272a59daa496e0314",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/bootstrap_astra.py",
+      "sha256": "9d2dabafc84031c3ba8425d4a5f1c37970d42ecaa9633888a5fd4018648182e5",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/module-ledger.json",
+      "sha256": "a55ea93026c72e6357b2b6b0f010ab6256c419ab4d5b3ff5b6657d6184d670bb",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/tests/MIGRATION-STATE.json",
+      "sha256": "5c051eaa7c53af24eaecae443aed8aedf5ffc0feba8f9d984ee65a0422ac1eac",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/verify_astra.py",
+      "sha256": "0cf2966d6c2e08ee78733cdbeb6c08c2f7a4cd0d5761c9c5f61e2d28a691e02f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel3_bootstrap_probe.json",
+      "sha256": "2011ae9a506667412983fc45a3e6d8ecf50a2fd542f533d057fe7edfff3689ba",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel_draft_alignment.json",
+      "sha256": "f3c8ebd27dbb622bf6db7f959d2dda51fdc4cbde24dadfa25ac2a37aa948096f",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/migrate_bootstrap_sources.py",
+      "sha256": "54b76da999e25e63c9790699cb11db63a462e249c817a5216ecdbd47e8cdb6dc",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/migrate_restored_sources.py",
+      "sha256": "a997c651402f95e6f9cf9257f746f6a02f1b4c576dfe46438187fecefae1d4eb",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/parser_output_samples.pending.json",
+      "sha256": "5bb39a8d0202010fe91e9ae5f4a85aa46ca5bb92308ae15513c58efc41222b7d",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/parser_stream_samples.pending.json",
+      "sha256": "0897683402fda82858aa6fc17b1de84d48ff3e784ead26d38272b93c1f7643bd",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/restoration_manifest.json",
+      "sha256": "403c364eda89e07b8fa74e80e370fe6396f403908f32c388c83f160db7a327b6",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/restored_notes_migration.json",
+      "sha256": "fe79a2eb3474a15bae7c0b3c234ccb96f8222f6dc519be408e1a67f1bf8b174a",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/restored_source_migration.json",
+      "sha256": "f6e031a344e34ee398c0e1c72580a43a813c341dc6d2f1554f0e563f884925ee",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/tool_source_syntax.json",
+      "sha256": "855b19859cd196c1687c1d35c0ba1a499271d133b08a2d61e0f3a12d52a1d4b8",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/bootstrap_regressions.json",
+      "sha256": "a47dcb58e0279f3975049a3857f574455e13a0b26dc5ea6ae9f908180fd6f8e5",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/current_migration.json",
+      "sha256": "570cb94c1c50f1c9de760dcf14e04111c81288540c36893cf195e69b6b1f90c7",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/kernel3_static.json",
+      "sha256": "99c6d7365f939db546a811fd5019484ce0d122ddba6e2555dbc3d220c7535be4",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/mcp_launch.json",
+      "sha256": "97e8360188fbb4c6c5e0d7d502d2ca3b65545f7944cd963787dfab65a58e1125",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/mcp_service.json",
+      "sha256": "440c630bd11c6cb1a8c0b59e06b65d291b53fba8abb3c30bc8d0169a48bbb1f4",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/os_bodies_syntax.json",
+      "sha256": "9e270b8ad1b929af4a1d40a406000416ec28c38bdf595fe0fa0ca57de38d29b0",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/recursion_os_syntax.json",
+      "sha256": "98fecd2964217668e4dd153d4fd172f4ba3c6490c47403dfef65b2c447974651",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/recursion_unit_syntax.json",
+      "sha256": "9b1bf44cc356f166101dbacf3295a74539ff7d4a84732978cec491819f442945",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/test_fixture_native.json",
+      "sha256": "a1e367098906ea2ad4e7980914508eb73e9a23d69cd64f4ecd5c2c1d388746a9",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/verification_20261214_followup/test_fixture_repairs.json",
+      "sha256": "6e8d9c0427755f36c680d28dd4ce50e9d17fc809d89ff0f04bbc19d06eba093e",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/fable/tools/frames_census.py",
+      "sha256": "dabe99c919f3c4c36ece47b1d2cf9b42d55bec67e175222a565013dfba6fd982",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/abi_extent.py",
+      "sha256": "58b6eb10995286aadec8bcc9abc4193481d3061cfe07ecbf3625f544c516df10",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/astra_callback_c.py",
+      "sha256": "6877f9db3a0f4cdfaa8f2c4feacfed6a1b1df2ba6be4048bac7f0c1335efd06b",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/astra_probe_abi.py",
+      "sha256": "86e0b608f8734825dc0a426239f47e75c4b7a609eaa3c715f076eeabfdbf4cd7",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/astra_probe_llp64.py",
+      "sha256": "dcdf3a69413e7c13371aa77f5fa10dd746255e27ce93b1031d721bda1c9143c7",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/astra_probe_target.py",
+      "sha256": "b25db1df129d62a381ff6b8788a0f7ee73c82b88eddb02e0243b8d435c81f254",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/callback_in_wrapper.py",
+      "sha256": "f61c03e4c366d0b3aae23de7d703562e17ae70adaecd20d08fa30979064ca9b1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/count_callback.py",
+      "sha256": "c8f7bce3971a3b7f23f97297ebbed44f34175b8b64008dfc02b32c6dd5a202db",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/counters.sh",
+      "sha256": "5f906848ce9f38af6c77ca36658bc609b9babe1afa38bef63a8a723c9275ddb7",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/emit_abi.py",
+      "sha256": "bc569d613cc317da2784504c735f27a0c52f2cb9308d3bb57f9db3d7a99a77d9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/fixture_translate.py",
+      "sha256": "ff0e638856f9515bbb4e1d3758439bf7367d9867842a732ae81bf155656bd190",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/typing_raw_pointer.py",
+      "sha256": "5714a6cd5f80966317864b5cf16a3e4498d79f500099c7f685edc0b2d35a4b5d",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/forms/forms_samples.py",
+      "sha256": "17d677d88a7ce2a8b9e70d2ac79323e0b4ec7798cc4b11883f8d5f114a7f48bb",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/nesting/apply_nesting.py",
+      "sha256": "205ffe6e2f51b9df0e797cc62cf117aa6e249a2fae8e125095aee0c3ac2b35fa",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/nesting/check_calls.py",
+      "sha256": "5541eff41400429dc26c563f898eeaf21e2c11e35b1760f3fc43840863a0fba3",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/nesting/count_calls.py",
+      "sha256": "9ae20b847bedf311052799ff906e91ed98238c77fdb635483556c209b8a683f5",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/nesting/nest_report.py",
+      "sha256": "20b266abf333036ea9525fce5b2b16b618df1edb14cf3ea420e2c55d5670f611",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/nesting/report_tables.py",
+      "sha256": "35c288d5bdeb9ca96f67b2b34e1fea0c701a38533b4ee55a532a8d62c345ea9c",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/nesting/resolution_diff.py",
+      "sha256": "b7eb36d11142e469ffc44e77fc2599db44eb2cbe34bb0b78b75557b0b672a6cf",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/closers-summary.json",
+      "sha256": "f9ec0573818119b1abe3178b619266770824715cd9d3f134f31013086cabaecf",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/old_p0_check.py",
+      "sha256": "8a72668dd04a0f02bed3e53b8a8f36a27d179aa8d6c01774e2dff1ae627b782b",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/old_p0_closers.py",
+      "sha256": "c3294bea902f25ec201fd5dec4e0fc5348d58934bba8e76b31c6c5fbc08aeac1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/proof-checks.json",
+      "sha256": "de25950f5c309df384ad5758e43913746f47dd3561d454cba2b134ef2acb4e04",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/results.json",
+      "sha256": "58e6b83c0f426e46c751a0630d75ca5cb7e5d85daadd650528f03182bab7ee2a",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/operators-inventory/index_sites.py",
+      "sha256": "892709dc74aa6e150fd8b22fc43220416d0ae2a1270cfc29dd35e63d47780586",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/author-set/steps_map.py",
+      "sha256": "2240f5dd6ab5d533a4f7e22996ded3b5575022d6a0aafa8ac5fcd2145a2f9072",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/groups_p0.py",
+      "sha256": "88207518fab524cb282592983fb7a50565b2bb4369c39beccba8be3d22028a19",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/CHECK-SOURCES-SCAN.json",
+      "sha256": "faa47c14eb4a35a75d1793126c492062e6f595570c8530c8adaec46f1c5f3237",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/check_sources_scan.py",
+      "sha256": "93dfc4de4e67b33581079970091a53f27ee9e7e13c00b440f4774d6f1d30d697",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/check_sources_table.py",
+      "sha256": "61752dd7c9562c8ba2a950486c271f08158ea78406bd0be824f07052ac379dc0",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/closure_inventory.py",
+      "sha256": "3537234d597b1d34e22efed4eb654366a8d35e10e81309953990645078c84847",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/freeze_inventory.py",
+      "sha256": "551878ab1c8abf0183a4a68e58e2be7dcf4f3a09dc1c7cc4b5dc86df9b03eecf",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/mechanisms/build_ledger.py",
+      "sha256": "831ab190d244f94e385038157bba0dfbad36a603cad8cc2c92744dfe82a07d09",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/binding/binding_samples.py",
+      "sha256": "3a31b1870315744e6eba9034b1f749f3dd1e97a24ff595f56e8ef6d1c608f1c2",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/c-door/apply_closers.py",
+      "sha256": "7fb4a2b4b7a24f1a4a743acf92d423619a5129858f89c8fdfb94ffaacff0faa3",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/c-door/c_bodies.py",
+      "sha256": "7e52cea443d5747cc4d6160b8c8a9da860d04a89cfde180a5e074f3b1a400cac",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/c-door/c_compare.py",
+      "sha256": "bc5bcd029d9c27c3d41e3491ec41ac8bc1fcc2e9f1f7810b88e06b6e0453b8a3",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/c-door/cnames.py",
+      "sha256": "2ce3273d251a58314359f41725eaab71dd5728c554eb6cd69eca5bba6ca1a42c",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/c-door/platform_restructure.py",
+      "sha256": "16d14e7c8f9e95d940b11908c75ba96007563c38170b84fe3dd3843408181df2",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/c-door/separators.py",
+      "sha256": "bee09fb656e945884ea613005a80ac441d205d0b257537a6cca2b66644c21882",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/c-door/wrappers.py",
+      "sha256": "4253243947243bad3b9405051d45a2eeb0f95c1877eedcc3e3d6983dd383fe25",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/expression/compare/compare_seed.py",
+      "sha256": "7297641555ca69ed048e19c4f0cb331c71ca1ba265c3c7e9ec792ca7c906030e",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/expression/compare/random_seed_cases.py",
+      "sha256": "6bd441bf87bc4b43d0100baf86cffbb0699a532e0bbcdf5c829e57077724ddc3",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/expression/expression_samples.py",
+      "sha256": "3c3dacbe62c72ae8596c63b2d565ffde5f1bb14cf6a43a45c75e332b5bfdf306",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/dev-only/lower_dump.py",
+      "sha256": "d27e44f71ca011645d3fb7419801bdae426c6597594a5a7f68929fbe01d209f4",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/dev-only/lower_forms.py",
+      "sha256": "ba39d2f98ab62329d6fb4eb8d3346ebafb393cb9edd5fc976bd031f767c6a316",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/tools/affected_wt.sh",
+      "sha256": "25ff049674ca3a93adf22a25b631041fc78ebefed1a7b670696f4b3f38954b94",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/tools/cases.py",
+      "sha256": "e678189df22746e528053d6dc7eee658d06a7cb7ffcf11091f82e1ee34424efb",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/tools/locked.py",
+      "sha256": "78a742f9f4a76f42fdc3fbe4a1cfb2055d09b99ec50f6c90fb1acf107d50a78a",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/tools/mutF.py",
+      "sha256": "2ec6f64e727ab8aee0b51f10d3049c268f6fe4c25e7585914730aa717eaeb1e9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/tools/mutG.py",
+      "sha256": "e8963cc9464e155b7441a76b5e1df600be873f117dceb358d059597c5b675c89",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/tools/mutH.py",
+      "sha256": "e3e6e306a0dc82253132141260b73375593d34924d446b58d6736b8a971fe451",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/tools/mutI.py",
+      "sha256": "79b435f60c3eb05d8d84c4f2d392e8e095cc1ef928cb98e3851e0f3b7abfe2ac",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/tools/verify_run.sh",
+      "sha256": "f54ca7ef253ea8a308fbe1d41634db45f7a24ea69a5a99fc0b7013a15e057d80",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/lowering/census_forms.py",
+      "sha256": "a163a32b0dafeed60d24ffd4ec208d3ad976b84009f3ab089c71f459e8af14a7",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/lowering/lower_run.py",
+      "sha256": "d549c14cfe6f2e8386e4d15bab1df1d40075c9036d2276ac0259991689770cfe",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/lowering/lower_samples.py",
+      "sha256": "7277dc9f0b5df4ae764cce0fc8f6ea35b31c36c29cbe52d11e392344eac23820",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/lowering/run_probes.py",
+      "sha256": "ff80d91b0b1321fe4d472d9e02eaf6d6fa148bf6f27cd500b1dd8ab0c8f7b01c",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/lowering/test_compiler_replay.py",
+      "sha256": "b3c82d548865340fb983c4ac8006094b2d79bf8bad41d51601817e5e65140476",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/lowering/verify_signature_mutation.py",
+      "sha256": "b984d74f0d29d61976bc7b2ae08f06fe9ba0d9ab6eb013b57993f093d26ca116",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/goldens_compare.py",
+      "sha256": "70d566b2a717b24f47e81bfed5327ee5c5580d2cda2f77f58a3d381b44c28bba",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/level_compare.py",
+      "sha256": "38ec47533dfbcdcab523d92eec3e1190c05b5f5d9388dfd28f826308462cd321",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/level_corpora.py",
+      "sha256": "fc3b3989484b86223479f4597c9d50fb67d50d48018d6f372f8caa41c7cc4ded",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/level_forms.py",
+      "sha256": "49503d34ab8342bf8c83592ec0e6987e5167764611e8a8d7396e6ef62d3bc817",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/level_lexers.py",
+      "sha256": "44f96a7f6796d8575a5e0d82bf6c57a5e36b226c1d31cb34d1a9fa9bd1f63fa7",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/level_tests.py",
+      "sha256": "bf1b6b61731a0e97edde1c30e180189fd0fe5d8fb3334744de7a2d743ecfa1e6",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/lexer_reference.py",
+      "sha256": "b435d8db1cd7d13e53cc54c071bf942daf278a7e8e558706cc14ea04061aef32",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/parser_output_reference.py",
+      "sha256": "8c3eb8c8d8a1a0b9eb01049c1fc589dc423b337e214f4f648128510eae1587d1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/parser_output_samples.py",
+      "sha256": "229a8ca8d605d7e5d2d6bdd1f7083ac829ac99a692a9f04a332d3e8878824f8d",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py",
+      "sha256": "32d0434cab8db3a865b1041b0e87c9e5f40293695e20f3df2317af4721e129c4",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py",
+      "sha256": "709d6bbedaae225fbb939986d6088f62834284ce0401c991af30282d66b99bec",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/pending_sample_report.py",
+      "sha256": "aff14fe7b54b319707902a06765dd46cde052e1c80752b10ad9bfbb972c98bcf",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/tests_inventory.py",
+      "sha256": "6a19e2c3616ca1b6db7f2e711eee997cdac629f1d19097e146978a5ef49b0f37",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/tests_port.py",
+      "sha256": "8558baf7735849be2a3ee437ff0b15ff1e8362c96f0eab9d299b37faf71d138c",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/two_old.py",
+      "sha256": "313ccc9701b2dd6fd7445f5620308e11723e8137a52a20a4331d14727726fe01",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/rename/check_equiv.py",
+      "sha256": "cb3f5c4326f9cd151f68d8deee018f9eeb62e48edd19743c19290e2886712bf1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/rename/collisions.py",
+      "sha256": "5ad7a2ecade2eea4d3f01961d5788455beb5b20488b66b228c337c3c1aca39ef",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/rename/rename_groups.py",
+      "sha256": "f4c77cecf722a29c5574bf54d0daff8e7aa4ac4e66079b8dc2b9e1713a9ed033",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/rename/rewrite_docs.py",
+      "sha256": "5f966ad0921759448cdd56113548b41fc7065657f27d9b1d4d13d71c18338e36",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/typing/static_samples.py",
+      "sha256": "ad027fe56d20ad85260687730d9e1995e4209d0c17eead7e7199cf0962edcdf5",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/typing/typing_samples.py",
+      "sha256": "ec432f9df372b497a798ced1ffad4e0b6dcf0ea3744faf761b2dd29d397fb429",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/review/2026-12-09-recheck/bootstrap-check.json",
+      "sha256": "cf091bc7159cc1d386e9d176d94dcd8469ad541059c7bb3fcaede755501aa35d",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/review/2026-12-09-recheck/evidence.json",
+      "sha256": "056ad163e0a44632b79d7a472456954469c1cfb5f0e08c8f4cf8f56879993d6c",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/review/fable-20261207/emit.py",
+      "sha256": "0b4cf369228583a60ee9ec44e3ae6ea34fa81022f276958a5a4e91b41b17ef17",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/review/fable-20261207/measure_c.py",
+      "sha256": "5e679bc4b04a6698ebee616f7f4ecbbf2b5c3d535265ce288d55f494d0ed25d0",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/test_c99.py",
+      "sha256": "f953aaaac3d1d5a1abd4cb2bef362c549b55bc16d6ae8487d48c72c59fc008c8",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/__init__.py",
+      "sha256": "0b35509e3dbda865d1bc4d8c9cfc6abeb070cae465499ebb78698877d9e4d677",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/__main__.py",
+      "sha256": "4dcb89df3945d9a9af19c5b5b5a066b4d9b944cc0965682aac0a0bc454045c6b",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/bootstrap_worker.py",
+      "sha256": "e8c8ef0fd0cfcae7564cb88b38570054ef99de5eb72050d5f4dc64242edd8fad",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/catalogue.json",
+      "sha256": "f666a0973c479e9fa99b3c488c7d5201844cba4b91725c93f1532ab1b931952c",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/catalogue_export.py",
+      "sha256": "47517447714f7f65ce06a20e84c87885985c1d0210d1d16b45e7fa95c5c7c536",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/closures.py",
+      "sha256": "0c86ff323e26cc727d08dec32640d087128f1ec204ef4347ec08b7c953398c98",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/configure.py",
+      "sha256": "4b87e00c8ffaeb3f6563e6d05d30b336d2f4791cb83614903829cacb606226f9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/diagnostics.py",
+      "sha256": "6c66006ec9832b417f43443cf2af4455985b8e214adde3029843d939e4ad377a",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/doc_examples.json",
+      "sha256": "27066371bc933730384d59b16359e44b31cb473222f36a290cdced9bc20aba27",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/doc_render_worker.py",
+      "sha256": "805e74c78990aea3ac295ef515fa970fb4e5d96c6dbcebf026c6345c222c9b73",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/docs_audit.py",
+      "sha256": "b17d918c40a69f20fdd0c50dad51a640263b59ab198e65c8d9a922bd660eb2fd",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/entry.py",
+      "sha256": "8ca034e7380b699218e9902043dc8dc5b4b3f46337826ca28e307861eae48a4b",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/graph_tools.py",
+      "sha256": "8e52c2c7cfad775c8cd32a38207c5dc3bab62b43190bd4fb08d2d4449b1af9e1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/graph_worker.py",
+      "sha256": "fbe675a4cd501ac8c442bc3e960edb87dd66d852072d51cfb3e45250b2b01427",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/incidents.py",
+      "sha256": "b53ae3de9a7e73b9f613e289921e0ef14f1c1a8c96a134822f4846d3df0f931c",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/install.ps1",
+      "sha256": "02f83b37dffce8729cc0e07a23f36119e2c5aa54548dff23b25304282db737bb",
+      "sourceCheck": "UNAVAILABLE",
+      "execution": "NOT_RUN",
+      "reason": "PowerShell syntax is not executed on this host"
+    },
+    {
+      "path": "tools/lmx_dev/lock_owner.py",
+      "sha256": "c558509b32fd477eedef2b59149f15da2f8a461c70ad848cc1d17dfc142508a1",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/mcp.json",
+      "sha256": "44250329161ed56ee13a4e5e14f75e0679ef5b626f393a5731b772b76467de93",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/new_sources.py",
+      "sha256": "ed1aadd9f027d48d1cd059582ae7e8e8c80557e4c805b66e413fc077bb0d0eaf",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/process.py",
+      "sha256": "79f7d60a4df1628e0e11460b92e06bf9fb436dd7d15b2e3d7a04724e46908183",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/runner.py",
+      "sha256": "2f01e2c3685f9f2fa0b688be4017c9a6758ecb59fbce087446f226d594700624",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/sandbox.py",
+      "sha256": "b2c9b01c30657a8ec7eb1879ecdebc8bc7dbc16c5c1bbcbbd37d41cf5311ffcd",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/server.py",
+      "sha256": "58340a6a1eecc37d41e22e8532f9c0996fa0451fba8fc252bf117400c8f3863e",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/server_state.py",
+      "sha256": "d8e69695944bb387945a5fadc17c6629682901ec87e197e884a0360cd57b37cd",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/source_catalogue.py",
+      "sha256": "8e4fa6c10bd8beff6533c05a527558939d36ded585a8a3cb6e3559e2f9586c29",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/spec.py",
+      "sha256": "6e2cf0f4a85d7f3ee38d9c21fe65458484a15101e14e77e83776bffe3424d363",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/start.sh",
+      "sha256": "eeb3a12f864b4be8aeb803f7dfb985e1e8af4d761a0be8ee244042c208307221",
+      "sourceCheck": "SOURCE_SYNTAX_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/stdio_client.py",
+      "sha256": "69b37a98bec17b2d983aa84f4cb0df6ec6b36a26f79b74ca9d727cb4952ddef2",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/stdlib_server.py",
+      "sha256": "6fae590b1f54751cc6ef30c402f1d5b9cdccb640ff3ee53f5d2fdb491d37a39b",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/__init__.py",
+      "sha256": "3d25687c0f4b51ce7fbe99a8c178e77c19ae36d69f76899006330a6f16aca942",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/fixture_process.py",
+      "sha256": "33c41071e9279bd3f332fc472ca72a4348243bf780979d63d04cf7d6e744fe67",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_batch_receipts.py",
+      "sha256": "967022821538abca2bb5624eeb2fc704573e1a347c0137312da03e1dc2aab9c7",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_bootstrap_worker_catalogue_write.py",
+      "sha256": "50e07202851e14a623e267e433455dc8d96a03d9945cf035f479201f8071049d",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_catalogue_export_streaming.py",
+      "sha256": "9ef99c88293162b8411404eeb38448a01489caf477bf557fdc0192cc985166d0",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_closures.py",
+      "sha256": "b022175ebb8dd94589398a61bfd82e5d317b643973e2e77b312f3fedc94440de",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_docs_audit.py",
+      "sha256": "1f6603281940fbac7412e6b2498c3a9acd1c3f383151a7721e4e406616c6855d",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_graph_tools.py",
+      "sha256": "dc9c547415330810a2c531fb43900e6cb8af18ecd1c1bc2bfc409c271f4b678f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_held_machine_lock.py",
+      "sha256": "23b718641cfed7d4e81ba48ee733b508d31555159c42a0394036e38fb26b4178",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_kernel_tree_check_file.py",
+      "sha256": "5809591e4c9f0a6d2cc32e4abbfef1fba23cde8314775a9ee55e4c9f959ddd4f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_kernel_tree_selection.py",
+      "sha256": "4a0ac0225bb16b9f84e2785727a841cc4e547777007783aca8efa4a4dccde76d",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_kernel_tree_sql_and_ledger_isolation.py",
+      "sha256": "486fd36dda6906c14ff13697cdfdf6b1c00c0c2bca9c9a0cd9f68132cfe44fe0",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_machine_lock.py",
+      "sha256": "fe49f8af5583e7fd9c4c298e0279da28e9fd32e608494daf2be22cba7ad43195",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_new_sources.py",
+      "sha256": "2f7c3a39d68cc43e328ca67bc1a20ca57fdfba6e92f0aa7e3531fc838c6212b7",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_process_memory.py",
+      "sha256": "05a7cc8f77a8e8f20c1dd0ad04bb516df5b0ebd3016083bc63cf75fb204a1571",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_run_pruning.py",
+      "sha256": "69a5c2baed32005e2aece89ae8caaa48f3db62e10878b820226f7564a7bd6e1d",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_server_state.py",
+      "sha256": "4405a0012bbac9c3842cb30cf88a0daf1e2b92b32ab1e34bfb7b1b9e0d765e8e",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_services.py",
+      "sha256": "fb495a43c79f74be4d645dbcea7182a6f397d0b0221b2cab73febbb6958e1026",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_source_profile_isolation.py",
+      "sha256": "9bc770d4be969003ff89253e3b2f8e6db913ff1c25e4af2745f5ccf282eac376",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_static.py",
+      "sha256": "aa970ca11557356b8b83a7af124b5255a08abb9aa29fd94c400c56dab8ee0023",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_subprocess_stdin.py",
+      "sha256": "f83d413de793228cfd3b915d45343e6a213e6507bfb27d085aa166ff83ba827f",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tests/test_worker.py",
+      "sha256": "d192ba015ff4c5d48e76bf519073dfe3e27a1222b8ad4acd1022e7eca4641fcf",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/tree_selection.py",
+      "sha256": "d84f187f1fd79b69634461065cc77bea331dddbe9fc0d38b83bc0f65762ad740",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/verify.py",
+      "sha256": "7b060c155844b7d0c7854a0694b4630178af72ec8b984795254853e005728943",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/worker.py",
+      "sha256": "3c10a94f4b869619a7979a69ac6475a870c23fa0edd90149eef5ab57a768e4c2",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/lmx_dev/worker_client.py",
+      "sha256": "70957c10172825938d62cebc0b6b1f403ceb292d1827000206ba311c4c498f78",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/__init__.py",
+      "sha256": "bbd7b40190945928efe1b5c9e1827e2638f9beb2806a1e7ed8abd96f28cdd615",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/backend.py",
+      "sha256": "bd7e01309c11f22d693bf122fc9221391e72f84d3fc324f535cc408ccc27dce8",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/catalogue.json",
+      "sha256": "dd730d4f02b1687621b0988144b1a62a4b0b54c2ba4c6e90db39c235f2374a00",
+      "sourceCheck": "JSON_PARSE_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/documentation_backend.py",
+      "sha256": "3b92dff2fafb01e87e03980e85e81e24b37e9fca6c4182212b22cf2b9d99bfac",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/documentation_migration.py",
+      "sha256": "265611a6b9e08987339458a26de126e0ec8348502cfe55bc349d4272e06fa5a9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/entry.py",
+      "sha256": "86c1a6a8f7f5c6d5c1c5e63c0c63c5690e68440a53be96d224a5ef25fc07223a",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/server.py",
+      "sha256": "ad97124fc3d7e82f4d6406856a42dde7ba11458b7ecc36cf9e72b9e9e5b4d73a",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/test_documentation.py",
+      "sha256": "06fe65b5a67e38fa2cb921fa0b242a2f7e98881893ccb12f1c9d936dd04e1277",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/test_documentation_migration.py",
+      "sha256": "dc6ec880f2c0d80dccdfe431fdc7f24199f9614f45841854b3b2be99e9307788",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/test_protocol.py",
+      "sha256": "3d0473a6ba05ef1698f07bb279617745ae8ad9cc11b6731be6a0254e16055e88",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "tools/astra_mcp/tool_registry.py",
+      "sha256": "d2f487435c9ed147040d8aa728b5a6d07186cd6c9d5bffe2272c425ea452afa9",
+      "sourceCheck": "PYTHON_AST_PASS",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "checks": [],
+  "dependencies": {
+    "python3": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "node": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "cc": "/usr/bin/cc",
+    "bash": "/usr/bin/bash",
+    "pwsh": null,
+    "tcc": null
+  },
+  "fullKernelAcceptance": "NOT_RUN",
+  "pendingSuites": [
+    "lmx-dev/bootstrap/tests/test_m1_nested_fixed_array_fixture.py",
+    "lmx-dev/bootstrap/tests/test_m1_square_name_plan.py",
+    "lmx-dev/bootstrap/tests/test_typed_slot_names.py"
+  ],
+  "remaining": [
+    "dense grouped primitive graph storage",
+    "current operator/path graph lowering",
+    "computed local TYPE descriptors and repeated occurrence binding",
+    "legacy graph snapshot expectations require regeneration and review"
+  ]
+}

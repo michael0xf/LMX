@@ -1,0 +1,3 @@
+probe:
+    run:
+        o :size_t sys.offsetof(c.timespec tv_sec)

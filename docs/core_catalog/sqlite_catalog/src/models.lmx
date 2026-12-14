@@ -8,66 +8,65 @@ SqlCatalogThrows:
     copy(@LmxServerPortThrows)
 
 SqlCatalogOptionalBytes:
-    int: present := 0
-    []char: value := ""
+    present :int 0
+    value :[]char ""
 
 SqlCatalogOptionalOrdinal:
-    int: present := 0
-    i64: value := 0
+    present :int 0
+    value :i64 0
 
 # These are the fields of LmxCatalogueFact.fields at this storage boundary.
 # Absence is present=0; empty name is present=1 plus zero bytes. Do not read an
 # absent source value or substitute a numeric zero for an uninitialized record.
 SqlCatalogFactFields:
-    []char: subjectKey predicate
-    @SqlCatalogOptionalBytes: objectKey
-    @SqlCatalogOptionalOrdinal: ordinal
-    @SqlCatalogOptionalBytes: name typeLmx valueLmx
-    []char: evidence
+    subjectKey :[]char, predicate :[]char
+    objectKey :@SqlCatalogOptionalBytes
+    ordinal :@SqlCatalogOptionalOrdinal
+    name :@SqlCatalogOptionalBytes, typeLmx :@SqlCatalogOptionalBytes, valueLmx :@SqlCatalogOptionalBytes
+    evidence :[]char
 
 # basis belongs to a sealed owner observation. root is the actual selected
 # Structure/L3Thread, not a disk reparse, compiler namespace, or activation copy.
 SqlCatalogBasis:
-    @: root
-    []char: ownerKey sourceDigest createdUTC coverageJSON
-    i64: revision
-    int: graphComplete factsComplete
+    root :@
+    ownerKey :[]char, sourceDigest :[]char, createdUTC :[]char, coverageJSON :[]char
+    revision :i64
+    graphComplete :int, factsComplete :int
 
 SqlCatalogReceipt:
-    []char:
-        snapshot := ""
-        table := ""
-        state := "snapshot-stored"
-    i64: facts := 0
-    size_t: graphBytes := 0
+    snapshot :[]char ""
+    table :[]char ""
+    state :[]char "snapshot-stored"
+    facts :i64 0
+    graphBytes :size_t 0
 
-SqlCatalogBasisAPI :: (@LmxCatalogueCursor: cursor; return: @SqlCatalogBasis; throws: copy(@SqlCatalogThrows))
-SqlCatalogVerifyAPI :: (@LmxCatalogueCursor: cursor; @SqlCatalogBasis: basis; return: int; throws: copy(@SqlCatalogThrows))
-SqlCatalogFactProjectAPI :: (@LmxCatalogueFact: source; return: @LmxCatalogueFact; throws: copy(@LmxServerPortThrows))
+SqlCatalogBasisAPI :: (cursor :@LmxCatalogueCursor; return: @SqlCatalogBasis; throws: copy(@SqlCatalogThrows))
+SqlCatalogVerifyAPI :: (cursor :@LmxCatalogueCursor; basis :@SqlCatalogBasis; return: int; throws: copy(@SqlCatalogThrows))
+SqlCatalogFactProjectAPI :: (source :@LmxCatalogueFact; return: @LmxCatalogueFact; throws: copy(@LmxServerPortThrows))
 
 # The first three slots reuse runtime_server's cursor signatures. nextFact
 # below is a REAL projection wrapper; same signature alone does not establish
 # compatibility with runtime_server's older fact.fields payload. basis/verify
 # adapt owner observation metadata, without another graph/parser/resolver.
 SqlCatalogFactsPort:
-    @LmxCatalogueOpenFactsAPI: openFacts := 0
-    @LmxCatalogueNextFactAPI: nextFact := 0
-    @LmxCatalogueCloseFactsAPI: closeFacts := 0
-    @SqlCatalogBasisAPI: basis := 0
-    @SqlCatalogVerifyAPI: verify := 0
+    openFacts :@LmxCatalogueOpenFactsAPI 0
+    nextFact :@LmxCatalogueNextFactAPI 0
+    closeFacts :@LmxCatalogueCloseFactsAPI 0
+    basis :@SqlCatalogBasisAPI 0
+    verify :@SqlCatalogVerifyAPI 0
 
 SqlCatalogOpenAPI :: ([]char: file table; return: @BridgeData\Resource; throws: copy(@SqlCatalogThrows))
-SqlCatalogBeginAPI :: (@BridgeData\Resource: session; []char: snapshot; @SqlCatalogBasis: basis; []char: graphLmx; throws: copy(@SqlCatalogThrows))
-SqlCatalogFactAPI :: (@BridgeData\Resource: session; @LmxCatalogueFact: fact; throws: copy(@SqlCatalogThrows))
-SqlCatalogCommitAPI :: (@BridgeData\Resource: session; throws: copy(@SqlCatalogThrows))
-SqlCatalogCleanupAPI :: (@BridgeData\Resource: session)
+SqlCatalogBeginAPI :: (session :@BridgeData\Resource; snapshot :[]char; basis :@SqlCatalogBasis; graphLmx :[]char; throws: copy(@SqlCatalogThrows))
+SqlCatalogFactAPI :: (session :@BridgeData\Resource; fact :@LmxCatalogueFact; throws: copy(@SqlCatalogThrows))
+SqlCatalogCommitAPI :: (session :@BridgeData\Resource; throws: copy(@SqlCatalogThrows))
+SqlCatalogCleanupAPI :: (session :@BridgeData\Resource)
 
 SqlCatalogSqlPort:
-    @SqlCatalogOpenAPI: open := 0
-    @SqlCatalogBeginAPI: begin := 0
-    @SqlCatalogFactAPI: append := 0
-    @SqlCatalogCommitAPI: commit := 0
-    @SqlCatalogCleanupAPI: rollback := 0, close := 0
+    open :@SqlCatalogOpenAPI 0
+    begin :@SqlCatalogBeginAPI 0
+    append :@SqlCatalogFactAPI 0
+    commit :@SqlCatalogCommitAPI 0
+    rollback :@SqlCatalogCleanupAPI 0, close :@SqlCatalogCleanupAPI 0
 
 # C-only frames use native/sqlite_catalog.h, not graph arena records. open
 # checks the exact operation descriptor, owners, spans and option markers.
@@ -76,20 +75,20 @@ SqlCatalogSqlPort:
 # release is idempotent/nonthrowing and disposes untransferred native ownership.
 # cleanup preserves the primary failure and records native cleanup diagnostics
 # on the managed Resource; it never silently discards a live connection.
-SqlCatalogLowerOpenAPI :: (int: operation; @: arguments; return: @; throws: copy(@SqlCatalogThrows))
-SqlCatalogLowerCleanupOpenAPI :: (int: operation; @BridgeData\Resource: session; return: @)
-SqlCatalogLowerFinishAPI :: (@: frame; int: status; return: @; throws: copy(@SqlCatalogThrows))
-SqlCatalogLowerCommitAPI :: (@: frame; int: status; throws: copy(@SqlCatalogThrows))
-SqlCatalogLowerReleaseAPI :: (@: frame)
-SqlCatalogLowerCleanupAPI :: (@: frame; int: status)
+SqlCatalogLowerOpenAPI :: (operation :int; arguments :@; return: @; throws: copy(@SqlCatalogThrows))
+SqlCatalogLowerCleanupOpenAPI :: (operation :int; session :@BridgeData\Resource; return: @)
+SqlCatalogLowerFinishAPI :: (frame :@; status :int; return: @; throws: copy(@SqlCatalogThrows))
+SqlCatalogLowerCommitAPI :: (frame :@; status :int; throws: copy(@SqlCatalogThrows))
+SqlCatalogLowerReleaseAPI :: (frame :@)
+SqlCatalogLowerCleanupAPI :: (frame :@; status :int)
 
 SqlCatalogLowerPort:
-    @SqlCatalogLowerOpenAPI: open
-    @SqlCatalogLowerCleanupOpenAPI: cleanupOpen
-    @SqlCatalogLowerFinishAPI: finish
-    @SqlCatalogLowerCommitAPI: finishCommit
-    @SqlCatalogLowerReleaseAPI: release
-    @SqlCatalogLowerCleanupAPI: cleanup
+    open :@SqlCatalogLowerOpenAPI
+    cleanupOpen :@SqlCatalogLowerCleanupOpenAPI
+    finish :@SqlCatalogLowerFinishAPI
+    finishCommit :@SqlCatalogLowerCommitAPI
+    release :@SqlCatalogLowerReleaseAPI
+    cleanup :@SqlCatalogLowerCleanupAPI
 
 # cleanupOpen uses storage reserved when the session was admitted. It neither
 # allocates nor repeats a fallible user admission while unwinding. Cleanup
@@ -103,62 +102,61 @@ SqlCatalogLowerPort:
 # Operation descriptors are consumed by the explicit lowering implementation.
 # They are not symbol names to dispatch or canonical runtime TypeRef numbers.
 SqlCatalogOperations:
-    int:
-        open := 0
-        begin := 1
-        fact := 2
-        commit := 3
-        rollback := 4
-        close := 5
+    open :int 0
+    begin :int 1
+    fact :int 2
+    commit :int 3
+    rollback :int 4
+    close :int 5
 
 SqlCatalogFactsBind:
-    @LmxCataloguePort: catalogue
-    @SqlCatalogBasisAPI: basis
-    @SqlCatalogVerifyAPI: verify
-    @SqlCatalogFactProjectAPI: project
+    catalogue :@LmxCataloguePort
+    basis :@SqlCatalogBasisAPI
+    verify :@SqlCatalogVerifyAPI
+    project :@SqlCatalogFactProjectAPI
     return: @SqlCatalogFactsPort
     bind:
         @:
             result := (merge(@SqlCatalogFactsPort, ()))
             projection := (merge(@SqlCatalogProjectFacts, ()))
-            owner := parent(@projection\Next)
-        owner\@LmxCatalogueNextFactAPI\source := catalogue\@LmxCatalogueNextFactAPI\nextFact
-        owner\@SqlCatalogFactProjectAPI\project := project
-        result\@LmxCatalogueOpenFactsAPI\openFacts := catalogue\@LmxCatalogueOpenFactsAPI\openFacts
-        result\@LmxCatalogueNextFactAPI\nextFact := @projection\Next\run
-        result\@LmxCatalogueCloseFactsAPI\closeFacts := catalogue\@LmxCatalogueCloseFactsAPI\closeFacts
-        result\@SqlCatalogBasisAPI\basis := basis
-        result\@SqlCatalogVerifyAPI\verify := verify
+            owner := parent(@(projection\Next))
+        owner\source := catalogue\nextFact
+        owner\project := project
+        result\openFacts := catalogue\openFacts
+        result\nextFact := @(projection\Next\run)
+        result\closeFacts := catalogue\closeFacts
+        result\basis := basis
+        result\verify := verify
         return: result
 
 SqlCatalogProjectFacts:
     # Owned state in the copied service, initialized before a bind writes it.
     # These null slots are not usable providers; bind supplies both providers.
-    @LmxCatalogueNextFactAPI: source := 0
-    @SqlCatalogFactProjectAPI: project := 0
+    source :@LmxCatalogueNextFactAPI 0
+    project :@SqlCatalogFactProjectAPI 0
     Next:
-        @LmxCatalogueCursor: cursor
+        cursor :@LmxCatalogueCursor
         return: @LmxCatalogueNext
         run:
             throws: copy(@LmxServerPortThrows)
-            @SqlCatalogFactProjectAPI: selectedProject := project
-            @LmxCatalogueNext: next := source(cursor := cursor)
-            if: next\int\hasValue = 0
+            selectedProject :@SqlCatalogFactProjectAPI project
+            next :@LmxCatalogueNext source(cursor := cursor)
+            if: next\hasValue = 0
                 return: next
-            if: next\int\hasValue != 1
+            if: next\hasValue != 1
                 throw: LmxServerPortFailure("invalid source fact marker")
-            @LmxCatalogueFact: value := selectedProject(source := next\@LmxCatalogueFact\value)
+            value :@LmxCatalogueFact selectedProject(source := next\value)
             # This branch has a value; the exhausted branch above stays absent.
-            @: result := (int: hasValue := 1; @LmxCatalogueFact: value := 0)
-            result\@LmxCatalogueFact\value := value
+            result :@ (hasValue :int 1; value :@LmxCatalogueFact 0)
+            result\value := value
             return: result
 
 # Only a provider already supplying SqlCatalogFactFields-v1 may use identity.
 # This never claims that the older SQL row shape is structurally equivalent.
 SqlCatalogIdentityProject:
-    @LmxCatalogueFact: source
+    source :@LmxCatalogueFact
     return: @LmxCatalogueFact
     project:
         throws: copy(@LmxServerPortThrows)
-        @SqlCatalogFactFields: fields := source\@\fields
+        fields :@SqlCatalogFactFields source\fields
         return: source

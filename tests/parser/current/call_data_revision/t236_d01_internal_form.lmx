@@ -1,9 +1,9 @@
-@int: p @ cell
-@@int: pp @ p
+p :@int (@cell)
+pp :@@int (@p)
 
 Owner:
     const:
-        @char: text
+        text :@char
     return: @int
     run:
         return: p

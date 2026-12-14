@@ -1,0 +1,14 @@
+Operands:
+    T :lmx
+    @: left right
+    required: left right
+    return: int
+    add:
+        return: left@ + right@
+    Example:
+        n :int
+        return: int
+        calculate:
+            return: add(add(n 3) n)
+        demo:
+            return: calculate(2) + calculate(5)

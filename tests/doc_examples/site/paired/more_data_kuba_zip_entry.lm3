@@ -4,8 +4,8 @@ include: "../bindings/standard.lm2"
 KubaZipEntry:
     return: int
     run:
-        @archive\kuba_zip\struct_zip_t: zipArchive := archive\zip_open("notes.zip", 6, 'w')
-        [6]char: text
+        zipArchive :@archive\kuba_zip\struct_zip_t archive\zip_open("notes.zip", 6, 'w')
+        text :[6]char
         Standard\memset(@text[0], 0, 6)
         Standard\assert(zipArchive != 0)
         Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)

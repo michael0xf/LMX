@@ -1,2 +1,2 @@
-const: @char: address := ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
-int: hasAddress := address != 0
+const: address :@char ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+hasAddress :int (address != 0)

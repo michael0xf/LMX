@@ -1,0 +1,87 @@
+include: "<stddef.h>"
+
+# Check of the phase P2 writer (L1Text, kernel/l1_text.lm2) on exact expected texts: the words and the reserved names, the
+# identifier writer, the C99 string writer and the C spelling of system TYPEs (ctype); the receivers sys\c are checked by
+# L1ReceiversCheck. Each failed check returns its own code.
+L1TextCheck:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        result :int L1TextCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_text: PASS")
+        return: result
+    arena_root:
+        arena :@KernelArena
+        return: int
+        checks:
+            if: L1Text\words\reserved\name("int" 3U) != 1 || L1Text\words\reserved\name("return" 6U) != 1
+                return: 10
+            if: L1Text\words\reserved\name("fn" 2U) != 0 || L1Text\words\reserved\name("abc" 3U) != 0
+                return: 11
+            if: L1Text\words\reserved\name("C" 1U) != 0 || L1Text\words\reserved\name("L2" 2U) != 0
+                return: 13
+            if: L1Text\words\reserved\name("Lx" 2U) != 0
+                return: 15
+            ident :@char L1Text\sink\ident_job(data := "abc", count := 3U)
+            if: ident = 0 || Memory\left_right_count\compare(ident "abc" 3U) != 0 || Memory\text\measure(ident) != 3U
+                return: 16
+            quoted :@char L1Text\sink\ident_job(data := "`a b`", count := 5U)
+            if: quoted = 0 || Memory\left_right_count\compare(quoted "a b" 3U) != 0 || Memory\text\measure(quoted) != 3U
+                return: 17
+            if: L1Text\sink\ident_job(data := "int", count := 3U) != 0
+                return: 18
+            escaped :@char L1Text\sink\c99_job(data := "a\"b\\c\n\t?", count := 8U)
+            if: escaped = 0 || Memory\left_right_count\compare(escaped "a\\\"b\\\\c\\n\\011\\?" 15U) != 0 || Memory\text\measure(escaped) != 15U
+                return: 19
+            # the paths: a bare name, the extensions of a unit and of a header, the comparison of texts, the normalisation
+            if: L1Text\paths\is_bare\test("abc.lm1" 7U) != 1 || L1Text\paths\is_bare\test("/abc" 4U) != 0 || L1Text\paths\is_bare\test("C:x" 3U) != 0 || L1Text\paths\is_bare\test("a/b" 3U) != 0
+                return: 50
+            if: L1Text\paths\is_lm1\test("dir/x.lm1" 9U) != 1 || L1Text\paths\is_lm1\test("x.LM1" 5U) != 1 || L1Text\paths\is_lm1\test("x.lm2" 5U) != 0 || L1Text\paths\is_lm1\test("lm1" 3U) != 0
+                return: 51
+            if: L1Text\paths\is_h_lm1\test("own.h.lm1" 9U) != 1 || L1Text\paths\is_h_lm1\test("own.lm1" 7U) != 0 || L1Text\paths\is_h_lm1\test("own.H.LM1" 9U) != 1
+                return: 52
+            if: L1Text\paths\ieq_prefix\test("A\\B" "a/b" 3U) != 1 || L1Text\paths\ieq_prefix\test("abc" "abd" 3U) != 0
+                return: 53
+            buffer :@char (cast: (@char) Memory\count_size\allocate(64U 1U))
+            if: buffer = 0
+                return: 54
+            reason :@char L1Text\paths\norm\walk(buffer 64U "a/./b/../c" 10U)
+            if: reason != 0 || Memory\left_right_count\compare(buffer "a/c" 3U) != 0 || Memory\text\measure(buffer) != 3U
+                return: 55
+            reason := L1Text\paths\norm\walk(buffer 64U "a\\b" 3U)
+            if: reason != 0 || Memory\left_right_count\compare(buffer "a/b" 3U) != 0 || Memory\text\measure(buffer) != 3U
+                return: 56
+            reason := L1Text\paths\norm\walk(buffer 64U "../x" 4U)
+            if: reason = 0 || Memory\left_right_count\compare(reason "source outside the unit root" 28U) != 0
+                return: 57
+            Memory\address\free(buffer)
+            # the C spelling of a system TYPE, the one spelling path: uint and byte by their C names, lmx by its C name Lmx (the approved
+            # H4, 65ed1feaa: lmx is a system TYPE whose C spelling is the layout record's struct name)
+            uint_c :@char L1Text\ctype\of("uint" 4U)
+            if: uint_c = 0 || Memory\text\measure(uint_c) != 12U || Memory\left_right_count\compare(uint_c "unsigned int" 12U) != 0
+                return: 60
+            byte_c :@char L1Text\ctype\of("byte" 4U)
+            if: byte_c = 0 || Memory\text\measure(byte_c) != 13U || Memory\left_right_count\compare(byte_c "unsigned char" 13U) != 0
+                return: 61
+            lmx_c :@char L1Text\ctype\of("lmx" 3U)
+            if: lmx_c = 0 || Memory\text\measure(lmx_c) != 3U || Memory\left_right_count\compare(lmx_c "Lmx" 3U) != 0
+                return: 62
+            if: L1Text\ctype\of("abc" 3U) != 0
+                return: 63
+            return: 0
+    ---

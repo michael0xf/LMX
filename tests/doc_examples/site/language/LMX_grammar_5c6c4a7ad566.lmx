@@ -1,0 +1,7 @@
+Root:
+    Child:
+        Leaf:
+            value :int 1
+
+Next:
+    value :int 2

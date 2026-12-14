@@ -1,0 +1,119 @@
+{
+  "format": "lmx-mcp-service-continuation-1",
+  "date": "2026-12-14",
+  "baseCommit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+  "fixes": [
+    "Native incident journal and MCP incident metadata restored in shared stdlib transport; verdict and permission behavior preserved",
+    "Protocol tests use stdlib Client with explicit config and raw tool results, requiring no FastMCP",
+    "Current syntax and producer-routing assumptions replace old test fixtures; legacy lock/permit tests explicitly select their producer",
+    "Exact GraphEmitter nested single-declaration limitation is not a language rejection; both source and catalogue routes preserve notRun and syntax-only evidence",
+    "POSIX launcher is executable and works from outside the checkout"
+  ],
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "tools.lmx_dev.tests.test_closures",
+        "tools.lmx_dev.tests.test_server_state",
+        "tools.lmx_dev.tests.test_services.SpecTests",
+        "tools.lmx_dev.tests.test_services.ProtocolTests",
+        "tools.lmx_dev.tests.test_new_sources",
+        "tools.astra_mcp.test_protocol",
+        "tools.astra_mcp.test_documentation_migration"
+      ],
+      "tests": 63,
+      "passed": 62,
+      "skipped": 1,
+      "skipReason": "Windows junction on Linux",
+      "exitCode": 0,
+      "log": "mcp-restored-service-tests.log",
+      "logSha256": "74bddee266400ed51c6a9670a55259931be930abc8780477a1d6cc8cb7a956ae"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "tools.lmx_dev.tests.test_new_sources.NewSourceTests.test_nested_single_declaration_reports_emitter_limit_in_all_source_routes",
+        "tools.lmx_dev.tests.test_new_sources.NewSourceTests.test_actual_bootstrap_diagnostics_and_unsupported_form_not_silently_passed"
+      ],
+      "tests": 2,
+      "passed": 2,
+      "exitCode": 0,
+      "scope": "Four real worker routes plus negative source controls; one existing test repeated",
+      "log": "mcp-producer-limits.log",
+      "logSha256": "dd34040b3a1e09cf70714014428354dff5f9a1982e267d32030491231154b6aa"
+    }
+  ],
+  "launcher": {
+    "command": "tools/lmx_dev/start.sh",
+    "cwd": "temporary directory outside checkout",
+    "implementation": "lmx-dev-stdlib",
+    "tools": 9,
+    "exitCode": 0,
+    "scriptSha256": "eeb3a12f864b4be8aeb803f7dfb985e1e8af4d761a0be8ee244042c208307221"
+  },
+  "interimRuleVerification": {
+    "rules": 104,
+    "transport": "real MCP stdio",
+    "file": "mcp-rules-recheck.json",
+    "mustRefreshAfterFinalDocsEdits": true
+  },
+  "diffCheck": "PASS",
+  "changedFiles": {
+    "tools/astra_mcp/backend.py": {
+      "sha256": "bd7e01309c11f22d693bf122fc9221391e72f84d3fc324f535cc408ccc27dce8",
+      "mode": "0o644"
+    },
+    "tools/astra_mcp/server.py": {
+      "sha256": "ad97124fc3d7e82f4d6406856a42dde7ba11458b7ecc36cf9e72b9e9e5b4d73a",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/README.md": {
+      "sha256": "7e201d3b12e2bd60fee5adf5daa0251b98bac9c7517e9561685d80b641e2faa7",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/bootstrap_worker.py": {
+      "sha256": "e8c8ef0fd0cfcae7564cb88b38570054ef99de5eb72050d5f4dc64242edd8fad",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/graph_worker.py": {
+      "sha256": "fbe675a4cd501ac8c442bc3e960edb87dd66d852072d51cfb3e45250b2b01427",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/start.sh": {
+      "sha256": "eeb3a12f864b4be8aeb803f7dfb985e1e8af4d761a0be8ee244042c208307221",
+      "mode": "0o755"
+    },
+    "tools/lmx_dev/stdio_client.py": {
+      "sha256": "69b37a98bec17b2d983aa84f4cb0df6ec6b36a26f79b74ca9d727cb4952ddef2",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/tests/test_closures.py": {
+      "sha256": "b022175ebb8dd94589398a61bfd82e5d317b643973e2e77b312f3fedc94440de",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/tests/test_new_sources.py": {
+      "sha256": "2f7c3a39d68cc43e328ca67bc1a20ca57fdfba6e92f0aa7e3531fc838c6212b7",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/tests/test_server_state.py": {
+      "sha256": "4405a0012bbac9c3842cb30cf88a0daf1e2b92b32ab1e34bfb7b1b9e0d765e8e",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/tests/test_services.py": {
+      "sha256": "fb495a43c79f74be4d645dbcea7182a6f397d0b0221b2cab73febbb6958e1026",
+      "mode": "0o644"
+    },
+    "tools/lmx_dev/tests/test_static.py": {
+      "sha256": "aa970ca11557356b8b83a7af124b5255a08abb9aa29fd94c400c56dab8ee0023",
+      "mode": "0o644"
+    }
+  },
+  "kernelSelfbuild": "NOT_RUN",
+  "targetLMXExecution": false
+}

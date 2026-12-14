@@ -1,5 +1,5 @@
 TriangleCount:
-    @geo\tessellation\libtess2\TESStesselator: mesh
+    mesh :@geo\tessellation\libtess2\TESStesselator
     return: int
     run:
         return: geo\tessellation\libtess2\tessGetElementCount(mesh)

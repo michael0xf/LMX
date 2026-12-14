@@ -80,7 +80,7 @@ C99Help_graphics_libspng:
             observeDecodedBytes :@C99Help_graphics_libspng\Contracts\ObserveDecodedBytes
             return: int
             check:
-                throws: copy(@observeDecodedBytes\throws)
+                throws: copy(@(observeDecodedBytes\throws))
                 savedDecodedBytes :@C99Help_graphics_libspng\Contracts\ObserveDecodedBytes observeDecodedBytes
                 input00_00 :@image\libspng\spng_ctx ctx
                 input00_01 :int fmt

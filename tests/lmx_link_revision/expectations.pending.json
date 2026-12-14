@@ -1,6 +1,6 @@
 {
-  "revision": "2026-12-11-lmx-link",
-  "status": "semantic expectations; no LMX parser/runtime included or executed",
+  "revision": "2026-12-14",
+  "status": "Current semantic expectations; native serialization and execution NOT_RUN",
   "cases": [
     {
       "id": "001_static_group",
@@ -11,7 +11,10 @@
         "observation": "Parts keeps its own expression boundary. The only argument is 10 * (2 + 3).",
         "actual_count": 1
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "5c4ee32d59e2839ab2f20d6bec775f91e0671aa9cff2fa9ed1a17937c81e549a",
+      "bytes": 153,
+      "source_profile": "repair-2026-12-14"
     },
     {
       "id": "002_computed_group_once",
@@ -22,7 +25,10 @@
         "observation": "The producer runs once. The only argument is 50, and the final digit records the call count.",
         "actual_count": 1
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "a117e591dfcbb70a11d1f83b2de44db298b0410cf46f8e090ee31edc0c0d5a2c",
+      "bytes": 310,
+      "source_profile": "repair-2026-12-14"
     },
     {
       "id": "003_computed_operator",
@@ -30,9 +36,20 @@
       "expected": {
         "entry": "Probe\\run()",
         "result": 51,
-        "observation": "A computed operator lmx is classified by its template; no blanket pre-execution classification requirement."
+        "observation": "The producer runs once; its returned method address is matched to the explicit binary record in sys.operators. Native execution receives already prepared operation addresses."
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "390624bd86933c33117551674042f4f3e10f3d28f5e2b588161c03e3c19a08f5",
+      "bytes": 708,
+      "source_profile": "repair-2026-12-14",
+      "pretranslation_setup": {
+        "call": "OperatorSetup\\install()",
+        "effect": "Append @OperatorRegistration to sys.operators before grouping/translating Probe.",
+        "operation": "Ops\\add",
+        "left": 1,
+        "right": 1,
+        "execution": "NOT_RUN"
+      }
     },
     {
       "id": "004_explicit_whole_pointer",
@@ -42,7 +59,10 @@
         "result": 2,
         "observation": "Explicit @Parts stays one actual; pointer to array supports array operations."
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "b55f4f4569a87abd3eb25221ef1e60febf2cb12b86c7bfdd9553b86b4e520055",
+      "bytes": 153,
+      "source_profile": "repair-2026-12-14"
     },
     {
       "id": "005_duplicate_variable_rejected",
@@ -52,17 +72,20 @@
         "result": "success",
         "fields": [
           {
-            "path": "Owner\\[0]x",
+            "path": "Owner\\(0)x",
             "value": 1
           },
           {
-            "path": "Owner\\[1]x",
+            "path": "Owner\\(1)x",
             "value": 2
           }
         ],
-        "observation": "The source makes no call using Owner as DATA. Both written fields remain in the graph."
+        "observation": "Both repeated declarations are allowed; explicit round occurrence numbers select the two direct x fields. The historical ID ending rejected is retained only for provenance."
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "468fa10ac896d4a2411805f4806f2557bb32dbe784d7d1e41ad594fa85a5fa76",
+      "bytes": 33,
+      "source_profile": "repair-2026-12-14"
     },
     {
       "id": "006_same_named_structures",
@@ -72,7 +95,10 @@
         "result": 2,
         "observation": "Same-named structures remain; explicit index selects the second."
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "fb576af776b81ac303dced880a196f125c041dd2028f11634c8fab87cb696ef7",
+      "bytes": 150,
+      "source_profile": "repair-2026-12-14"
     },
     {
       "id": "007_repeated_execution",
@@ -82,7 +108,10 @@
         "result": 6,
         "observation": "One source declaration can execute repeatedly; this is not duplicate declaration."
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "9b897993a20eee99ed08f5d0efc85f27f425f578e508f46d3856e99246958477",
+      "bytes": 194,
+      "source_profile": "repair-2026-12-14"
     },
     {
       "id": "008_signature_variables",
@@ -99,7 +128,10 @@
         "initializer_calls": 0,
         "observation": "Frame variable requirements survive structural declaration representation; ordinary Extra structure contributes no input."
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "80e501271509b7cc20014ed4b54f4baffad787fbb634f941af7aa9084cdb5a24",
+      "bytes": 193,
+      "source_profile": "repair-2026-12-14"
     },
     {
       "id": "009_group_right",
@@ -110,7 +142,18 @@
         "right_actual_count": 1,
         "observation": "The right group is one actual; the consuming body indexes its contents."
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "c6ffc6384e71122881bd8a1dc99dd9badeccd4aea84ca24627926fabbcf214f8",
+      "bytes": 600,
+      "source_profile": "repair-2026-12-14",
+      "pretranslation_setup": {
+        "call": "OperatorSetup\\install()",
+        "effect": "Append @OperatorRegistration to sys.operators before grouping/translating Probe.",
+        "operation": "Ops\\weighted",
+        "left": 1,
+        "right": 1,
+        "execution": "NOT_RUN"
+      }
     },
     {
       "id": "010_unselected_computed_lmx",
@@ -120,7 +163,10 @@
         "result": 0,
         "observation": "Grouping does not execute an unselected producer to discover its future lmx role."
       },
-      "runtime_status": "NOT_RUN"
+      "runtime_status": "NOT_RUN",
+      "source_sha256": "25409cae92be8af0d124e602064f147ab83f56571ac5243fe659f82dfcf82c18",
+      "bytes": 218,
+      "source_profile": "repair-2026-12-14"
     }
   ]
 }

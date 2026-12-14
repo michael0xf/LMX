@@ -1,0 +1,15 @@
+Options:
+    value :int, count :int, price :int
+    return: @
+    withCount:
+        \count := value
+        return: @\
+    withPrice:
+        \price := value
+        return: @\
+
+Demo:
+    return: int
+    run:
+        options :@ Options\withCount(3)\withPrice(7)
+        return: options\count * options\price

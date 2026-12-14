@@ -1,5 +1,5 @@
 Owner:
-    @int: p
-    @@int: pp
+    p :@int
+    pp :@@int
     run:
         return

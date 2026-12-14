@@ -1,0 +1,26 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/document.lm2"
+  include: "../bindings/extensions/mpack.lm2"
+
+  MpackBinary:
+      return: int
+      run:
+          payloadBytes :[]char "A\0B!\0"
+          const: payload :@char @payloadBytes[0]
+          writer :document\binary\mpack\mpack_writer_t
+          tree :document\binary\mpack\mpack_tree_t
+          data :@char 0
+          bytes :size_t 0
+          document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+          document\binary\mpack_write_bin(@writer, payload, 4)
+          Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+          document\binary\mpack_tree_init_data(@tree, data, bytes)
+          document\binary\mpack_tree_parse(@tree)
+          Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+          value :document\binary\mpack\mpack_node_t document\binary\mpack_tree_root(@tree)
+          Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
+          Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
+          Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+          Standard\free(data)
+          Standard\puts("binary bytes: 4, zero preserved")
+          return: 0

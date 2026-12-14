@@ -1,0 +1,2 @@
+lowerBound(items, (record(key)), Compare\less)
+items lowerBound (record(key)) Compare\less

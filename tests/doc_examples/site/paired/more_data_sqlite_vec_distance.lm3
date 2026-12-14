@@ -5,8 +5,8 @@ include: "../bindings/extensions/sqlite3.lm2"
 SqliteVecDistance:
     return: int
     run:
-        @db\sql\sqlite3\sqlite3: database := 0
-        @db\sql\sqlite3\sqlite3_stmt: query := 0
+        database :@db\sql\sqlite3\sqlite3 0
+        query :@db\sql\sqlite3\sqlite3_stmt 0
         Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())

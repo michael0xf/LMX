@@ -1,2 +1,2 @@
-@document\xml\libxml2\xmlSaveCtxt: address := document\xml\libxml2\xmlSaveToFilename(filename encoding options)
-int: hasAddress := address != 0
+address :@document\xml\libxml2\xmlSaveCtxt document\xml\libxml2\xmlSaveToFilename(filename encoding options)
+hasAddress :int (address != 0)

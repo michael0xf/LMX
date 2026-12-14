@@ -1,5 +1,5 @@
 ReadXXH364bitsReset:
-    @hash\xxhash_modern\XXH_NOESCAPE_XXH3_state_t: statePtr
+    statePtr :@hash\xxhash_modern\XXH_NOESCAPE_XXH3_state_t
     return: hash\xxhash_modern\XXH_errorcode
     run:
         return: hash\xxhash_modern\XXH3_64bits_reset(statePtr)

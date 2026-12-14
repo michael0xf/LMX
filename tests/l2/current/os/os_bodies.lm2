@@ -5,7 +5,7 @@
 OsCase:
     return: int
     Common:
-        int: v
+        v :int
         return: int
         run:
             return: Twice\run(v) + Add\run(1, 0)
@@ -15,17 +15,17 @@ OsCase:
         win:
             include: "<windows.h>"
             Add:
-                int: a
-                int: b
+                a :int
+                b :int
                 return: int
                 run:
-                    int: sum a
+                    sum :int a
                     sum := sum + b
                     return: sum
                 end: run
             end: Add
             Twice:
-                int: x
+                x :int
                 return: int
                 run:
                     return: Add\run(x x)
@@ -34,7 +34,7 @@ OsCase:
             Marker:
                 return: int
                 run:
-                    unsigned: pid c.GetCurrentProcessId()
+                    pid :unsigned c.GetCurrentProcessId()
                     if: pid = 0U
                         return: 0
                     return: 1
@@ -46,24 +46,24 @@ OsCase:
             Marker:
                 return: int
                 run:
-                    int: pid c.getpid()
+                    pid :int c.getpid()
                     if: pid <= 0
                         return: 0
                     return: 2
                 end: run
             end: Marker
             Twice:
-                int: x
+                x :int
                 return: int
                 run:
-                    int: doubled Add\run(x 0)
+                    doubled :int Add\run(x 0)
                     doubled := doubled + x
                     return: doubled
                 end: run
             end: Twice
             Add:
-                int: a
-                int: b
+                a :int
+                b :int
                 return: int
                 run:
                     return: a + b
@@ -72,7 +72,7 @@ OsCase:
         end: default
     end: os
     run:
-        int: marker Marker\run()
+        marker :int Marker\run()
         if: marker = 0
             return: 80
         if: Common\run(3) != 7

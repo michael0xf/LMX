@@ -1,0 +1,14 @@
+Arg:
+    x :int 9
+
+Numeric:
+    x :int
+    return: int
+    read:
+        return: x
+
+Structural:
+    object :@
+    return: int
+    read:
+        return: object\x

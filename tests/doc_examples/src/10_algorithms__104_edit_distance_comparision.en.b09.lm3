@@ -1,0 +1,32 @@
+EditWrite:
+    state :@
+    int: west j
+    return: int
+    cell:
+        throws: copy(@(EditCell\value\throws))
+        state\@\current[j] := EditCell\value(state west j)
+        return: state\@\current[j]
+
+EditRow:
+    @: state previous
+    i :int
+    return: @
+    build:
+        throws: copy(@(FxSeqAllocate\make\throws)) copy(@(range\throws)) copy(@(foldl\throws)) copy(@(partial\throws)) ReceiverIndex
+        state\previous := previous
+        state\i := i
+        state\@\current := FxSeqAllocate\make([]int, length(state\@\right) + 1)
+        state\@\current[0] := i
+        foldl(range(1, length(state\@\right) + 1), (record(i)), partial(@(EditWrite\cell), (state)))
+        return: state\@\current
+
+EditDistance:
+    @: left right same
+    return: int
+    run:
+        throws: copy(@(range\throws)) copy(@(foldl\throws)) copy(@(partial\throws)) ReceiverIndex
+        @:
+            state := EditPrepare\make(left right same)
+            initial := range(0, length(right) + 1)
+            previous := (foldl(range(1, length(left) + 1), (record(initial)), partial(@(EditRow\build), (state))))@
+        return: previous[length(right)]

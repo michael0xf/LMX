@@ -1,5 +1,5 @@
 ReadDecimal:
-    const: @geo\minmea\struct_minmea_float: reading
+    const: reading :@geo\minmea\struct_minmea_float
     return: float
     run:
         return: geo\minmea\minmea_tofloat(reading)

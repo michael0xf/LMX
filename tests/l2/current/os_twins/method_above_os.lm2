@@ -5,7 +5,7 @@
 OsTwin:
     return: int
     Early:
-        int: v
+        v :int
         return: int
         run:
             return: Twice\run(v) + 1
@@ -14,7 +14,7 @@ OsTwin:
     os:
         win:
             Twice:
-                int: x
+                x :int
                 return: int
                 run:
                     return: x + x
@@ -23,7 +23,7 @@ OsTwin:
         end: win
         default:
             Twice:
-                int: x
+                x :int
                 return: int
                 run:
                     return: x + x + 1

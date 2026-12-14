@@ -45,3 +45,27 @@ def inspection_line(line):
     indent, modifier, name, typ, value = match.groups()
     return indent + (modifier or "") + typ + ": " + name + (
         " := " + value if value is not None else "")
+
+def metadata_text(text):
+    """Render known single-field metadata rows, without touching packed values.
+
+    The caller guarantees this is a generated table, not user CODE or a group
+    of uninitialized formals. The rest of each row is one initializer.
+    """
+    def convert(line):
+        match = re.fullmatch(r"( *)(int|\[\]char|\[\]int|@): ([A-Za-z_]\w*) (.*)", line)
+        if not match:
+            return line
+        indent, typ, name, value = match.groups()
+        if value.startswith(":= "):
+            value = value[3:]
+        return indent + single(name, typ, value)
+    return "\n".join(convert(line) for line in text.splitlines()) + ("\n" if text.endswith("\n") else "")
+
+
+def metadata_inspection_text(text):
+    """Audit tuples for current and archived generated metadata spelling."""
+    def convert(line):
+        line = inspection_line(line)
+        return re.sub(r"^(( *)(?:int|\[\]char|\[\]int|@): [A-Za-z_]\w*) := ", r"\1 ", line)
+    return "\n".join(convert(line) for line in text.splitlines()) + ("\n" if text.endswith("\n") else "")

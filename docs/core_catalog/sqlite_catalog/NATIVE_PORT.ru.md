@@ -114,7 +114,7 @@ Message здесь не используются.
 `basis` подтверждает настоящую root reference, owner/revision и полноту
 graph/facts. `verify` возвращает 1 только для прежнего неизменившегося observation.
 
-Канонический `sys\toLmx` и этот поток фактов наблюдают один граф. Закрытие cursor
+Канонический `sys.toLmx` и этот поток фактов наблюдают один граф. Закрытие cursor
 освобождает его собственные удержания, но не делает уже опубликованный SQL
 payload зависимым от cursor stack. IDs в таблицах локальны для snapshot;
 все процессные адреса TypeRef, canonical-name pointers и native entry pointers

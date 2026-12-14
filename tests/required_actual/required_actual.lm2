@@ -1,10 +1,10 @@
-# Focused witnesses for explicit-actual required (2026-12-05).
+# Focused witnesses for required and separate invocation frames (2026-12-14).
 # Load as an ordinary source graph and invoke one Case method in a fresh graph.
 Observed:
-    int: entered 0
+    entered :int 0
 
 RequiredData:
-    int: value 9
+    value :int 9
     required: value
     return: int
     read:
@@ -12,21 +12,21 @@ RequiredData:
         return: value
 
 RequiredInline:
-    required: int: value 9
+    required: value :int 9
     return: int
     read:
         Observed\entered := Observed\entered + 1
         return: value
 
 RequiredCode:
-    int: value 9
+    value :int 9
     return: int
     read:
         required: value
         Observed\entered := Observed\entered + 1
         return: value
     retained:
-        int: first RequiredCode\read(value := 17)
+        first :int RequiredCode\read(value := 31)
         return: RequiredCode\read()
 
 # K40 (5 Dec): the whole source is passed as @Source (L1, Copy and merge); a bare name is a link the argument stream expands.
@@ -34,7 +34,7 @@ CopiedMethods:
     copy(@RequiredCode)
 
 RequiredRecursive:
-    int: value
+    value :int
     return: int
     missing:
         required: value
@@ -50,19 +50,19 @@ RequiredRecursive:
         return: value
 
 RequiredPointer:
-    @: pointer
+    pointer :@
     return: @
     read:
         required: pointer
         return: pointer
 
 OrdinaryLexical:
-    int: value
+    value :int
     return: int
     read:
         return: value
     retained:
-        int: first OrdinaryLexical\read(value := 17)
+        first :int OrdinaryLexical\read(value := 31)
         return: OrdinaryLexical\read()
 
 RequiredCases:
@@ -72,7 +72,7 @@ RequiredCases:
     explicit_named:
         return: RequiredData\read(value := 8)
     explicit_expression:
-        int: source 20
+        source :int 20
         return: RequiredCode\read(value := source + 22)
     explicit_copy:
         return: CopiedMethods\read(value := 43)
@@ -85,21 +85,21 @@ RequiredCases:
     code_default_missing:
         return: RequiredCode\read()
     caller_visible_missing:
-        int: value 21
+        value :int 21
         return: RequiredCode\read()
     retained_missing:
-        return: RequiredCode\retained()
+        return: RequiredCode\retained(value := 17)
     recursive_missing:
         return: RequiredRecursive\missing(value := 1)
     recursive_supplied:
         return: RequiredRecursive\supplied(value := 3)
     ordinary_lexical_retained:
-        return: OrdinaryLexical\retained()
+        return: OrdinaryLexical\retained(value := 17)
     explicit_absent_read:
-        int: missing
+        missing :int
         return: RequiredCode\read(value := missing)
     explicit_wrong_type:
-        return: RequiredData\read(value := (int: member 1))
+        return: RequiredData\read(value := (member :int 1))
 
 RequiredPointerCases:
     return: @

@@ -1,0 +1,11 @@
+AccumulatorPolicy:
+    start :[]char "identity"
+    empty :[]char "identity"
+    order :[]char "lexicographic"
+    shareMutableState :int 0
+
+FirstPolicy:
+    start :[]char "first"
+    empty :[]char "error"
+    order :[]char "lexicographic"
+    shareMutableState :int 0

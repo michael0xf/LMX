@@ -1,2 +1,2 @@
-@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration: address := document\xml\libxml2\xmlCopyEnumeration(cur)
-int: hasAddress := address != 0
+address :@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration document\xml\libxml2\xmlCopyEnumeration(cur)
+hasAddress :int (address != 0)

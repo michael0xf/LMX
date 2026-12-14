@@ -1,2 +1,2 @@
-size_t: measured := document\binary\mpack\mpack_tree_size(tree)
-int: atLeast16 := measured >= 16
+measured :size_t document\binary\mpack\mpack_tree_size(tree)
+atLeast16 :int (measured >= 16)

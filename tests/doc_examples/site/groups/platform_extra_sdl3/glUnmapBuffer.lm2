@@ -1,5 +1,5 @@
 ReadGlUnmapBuffer:
-    image\gpu\sdl\GLenum: target
+    target :image\gpu\sdl\GLenum
     return: image\gpu\sdl\GLAPI_GLboolean_APIENTRY
     run:
         return: image\gpu\sdl\glUnmapBuffer(target)

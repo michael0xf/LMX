@@ -1,0 +1,3 @@
+probe:
+    run:
+        n :int sizeof(int)

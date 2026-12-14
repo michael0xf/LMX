@@ -1,0 +1,7 @@
+cycles\iterate(
+    iteration := (item :int numbers\next()),
+    body := (
+        item *= 2
+        total += item
+    )
+)

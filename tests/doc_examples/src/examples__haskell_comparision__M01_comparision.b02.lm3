@@ -1,0 +1,9 @@
+Counter:
+    value :int 0
+    delta :int
+    return: int
+    add:
+        \value += delta
+        return: read()
+    read:
+        return: \value

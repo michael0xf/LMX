@@ -1,0 +1,15 @@
+machine:
+    return: int
+    closed:
+        \state := @opened
+        return: 0
+    opened:
+        \state := @closed
+        return: 1
+    state :lmx @closed
+    demo:
+        m :@ (merge(@machine, ()))
+        result :int m\state()
+        result += m\state()
+        result += m\state()
+        return: result

@@ -1,0 +1,29 @@
+{
+  "transport": "MCP stdio",
+  "server": "Python",
+  "rulesVerified": 104,
+  "compilerWindow": "closed",
+  "sourceChecks": {
+    "name": "python-bootstrap",
+    "automaticRoots": [
+      "src/",
+      "lmx-dev/"
+    ],
+    "producer": "lmx-dev/bootstrap/bootstrap.py",
+    "configured": true,
+    "legacyPermitRequired": false,
+    "executesProgram": false,
+    "phases": {
+      "syntax": "Python bootstrap syntax",
+      "static": "Python bootstrap validation (C lowering in memory)",
+      "translate": "Python bootstrap C translation"
+    },
+    "defaultSyntax": "current JS parser, outside this explicit bootstrap route",
+    "modelStatus": "partial repair: source spelling and direct declarations; full kernel-3 graph/runtime acceptance pending",
+    "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build.",
+    "lock": "build/lmx_dev/machine.lock.d",
+    "pipelineBusy": false
+  },
+  "historicalEntriesExplicitlyIncluded": true,
+  "programsExecuted": false
+}

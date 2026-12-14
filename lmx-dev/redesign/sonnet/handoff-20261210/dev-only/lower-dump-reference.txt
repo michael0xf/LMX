@@ -1,0 +1,11 @@
+== shape_typed_locals 168
+probe:
+    @Ctx: e
+    return: int
+    run:
+        @char: s "ab"
+        char: c 'a'
+        int: n 5
+        @int: p 0
+        @char: w c.strlen(s)
+        return: 0

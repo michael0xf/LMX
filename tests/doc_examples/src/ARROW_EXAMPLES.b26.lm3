@@ -1,0 +1,10 @@
+Binary :: int -> (int int)
+
+Addition:
+    int: first second
+    return: int
+    apply:
+        return: first + second
+
+add :@Binary @(Addition\apply)
+answer :int add(2 3)

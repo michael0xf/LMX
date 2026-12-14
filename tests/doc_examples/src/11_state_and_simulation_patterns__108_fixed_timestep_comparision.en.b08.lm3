@@ -1,0 +1,18 @@
+Frames:
+    step :int
+    deltas :[]int
+    return: @
+    run:
+        throws: copy(@(SimulationMake\make\throws)) copy(@(sys.resize\throws))
+        state :@ SimulationMake\make(step deltas)
+        output :[]@ []
+        sys.resize(output, length(deltas))
+        frame :int 0
+        while: frame < length(deltas)
+            state\int\lag += deltas[frame]
+            while: state\int\lag >= step
+                Tick\update(state)
+            snapshot :@ (merge(state, ()))
+            output[frame] := snapshot
+            frame += 1
+        return: output

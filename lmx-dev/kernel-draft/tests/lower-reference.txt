@@ -1,0 +1,2694 @@
+== return_place 63 79 176
+probe:
+    int: a 1
+    return: int
+    run:
+        return: a
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\a
+== no_places 50 50 62
+probe:
+    return: int
+    run:
+        return: 7
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: 7
+== void_method 44 79 158
+probe:
+    int: a 1
+    run:
+        a := 2
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    run:
+        f\a := 2,
+== local_literal 67 50 79
+probe:
+    return: int
+    run:
+        int: x 5
+        return: x
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 5
+        return: x
+== local_expression 116 92 237
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        int: x a + b
+        x := x * 2
+        return: x
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: x f\a + f\b
+        x := x * 2,
+        return: x
+== decl_expression_only 97 92 217
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        int: x a + b
+        return: x
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: x f\a + f\b
+        return: x
+== assign_after_literal_decl 82 50 95
+probe:
+    return: int
+    run:
+        int: x 5
+        x := 2
+        return: x
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 5
+        x := 2,
+        return: x
+== assign_after_expression_decl 99 79 213
+probe:
+    int: a 1
+    return: int
+    run:
+        int: x a + 1
+        x := 2
+        return: x
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: x f\a + 1
+        x := 2,
+        return: x
+== assign_then_return 78 79 194
+probe:
+    int: a 1
+    return: int
+    run:
+        a := 1
+        return: a
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        f\a := 1,
+        return: f\a
+== call_pair 137 92 661
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        return: pair\sum(1 2)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+pair:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        return: lm_r1
+== call_in_actual 151 92 1071
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        return: pair\sum(1 pair\sum(10 20))
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+pair:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        @Frame_1: lm_f2 e\cells[0]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f2 := @lm_local_1,
+            e\cells[0] := lm_f2,
+            lm_m2 := 1,
+        int: lm_t2_0 10
+        int: lm_t2_1 20
+        lm_f2\a := lm_t2_0,
+        lm_f2\b := lm_t2_1,
+        int: lm_r2 pair\sum(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[0] := 0,
+        int: lm_t1_0 1
+        int: lm_t1_1 lm_r2
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        return: lm_r1
+== call_no_actual 110 50 160
+pure:
+    return: int
+    five:
+        return: 5
+probe:
+    return: int
+    run:
+        return: pure\five()
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+pure:
+    @Ctx: e
+    return: int
+    five:
+        return: 5
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: lm_r1 pure\five(e)
+        return: lm_r1
+== call_statement 147 92 646
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        pair\sum(1 2)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+pair:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        return: 0
+== call_after_read 154 121 804
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    int: x 7
+    return: int
+    run:
+        return: x + pair\sum(1 2)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 7,
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+pair:
+    @Ctx: e
+    @Frame_2: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_2: lm_local_2
+        int: lm_s1 f\x
+        @Frame_2: lm_f2 e\cells[1]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f2 := @lm_local_2,
+            e\cells[1] := lm_f2,
+            lm_m2 := 1,
+        int: lm_t2_0 1
+        int: lm_t2_1 2
+        lm_f2\a := lm_t2_0,
+        lm_f2\b := lm_t2_1,
+        int: lm_r2 pair\sum(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[1] := 0,
+        return: lm_s1 + lm_r2
+== call_before_read 154 121 779
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    int: x 7
+    return: int
+    run:
+        return: pair\sum(1 2) + x
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 7,
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+pair:
+    @Ctx: e
+    @Frame_2: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        return: lm_r1 + f\x
+== call_in_head 133 122 742
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    @int: p
+    run:
+        p[pair\sum(1 2)] := 5
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+pair:
+    @Ctx: e
+    @Frame_2: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    @Frame_1: f
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        f\p[lm_r1] := 5,
+== refuse_call_in_head_and_value 145 22 0
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    @int: p
+    run:
+        p[pair\sum(1 2)] := pair\sum(3 4)
+call_in_head_and_value== address_of_path_and_layout 154 129 166
+layout:
+    Node:
+        @Node: next
+        int: count
+end: layout
+sys\c\layout:
+probe:
+    @Node: n
+    return: @int
+    run:
+        return: @n\count
+include: "<string.h>"
+struct: Node
+    @Node: next 0
+    int: count 0
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @Node: n 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: @int
+    run:
+        return: @f\n\count
+== call_actual_not_crossed 166 121 1187
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    int: x 7
+    return: int
+    run:
+        return: pair\sum(x 1) + pair\sum(2 3)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 7,
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+pair:
+    @Ctx: e
+    @Frame_2: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 f\x
+        int: lm_t1_1 1
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        @Frame_2: lm_f2 e\cells[1]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f2 := @lm_local_2,
+            e\cells[1] := lm_f2,
+            lm_m2 := 1,
+        int: lm_t2_0 2
+        int: lm_t2_1 3
+        lm_f2\a := lm_t2_0,
+        lm_f2\b := lm_t2_1,
+        int: lm_r2 pair\sum(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[1] := 0,
+        return: lm_r1 + lm_r2
+== call_actual_crossed 162 121 1208
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    int: x 7
+    return: int
+    run:
+        return: pair\sum(x pair\sum(1 2))
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 7,
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+pair:
+    @Ctx: e
+    @Frame_2: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        int: lm_s2 f\x
+        @Frame_2: lm_f3 e\cells[1]
+        int: lm_m3 0
+        if: lm_f3 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f3 := @lm_local_2,
+            e\cells[1] := lm_f3,
+            lm_m3 := 1,
+        int: lm_t3_0 1
+        int: lm_t3_1 2
+        lm_f3\a := lm_t3_0,
+        lm_f3\b := lm_t3_1,
+        int: lm_r3 pair\sum(e, lm_f3)
+        if: lm_m3 != 0
+            e\cells[1] := 0,
+        int: lm_t1_0 lm_s2
+        int: lm_t1_1 lm_r3
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        return: lm_r1
+== circuit_or 200 92 1272
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        if: pair\sum(1 2) != 0 || pair\sum(3 4) != 0
+            return: 1
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+pair:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        int: lm_s1 0
+        @Frame_1: lm_f2 e\cells[0]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f2 := @lm_local_1,
+            e\cells[0] := lm_f2,
+            lm_m2 := 1,
+        int: lm_t2_0 1
+        int: lm_t2_1 2
+        lm_f2\a := lm_t2_0,
+        lm_f2\b := lm_t2_1,
+        int: lm_r2 pair\sum(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[0] := 0,
+        if: lm_r2 != 0
+            lm_s1 := 1,
+        else:
+            @Frame_1: lm_f3 e\cells[0]
+            int: lm_m3 0
+            if: lm_f3 = 0
+                init_Frame_1\init(@lm_local_1)
+                lm_f3 := @lm_local_1,
+                e\cells[0] := lm_f3,
+                lm_m3 := 1,
+            int: lm_t3_0 3
+            int: lm_t3_1 4
+            lm_f3\a := lm_t3_0,
+            lm_f3\b := lm_t3_1,
+            int: lm_r3 pair\sum(e, lm_f3)
+            if: lm_m3 != 0
+                e\cells[0] := 0,
+            lm_s1 := lm_r3 != 0,
+        if: lm_s1
+            return: 1
+        return: 0
+== circuit_and 198 92 1232
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        if: pair\sum(1 2) = 3 && pair\sum(3 4) = 7
+            return: 1
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+pair:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        int: lm_s1 0
+        @Frame_1: lm_f2 e\cells[0]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f2 := @lm_local_1,
+            e\cells[0] := lm_f2,
+            lm_m2 := 1,
+        int: lm_t2_0 1
+        int: lm_t2_1 2
+        lm_f2\a := lm_t2_0,
+        lm_f2\b := lm_t2_1,
+        int: lm_r2 pair\sum(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[0] := 0,
+        if: lm_r2 = 3
+            @Frame_1: lm_f3 e\cells[0]
+            int: lm_m3 0
+            if: lm_f3 = 0
+                init_Frame_1\init(@lm_local_1)
+                lm_f3 := @lm_local_1,
+                e\cells[0] := lm_f3,
+                lm_m3 := 1,
+            int: lm_t3_0 3
+            int: lm_t3_1 4
+            lm_f3\a := lm_t3_0,
+            lm_f3\b := lm_t3_1,
+            int: lm_r3 pair\sum(e, lm_f3)
+            if: lm_m3 != 0
+                e\cells[0] := 0,
+            lm_s1 := lm_r3 = 7,
+        if: lm_s1
+            return: 1
+        return: 0
+== lexical_place_default 152 79 477
+outer:
+    int: x 5
+    inner:
+        return: int
+        get:
+            return: x
+probe:
+    return: int
+    run:
+        return: outer\inner\get()
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 5,
+outer:
+    inner:
+        @Ctx: e
+        return: int
+        get:
+            @Frame_1: lm_x1 e\cells[0]
+            Frame_1: lm_spare_1
+            if: lm_x1 = 0
+                init_Frame_1\init(@lm_spare_1)
+                lm_x1 := @lm_spare_1,
+            return: lm_x1\x
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: lm_r1 outer\inner\get(e)
+        return: lm_r1
+== compound_assignment 142 105 302
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    return: int
+    run:
+        a += 2
+        b *= a + c
+        c -= b - 1
+        return: a
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+    int: c 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+        f\c := 3,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        f\a := f\a + 2,
+        f\b := f\b * (f\a + f\c),
+        f\c := f\c - (f\b - 1),
+        return: f\a
+== subscript_operand 100 93 206
+probe:
+    int: a 1
+    @int: p
+    return: int
+    run:
+        p[a + 1] := 2
+        return: p[1]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    @int: p 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        f\p[f\a + 1] := 2,
+        return: f\p[1]
+== door_statement 87 84 179
+probe:
+    @char: text
+    return: int
+    run:
+        c.puts(text)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @char: text 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        c.puts(f\text)
+        return: 0
+== const_declaration 95 84 187
+probe:
+    @char: text
+    return: int
+    run:
+        const: @char: s text
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @char: text 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        const: @char: s f\text
+        return: 0
+== bare_return 81 79 197
+probe:
+    int: a 1
+    run:
+        if: a = 1
+            return
+        a := 2
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    run:
+        if: f\a = 1
+            return
+        f\a := 2,
+== text_change_parent 70 94 163
+probe:
+    @lmx: s
+    @lmx: p
+    run:
+        sys\changeParent(s p)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: s 0
+    @lmx: p 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    run:
+        f\s\parent := cast((@lmx), f\p),
+== sys_alignof 85 50 97
+probe:
+    return: int
+    run:
+        size_t: n sys\alignof(int)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        size_t: n sys\alignof(int)
+        return: 0
+== sys_module_method 159 119 725
+sys:
+    @lmx: operand
+    return: @lmx
+    fromLmx:
+        return: operand
+probe:
+    @lmx: text
+    return: @lmx
+    run:
+        return: sys\fromLmx(text)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: text 0
+struct: Frame_2
+    @lmx: operand 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+sys:
+    @Ctx: e
+    @Frame_2: f
+    return: @lmx
+    fromLmx:
+        return: f\operand
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: @lmx
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        @lmx: lm_t1_0 f\text
+        lm_f1\operand := lm_t1_0,
+        @lmx: lm_r1 sys\fromLmx(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        return: lm_r1
+== sys_alignof_with_module 162 50 97
+sys:
+    @lmx: operand
+    return: @lmx
+    fromLmx:
+        return: operand
+probe:
+    return: int
+    run:
+        size_t: n sys\alignof(int)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        size_t: n sys\alignof(int)
+        return: 0
+== else_after_if 150 79 265
+probe:
+    int: a 1
+    return: int
+    run:
+        int: i 0
+        if: a = 1
+            i := 5
+        else:
+            i := 6
+        return: i
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: i 0
+        if: f\a = 1
+            i := 5,
+        else:
+            i := 6,
+        return: i
+== text_length_step 126 103 205
+probe:
+    @lmx: item
+    size_t: count
+    return: size_t
+    run:
+        count := length(item)
+        return: item\length
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: item 0
+    size_t: count 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: size_t
+    run:
+        f\count := f\item\length,
+        return: f\item\length
+== cast_sizeof_door 197 117 279
+probe:
+    int: a 1
+    @char: text
+    size_t: count
+    return: int
+    run:
+        size_t: n (cast: (size_t) a)
+        size_t: m sizeof(int)
+        size_t: k c.strlen(text)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    @char: text 0
+    size_t: count 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        size_t: n (cast((size_t), f\a))
+        size_t: m sizeof(int)
+        size_t: k c.strlen(f\text)
+        return: 0
+== deref_head 79 80 184
+probe:
+    @int: p
+    return: int
+    run:
+        \p := 3
+        return: \p
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        \ (f\p) := 3,
+        return: \ (f\p)
+== deref_head_compound 79 80 194
+probe:
+    @int: p
+    return: int
+    run:
+        \p += 2
+        return: \p
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        \ (f\p) := \ (f\p) + 2,
+        return: \ (f\p)
+== priorities 97 105 224
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    return: int
+    run:
+        return: a + b * c
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+    int: c 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+        f\c := 3,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\a + f\b * f\c
+== brackets_kept 99 105 226
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    return: int
+    run:
+        return: (a + b) * c
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+    int: c 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+        f\c := 3,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: (f\a + f\b) * f\c
+== chain_and_logic 138 105 277
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    return: int
+    run:
+        return: a - b - c
+        return: a = b && b != c || c < a
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+    int: c 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+        f\c := 3,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\a - f\b - f\c
+        return: f\a = f\b && f\b != f\c || f\c < f\a
+== if_while 215 79 329
+probe:
+    int: a 1
+    return: int
+    run:
+        int: i 0
+        while: i < a
+            i := i + 1
+            if: i = 5
+                break
+            if: i = 6
+                continue
+        return: i
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: i 0
+        while: i < f\a
+            i := i + 1,
+            if: i = 5
+                break
+            if: i = 6
+                continue
+        return: i
+== prefix 84 92 204
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        return: - a + ! b
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: - f\a + ! f\b
+== deref_read 63 80 162
+probe:
+    @int: p
+    return: int
+    run:
+        return: \p
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: \ (f\p)
+== array_local 307 107 1040
+Lowered:
+    text_count_to_ref_lmx:
+        @char: element
+        size_t: count
+        return: @lmx
+        array:
+            return: 0
+probe:
+    return: int
+    run:
+        []@char: names ["a" "bb"]
+        int: n length(names)
+        @char: second names[1]
+        names[0] := "z"
+        return: n
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @char: element 0
+    size_t: count 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+Lowered:
+    text_count_to_ref_lmx:
+        @Ctx: e
+        @Frame_1: f
+        return: @lmx
+        array:
+            return: 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        @char: lm_t1_0 cast: (@char) "@char"
+        size_t: lm_t1_1 2U
+        lm_f1\element := lm_t1_0,
+        lm_f1\count := lm_t1_1,
+        @lmx: lm_r1 Lowered\text_count_to_ref_lmx\array(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        @lmx: names lm_r1
+        @@char: lm_d1 cast: (@@char) names\storage
+        lm_d1[0] := "a",
+        lm_d1[1] := "bb",
+        int: n names\length
+        @char: second \((cast: (@@char) names\storage) + (1))
+        \((cast: (@@char) names\storage) + (0)) := "z",
+        return: n
+== array_numbers 225 107 922
+Lowered:
+    text_count_to_ref_lmx:
+        @char: element
+        size_t: count
+        return: @lmx
+        array:
+            return: 0
+probe:
+    return: int
+    run:
+        []int: values [3 4]
+        return: values[1]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @char: element 0
+    size_t: count 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+Lowered:
+    text_count_to_ref_lmx:
+        @Ctx: e
+        @Frame_1: f
+        return: @lmx
+        array:
+            return: 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        @char: lm_t1_0 cast: (@char) "int"
+        size_t: lm_t1_1 2U
+        lm_f1\element := lm_t1_0,
+        lm_f1\count := lm_t1_1,
+        @lmx: lm_r1 Lowered\text_count_to_ref_lmx\array(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        @lmx: values lm_r1
+        @int: lm_d1 cast: (@int) values\storage
+        lm_d1[0] := 3,
+        lm_d1[1] := 4,
+        return: \((cast: (@int) values\storage) + (1))
+== array_pointer_index 100 86 262
+probe:
+    @[]int: values
+    return: int
+    run:
+        values[0] := 7
+        return: values[0]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @@lmx: values 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        \((cast: (@int) (\ (f\values))\storage) + (0)) := 7,
+        return: \((cast: (@int) (\ (f\values))\storage) + (0))
+== scalar_pointer_index 75 85 166
+probe:
+    @int: values
+    return: int
+    run:
+        return: values[0]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: values 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\values[0]
+== refuse_array_library 79 13 0
+probe:
+    return: int
+    run:
+        []@char: names ["a"]
+        return: 0
+array_library== refuse_array_element 230 13 0
+Lowered:
+    text_count_to_ref_lmx:
+        @char: element
+        size_t: count
+        return: @lmx
+        array:
+            return: 0
+probe:
+    @char: a
+    return: int
+    run:
+        []@char: values [a]
+        return: 0
+array_element== constant_path 146 50 79
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    return: int
+    run:
+        int: v Static\states\known
+        return: v
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: v 1
+        return: v
+== constant_in_condition 199 79 216
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    int: x 1
+    return: int
+    run:
+        if: x = Static\states\known
+            return: Static\states\none
+        return: 2
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        if: f\x = 1
+            return: 0
+        return: 2
+== refuse_constant_written 144 16 0
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    return: int
+    run:
+        Static\states\known := 2
+        return: 0
+constant_written== refuse_constant_added 144 16 0
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    return: int
+    run:
+        Static\states\known += 2
+        return: 0
+constant_written== refuse_constant_address 148 16 0
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    return: int
+    run:
+        @int: p @Static\states\known
+        return: 0
+constant_address== refuse_reference_signature_count 272 19 0
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Wide:
+        int: a
+        int: b
+        int: c
+        return: int
+        sum:
+            return: 0
+    return: int
+    run:
+        @S: chosen @probe\Wide\sum
+        return: 0
+reference_signature== refuse_reference_signature_type 258 19 0
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Wide:
+        char: a
+        int: b
+        return: int
+        sum:
+            return: 0
+    return: int
+    run:
+        @S: chosen @probe\Wide\sum
+        return: 0
+reference_signature== refuse_reference_signature_result 258 19 0
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Wide:
+        int: a
+        int: b
+        return: char
+        sum:
+            return: 0
+    return: int
+    run:
+        @S: chosen @probe\Wide\sum
+        return: 0
+reference_signature== refuse_reference_signature_default 211 19 0
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Wide:
+    int: a
+    int: b
+    int: c
+    return: int
+    sum:
+        return: 0
+Table:
+    @S: add @Wide\sum
+    return: int
+    run:
+        return: 0
+reference_signature== refuse_reference_signature_write 206 19 0
+Shape:
+    int: a
+    return: int
+S :: @Shape
+Wide:
+    char: a
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen
+        chosen := (@Wide\get)
+        return: 0
+reference_signature== refuse_reference_signature_actual 259 19 0
+Shape:
+    int: a
+    return: int
+S :: @Shape
+Wide:
+    char: a
+    return: int
+    get:
+        return: 0
+Receiver:
+    @S: chosen
+    return: int
+    take:
+        return: 0
+probe:
+    return: int
+    run:
+        return: Receiver\take(chosen := @Wide\get)
+reference_signature== refuse_reference_signature_array_extent 191 19 0
+Shape:
+    [2]int: a
+    return: int
+S :: @Shape
+Wide:
+    [3]int: a
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen @Wide\get
+        return: 0
+reference_signature== refuse_reference_signature_nested 282 19 0
+Need:
+    int: x
+    return: int
+Offer:
+    char: x
+    return: int
+A :: @Need
+B :: @Offer
+Shape:
+    @A: value
+    return: int
+S :: @Shape
+Wide:
+    @B: value
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen @Wide\get
+        return: 0
+reference_signature== text_local 72 50 98
+probe:
+    return: int
+    run:
+        @char: s "ab"
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        @char: s cast: (@char) "ab"
+        return: 0
+== text_actual 128 84 624
+Take:
+    @char: text
+    return: int
+    run:
+        return: 0
+probe:
+    return: int
+    run:
+        return: Take\run("ab")
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @char: text 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+Take:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        @char: lm_t1_0 cast: (@char) "ab"
+        lm_f1\text := lm_t1_0,
+        int: lm_r1 Take\run(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        return: lm_r1
+== ref_place_word 140 83 156
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    @S: held
+    return: int
+    run:
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: held 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: 0
+== ref_place_path 146 83 156
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    @probe\S: held
+    return: int
+    run:
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: held 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: 0
+== ref_cast 259 83 276
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    @S: held
+    return: int
+    run:
+        @lmx: raw (cast: (@lmx) held)
+        @S: back (cast: (@S) raw)
+        @probe\S: other (cast: (@probe\S) raw)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: held 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        @lmx: raw (cast((@lmx), f\held))
+        @lmx: back (cast((@lmx), raw))
+        @lmx: other (cast((@lmx), raw))
+        return: 0
+== ref_unit 639 327 3564
+Lowered:
+    arena_to_ref_lmx:
+        @lmx: arena
+        return: @lmx
+        record:
+            return: 0
+    arena_key_pointer_to_int:
+        @lmx: arena
+        @lmx: key
+        @: pointer
+        return: int
+        row:
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: 0
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Pair:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: a + b
+    return: int
+    run:
+        @S: chosen @probe\Pair\sum
+        int: r chosen(1 2)
+        return: r
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+    @@: methods 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+struct: Frame_2
+    @: reference 0
+struct: Frame_3
+    int: a 0
+    int: b 0
+struct: Frame_4
+    @lmx: arena 0
+struct: Frame_5
+    @lmx: arena 0
+    @lmx: key 0
+    @: pointer 0
+fnptr: Bridge_1 (@Ctx: e; @: args) int
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+init_Frame_3:
+    @Frame_3: f
+    init:
+        c.memset(f 0 sizeof(Frame_3))
+init_Frame_4:
+    @Frame_4: f
+    init:
+        c.memset(f 0 sizeof(Frame_4))
+init_Frame_5:
+    @Frame_5: f
+    init:
+        c.memset(f 0 sizeof(Frame_5))
+Lowered:
+    arena_to_ref_lmx:
+        @Ctx: e
+        @Frame_4: f
+        return: @lmx
+        record:
+            return: 0
+    arena_key_pointer_to_int:
+        @Ctx: e
+        @Frame_5: f
+        return: int
+        row:
+            return: 0
+    reference_to_ref:
+        @Ctx: e
+        @Frame_2: f
+        return: @
+        bridge:
+            return: 0
+probe:
+    @Ctx: e
+    return: int
+    Pair:
+        @Ctx: e
+        @Frame_3: f
+        return: int
+        sum:
+            return: f\a + f\b
+    run:
+        Frame_1: lm_local_1
+        Frame_2: lm_local_2
+        @lmx: chosen e\methods[0]
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        @Frame_1: lm_f1 @lm_local_1
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        @Frame_2: lm_f2 e\cells[1]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f2 := @lm_local_2,
+            e\cells[1] := lm_f2,
+            lm_m2 := 1,
+        @: lm_t2_0 chosen
+        lm_f2\reference := lm_t2_0,
+        @: lm_r2 Lowered\reference_to_ref\bridge(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[1] := 0,
+        Bridge_1: lm_c1 cast: (Bridge_1) lm_r2
+        int: lm_r1 lm_c1(e, lm_f1)
+        int: r lm_r1
+        return: r
+LmBridge_0:
+    @Ctx: e
+    @: args
+    return: int
+    call:
+        Frame_3: lm_local_3
+        Frame_3: lm_values
+        c.memcpy(@lm_values, args, sizeof(Frame_3))
+        @Frame_3: lm_a @lm_values
+        @Frame_3: lm_f1 e\cells[2]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_3\init(@lm_local_3)
+            lm_f1 := @lm_local_3,
+            e\cells[2] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 lm_a\a
+        int: lm_t1_1 lm_a\b
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 probe\Pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[2] := 0,
+        return: lm_r1
+LmRow_0:
+    @Ctx: e
+    @: arena
+    return: int
+    put:
+        Frame_4: lm_local_4
+        Frame_5: lm_local_5
+        if: e\methods[0] = 0
+            @Frame_4: lm_f1 e\cells[3]
+            int: lm_m1 0
+            if: lm_f1 = 0
+                init_Frame_4\init(@lm_local_4)
+                lm_f1 := @lm_local_4,
+                e\cells[3] := lm_f1,
+                lm_m1 := 1,
+            @lmx: lm_t1_0 arena
+            lm_f1\arena := lm_t1_0,
+            @lmx: lm_r1 Lowered\arena_to_ref_lmx\record(e, lm_f1)
+            if: lm_m1 != 0
+                e\cells[3] := 0,
+            e\methods[0] := lm_r1,
+        @Frame_5: lm_f2 e\cells[4]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_5\init(@lm_local_5)
+            lm_f2 := @lm_local_5,
+            e\cells[4] := lm_f2,
+            lm_m2 := 1,
+        @lmx: lm_t2_0 arena
+        @lmx: lm_t2_1 e\methods[0]
+        @: lm_t2_2 (cast: (@) @LmBridge_0\call)
+        lm_f2\arena := lm_t2_0,
+        lm_f2\key := lm_t2_1,
+        lm_f2\pointer := lm_t2_2,
+        int: lm_r2 Lowered\arena_key_pointer_to_int\row(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[4] := 0,
+        return: lm_r2
+LmInstall:
+    @Ctx: e
+    @: arena
+    return: int
+    run:
+        LmRow_0\put(e, arena)
+        return: 0
+== ref_default 562 359 3619
+Lowered:
+    arena_to_ref_lmx:
+        @lmx: arena
+        return: @lmx
+        record:
+            return: 0
+    arena_key_pointer_to_int:
+        @lmx: arena
+        @lmx: key
+        @: pointer
+        return: int
+        row:
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: 0
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+Table:
+    @S: add @Pair\sum
+    return: int
+    run:
+        return: add(1 2)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+    @@: methods 0
+struct: Frame_1
+    @lmx: add 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+struct: Frame_3
+    @: reference 0
+struct: Frame_4
+    int: a 0
+    int: b 0
+struct: Frame_5
+    @lmx: arena 0
+struct: Frame_6
+    @lmx: arena 0
+    @lmx: key 0
+    @: pointer 0
+fnptr: Bridge_2 (@Ctx: e; @: args) int
+init_Frame_1:
+    @Ctx: e
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\add := e\methods[0],
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+init_Frame_3:
+    @Frame_3: f
+    init:
+        c.memset(f 0 sizeof(Frame_3))
+init_Frame_4:
+    @Frame_4: f
+    init:
+        c.memset(f 0 sizeof(Frame_4))
+init_Frame_5:
+    @Frame_5: f
+    init:
+        c.memset(f 0 sizeof(Frame_5))
+init_Frame_6:
+    @Frame_6: f
+    init:
+        c.memset(f 0 sizeof(Frame_6))
+Lowered:
+    arena_to_ref_lmx:
+        @Ctx: e
+        @Frame_5: f
+        return: @lmx
+        record:
+            return: 0
+    arena_key_pointer_to_int:
+        @Ctx: e
+        @Frame_6: f
+        return: int
+        row:
+            return: 0
+    reference_to_ref:
+        @Ctx: e
+        @Frame_3: f
+        return: @
+        bridge:
+            return: 0
+Pair:
+    @Ctx: e
+    @Frame_4: f
+    return: int
+    sum:
+        return: f\a + f\b
+Table:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_2: lm_local_2
+        Frame_3: lm_local_3
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        @Frame_2: lm_f1 @lm_local_2
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        @Frame_3: lm_f2 e\cells[2]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_3\init(@lm_local_3)
+            lm_f2 := @lm_local_3,
+            e\cells[2] := lm_f2,
+            lm_m2 := 1,
+        @: lm_t2_0 f\add
+        lm_f2\reference := lm_t2_0,
+        @: lm_r2 Lowered\reference_to_ref\bridge(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[2] := 0,
+        Bridge_2: lm_c1 cast: (Bridge_2) lm_r2
+        int: lm_r1 lm_c1(e, lm_f1)
+        return: lm_r1
+LmBridge_0:
+    @Ctx: e
+    @: args
+    return: int
+    call:
+        Frame_4: lm_local_4
+        Frame_4: lm_values
+        c.memcpy(@lm_values, args, sizeof(Frame_4))
+        @Frame_4: lm_a @lm_values
+        @Frame_4: lm_f1 e\cells[3]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_4\init(@lm_local_4)
+            lm_f1 := @lm_local_4,
+            e\cells[3] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 lm_a\a
+        int: lm_t1_1 lm_a\b
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 Pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[3] := 0,
+        return: lm_r1
+LmRow_0:
+    @Ctx: e
+    @: arena
+    return: int
+    put:
+        Frame_5: lm_local_5
+        Frame_6: lm_local_6
+        if: e\methods[0] = 0
+            @Frame_5: lm_f1 e\cells[4]
+            int: lm_m1 0
+            if: lm_f1 = 0
+                init_Frame_5\init(@lm_local_5)
+                lm_f1 := @lm_local_5,
+                e\cells[4] := lm_f1,
+                lm_m1 := 1,
+            @lmx: lm_t1_0 arena
+            lm_f1\arena := lm_t1_0,
+            @lmx: lm_r1 Lowered\arena_to_ref_lmx\record(e, lm_f1)
+            if: lm_m1 != 0
+                e\cells[4] := 0,
+            e\methods[0] := lm_r1,
+        @Frame_6: lm_f2 e\cells[5]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_6\init(@lm_local_6)
+            lm_f2 := @lm_local_6,
+            e\cells[5] := lm_f2,
+            lm_m2 := 1,
+        @lmx: lm_t2_0 arena
+        @lmx: lm_t2_1 e\methods[0]
+        @: lm_t2_2 (cast: (@) @LmBridge_0\call)
+        lm_f2\arena := lm_t2_0,
+        lm_f2\key := lm_t2_1,
+        lm_f2\pointer := lm_t2_2,
+        int: lm_r2 Lowered\arena_key_pointer_to_int\row(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[5] := 0,
+        return: lm_r2
+LmInstall:
+    @Ctx: e
+    @: arena
+    return: int
+    run:
+        LmRow_0\put(e, arena)
+        return: 0
+== ref_natives 97 84 269
+probe:
+    @lmx: arena
+    return: int
+    run:
+        sys\bindNatives(arena)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: arena 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        LmInstall\run(e, f\arena)
+        return: 0
+LmInstall:
+    @Ctx: e
+    @: arena
+    return: int
+    run:
+        return: 0
+== occurrence_read 201 206 354
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        return: probe\[5]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\field_5
+== occurrence_first 201 206 354
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        return: probe\[0]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\field_0
+== occurrence_middle 201 206 354
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        return: probe\[3]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\field_3
+== occurrence_write 230 206 379
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        probe\[5]field := 77
+        return: probe\[5]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        f\field_5 := 77,
+        return: f\field_5
+== occurrence_address 250 206 404
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        @int: place 0
+        place := @probe\[5]field
+        return: place[0]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        @int: place 0
+        place := @f\field_5,
+        return: place[0]
+== occurrence_name_once 209 206 366
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        return: a + b + probe\[4]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\a + f\b + f\field_4
+== refuse_occurrence_expression 214 21 0
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    int: k 1
+    return: int
+    run:
+        return: probe\[k]field
+occurrence_expression== refuse_member_name_clash 118 17 0
+probe:
+    int: field 10
+    int: field 20
+    int: field_0 5
+    return: int
+    run:
+        return: probe\[1]field
+member_name_clash

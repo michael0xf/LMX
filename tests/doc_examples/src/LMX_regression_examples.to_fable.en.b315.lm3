@@ -1,0 +1,30 @@
+EvenSamples:
+    position :int 0
+    requests :int 0
+    return: int
+    next:
+        throws: Stop
+        \requests += 1
+        if: \position >= 3
+            throw: Stop()
+        \position += 1
+        return: \position - 1
+    demo:
+        \position := 0
+        \requests := 0
+        total :int 0
+        LoopTools\iterate: item :int EvenSamples\next()
+            item *= 2
+            total += item
+        return: total
+
+LoopTools:
+    @: iteration body
+    iterate:
+        while: 1
+            iteration()
+            catch:
+                Stop:
+                    break
+            ---
+            body()

@@ -1,0 +1,21 @@
+{
+  "name": "spec_revision_examples",
+  "cwd": "/workspace/scratch/1e645dba9ee8/LMX",
+  "argv": [
+    "python3",
+    "-B",
+    "tests/spec_revision_examples/check_sync.py",
+    "--root",
+    "/workspace/scratch/1e645dba9ee8/LMX",
+    "--output",
+    "/workspace/scratch/79fc3ca11f58/final-doc-checks/spec_revision_examples.json"
+  ],
+  "started_at_utc": "2026-12-14T21:18:18.942103+00:00",
+  "finished_at_utc": "2026-12-14T21:18:19.069351+00:00",
+  "elapsed_seconds": 0.127,
+  "returncode": 0,
+  "status": "PASS",
+  "report": "/workspace/scratch/79fc3ca11f58/final-doc-checks/spec_revision_examples.json",
+  "stdout_log": "/workspace/scratch/79fc3ca11f58/final-doc-checks/spec_revision_examples.stdout.log",
+  "stderr_log": "/workspace/scratch/79fc3ca11f58/final-doc-checks/spec_revision_examples.stderr.log"
+}

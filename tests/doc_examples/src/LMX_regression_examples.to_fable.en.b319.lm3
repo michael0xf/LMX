@@ -1,0 +1,12 @@
+Filters:
+    sample :int
+    return: int
+    base:
+        return: sample * 2
+    plus_one:
+        return: base(sample) + 1
+    finish:
+        return: plus_one(sample) * 3
+    demo:
+        first :int finish(4)
+        return: first + finish(4)

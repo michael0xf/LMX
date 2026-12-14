@@ -1,0 +1,31 @@
+[
+  {
+    "path": "tests/l2/current/os_twins/recursion_os.lm2",
+    "beforeSha256": "1b11644dfc780baa2a220a29eee7540fd26f332003f35e529af07e7f6edde218",
+    "afterSha256": "bacdc3bbc50f823920df1f2179a06a65ae20510c6c8e41de5e852350a2b54116",
+    "expected": {
+      "win": 7,
+      "default": 13
+    },
+    "productionExecution": "NOT_RUN"
+  },
+  {
+    "path": "tests/l2/current/os_twins/recursion_unit.lm2",
+    "beforeSha256": "8c8f2b87e1a3390c4d0e0b96bb943169e07809bf1d72d6838abc5f8cf56ff8e1",
+    "afterSha256": "7b3f04f914fdebc6e6184a3aafbdd366d09ba68ec7c713c4092f95c1edfa3f0f",
+    "expected": {
+      "all": 7
+    },
+    "productionExecution": "NOT_RUN"
+  },
+  {
+    "path": "tests/l2/current/os/os_bodies.lm2",
+    "beforeSha256": "8a2a0086aa2cca2414d0a96d07a44d49c963b82e31e8d02a0f10ad66b489f16b",
+    "afterSha256": "0b345644519ccffe67a7ae801b365f7a669f7caf48b512907817052ebc958bc2",
+    "expected": {
+      "win": 7,
+      "default": 8
+    },
+    "productionExecution": "NOT_RUN"
+  }
+]

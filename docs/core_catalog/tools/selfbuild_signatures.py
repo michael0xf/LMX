@@ -9,6 +9,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
+from lmx_declarations import single, metadata_inspection_text
+
+
+def current_signature(data: str):
+    """Normalize this catalogue's one-formal, no-default TYPE entries."""
+    def field(match):
+        typ, name = match.groups()
+        return match[0] if typ in {"return", "const", "throws"} else name + " :" + typ
+    return re.sub(r"(?<![\w.:])([^\s:;()]+): ([A-Za-z_]\w*)(?=\s*[;)])", field, data)
 
 
 def validate_signature(data: str):
@@ -31,6 +40,7 @@ def read_signatures(path: Path):
     current = None
     qualifier = None
     for number, raw in enumerate(path.read_text().splitlines(), 1):
+        raw = metadata_inspection_text(raw)
         if not raw.strip() or raw.lstrip().startswith('#'):
             continue
         if raw in ('L2:', '    SelfbuildSignatures:', '        ---'):
@@ -45,7 +55,7 @@ def read_signatures(path: Path):
         signature = re.fullmatch(r'            Signature :: (\(.*\))', raw)
         if signature:
             validate_signature(signature[1])
-            current['signatureData'] = signature[1]
+            current['signatureData'] = current_signature(signature[1])
             qualifier = None
             continue
         if raw == '            SourceReturnQualifier:':
@@ -74,7 +84,7 @@ def write_signatures(path: Path, rows):
     out = [
         '# Internal L2 signature DATA; no method bodies are defined or executed.',
         '# Source paths and lines identify the source snapshot used for the catalogue.',
-        '# Current prefix TYPE notation and :: replace the withdrawn source headers.',
+        '# Single formals use name :TYPE; :: describes their ordered DATA contract.',
         '# Native types and source qualifiers still require their provider/ABI contract.',
         'L2:',
         '    SelfbuildSignatures:',
@@ -86,13 +96,13 @@ def write_signatures(path: Path, rows):
             value = row[key]
             kind = 'int' if isinstance(value, int) else '[]char'
             encoded = str(value) if kind == 'int' else json.dumps(value, ensure_ascii=False)
-            out.append(f'            {kind}: {key} {encoded}')
-        out.append('            Signature :: ' + row['signatureData'])
+            out.append('            ' + single(key, kind, encoded))
+        out.append('            Signature :: ' + current_signature(row['signatureData']))
         if qualifier := row.get('sourceReturnQualifier'):
             out.append('            SourceReturnQualifier:')
             for key, value in qualifier.items():
-                out.append('                []char: ' + key + ' ' + json.dumps(value, ensure_ascii=False))
-        out.append('            []char: status ' + json.dumps(row['status'], ensure_ascii=False))
-        out.append('            int: executed 0')
+                out.append('                ' + single(key, '[]char', json.dumps(value, ensure_ascii=False)))
+        out.append('            ' + single('status', '[]char', json.dumps(row['status'], ensure_ascii=False)))
+        out.append('            executed :int 0')
         out.append('        ---')
     path.write_text('\n'.join(out) + '\n')

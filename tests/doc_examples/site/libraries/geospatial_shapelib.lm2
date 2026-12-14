@@ -1,5 +1,5 @@
 ColumnCount:
-    const: geo\shapelib\DBFHandle: dbf
+    const: dbf :geo\shapelib\DBFHandle
     return: int
     run:
         return: geo\shapelib\DBFGetFieldCount(dbf)

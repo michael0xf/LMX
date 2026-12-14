@@ -1,0 +1,20 @@
+Product:
+    payload :int 0
+    return: int
+    read:
+        return: payload
+    create:
+        return: Product
+        small:
+            return: derive(@Product, (payload :int 10))
+        large:
+            return: derive(@Product, (payload :int 20))
+
+add1:
+    product :@
+    return: int
+    execute:
+        return: product\read() + 1
+    demo:
+        first :int execute(Product\create\small())
+        return: first + execute(Product\create\large())

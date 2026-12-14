@@ -119,6 +119,18 @@ def check(root: Path) -> dict:
             retired_count = len(retired['fixtures'])
             retired_files = set()
             registered_hashes = {f['id']: f['sha256'] for f in fixtures}
+            removed_path = directory / 'removed_sources.json'
+            if removed_path.is_file():
+                removed = json.loads(removed_path.read_text())['sources']
+                for entry in removed:
+                    ident = entry['id']
+                    if ident in registered_hashes:
+                        issues.append({'kind': 'removed_identity_active_again', 'id': ident})
+                    registered_hashes[ident] = entry['sha256']
+                    if not entry.get('source_git') or (root / entry['removed_source']).exists():
+                        issues.append({'kind': 'removed_source_provenance', 'id': ident})
+                if manifest.get('removed_fixtures', 0) != len(removed):
+                    issues.append({'kind': 'removed_summary_count_mismatch'})
             for entry in retired['fixtures']:
                 fixture = entry['fixture']
                 ident = fixture['id']

@@ -1,2 +1,2 @@
-const: @char: address := db\redis\hiredis\redisSSLContextGetError(givenError)
-int: hasAddress := address != 0
+const: address :@char db\redis\hiredis\redisSSLContextGetError(givenError)
+hasAddress :int (address != 0)

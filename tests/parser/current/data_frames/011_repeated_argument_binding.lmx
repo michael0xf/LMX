@@ -6,12 +6,12 @@ SharedArguments:
     positional:
         x := 9
         y := 8
-        int: observed := inspect(2 3)
+        observed :int inspect(2 3)
         return: observed * 100 + x * 10 + y
     named:
         x := 9
         y := 8
-        int: observed := inspect(y := 4)
+        observed :int inspect(y := 4)
         return: observed * 100 + x * 10 + y
     refused:
         x := 9

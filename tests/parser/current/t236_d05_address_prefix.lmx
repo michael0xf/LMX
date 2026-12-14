@@ -1,1 +1,1 @@
-int: z f(@ cell) + g(@@ pp)
+z :int (f(@cell) + g(@@pp))

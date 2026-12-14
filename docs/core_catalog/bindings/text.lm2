@@ -9770,7 +9770,7 @@ text:
                         #   r (Rune): Unicode code point to encode as UTF-8.
                         # Usage and sources: help/bundles_extra_gb.md#method-capi_8527b4eb59ec7881
                         utf8_encode_rune:
-                            return: c.gb_utf8_encode_rune(sys\storage(buf), r)
+                            return: c.gb_utf8_encode_rune(sys.storage(buf), r)
                 ---
                 ref_u8_const:
                     str_to_isize:

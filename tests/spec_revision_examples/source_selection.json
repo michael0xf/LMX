@@ -1,6 +1,6 @@
 {
   "schema": "lmx-spec-revision-source-selection-v1",
-  "scope": "Current LMX examples in selected specification chapters. The generic equality, generic operation and monadic chapters contribute all LMX fences. Other excerpts are selected by reviewed code SHA-256. Exact existing texts retain their identities and observations. Changed texts have fresh identifiers and no inherited results.",
+  "scope": "All current LMX fences in the explicitly listed specification chapters, including contextual fragments and deliberate negative forms. Exact unchanged texts retain their IDs; changed bytes receive new identities. A copied source or fence is not an execution verdict.",
   "documents": [
     {
       "doc": "docs/spec/GENERIC_EQUALITY.md",
@@ -8,11 +8,7 @@
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/GENERIC_EQUALITY.md"
-      ],
-      "kinds_by_code_sha256": {
-        "9dd190c9de959c137afd2abfc631dbe518350d8495dfcf5383dd17cc46fc7628": "implementation_listing",
-        "15455a46adaf731f64c1f65b3eea040a479b26dee2691dc1ffc5f21521702d6d": "implementation_listing"
-      }
+      ]
     },
     {
       "doc": "docs/spec/GENERIC_OPERATIONS.md",
@@ -20,18 +16,7 @@
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/GENERIC_OPERATIONS.md"
-      ],
-      "kinds_by_code_sha256": {
-        "ec5396ceb14272b3eb9866dc18877b43f56cdd8434a8d3e90b21c8b9fb2f45b3": "implementation_listing",
-        "fe32995d519c0c348569102d9d887d79efc754524b2ea060b97fd3a70682601a": "implementation_listing",
-        "18e06845b6211c12dd6e471d5aba6e9ebbcf72a7f0c20e039a90a6f75edd0097": "implementation_listing",
-        "d5e6c1a86cacc46cedeb95d2631ce4225d565c333fed25e6ecc1ffbc3a22674a": "implementation_listing",
-        "f997ef3b3708351ebd3d28007e588e256f6598f7bb9b82bd81f2790b48092e82": "implementation_listing",
-        "270276ba8f0b54f7d0d32a0ea7e2a0262665fffb3fe77efcccfd1b8c20ce5554": "implementation_listing",
-        "9f0d392ea3288b9876e98f4e72dadc0733b8f2a3e24f4aabde2c03ec9ce6f068": "implementation_listing",
-        "3d6ac6ccf8a6088447d3df03eafec5ec085b4c47ae7e9c7e02ab24024488a1b0": "implementation_listing",
-        "0d82724bcf4a157307d99c6e4722bbb757dcf5417ca5ff07fc88b5da2adfbeea": "implementation_listing"
-      }
+      ]
     },
     {
       "doc": "docs/spec/MONADIC_OPERATIONS.md",
@@ -39,117 +24,80 @@
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/MONADIC_OPERATIONS.md"
-      ],
-      "kinds_by_code_sha256": {
-        "31ad0cefb5d5d543db2e5058fa6521d59a9265c95a2e81b1f0e948beaaeadba8": "implementation_listing"
-      }
+      ]
     },
     {
       "doc": "docs/spec/TENSOR_EXPRESSIONS.md",
-      "code_sha256": [
-        "3f6be3a84a542a8625ae0ffdf5f72a77c29241569d773ea6e9c5d3a5496a6a7c"
-      ],
-      "fixture_kind": "implementation_listing",
+      "fixture_kind": "fragment",
       "authority": [
         "docs/spec/TENSOR_EXPRESSIONS.md#view-context"
-      ]
+      ],
+      "blocks": "all"
     },
     {
       "doc": "docs/spec/ARRAY_STORAGE.en.md",
-      "code_sha256": [
-        "256e41008e1604adde9e38d0a594e1e39c7b35f25926667439a6a03de5854a22"
-      ],
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/ARRAY_STORAGE.en.md"
-      ]
+      ],
+      "blocks": "all"
     },
     {
       "doc": "docs/spec/ARRAY_STORAGE.ru.md",
-      "code_sha256": [
-        "256e41008e1604adde9e38d0a594e1e39c7b35f25926667439a6a03de5854a22"
-      ],
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/ARRAY_STORAGE.ru.md"
-      ]
+      ],
+      "blocks": "all"
     },
     {
       "doc": "docs/spec/LMX_semantics.en.md",
-      "code_sha256": [
-        "afa7f5062d8a27feaa9a700b071737c30be5560b93e31825b806c442a10d9f45",
-        "2c77191b224d9eb761f6f4377aecc3fbee909ff6fcdc286ccc021cb337ac131e",
-        "d6c268d142f8c5648b8c9097a0c037cf17fb09117c8bd7beb358a3cab15bfdd5",
-        "0e0ed923ae872e6b1912fb0fcccbc4f1ebcb001900bf12034b14a89b55ddf623"
-      ],
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/LMX_semantics.en.md"
       ],
-      "kinds_by_code_sha256": {
-        "afa7f5062d8a27feaa9a700b071737c30be5560b93e31825b806c442a10d9f45": "complete_example",
-        "2c77191b224d9eb761f6f4377aecc3fbee909ff6fcdc286ccc021cb337ac131e": "complete_example",
-        "d6c268d142f8c5648b8c9097a0c037cf17fb09117c8bd7beb358a3cab15bfdd5": "complete_example"
-      }
+      "blocks": "all"
     },
     {
       "doc": "docs/spec/LMX_semantics.ru.md",
-      "code_sha256": [
-        "afa7f5062d8a27feaa9a700b071737c30be5560b93e31825b806c442a10d9f45",
-        "2c77191b224d9eb761f6f4377aecc3fbee909ff6fcdc286ccc021cb337ac131e",
-        "d6c268d142f8c5648b8c9097a0c037cf17fb09117c8bd7beb358a3cab15bfdd5",
-        "0e0ed923ae872e6b1912fb0fcccbc4f1ebcb001900bf12034b14a89b55ddf623"
-      ],
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/LMX_semantics.ru.md"
       ],
-      "kinds_by_code_sha256": {
-        "afa7f5062d8a27feaa9a700b071737c30be5560b93e31825b806c442a10d9f45": "complete_example",
-        "2c77191b224d9eb761f6f4377aecc3fbee909ff6fcdc286ccc021cb337ac131e": "complete_example",
-        "d6c268d142f8c5648b8c9097a0c037cf17fb09117c8bd7beb358a3cab15bfdd5": "complete_example"
-      }
+      "blocks": "all"
     },
     {
       "doc": "docs/spec/TYPE_DECLARATION_FORMS.md",
-      "code_sha256": [
-        "ed5ddee136e26b107863640fe7b480c04ca0d5483fd63294e47da65a16636df9",
-        "94856e662fde4c6e14c15f8fa107826dd92cd5279ba4b44691cc01d56ef07ff5"
-      ],
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/TYPE_DECLARATION_FORMS.md"
-      ]
+      ],
+      "blocks": "all"
     },
     {
       "doc": "docs/spec/CORE.md",
-      "code_sha256": [
-        "5d5fe9764c2b70fee8e7a8b55d074ce03e92a48e28c7cecc751910d919466463"
-      ],
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/CORE.md"
-      ]
+      ],
+      "blocks": "all"
     },
     {
       "doc": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
-      "code_sha256": [
-        "17c6e3e1943dac0d404d4eb74e6489822b5979e0bcde97192e39bea8b302c40d"
-      ],
       "fixture_kind": "fragment",
       "authority": [
         "docs/spec/L2_L3_CODING_INSTRUCTION.md"
-      ]
+      ],
+      "blocks": "all"
     },
     {
       "doc": "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md",
-      "code_sha256": [
-        "524832d3e55d9027c726b3af5504caea432843af2657fc9139a4f37b4afc483b"
-      ],
-      "fixture_kind": "complete_example",
+      "fixture_kind": "fragment",
       "authority": [
         "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md"
-      ]
+      ],
+      "blocks": "all"
     }
-  ]
+  ],
+  "revision": "2026-12-14"
 }

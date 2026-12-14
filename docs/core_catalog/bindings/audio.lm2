@@ -2914,7 +2914,7 @@ audio:
                     # Compares a GUID for the purpose of checking the type of a Wave64 chunk.
                     # Usage and sources: help/media_dr_wav.md#method-capi_38e735d69d31ee59
                     drwav_guid_equal:
-                        return: c.drwav_guid_equal(sys\storage(a), sys\storage(b))
+                        return: c.drwav_guid_equal(sys.storage(a), sys.storage(b))
             ---
             mixed_const_char_ptr_ref_uint_ref_uint_ref_drwav_uint64_ref_const_dr_c5af97de1352:
                 filename_channelsOut_sampleRateOut_totalFrameCountOut_pAllocationCal_36dcc2e20c6a:
@@ -39884,7 +39884,7 @@ audio:
                     # self-managed context.
                     # Usage and sources: help/media_miniaudio.md#method-capi_8024296783d1dd7c
                     ma_device_init_ex:
-                        return: c.ma_device_init_ex(sys\storage(backends), backendCount, pContextConfig, pConfig, pDevice)
+                        return: c.ma_device_init_ex(sys.storage(backends), backendCount, pContextConfig, pConfig, pDevice)
             ---
             mixed_const_ma_backend_array_ma_uint32_ref_const_ma_context_config_ref_ma_context:
                 backends_backendCount_pConfig_pContext_to_ma_result:
@@ -39902,7 +39902,7 @@ audio:
                     # Initializes a context.
                     # Usage and sources: help/media_miniaudio.md#method-capi_5da0b77154ebe0fa
                     ma_context_init:
-                        return: c.ma_context_init(sys\storage(backends), backendCount, pConfig, pContext)
+                        return: c.ma_context_init(sys.storage(backends), backendCount, pConfig, pContext)
             ---
             mixed_const_void_ptr_ma_uint64_ma_format_ma_uint32:
                 p_offsetInFrames_format_channels:

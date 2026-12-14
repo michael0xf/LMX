@@ -7,11 +7,11 @@ OsTwin:
     os:
         win:
             Fact:
-                int: n
+                n :int
                 return: int
                 run:
-                    # Reentry reuses n. Keep the multiplicand in this invocation's CODE.
-                    int: savedN n
+                    # Each invocation owns n and this local copy of the multiplicand.
+                    savedN :int n
                     if: savedN <= 1
                         return: 1
                     return: savedN * Fact\run(savedN - 1)
@@ -20,11 +20,11 @@ OsTwin:
         end: win
         default:
             Fact:
-                int: n
+                n :int
                 return: int
                 run:
-                    # Reentry reuses n. Keep the multiplicand in this invocation's CODE.
-                    int: savedN n
+                    # Each invocation owns n and this local copy of the multiplicand.
+                    savedN :int n
                     if: savedN <= 1
                         return: 2
                     return: savedN * Fact\run(savedN - 1)

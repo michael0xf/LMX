@@ -1,0 +1,34 @@
+GreetingFailures:
+    RetryGreeting
+    SkipGreeting
+
+Greeting:
+    value :int
+    return: int
+    checkedGreeting:
+        throws: copy(@GreetingFailures)
+        if: value = 0
+            throw: RetryGreeting()
+        if: value < 0
+            throw: SkipGreeting(value)
+        return: value
+
+Hello:
+    run:
+        int: first := 0, second := 0
+        ---
+            catch:
+                RetryGreeting:
+                    first := 1
+            ---
+            Greeting\checkedGreeting(first)
+        ---
+            catch:
+                RetryGreeting:
+                    second := 2
+            ---
+            Greeting\checkedGreeting(second)
+        catch:
+            badValue :int
+            SkipGreeting:
+                observed :int badValue

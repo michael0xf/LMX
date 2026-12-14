@@ -1,2 +1,2 @@
-const: @char: address := document\bson\mongo_c_driver\bson_get_version()
-int: hasAddress := address != 0
+const: address :@char document\bson\mongo_c_driver\bson_get_version()
+hasAddress :int (address != 0)

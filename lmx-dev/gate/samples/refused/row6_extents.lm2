@@ -1,0 +1,8 @@
+# row 6: fixed extents with no reason, in one axis, two, a shape and a name
+Sample:
+    run:
+        table :[4]int
+        matrix :[2][3]double
+        []([2 3])int: shaped
+        buffer :[limit]char
+        names :[8]@char # fixed:

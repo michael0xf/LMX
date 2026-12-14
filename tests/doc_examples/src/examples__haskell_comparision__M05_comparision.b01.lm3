@@ -1,6 +1,0 @@
-Lamp:
-    int:
-        state := 0
-        command
-    set:
-        node\int\state := command

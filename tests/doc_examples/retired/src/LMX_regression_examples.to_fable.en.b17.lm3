@@ -1,1 +1,0 @@
-cycles\iterate(body := (); int(item stream\next()))

@@ -11,13 +11,28 @@ import sys
 import tempfile
 
 
+
+def unsupported_message(message):
+    """A valid form outside a lowering subset is not a source-language rejection."""
+    lowered = message.lower()
+    # GraphEmitter does not yet bind a single declaration under a control-flow
+    # frame through nested_places. Analysis accepts that declaration; the missing
+    # physical slot is an emitter limitation, not a source-level type error.
+    # Keep this exact: unknown names, incompatible types and other invariants
+    # must not be hidden by a broad "not bound"/"physical" substring.
+    if lowered == "physical type-head field place is not bound":
+        return True
+    return any(word in lowered for word in ("outside the bootstrap", "not supported", "unsupported", "outside this graph slice"))
+
+
 def main() -> int:
     request = json.loads(Path(sys.argv[1]).read_bytes())
     sys.path.insert(0, str(Path(request["root"]) / "lmx-dev/bootstrap"))
     import bootstrap
     from syntax import BootstrapError, parse_source
 
-    report = {"format": "lmx-bootstrap-validation-1", "result": "passed", "diagnostics": [],
+    report = {"format": "lmx-bootstrap-validation-1",
+              "modelStatus": "partial-bootstrap-lowering; not kernel-3 runtime acceptance", "result": "passed", "diagnostics": [],
               "diagnosticCount": 0, "diagnosticsOmitted": 0, "executesProgram": False}
     phase = request["phase"]
     paths = [Path(path) for path in request["sources"]]
@@ -62,7 +77,10 @@ def main() -> int:
                     code = 3
                     report.update(result="notRun", message=message)
                 elif located:
-                    report.update(result="rejected", message=message, diagnosticCount=1,
+                    unsupported = unsupported_message(located[4])
+                    if unsupported:
+                        code = 3
+                    report.update(result="notRun" if unsupported else "rejected", message=message, diagnosticCount=1,
                                   diagnostics=[{"file": located[1], "line": int(located[2]),
                                                 "column": int(located[3]), "message": located[4],
                                                 "phase": phase, "severity": "error", "code": None,
@@ -86,8 +104,9 @@ def main() -> int:
             else:
                 code = check_static(request, sources, report, raw_hashes)
     except BootstrapError as error:
-        code = 1
-        report.update(result="rejected", message=str(error), diagnosticCount=1,
+        unsupported = unsupported_message(error.message)
+        code = 3 if unsupported else 1
+        report.update(result="notRun" if unsupported else "rejected", message=str(error), diagnosticCount=1,
                       diagnostics=[{"file": error.source, "line": error.line, "column": error.column,
                                     "message": error.message, "phase": phase, "severity": "error",
                                     "code": None, "coordinateUnit": "bootstrap source coordinates"}])

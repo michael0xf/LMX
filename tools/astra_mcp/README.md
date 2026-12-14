@@ -1,6 +1,6 @@
-# Отдельный MCP-адаптер Astra без fastmcp
+# Общий MCP-транспорт и дополнительный вход Astra
 
-Этот необязательный stdio-адаптер предоставляет существующие проверки Lingvamyxa (LMX)
+Этот stdio-транспорт используется штатным `tools/lmx_dev/entry.py serve` и дополнительным входом Astra. Он предоставляет проверки Lingvamyxa (LMX)
 клиенту MCP в среде без `fastmcp`. Собственный код адаптера использует только
 стандартную библиотеку Python 3.11 или новее; `fastmcp`, `mcp` и `anyio` ему не требуются.
 Зависимости существующего backend сохраняются: например, исполнение Windows jobs
@@ -8,7 +8,7 @@
 
 **Это средство чтения правил и проверки поддержанного синтаксиса, не реализация языка.**
 После архивации прежнего `lmx-dev` документационные операции отделены от старого
-bootstrap. `get_spec_rule` читает актуальные файлы через собственный `catalogue.json`,
+bootstrap. `get_spec_rule` читает актуальные файлы через общий `tools/lmx_dev/catalogue.json`,
 включая `lmx-dev/redesign/astra/01-LMX-rules.ru.md`. `check_file` в режиме `syntax`
 без точки входа/closure и `check_doc_examples` используют восстановленный
 `lmx-dev/js-parser`. Для них нужен Node.js, но Python-зависимостей нет.
@@ -71,7 +71,7 @@ python3 -E -s -S -B -X utf8 /absolute/path/LMX/tools/astra_mcp/entry.py
 
 | Инструмент | Маршрут |
 | --- | --- |
-| `get_spec_rule` | `SpecIndex` по текущему каталогу Astra |
+| `get_spec_rule` | `SpecIndex` по общему текущему каталогу |
 | `check_file` | syntax без entry/closure → текущий JS; остальные режимы → worker |
 | `bootstrap` | `run` → `bootstrap:smoke/selfHost` |
 | `check_docs_edit` | `docs_check` → `DocsAudit` |
@@ -120,7 +120,7 @@ python3 -E -s -S -B -m unittest discover -s tools/astra_mcp -p 'test_*.py' -v
 
 ## Каталог текущих правил
 
-`catalogue.json` этого адаптера индексирует актуальные документы и карту ремонта.
+Оба входа используют `tools/lmx_dev/catalogue.json`; локальный каталог Astra служит резервом для изолированных тестовых корней. Каталог индексирует актуальные документы и карту ремонта.
 Связи на архивные планы удалены из этого каталога, а не перенаправлены на случайные
 разделы. Каждый ответ содержит файл, anchor и SHA-256 точного текста раздела.
 Канонические генераторы документации остаются прежними; каталог не содержит

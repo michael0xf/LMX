@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := math\sdl\HasExactlyOneBitSet32(x)
+matches :int 0
+flag :native_bool math\sdl\HasExactlyOneBitSet32(x)
 if: flag
     matches += 1

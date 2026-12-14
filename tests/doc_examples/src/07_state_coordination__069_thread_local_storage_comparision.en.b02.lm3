@@ -1,0 +1,6 @@
+CounterMessage:
+    count :int 0
+    return: int
+    next:
+        \count += 1
+        return: \count

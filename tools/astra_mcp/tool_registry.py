@@ -50,11 +50,11 @@ TOOLS = [
     tool("catalogue_build", "Index a manifest, tree or source files with the existing bootstrap parser and "
          "analysis. Saves a derived SQLite catalogue under build/lmx_dev, takes the existing lock, and "
          "does not execute LMX or edit sources. Backend diagnostics and freshness checks are preserved.",
-         {"scope": {"anyOf": [FILES, {"type": "string"}]}, "phase": PHASE, "entry": TEXT(), **PAGE}, ["scope"]),
+         {"scope": {"anyOf": [FILES, {"type": "string"}]}, "phase": PHASE, "entry": TEXT(), **PAGE, "tree_root": TEXT("lmx-dev/kernel-3")}, ["scope"]),
     tool("query_catalogue", "Read current graph facts with the backend's named query or bounded read-only "
          "SELECT. Existing authorizer, timeout, stale-file checks and pagination apply; no arbitrary SQL writes.",
          {"query": TEXT(), "parameters": {"type": ["object", "null"], "default": None}, "sql": TEXT(),
-          **PAGE, "timeout_ms": NUMBER(1000)}),
+          **PAGE, "timeout_ms": NUMBER(1000), "tree_root": TEXT("lmx-dev/kernel-3")}),
     tool("check_doc_examples", "Inspect LMX Markdown fences or source files with the restored current JS parser, "
          "independent of lmx-dev/old. Report source structure, spelling errors and unsupported forms separately. "
          "Nearby negative-example prose is marked for review, not hidden. No execution or semantic proof.",
@@ -64,7 +64,7 @@ TOOLS = [
          {"revA": field("string", required=True), "revB": field("string", required=True),
           "files": deepcopy(FILES), **PAGE}, ["revA", "revB", "files"]),
     tool("service_status", "Read the real backend coverage, compiler window, locks and worker identity. "
-         "Adds the separate tools/astra_mcp transport identity and its freshness. Does not open a compiler "
+         "Adds the shared stdlib transport identity and its freshness. Does not open a compiler "
          "window, run a parser/build or claim this adapter is a language reference.", {}),
 ]
 BY_NAME = {item["name"]: item for item in TOOLS}
@@ -114,7 +114,7 @@ def route(name, values):
     if name == "check_file":
         return "run", {"operation": "check:" + values["phase"], "file": values["file"],
                        "closure": values["closure"], "entry": values["entry"]}
-    order = {"catalogue_build": ("scope", "phase", "entry", "offset", "limit"),
+    order = {"catalogue_build": ("scope", "phase", "entry", "offset", "limit", "tree_root"),
              "check_doc_examples": ("files", "offset", "limit"),
              "graph_diff": ("revA", "revB", "files", "offset", "limit")}
     return "graph", {"name": name, "arguments": [values[key] for key in order[name]]}

@@ -1,0 +1,1869 @@
+{
+  "format": "lmx.library-help-source-audit.v2",
+  "status": "PASS",
+  "mode": "BOUNDED_SOURCE_AUDIT_NOT_P0_NOT_RUNTIME",
+  "counts": {
+    "translated_brief_fields": 582,
+    "brief_translations": 181,
+    "native": 181,
+    "topics": 181
+  },
+  "errors": [],
+  "source_sha256": {
+    "docs/core_catalog/bindings/index.json.gz": "edd7d3020b6601d973fc57ca96cb977058ca0cfe269dee13c842913d3faa81ed",
+    "docs/core_catalog/help/library_topics.json": "6510860a02d7e02d08ad7903870bcde85509aa863bbc26ab6183ca7aed8e101f",
+    "third_party/lmx_c99_compact/SOURCES.json": "5bf3ee3e7348d620e9492e73bb61923a266782a019d95e9bba15ce8df85361b5",
+    "docs/core_catalog/bindings/_help_index.lmx": "b87c0f61a9dce882289ca840eb5efd37ab03889a854b323c1333809d1154d5b8",
+    "docs/core_catalog/bindings/document.lm2": "79b5c0b5d80746cbdfbe81e58812f943d6b6cb5a00206725bc1d59d01b64db2b",
+    "third_party/lmx_c99_compact/vendor/jansson/src/jansson.h": "899dc9038f70430e7c5fc6d76cfc85bd0bd7dab04e600ef8be882e097838c627",
+    "docs/core_catalog/bindings/acoustic_jansson.help.lm2": "4b9cab3b5726f7b96b5867dff5f4a6b21de469ecbef0f1f32dc61e8a6525e772",
+    "docs/core_catalog/types/type_table.lmx": "7b01400c110019f6e97ff006dcc728b5d2b235dba79706ab2241522c7abe3e43",
+    "docs/core_catalog/bindings/native/acoustic_jansson.lmx": "3462839190827861e26ce0d67035a6d9a2b0d6a8e6568414cef6880ed51336a1",
+    "third_party/lmx_c99_compact/vendor/jansson/src/version.c": "d7b8a2d504bc00fe354e4d4ac83cbcbe0b08f8c32583f837b6f39f9f25eb40b7",
+    "docs/core_catalog/bindings/audio.lm2": "f78f137b80197b3514e9fa6ad91b6788c02b228d287f1c1eb567f35e44cefb77",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/include/liquid.h": "46504495da2f510404d6c4c2a4d9116e01eaab89e60aed511823268c706f1c1a",
+    "docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2": "95aa83f27a4dde5f4da41c219d96a5cb24f0065c20efaadcc74b58cd11c52bae",
+    "docs/core_catalog/bindings/native/acoustic_liquid_dsp.lmx": "0b17600fae0f7567ed00dcb8b4d60624a37875a91efbefd63638b49df49e9281",
+    "third_party/lmx_c99_compact/vendor/liquid_dsp/src/libliquid.c": "5882114297c4c54f3cf53b9d764afbf90b5103acaef97910375c94f873b9b74b",
+    "third_party/lmx_c99_compact/vendor/quiet/include/quiet.h": "573158b39ea44a2c80310d086eb5a4df8fc139a07354bfe4d628eeb3f39c2f95",
+    "docs/core_catalog/bindings/acoustic_quiet.help.lm2": "9aac04dee7ba4b9de4fea0b09f20ce70c7e0afa5df20d390131231bc7367a477",
+    "docs/core_catalog/bindings/native/acoustic_quiet.lmx": "f5de2c9273770f959ea56ca29c112f5491eee8fe123259de73056021885c4bc1",
+    "third_party/lmx_c99_compact/vendor/quiet/src/encoder.c": "114486c9b7ebc2591e458047fe9785c833f809a2888ca79cfc5adc12331b9b74",
+    "third_party/lmx_c99_compact/vendor/cmp/cmp.h": "91efba2868cbd8b89b648e75f922bd1e92d42bddd5eed953bdb9382c18bc1345",
+    "docs/core_catalog/bindings/archives_cmp.help.lm2": "158221de66df97cef1e990dfddb32a1f64a514f3d248ede607a8ad362a06fd09",
+    "docs/core_catalog/bindings/native/archives_cmp.lmx": "863f309a2323fb2059f4e8e96423a80a9e1fca32598d686047b74a48a438f25e",
+    "third_party/lmx_c99_compact/vendor/cmp/cmp.c": "ae3beb50d7dedd9b697c3229a63c407693e5c75176659c09c9295f5e74b8c46c",
+    "docs/core_catalog/bindings/archive.lm2": "8058aa691fbf4f7975ff1bc62ade359191e4467a34ed2318c83c3cdee3949e70",
+    "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.h": "d61105d9b2e3c957e2c2a25fed7c6f7f9c7b676914369c30ff29913fec653f63",
+    "docs/core_catalog/bindings/archives_kuba_zip.help.lm2": "a786210861ff0e038602ca9aa11bbb07699ef126e69684f5bbc117005b2a05e1",
+    "docs/core_catalog/bindings/native/archives_kuba_zip.lmx": "bf7a4335374e989b94793270d6e80878fdf1800a440b2672ea69aed7c9f15dc0",
+    "third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.c": "510b20d9bca1c201f6feecc8714b0388ff902f5286f88759c63659193ef0173d",
+    "third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h": "75ff8362de5ef390c286adfec246f16eceaff6dff1090a80240495c47d88e923",
+    "docs/core_catalog/bindings/archives_lzma_sdk.help.lm2": "cbb6c741d75d97b1f52c2270921a3c4fb8e3352748501326e35dfc77d80f1c1c",
+    "docs/core_catalog/bindings/native/archives_lzma_sdk.lmx": "ed29fa8f825e33f4779bdd047942e98e0e9b86e15973bffdef94f72fe3946317",
+    "third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.c": "6c826585a824f991488d16fc4fa236ab6abe317b8f853fea77282e31d5160c54",
+    "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-common.h": "f0854ffb018fcd5148afaaeda1207d8c744af8b200ebf97ec01a3c44724e5b3c",
+    "docs/core_catalog/bindings/archives_mpack.help.lm2": "a6170e6953a271263f5df7df9bbca08c33a65f02a64fa66d72b4f7455aa463df",
+    "docs/core_catalog/bindings/native/archives_mpack.lmx": "2d74f9aea231a78e28faaf85f60daa28a5eb01eda113802bfcbf7fafdb4c7ca5",
+    "third_party/lmx_c99_compact/vendor/nanopb/pb_encode.h": "9aa00fee4ff08adf0da16e33a55be08810ea657800a648dc78f82e89c60c10cf",
+    "docs/core_catalog/bindings/archives_nanopb.help.lm2": "87a7e2c3b8b43bf9679886ee312f78cc9d0e3eac4cf4659177c6f7c64af0327e",
+    "docs/core_catalog/bindings/native/archives_nanopb.lmx": "b51208236cc5cc31a9ff2eaf0107648d06ce3c44fa99af96725bf098aa801915",
+    "third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c": "debb0714dff8d1515b9724eae45531cad912f12028a0311fc3e2c694689e1fed",
+    "third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h": "cad5fadfeea9087daa99d72e9533810dc2dd7b96c6cf5efc4b4be0b49a307af2",
+    "docs/core_catalog/bindings/archives_zstd.help.lm2": "fac801c08a7f41fd87f8e887187a06280443360d2ae7ae7cd57392b6ec1b4126",
+    "docs/core_catalog/bindings/native/archives_zstd.lmx": "68fb19a85dc4c11aa0f565641688eee57502f3b0d1531600e08b2aa3e08619d1",
+    "third_party/lmx_c99_compact/examples/checks/formats/zstd_roundtrip.c": "d5cbf77ca97bad9288bd5baedbad228ab51a4301b927da04dc6d7bad697e2952",
+    "third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_compression.c": "5d1eb4d0493c8737021dfc71ce9c3bca6140535206ec6f3a8553b4283fe8d5b5",
+    "third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_decompression.c": "da7aa186c0b759e762d4c909e75fb72be02fa243110072fd631e5d0d96cbbb67",
+    "third_party/lmx_c99_compact/extensions/archives/generated/zstd.c": "7a7232509e724d04489f4ff38ea502cbb86968ad5da6c494b6c4b6b7cb2c3624",
+    "docs/core_catalog/bindings/math.lm2": "85124dfb468e32dc0043a2a4ceeb5fea9d17fa95cd3b47650832c107802ca896",
+    "third_party/lmx_c99_compact/include/lmx_cephes.h": "e5dedfc20c4b1da3962f0995102364cfa2fd223f1104865d63d5b0cf77b70ea3",
+    "docs/core_catalog/bindings/base_cephes.help.lm2": "fa59c01475a95a30ad5a3141b26080eb8ca633021d72cf1c9ad6812ab4a53610",
+    "docs/core_catalog/bindings/native/base_cephes.lmx": "1d36837e226fcdf77e3398e527efa30606a6f2159aecde2397b1287642cdbc1a",
+    "third_party/lmx_c99_compact/vendor/cephes/cprob/ndtr.c": "19f69c9bb809941b3b781e649380d87a658ecde895483e88dabc86f9369a834e",
+    "third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h": "b5784bdccf178769ca56ba1bf2ebd8f5853dfd91a219ac88bfb7f62f04e4a4b5",
+    "docs/core_catalog/bindings/base_cmpfit.help.lm2": "d21ad6fa1683c21119a5689c67a04c46399d04732d8078d046039ae56151341d",
+    "docs/core_catalog/bindings/native/base_cmpfit.lmx": "0a14a33d571a01b369e38bab1f03a199d95ca3377036928a8afed2e26ca8c0b6",
+    "third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c": "77e9b3e8381991d7bb7d1c5d56d59fd6e34baf6795ef2523b8db97495944d43a",
+    "third_party/lmx_c99_compact/include/lmx_quadpack.h": "2df759bec0abcf4870cb3e36e2a9c76cec30cb6d352517c35025aeff5ce9887b",
+    "docs/core_catalog/bindings/base_cquadpack.help.lm2": "d1c7d5ca42e893ff285cf4ead24d08269268bcfa0009e57732d1409cfa923847",
+    "docs/core_catalog/bindings/native/base_cquadpack.lmx": "58d73ee9d9a4df5af96e0761f2bef0fdfda195f94cff051b364b2d1481376465",
+    "third_party/lmx_c99_compact/vendor/cquadpack/src/dqwgt.c": "04357d07a854fa778524bc3ec05dcd8c38f0b69ee802a3859fbe08ec779dccc6",
+    "docs/core_catalog/bindings/net.lm2": "9ace06f31de0b86c861838e587ae71b80a40c763d6365c8d6ccfabf7b1d4477b",
+    "third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h": "ad8989a81e79b407355e14d673410d51420bfec48287f4b890d0b211d9235ec3",
+    "docs/core_catalog/bindings/base_curl.help.lm2": "9bc5947b7107bc22a96f3aae0ccf1405fa12d1ee4251119dbd6a2326710dac79",
+    "docs/core_catalog/bindings/native/base_curl.lmx": "212fd8c1c0e89d61fc77cdeec5ae5f596211db2ae7b312c31314ca83b4f68c62",
+    "third_party/lmx_c99_compact/vendor/curl/lib/strequal.c": "d0f52ffd191d7cd7118980a1f479fdc63501d583b1a4e4317a3aed19a757ec32",
+    "third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c": "b110bc84914cbb3d6a476dfe437270f19c0259fc98f5754bd772a78d731288fc",
+    "third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/getinmemory.c": "c0b2632d3fccbd7e78062e3b24ef33b481ab06b67335a294cff24afc0a18ceab",
+    "docs/core_catalog/bindings/number.lm2": "b88ce75972299131a03d0cc9054f08360b2102feb173629abac1bc23d4c48b5e",
+    "third_party/lmx_c99_compact/vendor/decnumber/decContext.h": "cb5b35f10a36ccf0bb0a4024a9fa0b0540cffc3cc9d7254a180d329dba8d71d4",
+    "docs/core_catalog/bindings/base_decnumber.help.lm2": "654cb67e6cc0ee5869c3bfe32405f80f9992215364e0413dd4a156d57948eed0",
+    "docs/core_catalog/bindings/native/base_decnumber.lmx": "228b8224f989bef4d7e8f0bb7c145f131b155d43d6dd398468efebbda4f19f70",
+    "third_party/lmx_c99_compact/vendor/decnumber/decContext.c": "7cdfe36ed417679a08b300a3541336561ec51b480584acec96f91eefbacb65d2",
+    "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h": "9d6c7ddf520932c0aad669c86c064a24e571e594681be9f1491c14c9c9c75693",
+    "docs/core_catalog/bindings/base_kissfft.help.lm2": "bcff4c23ec4d74af2576037480f5f5bd716e0e7cf0c130e671a8d8c36ed417ef",
+    "docs/core_catalog/bindings/native/base_kissfft.lmx": "d7bd610c48591593b7127e25883ae4825cdb93f4460d6d3252c7ac1aa95cac98",
+    "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.c": "3e8af99313c7e94f952ac12db46d3d5c5dd4a9bf93e0c32d43efa5fe39724051",
+    "docs/core_catalog/bindings/seq.lm2": "6c42a1052406a98da09501f99dd74155be2ee5dc6934a8f74fce6d91a3681f9a",
+    "third_party/lmx_c99_compact/vendor/klib/kmath.h": "a9b257ce7f577802f6bc19fe477d68d2c106433a3256ebda83081bd2c72297a0",
+    "docs/core_catalog/bindings/base_klib.help.lm2": "0bef3851cf6a5aea7b4cd89108731e4fe0496b5dc48522c21577b0388a6d7bfc",
+    "docs/core_catalog/bindings/native/base_klib.lmx": "130b508539ca5b85ad8d9b6b2db153ae82dac05fc90b81674204e0a3715d4d34",
+    "third_party/lmx_c99_compact/vendor/klib/kmath.c": "892b488162ac38c0140ba7652f7cd0965b8483a526ceccf6a8d066d5237c96d3",
+    "docs/core_catalog/bindings/crypto.lm2": "f934a2c1d2fd2e4c3000343e1a18dc2ca2e4f4ce556a9d63aa8080e21cad4cd3",
+    "third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h": "ded06ba339dfb2e2a5442f8838b7dd1428879828b88c79f20b72c1b3f85782a2",
+    "docs/core_catalog/bindings/base_libsodium.help.lm2": "10ffa90970257aee8a532b1ca1a2f971b840f73eed38e0748cce4b36a9a0b213",
+    "docs/core_catalog/bindings/native/base_libsodium.lmx": "56ba6cf07f62bf2345d78c1e6d8e9e80e196c4a2b3dfd70abaf154700d128775",
+    "third_party/lmx_c99_compact/examples/checks/network/sodium_crypto.c": "786831e0bdc02eb3844615c9adc2b9631557aa9ead89111c18a700ba25ceb181",
+    "third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c": "96b73322fa01edd4c0eb8eb6105a49bf1603154f998745c49a4b9aa2e56ea092",
+    "third_party/lmx_c99_compact/vendor/libtommath/tommath.h": "6545eceb38774d415f1c9a1fbc600f14927df5e21813eed8f1b06d3626f85c1d",
+    "docs/core_catalog/bindings/base_libtommath.help.lm2": "0abe46fe75403884c369250e56648421976cdf108c5c67ff83f676f33f2f1015",
+    "docs/core_catalog/bindings/native/base_libtommath.lmx": "068ea5b351883dcec34c421b448b8d9e91ccc813fb66127624625eb2b9aade26",
+    "third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_rabin_miller_trials.c": "aadbc876c2c8ce1881a98b5bd1755b6f33033b834913a1643b96934154973144",
+    "third_party/lmx_c99_compact/examples/collection/precision.c": "09909b1ab7f24bfb69ea3f1e6907f04a0130a3abf38d38bdc9b2f2588e3a7194",
+    "third_party/lmx_c99_compact/vendor/linmath/linmath.h": "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311",
+    "docs/core_catalog/bindings/base_linmath.help.lm2": "a915c376991c6a27b8074b7d988fb5a548eab2501e7127395f2b18a1cc0aff60",
+    "docs/core_catalog/bindings/native/base_linmath.lmx": "70399346ef8f29bb797767296383b0cf493a712593688b61b99483afdbbf1e56",
+    "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/version.h": "ed3e527b2f2ab3b9c9e2633a1a49a764fb3854fc44835afa07f325ce671334de",
+    "docs/core_catalog/bindings/base_mbedtls.help.lm2": "1c9e852d3f525124e183551e1f592f897fa6f4aafeaf8bb950f2dcadb4a02d83",
+    "docs/core_catalog/bindings/native/base_mbedtls.lmx": "ab1d0d8a6c58fb9f599f618693c0b9cbcf5b3ce7b8c0dd9a663835a5772b2b6a",
+    "third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/build_info.h": "4bb715278f3199298220b930514ace4f461ed0e9ff27b656d6e2616a1ca3287f",
+    "third_party/lmx_c99_compact/examples/checks/network/mbedtls_config_crypto.c": "53ae508574b0bbebb0a889d228aabb83e65ee4b527eedd1a10b1db22bb75a6a3",
+    "third_party/lmx_c99_compact/vendor/mbedtls/library/version.c": "8a76e2b4647b9d26eaa49a9f297f245c99b2a2f05a29e30227cfa9fc6a95cadc",
+    "third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in": "1e315cb8c3823639ddc275febe5ba8270b0f2abb4113b6d21501e6362bda1ad5",
+    "docs/core_catalog/bindings/base_mpdecimal.help.lm2": "2309cdadbdb7241e6a3c11dbf657b843a2f777d78623d03f369bbea5a4c5b960",
+    "docs/core_catalog/bindings/native/base_mpdecimal.lmx": "5913f1325caec07265d4f6ad911b1df7c43741124cdef09873daeaff65808299",
+    "third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c": "04f7291a2f132e6faa562f67ed7d59625584ec10e23bcad79c5f7412ac1eab39",
+    "third_party/lmx_c99_compact/examples/checks/scientific/precision_mpdecimal.c": "745a2d801d822012d3f2014802af0fde921c87c8d5225dffe9998d1a15ad74e5",
+    "docs/core_catalog/bindings/code.lm2": "b5f5bb2eedc92f99480b28d82cc8d24f4fc687a27de76b236ec832df69f0c072",
+    "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h": "98212a59477a413034e51e77d31153cb478771528b22048e548355b9fbf5056e",
+    "docs/core_catalog/bindings/base_sljit.help.lm2": "45a7c6cfa6a02e56b6c3ff27f1c362220799f1642161eaa5f2c7c7b94ddfc008",
+    "docs/core_catalog/bindings/native/base_sljit.lmx": "44513b096b511d7a2899e8d5232eacea532535f6cbea906e38cb12a1090cef59",
+    "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.c": "a8ab301281e18970ee7459e484cfb83f07abb673fdac3aafc81393ddcd8f104a",
+    "docs/core_catalog/bindings/random.lm2": "b46515ed2a16ad69cbebf9378f782ba6ecdc23e1f260d4e8269d4dce7a7bc24c",
+    "third_party/lmx_c99_compact/include/lmx_sobol.h": "e6470c04950569104c402d0af5dd95168ff0718e581d8684f4e3bafdb03eea38",
+    "docs/core_catalog/bindings/base_sobol.help.lm2": "0395c84b8c0f54af4e1a469de85a531107d3726ac0ba9b019975ab9a950f34d8",
+    "docs/core_catalog/bindings/native/base_sobol.lmx": "f90032e3c3f67b7bb715ddb42183db0fb0cc320f4c4d62a4856096dc2ac2713f",
+    "third_party/lmx_c99_compact/src/quadrature/sobol_c99.c": "92c78ea4816e0b56e418dc65d413053a59dafff1ec8405017229612defa521c6",
+    "third_party/lmx_c99_compact/include/lmx_sparse_grid_hw.h": "5139f8b3637015898c967b124b1ba66baf60bc3bde856d5bfaffd8bb46cee6fe",
+    "docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2": "dcff8e8675319953ef5f079d79e06a29f2d60fd42e7633b1e91adc126f2ef59f",
+    "docs/core_catalog/bindings/native/base_sparse_grid_hw.lmx": "72974e5b577f68974e0ab99577296c2f9a4457abd3cc64981079a67f76a074bf",
+    "third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c": "3df031662b9f661fb45c06e6a04729b29740926d325acc9d148aa568e06bc7ac",
+    "docs/core_catalog/bindings/db.lm2": "25e6e3313ca3e63ec59f0df8da8e4a2d06711ed509cb1cf1bb4afab7607e20a6",
+    "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+    "docs/core_catalog/bindings/base_sqlite3.help.lm2": "513cb36a62356966639fbcc9a20a57eb7549af5a1d9753ab005164099f5c3c45",
+    "docs/core_catalog/bindings/native/base_sqlite3.lmx": "c67c45efc977bf8198ec822696147be36b95cbaa1e01143f021fce8b977d5e29",
+    "third_party/lmx_c99_compact/examples/collection/sqlite_memory.c": "a3d4a853f944f288ee8f515b4949bf922143922af86ef80d1e26263dcbdcc4a6",
+    "third_party/lmx_c99_compact/examples/checks/network/sqlite3_memory.c": "9380820c6070dcd082129a780ef268f7e1ee4c6733788a22a33f00faa9268025",
+    "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
+    "docs/core_catalog/bindings/image.lm2": "21ca5b4a9f72752100fcbe77a2c082da7a3003b093abb0b7269fd3046a2c4095",
+    "third_party/lmx_c99_compact/vendor/stb/stb_divide.h": "360215aa247252faa3886defc593a7c2564f40963e5b01e5792c4d8a1af04e37",
+    "docs/core_catalog/bindings/base_stb.help.lm2": "fbd55f85afc889cf2ae2d85513b31c8a409db4dbf5b2dbe8fc52749391ef7514",
+    "docs/core_catalog/bindings/native/base_stb.lmx": "866a227b80ff4601a4be489fc9cac58bb3ba37f5ce0c2c6e0ecffc4c18c3bc71",
+    "third_party/lmx_c99_compact/vendor/stc/include/stc/cregex.h": "fd2bb0ea61b24846194412e85c726bc50709153a18535c0ec3f383d485d14418",
+    "docs/core_catalog/bindings/base_stc.help.lm2": "ba4b7ba2a64fd5583412132f2a0976c6d015aaafe0b2b88fe6c52d2c9135171f",
+    "docs/core_catalog/bindings/native/base_stc.lmx": "a8956a0f2dbeba517800f027a5ffe1c026790b0067693ae02c3b3ae4763b2c6f",
+    "third_party/lmx_c99_compact/vendor/stc/include/stc/priv/cregex_prv.c": "ebbe3553c8c829e76b8be1307781e4680dc524245b48ad67d227fa9d18d1afea",
+    "third_party/lmx_c99_compact/include/lmx_stroud.h": "dd389c4aa814bbc0e7ed6a206aa31bb68e21e974677634c09ceda0c311d0e6d6",
+    "docs/core_catalog/bindings/base_stroud_rule.help.lm2": "888c91bc2792b11adf718ced467a5982d1573850944472caad4fee21f87859d5",
+    "docs/core_catalog/bindings/native/base_stroud_rule.lmx": "09bf49e7fb9d6c8b33f119b4ed3d82c9ced1dbe2b4ff3f0202b5cf672a464199",
+    "third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c": "77d88cec7a42a14a5dfabd0564bda4b0a14442a2c30edd5152ccb290035b8ba2",
+    "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h": "f0a0ccf4f02be8b3db04b1230dc1699102cd32aa12e2a64f20f39e8dfbfa689c",
+    "docs/core_catalog/bindings/base_tinyspline.help.lm2": "7f5226ff8c51ac5a9538b345acebcf1695ae976f4e8f42170d8c13a34f40774a",
+    "docs/core_catalog/bindings/native/base_tinyspline.lmx": "260b3e2c6b77f9e3df3fc7b12ff2983f264afcd648756a6a5b7b0a0597f9f6a2",
+    "third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.c": "39d5e8ee19e378dab0c5b17c4d67e3c7eb8948c1b1354f8bd5e52fee9532617e",
+    "third_party/lmx_c99_compact/vendor/wavelib/header/wavelib.h": "b3c457abb982b667e0916d33e9676ee77c112b2fa1868eb579737084c0fd97d3",
+    "docs/core_catalog/bindings/base_wavelib.help.lm2": "0ddc9b4f59697e54bed1c8a43b2699c966bd7bb55084ca34f3ef93db5773faa3",
+    "docs/core_catalog/bindings/native/base_wavelib.lmx": "b4fa45edb15ca48d13584bd9e74e0a9489b6c11c57e3f8936f4f5d9f6a878b47",
+    "third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c": "abedbddca76a6cd2a74a0b14eab2ce49fce13d482d4003b75f83bf7442a88e40",
+    "third_party/lmx_c99_compact/include/lmx_rng.h": "8d63209d1793b635d5875df6b7fa3cff8cbeac08faf152184a2a1e8856c48d77",
+    "docs/core_catalog/bindings/base_xoshiro.help.lm2": "221facf09f114db89daf925ca9973c81a67489117ebe84bb979babd7f52b7d52",
+    "docs/core_catalog/bindings/native/base_xoshiro.lmx": "8398db1c1630bc653c76aaad5284cd350c40f564d4fa20537f2a89fd66c221e9",
+    "third_party/lmx_c99_compact/src/scientific_rng.c": "6b3513332564d062b67c9376406fc237f77558a5e4c4dfb36ea2085fc285b2dd",
+    "third_party/lmx_c99_compact/vendor/zlib/zlib.h": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801",
+    "docs/core_catalog/bindings/base_zlib.help.lm2": "fbf79d9024d639554f6b29f8de4927ccb5852ab4c9107c510044d8ac9a27411d",
+    "docs/core_catalog/bindings/native/base_zlib.lmx": "c8a7a348069883fdd1cdea8c49638539ceb07865717ed9471cc3c6bbdd7adf2e",
+    "third_party/lmx_c99_compact/vendor/zlib/compress.c": "5366b48da2beadd0bde7f476ed3b0adcf31a3b7f8ad6b616b32d5212cdca0980",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h": "7a089cd519ec07ad0a19b17a431e4d42eebf33ba29805c2a0d674e36fa4383fe",
+    "docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2": "c8fda182ece9fea8297c50c5779a854e04041635b57c17c6ae14e14350df7ff6",
+    "docs/core_catalog/bindings/native/bundles_extra_cute_aseprite.lmx": "7026064c7a575836aafc53fb3bdaffab952853a9325cbbe8743051c0224b42a2",
+    "docs/core_catalog/bindings/geo.lm2": "91ddc0d96bbd5af5719f32c1a7b9f961fa075bbdc0ee41cf17166a57dd2053aa",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h": "4cdbba9019c9eb11c097fb64124608e8e16c0fcbcdb3579466af849a2ea14a5b",
+    "docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2": "12bf15c74a2d33b52356505e47ecc53e36e28141dbbd26296e355bbafdbbb7ae",
+    "docs/core_catalog/bindings/native/bundles_extra_cute_c2.lmx": "3457d14f1dbc352b022de9d9dca684d15f2929e06d44f64a36934797bcc6648e",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h": "2c38ff7b0474f92ff65c05e11df1cfc672b4bbe07f18e119e1ee9ac0b3e6ef5a",
+    "docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2": "4801582cc3472708e02b879434a64c78c351b361f2269fb34334bb96881e9362",
+    "docs/core_catalog/bindings/native/bundles_extra_cute_net.lmx": "309dd6d2afff67de8f6e99e4d7f1819f3398e3c283bc35d8a68142b19f61a2b9",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h": "f5b224bfc6fbbca43243c5121cb94365c6d1c5c6087c26396983f9dc8e905443",
+    "docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2": "a5ed3bade470b966373deb421905efc41f02a1ff679bed697369987bd5b6fd82",
+    "docs/core_catalog/bindings/native/bundles_extra_cute_png.lmx": "f0531e7c1dcd3a28b7354d2a6f17634fb0458949a1dad8c8d1c7d4271215202e",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h": "43d173bbe8c0190366e8854963c5d72a058957dcc53f6b53aafaf50e12fbcda1",
+    "docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2": "daabb6a49225a1798cae4b5654dd6918fc2efab9f6ed439c6981d1471f3fe445",
+    "docs/core_catalog/bindings/native/bundles_extra_cute_sound.lmx": "e94d9a571f5314466a9e7bddde69001cbf58d8bb6793f8037234e6da5a5cdcaa",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h": "706c91aed4080ba11836219a1377aeead7703039487487db844688c89ff7b32c",
+    "docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2": "5d7cbd7d0f39d5f2d737ef6c2406f12c4420bcc283b6a44c36623f5eab4460f9",
+    "docs/core_catalog/bindings/native/bundles_extra_cute_spritebatch.lmx": "93997b8406e8920840840bdad21f037ddae472342a8322d9580fe86535b1b10d",
+    "docs/core_catalog/bindings/os.lm2": "bff4381e65b26a84d6dad8c916d126b0f8c5d4e1e251ad07327761febf2700d4",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h": "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5",
+    "docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2": "980753de7812cfcb9954963c42e3f7e39f7b356e0bb40f61a96ec49e3beb1466",
+    "docs/core_catalog/bindings/native/bundles_extra_cute_sync.lmx": "4ed71c4f941c8b4443334c73f124c3a8dd502e95d9c586c409a116703118a688",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h": "9e050b42d5f9c929d5834d2eee7907156d511a142bdd0d77b2dfee094902b733",
+    "docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2": "4377ebb3d1e4b1f0955cdaa129ca67f705793da7d20b4133ed7531a561a3ac0a",
+    "docs/core_catalog/bindings/native/bundles_extra_cute_tiled.lmx": "61bfa9d07bdf6c1b6e1ba9e425124581ef1473133ab6b2d81ea98b62713cf37c",
+    "third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h": "b670870d55fb1b399d381909923ecf6c1e8d0bde6f062f651141e010ccce0bc5",
+    "docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2": "b04beef00d72441699e0f236ba394ce72409009a6aacf3e07fd27dd024026436",
+    "docs/core_catalog/bindings/native/bundles_extra_ea_libc.lmx": "8413dfe6d953fb2efb00d5f2677dab1d3abb5cd3ced468b5737ceb7ceadc3623",
+    "third_party/lmx_c99_compact/extensions/bundles_extra/tests/ea_libc.c": "d0dcd6d94006c572a4918dfcfe00e5f97b4fb03cca5dcaf1ff7df0007649d203",
+    "third_party/lmx_c99_compact/vendor/ea_libc/src/stdlib/abs.c": "47556bf90c0f5e24bc58f15284b66a1049faad7792a448a53f6c09fd5afc9bbb",
+    "third_party/lmx_c99_compact/vendor/gb/gb.h": "dd69c3d4a726349f36a0273087eabf22be0e36ea5a427f53de1d82346465513c",
+    "docs/core_catalog/bindings/bundles_extra_gb.help.lm2": "4e05ad8776b6f1830067328fd46aa446f142f1de571ff8aa23baa8b0906ea6ec",
+    "docs/core_catalog/bindings/native/bundles_extra_gb.lmx": "78e8a822c5f599f6994e1f054dd31cafc40f00904b7e0d19786aa4d1bc0aa3d2",
+    "third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h": "8d403dbd0f5316e7bdc9c4d5409a0ae91bfc77909f483e51b247dccb644ccebb",
+    "docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2": "1bbfd89f10706aa6b79276b5662b6ab240b3105293bf56793c9c6554984be5de",
+    "docs/core_catalog/bindings/native/channel_codes_libcorrect.lmx": "0c680c67e677103b44b5eb13271410996f7301c53facb594b7c0b94ef0fdc42a",
+    "third_party/lmx_c99_compact/vendor/coremqtt/source/include/core_mqtt.h": "6baf6815f6d5317ef7d33dd120d675892fc0707e9a917974bcdaa1b76bf910d9",
+    "docs/core_catalog/bindings/control_extra_coremqtt.help.lm2": "cac7c92618cdbca13a81927c986f8d201f6147d85fe8dba1440d7834fc6954de",
+    "docs/core_catalog/bindings/native/control_extra_coremqtt.lmx": "f0913b5039a05d67ae81b057e3f728753b8f7761d2bbf12d8e5961f10b4aef90",
+    "third_party/lmx_c99_compact/vendor/coremqtt/source/core_mqtt.c": "77f01fc00f3e1adf49191a0019e446258dab214785c193337c4e43c847a574f6",
+    "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h": "74340a90523c4fdb172c6b5dab1078bab672c88642b21259e8cfec9a255da348",
+    "docs/core_catalog/bindings/control_extra_fixkalman.help.lm2": "a8a400c2014ce8218563111174cdc032995e4e73e14b56cac198f004fd3e5687",
+    "docs/core_catalog/bindings/native/control_extra_fixkalman.lmx": "52c38cc9ffe6213471f354b9ae14ceb098ab4024f03a395f3b49b231ee234a75",
+    "third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.c": "61853c6c6b1e0d4e7ac903e17d9ae420a7413fe680f246369cdb3e3855795c16",
+    "docs/core_catalog/bindings/sensor.lm2": "ec0f1df4f2d562e19f3834ea1186b072cc55e5e4b924f8f3d1b01c4113c3bf7d",
+    "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h": "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0",
+    "docs/core_catalog/bindings/control_extra_fusion.help.lm2": "9fb60e6e6e2053b6eaf2f753dddd92c87e34092c59455126bc1d911612cd98fd",
+    "docs/core_catalog/bindings/native/control_extra_fusion.lmx": "1f4d54d1eb795de4a1a1cf36d6157ba34109297166318a6f8abed3c7cd6ee52f",
+    "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h": "f988b8397ed732b517f43277c71a0dc827d4d458f94fc6166b494e3f04f607e1",
+    "docs/core_catalog/bindings/control_extra_libcanard.help.lm2": "7f8ac615beffc3a9f86f4543752fc1cdcd5f5502294e1fbf1ccf9407495d8b8f",
+    "docs/core_catalog/bindings/native/control_extra_libcanard.lmx": "3f47f461ea3ef65e5860589c1fca681e124fdff73bb74280318896a1d394c40b",
+    "third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.c": "8d877424a4f9477b3c3b9d97e59e09c2e996d42303b3a7c854ebffc87b00bfa7",
+    "third_party/lmx_c99_compact/vendor/lwip/src/include/lwip/ip4_addr.h": "58f6c9a179e8719fb91f2b76b489be45e05365c3958dbba55f00a4d134adf535",
+    "docs/core_catalog/bindings/control_extra_lwip.help.lm2": "1091bdb8cd2ddf68bf3ae48949366090defc933f6de2a914620d4db6ffb21f85",
+    "docs/core_catalog/bindings/native/control_extra_lwip.lmx": "2f4423fa6bb72b21c294c62436f42bd5cf3e9570bb18ffa8586a8c384b35935d",
+    "third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4_addr.c": "b440b85c9e49e60510cfa61d40e24b0e2ad480e23a821a94017e42df09dcf8be",
+    "third_party/lmx_c99_compact/vendor/nanomodbus/nanomodbus.h": "169d0960b64848b4c3bedd3a1bf6bfe3a08b12f58c0fb47172e521af88b65740",
+    "docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2": "ded156d13a8a4efbc03f79bf46092e30658135f555dbdff58e1fc613d3bd0c79",
+    "docs/core_catalog/bindings/native/control_extra_nanomodbus.lmx": "683ec834be58907a297c6ceacefffd974f80e036faebef12e96bd76339cfa1d8",
+    "third_party/lmx_c99_compact/vendor/nanomodbus/nanomodbus.c": "5037b93817a787136472e551e3e5fd749bd5249d76da42bfa3725a3fce03bceb",
+    "docs/core_catalog/bindings/control.lm2": "df25400774bdf09860a28850d52fd24bb3dc5ca7c9e067441002bd633ae5dbb2",
+    "third_party/lmx_c99_compact/vendor/pid/PID.h": "c3eadfd29119d6aba3a685ec8c64d7fba063a017b9b7f41f3ec6463b2b42031e",
+    "docs/core_catalog/bindings/control_extra_pid.help.lm2": "1035521e4fed1ce32db09a16cc401cfa11f3271de63c418b9021a93cf9a0ae7c",
+    "docs/core_catalog/bindings/native/control_extra_pid.lmx": "17c95b4d28c3f1f8d8a68c5e0a0474a64f45c7551c9d095c1f00e085b74ecf88",
+    "third_party/lmx_c99_compact/vendor/pid/PID.c": "19a7b4c1f721489fc3cc8718c2487633ac75e9c3dbaec30400cec43e568b3f85",
+    "docs/core_catalog/bindings/text.lm2": "e3844fa058cd946c4b50a9e298efb6ba06a420dfc159bfad82febcf48a865ae1",
+    "third_party/lmx_c99_compact/vendor/ryu/ryu/ryu.h": "b7feab0ba1df5e9ef3d602f386592ad152491405e49b408fb21c0e0e9e6bfb16",
+    "docs/core_catalog/bindings/core_helpers_ryu.help.lm2": "27995450c148515720f1aa783c45c65831816dba0da4b2e64953b05463b01293",
+    "docs/core_catalog/bindings/native/core_helpers_ryu.lmx": "89b52c4ea2d7c8ffed376cd84b0dd41d7c19bfc45605460d3ac82a68e44e2dcb",
+    "third_party/lmx_c99_compact/vendor/ryu/ryu/d2s.c": "d24323c7eb77d63f1e52c415212b50060b776f0883525d907d04954fcd48cf64",
+    "third_party/lmx_c99_compact/vendor/tlsf/tlsf.h": "af5674205aab667ccf958bd22240949eed957118a18b408ca8961ab0d1874a00",
+    "docs/core_catalog/bindings/core_helpers_tlsf.help.lm2": "585d9fcaa60e320fb11b5dbc9626839f2987ad1b139a5fa36bba0fde66ee1077",
+    "docs/core_catalog/bindings/native/core_helpers_tlsf.lmx": "07abfce6459f0c7a0a9ab1e0889399fa91723a3cf13b59238ae8ea871c778b49",
+    "third_party/lmx_c99_compact/vendor/tlsf/tlsf.c": "1fced456e605054cacf1ec073d3b656d434efce3e6f9205de64f6d3453fd06b9",
+    "third_party/lmx_c99_compact/vendor/hiredis/hiredis.h": "bfbd8bfe2f1895e0944cb943bb7596b02f6a7914d2009c30174800abd4742b60",
+    "docs/core_catalog/bindings/databases_hiredis.help.lm2": "ffd8261c8509331582c77b52d6d4229377e2b368a54b35737abda879b48c9173",
+    "docs/core_catalog/bindings/native/databases_hiredis.lmx": "dbfdfd01a12efb916414019a4f2f5b7aaf59b471387f726869405e744171efe7",
+    "third_party/lmx_c99_compact/vendor/hiredis/hiredis.c": "d0a55d5673d37304484518d5f6ea32683020177ff069510d3bd43a8cba86fc74",
+    "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.h": "967eee00aecae55b49554877f07c4e30f0d80c973fc79d5b12710e74b8fe1714",
+    "docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2": "0e0915fdb9c34e478887b8d48a5a1eb7cc988a1aad09197c1d48bf54dc2218ce",
+    "docs/core_catalog/bindings/native/databases_mongo_c_driver.lmx": "26f12cacc7b3e38bb295c10591f930506bdae16f93303c528728a3adabea90cc",
+    "third_party/lmx_c99_compact/vendor/mongo_c_driver/VERSION_CURRENT": "067469e390f26227a9d84bb5d304fe59be7efbd46fd9d1ba0337d6fa2579e6f7",
+    "third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.c": "12cb69b088dc4ca405a2dc6c721179403f97b6539851788547902a297981fb4f",
+    "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h": "e378a21c084bf1f288bb799de827bb26906efb024255f1ecf1705ea13f11c6ec",
+    "docs/core_catalog/bindings/documents_cgltf.help.lm2": "a4023a65b2e1f568bf7fb577b8c545b569dbea0a036d6e0f81bfb75648f84bea",
+    "docs/core_catalog/bindings/native/documents_cgltf.lmx": "5a2da926561ff7e4191738b56a03d037ccf23c9d9b8d9dd04777753a487931dd",
+    "third_party/lmx_c99_compact/vendor/ezxml/ezxml.h": "31a25f58829052448545304e3796096bfebd38ad802419641baa90d95b5d5b9e",
+    "docs/core_catalog/bindings/documents_ezxml.help.lm2": "a4b10a927a682044a80f81aca2d83af2b21204c65793ded472758bc96e78e7c1",
+    "docs/core_catalog/bindings/native/documents_ezxml.lmx": "9542809ab758886ff70db0700b310fb4ad54d2dee558a5eed7dd70deda8186c0",
+    "third_party/lmx_c99_compact/vendor/ezxml/ezxml.c": "8f60356fd37b5128e6a9bdfb15cbd83fe33cc8f32b12b4f6815fa18168e4b221",
+    "third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h": "9b3380a6d17ae901081f76f7d86de037d63631db815b5a8936b56210426f14f0",
+    "docs/core_catalog/bindings/documents_fast_obj.help.lm2": "c9d37fa997c76eadb411aa41f40754939de3c7bd575ea5f65c396e96774d905f",
+    "docs/core_catalog/bindings/native/documents_fast_obj.lmx": "74def6fcec2aa9a7ccbb0432271b7cc50dcd3c8ca243dca7715739695063147c",
+    "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h": "d3519232f4e2243f15d19fb7d1a783e63216247315165a8d8a20c3f22de3c66f",
+    "docs/core_catalog/bindings/documents_gumbo.help.lm2": "7db0101ac94a296f207da3a92b33a79839bc6c71b6a7931500b609c05b265c9f",
+    "docs/core_catalog/bindings/native/documents_gumbo.lmx": "90ae6dc6a2126c76e7ab6dc5ce9b862f3d5029f29a06d33a61ef7268b7fdfb8a",
+    "third_party/lmx_c99_compact/vendor/gumbo/src/string_piece.c": "08a92fb76160f82e5b6a0a2229892057903ec4b76dbce08c8723b6479de1b0e9",
+    "third_party/lmx_c99_compact/vendor/libyaml/include/yaml.h": "d5393735cb0a7f3affe718f68906f382fa98697d902f19f28b36041f96715129",
+    "docs/core_catalog/bindings/documents_libyaml.help.lm2": "f413a361e0a7a834dd37b40901df7fae558b528451df41182f58e4b285aced2d",
+    "docs/core_catalog/bindings/native/documents_libyaml.lmx": "8fc372c5dc6b62b91d3ad6b168c965b8bf929dd2436894e245d4011445b64bd0",
+    "third_party/lmx_c99_compact/vendor/libyaml/src/parser.c": "07166f896195b6244eacc11b582dd0eeae9ae0eba5e077b794f830c2f5a5729a",
+    "third_party/lmx_c99_compact/vendor/md4c/src/md4c.h": "d0c14762f1eac3cd9d1c08c3a287b61d93ee2382e5a22ee48f5a6f3ad2c2349d",
+    "docs/core_catalog/bindings/documents_md4c.help.lm2": "48e63f1ef87ee3280d5b62d521b7fb9db908431aca4f9c527e1f00e7098408f7",
+    "docs/core_catalog/bindings/native/documents_md4c.lmx": "1ae29553b80b4c10ee12759b6a47beffcf8ca56043e7ce687becdd15d2823c72",
+    "third_party/lmx_c99_compact/vendor/md4c/src/md4c.c": "b9102e0ddfdfd494fdda903f79c554ffaab7e87b4eeb85b4c113057dee3e0728",
+    "third_party/lmx_c99_compact/vendor/pdfgen/pdfgen.h": "2dafa8d27f4a9bb068b356e3345e8c7b30d72930053fb46a6ec4ea34ad373efe",
+    "docs/core_catalog/bindings/documents_pdfgen.help.lm2": "16eaba2d361ccd3c5349fb3cdf5785ffbd94e5cf8b5bc4d79eae9dd427ce1a30",
+    "docs/core_catalog/bindings/native/documents_pdfgen.lmx": "e8eca97f9c82219b43f8fdc63118f68e1b66de9a74c93baf0aabefe4397b4721",
+    "third_party/lmx_c99_compact/vendor/pdfgen/pdfgen.c": "5805efade0ff6124d039464c4513337aefa84852222649f08e4e192fcf0cdf0c",
+    "third_party/lmx_c99_compact/vendor/tomlc99/toml.h": "54743ee323a09a99f53e409de0e14890db0bd5afcd5ac7f0b867e6e238eb594a",
+    "docs/core_catalog/bindings/documents_tomlc99.help.lm2": "b3a365802366a87d6f1b44ca7850f4e6c81533d3cb31f33a95e80d5ef249b4a5",
+    "docs/core_catalog/bindings/native/documents_tomlc99.lmx": "f73e01ee9faec0b2087eada3af656374f5d1657dc62c7061c9c3263292dee8f1",
+    "third_party/lmx_c99_compact/vendor/tomlc99/toml.c": "1ed386df52a6d7a9ee8341c35af6689e15ecc78e053e246ede1a2eb937171e26",
+    "third_party/lmx_c99_compact/vendor/yxml/yxml.h": "6f79158a3811bf1fab575ef512b91ffc87a795f070b562f7fb6bcbf71fdd9078",
+    "docs/core_catalog/bindings/documents_yxml.help.lm2": "04a5256f123899b507430e3ad3a06e5fe63b908efb9e41a50eec094c3357b918",
+    "docs/core_catalog/bindings/native/documents_yxml.lmx": "0ea0a4d3f9861e23b83a81615933af0b6439176c6e9c911645151bcdef64b384",
+    "docs/core_catalog/bindings/ml.lm2": "30ad83001fe6c356d47fd1dbba4bc223c9cde94d15653abe99c4ce93647cda25",
+    "third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h": "b15946d1746e0543fe7183a1ecfe012e8433d8335fb06945632174a30031838a",
+    "docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2": "135185f438a38ad243a93016921c04f2a23b9fe61f098383e5ee01baed18cc78",
+    "docs/core_catalog/bindings/native/embeddings_static_embeddings.lmx": "bc12c363881ff03997e567ceee350eaf65ddb9afbb747097f84d36970d3eed15",
+    "third_party/lmx_c99_compact/extensions/embeddings/src/lmx_static_embeddings.c": "edff9060c3fe1ae53ca786539e1cd3a253f23590179980f3ed05cbd764a80b63",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/call/ease.h": "7c01e7840fcb58956439579a51259369a6fa25e52d7ce527120bda33a1ac40ad",
+    "docs/core_catalog/bindings/extras_cglm.help.lm2": "e05bb49a2650393250f59240e9dcd04afc3c2ddff03d1bf36e8e061e059f489c",
+    "docs/core_catalog/bindings/native/extras_cglm.lmx": "abbed3892dd1128b3b5fbf4e15fb50885c17af9d07bbc4ffac8979c500a44ee4",
+    "third_party/lmx_c99_compact/vendor/cglm/src/ease.c": "3c90f54a5043b2b84c816aa8583bdad46e9cd34e27458a5d6dedc149641da948",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/ease.h": "b9c510cd26d068b5ae7cf78665fbe359a6f7cfff36893360ba84c7662668bc55",
+    "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h": "e82df4bff37d18b5863b9e7486fe6bda1b6cda8c3b9ecebfec473907265cb589",
+    "docs/core_catalog/bindings/extras_qrcodegen.help.lm2": "c090cfb8e53579f749fac6b1cfa18144e1c6481b243bfccbc92f1cc3465507a7",
+    "docs/core_catalog/bindings/native/extras_qrcodegen.lmx": "3c57ce4cf509b7e7d7935e4c84b4e2a16b9c1b64e455112a7efd35a639ab1a40",
+    "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.c": "300eff07ee25baaa7578f20284411638154716379437391e7e689c0e6ce81403",
+    "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h": "49660ea710add2d6f304a1323f53190f5a2bf34db4dd160d633db0c3f22bfba5",
+    "docs/core_catalog/bindings/extras_quirc.help.lm2": "73a577f3bd32ec0f4b4af936aee29022c8bdb4d9a1cc2c71637eb464450783fe",
+    "docs/core_catalog/bindings/native/extras_quirc.lmx": "32532ac9a678adb2dd0601871bf20c1426945d6434a72012182bf5775c0c79ca",
+    "third_party/lmx_c99_compact/vendor/quirc/lib/quirc.c": "0294b6c56f8c021b256c4c153d70483368164c6cf0cce643e1b6be03ed3585c0",
+    "third_party/lmx_c99_compact/vendor/quirc/lib/identify.c": "c36e93edfbc92a795f3edc9ec42d9e89e4d00aa376a88d48cc2e8118542a5372",
+    "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.h": "8ba52081ac279e7e8cf9a60165e5ca9ff84f417f49c921dda7dd8635c2f720bd",
+    "docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2": "1cd908a640da124d3a3975001d781581ba18756e14b355f63a2e497db7aeb3d6",
+    "docs/core_catalog/bindings/native/extras_tiny_regex_c.lmx": "64a6396ad637aa945aae8b53b09b4c98cd6fa4ac862e9527680223b2a32c61b5",
+    "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c": "846f87cd2527d7e1cdacddbcfed973cf953e50ba5d3ef50b69f592ed8622a34e",
+    "docs/core_catalog/bindings/ui.lm2": "e4abf9fd10ca727427ead02249b9ba94dcf39fc54b1dbc37ef831ba800c3fc16",
+    "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h": "3d906f43209c858fa41852a8d2e1424547ad5939993b923be82ead5d7b7dd2ac",
+    "docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2": "e5e91fd690d46c9624d4e6aedc98188c496a1673227f4caa0d65e20ed00de355",
+    "docs/core_catalog/bindings/native/extras_tinyfiledialogs.lmx": "3a2d5b2b471f29edc07a151c83cbb78c9f1d87cd53b61f98f8915d37d237f6b2",
+    "third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c": "9a2113a00527333c2b4ad94d38c2b14f46e4180d982647b52c8ce0d89f608771",
+    "third_party/lmx_c99_compact/vendor/whereami/src/whereami.h": "963b9e636302016f176f6fcc740992f240cefa489c0fbc752b3c4abf43e468d0",
+    "docs/core_catalog/bindings/extras_whereami.help.lm2": "bceb8143df3e9b317129a1f8daedd503ecdedd2b6094a2336170967a11172987",
+    "docs/core_catalog/bindings/native/extras_whereami.lmx": "98775c834dddd85e2c72afff1fd0db3d286849cc030cc38abafef91874312622",
+    "third_party/lmx_c99_compact/vendor/whereami/src/whereami.c": "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2",
+    "third_party/lmx_c99_compact/vendor/genann/genann.h": "3da623e2d1c77db0e201acd3633b2bab3c0d8d012fba7e6d290b0b947f20fe23",
+    "docs/core_catalog/bindings/genann_genann.help.lm2": "8a9d6ff74e163fb0f19f4c74a49bbe9a6f800d578596770df966b781b26ea599",
+    "docs/core_catalog/bindings/native/genann_genann.lmx": "2c4d81c04d2609029f659f5b88064b08cb5229595956396f6a24fc62acd38086",
+    "third_party/lmx_c99_compact/vendor/genann/genann.c": "82b7da1dbc0bebd8bb22a08f1e794904aa5de9d9df355a679cd24c60a1266027",
+    "third_party/lmx_c99_compact/examples/collection/genann_regression.c": "73d358b8ef20dc8436705e85e04272c9793faacfee817b242a5904918f78d8ee",
+    "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h": "a964a747bc4f388fb3a93cc9bc379aebe4cdd78b3ee909c071be711b82db4b10",
+    "docs/core_catalog/bindings/geospatial_geodesic.help.lm2": "1dcd6a882057f66721b1e9dbf8f762ed3d543ec04d5f0b4aedd974f280a977fa",
+    "docs/core_catalog/bindings/native/geospatial_geodesic.lmx": "0f3f9fd34fa2d3ef6578f72b45609fe873bb16d07f47b471b5b64241675f2a4c",
+    "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.c": "87a91e0e30e7db839cbd1ef5aafea77487524958070565ff9155e50e9bead550",
+    "third_party/lmx_c99_compact/vendor/h3/src/h3lib/include/h3api.h.in": "917f63eff83e622c559712e6cbee8d1a37f7b7c1c9a22c8a04a091e23cb3023f",
+    "docs/core_catalog/bindings/geospatial_h3.help.lm2": "4fe66ce617c9345a653c5ae507a6b8455ca487181ef828020322947960588609",
+    "docs/core_catalog/bindings/native/geospatial_h3.lmx": "251496a35636a2d4d49b8493218e40cae8e2d629cb55844d75e6df3456edec62",
+    "third_party/lmx_c99_compact/vendor/h3/src/h3lib/lib/latLng.c": "5cf54a17dc33552cef84af4f8e40ccd861d53d361f782e924a93960caf6d0d03",
+    "third_party/lmx_c99_compact/vendor/minmea/minmea.h": "dbfec3f7a1b168bd2729b7d4edef7722850823dc2b69f25eb26ae8c5a7171eac",
+    "docs/core_catalog/bindings/geospatial_minmea.help.lm2": "91970c470bd5b977689c2405c5ca904b575731a3de101cad00749f4017688b35",
+    "docs/core_catalog/bindings/native/geospatial_minmea.lmx": "6c7e67a55224bbb141e52a9a5c691ef678870fa9241327ecc08bdda17ee49143",
+    "third_party/lmx_c99_compact/vendor/rtree/rtree.h": "7e4cf4e35f8417cec157b9cefb1a613076f4622b6e8d37a1d1ecad3086b1babc",
+    "docs/core_catalog/bindings/geospatial_rtree.help.lm2": "254bbdb68f6e23be3adadd40848855cba075272d92d0e06e4f1f562257d734ba",
+    "docs/core_catalog/bindings/native/geospatial_rtree.lmx": "90817d9101ad68bb83a83d4aec260f033c90684939bcd03ad47e0db29d7a781f",
+    "third_party/lmx_c99_compact/vendor/rtree/rtree.c": "c30f04c18e0521d5876dec99b26ffac5d11ca0bef73240cb052ce1b47e602fa0",
+    "third_party/lmx_c99_compact/vendor/shapelib/shapefil.h": "1e33647a421d627a095324c4e302d4390f781a38709d5154c065a48e1674437f",
+    "docs/core_catalog/bindings/geospatial_shapelib.help.lm2": "bcb0a19577e07c22c008a93cbab8c3e5a346d6f45069e5e47d226934122e9213",
+    "docs/core_catalog/bindings/native/geospatial_shapelib.lmx": "79d4a55d0006b5522a6ba83b9a6d59665a59cfebd3a5e801e18907b59f3c0865",
+    "third_party/lmx_c99_compact/vendor/shapelib/dbfopen.c": "2a6563a6019570e76b834ff5067d74c2edbb06896b047bc8f43a83970e73a8f2",
+    "third_party/lmx_c99_compact/vendor/gifdec/gifdec.h": "3d4d5e4df6df9b92ea76e7f0633db11dd622afab68c177122317cd3c8c5cfe43",
+    "docs/core_catalog/bindings/graphics_gifdec.help.lm2": "6cbe046c5388e27ab49738ec3316f093a445ec12a2830c4602f939e5b6b11294",
+    "docs/core_catalog/bindings/native/graphics_gifdec.lmx": "944fc5de70127363fd193897e3defdd4f2be58754f10c90eb3fffd38f3a9ea3f",
+    "third_party/lmx_c99_compact/vendor/gifdec/gifdec.c": "6627c43704c48766c3a01d8b0fdaccd6fd187361247955646186c3c6257b9cfc",
+    "third_party/lmx_c99_compact/vendor/libspng/spng/spng.h": "3f398e878a94c49ba8735ba1b410a904a3667ffdf6924f82d6cf5bee61a87cb6",
+    "docs/core_catalog/bindings/graphics_libspng.help.lm2": "bc2611740b37b13c7f5711942aee768b45c796f15ee14c88acfdbc2f1e7d5ad0",
+    "docs/core_catalog/bindings/native/graphics_libspng.lmx": "88d4c3006eee3facc773fe086624c9b29050599115436f728630d1eafcd090f6",
+    "third_party/lmx_c99_compact/vendor/libspng/spng/spng.c": "59243c1ca05956f124c7debef763b707378b52e4dbfeaf17e6192917dd8c8dc2",
+    "third_party/lmx_c99_compact/vendor/lodepng/lodepng.h": "a49b98b45ea603a05e2a77bd6b0320e7535a9c6e18aef8ce904692a3e02b87ab",
+    "docs/core_catalog/bindings/graphics_lodepng.help.lm2": "cacd3ea089aacb33aec5d620b914caf655c11eade792c9ef3ac4cb68c2e15edc",
+    "docs/core_catalog/bindings/native/graphics_lodepng.lmx": "5968f638288103021d16094cd66939aaa91e2b13012a362698898b0ec37a0c80",
+    "third_party/lmx_c99_compact/vendor/lodepng/lodepng.cpp": "32cdd7a395b5476a3fe4615305a99066dc4d37aaea6988643cca8b4eccc352cc",
+    "third_party/lmx_c99_compact/vendor/microui/src/microui.h": "9aa08e7f58c2152dbfcb4d7deb1f5d79ab1bf0c2809d87f3ff89dc34e24d0c63",
+    "docs/core_catalog/bindings/graphics_microui.help.lm2": "5c0a04c97e3bbe7514d715f5cec2581f60f6c2f472e7b5869417c7423feabca7",
+    "docs/core_catalog/bindings/native/graphics_microui.lmx": "99c904e515d4626c1750ae3d4f9a17433ae382c46b01c3c5d0bfa295bda56ab6",
+    "third_party/lmx_c99_compact/vendor/microui/src/microui.c": "880ce7e017fe307553586c9ba8291e9d9f56cdb20bc4188df072f1e8bd9af6dd",
+    "third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h": "bbe057075f7455fa6c80e4ba489c2289385d3214c2e704c4f4546ae75ad136cf",
+    "docs/core_catalog/bindings/graphics_msf_gif.help.lm2": "58fe8ed2dd1ae70654cc1e0420aeaef37c6f5b83637a5c8c7b15ee1c0ecbd064",
+    "docs/core_catalog/bindings/native/graphics_msf_gif.lmx": "b8ac67647df570e291d68946c785293470d44474f0fc0fa52bc3a16a78e5466c",
+    "third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c": "14a425b2ace2e81cc1ee290fb9d710fb08f6278e0b0561fc92eb7f3edd4b7cb4",
+    "docs/core_catalog/bindings/graphics_nanojpeg.help.lm2": "8eb8ebdba4bf312dc8b732eda99f53d15d7c024bbe7c2a9e1028d7cc42ee0e95",
+    "docs/core_catalog/bindings/native/graphics_nanojpeg.lmx": "43d656588437ce03a1e9a251cf8b692e1109c1fac2f34b89343e53256fad8ecb",
+    "third_party/lmx_c99_compact/vendor/nuklear/nuklear.h": "96f1383bebb3c0a7eb167a79d3b614c1550dc280f6ba810d3a99f6f9f87409c1",
+    "docs/core_catalog/bindings/graphics_nuklear.help.lm2": "ee2f2e8b496914ec12a37b6ecaff2d99e150f5a71e62b75451263d631e228537",
+    "docs/core_catalog/bindings/native/graphics_nuklear.lmx": "9eab1d18559dd9b41bd648be3277e770e583742696485a455057c5c0ed46821e",
+    "third_party/lmx_c99_compact/vendor/olive/olive.c": "14887c5f712082ad02d173c45a01f55a5a7813dab1894cea37083f7712517b3d",
+    "docs/core_catalog/bindings/graphics_olive.help.lm2": "f0231cc36ced01ae37240d61ee7f4bd40d8f44a6cfbf7474b92c03b76bfedf09",
+    "docs/core_catalog/bindings/native/graphics_olive.lmx": "c806824fbe1f9154afa45e48c508dfd30b3339c13427b89f37c3b906dc472d0f",
+    "third_party/lmx_c99_compact/vendor/qoi/qoi.h": "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a",
+    "docs/core_catalog/bindings/graphics_qoi.help.lm2": "b6ed5f98c15c00ec792e902c9bd6187825656bdee7eee7d8b7f3c0718d985941",
+    "docs/core_catalog/bindings/native/graphics_qoi.lmx": "9d53688185fc2e0d1e4f6e001515af4b24ae3fba5139c7a94e68333d8e402dd1",
+    "third_party/lmx_c99_compact/vendor/sokol/sokol_args.h": "a16687264a61e8bd252c7ff09d9a9c5271d1a090117a54aebf1f33f5e8658486",
+    "docs/core_catalog/bindings/graphics_sokol.help.lm2": "ba83c77ad8ecf3ae9d0d8db48813e64073fd34fbc3de56146cf8c60d8f8e1aa1",
+    "docs/core_catalog/bindings/native/graphics_sokol.lmx": "e569537dc1ab78fe8509dbc5c4772867b171aea62ac5e36a389dfc87cd9743aa",
+    "third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h": "f749c560edb1777be79d904b5829b61859abbb7ad08dcd768432f952c65e6575",
+    "docs/core_catalog/bindings/graphics_tjpgdec.help.lm2": "1de3149732b42c685fdc868e634ecd74546bea94d951bf86abad60076bf38000",
+    "docs/core_catalog/bindings/native/graphics_tjpgdec.lmx": "dc4f046563e03bcef49868e7449c6609b19c4cf087005ad37d6ab52eb067cec8",
+    "third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c": "2e639069ff0e473996476c3cc4f23f6c00d29d68ccb511df8b4fdeb2001ae680",
+    "third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgdcnf.h": "59d5a581fd37b195eef562cc0599ee2d253b146dbef0b3cbccf897b7c560775b",
+    "third_party/lmx_c99_compact/vendor/tpng/tpng.h": "59303b230ccc4629e029e0eba9688855cf7ac9bf57c329fec82942ffa35c0ee5",
+    "docs/core_catalog/bindings/graphics_tpng.help.lm2": "5a062efd5a894f7c03ed963eff9b81b7fcd83570c353e604bd9dbc0edf492cdc",
+    "docs/core_catalog/bindings/native/graphics_tpng.lmx": "505378f6ae4fd65e384fb18f17bf79057d1da9909b7fb508d48cf5752151f674",
+    "third_party/lmx_c99_compact/vendor/tpng/tpng.c": "602c2cd58d8fd14d3bb27d9650da0064318203ee77c59792cf9b5b16157dcc6f",
+    "third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h": "52a7011f979b31f761403c1a333bf7fc26dc70f5745d8488eed1609c92097100",
+    "docs/core_catalog/bindings/http_parser_llhttp.help.lm2": "02cf2a7e0b8b5bedab4db47dd17aca83004a2a4a159112d91cdadfc0a4deda69",
+    "docs/core_catalog/bindings/native/http_parser_llhttp.lmx": "d42c8855c859891b567592cccee2040430541d73f5258507309774e829aead4b",
+    "third_party/lmx_c99_compact/vendor/llhttp/src/api.c": "0f8590206fe2f264db2825401b5fb856b979ee1363dc88b06f36dc9577afb941",
+    "third_party/lmx_c99_compact/vendor/kann/kautodiff.h": "5d4c353a46df71bf7c4f1b20308c81419fbc88fcf25e2006fe034795f22321ad",
+    "docs/core_catalog/bindings/kann_kann.help.lm2": "2fe0162dd6f89d811ceefac1814f003cb40922616810042b5a0b157f46fccf2f",
+    "docs/core_catalog/bindings/native/kann_kann.lmx": "990895274ad118803a91678c8f6750fd5be280cd00e9b86f0a0a0304a754970e",
+    "third_party/lmx_c99_compact/examples/collection/kann_regression.c": "5320964620beeb145b61a532f22180f31ec651c6de9db1ff6b0280b6d7536e6c",
+    "third_party/lmx_c99_compact/examples/checks/scientific/kann_forward_gradient.c": "f7218a273e4b9a4dea1ccbfde89d86d701cc82b10f3d45a571450b3796825abd",
+    "third_party/lmx_c99_compact/examples/checks/scientific/kann_train_serialize.c": "e166fabb571a11ed566ff9e6133f1c1fe8197138cb0e9c24198784ab8f4ee5dc",
+    "third_party/lmx_c99_compact/vendor/libdmtx/dmtx.h": "947af5208800667aeb683822a22ca49384c6b94b117f20add4cb8f87415a0ccf",
+    "docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2": "9a305997d348b3361f5a15191ebc2abeeeb07e4146d69d2c040a64d8ab3a05cb",
+    "docs/core_catalog/bindings/native/knowledge_extra_libdmtx.lmx": "aadba4fea9dca3432838f8dbbddddd69e66fdc697b5d73f8b5187e177c144472",
+    "third_party/lmx_c99_compact/vendor/libdmtx/dmtxvector2.c": "743417e3b200786606a9c9609fa06ff98b5b276e097905c818273e8448098fc8",
+    "third_party/lmx_c99_compact/vendor/liblbfgs/include/lbfgs.h": "2eedf36ece8f003a6cd1621b24787f7a82319021fb24f704159ea1e7df3c25a2",
+    "docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2": "53d53d398ee4ffe53d2dadc7284dab50c4a3e98becbde9faf714e7520e8d2ce4",
+    "docs/core_catalog/bindings/native/knowledge_extra_liblbfgs.lmx": "0af462602e5eed31044689833d6df23893ad505fc5a57654a19383860f8f5408",
+    "third_party/lmx_c99_compact/vendor/liblbfgs/lib/lbfgs.c": "3404fda667f6786f7f0b3dc5508e68b828e0b4e715fe1192136a5dd1de5b7e7d",
+    "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h": "03ed4a148b230ae5ae3636b07b66e97d55956f9a13c4baf98ed707fc7e712f5e",
+    "docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2": "23b4a435dbcdb1c3e2e6850b79f5597d0dae68988c0650396eb18ff8b3cca3a7",
+    "docs/core_catalog/bindings/native/knowledge_extra_libtiff.lmx": "67b482a75878469aa8f32f8ea1bbd6d7ed046a07616fb169e23f6eff23653b64",
+    "third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c": "21144d655c24e7ef0aea38db8852ec90130b55a003a2f2a0ab54c7f5c5787fa6",
+    "third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h": "18fd90ced6b513d8ee8cad8c0c16886753f8dc8fce1b9d234bfccbcfc866206a",
+    "docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2": "6ca098316394b2d952cee41cccc564fd1790e431bd74bceb14b0a84ced3e8b31",
+    "docs/core_catalog/bindings/native/knowledge_extra_libxls.lmx": "d01fd783b05e95dc1c61a7e84248d83f1b92861686febd9fbad0a8cbf056109a",
+    "third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c": "cf9b4e0b8f7b3817ec78017bcee15a88c8bfb1018ae13252ec727b506b90b2b4",
+    "third_party/lmx_c99_compact/vendor/matio/src/matio.h": "bd140fcadc2a254077cff5d4baa6ce725783944a61ad351230c7f314579f6418",
+    "docs/core_catalog/bindings/knowledge_extra_matio.help.lm2": "24583c9552673afea11657e7a063c7103165efa31a23f20c8779401f57f15c65",
+    "docs/core_catalog/bindings/native/knowledge_extra_matio.lmx": "cc6295e587caba50eabc30e468f89c07fbfc4bcc8f54900c4a67cd5df85ba48c",
+    "third_party/lmx_c99_compact/vendor/matio/src/mat.c": "eb298c086c05ad637081e154f5e9e52715440473b634c56709d4afb1a65924e4",
+    "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2.h.in": "ed8e124d5da46dffcac87e260e3462fc59ed76beefb621f6a11667b1b237a812",
+    "docs/core_catalog/bindings/knowledge_extra_pcre2.help.lm2": "be3cac29f6214b255a216dbd84bf531dcb954a86dd1d0aff8f94c07a6f89c1a9",
+    "docs/core_catalog/bindings/native/knowledge_extra_pcre2.lmx": "635888a4dc0879ab205f9815fe2db78faad61eda769aea655040de5f585f330d",
+    "third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_match_data.c": "c9b6b970ed1e8a6d52635f6476274ff28682c55614b100799e482ecbcb1f1857",
+    "third_party/lmx_c99_compact/vendor/tinysoundfont/tml.h": "e0136a411378f27f20894bf8132f53dcb5240c148cb56ab09283e4c4454b6ae8",
+    "docs/core_catalog/bindings/media_TinySoundFont.help.lm2": "ef4e2900dc7fe782cc8255356cd3f6cdca2f7045d8080a7c504bca948706c23e",
+    "docs/core_catalog/bindings/native/media_TinySoundFont.lmx": "78f557d1ca112b00c5903bd1c1755d76f1e84412170d92a0e91dbbefd5bfe06f",
+    "third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h": "bd569c910a7c465e481fd50af84e2871e81e2154e30ac510d98f953cc0d5a546",
+    "docs/core_catalog/bindings/media_dr_flac.help.lm2": "95af0258420d4b5b4945ddfc8295504421b3a9400352e77b3ea6a6c8ca72f1e8",
+    "docs/core_catalog/bindings/native/media_dr_flac.lmx": "41c852f906a054cd6a969f95a2c52ac4a7804a9b53aaf8503ce8fc003a615c79",
+    "third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h": "bd539c0cafee96a73b6075607aa3caae375ca1eda7eeb8479b87b33b16212570",
+    "docs/core_catalog/bindings/media_dr_mp3.help.lm2": "cfdcdeddd4050cf65d8bf5f459b04d29381d331cf2930609f82be4707a39fa8d",
+    "docs/core_catalog/bindings/native/media_dr_mp3.lmx": "e9796ec4d0e092cb1d03cf8565737bc5b1626bdac6615450e2d7f001958ec93d",
+    "third_party/lmx_c99_compact/vendor/dr_libs/dr_wav.h": "b36c32661cfbbfb1cc0beb19f7a9d2567065e5a297f64172dcebfff59885f37b",
+    "docs/core_catalog/bindings/media_dr_wav.help.lm2": "e31fb7b04728dd6568eda73b4246dc3b0200bbb44e5cdda4d8e3a6dcb118ef48",
+    "docs/core_catalog/bindings/native/media_dr_wav.lmx": "f19be942691f30646148634aa85641af4e4b5c12359468f3a52355fb126e0ff5",
+    "docs/core_catalog/bindings/video.lm2": "1d7d490deb488279a9b1519ab121a0e9ca7e6310de58e096c9ab5ba719f7687d",
+    "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h": "052bf15536ffa5981ae24d64a0ef09dd3c7aaeaad5d1a1c98378e1e0c0b82bcf",
+    "docs/core_catalog/bindings/media_h264bsd.help.lm2": "b30586ab430a5de9349630a954abd72e98baa3bbba5ede55638bda7c78b3271c",
+    "docs/core_catalog/bindings/native/media_h264bsd.lmx": "dbba1273d8a4d043c605dedcd8195f7454be1ce43d962a69033aaeff2ec80cd0",
+    "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.c": "578a80cee954b2ebf03a315034051986455ebe25633671284e1e2a32f0950878",
+    "third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp": "9806033a95b50f8cf4d2e113347b0b308886b54fea0f6fc81404bfa5d54b4fe1",
+    "docs/core_catalog/bindings/media_jo_gif.help.lm2": "c0e39d816dacc76b0096ae12526fa0fde2f6bc1c067d04c493ce5b9a83da1425",
+    "docs/core_catalog/bindings/native/media_jo_gif.lmx": "b755ab53df6ab08a3b26eeb2a8fd65b5b6180fb13cf093acbf7fcd87592885f4",
+    "third_party/lmx_c99_compact/extensions/media/cmake/generate_views.py": "a255e276ba3f5996de6b0b54493796ba2a9a49296a43b29a22554487fdbcbe1b",
+    "third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp": "c145b998f81356066778835510453c1230386c29929e6712678d822ffeb8f4b3",
+    "docs/core_catalog/bindings/media_jo_mp1.help.lm2": "d4c4c27b218a1d4d91d6f4da0d931ee62778ca4e7c58810883654f7ebc49f147",
+    "docs/core_catalog/bindings/native/media_jo_mp1.lmx": "e96f85884894bbe101df6661081ddc2cc4aa740e66c5d8493760dc7cf5dff45c",
+    "third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp": "e2deed1dd356297b2d7235d153008c6f662d03e327d0b79ce8ac535cd797dfed",
+    "docs/core_catalog/bindings/media_jo_mpeg.help.lm2": "4762c23cb0bb19b81c86d40548e19408bb18e5673803b736c46ecce648932a49",
+    "docs/core_catalog/bindings/native/media_jo_mpeg.lmx": "6b654013d1c5b25681a9a083422d1dd1a8db517ca2729e2e54f69e84035b74a7",
+    "third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h": "e554551d085f234e930f36b5879a77ef58bfea34c48ebfd620426e63b224025c",
+    "docs/core_catalog/bindings/media_libwebp.help.lm2": "ccef2c5a3d5202d45bc9dd466a8f5d21098991a44bedb42183fcff9da6ca50a5",
+    "docs/core_catalog/bindings/native/media_libwebp.lmx": "1ea4eac049dcf1fc0795cc1aa4603fc502f99ba49c39845e6c9797ee84ee43e6",
+    "third_party/lmx_c99_compact/vendor/libwebp/src/dec/vp8i_dec.h": "56422f4c59e25d44b0e7045a8e6c80f196862dcc77a9948054ac0b1e1c093d00",
+    "third_party/lmx_c99_compact/vendor/libwebp/src/dec/vp8_dec.c": "548c31dc8a3eae05b1ec285e2da750aba159079d4fadee4b5f0f73b34fba7856",
+    "third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h": "6b376c7fbb1352ba1e0e432ab66069b335ea9405e45cb6c30b97ef0f3c9c3e0e",
+    "docs/core_catalog/bindings/media_miniaudio.help.lm2": "bae73425434006c37f66592f869ea1bc5868fffaee81a7b52f3a82d6072c8fff",
+    "docs/core_catalog/bindings/native/media_miniaudio.lmx": "9f740377e7ec30bcf8f54b16fef7ece309e13568e6b7c023bbcd4a16bddbb04c",
+    "third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback_sine.c": "fe36947e9c25e88b20df0b4609743890a102f4b8d8b981ba0c631cbf38a7c7ef",
+    "third_party/lmx_c99_compact/vendor/minih264/minih264e.h": "04c9d720101945c2949224892a0fabee17e150c470f262936192e792d7d2fdf5",
+    "docs/core_catalog/bindings/media_minih264.help.lm2": "1523cd756d71f31002ac0fb198c9effb68d39e46444e04f1f6069c39a495ec7b",
+    "docs/core_catalog/bindings/native/media_minih264.lmx": "176323a08569a72a6b852b9f638b4b2ad0a2c1d9a1d9a42f99ae512ea0c02f30",
+    "third_party/lmx_c99_compact/vendor/minimp3/minimp3_ex.h": "ec1240ad4f29961ed83a9da160fcb190ce2253b618aaae36dfbd7bab4d5eedcf",
+    "docs/core_catalog/bindings/media_minimp3.help.lm2": "d8b98300a1f60ec3715b28ad0e86599cca284617343b7df7b245854f2d8d1fd8",
+    "docs/core_catalog/bindings/native/media_minimp3.lmx": "ade20ec45292c2aeb77b9d9f3234928373ebdf866d0d017e9f643e3a8ba0875b",
+    "third_party/lmx_c99_compact/vendor/nestegg/include/nestegg/nestegg.h": "854fc0bcab4c6c8d0cc0e340799f8fc3f38dbcdbdaac63a9ea88f2ae0a4dee05",
+    "docs/core_catalog/bindings/media_nestegg.help.lm2": "2b787f9b4fcb208e08bfae25374a8a9618552c297acd6114999c40d8058f63c1",
+    "docs/core_catalog/bindings/native/media_nestegg.lmx": "5db13566c7bd7d8f5cd2286817a67931089e2116dc6bd2c4ec353a43c977c9eb",
+    "third_party/lmx_c99_compact/vendor/nestegg/src/nestegg.c": "0c80f2e178530c335e431be1eb5ab853a4b789a914284c143e8dcbb6a0d90860",
+    "third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h": "3a8cb30c83c2a1147719c30fe0c8b93da2987aa43140077c575b39aaa75fc2c9",
+    "docs/core_catalog/bindings/media_pl_mpeg.help.lm2": "8e7b799ecf729fc7b05a0544c1550c9aad6292581b774506b883ea63b41b1f97",
+    "docs/core_catalog/bindings/native/media_pl_mpeg.lmx": "daa942329138e278fa9fa359beb17168f8497ce667e3e100b850730286c031a1",
+    "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.h": "7cbde050c43c6b117622ba16cfb25ebf64a19cb0ee41c32277c45f3fc0775510",
+    "docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2": "15bf6fb0edeb042f64cf51bbde843db8b6f55589852fdc9eaaa5244b5b13df4f",
+    "docs/core_catalog/bindings/native/micro_mlp_afan_neural_network.lmx": "326e6de4f648069089c7dfdb89ae24f35a7a3c4c3c902ed5b7c0e805d604e1de",
+    "third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c": "d7d7ca7dad51978e293d9da2e03674f44e254649e087eaf768ac74d40072f314",
+    "third_party/lmx_c99_compact/vendor/tinn/Tinn.h": "bf20e9de784ae4257da8f6ed62f624356afd7da5cf12a447038ff0d39857007f",
+    "docs/core_catalog/bindings/micro_mlp_tinn.help.lm2": "86d610b271a91c65e1dd0e504514daf78c2b9ca840dbfb79253247f0f4bbb044",
+    "docs/core_catalog/bindings/native/micro_mlp_tinn.lmx": "83ee5fcb7e415359c644b480543a74c1a01bf89aefc32aad6939acab96d92b05",
+    "third_party/lmx_c99_compact/vendor/tinn/Tinn.c": "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50",
+    "third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h": "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0",
+    "docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2": "a1afed60735b0f9fc977b9e75bbcad81145354d047a38d17a9a455099527ad0e",
+    "docs/core_catalog/bindings/native/netsurf_extra_libcss.lmx": "729047badae2170fe1b7f0eb38a58747850e7f400708e06ccd9303794d90cf1f",
+    "third_party/lmx_c99_compact/vendor/libdom/include/dom/core/string.h": "e378f3a8fe9dd08548e710c15499047fd9bca224dae7c4be8fa661d2508403d3",
+    "docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2": "22aa106d687d2648a6192ace652b5241c99c1bee77b72b78f229fb6300603921",
+    "docs/core_catalog/bindings/native/netsurf_extra_libdom.lmx": "c9a88932287303e0fbb9686996c87c86ce591aa7a151d05072686d3cf423822d",
+    "third_party/lmx_c99_compact/vendor/libdom/src/core/string.c": "ab1913bc6f3a26878c460b18e24818ff301d9e1ad40ea8e760a0ec300a024ea6",
+    "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/parser.h": "4bafe97f0d2b0826886331a94896fd024ad5321daf2a9d5a2a4929e3eec519b9",
+    "docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2": "a5a99bcc00a614cc90cd458ea760d4b28e5d6108ab6f21816b0307333af15ce5",
+    "docs/core_catalog/bindings/native/netsurf_extra_libhubbub.lmx": "59f4fe94e06ad7464471addaf306ef00d88317cc7ba3df28b52c2ec9d22031d5",
+    "third_party/lmx_c99_compact/vendor/libhubbub/include/hubbub/errors.h": "0a6132c40da3dc1ca6812a47087ba0ab1c29a65dbd22d37bc3176d7b6edc94ae",
+    "third_party/lmx_c99_compact/vendor/libhubbub/src/parser.c": "11fb1c95b642143a5cdefc0d06dda2790ca8f4f5220c1718d7565a7f922abca3",
+    "third_party/lmx_c99_compact/vendor/libhubbub/src/tokeniser/tokeniser.c": "a17aa96dffe43a40aaac577f7d292004c537785bc5a74335409775af6242b45b",
+    "third_party/lmx_c99_compact/vendor/libnsbmp/include/libnsbmp.h": "42a35ee5f063f81e6a7884920c357d8f8efd0d9aeb2a56d98330425cd043f89f",
+    "docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2": "114a4e6b43e0476942ad4b89177acc1387d3e1e0b47ab5da02eea60ede90207c",
+    "docs/core_catalog/bindings/native/netsurf_extra_libnsbmp.lmx": "958cdc055b834869ab469460c447f93e4710748799d43984cfd999666228958b",
+    "third_party/lmx_c99_compact/vendor/libnsbmp/src/libnsbmp.c": "9ca745b40b54355403506bd4e14355cce528761124d6c6f708fb47ba71e9b850",
+    "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h": "86a72f03b8ea37e986074de74a27740e0217a553e28d251520ffb2ad4da2fb0e",
+    "docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2": "2fb2001559a2dfb26ba63b538c2ec7587a517288cedf62486af7ff6289d0d6c4",
+    "docs/core_catalog/bindings/native/netsurf_extra_libnsgif.lmx": "49431242c1ee051f715bd6142053804ebe67a28c4197d1e37758577d00d9127a",
+    "third_party/lmx_c99_compact/vendor/libnsgif/src/gif.c": "5ae6a3afdf4c977e6ce6cde08673fb9d55e5789deb778dba65d36d6e3d05a374",
+    "third_party/lmx_c99_compact/vendor/libparserutils/include/parserutils/charset/mibenum.h": "b96445d1549f7c42bc5ea0735169d2d27f7fd877291998cb025faee093210537",
+    "docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2": "5e4a25c8e2df70c1b077b69678ff4d22994ffa728a5556751be1a5a1ce48989c",
+    "docs/core_catalog/bindings/native/netsurf_extra_libparserutils.lmx": "5d6a176146b784383db1e6a4c5a30f77c6593981431e4af3c8628e999019e236",
+    "third_party/lmx_c99_compact/vendor/libparserutils/src/charset/aliases.c": "aee36ed2d56c9f507942df81619eee3f411da2a7fd9bbed7b82461005ce66b8d",
+    "third_party/lmx_c99_compact/extensions/netsurf_extra/generated/libparserutils/aliases.inc": "35c5dfe030d6e3aaed87a80e5af44b4ad1ff8055310d7303ab7f3a7579cbcff0",
+    "third_party/lmx_c99_compact/vendor/libsvgtiny/include/svgtiny.h": "afce468717af3aa432c0a18cf4d66d4c3f1b7300e261f95d5b152eefc82c2ef8",
+    "docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2": "614c3a2046d7554e4506c654d4a6bf23d11ded82e61ff5558ceae754cabf4baa",
+    "docs/core_catalog/bindings/native/netsurf_extra_libsvgtiny.lmx": "36b499429094dce7289c7d53c1cb3e993af3f7c2b71ca57c604c1f3ac1ba701b",
+    "third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c": "33ec13885f7ac934e64742a753026e8ca60fdc0834cb695ca9167e8674e09174",
+    "third_party/lmx_c99_compact/vendor/libwapcaplet/include/libwapcaplet/libwapcaplet.h": "5498fb72a808dfa8859db0a38c16af2b07dd9dfe96cd397df8800f9960ae626f",
+    "docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2": "aadb4ca2c8f4ad6c8f1e584dcf1a08a871e8cbafe7d3706aee930df13a7aa208",
+    "docs/core_catalog/bindings/native/netsurf_extra_libwapcaplet.lmx": "fc803740d1782f7549740b85e46e1a871480f05230459ad1325596c9082c68fb",
+    "third_party/lmx_c99_compact/vendor/libwapcaplet/src/libwapcaplet.c": "396a8f14ca4f0f038bea55bed2c5cedd2b63835cad2bf486a1976e13c364b9c5",
+    "third_party/lmx_c99_compact/vendor/cares/include/ares.h": "25a857a3ee9c683b6d1243df37704602cbc3a049808aa1d61a84594472433544",
+    "docs/core_catalog/bindings/network_extra_cares.help.lm2": "1e0a33227e64aa3016413bc277ed87a370c869052657850476cc9597baa99cc4",
+    "docs/core_catalog/bindings/native/network_extra_cares.lmx": "8db9465657aba3cfe2ce2edb8910efce604f6290cd42d428b82c175832b6db40",
+    "third_party/lmx_c99_compact/vendor/cares/src/lib/inet_net_pton.c": "6ca38e3f4c1dd7446c23c72344181697dcce54300a2b5b752eb7856b0a8e0b8c",
+    "third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h": "ca0e01cd9996615a5a1f755e23371941703be4fb4439b25f8408184a06b08e4f",
+    "docs/core_catalog/bindings/network_extra_libevent.help.lm2": "109bc6f3deb6f38868132a4567e10077406166c6c2258f9022c19ba7d3fbfd12",
+    "docs/core_catalog/bindings/native/network_extra_libevent.lmx": "d4c613198008f42708340ac84bde5450c82edf0845b6faf9c6fa87fb5cba1324",
+    "third_party/lmx_c99_compact/vendor/libevent/buffer.c": "cd14a8cd659db4146ffe548ef5d63dd5d809eff9d98db015faf908bf1b9f8ba5",
+    "third_party/lmx_c99_compact/vendor/mdns/mdns.h": "e4ea21d627178f6b5501a608aceccd0cd6ac4e9f20922d42c0de140468479405",
+    "docs/core_catalog/bindings/network_extra_mdns.help.lm2": "cf9ca5a58931e35b32287850a25161bdd257ce2e70daa3f7fb2130ab2c20f26a",
+    "docs/core_catalog/bindings/native/network_extra_mdns.lmx": "ada94725bd84c2f106990d801b48a3f2b4887f9f3cc61ee7b7a1d57a600104b4",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/runtime.h": "a81e6a014471d1b0a1808d30bce6ebe03e409a6a6c87d5e3ae2712c12eef0b20",
+    "docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2": "9eef8c5459032c5c2adcb1567932cf09c0181d3231bf4a6c2a64aef869a4a057",
+    "docs/core_catalog/bindings/native/nnabla_c_runtime_nnabla_c_runtime.lmx": "6ef64d7981e57b61c61a12ba915cb6898727dc798fb8fecd3733b1facdaa6a02",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/src/runtime/runtime.c": "fe480d1959a1c27b3e8ebb7b9dbe6dac66585ec7cab3d735e17f1a89f3080d33",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/include/nnablart/network.h": "aff1cdb2df3c9ceae8f206279f4c5d5ef33aa1434f0e8ac0d77a99e51f337a20",
+    "third_party/lmx_c99_compact/examples/collection/nnabla_c_runtime_inference.c": "9f9dac0674359639c6ca74487f8652593f29a32fb90673fd75686b3f29976541",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/doc/USAGE.md": "3aac346c1d7375e4fd9994b43cc19f92b75b887a0f290018d37436d2c382eb91",
+    "third_party/lmx_c99_compact/vendor/nnabla_c_runtime/PACKAGE_README.md": "475c179a6539c08c03a1faa374219f0c7f53f457f7c571bd1ec264e932542126",
+    "third_party/lmx_c99_compact/extensions/nnabla_c_runtime/compat/src/runtime/runtime.c": "33af6535b19a2baa6c5e8a756d07f7d1a20b60d12e149fcf73661c88f61532b9",
+    "third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h": "823c4bc19e915e3bdd4db3d128c17ccc8bb9d33f5d361b8e8776de043b44be48",
+    "docs/core_catalog/bindings/nnom_nnom.help.lm2": "7a941078bc4149d03b5cdf101f63476b9f7508148865d6b06b8b471bc4d9b52e",
+    "docs/core_catalog/bindings/native/nnom_nnom.lmx": "05c1436f933b45729c5338851909aef318e55b7e1452e440accba2f8e0d2f5a6",
+    "third_party/lmx_c99_compact/vendor/nnom/src/core/nnom_layers.c": "e41aa59c81e538062fe75ce307980a22982a9ff2244d2821bdfd761b91f83201",
+    "third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h": "fadc504ef46d7f5793aab2d2818eab6e2ef2083adc6bc202deb0c9ec0536ae97",
+    "docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2": "12313763cbb108b5adc3d9bbb8b76b58b4980296c246f698581dcef0b475bad1",
+    "docs/core_catalog/bindings/native/numeric_extra_cminpack.lmx": "afb8a56a018c2f85fb556a8179e8b8089477fb6d1c898f251357d34ae074c8c7",
+    "third_party/lmx_c99_compact/vendor/cminpack/src/enorm.c": "cdb2b6e13201225fc315bf6274e7fb69355cb45a319d4cc65988a241cc59c3ae",
+    "third_party/lmx_c99_compact/extensions/numeric_extra/include/lmx_fp16.h": "c3ee24c0a10e9474e12b83ea599e610ba2f98773c55907b9861e0a2b4c361439",
+    "docs/core_catalog/bindings/numeric_extra_fp16.help.lm2": "e11209218a4ba96fcf18fc1aebd01630345bfd7a3d05a8476396a852e762328b",
+    "docs/core_catalog/bindings/native/numeric_extra_fp16.lmx": "bb9edafc45579a360865227ab936ef372407e8926aedeecc03c38dac3f02471a",
+    "third_party/lmx_c99_compact/extensions/numeric_extra/src/lmx_fp16.c": "083cd6ccdabd763baf9c99242b814d00a243bccb8752f3876f4e435e9626f8a6",
+    "third_party/lmx_c99_compact/extensions/numeric_extra/tests/numeric_extra_check.c": "02583bc7b7577b7d536a57a0ffd4b7f6b739e876976ad3ec9a1e4ef2b385333f",
+    "third_party/lmx_c99_compact/vendor/imath/imath.h": "f0a061c9da98592014f0ad943343f973c8e351d1d0c384bc0eda76281140a2ba",
+    "docs/core_catalog/bindings/numeric_extra_imath.help.lm2": "488412e0429aa01e4944baccfa1acc134c18c4cbae8e813bea0527bfa2ef3be3",
+    "docs/core_catalog/bindings/native/numeric_extra_imath.lmx": "86e54d42d976f7eb4cd2bb376071dbb68e611ac96987fa36dc2d00acc4f5e3a8",
+    "third_party/lmx_c99_compact/vendor/imath/imath.c": "40be5ae117dfc90b6a901e157b1236fa2d64cdcbb9164fd167078f96790de5b3",
+    "third_party/lmx_c99_compact/vendor/libbf/libbf.h": "6376f2965cef49ad9e1351ff99e3dce4c6e9961d9e59e75de45aad63a1724c8a",
+    "docs/core_catalog/bindings/numeric_extra_libbf.help.lm2": "a5ff9d52648301d1974112edd00d2a4553039a59f15fac2cbf832f7b62593739",
+    "docs/core_catalog/bindings/native/numeric_extra_libbf.lmx": "fee75b403f72dd50c8ee90b2a0e59a5bc2dc8621ac44171a6e3f84fc326dbb47",
+    "third_party/lmx_c99_compact/vendor/libbf/libbf.c": "8abc36c9feaeaeb04729e3494c6b693611a518442d11c6546c86bc08b30a1228",
+    "third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h": "748f34b1a2c690d39dbb607d44a67ef1be5280af0363504c9cac59b067d35ec1",
+    "docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2": "63f4de0bdca0e8ebc2b7981a016b6becead5c9ba96399c5caa50a5ad04a59019",
+    "docs/core_catalog/bindings/native/numeric_extra_libfixmath.lmx": "43cd093649114c68a2253b01b6478978956ed5b3e512cf032c3a97b0cdbe16ec",
+    "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.h": "4b1621ff2350a18582f1a48b05d34b7004726f9ead37ab7bac2c5924dd1d1103",
+    "docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2": "3a56acdd65ab12beca53ec9c31c0e72be85fd7cc06ba44b1d5348c3ecff707cc",
+    "docs/core_catalog/bindings/native/numeric_extra_libfixmatrix.lmx": "eff56c318196b88295533f7ea705b2e46df29bb015d35c51eef941ce54b0136c",
+    "third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.c": "11528ece1384e4843365a327a1bbf96be46cd9b3fbcbbad69050152f3fb550f6",
+    "third_party/lmx_c99_compact/vendor/libtomfloat/tomfloat.h": "633338ac106a77f4b91311ace71c417ab9c44c681b40002db7983adff74ab8a6",
+    "docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2": "e0e195030b198d5d42ab2c88a4bc6f82c0fbaef1d85a8ca8ad23d4a54e3553f2",
+    "docs/core_catalog/bindings/native/numeric_extra_libtomfloat.lmx": "92450122a4bffaa251ba4c06cd997607f38921d4b16b750d221bd36b7c80bdee",
+    "third_party/lmx_c99_compact/vendor/libtomfloat/mpf_cmp.c": "d822a2191dbbabbc2161bef8e046659458331bbf7e8c65199c1414da8b26e3cb",
+    "third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h": "d0fad6e1818868e565299859da9539073d63ea0c18101974f863b2abffdd546d",
+    "docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2": "69f1b36b63c3d48cd40bd2f1e50fdd934e9436aa57f55555815d400c3e598734",
+    "docs/core_catalog/bindings/native/numeric_extra_pcg_c.lmx": "08be976f7ee4d210a6aab4c2eeae07b0125efefe4e2b902fd9347107e6584229",
+    "third_party/lmx_c99_compact/vendor/pffft/include/pffft/pffft.h": "0935379f8b7904b1140050b2c6196c1b86dc08b11fc67da8773df965678469fb",
+    "docs/core_catalog/bindings/numeric_extra_pffft.help.lm2": "c8f068f3ed93465c5bcc581188a5e9de561151af5737adee8f9671ccfe3fb8b0",
+    "docs/core_catalog/bindings/native/numeric_extra_pffft.lmx": "09698084e4465cfafaf6d6dcf00593f59e2b0da184e40412e75e95b6fe2e92af",
+    "third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c": "3e89b8c5d345227f5e8f3a35ba04c6713b119687c752834784cdf48823ed0467",
+    "third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h": "0359d1f1c5bef11bcb728b5f065655bf0f144c918692f1350d5f44e25d68acd4",
+    "docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2": "f580317841d5fd9ffc2622ce85d7b82e37b1482f3d17537a8dcd8b05e0a5d4b4",
+    "docs/core_catalog/bindings/native/numeric_extra_softfloat.lmx": "28647dc0fb65de02826d37f48e7214b150e70167000f7cba9c9e48334d304372",
+    "third_party/lmx_c99_compact/vendor/softfloat/source/f32_eq.c": "2bb5a867872c4489c9d1363efeccc1d09af4f8c74914c4821b38171a3ad7acb2",
+    "docs/core_catalog/bindings/orbit.lm2": "91a9d1a86272bfc188d26d2acb10a76b5573af1a2252d67c3f60e23076619f67",
+    "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.h": "d12bf2f20a88aaa92fffc64f5292a93c84333d1b9ec2f8f8ada2ffae3dfd6762",
+    "docs/core_catalog/bindings/orbits_sgp4.help.lm2": "0d8df52713574ebf62eb51b74418f10a277c8f78c0bb828083345324ea3f0101",
+    "docs/core_catalog/bindings/native/orbits_sgp4.lmx": "d941a7eeef80a84e697de88c5084e90045a771b35fd53df92d6b93ea719ba7ae",
+    "third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c": "461c5c70e16c1de6b2e7850c0a45745288cdb3ab5c42b74bf24dbed3c2b4d027",
+    "third_party/lmx_c99_compact/vendor/pdfio/pdfio.h": "8faea3206b1f8e0e4e59a540f789ee58a5507273a79964e105702b3a9f038751",
+    "docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2": "4af8bb76a9ac817a620907bf8fa30a766ded935de4ae35e00f7ffe59f8e52e01",
+    "docs/core_catalog/bindings/native/pdf_extra_pdfio.lmx": "d5e7f50664189b506d7fd64b704faa4a2187ce1f7e50da0f3cc97f0c53b9306f",
+    "third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c": "2c340ba287a28b3605031daf6031c9866d799a67bedf8dfa59ed340a95d60478",
+    "third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h": "57644c8606c865c23a4b7edd7f029b6c9023458a220a06384e24bf9f1a7af3eb",
+    "docs/core_catalog/bindings/platform_extra_apr.help.lm2": "f8dfe8aa39a3bf52a09b7f468e412b73e708cf15015aed3a7914c14ed2209910",
+    "docs/core_catalog/bindings/native/platform_extra_apr.lmx": "f49ec7c7642d0007bd1039eade01c889cc4627859410d3883e8df6a0f3f3a884",
+    "third_party/lmx_c99_compact/vendor/apr/tables/apr_hash.c": "8055fa10c5b95eb143b9b887b076e34960aa78ab3ddd6803fd5cac82206ac52f",
+    "third_party/lmx_c99_compact/vendor/apr-util/include/apr_base64.h": "8e786a3ef63b7921e264da50b5dc37a6589d220a2d252dad0c372b8e172d349a",
+    "docs/core_catalog/bindings/platform_extra_apr_util.help.lm2": "ab5dffccdf25e48d86be6b8116865deaa210a577b60979010ad5e60657e5c984",
+    "docs/core_catalog/bindings/native/platform_extra_apr_util.lmx": "27dcc9b32c9b678f2a71e49d356fb2887bd3b388a2c592b4e2f10e560d4f16fe",
+    "third_party/lmx_c99_compact/vendor/apr-util/encoding/apr_base64.c": "61484e81a6d8dd06a9d61fb2589d484ec543ebd29e0a70ed75e3009ad3027c3a",
+    "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h": "e0d5fca5b28872c2bb67daed0d4c3ad38d349a5a790b85193f02b917f941ce35",
+    "docs/core_catalog/bindings/platform_extra_sdl3.help.lm2": "3abb70586e6956ef434b58b81c32409d16a957b2921d44b9ac0faf6f81a8de8a",
+    "docs/core_catalog/bindings/native/platform_extra_sdl3.lmx": "270c93a05b6474667480948ff496fddc484eac0caf5b635e680a4e3e2d59b065",
+    "third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_stdlib.c": "3347bc2be1fc0f07807a02a12286fd04419166b3ae447749a3acf00dbd7d2a91",
+    "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h": "499d984421f5490be016f7d49a8599e7f8be120f0cf80c200e872265064be7c0",
+    "docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2": "597833b25d10d2502567e700d988f510dc98f0e838a45647f954febb99a26f27",
+    "docs/core_catalog/bindings/native/postgresql_postgresql_libpq.lmx": "f7b1e98b1297730806a7049587ef4b45a48099065b80d66474f539d4a2e235f3",
+    "third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c": "349309d69a08b33a51e6864fad83e1a4abda917bb1658fa8e4b0fb9a0d50cb79",
+    "third_party/lmx_c99_compact/vendor/postgresql/src/include/mb/pg_wchar.h": "83d2d3e37627f685dac94fc8fc4549b35099f4acdbd273fe0a4d3cdad735e3c7",
+    "docs/core_catalog/bindings/astro.lm2": "e48df82ef27dcb2dcbb67eb486820eabb90fada20113cd2ab23056ad01066370",
+    "third_party/lmx_c99_compact/vendor/erfa/src/erfa.h": "9549553b95ca2fbbcdcabcc69d82fb3cdd376c28b03c2793200138ff55727088",
+    "docs/core_catalog/bindings/science_extra_erfa.help.lm2": "36be613d600c86d754a8de126a742f7de2def273abbb54b643802dfa3d1a3922",
+    "docs/core_catalog/bindings/native/science_extra_erfa.lmx": "1de34348d9ae50e880f28d6da091b0598e5c4576d6eec14639861dd12edadd47",
+    "third_party/lmx_c99_compact/vendor/erfa/src/anp.c": "41f132914547ce4137edf024bc809fd7dfed3e0f5ff5b38f22313c884e8978e3",
+    "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h": "6569ab5b72dad2ff33bb25889ad6c46207a6f234f65cfb4cbdcb753d5a31da30",
+    "docs/core_catalog/bindings/science_extra_liblsoda.help.lm2": "defcf3ad50f2571b08a417b1925f7b84552e0401f95b45c620b58c0835cf8fdc",
+    "docs/core_catalog/bindings/native/science_extra_liblsoda.lmx": "ffefc9bbcd5a709b1093eee9d261dc8c05a8f0bb2aa6e5960c5d525cff5bc34f",
+    "third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c": "be6a6d9a72c69ba62ccb7387976e41263b43afc71e71fc08712fa6dba39fc707",
+    "third_party/lmx_c99_compact/vendor/liblsoda/test/test.c": "83d5b79b7c0a4280f2a478c31a6cf4b4fea96a7d48e1690d001f0b197b0fcf25",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h": "8e9c2dac31baf13c885257dfe3c89997c4d35fe8072003b985f00d29b78e24e1",
+    "docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2": "f2e2ac2940742b43965fc226ede498da4635ccc0e4898cf1dd057caf20c766b2",
+    "docs/core_catalog/bindings/native/scientific_formats_hdf5.lmx": "d80fcc3f18f61723b6adc8f26410d0e758b165576794cff8d1b2780650061a62",
+    "third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c": "905615a8d76386bd1264964d02e2f8a4e0956a85df3e81e9dfe808a3a1525a58",
+    "third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlstring.h": "479db08576ff1a61dee723ca0285893e19d806a23c1c287f75be5242f22e8aaa",
+    "docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2": "6c41cfcd6639e160b36bc8441eb85261c40d7adb4b306b08e71abfed13c4faf3",
+    "docs/core_catalog/bindings/native/scientific_formats_libxml2.lmx": "40e1514a3ba4e61a898ddbc8c313a433f41bed7812352e3934ab59ff7096e725",
+    "third_party/lmx_c99_compact/vendor/libxml2/xmlstring.c": "ce4ad70f28c61c61dc64a513ff909e2d614368f552dc285f256a3fc05d5be135",
+    "third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h": "2bff59e03bcb5a724e1d085ee237061d1afccbf478bfa42e01009eb7de147e3a",
+    "docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2": "84c62200b193a33a4c02ea5a30915821e952c4f8f1f867f23ddbbb3d43adb17a",
+    "docs/core_catalog/bindings/native/scientific_formats_netcdf.lmx": "25560d3bd84bbd00218c9cbf6e8375736412444703419b2b54cf376ffcee0e1a",
+    "third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c": "b198dde08160b7a4bed3152435f00fd6b6d7facafbe1ce8e33ef9e07d1187d8d",
+    "third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in": "427dc594903d0d27fdcc4aaac42f33f1e2c7e34872761eb532590089410c3ddf",
+    "docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2": "6a5784403c5735c117bf740af772f86b128962cca52f4829317d8b3c4bbf2ac7",
+    "docs/core_catalog/bindings/native/scientific_formats_pnetcdf.lmx": "789cb035b78f62048bb292c3e438bc3c38539b913309b7c3cf4e5191c9df5b3c",
+    "third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c": "1a7e80d241e6b7b2f9649d439481ca883cb7fd5339da4409ffa36b83c4b53cc1",
+    "third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.h": "8e4d7bfcd779c89bd19a6b2959fce24ee391b2eaf79a85a979377a36627cb060",
+    "docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2": "c09f50da0c1db2470662dd55706f31ac51c0df4786e01b8e0a22d3c05a653e59",
+    "docs/core_catalog/bindings/native/sqlite_vec_sqlite_vec.lmx": "a0147f4addea78056072453da9257cc32354dee51f180a69fa4a504369050a31",
+    "third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.c": "ba081a47fa02eadc3cf6b16c314b695b84081269349aac722b4efa338fe8fd85",
+    "docs/core_catalog/bindings/fs.lm2": "41c08d6880b427c3cb3b8da383b52c8b596215a9c1cfb938ffb091f91abcc6d1",
+    "third_party/lmx_c99_compact/vendor/fatfs/source/ff.h": "86099100a6ef3c3623dfbeaacb3a2613ff266df76aad1386513042b831c5b733",
+    "docs/core_catalog/bindings/storage_extra_fatfs.help.lm2": "0f4f9b16ddbd2fd2bdae3293217ce6636506454ce3b94fa7238d1178c60f1d66",
+    "docs/core_catalog/bindings/native/storage_extra_fatfs.lmx": "6a72fee5a2445b794d8f45f094b401770c3f9b4ebdb5981f1c94fee08b46529c",
+    "third_party/lmx_c99_compact/vendor/fatfs/source/ff.c": "3c30280ffe2d0fb19a5241d9ed9f20a2c3911c2861652ebf6ad57f74fb369250",
+    "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h": "9acc8d35fa9124af2c4a0de30e8c387fa6dcedc7239040da3ddb321a468680f2",
+    "docs/core_catalog/bindings/storage_extra_flashdb.help.lm2": "7e52bdf7c20c97e8d9d338dc9c751c5c784f51f7fe9e33053b0c62f37eb01130",
+    "docs/core_catalog/bindings/native/storage_extra_flashdb.lmx": "bd20cfb3bfb7aa50fe4e7280c6447239e5efbcbbce34e913951e5e43a7b50385",
+    "third_party/lmx_c99_compact/vendor/flashdb/src/fdb_utils.c": "9932b0da91487d744718796164724f1bbe865a7be8e7d5458ca956364eaa3a00",
+    "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.h": "2678f67add847b08b5debd234e2435135f3b83c8e5cee565789cf9f8c4887096",
+    "docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2": "f6f7962a1bafccd896f1c04b501beec035ab6044775085d23491b39f434d10c8",
+    "docs/core_catalog/bindings/native/storage_extra_heatshrink.lmx": "627ba2ce9228f3b5055ce0fc11b3dbfa6439910f577ca8242d9612116e729633",
+    "third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.c": "5ced6bb057741a5772edaf46f7c8466b5da1751d7e704ffdb79eedd5aadf7821",
+    "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h": "548d46aa524dc7449e16739286c1a422a52f9de727ff0be0c2ffc5593f5ca981",
+    "docs/core_catalog/bindings/storage_extra_littlefs.help.lm2": "72205a6ff6a1a6696cbcdbbfbd389915418f6528e788a7eb38f2c8c627f74ca1",
+    "docs/core_catalog/bindings/native/storage_extra_littlefs.lmx": "50d245e8b1e9542f341935a05e469d659797f1d6f1ded46de3af5627ffa004bc",
+    "third_party/lmx_c99_compact/vendor/littlefs/lfs_util.c": "f2fbde533670560434bd9f5a547174cc7c5a4670a02c47b4bd85180dced8b2ec",
+    "third_party/lmx_c99_compact/vendor/qcbor/inc/qcbor/qcbor_decode.h": "4cca66c1e8b3cbcc18841e785e29e57a36838d346867702f3925168d406f20fc",
+    "docs/core_catalog/bindings/storage_extra_qcbor.help.lm2": "8350a402aabe47ac06c0ea8b1052a260b4bc04f4d4839ff22dcdf5b0d7b1e3c2",
+    "docs/core_catalog/bindings/native/storage_extra_qcbor.lmx": "282f6fe301947d6151c26cd4d136a73f54102c67f0be9e78fbdedcab9e1c6b99",
+    "third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c": "f54855ad369f5d062008931698586850121651dd612b578248ab094f7cb114e6",
+    "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h": "31c6adc4b7784de3d74e91ce43e2b2656ac99e69f341d23213e9896c93af9abe",
+    "docs/core_catalog/bindings/storage_extra_spiffs.help.lm2": "adcd2a13bed776f154a468ed0192d3848fdf02237067af708bed3d5919bfe271",
+    "docs/core_catalog/bindings/native/storage_extra_spiffs.lmx": "06b5e881e6dcd8b106dac55d16497584919ec20b630d37e1f6310532893960f5",
+    "third_party/lmx_c99_compact/extensions/storage_extra/config/spiffs_config.h": "c9bbad5662f965085a061eb2fca5dcb9cfaeea282628a8a432350c27b00bf35c",
+    "third_party/lmx_c99_compact/vendor/spiffs/src/spiffs_hydrogen.c": "27c7dc13024332b0711e13553a3a99171f2e6d99c159ac5f3eab2c7d4cdd77dd",
+    "third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h": "4de3076ed4c09c81388a9e70387cc551c16b8312b2a4cae3014fcafb2cb37cff",
+    "docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2": "8569bcc08ea940c1c83d6df9335e9dae2e500263ff4fdc1fe241445582d86ee7",
+    "docs/core_catalog/bindings/native/storage_extra_tinycbor.lmx": "83ac8ad6d7aa0aaf8581a5dafc2ecba963130789618d9b06e144d16de6d2d17a",
+    "third_party/lmx_c99_compact/vendor/cjson/cJSON.h": "25b0145150d500498e4d209cec69c18c42cf818bffcc54690be3b895a2a16dee",
+    "docs/core_catalog/bindings/systems_cjson.help.lm2": "2e13525170feca828a3ea1366098240a93da715c3a7b8357cfbbc03b6b2cfb17",
+    "docs/core_catalog/bindings/native/systems_cjson.lmx": "5d3964e55e34e6da57d8b5f0e9baf5adf4b0a8041357667d3b3633abccda6037",
+    "third_party/lmx_c99_compact/vendor/cjson/cJSON.c": "298581a04a36c0165da4b0aade235c23088cb2faa58651d720ea2f3706ed0b0d",
+    "third_party/lmx_c99_compact/examples/upstream/cjson/test.c": "9073e70d626d83f202768c3a486aa5496ac33277b7f265fdba200888fc93941e",
+    "third_party/lmx_c99_compact/examples/checks/network/systems_json.c": "a2bbd713d2aaad7552f2f1745f0d33e306ac4117e0150461679fdc453baa304f",
+    "third_party/lmx_c99_compact/vendor/dyad/src/dyad.h": "37963ca7de81adaddd6cf16d489dc2c13a1063f3b0aad822c9de0d39a15af9ba",
+    "docs/core_catalog/bindings/systems_dyad.help.lm2": "3b37884fda720353629673f23718cfa3421276e08f0c7f99d0edfc7b8a810740",
+    "docs/core_catalog/bindings/native/systems_dyad.lmx": "9eb40d7f62508ef1c1cd9427cdf78e5d1b51c20ff7372613d1565311bc153cf7",
+    "third_party/lmx_c99_compact/vendor/dyad/src/dyad.c": "e18636c8c35016049137f8985edcea287daa67d151cb1c5b2771ad4086b06a24",
+    "third_party/lmx_c99_compact/vendor/enet/include/enet/list.h": "845120efb4ad1633eb2f61c8d8f5529b33de2170152779bc6046ac0453cab46b",
+    "docs/core_catalog/bindings/systems_enet.help.lm2": "ea4522c3b2628e93216bc645e0a62e48d91ae4b29fc7bbaad6e667f795d7e787",
+    "docs/core_catalog/bindings/native/systems_enet.lmx": "45f82c795285d62e3078317005b0eeb0778ca310f1796e366f6ebe5c41293788",
+    "third_party/lmx_c99_compact/vendor/enet/list.c": "c5350bfa7b7d3cc49fa4b2ebab92e359995e4b1ca47c2c17b0fa338dad87e5a4",
+    "third_party/lmx_c99_compact/vendor/jsmn/jsmn.h": "1ed6154dedf009212a08a397e9c4ed50a0ce31d5a8301bb294e137ae3188c13b",
+    "docs/core_catalog/bindings/systems_jsmn.help.lm2": "c98510667ffd47646d027adb26ccf0fcc83dbcf6b973613ffe12a725cd952392",
+    "docs/core_catalog/bindings/native/systems_jsmn.lmx": "3dabb84eb8dfa6938865be6714ee7b1da7de5a95908fda13476c9db802594498",
+    "third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h": "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91",
+    "docs/core_catalog/bindings/systems_libssh2.help.lm2": "874709ab3bf46a1bcaf18b239cae673584566cb55e3ea90afc5f9f0e0352ca55",
+    "docs/core_catalog/bindings/native/systems_libssh2.lmx": "274b0e48d690c461b2a633a4a90a1278a76cd24beab4fb10a43c745758f34a99",
+    "third_party/lmx_c99_compact/vendor/libssh2/src/session.c": "9f9c0a55ee7ca5204f73f2eb6e6c37957d1fe3f160ea7a819248310e1a58d8aa",
+    "third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h": "07f78f27bc043e3791ede1fb61891400f06fd64c5c7cf38a92a02712fb18fe6b",
+    "docs/core_catalog/bindings/systems_libvterm.help.lm2": "ce71ee70a5d77cbfd145fe2f21be575c24eba419f518888d0da955bc22d8dce9",
+    "docs/core_catalog/bindings/native/systems_libvterm.lmx": "b87242f44532458971b2780482e7bc3a1043bd499d7fac8bf968e8ffce576a39",
+    "third_party/lmx_c99_compact/vendor/libvterm/src/parser.c": "237220e912ab95795f78c013d6734b88080b00595010dab87d11980c24d025af",
+    "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h": "c204caad0638a12c9ce80831094ec8fffb34aa57e74307067b08fc9452fc2611",
+    "docs/core_catalog/bindings/systems_lz4.help.lm2": "cae7d3bdc4423e4fa2fb2ad88f1fbedd8c37be71e34a7c6e95665f080d35f75a",
+    "docs/core_catalog/bindings/native/systems_lz4.lmx": "ff0aaddc02f6a5e095ad4cd410f6d1459395344591f4a4dfb638d63ee5e5fcf4",
+    "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.c": "2e58f124f1032f15aecc99772b7de624c4289245729fa5403506f00b06a54937",
+    "third_party/lmx_c99_compact/examples/checks/network/systems_lz4.c": "9af26704e0a01618b20113b41c10b544f5b0f9b02144cb8ed1a212032bed7ac6",
+    "third_party/lmx_c99_compact/vendor/microtar/src/microtar.h": "a23e7b78a0b7f5e757e13f8a0242dad7632e046f5852f8b200e9152da604d9d4",
+    "docs/core_catalog/bindings/systems_microtar.help.lm2": "6804d152983b3e654390f5706276208270bcd2b13379ae92a141361650ce4d69",
+    "docs/core_catalog/bindings/native/systems_microtar.lmx": "ea2b03752ed3287ddf407144d45855e353e3cf49c34eadf8a7acc6d526bf19f3",
+    "third_party/lmx_c99_compact/vendor/microtar/src/microtar.c": "3bb3ab9bbbf2a3a5720fcbf391f7214ee2ee76ebcd9fe0e6380d1f0b744b0a5b",
+    "third_party/lmx_c99_compact/vendor/miniz/miniz.h": "f0b67217bdd8e45b74eb9b7c2c7ae20ed6760a1d76f3276b93617039ebd082df",
+    "docs/core_catalog/bindings/systems_miniz.help.lm2": "81ce3efad7332a519cdb7c7a5ce8ce049372e3e9fe2cb5e5d98bbfb79999232b",
+    "docs/core_catalog/bindings/native/systems_miniz.lmx": "322db0b47d06077db258c83229ee1b7090c30d3eebe4e8982d16b53f943cc142",
+    "third_party/lmx_c99_compact/vendor/miniz/miniz.c": "f23204efee2bfaffb72a974d2e28c64c3c1d9787144b5c5890f129c465e467bd",
+    "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.h": "fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3",
+    "docs/core_catalog/bindings/systems_monocypher.help.lm2": "8544c2d06d997b0303ef37d9885e800c3833efc798d2835ce211c19c40c4342c",
+    "docs/core_catalog/bindings/native/systems_monocypher.lmx": "2d4cf62b4b6d876f88cd2a7229b85363f685f84c42a549f2290d76ccc6253573",
+    "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c": "f1f838cdd483bdebe0df0ff5c5ed60535e496f769c6a2f933ac4c0b114207123",
+    "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h": "d63d71c2d6d827b70828ff0943ea5a5e08d935269b6ff5de0dfe1034a2f01745",
+    "docs/core_catalog/bindings/systems_tinycthread.help.lm2": "3e1842f38b65a88abca2285b6b60ff80e1c7b33a8ec6c7e6a6d20c8092402298",
+    "docs/core_catalog/bindings/native/systems_tinycthread.lmx": "742bde9a99cea49e8baffd43ca53697cef71db026886147384b8b861fa6aa1fc",
+    "third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.c": "352aeb764b67d30bc705a8643cdc47f39de4066f61f0e20dbb6da1351b1e52ac",
+    "third_party/lmx_c99_compact/vendor/tinydir/tinydir.h": "516951784de586be02caccb21b0b39d7947306ce6cb9e6b08f84ae68bdfd35dc",
+    "docs/core_catalog/bindings/systems_tinydir.help.lm2": "21cb15d6262dd9fc07fd933f81106a2a8a2006dc3e62341d81ef686ff6d05b44",
+    "docs/core_catalog/bindings/native/systems_tinydir.lmx": "a38d28eac52eaff263c1725741087c5b087d929730250238d7c911f7a37c9eac",
+    "docs/core_catalog/bindings/tensor.lm2": "a07579b940bc32c9ae4b5f338259bb26ab256749df520f984afb1db43fa5abc6",
+    "third_party/lmx_c99_compact/vendor/mint/mint.h": "ce0fdf95e53673fd42cc62bdb85b4b0b232f1eb5df254857a87bd3bd0f09a3b2",
+    "docs/core_catalog/bindings/tensors_mint.help.lm2": "a011eb9d4a807adb2bfc05289dad4d1aa7bfa2e729c74610142a69c7de448988",
+    "docs/core_catalog/bindings/native/tensors_mint.lmx": "ad8d104cbb15afad8de2cc52e856b76aff9d9544048b6d650718a2f0925c0dd6",
+    "third_party/lmx_c99_compact/vendor/utensil/utensil.h": "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742",
+    "docs/core_catalog/bindings/tensors_utensil.help.lm2": "53fea98db5c4a9562a465f1cfecd98edf6d91a9e5bb6d31a8f79d7ca250115cd",
+    "docs/core_catalog/bindings/native/tensors_utensil.lmx": "7002158aac107f49f0cbbf925b8815cc5e990d3f8141017e9fe549b5458e9524",
+    "third_party/lmx_c99_compact/vendor/inih/ini.h": "db3995229183d50d42cb675bf048f04525aed857fe3e4e39a54a1d7dd2f0f2e9",
+    "docs/core_catalog/bindings/text_hash_extra_inih.help.lm2": "4323404d81e270da05df750f7059091fcf92eae8cfe2ef8f0c302fcd330093db",
+    "docs/core_catalog/bindings/native/text_hash_extra_inih.lmx": "759052df085c6fc6080d87513c6bc5a551fcf30f6713b6eb2b5237d85f508ac8",
+    "third_party/lmx_c99_compact/vendor/inih/ini.c": "3d8c8e582fa6cdb7185620feb76cca43af5d37d1afce8680bc351adcc74a360f",
+    "third_party/lmx_c99_compact/vendor/isocline/include/isocline.h": "b8f41b1c53af1f0bdcb9d8b5077a30451710e34d76732c8e9b4ddd1623ec06f3",
+    "docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2": "806b97c6030bfba41985d1a0ccfb5d1b2186b38c2a8040025bc06513998992d6",
+    "docs/core_catalog/bindings/native/text_hash_extra_isocline.lmx": "f2704e3e8d651ca229427fe78b7ea2d37fdd834b90c823dbf6a3d0d2e13bdaf2",
+    "third_party/lmx_c99_compact/vendor/isocline/src/stringbuf.c": "1efd0a6dce348317d3e6266caa28f48359efdaacc0e63e5401e3ccd5fd789b0c",
+    "third_party/lmx_c99_compact/vendor/libccd/src/ccd/ccd.h": "fff1ef9b45bb5c73ff09eecd54c61196b9b0cef2a0fff90b168b63b29769a350",
+    "docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2": "67b219471c02168e214bf99d00785d49122c8e7f8e174fa110c7438ac1ba5b73",
+    "docs/core_catalog/bindings/native/text_hash_extra_libccd.lmx": "768225d378d1e34ac45a85505e21245b196c4bcd6ccf54be5e86619ff27e0862",
+    "third_party/lmx_c99_compact/extensions/text_hash_extra/tests/ccd.c": "2e361285f66679d10d53d125a44f1821bd7b5bba4f91b092b7e2eb19385afa50",
+    "third_party/lmx_c99_compact/vendor/libccd/src/ccd.c": "92a55f1f807082f144f9b5b2f45ee8797a1d2b40ce75aa5a082714dd798b6780",
+    "third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h": "512054e90bc0029c93ae0e4c79f063dedc0a1084ac3effb59115c9cb50d865e9",
+    "docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2": "618f2d035a8fab229045549882332633439ac3fc3099dbe7c4bf04d9c53cf56f",
+    "docs/core_catalog/bindings/native/text_hash_extra_libdivsufsort.lmx": "1e3583b59b6f6acaa643b851d7ce5dd99ec82f5d3c72624644c2a7950eef86ba",
+    "third_party/lmx_c99_compact/extensions/text_hash_extra/tests/divsufsort.c": "246c623b882542ccc8f35d3afc7cf5e154b4088fc3f22b464be0adfdb4cb586a",
+    "third_party/lmx_c99_compact/vendor/libdivsufsort/lib/utils.c": "70d0814b04794934534d5b0cce63c35eaedf74f3f90f92fbe24186ca8fcf2ca0",
+    "third_party/lmx_c99_compact/vendor/libtess2/Include/tesselator.h": "8c7b9eae2b2856856970078522d7dd3416ca974f8d6e5610ae04c63622a444ac",
+    "docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2": "430deb4cd37f049764459ba10e8d10d35871a842c4ee09315eb7e61626dbeb19",
+    "docs/core_catalog/bindings/native/text_hash_extra_libtess2.lmx": "a9e4a5d421162a384dbcf4bd2c4b3ef64d6935fffc05e47a8125b24e1feea903",
+    "third_party/lmx_c99_compact/vendor/libtess2/Source/tess.c": "8f6ad20e75400bb4e33ee4b2cb6ed4b6b1ef4ff51a7f7916eca65ce0674c3398",
+    "third_party/lmx_c99_compact/extensions/text_hash_extra/tests/tess2.c": "d1591ff718d124afe83b73609967a8ff998d56914c552af853520eb51c24928f",
+    "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.h": "394d9879d87d6a9930a42a9256c0b732417bbac30d051138b1a0da7c18347538",
+    "docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2": "78426524ec0eeeaf3cb56108b66ed99c152e03621e513a4dfcdcd9c6c0fea911",
+    "docs/core_catalog/bindings/native/text_hash_extra_libunibreak.lmx": "12d46c52555be06bef2992db0197d62fe7f5f801986963522d0df3841f306af2",
+    "third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.c": "35fa884d87b37105cc541b4cfd085935f0262b8c472532edfb659fe37b9cc51e",
+    "docs/core_catalog/bindings/hash.lm2": "017c0ded0cbf2795436e4057f29fbe482cd3a5696a95d18a2fed24c4ce641479",
+    "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h": "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4",
+    "docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2": "6167e64b034fa50b53edde8524948e586800e31f26e3183a975f557451e2b762",
+    "docs/core_catalog/bindings/native/text_hash_extra_xxhash_modern.lmx": "20eaf14410c8be4fb9d60f4d607206c701ebad6e2a17a07aa0a3b6cbff0c1411",
+    "third_party/lmx_c99_compact/extensions/text_hash_extra/tests/xxhash_modern.c": "51849489dafdaf3187eb998c5d20f0289bf0cd89a0d226e5c1e768a0c78da81f",
+    "third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h": "27bd306a2ec3cb0a21baa92cd9b6daea7b14073b0ba4e705894ac97cc553d71f",
+    "docs/core_catalog/bindings/text_paths_cwalk.help.lm2": "05464e70494262bb887acefc857d1eea12069238f445b84b8821f9e0c23a76c7",
+    "docs/core_catalog/bindings/native/text_paths_cwalk.lmx": "440f96c62d6b2bbbe39cc986d075bf70725e1348925277f06834e1db355d1508",
+    "third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c": "d7cff795c2e0828e2c0bbe5a71b281239d780919f3dd4c7ac3cddf1d8c17856f",
+    "third_party/lmx_c99_compact/examples/collection/text_paths.c": "00a159c7a39c6d851459193a7cd13dec6a300e6704eaf8c690bd2aa5ccdc18f0",
+    "docs/core_catalog/bridge/cwalk_normalize_example.c": "3af89c2e97e17b1637e1cec8580e212b66371d6a51e72cc955af5c4d06279dcd",
+    "docs/core_catalog/GROUPED_ADAPTERS.ru.md": "3ce377727af41ddbaf22446d28f304b3f7eb8185f2adf3bb082932f7840b3687",
+    "third_party/lmx_c99_compact/vendor/utf8/utf8.h": "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a",
+    "docs/core_catalog/bindings/text_paths_utf8.help.lm2": "db3c65574c8c716c8c2756abb97117e19377fcab90e0bce24ee4dba1f8a4fa68",
+    "docs/core_catalog/bindings/native/text_paths_utf8.lmx": "234b266f6eb046e6260e65efdc4dbe70acf59341f4a646feac68d45caa870b1e",
+    "third_party/lmx_c99_compact/vendor/expat/lib/expat.h": "8dfdb5b7d0392391e74cd9cdb74455fcbebfdcfa75c5d7c6ac59fb5855af31fe",
+    "docs/core_catalog/bindings/xlsxio_expat.help.lm2": "92f30ea73f21e7a0441f9a05d328df2ac7927e5e337bc1fa3ef4702dcdc80996",
+    "docs/core_catalog/bindings/native/xlsxio_expat.lmx": "2d88fa3025d6acc0dd5069666cfdebbc2af5975e8268781571e8351355c9e001",
+    "third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c": "9fb20afd85f627248e637f150f5f1031bdaaed2ec3b96fd1c99d56a02fda74d9",
+    "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h": "eb7b9dcc117c9866e1142a4b4a12dc84e07d0ec1105bfbedcfbade44b6d7d9ba",
+    "docs/core_catalog/bindings/xlsxio_minizip.help.lm2": "22d24f388295132a8effa0a5973fe4173b880bbbd800a057240ab897f7ebec6d",
+    "docs/core_catalog/bindings/native/xlsxio_minizip.lmx": "91935a1333aae84c1dc530294837f955f31ce6cde9051d18df19158e03c801f5",
+    "third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c": "4c08bcdba1d40c58c9be3c03e238daaff68d95502fc57d4e5f7a6b503bec9418",
+    "third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h": "1d773326874558a55cd798fa4f9deb741756442df3cd7852b2cfc7bf2ecf71c6",
+    "docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2": "e5d6ba37483694bdd07bcb2f486f830fac3e7051303350a701c64de20ba1af4c",
+    "docs/core_catalog/bindings/native/xlsxio_xlsxio.lmx": "5e7957de350873618d82a876a1eaace4f5b0cf3c1b8d9a336ef28034da49cdfe",
+    "third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c": "bfb823f12babaed559629fe6aef439c31963d35d7a9d370f8925b4383f2d2a4d"
+  },
+  "bounded_source_checks": [
+    {
+      "file": "docs/core_catalog/bindings/_help_index.lmx",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/acoustic_jansson.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/acoustic_quiet.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/archives_cmp.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/archives_kuba_zip.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/archives_lzma_sdk.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/archives_mpack.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/archives_nanopb.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/archives_zstd.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_cephes.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_cmpfit.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_cquadpack.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_curl.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_decnumber.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_kissfft.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_klib.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_libsodium.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_libtommath.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_linmath.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_mbedtls.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_mpdecimal.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_sljit.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_sobol.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_sqlite3.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_stb.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_stc.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_stroud_rule.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_tinyspline.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_wavelib.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_xoshiro.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/base_zlib.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_cute_c2.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/bundles_extra_gb.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/channel_codes_libcorrect.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/control_extra_coremqtt.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/control_extra_fixkalman.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/control_extra_fusion.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/control_extra_libcanard.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/control_extra_lwip.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/control_extra_pid.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/core_helpers_ryu.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/core_helpers_tlsf.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/databases_hiredis.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_cgltf.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_ezxml.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_fast_obj.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_gumbo.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_libyaml.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_md4c.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_pdfgen.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_tomlc99.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/documents_yxml.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/extras_cglm.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/extras_qrcodegen.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/extras_quirc.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/extras_whereami.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/genann_genann.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/geospatial_geodesic.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/geospatial_h3.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/geospatial_minmea.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/geospatial_rtree.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/geospatial_shapelib.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_gifdec.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_libspng.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_lodepng.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_microui.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_msf_gif.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_nanojpeg.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_nuklear.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_olive.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_qoi.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_sokol.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_tjpgdec.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/graphics_tpng.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/http_parser_llhttp.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/kann_kann.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/knowledge_extra_libtiff.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/knowledge_extra_matio.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/knowledge_extra_pcre2.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_TinySoundFont.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_dr_flac.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_dr_mp3.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_dr_wav.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_h264bsd.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_jo_gif.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_jo_mp1.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_jo_mpeg.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_libwebp.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_miniaudio.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_minih264.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_minimp3.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_nestegg.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/media_pl_mpeg.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/micro_mlp_tinn.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/netsurf_extra_libcss.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/network_extra_cares.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/network_extra_libevent.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/network_extra_mdns.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/nnabla_c_runtime_nnabla_c_runtime.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/nnom_nnom.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_fp16.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_imath.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_libbf.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_pffft.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/numeric_extra_softfloat.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/orbits_sgp4.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/platform_extra_apr.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/platform_extra_apr_util.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/platform_extra_sdl3.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/science_extra_erfa.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/science_extra_liblsoda.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/storage_extra_fatfs.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/storage_extra_flashdb.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/storage_extra_littlefs.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/storage_extra_qcbor.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/storage_extra_spiffs.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_cjson.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_dyad.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_enet.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_jsmn.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_libssh2.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_libvterm.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_lz4.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_microtar.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_miniz.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_monocypher.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_tinycthread.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/systems_tinydir.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/tensors_mint.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/tensors_utensil.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_hash_extra_inih.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_hash_extra_libccd.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_paths_cwalk.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/text_paths_utf8.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/xlsxio_expat.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/xlsxio_minizip.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    },
+    {
+      "file": "docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2",
+      "errors": [],
+      "unsupported": [],
+      "c_tokens": 0
+    }
+  ],
+  "production_p0": "NOT_RUN",
+  "production_translator": "NOT_RUN",
+  "lmx_runtime": "NOT_RUN",
+  "limits": [
+    "No general LMX parsing or semantic/type/ABI proof",
+    "No execution of fixtures or observation callbacks",
+    "No C source behavior proof from metadata alone"
+  ]
+}

@@ -1,0 +1,16 @@
+Case:
+    return: int
+    keep:
+        return: Leaf\value() + Leaf\value()
+    select:
+        return: Bad\read() + Leaf\value()
+Leaf:
+    return: int
+    value:
+        return: 21
+Bad:
+    int: v 1
+    int: v 2
+    return: int
+    read:
+        return: v

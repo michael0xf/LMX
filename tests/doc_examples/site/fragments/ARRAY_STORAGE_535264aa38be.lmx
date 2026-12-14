@@ -1,6 +1,0 @@
-[]int: arr := [1 2 3]
-lmx: savedType := type(arr)
-@:
-    instanceFields := sys\descriptor(arr)
-    typeInfo := sys\descriptor(savedType)
-    sameTypeInfo := sys\descriptor(type(arr))

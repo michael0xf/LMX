@@ -1,10 +1,10 @@
-@: u32 utf32:
+u32 :@ utf32:
 ===
 text utf32
 ===
 
-@: u16 utf16: '''text utf16'''
-@: u32 utf32: """text utf32"""
+u16 :@ (utf16: '''text utf16''')
+u32 :@ (utf32: """text utf32""")
 
 String: u32 utf32:
 ===

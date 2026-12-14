@@ -1,7 +1,7 @@
 PixelStorage:
-    @image\libspng\spng_ctx: decoder
-    @size_t: byteCount
+    decoder :@image\libspng\spng_ctx
+    byteCount :@size_t
     return: int
     run:
-        int: format := 1
+        format :int 1
         return: image\libspng\spng_decoded_image_size(decoder format byteCount)

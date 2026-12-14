@@ -6,4 +6,4 @@ call(':' '\n' '\'' '\\')
 wideCall(L"Текст: # ] )" L':')
 array[':']
 wideArray[L':']
-mix: hello {text: L"}" char: L'{'} world
+mix: hello {text: L"}" character :char L'{'} world

@@ -1,2 +1,2 @@
-@number\decimal\decnumber\decDouble: address := number\decimal\decnumber\decDoubleZero(inputDecDouble1)
-int: hasAddress := address != 0
+address :@number\decimal\decnumber\decDouble number\decimal\decnumber\decDoubleZero(inputDecDouble1)
+hasAddress :int (address != 0)

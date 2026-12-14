@@ -1,0 +1,10 @@
+actions:
+    calls :int 0
+    return: int
+    next:
+        \calls += 1
+        return: \calls
+    demo:
+        selected :@ @next
+        int: before := \calls, result := selected()
+        return: before * 100 + result

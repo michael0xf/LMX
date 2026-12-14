@@ -92,7 +92,7 @@ SQLite snapshot, поэтому переключение `active` другим �
 | `SqlCatalogNativeBind\bind(lower := …)` | SQL-порт, связанный с шестью конкретными C-gates |
 | `SqlCatalogFactsBind\bind(catalogue := …, basis := …, verify := …, project := …)` | Адаптер существующего потока фактов runtime-сервера |
 | `SqlCatalogCapture\capture(…)` | Снимок уже предоставленной Structure или настоящего L3Thread |
-| `SqlCatalogFromText\capture(…)` | `sys\fromLmx(source)`, затем та же операция над чистым графом |
+| `SqlCatalogFromText\capture(…)` | `sys.fromLmx(source)`, затем та же операция над чистым графом |
 | `CatalogueAdapterDemo\save(…)` | Конкретный LMX-вызов для файла `lmx-adapters.sqlite`, таблицы `adapters` |
 
 Параметры `file`, `table`, `snapshot`, разрешённый `scope`, `graph` и явные
@@ -101,7 +101,7 @@ SQLite snapshot, поэтому переключение `active` другим �
 `maximumFacts` и `maximumGraphBytes` — ограничения работы, не скрытая глубина
 обхода: превышение заканчивается отказом без публикации усечённого снимка.
 
-`SqlCatalogFromText` вызывает только штатный `sys\fromLmx`. Вычисления,
+`SqlCatalogFromText` вызывает только штатный `sys.fromLmx`. Вычисления,
 инициализаторы, `test`, компиляция и произвольный CODE входного текста не
 запускаются. Квадратные скобки, выражения и текстовые блоки разбирает общий
 P0 и его существующий подпарсер, а не библиотека SQLite. Это следует из
@@ -109,7 +109,7 @@ P0 и его существующий подпарсер, а не библиот
 
 ### Что сохраняется из живого графа
 
-Канонический обратимый слой — **полный результат `sys\toLmx(graph)`**, сохранённый
+Канонический обратимый слой — **полный результат `sys.toLmx(graph)`**, сохранённый
 как BLOB. Для настоящего L3Thread он включает таблицы его арены, call tables и
 native descriptors в объёме нормативного codec. Если передана только обычная
 Structure, внешние таблицы какого-либо Thread к ней не приписываются.
@@ -180,7 +180,7 @@ value. Формалы вызовов и факты с существенным �
 | `snapshot`, `text` facts | виды допускаются непосредственно; данные наблюдения также входят в basis |
 
 Два дополнительных provider-вызова `basis`/`verify` привязывают поток к
-**той же** удержанной owner observation, которую сериализует `sys\toLmx`.
+**той же** удержанной owner observation, которую сериализует `sys.toLmx`.
 `basis.root` должен быть исходным graph; graph/facts coverage должен быть полным.
 Открытый cursor удерживает всё необходимое до `closeFacts`; provider не даёт
 другому owner читать изменяемую арену и не допускает смену наблюдения при reentry.

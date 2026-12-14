@@ -107,7 +107,7 @@ Determine the common operation type by the ordinary rules, including contextual 
 | `guard(operation accepts)` | same exact signature with precondition over all actuals | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `trace(operation sink)` | arbitrary signature, events retain typed args/result/void distinction | [generic_wrappers.lmx](patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx) |
 | `contract(operation pre post)` | same signature, pre(args), post(args,result) or post(args) for void | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
-| `record(left)` | Requires only the left operand and returns its typed record pointer | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
+| `record(value)` | Ordinary library call accepting one whole value and returning its typed record pointer; an operator form requires explicit registration | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
 
 ### Universal sequences
 
@@ -325,8 +325,8 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 
 | Function / operand | Contract | LMX source |
 | --- | --- | --- |
-| `sum(items, initial=(0 record))` | Shared left-to-right numeric fold; each item is read once and combined with the accumulated value by ordinary binary +; empty input returns the initial record. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
-| `product(items, initial=(1 record))` | Shared left-to-right numeric fold; each item is read once and combined with the accumulated value by ordinary binary *; empty input returns the initial record. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
+| `sum(items, initial=record(0))` | Shared left-to-right numeric fold; each item is read once and combined with the accumulated value by ordinary binary +; empty input returns the initial record. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
+| `product(items, initial=record(1))` | Shared left-to-right numeric fold; each item is read once and combined with the accumulated value by ordinary binary *; empty input returns the initial record. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `minimum(items)` | First least ordered numeric value as its original typed record; empty input raises SequenceSize. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `maximum(items)` | First greatest ordered numeric value as its original typed record; empty input raises SequenceSize. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `argMin(items)` | Zero-based first index of the least ordered numeric value, using the same extremum loop. | [coreStandardNumeric.lmx](patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |

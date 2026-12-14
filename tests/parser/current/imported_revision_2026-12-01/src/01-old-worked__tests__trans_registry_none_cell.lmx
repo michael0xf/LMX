@@ -10,14 +10,14 @@ L2:
     table:
         source
         name: `None.cell`
-        columns: (class: class) (int: value)
+        columns: (class: class) (value :int)
         rows:
                  optionalFlag      0
     end: table
     table:
         source
         name: `registry.none-cell.smoke`
-        columns: (class: class) (optionalFlag: flag)  (@char: payload)
+        columns: (class: class) (optionalFlag: flag)  (payload :@char)
         rows:
                  skipped           0                    kept
                  present           7                    kept

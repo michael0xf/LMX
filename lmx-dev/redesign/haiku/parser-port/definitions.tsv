@@ -1,0 +1,375 @@
+file	line	end	kind	name	group	step	label	scope_line
+p0_parser	12	40	fn	lm_p0_document_init_owners	3.6. Имена и записи	2	rewritten	159
+p0_parser	43	45	fn	lm_p0_document_owners_belong_to_actor	3.6. Имена и записи	-	deleted	161
+p0_parser	48	66	sub	lm_p0_document_destroy_owners	3.6. Имена и записи	2	rewritten	159
+p0_parser	69	75	sub	lm_p0_document_freeze_tree	3.6. Имена и записи	-	deleted	161
+p0_parser	78	82	fn	lm_p0_trailer_role	3.8. Trailer'ы	3	rewritten	194
+p0_parser	85	95	fn	lm_p0_node_kind_class_name	3.10. Печать	2	rewritten	221
+p0_parser	98	103	sub	lm_p0_indent_stack_free	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	106	110	sub	lm_p0_indent_stack_free_any	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	113	133	fn	lm_p0_indent_stack_push	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	136	139	fn	lm_p0_indent_stack_init	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	142	144	fn	lm_p0_indent_stack_new_empty	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	147	157	fn	lm_p0_indent_stack_new	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	160	162	sub	lm_p0_indent_stack_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	165	184	fn	lm_p0_indent_stack_copy	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	187	197	fn	lm_p0_indent_stack_clone	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	200	202	fn	lm_p0_indent_tab_column	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	205	221	sub	lm_p0_scan_indent_column	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	224	249	fn	lm_p0_visual_column_between	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	252	267	fn	lm_p0_count_line_breaks	3.1. Лексер	3	carried	66
+p0_parser	274	282	fn	lm_p0_single_line_from	3.1. Лексер	3	carried	66
+p0_parser	286	289	fn	lm_p0_single_line_known	3.1. Лексер	3	carried	66
+p0_parser	295	299	fn	lm_p0_body_spans_lines	3.1. Лексер	3	carried	66
+p0_parser	302	325	sub	lm_p0_position_in_slice	3.1. Лексер	3	carried	66
+p0_parser	328	341	sub	lm_p0_advance_layout_line	3.1. Лексер	3	carried	66
+p0_parser	344	348	fn	lm_p0_index_is_line_start	3.1. Лексер	3	carried	66
+p0_parser	351	360	fn	lm_p0_line_rest_is_horizontal_space	3.1. Лексер	3	carried	66
+p0_parser	363	370	fn	lm_p0_find_physical_line_end	3.1. Лексер	3	carried	66
+p0_parser	373	385	fn	lm_p0_text_has_prefix_name	3.8. Trailer'ы	-	deleted	196
+p0_parser	388	396	fn	lm_p0_legacy_trailer_role	3.8. Trailer'ы	-	deleted	196
+p0_parser	399	401	fn	lm_p0_trailer_role_is_tail_cutter	3.8. Trailer'ы	3	rewritten	194
+p0_parser	404	410	fn	lm_p0_node_head_is	3.8. Trailer'ы	-	deleted	196
+p0_parser	422	425	fn	lm_p0_is_word_byte	3.1. Лексер	3	carried	66
+p0_parser	429	430	fn	lm_p0_byte_ends_operand	3.1. Лексер	3	carried	66
+p0_parser	433	444	fn	lm_p0_skip_exact	3.8. Trailer'ы	-	deleted	196
+p0_parser	447	479	fn	lm_p0_skip_bounded	3.8. Trailer'ы	-	deleted	196
+p0_parser	482	499	fn	lm_p0_empty_square_at	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	502	516	fn	lm_p0_scan_suffix_run	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	519	570	fn	lm_p0_split_base	3.8. Trailer'ы	-	deleted	196
+p0_parser	573	579	fn	lm_p0_head_split	3.8. Trailer'ы	-	deleted	196
+p0_parser	583	589	fn	lm_p0_head_is_simple_word	3.8. Trailer'ы	-	deleted	196
+p0_parser	595	603	fn	lm_p0_head_is_call	3.8. Trailer'ы	-	deleted	196
+p0_parser	608	618	fn	lm_p0_return_closes_declaration	3.8. Trailer'ы	-	deleted	196
+p0_parser	621	637	fn	lm_p0_trailer_role_accepts_target	3.8. Trailer'ы	-	deleted	196
+p0_parser	640	644	fn	lm_p0_node_structure	3.6. Имена и записи	-	deleted	161
+p0_parser	647	651	fn	lm_p0_node_frame	3.6. Имена и записи	-	deleted	161
+p0_parser	654	658	fn	lm_p0_node_atom	3.6. Имена и записи	-	deleted	161
+p0_parser	661	665	fn	lm_p0_structure_trailer	3.8. Trailer'ы	-	deleted	196
+p0_parser	668	672	fn	lm_p0_frame_head	3.6. Имена и записи	-	deleted	161
+p0_parser	675	679	fn	lm_p0_frame_body	3.6. Имена и записи	-	deleted	161
+p0_parser	682	686	fn	lm_p0_frame_trailer	3.8. Trailer'ы	-	deleted	196
+p0_parser	689	693	fn	lm_p0_trailer_spelling	3.8. Trailer'ы	-	deleted	196
+p0_parser	696	700	fn	lm_p0_trailer_body	3.8. Trailer'ы	-	deleted	196
+p0_parser	703	705	fn	lm_p0_stream_event_is_tail_cutter	3.8. Trailer'ы	3	rewritten	194
+p0_parser	709	716	fn	lm_p0_quote_run	3.1. Лексер	3	carried	66
+p0_parser	719	747	fn	lm_p0_find_python_string_end	3.1. Лексер	3	carried	66
+p0_parser	750	755	fn	lm_p0_skip_python_string_unchecked	3.1. Лексер	3	carried	66
+p0_parser	759	765	fn	lm_p0_level_dot_at	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	776	830	fn	lm_p0_prefix_scan_step	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	835	844	fn	lm_p0_layout_scan_prefix	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	848	861	sub	lm_p0_scan_layout_prefix	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	865	869	fn	lm_p0_break_provisional	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	872	876	fn	lm_p0_layout_prefix_is_deeper	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	879	911	fn	lm_p0_dash_fence_status	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	914	924	fn	lm_p0_validate_dash_fence_line	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	927	946	fn	lm_p0_match_block_string_fence_line	3.1. Лексер	3	carried	66
+p0_parser	949	962	fn	lm_p0_match_raw_comment_fence_line	3.5. Комментарии, `%` и Mix	3	carried	143
+p0_parser	965	978	sub	lm_p0_dump_append_size	3.10. Печать	2	rewritten	221
+p0_parser	981	985	sub	lm_p0_dump_append_field_count_line	3.10. Печать	2	rewritten	221
+p0_parser	988	990	fn	lm_p0_text_ref_new_empty	3.6. Имена и записи	-	deleted	161
+p0_parser	993	995	sub	lm_p0_text_ref_delete	3.6. Имена и записи	-	deleted	161
+p0_parser	998	1010	fn	lm_p0_document_register_lazy_text	3.6. Имена и записи	-	deleted	161
+p0_parser	1013	1032	fn	lm_p0_new_text	3.6. Имена и записи	2	rewritten	159
+p0_parser	1035	1042	fn	lm_p0_new_structure	3.6. Имена и записи	2	rewritten	159
+p0_parser	1045	1058	fn	lm_p0_new_frame	3.6. Имена и записи	2	rewritten	159
+p0_parser	1061	1074	fn	lm_p0_new_trailer	3.8. Trailer'ы	-	deleted	196
+p0_parser	1077	1087	sub	lm_p0_set_diagnostic	3.9. Вход, поток и диагностика	2	carried	206
+p0_parser	1090	1094	sub	lm_p0_trim_right	3.1. Лексер	3	carried	66
+p0_parser	1097	1160	sub	lm_p0_trim_trailing_line_comment	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	1163	1182	fn	lm_p0_indent_level_from_column	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	1185	1236	fn	lm_p0_skip_fence_block_unchecked	3.1. Лексер	3	carried	66
+p0_parser	1239	1241	fn	lm_p0_find_layout_line_end	3.3. Скобки	-	deleted	116
+p0_parser	1251	1276	sub	lm_p0_layout_scan_start	3.3. Скобки	3	carried	106
+p0_parser	1281	1290	sub	lm_p0_layout_c_quoted_ends	3.3. Скобки	3	carried	106
+p0_parser	1312	1717	fn	lm_p0_layout_scan_run	3.3. Скобки	3	rewritten	112
+p0_parser	1725	1732	fn	lm_p0_find_layout_line_end_from	3.3. Скобки	3	carried	106
+p0_parser	1739	1794	fn	lm_p0_mark_skip_protected	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1797	1825	fn	lm_p0_scan_brace_mark_unchecked	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1828	1846	fn	lm_p0_skip_brace_mark_ex	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1849	1851	fn	lm_p0_skip_brace_mark	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1854	1856	fn	lm_p0_consume_brace_mark	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1859	1871	fn	lm_p0_skip_leading_brace_marks_ex	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1874	1876	fn	lm_p0_skip_leading_brace_marks	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1879	1905	fn	lm_p0_line_is_standalone_mix_run	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1908	1947	fn	lm_p0_scan_leading_mix_prefix	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1950	1957	fn	lm_p0_dash_fence_status_after_comment_trim	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	1969	1978	sub	lm_p0_fence_scan_start	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	1980	2095	fn	lm_p0_fence_scan_run	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	2104	2114	fn	lm_p0_scan_raw_comment_block	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	2121	2131	fn	lm_p0_scan_block_string_event	3.1. Лексер	3	carried	66
+p0_parser	2134	2169	fn	lm_p0_new_node	3.6. Имена и записи	2	rewritten	159
+p0_parser	2171	2179	sub	lm_p0_link_field	3.6. Имена и записи	2	rewritten	159
+p0_parser	2182	2203	fn	lm_p0_append_field	3.6. Имена и записи	2	rewritten	159
+p0_parser	2207	2212	fn	lm_p0_segment_standalone	3.7. Разделители	4	rewritten	172
+p0_parser	2216	2286	fn	lm_p0_group_segments	3.7. Разделители	4	rewritten	172
+p0_parser	2289	2300	fn	lm_p0_pointer_source_offset	3.9. Вход, поток и диагностика	2	carried	206
+p0_parser	2303	2329	fn	lm_p0_offset_from_line_column	3.9. Вход, поток и диагностика	2	carried	206
+p0_parser	2332	2339	sub	lm_p0_copy_payload_diagnostic	3.9. Вход, поток и диагностика	2	carried	206
+p0_parser	2347	2374	sub	lm_p0_adjust_node_span_to_document	3.3. Скобки	-	deleted	116
+p0_parser	2377	2383	sub	lm_p0_adjust_structure_spans_to_document	3.3. Скобки	-	deleted	116
+p0_parser	2389	2398	sub	lm_p0_mark_document_fields	3.3. Скобки	5	rewritten	114
+p0_parser	2402	2427	fn	lm_p0_nested_chain	3.3. Скобки	5	rewritten	114
+p0_parser	2439	2484	fn	lm_p0_parse_nested	3.3. Скобки	5	rewritten	114
+p0_parser	2490	2506	sub	lm_p0_group_open_prefix	3.3. Скобки	4	carried	108
+p0_parser	2514	2522	fn	lm_p0_parse_group	3.3. Скобки	5	carried	110
+p0_parser	2525	2552	fn	lm_p0_record_mix_mark	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	2556	2567	fn	lm_p0_count_characters	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	2576	2605	fn	lm_p0_record_string_mark	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	2608	2625	fn	lm_p0_positions_push	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	2646	2723	fn	lm_p0_scan_string_marks	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	2732	2784	sub	lm_p0_block_atom_body_span	3.1. Лексер	3	carried	66
+p0_parser	2790	2811	fn	lm_p0_scan_quoted_atom_marks	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	2814	2825	fn	lm_p0_scan_c_char	3.1. Лексер	4	carried	68
+p0_parser	2828	2839	fn	lm_p0_scan_c_prefixed_quote	3.1. Лексер	4	carried	68
+p0_parser	2842	2856	fn	lm_p0_append_atom_slice	3.6. Имена и записи	2	rewritten	159
+p0_parser	2859	2872	fn	lm_p0_append_positional_skip	3.7. Разделители	4	rewritten	172
+p0_parser	2878	2884	fn	lm_p0_surface_tail_refused	3.1. Лексер	4	carried	68
+p0_parser	2888	2896	fn	lm_p0_compact_piece	3.1. Лексер	4	carried	68
+p0_parser	2902	2942	fn	lm_p0_index_has_deeper_event	3.4. Квадратные мини-подпарсеры	4	carried	127
+p0_parser	2945	2955	sub	lm_p0_append_field_chain	3.7. Разделители	4	rewritten	172
+p0_parser	2959	3009	fn	lm_p0_finish_segments	3.7. Разделители	4	rewritten	172
+p0_parser	3016	3114	fn	lm_p0_index_content	3.4. Квадратные мини-подпарсеры	4	rewritten	129
+p0_parser	3117	3137	fn	lm_p0_append_prefix_group	3.4. Квадратные мини-подпарсеры	4	rewritten	129
+p0_parser	3140	3148	fn	lm_p0_type_base_follows	3.4. Квадратные мини-подпарсеры	4	carried	127
+p0_parser	3150	3256	fn	lm_p0_append_compact_atom_pieces	3.4. Квадратные мини-подпарсеры	4	rewritten	129
+p0_parser	3263	3278	fn	lm_p0_type_adjacent	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	3281	3283	fn	lm_p0_type_group	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	3286	3298	fn	lm_p0_type_square_empty	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	3306	3369	fn	lm_p0_type_level	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	3372	3374	sub	lm_p0_free_node	3.6. Имена и записи	-	deleted	161
+p0_parser	3377	3420	fn	lm_p0_relaxed_level_from_column	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	3423	3459	fn	lm_p0_source_level_after_line_break	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	3462	3497	fn	lm_p0_skip_field_space	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	3500	3518	fn	lm_p0_scan_python_string	3.1. Лексер	4	carried	68
+p0_parser	3521	3570	fn	lm_p0_scan_quoted	3.1. Лексер	4	carried	68
+p0_parser	3573	3581	fn	lm_p0_require_quoted_token_boundary	3.1. Лексер	4	carried	68
+p0_parser	3584	3635	fn	lm_p0_find_matching_paren	3.3. Скобки	4	carried	108
+p0_parser	3638	3698	fn	lm_p0_find_matching_bracket	3.3. Скобки	4	carried	108
+p0_parser	3701	3771	fn	lm_p0_find_colon	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	3775	3781	fn	lm_p0_dot_operator_at	3.1. Лексер	4	carried	68
+p0_parser	3785	3787	fn	lm_p0_is_depth_operator_byte	3.1. Лексер	4	carried	68
+p0_parser	3792	3796	fn	lm_p0_head_ends_operator	3.1. Лексер	4	carried	68
+p0_parser	3804	3818	fn	lm_p0_dot_boundary_at	3.1. Лексер	4	carried	68
+p0_parser	3821	3832	fn	lm_p0_active_node	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	3835	3843	fn	lm_p0_node_is_mark	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	3848	3870	fn	lm_p0_pending_conditionals	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	3873	3875	fn	lm_p0_is_word_start_byte	3.1. Лексер	4	carried	68
+p0_parser	3880	3900	fn	lm_p0_dot_ends_piece	3.1. Лексер	4	carried	68
+p0_parser	3905	3911	fn	lm_p0_depth_stop_at	3.1. Лексер	4	carried	68
+p0_parser	3917	3926	fn	lm_p0_joined_dot_refused	3.1. Лексер	4	carried	68
+p0_parser	3931	3983	fn	lm_p0_depth_designator	3.1. Лексер	4	carried	68
+p0_parser	3993	4027	fn	lm_p0_counter_after	3.4. Квадратные мини-подпарсеры	4	carried	127
+p0_parser	4032	4139	fn	lm_p0_scan_head	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4141	4162	fn	lm_p0_field_start_looks_explicit_frame	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4165	4174	sub	lm_p0_field_parse_loop_frame_delete_any	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	4177	4185	fn	lm_p0_field_parse_loop_stack_new	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4188	4193	sub	lm_p0_field_parse_loop_stack_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	4196	4229	fn	lm_p0_field_parse_loop_push	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4232	4243	fn	lm_p0_field_parse_fail	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4246	4257	fn	lm_p0_parse_append_node_and_update	3.7. Разделители	4	rewritten	172
+p0_parser	4261	4265	fn	lm_p0_field_expects_next	3.7. Разделители	4	rewritten	172
+p0_parser	4268	5246	fn	lm_p0_parse_fields_until_with_layout	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	5249	5259	fn	lm_p0_parse_fields_until	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	5262	5266	fn	lm_p0_parse_fields_into	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	5271	5277	fn	lm_p0_parse_item_fields_into	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	5282	5291	fn	lm_p0_stream_dot_level	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5297	5313	fn	lm_p0_stream_indent_level	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5316	5361	fn	lm_p0_stack_ensure	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5364	5375	sub	lm_p0_stack_truncate_deeper	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5378	5388	fn	lm_p0_stack_top_level	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5391	5403	fn	lm_p0_stack_level_is_trailer_body	3.8. Trailer'ы	-	deleted	196
+p0_parser	5406	5414	fn	lm_p0_stack_collapse_soft_to_event	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5417	5425	sub	lm_p0_stack_free	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5428	5430	sub	lm_p0_stack_free_any	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5433	5435	fn	lm_p0_stack_new	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5438	5440	sub	lm_p0_stack_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5443	5445	fn	lm_p0_pending_delimiter_new	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5448	5450	fn	lm_p0_stream_event_new	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5453	5462	fn	lm_p0_stream_event_new_copy	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5465	5467	sub	lm_p0_stream_event_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5470	5476	sub	lm_p0_pending_delimiter_clear	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5479	5501	fn	lm_p0_pending_delimiter_set	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5504	5509	sub	lm_p0_pending_delimiter_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5512	5514	fn	lm_p0_pending_mix_new	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	5517	5524	sub	lm_p0_pending_mix_free	3.5. Комментарии, `%` и Mix	-	deleted	151
+p0_parser	5527	5529	sub	lm_p0_pending_mix_free_any	3.5. Комментарии, `%` и Mix	-	deleted	151
+p0_parser	5532	5534	sub	lm_p0_pending_mix_delete	3.5. Комментарии, `%` и Mix	-	deleted	151
+p0_parser	5537	5558	fn	lm_p0_pending_mix_push	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	5561	5571	fn	lm_p0_disabled_state_new	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	5574	5576	sub	lm_p0_disabled_state_delete	3.5. Комментарии, `%` и Mix	-	deleted	151
+p0_parser	5579	5583	fn	lm_p0_node_keeps_source_child_level	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5586	5592	fn	lm_p0_node_child_structure	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5595	5603	fn	lm_p0_structure_last_colon_frame	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5606	5640	fn	lm_p0_stack_install_node_lineage	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5643	5652	fn	lm_p0_stack_ensure_root_level_alias	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5655	5679	fn	lm_p0_stack_open_implicit_anonymous	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5682	5688	fn	lm_p0_node_trailer_slot	3.8. Trailer'ы	-	deleted	196
+p0_parser	5691	5707	fn	lm_p0_attach_trailer	3.8. Trailer'ы	-	deleted	196
+p0_parser	5710	5771	fn	lm_p0_parse_trailer_item	3.8. Trailer'ы	-	deleted	196
+p0_parser	5774	5849	fn	lm_p0_stream_resolve_pending_delimiter	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5852	5980	fn	lm_p0_stream_apply_item_event	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5983	6026	fn	lm_p0_stream_apply_mix_event	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6029	6044	fn	lm_p0_stream_apply_event	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	6047	6073	fn	lm_p0_pending_mix_flush	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	6076	6087	fn	lm_p0_stream_block_string_level	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	6090	6173	fn	lm_p0_validate_disabled_item_text	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6183	6352	fn	lm_p0_disabled_scan_next	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6355	6359	fn	lm_p0_disabled_event_is_tail_cutter	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6362	6425	fn	lm_p0_disabled_state_accept_event	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6432	6479	fn	lm_p0_disabled_scan_run	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6487	6527	fn	lm_p0_disabled_scan_open	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6531	6545	sub	lm_p0_disabled_scan_close	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6551	6562	fn	lm_p0_stream_apply_blank	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	6566	6597	sub	lm_p0_blank_after_open_pair	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	6605	6616	sub	lm_p0_parse_stream_load	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	6619	6631	fn	lm_p0_parse_stream_leave	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	6633	6723	fn	lm_p0_stream_state_new	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	6725	6749	sub	lm_p0_stream_state_delete	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	6754	6780	fn	lm_p0_stream_fence_finish	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	6784	6797	fn	lm_p0_stream_disabled_open	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6805	6834	fn	lm_p0_stream_disabled_finish	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6840	7115	fn	lm_p0_parse_stream_step	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	7121	7146	fn	lm_p0_parse_stream_state	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7153	7162	fn	lm_p0_parse_stream	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7165	7175	sub	lm_p0_structure_recount	3.6. Имена и записи	-	deleted	161
+p0_parser	7178	7185	fn	lm_p0_postprocess_frame_new	3.7. Разделители	4	rewritten	172
+p0_parser	7188	7196	fn	lm_p0_postprocess_push_frame	3.7. Разделители	4	rewritten	172
+p0_parser	7199	7208	fn	lm_p0_postprocess_push_node	3.7. Разделители	4	rewritten	172
+p0_parser	7211	7221	fn	lm_p0_postprocess_push_structure	3.7. Разделители	4	rewritten	172
+p0_parser	7224	7233	fn	lm_p0_postprocess_push_trailer	3.7. Разделители	-	deleted	174
+p0_parser	7236	7245	fn	lm_p0_postprocess_push_frame_wrap	3.7. Разделители	4	rewritten	172
+p0_parser	7248	7255	fn	lm_p0_postprocess_stack_new	3.7. Разделители	4	rewritten	172
+p0_parser	7258	7264	sub	lm_p0_postprocess_stack_delete	3.7. Разделители	-	deleted	174
+p0_parser	7267	7333	fn	lm_p0_postprocess_run	3.7. Разделители	4	rewritten	172
+p0_parser	7336	7347	fn	lm_p0_postprocess_node	3.7. Разделители	4	rewritten	172
+p0_parser	7350	7397	fn	lm_p0_wrap_fields_from_line	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	7400	7410	fn	lm_p0_colon_frame_empty	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	7413	7421	fn	lm_p0_colon_trailer_empty	3.8. Trailer'ы	-	deleted	196
+p0_parser	7425	7440	fn	lm_p0_atom_names	3.8. Trailer'ы	-	deleted	196
+p0_parser	7443	7463	fn	lm_p0_end_closes_empty_colon	3.8. Trailer'ы	-	deleted	196
+p0_parser	7466	7488	sub	lm_p0_close_empty_by_end_in_node	3.8. Trailer'ы	-	deleted	196
+p0_parser	7491	7500	sub	lm_p0_close_empty_by_end_in_structure	3.8. Trailer'ы	-	deleted	196
+p0_parser	7504	7514	fn	lm_p0_source_has_question	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	7520	7582	fn	lm_p0_check_conditionals_structure	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	7585	7607	fn	lm_p0_check_conditionals_node	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	7620	7625	fn	lm_p0_probe_root_offset	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7630	7662	fn	lm_p0_probe_row	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7665	7682	sub	lm_p0_probe_resume	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7686	7688	fn	lm_p0_probe_form	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7693	7696	fn	lm_p0_probe_body	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7699	7701	sub	lm_p0_probe_return	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7707	7708	fn	lm_p0_probe_returned_open	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7712	7725	sub	lm_p0_probe_returned	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7730	7755	sub	lm_p0_probe_mark	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7759	7778	sub	lm_p0_probe_anchor	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7782	7792	fn	lm_p0_document_new	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	7796	7819	fn	lm_p0_parse_end	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	7823	7827	fn	lm_p0_parse_read	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7829	7831	fn	lm_p0_parse_bytes	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7836	7859	fn	lm_p0_parse_bytes_observed	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7864	7904	fn	lm_p0_type_head	3.4. Квадратные мини-подпарсеры	4	rewritten	129
+p0_parser	7916	7941	fn	lm_p0_parse_begin	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7948	7982	fn	lm_p0_parse_append	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7986	7996	fn	lm_p0_parse_finish	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	8003	8019	fn	lm_p0_parse_continue	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	8027	8038	fn	lm_p0_stream_wait_place	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	8041	8046	fn	lm_p0_parse_string	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	8049	8051	fn	lm_p0_parse_file	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	8055	8090	fn	lm_p0_parse_file_observed	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	8093	8120	fn	lm_p0_path_has_extension	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	8124	8136	sub	lm_p0_document_destroy	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	8139	8143	fn	lm_p0_document_root	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	8146	8150	fn	lm_p0_document_mutable_root	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	8162	8165	fn	lm_p0_lower_types_live	3.11. Понижение типов	-	deleted	229
+p0_parser	8168	8173	fn	lm_p0_lower_types_field_live	3.11. Понижение типов	-	deleted	229
+p0_parser	8176	8180	fn	lm_p0_lower_types_first_live	3.11. Понижение типов	-	deleted	229
+p0_parser	8184	8203	fn	lm_p0_lower_types_head	3.11. Понижение типов	-	deleted	229
+p0_parser	8206	8215	fn	lm_p0_lower_types_part	3.11. Понижение типов	-	deleted	229
+p0_parser	8218	8236	fn	lm_p0_lower_types_atom	3.11. Понижение типов	-	deleted	229
+p0_parser	8239	8262	fn	lm_p0_lower_types_reference	3.11. Понижение типов	-	deleted	229
+p0_parser	8265	8281	fn	lm_p0_lower_types_insert	3.11. Понижение типов	-	deleted	229
+p0_parser	8284	8302	fn	lm_p0_lower_types_splice	3.11. Понижение типов	-	deleted	229
+p0_parser	8306	8330	fn	lm_p0_lower_types_base	3.11. Понижение типов	-	deleted	229
+p0_parser	8335	8403	fn	lm_p0_lower_types_frame	3.11. Понижение типов	-	deleted	229
+p0_parser	8407	8492	fn	lm_p0_lower_types_structure	3.11. Понижение типов	-	deleted	229
+p0_parser	8495	8544	fn	lm_p0_lower_types_node	3.11. Понижение типов	-	deleted	229
+p0_parser	8547	8556	fn	lm_p0_lower_types	3.11. Понижение типов	-	deleted	229
+p0_parser	8559	8563	fn	lm_p0_document_diagnostic	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	8566	8568	sub	lm_p0_free	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	8571	8593	fn	lm_p0_dump_reserve	3.10. Печать	2	carried	219
+p0_parser	8596	8602	sub	lm_p0_dump_append	3.10. Печать	2	carried	219
+p0_parser	8605	8607	sub	lm_p0_dump_append_cstr	3.10. Печать	2	carried	219
+p0_parser	8610	8617	sub	lm_p0_dump_indent	3.10. Печать	2	carried	219
+p0_parser	8620	8626	sub	lm_p0_dump_text	3.10. Печать	2	rewritten	221
+p0_parser	8629	8637	fn	lm_p0_dump_frame_new	3.10. Печать	2	rewritten	221
+p0_parser	8640	8648	fn	lm_p0_dump_push_frame	3.10. Печать	2	rewritten	221
+p0_parser	8651	8660	fn	lm_p0_dump_push_node	3.10. Печать	2	rewritten	221
+p0_parser	8663	8673	fn	lm_p0_dump_push_structure	3.10. Печать	2	rewritten	221
+p0_parser	8676	8685	fn	lm_p0_dump_push_trailer	3.10. Печать	-	deleted	223
+p0_parser	8688	8695	fn	lm_p0_dump_stack_new	3.10. Печать	2	rewritten	221
+p0_parser	8698	8704	sub	lm_p0_dump_stack_delete	3.10. Печать	-	deleted	223
+p0_parser	8707	8827	sub	lm_p0_dump_run	3.10. Печать	2	rewritten	221
+p0_parser	8830	8844	sub	lm_p0_dump_node	3.10. Печать	2	rewritten	221
+p0_parser	8847	8849	fn	lm_p0_dump_new	3.10. Печать	2	carried	219
+p0_parser	8852	8861	fn	lm_p0_dump_take_data	3.10. Печать	2	carried	219
+p0_parser	8864	8869	sub	lm_p0_dump_delete	3.10. Печать	-	deleted	223
+p0_parser	8872	8890	fn	lm_p0_dump_alloc	3.10. Печать	2	rewritten	221
+p0_parser	8895	8908	fn	lm_p0_dump_alloc_struct	3.10. Печать	2	rewritten	221
+p0_parser	8911	8913	sub	lm_p0_dump_free_struct	3.10. Печать	2	rewritten	221
+p0_scan	6	57	fn	lm_p0_scan_registry_compact_atom_piece	3.1. Лексер	1	rewritten	70
+p0_scan	59	61	fn	lm_p0_is_bare_identifier_start	3.1. Лексер	1	carried	64
+p0_scan	63	65	fn	lm_p0_is_bare_identifier_rest	3.1. Лексер	1	carried	64
+p0_scan	67	69	fn	lm_p0_is_hex_digit	3.1. Лексер	1	carried	64
+p0_scan	71	136	fn	lm_p0_scan_number_token	3.1. Лексер	1	carried	64
+p0_scan	138	161	fn	lm_p0_scan_c_quoted_token	3.1. Лексер	1	carried	64
+p0_scan	163	165	fn	lm_p0_starts_c_prefixed_quote	3.1. Лексер	1	carried	64
+p0_scan	167	171	fn	lm_p0_scan_c_char_token	3.1. Лексер	1	carried	64
+p0_scan	173	181	fn	lm_p0_scan_c_prefixed_quote_token	3.1. Лексер	1	carried	64
+p0_scan	187	195	fn	lm_p0_surface_prefix_length	3.1. Лексер	1	carried	64
+p0_scan	197	199	fn	lm_p0_starts_c_surface_atom	3.1. Лексер	1	carried	64
+p0_scan	205	215	fn	lm_p0_surface_tail_is_empty	3.1. Лексер	1	carried	64
+p0_scan	217	219	fn	lm_p0_is_c_surface_top_boundary	3.1. Лексер	1	carried	64
+p0_scan	221	242	fn	lm_p0_scan_c_surface_atom	3.1. Лексер	1	carried	64
+p0_scan	246	265	fn	lm_p0_scan_c_surface_piece	3.1. Лексер	1	carried	64
+p0_scan	267	306	fn	lm_p0_scan_compact_atom_piece	3.1. Лексер	1	carried	64
+p0_text	7	13	fn	lm_p0_text_equals	3.1. Лексер	-	deleted	72
+p0_text	15	24	fn	lm_p0_identifier_payload	3.1. Лексер	-	deleted	72
+p0_text	26	28	fn	lm_p0_is_horizontal_space	3.1. Лексер	1	carried	64
+p0_text	30	32	fn	lm_p0_is_line_break	3.1. Лексер	1	carried	64
+p0_text	34	44	fn	lm_p0_line_break_width_at	3.1. Лексер	1	carried	64
+p0_text	46	48	fn	lm_p0_is_field_space	3.1. Лексер	1	carried	64
+p0_text	50	52	fn	lm_p0_is_field_separator	3.1. Лексер	1	carried	64
+p0_text	54	56	fn	lm_p0_is_short_form_separator	3.1. Лексер	-	deleted	72
+p0_text	58	60	fn	lm_p0_is_quoted_token_boundary	3.1. Лексер	1	carried	64
+p0_text	66	81	fn	lm_p0_starts_python_string	3.1. Лексер	1	carried	64
+p0_text	83	85	fn	lm_p0_is_decimal_digit	3.1. Лексер	1	carried	64
+p0_text	87	89	fn	lm_p0_copy_bytes	3.1. Лексер	-	deleted	72
+p0_text	91	101	fn	lm_p0_text_view_new_cstr	3.1. Лексер	-	deleted	72
+p0_text	103	105	sub	lm_p0_text_view_delete	3.1. Лексер	-	deleted	72
+p0_text	107	109	fn	lm_p0_text_from_cstr	3.1. Лексер	-	deleted	72
+p0_own	7	18	fn	lm_own_should_fail	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	20	24	fn	lm_own_new_zero	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	26	33	fn	lm_own_resize	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	35	46	fn	lm_own_copy_bytes	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	48	55	sub	lm_own_delete	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	57	59	sub	lm_own_delete_plain	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	61	75	sub	lm_own_pointer_array_delete	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	77	84	sub	lm_own_ptr_stack_init	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	86	95	sub	lm_own_ptr_stack_destroy	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	97	103	fn	lm_own_ptr_stack_new	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	105	110	sub	lm_own_ptr_stack_delete	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	112	133	fn	lm_own_ptr_stack_push	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	135	143	fn	lm_own_ptr_stack_pop	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	145	149	fn	lm_own_ptr_stack_at	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	151	155	fn	lm_own_ptr_stack_top	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	157	168	sub	lm_own_ptr_stack_truncate	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	170	178	fn	lm_own_arena_init	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	180	195	sub	lm_own_arena_destroy	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	197	201	sub	lm_own_arena_freeze	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	203	214	fn	lm_own_arena_new_zero	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	216	224	fn	lm_own_arena_copy_bytes	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	226	238	fn	lm_own_arena_add_lazy_edge	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	240	244	fn	lm_own_tree_cut	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	246	291	fn	lm_own_arena_absorb	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	298	321	fn	lm_own_arena_grow_bytes	3.12. Память (`p0_own`)	-	deleted	237

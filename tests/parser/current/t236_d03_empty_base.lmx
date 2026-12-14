@@ -1,2 +1,2 @@
-@: storage
-int: z (cast: (@) storage)
+storage :@
+z :int (cast: (@) storage)

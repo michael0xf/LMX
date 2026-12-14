@@ -1,0 +1,4 @@
+tls:
+    lmx_test_current :@ 0
+    lmx_test_count :size_t 0
+sys.c\tls:

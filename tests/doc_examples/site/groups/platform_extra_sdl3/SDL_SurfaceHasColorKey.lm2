@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := image\sdl\SurfaceHasColorKey(surface)
+matches :int 0
+flag :native_bool image\sdl\SurfaceHasColorKey(surface)
 if: flag
     matches += 1

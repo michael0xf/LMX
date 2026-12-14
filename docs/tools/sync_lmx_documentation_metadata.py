@@ -376,7 +376,7 @@ class Sync:
                         if line.strip() == f'<a id="{anchor}"></a>']
                 if len(hits) == 1:
                     return hits[0]
-        if target.startswith('sys\\'):
+        if target.startswith('sys.'):
             hits = [i for i, line in enumerate(lines, 1)
                     if re.search(re.escape(target) + r'(?![A-Za-z0-9_])', line)]
             if hits:
@@ -405,19 +405,23 @@ class Sync:
 
     def patch_records(self, path, changes):
         """Patch existing scalar fields in place, preserving every other byte."""
+        from lmx_declarations import inspection_line, single
+
         lines = self.read(path).splitlines(keepends=True)
         row = -1
         seen = set()
         for i, line in enumerate(lines):
             if re.fullmatch(r'    entry\d+:\s*', line):
                 row += 1
-            match = re.fullmatch(r'(        )(\[\]char|int): (\w+) (.*?)(\r?\n)?', line)
+            inspected = inspection_line(line.rstrip('\r\n'))
+            match = re.fullmatch(r'(        )(\[\]char|int): (\w+) (?:\:= )?(.*)', inspected)
             if not match or row not in changes or match[3] not in changes[row]:
                 continue
             key = match[3]
             value = changes[row][key]
             encoded = json.dumps(str(value), ensure_ascii=False) if match[2] != 'int' else str(int(value))
-            lines[i] = f'{match[1]}{match[2]}: {key} {encoded}' + (match[5] or '')
+            newline = '\r\n' if line.endswith('\r\n') else ('\n' if line.endswith('\n') else '')
+            lines[i] = match[1] + single(key, match[2], encoded) + newline
             seen.add((row, key))
         expected = {(i, key) for i, values in changes.items() for key in values}
         if seen != expected:
@@ -445,6 +449,20 @@ class Sync:
                 continue
             rows = module.project_records(path)
             profile_lines = {}
+            canonical_lines = {}
+            catalogue_builder = {
+                'system_receivers.lmx': module.system_rows,
+                'kernel_bridges.lmx': module.bridge_rows,
+            }.get(path.name)
+            if catalogue_builder:
+                # These records name semantic sections or declared API aliases,
+                # not an implementation body under the published target path.
+                # Reuse the same source mapping that emitted the catalogue.
+                for record in catalogue_builder(self.project):
+                    key = (record['source'].replace('\\', '/'), record['target'])
+                    if key in canonical_lines:
+                        raise ValueError('Ambiguous catalogue source mapping: ' + repr(key))
+                    canonical_lines[key] = record['sourceLine']
             if path.name == 'profile_roles.lmx':
                 # These rows explicitly refer to semantic-profile headings,
                 # not callable declarations. Reuse the existing generator's
@@ -476,7 +494,10 @@ class Sync:
                 revised = {}
                 if 'sourceLine' in row:
                     profile_key = tuple(row.get(k, '') for k in ('role', 'package', 'source'))
-                    found = profile_lines.get(profile_key)
+                    source_key = (row['source'].replace('\\', '/'), row.get('target'))
+                    found = canonical_lines.get(source_key, profile_lines.get(profile_key))
+                    if found is not None:
+                        self.read(source)
                     if found is None:
                         found = self.relocate_line(source, row, baseline_records.get(identity(row)))
                     if found is not None:

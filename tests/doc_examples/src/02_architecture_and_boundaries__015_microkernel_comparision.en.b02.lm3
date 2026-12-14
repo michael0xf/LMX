@@ -1,0 +1,23 @@
+Plugins:
+    value :int
+    return: int
+    twice:
+        return: value * 2
+    thrice:
+        return: value * 3
+
+Kernel:
+    extension :@ @(Plugins\twice)
+    implementation :@
+    value :int
+    return: int
+    install:
+        \extension := implementation
+        return: 1
+    execute:
+        return: \extension(value)
+    demo:
+        install(implementation := @(Plugins\twice))
+        first :int execute(value := 5)
+        install(implementation := @(Plugins\thrice))
+        return: first + execute(value := 5)

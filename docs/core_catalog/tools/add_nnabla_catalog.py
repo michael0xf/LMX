@@ -140,7 +140,7 @@ def extract(project, info, profile):
 
 def update_schema(root, models, new_headers, manifest_hash):
     file = root / "bindings/source/catalog/schema.lmx"
-    before = file.read_text().split("\nC99SourceCoverage:\n", 1)[0]
+    before = catalog.metadata_inspection_text(file.read_text()).split("\nC99SourceCoverage:\n", 1)[0]
     before = re.sub(r'^    \[\]char: sourceManifestSha256 .*$',
                     "    []char: sourceManifestSha256 " + catalog.q(manifest_hash), before, flags=re.M)
     before = before.split("    Models:\n", 1)[0]
@@ -150,12 +150,12 @@ def update_schema(root, models, new_headers, manifest_hash):
     before += "    Models:\n" + "\n".join("        @: m" + str(i) + " " + catalog.native(row)
                                             for i, row in enumerate(models.rows)) + "\n"
     coverage = [h for h in catalog.read_source_coverage(root) if h["component"] != CID] + new_headers
-    catalog.write(file, before + catalog.source_coverage_text({"source_root": PREFIX.rstrip("/"), "header_coverage": coverage}))
+    catalog.write(file, catalog.metadata_text(before) + catalog.source_coverage_text({"source_root": PREFIX.rstrip("/"), "header_coverage": coverage}))
 
 
 def update_package_plan(root):
     file = root / "package_plan.lmx"
-    text = file.read_text()
+    text = catalog.metadata_inspection_text(file.read_text())
     if 'component "' + CID + '"' not in text:
         item = ('        ' + CI + ':\n'
                 '            []char: component "' + CID + '"\n'
@@ -164,7 +164,7 @@ def update_package_plan(root):
                 '            []char: publication "proposal_only"\n')
         if "    Rules:\n" not in text:
             raise ValueError("Missing package plan boundary")
-        catalog.write(file, text.replace("    Rules:\n", item + "    Rules:\n", 1))
+        catalog.write(file, catalog.metadata_text(text.replace("    Rules:\n", item + "    Rules:\n", 1)))
 
 
 def projections(root, components, new_alias_count):
@@ -174,7 +174,7 @@ def projections(root, components, new_alias_count):
             e, p = c.decode_entry(eid, row)
             entries.append(e); placements[eid] = p
         for number, line in enumerate((root / "bindings/source/catalog" / (c.ci + ".lmx")).read_text().splitlines(), 1):
-            m = re.match(r"        @: (capi_[A-Za-z0-9_]+) ", line)
+            m = re.match(r"        @: (capi_[A-Za-z0-9_]+) ", catalog.metadata_inspection_text(line))
             if m: line_numbers[m[1]] = number
     names, collisions = catalog.publication_names(entries, placements)
     index = {"schema_version": 2, "columns": ["id", "symbol", "component", "package", "status", "catalogLine", "publicationPath"],

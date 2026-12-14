@@ -1,0 +1,3 @@
+# Only for explicitly invoking the optional legacy server.py transport.
+-r requirements.txt
+fastmcp==3.4.11

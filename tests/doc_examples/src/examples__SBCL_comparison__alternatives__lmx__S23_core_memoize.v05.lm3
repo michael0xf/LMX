@@ -1,0 +1,24 @@
+Square:
+    value :int
+    return: int
+    run:
+        Example\calls += 1
+        return: value * value
+
+Keys:
+    @: first second
+    return: int
+    same:
+        return: first[0]@ = second[0]@
+
+Example:
+    items :[]int
+    calls :int 0
+    return: @
+    run:
+        throws: copy(@(FxThrows\sequencefixture))
+        \calls := 0
+        @:
+            cached := memoize(@(Square\run), @(Keys\same))
+            result := map(items cached)
+        return: (result; \calls)

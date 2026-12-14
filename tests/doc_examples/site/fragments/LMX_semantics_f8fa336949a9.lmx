@@ -1,3 +1,0 @@
-lmx: T := type(point)
-T: var := @ColoredPoint
-lmx: declared := type(var), actual := type@(var)

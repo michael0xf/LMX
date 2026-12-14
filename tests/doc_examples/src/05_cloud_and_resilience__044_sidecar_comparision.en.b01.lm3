@@ -1,0 +1,13 @@
+AppMessage:
+    record :int
+    sidecar :@
+    run:
+        post:
+            ask:
+                sidecar\append(record(record :=))
+
+LogSidecarMessage:
+    record :int
+    sink :@
+    append:
+        sink\write(record)

@@ -1,0 +1,40 @@
+# every form of the source graph, for the walk of test_graph_table.py
+probe:
+    decimal :int 42 # a record
+    hexadecimal :uint 0xffU
+    octal :int 017
+    wide_integer :ulonglong 18446744073709551615ULL
+    fraction :double 1.25e-3
+    single :float .5f
+    hexadecimal_fraction :double 0x1.8p+2
+    letter :char 'a'
+    wchar_t: wide_letter L'w'
+    absent :int
+    label :@char "a # in a string"
+    address :@ 16384
+    values :[]int (1 2 3)
+    text :[4]char "text"
+    uninitialized :[3]int
+    wide_text :[]wchar_t L"wide"
+    empty_values :[]int ()
+    # a comment before a nested Structure
+    Inner:
+        spellings :[]@char ("first" "second")
+        y :int 9
+    end: Inner
+    adding:
+        a :int
+        wchar_t: b
+        return: int
+        add:
+            return: a + (cast: (int) b)
+    return: int
+    run:
+        local :int 3
+        local := local + decimal
+        if: local > 2
+            local := -local
+        else:
+            local := adding\add(local wide_letter) # trailing
+        return: local
+# a comment at the end of the document

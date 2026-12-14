@@ -1,0 +1,16 @@
+ProducerMessage:
+    value :int, credit :int 0
+    consumer :@
+    return: int
+    grant:
+        \credit += 1
+        return: \credit
+    offer:
+        if: \credit = 0
+            return: 0
+        \credit -= 1
+        post:
+            ask:
+                consumer\accept(value := value)
+        ---
+        return: 1

@@ -1,6 +1,6 @@
 EmptyDirectoryName:
-    @os\path\tinydir\tinydir_dir: directory
-    const: @char: path
+    directory :@os\path\tinydir\tinydir_dir
+    const: path :@char
     return: int
     run:
         return: os\path\tinydir\tinydir_open(directory path)

@@ -1,0 +1,7 @@
+operands:
+    T :lmx
+    T: left right
+    required: left right
+    return: T
+    add:
+        return: left + right

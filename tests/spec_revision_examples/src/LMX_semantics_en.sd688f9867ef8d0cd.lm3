@@ -1,0 +1,10 @@
+Context:
+    context: x :int
+    Worker:
+        work:
+            x := 9
+
+Caller:
+    run:
+        context: x :int 5
+        Context\Worker\work()

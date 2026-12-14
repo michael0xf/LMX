@@ -3,14 +3,14 @@
 # charSigned is supplied by the admitted C ABI (CHAR_MIN<0); raw bytes remain
 # 0..255. The historical utf16 flag means 0,hi,lo escaped UTF-16 units.
 MapTextAbi:
-    []char: encoding "UTF-8"
-    int: charSigned 1
+    encoding :[]char "UTF-8"
+    charSigned :int 1
 
 MapBytesView:
-    @: units
-    int: begin 0
-    int: count -1
-    int: utf16 0
+    units :@
+    begin :int 0
+    count :int -1
+    utf16 :int 0
     return: @
     view:
         throws: copy(@MapThrows)
@@ -18,13 +18,13 @@ MapBytesView:
             count := length(units) - begin
         if: begin < 0 || count < 0 || begin > length(units) || count > length(units) - begin || (utf16 != 0 && utf16 != 1)
             throw: MapFailure("byte view range")
-        int: i begin
+        i :int begin
         while: i < begin + count
-            int: value \units[i]
+            value :int units[i]@
             if: value < 0 || value > 255
                 throw: MapFailure("unsigned byte required")
             i += 1
-        @: result (merge(@MapBytesModel; ()))
+        result :@ (merge(@MapBytesModel, ()))
         result\units := units
         result\begin := begin
         result\count := count
@@ -32,97 +32,97 @@ MapBytesView:
         return: result
 
 MapBytesAllocate:
-    int: count 0
-    int: utf16 0
+    count :int 0
+    utf16 :int 0
     return: @
     allocate:
         throws: copy(@MapThrows)
         if: count < 0
             throw: MapFailure("byte count")
-        @: units MapVector\create()
-        int: i 0
+        units :@ MapVector\create()
+        i :int 0
         while: i < count
-            MapVector\push(units; (0 record))
+            MapVector\push(units, MapIntegerRecord\make(0))
             i += 1
-        return: MapBytes\view(units; 0; count; utf16)
+        return: MapBytes\view(units, 0, count, utf16)
 
 MapBytesFromText:
-    []char: text
+    text :[]char
     return: @
     fromText:
         throws: copy(@MapThrows)
-        @: units MapVector\create()
-        int: i 0
+        units :@ MapVector\create()
+        i :int 0
         while: i < length(text)
-            int: value text[i]
+            value :int text[i]
             if: value < 0
                 value += 256
-            MapVector\push(units; (value record))
+            MapVector\push(units, MapIntegerRecord\make(value))
             i += 1
         return: MapBytes\view(units)
 
 MapBytesGet:
-    @: bytes
-    int: index
+    bytes :@
+    index :int
     return: int
     get:
         throws: copy(@MapThrows)
         if: index < 0 || index >= bytes\count
             throw: MapFailure("byte index")
-        return: \bytes\units[bytes\begin + index]
+        return: (bytes\units[bytes\begin + index])@
 
 MapBytesGetSigned:
-    @: bytes
-    int: index
+    bytes :@
+    index :int
     return: int
     getSigned:
         throws: copy(@MapThrows)
-        int: value MapBytes\get(bytes; index)
+        value :int MapBytes\get(bytes, index)
         if: value >= 128
             value -= 256
         return: value
 
 MapBytesSet:
-    @: bytes
-    int: index
-    int: value
+    bytes :@
+    index :int
+    value :int
     return: int
     set:
         throws: copy(@MapThrows)
         if: index < 0 || index >= bytes\count || value < 0 || value > 255
             throw: MapFailure("byte store")
-        int: old MapBytes\get(bytes; index)
-        bytes\units[bytes\begin + index] := (value record)
+        old :int MapBytes\get(bytes, index)
+        bytes\units[bytes\begin + index] := MapIntegerRecord\make(value)
         return: old
 
 MapBytesSlice:
-    @: bytes
-    int: begin
-    int: end
+    bytes :@
+    begin :int
+    end :int
     return: @
     slice:
         throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > bytes\count
             throw: MapFailure("byte slice")
-        return: MapBytes\view(bytes\units; bytes\begin + begin; end - begin; bytes\utf16)
+        return: MapBytes\view(bytes\units, bytes\begin + begin, end - begin, bytes\utf16)
 
 MapBytesClone:
-    @: bytes
+    bytes :@
     return: @
     clone:
         throws: copy(@MapThrows)
-        return: MapBytes\view(bytes\units; bytes\begin; bytes\count; bytes\utf16)
+        return: MapBytes\view(bytes\units, bytes\begin, bytes\count, bytes\utf16)
 
 MapBytesSnapshot:
-    @: bytes
+    bytes :@
     return: @
     snapshot:
         throws: copy(@MapThrows)
-        @: units MapVector\range(bytes\units; bytes\begin; bytes\begin + bytes\count)
-        return: MapBytes\view(units; 0; bytes\count; bytes\utf16)
+        units :@ MapVector\range(bytes\units, bytes\begin, bytes\begin + bytes\count)
+        return: MapBytes\view(units, 0, bytes\count, bytes\utf16)
 
 MapBytesClear:
-    @: bytes
+    bytes :@
     return: @
     clear:
         throws: copy(@MapThrows)
@@ -133,16 +133,16 @@ MapBytesClear:
         return: bytes
 
 MapBytesRetarget:
-    @: bytes
-    @: source
-    int: begin 0
-    int: end -1
+    bytes :@
+    source :@
+    begin :int 0
+    end :int -1
     return: @
     retarget:
         throws: copy(@MapThrows)
         if: end < 0
             end := source\count
-        @: checked MapBytes\slice(source; begin; end)
+        checked :@ MapBytes\slice(source, begin, end)
         bytes\units := checked\units
         bytes\begin := checked\begin
         bytes\count := checked\count
@@ -150,8 +150,8 @@ MapBytesRetarget:
         return: bytes
 
 MapBytesSetLength:
-    @: bytes
-    int: count
+    bytes :@
+    count :int
     return: @
     setLength:
         throws: copy(@MapThrows)
@@ -161,8 +161,8 @@ MapBytesSetLength:
         return: bytes
 
 MapBytesSetOffset:
-    @: bytes
-    int: begin
+    bytes :@
+    begin :int
     return: @
     setOffset:
         throws: copy(@MapThrows)
@@ -172,8 +172,8 @@ MapBytesSetOffset:
         return: bytes
 
 MapBytesShift:
-    @: bytes
-    int: amount
+    bytes :@
+    amount :int
     return: @
     shift:
         throws: copy(@MapThrows)
@@ -190,41 +190,41 @@ MapBytesShift:
         return: bytes
 
 MapBytesAppend:
-    @: bytes
-    int: value
+    bytes :@
+    value :int
     return: int
     append:
         throws: copy(@MapThrows)
         if: value < 0 || value > 255
             throw: MapFailure("unsigned byte required")
-        int: at MapSize\sum(bytes\begin; bytes\count)
+        at :int MapSize\sum(bytes\begin, bytes\count)
         if: at = length(bytes\units)
-            MapVector\push(bytes\units; (value record))
+            MapVector\push(bytes\units, MapIntegerRecord\make(value))
         else:
-            bytes\units[at] := (value record)
-        bytes\count := MapSize\sum(bytes\count; 1)
+            bytes\units[at] := MapIntegerRecord\make(value)
+        bytes\count := MapSize\sum(bytes\count, 1)
         return: bytes\count
 
 MapBytesCopyFrom:
-    @: bytes
-    @: source
-    int: offset
-    int: at
-    int: count
+    bytes :@
+    source :@
+    offset :int
+    at :int
+    count :int
     return: int
     copyFrom:
         throws: copy(@MapThrows)
         if: offset < 0 || at < 0 || count < 0 || offset > source\count || count > source\count - offset || at > bytes\count || count > bytes\count - at
             throw: MapFailure("byte copy bounds")
-        @: staged MapVector\range(source\units; source\begin + offset; source\begin + offset + count)
-        int: i 0
+        staged :@ MapVector\range(source\units, source\begin + offset, source\begin + offset + count)
+        i :int 0
         while: i < count
             bytes\units[bytes\begin + at + i] := staged[i]
             i += 1
         return: count
 
 MapBytesFoldAscii:
-    int: value
+    value :int
     return: int
     foldAscii:
         throws: copy(@MapThrows)
@@ -233,19 +233,19 @@ MapBytesFoldAscii:
         return: value
 
 MapBytesMatches:
-    @: bytes
-    @: pattern
-    int: at 0
-    int: fold 0
+    bytes :@
+    pattern :@
+    at :int 0
+    fold :int 0
     return: int
     matches:
         throws: copy(@MapThrows)
         if: at < 0 || at > bytes\count || pattern\count > bytes\count - at
             return: 0
-        int: i 0
+        i :int 0
         while: i < pattern\count
-            int: left MapBytes\get(bytes; at + i)
-            int: right MapBytes\get(pattern; i)
+            left :int MapBytes\get(bytes, at + i)
+            right :int MapBytes\get(pattern, i)
             if: fold != 0
                 left := MapBytes\foldAscii(left)
                 right := MapBytes\foldAscii(right)
@@ -255,39 +255,39 @@ MapBytesMatches:
         return: 1
 
 MapBytesEqual:
-    @: left
-    @: right
-    int: fold 0
+    left :@
+    right :@
+    fold :int 0
     return: int
     equal:
         throws: copy(@MapThrows)
         if: left\count != right\count
             return: 0
-        return: MapBytes\matches(left; right; 0; fold)
+        return: MapBytes\matches(left, right, 0, fold)
 
 MapBytesWordMatches:
-    @: bytes
-    @: pattern
-    int: at 0
+    bytes :@
+    pattern :@
+    at :int 0
     return: int
     wordMatches:
         throws: copy(@MapThrows)
-        if: MapBytes\matches(bytes; pattern; at; 1) = 0
+        if: MapBytes\matches(bytes, pattern, at, 1) = 0
             return: 0
-        int: next at + pattern\count
+        next :int (at + pattern\count)
         if: next >= bytes\count
             return: 1
-        int: value MapBytes\get(bytes; next)
+        value :int MapBytes\get(bytes, next)
         if: (value >= 48 && value <= 57) || (value >= 65 && value <= 90) || (value >= 97 && value <= 122) || value = 95 || value >= 128
             return: 0
         return: 1
 
 MapBytesFindSequence:
-    @: bytes
-    @: pattern
-    int: begin 0
-    int: end -1
-    int: fold 0
+    bytes :@
+    pattern :@
+    begin :int 0
+    end :int -1
+    fold :int 0
     return: int
     findSequence:
         throws: copy(@MapThrows)
@@ -295,20 +295,20 @@ MapBytesFindSequence:
             end := bytes\count
         if: begin < 0 || end < begin || end > bytes\count
             throw: MapFailure("byte search range")
-        int: at begin
+        at :int begin
         while: at <= end && pattern\count <= end - at
-            if: MapBytes\matches(bytes; pattern; at; fold)
+            if: MapBytes\matches(bytes, pattern, at, fold)
                 return: at
             at += 1
         return: -1
 
 MapBytesFindSet:
-    @: bytes
-    @: set
-    int: begin 0
-    int: end -1
-    int: invert 0
-    int: direction 1
+    bytes :@
+    set :@
+    begin :int 0
+    end :int -1
+    invert :int 0
+    direction :int 1
     return: int
     findSet:
         throws: copy(@MapThrows)
@@ -316,15 +316,15 @@ MapBytesFindSet:
             end := bytes\count
         if: begin < 0 || end < begin || end > bytes\count || (direction != 1 && direction != -1)
             throw: MapFailure("byte set search")
-        int: at begin
+        at :int begin
         if: direction < 0
             at := end - 1
         while: at >= begin && at < end
-            int: value MapBytes\get(bytes; at)
-            int: found 0
-            int: j 0
+            value :int MapBytes\get(bytes, at)
+            found :int 0
+            j :int 0
             while: j < length(set)
-                if: value = \set[j]
+                if: value = set[j]@
                     found := 1
                     break
                 j += 1
@@ -334,24 +334,24 @@ MapBytesFindSet:
         return: -1
 
 MapBytesFind:
-    @: bytes
-    int: value
-    int: begin 0
-    int: end -1
-    int: direction 1
+    bytes :@
+    value :int
+    begin :int 0
+    end :int -1
+    direction :int 1
     return: int
     find:
         throws: copy(@MapThrows)
-        @: set MapVector\create()
-        MapVector\push(set; (value record))
-        return: MapBytes\findSet(bytes; set; begin; end; 0; direction)
+        set :@ MapVector\create()
+        MapVector\push(set, MapIntegerRecord\make(value))
+        return: MapBytes\findSet(bytes, set, begin, end, 0, direction)
 
 MapBytesFindClass:
-    @: bytes
-    int: profile
-    int: begin 0
-    int: end -1
-    int: endSymbol 62
+    bytes :@
+    profile :int
+    begin :int 0
+    end :int -1
+    endSymbol :int 62
     return: int
     findClass:
         throws: copy(@MapThrows)
@@ -359,9 +359,9 @@ MapBytesFindClass:
             end := bytes\count
         if: begin < 0 || end < begin || end > bytes\count || profile < 0 || profile > 3
             throw: MapFailure("byte class search")
-        int: at begin
+        at :int begin
         while: at < end
-            int: value MapBytes\get(bytes; at)
+            value :int MapBytes\get(bytes, at)
             if: profile = 0 && (value < 48 || value > 57)
                 return: at
             if: profile = 1 && ((value >= 48 && value <= 57) || value > 64)
@@ -374,20 +374,20 @@ MapBytesFindClass:
         return: -1
 
 MapBytesAllInSet:
-    @: bytes
-    @: set
-    int: begin 0
-    int: end -1
+    bytes :@
+    set :@
+    begin :int 0
+    end :int -1
     return: int
     allInSet:
         throws: copy(@MapThrows)
-        return: MapBytes\findSet(bytes; set; begin; end; 1; 1) < 0
+        return: MapBytes\findSet(bytes, set, begin, end, 1, 1) < 0
 
 MapBytesCollapse:
-    @: bytes
-    int: ignored
-    int: begin 0
-    int: end -1
+    bytes :@
+    ignored :int
+    begin :int 0
+    end :int -1
     return: int
     collapse:
         throws: copy(@MapThrows)
@@ -395,139 +395,139 @@ MapBytesCollapse:
             end := bytes\count
         if: begin < 0 || end < begin || end > bytes\count
             throw: MapFailure("byte collapse range")
-        int: write begin
-        int: read begin
+        write :int begin
+        read :int begin
         while: read < end
-            int: value MapBytes\get(bytes; read)
+            value :int MapBytes\get(bytes, read)
             if: value != ignored
-                MapBytes\set(bytes; write; value)
+                MapBytes\set(bytes, write, value)
                 write += 1
             read += 1
-        int: removed end - write
+        removed :int (end - write)
         while: read < bytes\count
-            MapBytes\set(bytes; read - removed; MapBytes\get(bytes; read))
+            MapBytes\set(bytes, read - removed, MapBytes\get(bytes, read))
             read += 1
         bytes\count -= removed
         return: bytes\count
 
 MapBytesSplice:
-    @: bytes
-    int: begin
-    int: end
-    @: replacement
+    bytes :@
+    begin :int
+    end :int
+    replacement :@
     return: int
     splice:
         throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > bytes\count
             throw: MapFailure("byte splice")
-        @: staged MapVector\range(replacement\units; replacement\begin; replacement\begin + replacement\count)
-        int: nextSize MapSize\sum(bytes\count - (end - begin); replacement\count)
-        MapVector\erase(bytes\units; bytes\begin + begin; bytes\begin + end)
-        MapVector\insertArray(bytes\units; staged; 0; bytes\begin + begin; length(staged))
+        staged :@ MapVector\range(replacement\units, replacement\begin, replacement\begin + replacement\count)
+        nextSize :int MapSize\sum(bytes\count - (end - begin), replacement\count)
+        MapVector\erase(bytes\units, bytes\begin + begin, bytes\begin + end)
+        MapVector\insertArray(bytes\units, staged, 0, bytes\begin + begin, length(staged))
         bytes\count := nextSize
         return: nextSize
 
 MapBytesReplaceAll:
-    @: bytes
-    @: pattern
-    @: replacement
+    bytes :@
+    pattern :@
+    replacement :@
     return: int
     replaceAll:
         throws: copy(@MapThrows)
         if: pattern\count = 0
             throw: MapFailure("empty replacement pattern")
-        @: old MapBytes\snapshot(pattern)
-        @: new MapBytes\snapshot(replacement)
-        int: amount 0
-        int: begin 0
+        old :@ MapBytes\snapshot(pattern)
+        new :@ MapBytes\snapshot(replacement)
+        amount :int 0
+        begin :int 0
         while: begin <= bytes\count
-            int: at MapBytes\findSequence(bytes; old; begin)
+            at :int MapBytes\findSequence(bytes, old, begin)
             if: at < 0
                 break
-            MapBytes\splice(bytes; at; at + old\count; new)
+            MapBytes\splice(bytes, at, at + old\count, new)
             begin := at + new\count
             amount += 1
         return: amount
 
 MapBytesTrim:
-    @: bytes
-    int: beginOnly 0
+    bytes :@
+    beginOnly :int 0
     return: @
     trim:
         throws: copy(@MapThrows)
         while: bytes\count > 0
-            if: MapBytes\get(bytes; 0) > 32
+            if: MapBytes\get(bytes, 0) > 32
                 break
-            MapBytes\shift(bytes; 1)
+            MapBytes\shift(bytes, 1)
         if: beginOnly = 0
             while: bytes\count > 0
-                if: MapBytes\get(bytes; bytes\count - 1) > 32
+                if: MapBytes\get(bytes, bytes\count - 1) > 32
                     break
                 bytes\count -= 1
         ---
         return: bytes
 
 MapBytesTakePrefix:
-    @: bytes
-    int: at
-    int: skip 0
+    bytes :@
+    at :int
+    skip :int 0
     return: @
     takePrefix:
         throws: copy(@MapThrows)
         if: at < 0 || at > bytes\count || skip < 0 || skip > bytes\count - at
             throw: MapFailure("byte division")
-        @: result MapBytes\slice(bytes; 0; at)
-        MapBytes\shift(bytes; at + skip)
+        result :@ MapBytes\slice(bytes, 0, at)
+        MapBytes\shift(bytes, at + skip)
         return: result
 
 MapBytesDivide:
-    @: bytes
-    int: separator
+    bytes :@
+    separator :int
     return: @
     divide:
         throws: copy(@MapThrows)
-        int: at MapBytes\find(bytes; separator)
-        return: MapBytes\divideAt(bytes; at)
+        at :int MapBytes\find(bytes, separator)
+        return: MapBytes\divideAt(bytes, at)
 
 MapBytesRemoveFirstLine:
-    @: bytes
+    bytes :@
     return: @
     removeFirstLine:
         throws: copy(@MapThrows)
         if: bytes\count = 0
             return: MapNil
-        int: at MapBytes\find(bytes; 10)
-        int: skip 1
+        at :int MapBytes\find(bytes, 10)
+        skip :int 1
         if: at < 0
             at := bytes\count
             skip := 0
-        @: result MapBytes\takePrefix(bytes; at; skip)
+        result :@ MapBytes\takePrefix(bytes, at, skip)
         MapBytes\trim(result)
         return: result
 
 MapBytesRemoveWord:
-    @: bytes
-    @: separators
-    int: fromEnd 0
+    bytes :@
+    separators :@
+    fromEnd :int 0
     return: @
     removeWord:
         throws: copy(@MapThrows)
-        int: at MapBytes\findSet(bytes; separators; 0; bytes\count; 0; 1)
+        at :int MapBytes\findSet(bytes, separators, 0, bytes\count, 0, 1)
         if: fromEnd != 0
-            at := MapBytes\findSet(bytes; separators; 0; bytes\count; 0; -1)
+            at := MapBytes\findSet(bytes, separators, 0, bytes\count, 0, -1)
         if: at < 0
-            return: MapBytes\takePrefix(bytes; bytes\count)
+            return: MapBytes\takePrefix(bytes, bytes\count)
         if: fromEnd = 0
-            return: MapBytes\takePrefix(bytes; at; 1)
-        @: result MapBytes\slice(bytes; at + 1; bytes\count)
+            return: MapBytes\takePrefix(bytes, at, 1)
+        result :@ MapBytes\slice(bytes, at + 1, bytes\count)
         bytes\count := at
         return: result
 
 MapBytesParseInt:
-    @: bytes
-    int: begin 0
-    int: end -1
-    int: limit 2147483647
+    bytes :@
+    begin :int 0
+    end :int -1
+    limit :int 2147483647
     return: int
     parseInt:
         throws: copy(@MapThrows)
@@ -535,21 +535,21 @@ MapBytesParseInt:
             end := bytes\count
         if: begin < 0 || end <= begin || end > bytes\count || limit < 1
             throw: MapFailure("integer text range")
-        int: at begin
-        int: negative 0
-        int: first MapBytes\get(bytes; at)
+        at :int begin
+        negative :int 0
+        first :int MapBytes\get(bytes, at)
         if: first = 45 || first = 43
             negative := first = 45
             at += 1
         if: at = end
             throw: MapFailure("integer has no digits")
-        int: minimum 0 - limit
+        minimum :int (0 - limit)
         if: negative != 0
             minimum -= 1
-        int: cutoff minimum / 10
-        int: result 0
+        cutoff :int (minimum / 10)
+        result :int 0
         while: at < end
-            int: digit MapBytes\get(bytes; at) - 48
+            digit :int (MapBytes\get(bytes, at) - 48)
             if: digit < 0 || digit > 9 || result < cutoff
                 throw: MapFailure("invalid or overflowing decimal")
             result *= 10
@@ -562,42 +562,42 @@ MapBytesParseInt:
         return: 0 - result
 
 MapBytesParseText:
-    []char: text
-    int: limit 2147483647
+    text :[]char
+    limit :int 2147483647
     return: int
     parseText:
         throws: copy(@MapThrows)
-        return: MapBytes\parseInt(MapBytes\fromText(text); limit := limit)
+        return: MapBytes\parseInt(MapBytes\fromText(text), limit := limit)
 
 MapBytesParseLittleEndian:
-    @: bytes
-    int: begin
-    int: count
-    int: limit 2147483647
+    bytes :@
+    begin :int
+    count :int
+    limit :int 2147483647
     return: int
     parseLittleEndian:
         throws: copy(@MapThrows)
         if: begin < 0 || count < 0 || begin > bytes\count || count > bytes\count - begin
             throw: MapFailure("little-endian range")
-        int: result 0
-        int: i count
+        result :int 0
+        i :int count
         while: i > 0
             i -= 1
-            int: digit MapBytes\get(bytes; begin + i)
+            digit :int MapBytes\get(bytes, begin + i)
             if: digit > limit || result > (limit - digit) / 256
                 throw: MapFailure("little-endian integer overflow")
             result := result * 256 + digit
         return: result
 
 MapBytesHash:
-    @: bytes
+    bytes :@
     return: int
     hash:
         throws: copy(@MapThrows)
-        i64: value 0
-        int: i 0
+        value :i64 0
+        i :int 0
         while: i < bytes\count
-            int: digit MapBytes\getSigned(bytes; i)
+            digit :int MapBytes\getSigned(bytes, i)
             value := (value * 31 + digit) % 4294967296
             if: value < 0
                 value += 4294967296
@@ -607,56 +607,56 @@ MapBytesHash:
         return: value
 
 MapBytesAppendScalar:
-    @: bytes
-    int: code
+    bytes :@
+    code :int
     return: @
     appendScalar:
         throws: copy(@MapThrows)
         if: code < 0 || code > 1114111 || (code >= 55296 && code <= 57343)
             throw: MapFailure("invalid Unicode scalar")
         if: code < 128
-            MapBytes\append(bytes; code)
+            MapBytes\append(bytes, code)
         else:
             if: code < 2048
-                MapBytes\append(bytes; 192 + code / 64)
-                MapBytes\append(bytes; 128 + code % 64)
+                MapBytes\append(bytes, 192 + code / 64)
+                MapBytes\append(bytes, 128 + code % 64)
             else:
                 if: code < 65536
-                    MapBytes\append(bytes; 224 + code / 4096)
-                    MapBytes\append(bytes; 128 + (code / 64) % 64)
-                    MapBytes\append(bytes; 128 + code % 64)
+                    MapBytes\append(bytes, 224 + code / 4096)
+                    MapBytes\append(bytes, 128 + (code / 64) % 64)
+                    MapBytes\append(bytes, 128 + code % 64)
                 else:
-                    MapBytes\append(bytes; 240 + code / 262144)
-                    MapBytes\append(bytes; 128 + (code / 4096) % 64)
-                    MapBytes\append(bytes; 128 + (code / 64) % 64)
-                    MapBytes\append(bytes; 128 + code % 64)
+                    MapBytes\append(bytes, 240 + code / 262144)
+                    MapBytes\append(bytes, 128 + (code / 4096) % 64)
+                    MapBytes\append(bytes, 128 + (code / 64) % 64)
+                    MapBytes\append(bytes, 128 + code % 64)
         ---
         return: bytes
 
 MapBytesEncodeUtf8:
-    @: scalars
+    scalars :@
     return: @
     encodeUtf8:
         throws: copy(@MapThrows)
-        @: result MapBytes\allocate()
-        int: i 0
+        result :@ MapBytes\allocate()
+        i :int 0
         while: i < length(scalars)
-            MapBytes\appendScalar(result; \scalars[i])
+            MapBytes\appendScalar(result, scalars[i]@)
             i += 1
         return: result
 
 MapBytesDecodeUtf8:
-    @: bytes
+    bytes :@
     return: @
     decodeUtf8:
         throws: copy(@MapThrows)
-        @: result MapVector\create()
-        int: at 0
+        result :@ MapVector\create()
+        at :int 0
         while: at < bytes\count
-            int: first MapBytes\get(bytes; at)
-            int: width 1
-            int: code first
-            int: minimum 0
+            first :int MapBytes\get(bytes, at)
+            width :int 1
+            code :int first
+            minimum :int 0
             if: first >= 128
                 if: first >= 194 && first <= 223
                     width := 2
@@ -677,62 +677,62 @@ MapBytesDecodeUtf8:
             ---
             if: width > bytes\count - at
                 throw: MapFailure("truncated UTF-8")
-            int: tail 1
+            tail :int 1
             while: tail < width
-                int: digit MapBytes\get(bytes; at + tail)
+                digit :int MapBytes\get(bytes, at + tail)
                 if: digit < 128 || digit > 191
                     throw: MapFailure("invalid UTF-8 continuation")
                 code := code * 64 + digit - 128
                 tail += 1
             if: code < minimum || code > 1114111 || (code >= 55296 && code <= 57343)
                 throw: MapFailure("non-scalar or overlong UTF-8")
-            MapVector\push(result; (code record))
+            MapVector\push(result, MapIntegerRecord\make(code))
             at += width
         return: result
 
 MapBytesAppendLegacyUnit:
-    @: bytes
-    int: unit
+    bytes :@
+    unit :int
     return: @
     appendLegacyUnit:
         throws: copy(@MapThrows)
         if: unit < 0 || unit > 65535
             throw: MapFailure("legacy UTF-16 unit")
         bytes\utf16 := 1
-        MapBytes\append(bytes; 0)
-        MapBytes\append(bytes; unit / 256)
-        MapBytes\append(bytes; unit % 256)
+        MapBytes\append(bytes, 0)
+        MapBytes\append(bytes, unit / 256)
+        MapBytes\append(bytes, unit % 256)
         return: bytes
 
 MapBytesDecodeLegacy:
-    @: bytes
+    bytes :@
     return: @
     decodeLegacy:
         throws: copy(@MapThrows)
-        @: units MapVector\create()
-        int: i 0
+        units :@ MapVector\create()
+        i :int 0
         while: i < bytes\count
-            int: value MapBytes\get(bytes; i)
+            value :int MapBytes\get(bytes, i)
             i += 1
             if: value = 0
                 if: bytes\count - i < 2
                     throw: MapFailure("truncated legacy escaped unit")
-                value := MapBytes\get(bytes; i) * 256 + MapBytes\get(bytes; i + 1)
+                value := MapBytes\get(bytes, i) * 256 + MapBytes\get(bytes, i + 1)
                 i += 2
             else:
                 if: value >= 128
                     throw: MapFailure("ambiguous unescaped legacy non-ASCII byte")
             ---
-            MapVector\push(units; (value record))
-        @: result MapVector\create()
+            MapVector\push(units, MapIntegerRecord\make(value))
+        result :@ MapVector\create()
         i := 0
         while: i < length(units)
-            int: value \units[i]
+            value :int units[i]@
             i += 1
             if: value >= 55296 && value <= 56319
                 if: i >= length(units)
                     throw: MapFailure("missing legacy low surrogate")
-                int: low \units[i]
+                low :int units[i]@
                 if: low < 56320 || low > 57343
                     throw: MapFailure("invalid legacy low surrogate")
                 value := 65536 + (value - 55296) * 1024 + low - 56320
@@ -741,27 +741,27 @@ MapBytesDecodeLegacy:
                 if: value >= 56320 && value <= 57343
                     throw: MapFailure("unpaired legacy low surrogate")
             ---
-            MapVector\push(result; (value record))
+            MapVector\push(result, MapIntegerRecord\make(value))
         return: result
 
 MapBytesToText:
-    @: bytes
-    int: charSigned MapTextAbi\charSigned
+    bytes :@
+    charSigned :int MapTextAbi\charSigned
     return: []char
     toText:
         throws: copy(@MapThrows)
         if: charSigned != 0 && charSigned != 1
             throw: MapFailure("unadmitted C char profile")
-        @: source bytes
+        source :@ bytes
         if: bytes\utf16 != 0
             source := MapBytes\encodeUtf8(MapBytes\decodeLegacy(bytes))
         else:
             MapBytes\decodeUtf8(bytes)
-        []char: result []
-        sys\resize(result; source\count)
-        int: i 0
+        result :[]char []
+        sys.resize(result, source\count)
+        i :int 0
         while: i < source\count
-            int: value MapBytes\get(source; i)
+            value :int MapBytes\get(source, i)
             if: charSigned != 0 && value >= 128
                 value -= 256
             result[i] := value
@@ -769,15 +769,15 @@ MapBytesToText:
         return: result
 
 MapBytesEscapeHtml:
-    @: bytes
+    bytes :@
     return: @
     escapeHtml:
         throws: copy(@MapThrows)
-        @: result MapBytes\allocate()
-        int: i 0
+        result :@ MapBytes\allocate()
+        i :int 0
         while: i < bytes\count
-            int: value MapBytes\get(bytes; i)
-            []char: replacement ""
+            value :int MapBytes\get(bytes, i)
+            replacement :[]char ""
             if: value = 38
                 replacement := "&amp;"
             if: value = 60
@@ -787,107 +787,107 @@ MapBytesEscapeHtml:
             if: value = 34
                 replacement := "&quot;"
             if: length(replacement) = 0
-                MapBytes\append(result; value)
+                MapBytes\append(result, value)
             else:
-                int: j 0
+                j :int 0
                 while: j < length(replacement)
-                    MapBytes\append(result; replacement[j])
+                    MapBytes\append(result, replacement[j])
                     j += 1
             ---
             i += 1
         return: result
 
 MapBytesReplaceEntities:
-    @: bytes
-    @: names
-    @: replacements
-    int: opening 38
-    int: closing 59
-    int: fallback 63
+    bytes :@
+    names :@
+    replacements :@
+    opening :int 38
+    closing :int 59
+    fallback :int 63
     return: int
     replaceEntities:
         throws: copy(@MapThrows)
         if: length(names) != length(replacements)
             throw: MapFailure("entity table lengths")
-        @: source MapBytes\snapshot(bytes)
-        @: result MapBytes\allocate()
-        int: at 0
-        int: changes 0
+        source :@ MapBytes\snapshot(bytes)
+        result :@ MapBytes\allocate()
+        at :int 0
+        changes :int 0
         while: at < source\count
-            int: value MapBytes\get(source; at)
+            value :int MapBytes\get(source, at)
             if: value != opening
-                MapBytes\append(result; value)
+                MapBytes\append(result, value)
                 at += 1
             else:
-                int: end MapBytes\find(source; closing; at + 1)
+                end :int MapBytes\find(source, closing, at + 1)
                 if: end < 0
                     while: at < source\count
-                        MapBytes\append(result; MapBytes\get(source; at))
+                        MapBytes\append(result, MapBytes\get(source, at))
                         at += 1
                 ---
                 else:
-                    @: key MapBytes\slice(source; at + 1; end)
-                    int: index 0
-                    int: found -1
+                    key :@ MapBytes\slice(source, at + 1, end)
+                    index :int 0
+                    found :int -1
                     while: index < length(names)
-                        if: MapBytes\equal(key; names[index])
+                        if: MapBytes\equal(key, names[index])
                             found := index
                             break
                         index += 1
                     if: found < 0
-                        MapBytes\append(result; fallback)
+                        MapBytes\append(result, fallback)
                     else:
-                        MapBytes\append(result; \replacements[found])
+                        MapBytes\append(result, replacements[found]@)
                     changes += 1
                     at := end + 1
         ---
-        MapBytes\retarget(bytes; result)
+        MapBytes\retarget(bytes, result)
         return: changes
 
 
 # Compatibility split: the receiver keeps the prefix; result is the suffix.
 # Both views are trimmed. An absent/leading/final separator has no suffix.
 MapBytesDivideAt:
-    @: bytes
-    int: at
+    bytes :@
+    at :int
     return: @
     divideAt:
         throws: copy(@MapThrows)
         if: at <= 0 || at >= bytes\count
             return: MapNil
-        @: result MapBytes\slice(bytes; at + 1; bytes\count)
+        result :@ MapBytes\slice(bytes, at + 1, bytes\count)
         bytes\count := at
         MapBytes\trim(bytes)
         MapBytes\trim(result)
         return: result
 
 MapBytesTakeWord:
-    @: bytes
-    @: separators
-    int: consume 1
+    bytes :@
+    separators :@
+    consume :int 1
     return: @
     takeWord:
         throws: copy(@MapThrows)
         if: bytes\count = 0
             return: MapNil
-        int: at MapBytes\findSet(bytes; separators)
+        at :int MapBytes\findSet(bytes, separators)
         if: at = 0
             return: MapNil
-        int: skip consume != 0
+        skip :int (consume != 0)
         if: at < 0
             at := bytes\count
             skip := 0
-        @: result MapBytes\takePrefix(bytes; at; skip)
+        result :@ MapBytes\takePrefix(bytes, at, skip)
         MapBytes\trim(result)
         if: result\count = 0
             return: MapNil
         return: result
 
 MapBytesHtmlFind:
-    @: bytes
-    int: value
-    int: begin 0
-    int: end -1
+    bytes :@
+    value :int
+    begin :int 0
+    end :int -1
     return: int
     htmlFind:
         throws: copy(@MapThrows)
@@ -895,87 +895,87 @@ MapBytesHtmlFind:
             end := bytes\count
         if: begin < 0 || end < begin || end > bytes\count
             throw: MapFailure("HTML search range")
-        @: names MapVector\create()
-        MapVector\push(names; MapBytes\fromText("nbsp"))
-        MapVector\push(names; MapBytes\fromText("amp"))
-        MapVector\push(names; MapBytes\fromText("lt"))
-        MapVector\push(names; MapBytes\fromText("gt"))
-        MapVector\push(names; MapBytes\fromText("quot"))
-        @: replacements (copy(()))
-        MapVector\push(replacements; (32 record))
-        MapVector\push(replacements; (38 record))
-        MapVector\push(replacements; (60 record))
-        MapVector\push(replacements; (62 record))
-        MapVector\push(replacements; (34 record))
-        @: part MapBytes\snapshot(MapBytes\slice(bytes; begin; end))
-        MapBytes\replaceEntities(part; names; replacements; fallback := 32)
-        int: found MapBytes\find(part; value)
-        MapBytes\splice(bytes; begin; end; part)
+        names :@ MapVector\create()
+        MapVector\push(names, MapBytes\fromText("nbsp"))
+        MapVector\push(names, MapBytes\fromText("amp"))
+        MapVector\push(names, MapBytes\fromText("lt"))
+        MapVector\push(names, MapBytes\fromText("gt"))
+        MapVector\push(names, MapBytes\fromText("quot"))
+        replacements :@ (copy(()))
+        MapVector\push(replacements, MapIntegerRecord\make(32))
+        MapVector\push(replacements, MapIntegerRecord\make(38))
+        MapVector\push(replacements, MapIntegerRecord\make(60))
+        MapVector\push(replacements, MapIntegerRecord\make(62))
+        MapVector\push(replacements, MapIntegerRecord\make(34))
+        part :@ MapBytes\snapshot(MapBytes\slice(bytes, begin, end))
+        MapBytes\replaceEntities(part, names, replacements, fallback := 32)
+        found :int MapBytes\find(part, value)
+        MapBytes\splice(bytes, begin, end, part)
         if: found < 0
             return: -1
         return: begin + found
 
 MapBytes:
-    @: indexIn @MapBytesIndexIn\indexIn
-    @: divideAt @MapBytesDivideAt\divideAt
-    @: takeWord @MapBytesTakeWord\takeWord
-    @: htmlFind @MapBytesHtmlFind\htmlFind
-    @: view @MapBytesView\view
-    @: allocate @MapBytesAllocate\allocate
-    @: fromText @MapBytesFromText\fromText
-    @: get @MapBytesGet\get
-    @: getSigned @MapBytesGetSigned\getSigned
-    @: set @MapBytesSet\set
-    @: slice @MapBytesSlice\slice
-    @: clone @MapBytesClone\clone
-    @: snapshot @MapBytesSnapshot\snapshot
-    @: clear @MapBytesClear\clear
-    @: retarget @MapBytesRetarget\retarget
-    @: setLength @MapBytesSetLength\setLength
-    @: setOffset @MapBytesSetOffset\setOffset
-    @: shift @MapBytesShift\shift
-    @: append @MapBytesAppend\append
-    @: copyFrom @MapBytesCopyFrom\copyFrom
-    @: foldAscii @MapBytesFoldAscii\foldAscii
-    @: matches @MapBytesMatches\matches
-    @: equal @MapBytesEqual\equal
-    @: wordMatches @MapBytesWordMatches\wordMatches
-    @: findSequence @MapBytesFindSequence\findSequence
-    @: findSet @MapBytesFindSet\findSet
-    @: find @MapBytesFind\find
-    @: findClass @MapBytesFindClass\findClass
-    @: allInSet @MapBytesAllInSet\allInSet
-    @: collapse @MapBytesCollapse\collapse
-    @: splice @MapBytesSplice\splice
-    @: replaceAll @MapBytesReplaceAll\replaceAll
-    @: trim @MapBytesTrim\trim
-    @: takePrefix @MapBytesTakePrefix\takePrefix
-    @: divide @MapBytesDivide\divide
-    @: removeFirstLine @MapBytesRemoveFirstLine\removeFirstLine
-    @: removeWord @MapBytesRemoveWord\removeWord
-    @: parseInt @MapBytesParseInt\parseInt
-    @: parseText @MapBytesParseText\parseText
-    @: parseLittleEndian @MapBytesParseLittleEndian\parseLittleEndian
-    @: hash @MapBytesHash\hash
-    @: appendScalar @MapBytesAppendScalar\appendScalar
-    @: encodeUtf8 @MapBytesEncodeUtf8\encodeUtf8
-    @: decodeUtf8 @MapBytesDecodeUtf8\decodeUtf8
-    @: appendLegacyUnit @MapBytesAppendLegacyUnit\appendLegacyUnit
-    @: decodeLegacy @MapBytesDecodeLegacy\decodeLegacy
-    @: toText @MapBytesToText\toText
-    @: escapeHtml @MapBytesEscapeHtml\escapeHtml
-    @: replaceEntities @MapBytesReplaceEntities\replaceEntities
+    indexIn :@ @(MapBytesIndexIn\indexIn)
+    divideAt :@ @(MapBytesDivideAt\divideAt)
+    takeWord :@ @(MapBytesTakeWord\takeWord)
+    htmlFind :@ @(MapBytesHtmlFind\htmlFind)
+    view :@ @(MapBytesView\view)
+    allocate :@ @(MapBytesAllocate\allocate)
+    fromText :@ @(MapBytesFromText\fromText)
+    get :@ @(MapBytesGet\get)
+    getSigned :@ @(MapBytesGetSigned\getSigned)
+    set :@ @(MapBytesSet\set)
+    slice :@ @(MapBytesSlice\slice)
+    clone :@ @(MapBytesClone\clone)
+    snapshot :@ @(MapBytesSnapshot\snapshot)
+    clear :@ @(MapBytesClear\clear)
+    retarget :@ @(MapBytesRetarget\retarget)
+    setLength :@ @(MapBytesSetLength\setLength)
+    setOffset :@ @(MapBytesSetOffset\setOffset)
+    shift :@ @(MapBytesShift\shift)
+    append :@ @(MapBytesAppend\append)
+    copyFrom :@ @(MapBytesCopyFrom\copyFrom)
+    foldAscii :@ @(MapBytesFoldAscii\foldAscii)
+    matches :@ @(MapBytesMatches\matches)
+    equal :@ @(MapBytesEqual\equal)
+    wordMatches :@ @(MapBytesWordMatches\wordMatches)
+    findSequence :@ @(MapBytesFindSequence\findSequence)
+    findSet :@ @(MapBytesFindSet\findSet)
+    find :@ @(MapBytesFind\find)
+    findClass :@ @(MapBytesFindClass\findClass)
+    allInSet :@ @(MapBytesAllInSet\allInSet)
+    collapse :@ @(MapBytesCollapse\collapse)
+    splice :@ @(MapBytesSplice\splice)
+    replaceAll :@ @(MapBytesReplaceAll\replaceAll)
+    trim :@ @(MapBytesTrim\trim)
+    takePrefix :@ @(MapBytesTakePrefix\takePrefix)
+    divide :@ @(MapBytesDivide\divide)
+    removeFirstLine :@ @(MapBytesRemoveFirstLine\removeFirstLine)
+    removeWord :@ @(MapBytesRemoveWord\removeWord)
+    parseInt :@ @(MapBytesParseInt\parseInt)
+    parseText :@ @(MapBytesParseText\parseText)
+    parseLittleEndian :@ @(MapBytesParseLittleEndian\parseLittleEndian)
+    hash :@ @(MapBytesHash\hash)
+    appendScalar :@ @(MapBytesAppendScalar\appendScalar)
+    encodeUtf8 :@ @(MapBytesEncodeUtf8\encodeUtf8)
+    decodeUtf8 :@ @(MapBytesDecodeUtf8\decodeUtf8)
+    appendLegacyUnit :@ @(MapBytesAppendLegacyUnit\appendLegacyUnit)
+    decodeLegacy :@ @(MapBytesDecodeLegacy\decodeLegacy)
+    toText :@ @(MapBytesToText\toText)
+    escapeHtml :@ @(MapBytesEscapeHtml\escapeHtml)
+    replaceEntities :@ @(MapBytesReplaceEntities\replaceEntities)
 
 MapBytesIndexIn:
-    @: bytes
-    @: candidates
-    int: fold 1
+    bytes :@
+    candidates :@
+    fold :int 1
     return: int
     indexIn:
         throws: copy(@MapThrows)
-        int: i 0
+        i :int 0
         while: i < length(candidates)
-            if: MapBytes\equal(bytes; candidates[i]; fold)
+            if: MapBytes\equal(bytes, candidates[i], fold)
                 return: i
             i += 1
         return: -1

@@ -1,5 +1,5 @@
 D:
     C:
-        size_t: v 4U
-    size_t: w 5U
+        v :size_t 4U
+    w :size_t 5U
     return: 9

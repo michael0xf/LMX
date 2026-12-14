@@ -1,2 +1,2 @@
-@: address := ui\terminal\isocline\ic_malloc(sz)
-int: hasAddress := address != 0
+address :@ ui\terminal\isocline\ic_malloc(sz)
+hasAddress :int (address != 0)

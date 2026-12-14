@@ -1,6 +1,6 @@
 OpenMissingSprite:
-    const: @char: filename
-    @: allocator
+    const: filename :@char
+    allocator :@
     return: @image\sprite\cute_aseprite\ase_t
     run:
         return: image\sprite\cute_aseprite\cute_aseprite_load_from_file(filename allocator)

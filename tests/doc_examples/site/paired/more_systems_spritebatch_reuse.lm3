@@ -5,9 +5,9 @@ include: "../bindings/extensions/bundles_extra_cute_spritebatch.lm2"
 MoreSystemsSpritebatchReuse:
     return: int
     run:
-        image\sprite\cute_spritebatch\spritebatch_config_t: config
-        image\sprite\cute_spritebatch\spritebatch_t: batch
-        image\sprite\cute_spritebatch\spritebatch_sprite_t: sprite
+        config :image\sprite\cute_spritebatch\spritebatch_config_t
+        batch :image\sprite\cute_spritebatch\spritebatch_t
+        sprite :image\sprite\cute_spritebatch\spritebatch_sprite_t
         SpritebatchNative\Counters: state
         Standard\memset(@sprite 0 sizeof(sprite))
         Standard\memset(@state 0 sizeof(state))
@@ -17,7 +17,7 @@ MoreSystemsSpritebatchReuse:
         sprite\image_id := 7
         sprite\w := 2
         sprite\h := 2
-        int: i := 0
+        i :int 0
         while: i < 3
             image\sprite\cute_spritebatch\spritebatch_push(@batch sprite)
             i += 1

@@ -50,7 +50,7 @@ class NativeDeclarationError(ValueError):
 
 def native_call_arguments(record, *, lower_arrays=True):
     """Pass an Array's element storage to C, preserving its LMX descriptor."""
-    return ["sys\\storage(" + field["name"] + ")"
+    return ["sys.storage(" + field["name"] + ")"
             if lower_arrays and type_table.is_array_borrow(field["type"])
             else field["name"] for field in record["data"]]
 

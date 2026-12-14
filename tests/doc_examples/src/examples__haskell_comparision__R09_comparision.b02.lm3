@@ -1,0 +1,14 @@
+UninitializedGraph:
+    number :int
+    reference :@
+    return: int
+    localWrite:
+        number := 5
+        return: number
+    graphWrite:
+        UninitializedGraph\number := 5
+        return: UninitializedGraph\number
+
+ReadyValues:
+    number :int 0
+    reference :@ 0

@@ -1,14 +1,14 @@
-int: hits 0
+hits :int 0
 bump:
-    int: n
+    n :int
     return: int
     run:
         hits := hits + 1
         return: n
 ---
 add:
-    int: a
-    int: b
+    a :int
+    b :int
     return: int
     run:
         return: a + b

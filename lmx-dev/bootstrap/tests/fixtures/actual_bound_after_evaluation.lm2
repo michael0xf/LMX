@@ -1,0 +1,14 @@
+probe:
+    group:
+        x :int 10
+        y :int
+        return: int
+        f:
+            return: y
+        run:
+            return: f(x := 1, y := x + 1)   # x is read before the call binds it
+    ---
+    Seen:
+        value :int 0
+    run:
+        Seen\value := group\run()

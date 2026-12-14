@@ -1,0 +1,34 @@
+EditDistance:
+    @: left right same
+    return: int
+    run:
+        throws: copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxApply\apply\throws)) copy(@(FxSeqPredicate\truth\throws)) ReceiverIndex
+        m :int length(right)
+        previous :@ FxSeqAllocate\make([]int, m + 1)
+        j :int 0
+        while: j <= m
+            previous[j] := j
+            j += 1
+        i :int 1
+        while: i <= length(left)
+            current :@ FxSeqAllocate\make([]int, m + 1)
+            current[0] := i
+            first :@ FxSeqRead\read(left, i - 1)
+            j := 1
+            while: j <= m
+                @:
+                    second := FxSeqRead\read(right, j - 1)
+                    flag := FxApply\apply(same, FxTwo\make(first second))
+                cost :int 1
+                if: FxSeqPredicate\truth(flag)
+                    cost := 0
+                best :int (previous[j] + 1)
+                if: current[j - 1] + 1 < best
+                    best := current[j - 1] + 1
+                if: previous[j - 1] + cost < best
+                    best := previous[j - 1] + cost
+                current[j] := best
+                j += 1
+            previous := current
+            i += 1
+        return: previous[m]

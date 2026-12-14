@@ -5,26 +5,26 @@
 OsCase:
     return: int
     State:
-        int: last 0
+        last :int 0
     end: State
     os:
         win:
             Twice:
-                int: x
+                x :int
                 return: int
                 run:
-                    int: doubled x + x
+                    doubled :int (x + x)
                     return: doubled
                 end: run
             end: Twice
             Mix:
-                int: a
-                int: b
-                @State: state
+                a :int
+                b :int
+                state :@State
                 return: int
                 run:
-                    int: last 0
-                    int: twice Twice\run(a)
+                    last :int 0
+                    twice :int Twice\run(a)
                     last := twice + b * 10
                     last := 47
                     state\last := last
@@ -34,13 +34,13 @@ OsCase:
         end: win
         default:
             Mix:
-                int: a
-                int: b
-                @State: state
+                a :int
+                b :int
+                state :@State
                 return: int
                 run:
-                    int: last 0
-                    int: twice Twice\run(a)
+                    last :int 0
+                    twice :int Twice\run(a)
                     last := twice + 10 * b
                     last := last + 2
                     state\last := last
@@ -48,10 +48,10 @@ OsCase:
                 end: run
             end: Mix
             Twice:
-                int: x
+                x :int
                 return: int
                 run:
-                    int: doubled 2 * x
+                    doubled :int (2 * x)
                     return: doubled
                 end: run
             end: Twice
@@ -59,9 +59,9 @@ OsCase:
     end: os
     run:
         State\last := 0
-        int: first Mix\run(3 4 @State)
-        int: seen State\last
-        int: second Mix\run(5 1 @State)
+        first :int Mix\run(3 4 @State)
+        seen :int State\last
+        second :int Mix\run(5 1 @State)
         if: seen != first
             return: 81
         if: second != first - 26

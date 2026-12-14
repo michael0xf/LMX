@@ -5,12 +5,12 @@ include: "../bindings/extensions/systems_tinycthread.lm2"
 MoreSystemsThreadLocalSlot:
     return: int
     run:
-        os\thread\tinycthread\tss_t: key
-        int: counter := 42
+        key :os\thread\tinycthread\tss_t
+        counter :int 42
         Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
         Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
         Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
-        @int: saved := os\thread\tinycthread\tss_get(key)
+        saved :@int os\thread\tinycthread\tss_get(key)
         Standard\assert(saved = @counter && saved[0] = 42)
         Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
         Standard\assert(os\thread\tinycthread\tss_get(key) = 0)

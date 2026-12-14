@@ -5,8 +5,8 @@ include: "../bindings/extensions/graphics_tjpgdec.lm2"
 MoreSystemsJpegBlocks:
     return: int
     run:
-        image\tjpgdec\JDEC: decoder
-        [4096]uchar: workspace
+        decoder :image\tjpgdec\JDEC
+        workspace :[4096]uchar
         TjpgNative\Transfer: io
         io\offset := 0
         io\pixels := 0

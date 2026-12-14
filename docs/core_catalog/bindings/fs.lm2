@@ -1471,7 +1471,7 @@ fs:
                     # Divide a physical drive into some partitions
                     # Usage and sources: help/storage_extra_fatfs.md#method-capi_ac57f737ccf36558
                     f_fdisk:
-                        return: c.f_fdisk(pdrv, sys\storage(ptbl), work)
+                        return: c.f_fdisk(pdrv, sys.storage(ptbl), work)
             ---
             mixed_DWORD_WORD:
                 uni_cp_to_WCHAR:

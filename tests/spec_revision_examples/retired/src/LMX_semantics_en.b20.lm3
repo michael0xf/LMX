@@ -1,9 +1,0 @@
-Caller:
-    run:
-        int: x 5
-        Callee\work()
-
-Callee:
-    dynamic: int: x
-    work:
-        x := 9

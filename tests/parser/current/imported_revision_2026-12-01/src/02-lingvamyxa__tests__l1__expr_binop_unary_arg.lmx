@@ -1,6 +1,6 @@
 add:
-    int: a
-    int: b
+    a :int
+    b :int
     return: int
     run:
         return: a + b

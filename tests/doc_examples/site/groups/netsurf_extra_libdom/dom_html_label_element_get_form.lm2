@@ -1,2 +1,2 @@
-document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_html_label_element_get_form(ele form)
-int: matched := observed = expectedStatus
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_label_element_get_form(ele form)
+matched :int (observed = expectedStatus)

@@ -4,15 +4,14 @@
 # The transport frame or MCP request encloses the complete string unchanged.
 
 LmxServerExampleRemoteDocuments:
-    []char:
-        inspect := "LmxServerInspect\\inspect(runtime := runtime, scope := scope, target := Work, projection := (\"name\" \"type\" \"value\"))"
-        insert := "LmxServerInsert\\insert(runtime := runtime, scope := scope, target := Work, source := \"PlusOne:\\n    int: x\\n    return: int\\n    apply:\\n        return: x + 1\")"
-        step := "LmxServerStep\\step(runtime := runtime, scope := scope, execution := paused, action := \"next\")"
+    inspect :[]char "LmxServerInspect\\inspect(runtime := runtime, scope := scope, target := Work, projection := (\"name\" \"type\" \"value\"))"
+    insert :[]char "LmxServerInsert\\insert(runtime := runtime, scope := scope, target := Work, source := \"PlusOne:\\n    int: x\\n    return: int\\n    apply:\\n        return: x + 1\")"
+    step :[]char "LmxServerStep\\step(runtime := runtime, scope := scope, execution := paused, action := \"next\")"
 
 # Real local invocation of the same whole-document entry.
 LmxServerExampleNativeRequest:
-    @LmxServerService: service
+    service :@LmxServerService
     return: []char
     inspect:
         throws: copy(@LmxServerPortThrows)
-        return: LmxServerNativeCommand\exchange(service := service, document := LmxServerExampleRemoteDocuments\[]char\inspect)
+        return: LmxServerNativeCommand\exchange(service := service, document := LmxServerExampleRemoteDocuments\inspect)

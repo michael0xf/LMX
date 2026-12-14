@@ -4,11 +4,11 @@
 # The selected OS branch uses the same DATA/CODE path as the unit twin.
 OsTwin:
     return: int
-    int: base 5
+    base :int 5
     os:
         win:
             Get:
-                int: d
+                d :int
                 return: int
                 run:
                     return: base + d
@@ -17,7 +17,7 @@ OsTwin:
         end: win
         default:
             Get:
-                int: d
+                d :int
                 return: int
                 run:
                     return: base + d + 1

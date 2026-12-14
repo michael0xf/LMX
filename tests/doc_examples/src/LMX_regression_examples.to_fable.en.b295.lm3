@@ -1,0 +1,14 @@
+Minimal:
+    x :int
+
+Richer:
+    x :int
+    y :int
+
+OnlyX:
+    x :int 12
+
+Both:
+    y :int 5
+    x :int 12
+    spare :int 100

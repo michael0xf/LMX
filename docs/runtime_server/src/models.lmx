@@ -1,6 +1,6 @@
 # Ordinary LMX models. These are DATA, not new runtime categories.
 # An uninitialized scalar/pointer payload is not @0, a void result, or success.
-# Every Array declaration already creates its instance descriptor in value.
+# Array instances are materialized after ordinary argument/default filling.
 # Fresh mutable builders deep-merge only the template, then install live pointers.
 # Providers must fill the fields promised by their declared result contracts.
 # Fields written by the builders below have an explicit initializer. These
@@ -8,8 +8,8 @@
 # every promised field before returning the result.
 
 LmxServerStage:
-    int: ready
-    @: payload
+    ready :int
+    payload :@
 
 # In the command path, ready=1 carries a prepared, not yet entered invocation.
 # Catalogue uses the same Stage shape for a prepared batch, consumed only by
@@ -20,61 +20,61 @@ LmxServerStage:
 # No-result, suspension, failure and turn-ended outcomes retain their distinct
 # actual payloads under the provider contract and are never replaced by @0.
 LmxServerReceipt:
-    int: ok := 0
-    @: payload := 0
+    ok :int 0
+    payload :@ 0
 
 LmxServerModelAnswer:
-    int: complete
-    []char: text
-    @: details
+    complete :int
+    text :[]char
+    details :@
 
 LmxServerDecision:
-    int: finished := 0
-    @: observation := 0
+    finished :int 0
+    observation :@ 0
 
 LmxServerEvent:
-    []char: kind := ""
-    @: payload := 0
+    kind :[]char ""
+    payload :@ 0
 
 LmxServerSourceDiagnostic:
-    int: sourceKind := 0
-    @: source := 0
+    sourceKind :int 0
+    source :@ 0
 
 # kind="question": payload is the original question record.
 # kind="observation": payload is the actual runtime Receipt.
 # previous is an explicit finite history link, not a queue or scheduler.
 LmxServerExchange:
-    []char: kind := ""
-    @: payload := 0, previous := 0
+    kind :[]char ""
+    payload :@ 0, previous :@ 0
 
 LmxServerReceiptMake:
-    int: ok
-    @: payload
+    ok :int
+    payload :@
     return: @LmxServerReceipt
     make:
-        @: result := (merge(@LmxServerReceipt, ()))
-        result\int\ok := ok
-        result\@\payload := payload
+        result :@ (merge(@LmxServerReceipt, ()))
+        result\ok := ok
+        result\payload := payload
         return: result
 
 LmxServerDecide:
-    int: finished
-    @: observation
+    finished :int
+    observation :@
     return: @LmxServerDecision
     make:
-        @: result := (merge(@LmxServerDecision, ()))
-        result\int\finished := finished
-        result\@\observation := observation
+        result :@ (merge(@LmxServerDecision, ()))
+        result\finished := finished
+        result\observation := observation
         return: result
 
 LmxServerExchangeMake:
-    []char: kind
+    kind :[]char
     @: payload previous
     return: @LmxServerExchange
     make:
-        @: result := (merge(@LmxServerExchange, ()))
-        sys\resize(result\[]char\kind, length(kind))
-        result\[]char\kind := kind
-        result\@\payload := payload
-        result\@\previous := previous
+        result :@ (merge(@LmxServerExchange, ()))
+        sys.resize(result\kind, length(kind))
+        result\kind := kind
+        result\payload := payload
+        result\previous := previous
         return: result

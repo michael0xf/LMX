@@ -7,11 +7,11 @@ OsCase:
     os:
         win:
             Check:
-                int: n
+                n :int
                 return: int
                 run:
                     throws: Bad
-                    int: k 0 - n
+                    k :int (0 - n)
                     if: n < 0
                         throw: Bad(k)
                     return: n
@@ -20,11 +20,11 @@ OsCase:
         end: win
         default:
             Check:
-                int: n
+                n :int
                 return: int
                 run:
                     throws: Bad
-                    int: k 0 - n
+                    k :int (0 - n)
                     if: n < 0
                         throw: Bad(k)
                     return: n + 0
@@ -33,11 +33,11 @@ OsCase:
         end: default
     end: os
     run:
-        int: got 0
+        got :int 0
         ---
             got := Check\run(0 - 5)
             catch:
-                int: value
+                value :int
                 Bad:
                     got := value + 2
         ---

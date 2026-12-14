@@ -1,2 +1,2 @@
-float: along := math\linear\linmath\vec2_mul_inner(step east)
-int: westward := along < 0.0
+along :float math\linear\linmath\vec2_mul_inner(step east)
+westward :int (along < 0.0)

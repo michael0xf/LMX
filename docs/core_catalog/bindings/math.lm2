@@ -2971,7 +2971,7 @@ math:
                         #   wgtfunc (int): Endpoint-weight selector: 1 for algebraic only, 2 adds log(x-a), 3 adds log(b-x), 4 adds both.
                         # Usage and sources: help/base_cquadpack.md#method-capi_02c064fd694cb0a5
                         lmx_quadpack_dqmomo:
-                            c.lmx_quadpack_dqmomo(alfa, beta, sys\storage(ri), sys\storage(rj), sys\storage(rg), sys\storage(rh), wgtfunc)
+                            c.lmx_quadpack_dqmomo(alfa, beta, sys.storage(ri), sys.storage(rj), sys.storage(rg), sys.storage(rh), wgtfunc)
                 ---
                 mixed_double_double_double_double_double_int:
                     x_a_b_alpha_beta_integr:
@@ -3037,7 +3037,7 @@ math:
                         #   nrmax (int *): Position within the ordered error-index list used to choose maxerr.
                         # Usage and sources: help/base_cquadpack.md#method-capi_60c93f9fa0e1d57b
                         lmx_quadpack_dqsort:
-                            c.lmx_quadpack_dqsort(limit, last, maxerr, ermax, sys\storage(elist), sys\storage(iord), nrmax)
+                            c.lmx_quadpack_dqsort(limit, last, maxerr, ermax, sys.storage(elist), sys.storage(iord), nrmax)
                 ---
                 mixed_lmx_quadpack_dq_function_type_double_double_double_double_doub_d06b01e6b2d3:
                     f_a_b_c_epsabs_epsrel_abserr_neval_ier_user_data_to_double:
@@ -3105,7 +3105,7 @@ math:
                         #   user_data (void *): Application-defined context associated with this operation or object.
                         # Usage and sources: help/base_cquadpack.md#method-capi_ac5d8c554e2f2dc9
                         lmx_quadpack_dqc25s:
-                            return: c.lmx_quadpack_dqc25s(f, a, b, bl, br, alfa, beta, sys\storage(ri), sys\storage(rj), sys\storage(rg), sys\storage(rh), abserr, resasc, wgtfunc, nev, user_data)
+                            return: c.lmx_quadpack_dqc25s(f, a, b, bl, br, alfa, beta, sys.storage(ri), sys.storage(rj), sys.storage(rg), sys.storage(rh), abserr, resasc, wgtfunc, nev, user_data)
                 ---
                 mixed_lmx_quadpack_dq_function_type_double_double_double_double_int_9d8380656c8e:
                     f_a_b_epsabs_epsrel_irule_abserr_neval_ier_user_data_to_double:
@@ -3600,7 +3600,7 @@ math:
                         #   nres (int *): Running count of extrapolation calls, incremented by this routine.
                         # Usage and sources: help/base_cquadpack.md#method-capi_77bfb95c3e90f9c8
                         lmx_quadpack_dqext:
-                            return: c.lmx_quadpack_dqext(n, sys\storage(epstab), abserr, sys\storage(res3la), nres)
+                            return: c.lmx_quadpack_dqext(n, sys.storage(epstab), abserr, sys.storage(res3la), nres)
                 ---
                 ref_double:
                     x_fval_cheb12_cheb24_to_void:
@@ -3849,7 +3849,7 @@ math:
                         #   w (double [ ]): [in] the weights.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_b9402640310133f9
                         lmx_sparse_rule_adjust:
-                            c.lmx_sparse_rule_adjust(a, b, c, d, n, sys\storage(x), sys\storage(w))
+                            c.lmx_sparse_rule_adjust(a, b, c, d, n, sys.storage(x), sys.storage(w))
                 ---
                 mixed_int_double_array_parameter:
                     na_to_double:
@@ -3861,7 +3861,7 @@ math:
                         #   a (double [ ]): [in] the vector.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_1e1fc2a0f21cba3a
                         lmx_sparse_r8vec_sum:
-                            return: c.lmx_sparse_r8vec_sum(n, sys\storage(a))
+                            return: c.lmx_sparse_r8vec_sum(n, sys.storage(a))
                 ---
                 mixed_int_double_array_parameter_double_array_parameter:
                     n_a1_a2_to_double:
@@ -3874,7 +3874,7 @@ math:
                         #   a2 (double [ ]): [in] the two vectors to be considered. (argument 2 of the source group `a1, a2`).
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_9ac12f74d9bc8647
                         lmx_sparse_r8vec_dot_product:
-                            return: c.lmx_sparse_r8vec_dot_product(n, sys\storage(a1), sys\storage(a2))
+                            return: c.lmx_sparse_r8vec_dot_product(n, sys.storage(a1), sys.storage(a2))
                     ---
                     n_a1_a2_to_void:
                         n :int
@@ -3885,7 +3885,7 @@ math:
                         #   a2 (double [ ]): [in] the copy of A1.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_2d856230c5e48b71
                         lmx_sparse_r8vec_copy:
-                            c.lmx_sparse_r8vec_copy(n, sys\storage(a1), sys\storage(a2))
+                            c.lmx_sparse_r8vec_copy(n, sys.storage(a1), sys.storage(a2))
                     ---
                     nxw_to_void:
                         n :int
@@ -3896,35 +3896,35 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_fa156a7169e8f8e5
                         lmx_sparse_cc:
-                            c.lmx_sparse_cc(n, sys\storage(x), sys\storage(w))
+                            c.lmx_sparse_cc(n, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the number of points and weights. 1 <= N <= 25.
                         #   x (double [ ]): [out] the nodes.
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_054f664d7cc7334b
                         lmx_sparse_gqn:
-                            c.lmx_sparse_gqn(n, sys\storage(x), sys\storage(w))
+                            c.lmx_sparse_gqn(n, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the number of points and weights. 1 <= N <= 25.
                         #   x (double [ ]): [out] the nodes.
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_71a0683b022c6735
                         lmx_sparse_gqu:
-                            c.lmx_sparse_gqu(n, sys\storage(x), sys\storage(w))
+                            c.lmx_sparse_gqu(n, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the order of the rule.
                         #   x (double [ ]): [out] the nodes.
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_a1aab498d4e8cea6
                         lmx_sparse_kpn:
-                            c.lmx_sparse_kpn(n, sys\storage(x), sys\storage(w))
+                            c.lmx_sparse_kpn(n, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the order of the rule. Only 1, 3, 7, 15, 31 and 63 are legal input values for N.
                         #   x (double [ ]): [out] the nodes.
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_de3c2cb2f132d4a4
                         lmx_sparse_kpu:
-                            c.lmx_sparse_kpu(n, sys\storage(x), sys\storage(w))
+                            c.lmx_sparse_kpu(n, sys.storage(x), sys.storage(w))
                 ---
                 mixed_int_double_array_parameter_double_array_parameter_int_int_arra_b197034afbb9:
                     nc_xc_wc_dim_nr_roff_np_xp_wp_to_void:
@@ -3946,7 +3946,7 @@ math:
                         #   wp (double [ ]): [out] the weights.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_05de92f1b3ab9f8d
                         lmx_sparse_tensor_product_cell:
-                            c.lmx_sparse_tensor_product_cell(nc, sys\storage(xc), sys\storage(wc), dim, sys\storage(nr), sys\storage(roff), np, sys\storage(xp), sys\storage(wp))
+                            c.lmx_sparse_tensor_product_cell(nc, sys.storage(xc), sys.storage(wc), dim, sys.storage(nr), sys.storage(roff), np, sys.storage(xp), sys.storage(wp))
                 ---
                 mixed_int_double_array_parameter_int_int_array_parameter_int:
                     mn_a_m_roff_i_to_ref_double:
@@ -3964,7 +3964,7 @@ math:
                         #   i (int): [in] the row. 0 <= I < M.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_8d6e703a8830ddf7
                         lmx_sparse_r8cvv_rget_new:
-                            return: c.lmx_sparse_r8cvv_rget_new(mn, sys\storage(a), m, sys\storage(roff), i)
+                            return: c.lmx_sparse_r8cvv_rget_new(mn, sys.storage(a), m, sys.storage(roff), i)
                 ---
                 mixed_int_double_array_parameter_int_int_array_parameter_int_double_array_parameter:
                     mn_a_m_roff_i_ai_to_void:
@@ -3983,7 +3983,7 @@ math:
                         #   ai (double [ ]): Source values copied into row i of the compressed ragged array.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_87e59a5c74bba415
                         lmx_sparse_r8cvv_rset:
-                            c.lmx_sparse_r8cvv_rset(mn, sys\storage(a), m, sys\storage(roff), i, sys\storage(ai))
+                            c.lmx_sparse_r8cvv_rset(mn, sys.storage(a), m, sys.storage(roff), i, sys.storage(ai))
                 ---
                 mixed_int_double_array_parameter_int_int_array_parameter_ref_char:
                     mn_a_m_roff_title_to_void:
@@ -4000,7 +4000,7 @@ math:
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_b7e47b9e7be4a1b6
                         lmx_sparse_r8cvv_print:
-                            c.lmx_sparse_r8cvv_print(mn, sys\storage(a), m, sys\storage(roff), title)
+                            c.lmx_sparse_r8cvv_print(mn, sys.storage(a), m, sys.storage(roff), title)
                 ---
                 mixed_int_double_array_parameter_ref_char:
                     n_a_title_to_void:
@@ -4013,14 +4013,14 @@ math:
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_59e36911b4825f45
                         lmx_sparse_r8vec_print:
-                            c.lmx_sparse_r8vec_print(n, sys\storage(a), title)
+                            c.lmx_sparse_r8vec_print(n, sys.storage(a), title)
                         # Arguments:
                         #   n (int): [in] the number of components of the vector.
                         #   a (double [ ]): [in] the vector to be printed.
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_c275a9d34f8ccf4a
                         lmx_sparse_r8vec_transpose_print:
-                            c.lmx_sparse_r8vec_transpose_print(n, sys\storage(a), title)
+                            c.lmx_sparse_r8vec_transpose_print(n, sys.storage(a), title)
                 ---
                 mixed_int_int_array_parameter:
                     m_nr_to_ref_int:
@@ -4032,7 +4032,7 @@ math:
                         #   nr (int [ ]): [in] the row sizes.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_dded2b400a27c4fb
                         lmx_sparse_r8cvv_offset:
-                            return: c.lmx_sparse_r8cvv_offset(m, sys\storage(nr))
+                            return: c.lmx_sparse_r8cvv_offset(m, sys.storage(nr))
                     ---
                     na:
                         n :int
@@ -4043,13 +4043,13 @@ math:
                         #   a (int [ ]): [in] the vector
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_c206b04bde242206
                         lmx_sparse_i4vec_product:
-                            return: c.lmx_sparse_i4vec_product(n, sys\storage(a))
+                            return: c.lmx_sparse_i4vec_product(n, sys.storage(a))
                         # Arguments:
                         #   n (int): [in] the number of entries in the vector.
                         #   a (int [ ]): [in] the vector to be summed.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_dc74f509b3ff66a9
                         lmx_sparse_i4vec_sum:
-                            return: c.lmx_sparse_i4vec_sum(n, sys\storage(a))
+                            return: c.lmx_sparse_i4vec_sum(n, sys.storage(a))
                     ---
                     na_to_ref_int:
                         n :int
@@ -4060,7 +4060,7 @@ math:
                         #   a (int [ ]): [in] the vector to be summed.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_1d0abb9cdf9922b3
                         lmx_sparse_i4vec_cum0_new:
-                            return: c.lmx_sparse_i4vec_cum0_new(n, sys\storage(a))
+                            return: c.lmx_sparse_i4vec_cum0_new(n, sys.storage(a))
                 ---
                 mixed_int_int_array_parameter_int_double_array_parameter_double_arra_f0d74a31f988:
                     d_order1d_n1d_x1d_w1d_n_xnd_wnd_to_void:
@@ -4081,7 +4081,7 @@ math:
                         #   wnd (double [ ]): [out] the weights.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_2e10068388e92b71
                         lmx_sparse_tensor_product:
-                            c.lmx_sparse_tensor_product(d, sys\storage(order1d), n1d, sys\storage(x1d), sys\storage(w1d), n, sys\storage(xnd), sys\storage(wnd))
+                            c.lmx_sparse_tensor_product(d, sys.storage(order1d), n1d, sys.storage(x1d), sys.storage(w1d), n, sys.storage(xnd), sys.storage(wnd))
                 ---
                 mixed_int_int_array_parameter_ref_char:
                     n_a_title_to_void:
@@ -4094,14 +4094,14 @@ math:
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_23a5d0bfa4e94e7d
                         lmx_sparse_i4vec_print:
-                            c.lmx_sparse_i4vec_print(n, sys\storage(a), title)
+                            c.lmx_sparse_i4vec_print(n, sys.storage(a), title)
                         # Arguments:
                         #   n (int): [in] the number of components of the vector.
                         #   a (int [ ]): [in] the vector to be printed.
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_39df382874b79cad
                         lmx_sparse_i4vec_transpose_print:
-                            c.lmx_sparse_i4vec_transpose_print(n, sys\storage(a), title)
+                            c.lmx_sparse_i4vec_transpose_print(n, sys.storage(a), title)
                 ---
                 mixed_int_int_double_array_parameter:
                     dnx_to_ref_double:
@@ -4114,14 +4114,14 @@ math:
                         #   x (double [ ]): [in] the points.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_243072d639cc1dc5
                         lmx_sparse_fn_value:
-                            return: c.lmx_sparse_fn_value(d, n, sys\storage(x))
+                            return: c.lmx_sparse_fn_value(d, n, sys.storage(x))
                         # Arguments:
                         #   d (int): [in] the spatial dimension.
                         #   n (int): [in] the number of points.
                         #   x (double [ ]): [in] the points.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_f034acd3ce33d027
                         lmx_sparse_fu_value:
-                            return: c.lmx_sparse_fu_value(d, n, sys\storage(x))
+                            return: c.lmx_sparse_fu_value(d, n, sys.storage(x))
                 ---
                 mixed_int_int_double_array_parameter_double:
                     nr_dim_nodes_x0:
@@ -4136,7 +4136,7 @@ math:
                         #   x0 (double): [in] the point of symmetry for the 1D rule, typically 0.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_aef59598771a4dfc
                         lmx_sparse_symmetric_sparse_size:
-                            return: c.lmx_sparse_symmetric_sparse_size(nr, dim, sys\storage(nodes), x0)
+                            return: c.lmx_sparse_symmetric_sparse_size(nr, dim, sys.storage(nodes), x0)
                 ---
                 mixed_int_int_double_array_parameter_double_array_parameter:
                     mnxw_to_void:
@@ -4149,7 +4149,7 @@ math:
                         #   w (double [ ]): [in] the points and weights. (argument 2 of the source group `x, w`).
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_f9361a2476db9801
                         lmx_sparse_rule_sort:
-                            c.lmx_sparse_rule_sort(m, n, sys\storage(x), sys\storage(w))
+                            c.lmx_sparse_rule_sort(m, n, sys.storage(x), sys.storage(w))
                 ---
                 mixed_int_int_double_array_parameter_double_array_parameter_ref_char:
                     m_n_x_w_title_to_void:
@@ -4164,7 +4164,7 @@ math:
                         #   title (char *): [in] a title for the rule.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_4d71ee1acfcfe636
                         lmx_sparse_quad_rule_print:
-                            c.lmx_sparse_quad_rule_print(m, n, sys\storage(x), sys\storage(w), title)
+                            c.lmx_sparse_quad_rule_print(m, n, sys.storage(x), sys.storage(w), title)
                 ---
                 mixed_int_int_double_array_parameter_int_int_double_array_parameter:
                     factor_index_factor_order_factor_value_factor_num_point_num_w_to_void:
@@ -4181,7 +4181,7 @@ math:
                         #   w (double [ ]): [in] the elements of the direct product, which are built up gradually.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_c51bfc183c00966c
                         lmx_sparse_r8vec_direct_product2:
-                            c.lmx_sparse_r8vec_direct_product2(factor_index, factor_order, sys\storage(factor_value), factor_num, point_num, sys\storage(w))
+                            c.lmx_sparse_r8vec_direct_product2(factor_index, factor_order, sys.storage(factor_value), factor_num, point_num, sys.storage(w))
                     ---
                     factor_index_factor_order_factor_value_factor_num_point_num_x_to_void:
                         int: factor_index factor_order
@@ -4197,7 +4197,7 @@ math:
                         #   x (double [ ]): [in] the elements of the direct product, which are built up gradually.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_70a197e5934a0973
                         lmx_sparse_r8vec_direct_product:
-                            c.lmx_sparse_r8vec_direct_product(factor_index, factor_order, sys\storage(factor_value), factor_num, point_num, sys\storage(x))
+                            c.lmx_sparse_r8vec_direct_product(factor_index, factor_order, sys.storage(factor_value), factor_num, point_num, sys.storage(x))
                 ---
                 mixed_int_int_double_array_parameter_int_int_int_int_ref_char:
                     m_n_a_ilo_jlo_ihi_jhi_title_to_void:
@@ -4216,7 +4216,7 @@ math:
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_26cf9f010176a88f
                         lmx_sparse_r8mat_transpose_print_some:
-                            c.lmx_sparse_r8mat_transpose_print_some(m, n, sys\storage(a), ilo, jlo, ihi, jhi, title)
+                            c.lmx_sparse_r8mat_transpose_print_some(m, n, sys.storage(a), ilo, jlo, ihi, jhi, title)
                 ---
                 mixed_int_int_double_array_parameter_ref_char:
                     m_n_a_title_to_void:
@@ -4230,7 +4230,7 @@ math:
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_4a168f806e29c712
                         lmx_sparse_r8mat_transpose_print:
-                            c.lmx_sparse_r8mat_transpose_print(m, n, sys\storage(a), title)
+                            c.lmx_sparse_r8mat_transpose_print(m, n, sys.storage(a), title)
                 ---
                 mixed_int_int_int_array_parameter_int_int_int_int_ref_char:
                     m_n_a_ilo_jlo_ihi_jhi_title_to_void:
@@ -4253,7 +4253,7 @@ math:
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_b34539324294eec9
                         lmx_sparse_i4mat_print_some:
-                            c.lmx_sparse_i4mat_print_some(m, n, sys\storage(a), ilo, jlo, ihi, jhi, title)
+                            c.lmx_sparse_i4mat_print_some(m, n, sys.storage(a), ilo, jlo, ihi, jhi, title)
                 ---
                 mixed_int_int_int_array_parameter_ref_char:
                     m_n_a_title_to_void:
@@ -4267,7 +4267,7 @@ math:
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_b748b42163c8afa5
                         lmx_sparse_i4mat_print:
-                            c.lmx_sparse_i4mat_print(m, n, sys\storage(a), title)
+                            c.lmx_sparse_i4mat_print(m, n, sys.storage(a), title)
                 ---
                 mixed_int_int_ref_int:
                     m_n_seed_to_ref_double:
@@ -4363,7 +4363,7 @@ math:
                         #   weights (double [ ]): [out] the weights of the sparse rule.
                         # Usage and sources: help/base_sparse_grid_hw.md#method-capi_8ef60fba332a9c76
                         lmx_sparse_nwspgr:
-                            c.lmx_sparse_nwspgr(rule, rule_order, dim, k, r_size, s_size, sys\storage(nodes), sys\storage(weights))
+                            c.lmx_sparse_nwspgr(rule, rule_order, dim, k, r_size, s_size, sys.storage(nodes), sys.storage(weights))
                 ---
                 ref_int:
                     seed_to_double:
@@ -4757,7 +4757,7 @@ math:
                         #   y (double [ 3 ]): [in] the vertices of the triangle. (argument 2 of the source group `x, y`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_ba67fe1070d93816
                         lmx_stroud_triangle_volume:
-                            return: c.lmx_stroud_triangle_volume(sys\storage(x), sys\storage(y))
+                            return: c.lmx_stroud_triangle_volume(sys.storage(x), sys.storage(y))
                 ---
                 double_array_4_parameter:
                     xyz_to_double:
@@ -4772,14 +4772,14 @@ math:
                         #   (argument 3 of the source group `x, y, z`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_3dffc84cf54a6eda
                         lmx_stroud_parallelipiped_volume_3d:
-                            return: c.lmx_stroud_parallelipiped_volume_3d(sys\storage(x), sys\storage(y), sys\storage(z))
+                            return: c.lmx_stroud_parallelipiped_volume_3d(sys.storage(x), sys.storage(y), sys.storage(z))
                         # Arguments:
                         #   x (double [ 4 ]): [in] the vertices. (argument 1 of the source group `x, y, z`).
                         #   y (double [ 4 ]): [in] the vertices. (argument 2 of the source group `x, y, z`).
                         #   z (double [ 4 ]): [in] the vertices. (argument 3 of the source group `x, y, z`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_0a6bdeb3a26cdad1
                         lmx_stroud_tetra_volume:
-                            return: c.lmx_stroud_tetra_volume(sys\storage(x), sys\storage(y), sys\storage(z))
+                            return: c.lmx_stroud_tetra_volume(sys.storage(x), sys.storage(y), sys.storage(z))
                 ---
                 int:
                     alpha_beta_gamma_to_double:
@@ -5349,7 +5349,7 @@ math:
                         #   weight2 (double [ ]): [out] the adjusted weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_b6d422f34e77a568
                         lmx_stroud_triangle_rule_adjust:
-                            c.lmx_stroud_triangle_rule_adjust(sys\storage(xval), sys\storage(yval), order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight), sys\storage(xtab2), sys\storage(ytab2), sys\storage(weight2))
+                            c.lmx_stroud_triangle_rule_adjust(sys.storage(xval), sys.storage(yval), order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight), sys.storage(xtab2), sys.storage(ytab2), sys.storage(weight2))
                 ---
                 mixed_double_double_double_double_int_double_array_parameter_double_array_parameter:
                     a_b_c_d_order_x_w_to_void:
@@ -5366,7 +5366,7 @@ math:
                         #   w (double [ ]): [in] the abscissas and weights. (argument 2 of the source group `x, w`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_6b1e9ebcdcbfdfc7
                         lmx_stroud_rule_adjust:
-                            c.lmx_stroud_rule_adjust(a, b, c, d, order, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_rule_adjust(a, b, c, d, order, sys.storage(x), sys.storage(w))
                 ---
                 mixed_double_double_int:
                     abn:
@@ -5423,7 +5423,7 @@ math:
                         #   than 10.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_908f661e789c0d11
                         lmx_stroud_cube_unit_nd:
-                            c.lmx_stroud_cube_unit_nd(func, sys\storage(qa), sys\storage(qb), n, k)
+                            c.lmx_stroud_cube_unit_nd(func, sys.storage(qa), sys.storage(qb), n, k)
                 ---
                 mixed_double_to_int_n_and_double_x_array_int:
                     func_n_to_double:
@@ -5524,7 +5524,7 @@ math:
                         #   computing the integral and volume.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_638bc8fd28783e1b
                         lmx_stroud_simplex_nd:
-                            return: c.lmx_stroud_simplex_nd(func, n, sys\storage(v))
+                            return: c.lmx_stroud_simplex_nd(func, n, sys.storage(v))
                 ---
                 mixed_double_to_int_n_and_double_x_array_int_double_array_parameter_double:
                     func_n_center_r_to_double:
@@ -5541,7 +5541,7 @@ math:
                         #   r (double): [in] the radius of the ball.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_dd7e63da60204428
                         lmx_stroud_ball_f1_nd:
-                            return: c.lmx_stroud_ball_f1_nd(func, n, sys\storage(center), r)
+                            return: c.lmx_stroud_ball_f1_nd(func, n, sys.storage(center), r)
                         # Arguments:
                         #   func (double ( int n , double x [ ] )): [in] the name of the user supplied function which evaluates F at the
                         #   N-vector X.
@@ -5550,7 +5550,7 @@ math:
                         #   r (double): [in] the radius of the ball.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_98a0cbc63989ff6b
                         lmx_stroud_ball_f3_nd:
-                            return: c.lmx_stroud_ball_f3_nd(func, n, sys\storage(center), r)
+                            return: c.lmx_stroud_ball_f3_nd(func, n, sys.storage(center), r)
                         # Arguments:
                         #   func (double ( int n , double x [ ] )): [in] the name of the user supplied function to be integrated.
                         #   n (int): [in] the dimension of the space.
@@ -5558,7 +5558,7 @@ math:
                         #   r (double): [in] the radius of the sphere.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_f6d68dd0260c559b
                         lmx_stroud_sphere_05_nd:
-                            return: c.lmx_stroud_sphere_05_nd(func, n, sys\storage(center), r)
+                            return: c.lmx_stroud_sphere_05_nd(func, n, sys.storage(center), r)
                         # Arguments:
                         #   func (double ( int n , double x [ ] )): [in] the name of the user supplied function to be integrated.
                         #   n (int): [in] the dimension of the space.
@@ -5566,7 +5566,7 @@ math:
                         #   r (double): [in] the radius of the sphere.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_6258ae52432076ba
                         lmx_stroud_sphere_07_1_nd:
-                            return: c.lmx_stroud_sphere_07_1_nd(func, n, sys\storage(center), r)
+                            return: c.lmx_stroud_sphere_07_1_nd(func, n, sys.storage(center), r)
                 ---
                 mixed_double_to_int_n_and_double_x_array_int_double_array_parameter_double_double:
                     func_n_center_r1_r2_to_double:
@@ -5585,7 +5585,7 @@ math:
                         #   group `r1, r2`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_fcda054ab246c9c9
                         lmx_stroud_sphere_shell_03_nd:
-                            return: c.lmx_stroud_sphere_shell_03_nd(func, n, sys\storage(center), r1, r2)
+                            return: c.lmx_stroud_sphere_shell_03_nd(func, n, sys.storage(center), r1, r2)
                 ---
                 mixed_double_to_int_n_and_double_x_array_int_double_double:
                     func_n_r1_r2_to_double:
@@ -5714,7 +5714,7 @@ math:
                         #   a (double [ ]): [in] a vector of real numbers.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_7385b5e6bc48357d
                         lmx_stroud_r8vec_mirror_next:
-                            return: c.lmx_stroud_r8vec_mirror_next(n, sys\storage(a))
+                            return: c.lmx_stroud_r8vec_mirror_next(n, sys.storage(a))
                     ---
                     na_to_void:
                         n :int
@@ -5724,7 +5724,7 @@ math:
                         #   a (double [ ]): [out] a vector of zeroes.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_fe3874572f45b73b
                         lmx_stroud_r8vec_zero:
-                            c.lmx_stroud_r8vec_zero(n, sys\storage(a))
+                            c.lmx_stroud_r8vec_zero(n, sys.storage(a))
                     ---
                     nv_to_double:
                         n :int
@@ -5735,13 +5735,13 @@ math:
                         #   v (double [ ]): [in] the N+1 columns of V contains the coordinates of the "corners" of the parallelipiped.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_e1fc1a8b15d4f862
                         lmx_stroud_parallelipiped_volume_nd:
-                            return: c.lmx_stroud_parallelipiped_volume_nd(n, sys\storage(v))
+                            return: c.lmx_stroud_parallelipiped_volume_nd(n, sys.storage(v))
                         # Arguments:
                         #   n (int): [in] the dimension of the space.
                         #   v (double [ ]): [in] the coordinates of the vertices.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_d86937e6bd9efc46
                         lmx_stroud_simplex_volume_nd:
-                            return: c.lmx_stroud_simplex_volume_nd(n, sys\storage(v))
+                            return: c.lmx_stroud_simplex_volume_nd(n, sys.storage(v))
                 ---
                 mixed_int_double_array_parameter_double_array_parameter:
                     n_a1_a2_to_double:
@@ -5754,7 +5754,7 @@ math:
                         #   a2 (double [ ]): [in] the two vectors to be considered. (argument 2 of the source group `a1, a2`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_291939d55f6b2d0d
                         lmx_stroud_r8vec_dot_product:
-                            return: c.lmx_stroud_r8vec_dot_product(n, sys\storage(a1), sys\storage(a2))
+                            return: c.lmx_stroud_r8vec_dot_product(n, sys.storage(a1), sys.storage(a2))
                     ---
                     nxy_to_double:
                         n :int
@@ -5768,7 +5768,7 @@ math:
                         #   counter-clockwise order. (argument 2 of the source group `x, y`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_231bbb7d10dc87a6
                         lmx_stroud_polygon_1_2d:
-                            return: c.lmx_stroud_polygon_1_2d(n, sys\storage(x), sys\storage(y))
+                            return: c.lmx_stroud_polygon_1_2d(n, sys.storage(x), sys.storage(y))
                         # Arguments:
                         #   n (int): [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result.
                         #   x (double [ ]): [in] the coordinates of the vertices of the polygon. These vertices should be given in
@@ -5777,7 +5777,7 @@ math:
                         #   counter-clockwise order. (argument 2 of the source group `x, y`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_41634e90b2cc5f99
                         lmx_stroud_polygon_x_2d:
-                            return: c.lmx_stroud_polygon_x_2d(n, sys\storage(x), sys\storage(y))
+                            return: c.lmx_stroud_polygon_x_2d(n, sys.storage(x), sys.storage(y))
                         # Arguments:
                         #   n (int): [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result.
                         #   x (double [ ]): [in] the coordinates of the vertices of the polygon. These vertices should be given in
@@ -5786,7 +5786,7 @@ math:
                         #   counter-clockwise order. (argument 2 of the source group `x, y`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_a86e0cfa2f39a577
                         lmx_stroud_polygon_xx_2d:
-                            return: c.lmx_stroud_polygon_xx_2d(n, sys\storage(x), sys\storage(y))
+                            return: c.lmx_stroud_polygon_xx_2d(n, sys.storage(x), sys.storage(y))
                         # Arguments:
                         #   n (int): [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result.
                         #   x (double [ ]): [in] the coordinates of the vertices of the polygon. These vertices should be given in
@@ -5795,7 +5795,7 @@ math:
                         #   counter-clockwise order. (argument 2 of the source group `x, y`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_1b8c9cb3a4110e5c
                         lmx_stroud_polygon_xy_2d:
-                            return: c.lmx_stroud_polygon_xy_2d(n, sys\storage(x), sys\storage(y))
+                            return: c.lmx_stroud_polygon_xy_2d(n, sys.storage(x), sys.storage(y))
                         # Arguments:
                         #   n (int): [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result.
                         #   x (double [ ]): [in] the coordinates of the vertices of the polygon. These vertices should be given in
@@ -5804,7 +5804,7 @@ math:
                         #   counter-clockwise order. (argument 2 of the source group `x, y`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_28164b187a8b5a70
                         lmx_stroud_polygon_y_2d:
-                            return: c.lmx_stroud_polygon_y_2d(n, sys\storage(x), sys\storage(y))
+                            return: c.lmx_stroud_polygon_y_2d(n, sys.storage(x), sys.storage(y))
                         # Arguments:
                         #   n (int): [in] the number of vertices of the polygon. N should be at least 3 for a nonzero result.
                         #   x (double [ ]): [in] the coordinates of the vertices of the polygon. These vertices should be given in
@@ -5813,7 +5813,7 @@ math:
                         #   counter-clockwise order. (argument 2 of the source group `x, y`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_560f1d80c8ae6ecc
                         lmx_stroud_polygon_yy_2d:
-                            return: c.lmx_stroud_polygon_yy_2d(n, sys\storage(x), sys\storage(y))
+                            return: c.lmx_stroud_polygon_yy_2d(n, sys.storage(x), sys.storage(y))
                     ---
                     order_xtab_weight_to_void:
                         order :int
@@ -5824,21 +5824,21 @@ math:
                         #   weight (double [ ]): [out] the weights of the rule. The weights are positive, symmetric and should sum to 2.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_437361ec9b788f1a
                         lmx_stroud_legendre_set:
-                            c.lmx_stroud_legendre_set(order, sys\storage(xtab), sys\storage(weight))
+                            c.lmx_stroud_legendre_set(order, sys.storage(xtab), sys.storage(weight))
                         # Arguments:
                         #   order (int): [in] the order of the rule. ORDER must be between 1 and 9.
                         #   xtab (double [ ]): [out] the abscissas of the rule.
                         #   weight (double [ ]): [out] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_3b68b120f764242d
                         lmx_stroud_legendre_set_x1:
-                            c.lmx_stroud_legendre_set_x1(order, sys\storage(xtab), sys\storage(weight))
+                            c.lmx_stroud_legendre_set_x1(order, sys.storage(xtab), sys.storage(weight))
                         # Arguments:
                         #   order (int): [in] the order of the rule. ORDER must be between 1 and 9.
                         #   xtab (double [ ]): [out] the abscissas of the rule.
                         #   weight (double [ ]): [out] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_6e9bb3a75ea5d683
                         lmx_stroud_legendre_set_x2:
-                            c.lmx_stroud_legendre_set_x2(order, sys\storage(xtab), sys\storage(weight))
+                            c.lmx_stroud_legendre_set_x2(order, sys.storage(xtab), sys.storage(weight))
                 ---
                 mixed_int_double_array_parameter_int_array_parameter:
                     n_a_lu_pivot_to_double:
@@ -5852,7 +5852,7 @@ math:
                         #   pivot (int [ ]): [in] as computed by R8GE_FA or R8GE_TRF.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_78311f7283ee1eaa
                         lmx_stroud_r8ge_det:
-                            return: c.lmx_stroud_r8ge_det(n, sys\storage(a_lu), sys\storage(pivot))
+                            return: c.lmx_stroud_r8ge_det(n, sys.storage(a_lu), sys.storage(pivot))
                     ---
                     n_a_pivot:
                         n :int
@@ -5865,7 +5865,7 @@ math:
                         #   pivot (int [ ]): [out] a vector of pivot indices.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_3654498da42fab71
                         lmx_stroud_r8ge_fa:
-                            return: c.lmx_stroud_r8ge_fa(n, sys\storage(a), sys\storage(pivot))
+                            return: c.lmx_stroud_r8ge_fa(n, sys.storage(a), sys.storage(pivot))
                 ---
                 mixed_int_double_array_parameter_ref_char:
                     n_a_title_to_void:
@@ -5878,7 +5878,7 @@ math:
                         #   title (char *): [in] a title.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_03e5a330d4dbcb28
                         lmx_stroud_r8vec_print:
-                            c.lmx_stroud_r8vec_print(n, sys\storage(a), title)
+                            c.lmx_stroud_r8vec_print(n, sys.storage(a), title)
                 ---
                 mixed_int_double_double:
                     dim_num_r_h_to_double:
@@ -6005,7 +6005,7 @@ math:
                         #   expon (int [ ]): [in] the exponents.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_49f70a3a7bfc106c
                         lmx_stroud_cn_jac_monomial_integral:
-                            return: c.lmx_stroud_cn_jac_monomial_integral(n, alpha, beta, sys\storage(expon))
+                            return: c.lmx_stroud_cn_jac_monomial_integral(n, alpha, beta, sys.storage(expon))
                 ---
                 mixed_int_double_double_int_double_array_parameter_double_array_parameter:
                     n_alpha_beta_o_x_w_to_void:
@@ -6023,7 +6023,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_f3b9239df41014be
                         lmx_stroud_cn_jac_00_1:
-                            c.lmx_stroud_cn_jac_00_1(n, alpha, beta, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_jac_00_1(n, alpha, beta, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   alpha (double): [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 1 of the source group `alpha,
@@ -6034,7 +6034,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_a1e6f8e1b55e5e1c
                         lmx_stroud_cn_jac_01_1:
-                            c.lmx_stroud_cn_jac_01_1(n, alpha, beta, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_jac_01_1(n, alpha, beta, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   alpha (double): [in] the parameters. -1.0 < ALPHA, -1.0 < BETA. (argument 1 of the source group `alpha,
@@ -6045,7 +6045,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_e68e2b611bd16758
                         lmx_stroud_cn_jac_02_xiu:
-                            c.lmx_stroud_cn_jac_02_xiu(n, alpha, beta, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_jac_02_xiu(n, alpha, beta, o, sys.storage(x), sys.storage(w))
                 ---
                 mixed_int_double_int_array_parameter:
                     n_alpha_expon_to_double:
@@ -6059,7 +6059,7 @@ math:
                         #   expon (int [ ]): [in] the exponents.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_ea9c2af2fcfcb492
                         lmx_stroud_cn_geg_monomial_integral:
-                            return: c.lmx_stroud_cn_geg_monomial_integral(n, alpha, sys\storage(expon))
+                            return: c.lmx_stroud_cn_geg_monomial_integral(n, alpha, sys.storage(expon))
                     ---
                     nre_to_double:
                         n :int
@@ -6072,7 +6072,7 @@ math:
                         #   e (int [ ]): [in] the exponents of X, Y and Z in the monomial. Each exponent must be nonnegative.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_92a76218d04791e6
                         lmx_stroud_sphere_monomial_int_nd:
-                            return: c.lmx_stroud_sphere_monomial_int_nd(n, r, sys\storage(e))
+                            return: c.lmx_stroud_sphere_monomial_int_nd(n, r, sys.storage(e))
                 ---
                 mixed_int_double_int_double_array_parameter_double_array_parameter:
                     n_alpha_o_x_w_to_void:
@@ -6088,7 +6088,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_e69f21b031d76d1d
                         lmx_stroud_cn_geg_00_1:
-                            c.lmx_stroud_cn_geg_00_1(n, alpha, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_geg_00_1(n, alpha, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   alpha (double): [in] the parameter. -1.0 < ALPHA.
@@ -6097,7 +6097,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_792c48473feaf000
                         lmx_stroud_cn_geg_01_1:
-                            c.lmx_stroud_cn_geg_01_1(n, alpha, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_geg_01_1(n, alpha, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   alpha (double): [in] the parameter. -1.0 < ALPHA.
@@ -6106,7 +6106,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_71c7da98339021d0
                         lmx_stroud_cn_geg_02_xiu:
-                            c.lmx_stroud_cn_geg_02_xiu(n, alpha, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_geg_02_xiu(n, alpha, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   alpha (double): [in] the parameter. -1.0 < ALPHA.
@@ -6115,7 +6115,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_f96b3e082d5727d6
                         lmx_stroud_cn_geg_03_xiu:
-                            c.lmx_stroud_cn_geg_03_xiu(n, alpha, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_geg_03_xiu(n, alpha, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   alpha (double): [in] the exponent of X in the weight function. -1.0 < ALPHA.
@@ -6124,7 +6124,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_d687654142b67731
                         lmx_stroud_epn_glg_00_1:
-                            c.lmx_stroud_epn_glg_00_1(n, alpha, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_epn_glg_00_1(n, alpha, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   alpha (double): [in] the exponent of X in the weight function. -1.0 < ALPHA.
@@ -6133,7 +6133,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_c2c387d25b1e8a37
                         lmx_stroud_epn_glg_01_1:
-                            c.lmx_stroud_epn_glg_01_1(n, alpha, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_epn_glg_01_1(n, alpha, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   alpha (double): [in] the exponent of X in the weight function. -1.0 < ALPHA.
@@ -6142,7 +6142,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_9ac5c1040a023ff1
                         lmx_stroud_epn_glg_02_xiu:
-                            c.lmx_stroud_epn_glg_02_xiu(n, alpha, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_epn_glg_02_xiu(n, alpha, o, sys.storage(x), sys.storage(w))
                 ---
                 mixed_int_int_array_parameter:
                     n_alpha_to_double:
@@ -6154,7 +6154,7 @@ math:
                         #   alpha (int [ ]): [in] the polynomial exponents. 0 <= ALPHA[*].
                         # Usage and sources: help/base_stroud_rule.md#method-capi_a23250b88bb97457
                         lmx_stroud_en_r2_monomial_integral:
-                            return: c.lmx_stroud_en_r2_monomial_integral(n, sys\storage(alpha))
+                            return: c.lmx_stroud_en_r2_monomial_integral(n, sys.storage(alpha))
                     ---
                     n_expon_to_double:
                         n :int
@@ -6165,13 +6165,13 @@ math:
                         #   expon (int [ ]): [in] the exponents.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_47f8576b21f5750a
                         lmx_stroud_cn_leg_monomial_integral:
-                            return: c.lmx_stroud_cn_leg_monomial_integral(n, sys\storage(expon))
+                            return: c.lmx_stroud_cn_leg_monomial_integral(n, sys.storage(expon))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   expon (int [ ]): [in] the exponents.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_dd81d3b068254bfe
                         lmx_stroud_epn_lag_monomial_integral:
-                            return: c.lmx_stroud_epn_lag_monomial_integral(n, sys\storage(expon))
+                            return: c.lmx_stroud_epn_lag_monomial_integral(n, sys.storage(expon))
                     ---
                     na:
                         n :int
@@ -6182,7 +6182,7 @@ math:
                         #   a (int [ ]): [in] the vector to be summed.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_70de51bb5a33c4ea
                         lmx_stroud_i4vec_sum:
-                            return: c.lmx_stroud_i4vec_sum(n, sys\storage(a))
+                            return: c.lmx_stroud_i4vec_sum(n, sys.storage(a))
                     ---
                     na_to_void:
                         n :int
@@ -6192,7 +6192,7 @@ math:
                         #   a (int [ ]): [out] a vector of zeroes.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_dbf365fb3b64ed62
                         lmx_stroud_i4vec_zero:
-                            c.lmx_stroud_i4vec_zero(n, sys\storage(a))
+                            c.lmx_stroud_i4vec_zero(n, sys.storage(a))
                     ---
                     np_to_double:
                         n :int
@@ -6203,7 +6203,7 @@ math:
                         #   p (int [ ]): [in] the exponents of X(1) through X(N) in the monomial. The exponents P(N) must be nonnegative.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_5068d79d710a9bac
                         lmx_stroud_sphere_unit_monomial_nd:
-                            return: c.lmx_stroud_sphere_unit_monomial_nd(n, sys\storage(p))
+                            return: c.lmx_stroud_sphere_unit_monomial_nd(n, sys.storage(p))
                 ---
                 mixed_int_int_array_parameter_double:
                     n_expon_alpha_to_double:
@@ -6217,7 +6217,7 @@ math:
                         #   alpha (double): [in] the exponent of X in the weight function. -1.0 < ALPHA.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_4833be718d34293e
                         lmx_stroud_epn_glg_monomial_integral:
-                            return: c.lmx_stroud_epn_glg_monomial_integral(n, sys\storage(expon), alpha)
+                            return: c.lmx_stroud_epn_glg_monomial_integral(n, sys.storage(expon), alpha)
                     ---
                     npr_to_double:
                         n :int
@@ -6230,7 +6230,7 @@ math:
                         #   r (double): [in] the radius of the ball.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_0d3dd27267a1c095
                         lmx_stroud_ball_monomial_nd:
-                            return: c.lmx_stroud_ball_monomial_nd(n, sys\storage(p), r)
+                            return: c.lmx_stroud_ball_monomial_nd(n, sys.storage(p), r)
                 ---
                 mixed_int_int_array_parameter_ref_int_ref_int_ref_int:
                     n_a_more_ncard_iadd_to_void:
@@ -6248,7 +6248,7 @@ math:
                         #   Exception: the empty set is returned on the first call, and IADD is set to -1.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_db077263fe2bcc74
                         lmx_stroud_subset_gray_next:
-                            c.lmx_stroud_subset_gray_next(n, sys\storage(a), more, ncard, iadd)
+                            c.lmx_stroud_subset_gray_next(n, sys.storage(a), more, ncard, iadd)
                 ---
                 mixed_int_int_double_array_parameter_double_array_parameter:
                     noxw_to_void:
@@ -6261,7 +6261,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_b776effc8a3c2eeb
                         lmx_stroud_cn_leg_01_1:
-                            c.lmx_stroud_cn_leg_01_1(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_leg_01_1(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6269,7 +6269,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_cbe61848e0d74b3f
                         lmx_stroud_cn_leg_02_xiu:
-                            c.lmx_stroud_cn_leg_02_xiu(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_leg_02_xiu(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6277,7 +6277,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_0d2b38adde2fa606
                         lmx_stroud_cn_leg_03_1:
-                            c.lmx_stroud_cn_leg_03_1(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_leg_03_1(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6285,7 +6285,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_1cad0adb909f1205
                         lmx_stroud_cn_leg_03_xiu:
-                            c.lmx_stroud_cn_leg_03_xiu(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_leg_03_xiu(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. N must be at least 2.
                         #   o (int): [in] the order.
@@ -6293,7 +6293,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_9ef9a454ae21c815
                         lmx_stroud_cn_leg_05_2:
-                            c.lmx_stroud_cn_leg_05_2(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_leg_05_2(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6301,7 +6301,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_17888aa5a879320f
                         lmx_stroud_en_r2_01_1:
-                            c.lmx_stroud_en_r2_01_1(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_01_1(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6309,7 +6309,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_c567f3e65d243d98
                         lmx_stroud_en_r2_02_xiu:
-                            c.lmx_stroud_en_r2_02_xiu(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_02_xiu(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6317,7 +6317,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_98a32c2f5121d91a
                         lmx_stroud_en_r2_03_1:
-                            c.lmx_stroud_en_r2_03_1(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_03_1(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6325,7 +6325,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_52647cba0eabab94
                         lmx_stroud_en_r2_03_2:
-                            c.lmx_stroud_en_r2_03_2(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_03_2(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6333,7 +6333,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_f6f5e2bc311479f6
                         lmx_stroud_en_r2_03_xiu:
-                            c.lmx_stroud_en_r2_03_xiu(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_03_xiu(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6341,7 +6341,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_148bc8672ed345c8
                         lmx_stroud_en_r2_05_2:
-                            c.lmx_stroud_en_r2_05_2(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_05_2(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. 3 <= N.
                         #   o (int): [in] the order.
@@ -6349,7 +6349,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_24535b1adbda406e
                         lmx_stroud_en_r2_05_3:
-                            c.lmx_stroud_en_r2_05_3(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_05_3(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6357,7 +6357,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_8afeefe2beb54ab2
                         lmx_stroud_en_r2_05_4:
-                            c.lmx_stroud_en_r2_05_4(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_05_4(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6365,7 +6365,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_6d92c734d6d36a58
                         lmx_stroud_en_r2_05_5:
-                            c.lmx_stroud_en_r2_05_5(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_05_5(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. 5 <= N.
                         #   o (int): [in] the order.
@@ -6373,7 +6373,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_4771dc46dacec44a
                         lmx_stroud_en_r2_05_6:
-                            c.lmx_stroud_en_r2_05_6(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_05_6(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. 3 <= N.
                         #   o (int): [in] the order.
@@ -6381,7 +6381,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_cc261d05297fb562
                         lmx_stroud_en_r2_07_2:
-                            c.lmx_stroud_en_r2_07_2(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_07_2(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6389,7 +6389,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_50fda1e14f50a70f
                         lmx_stroud_epn_lag_00_1:
-                            c.lmx_stroud_epn_lag_00_1(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_epn_lag_00_1(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6397,7 +6397,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_c09ff87ac4bdb54f
                         lmx_stroud_epn_lag_01_1:
-                            c.lmx_stroud_epn_lag_01_1(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_epn_lag_01_1(n, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension.
                         #   o (int): [in] the order.
@@ -6405,7 +6405,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_6fe157419b928b12
                         lmx_stroud_epn_lag_02_xiu:
-                            c.lmx_stroud_epn_lag_02_xiu(n, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_epn_lag_02_xiu(n, o, sys.storage(x), sys.storage(w))
                 ---
                 mixed_int_int_double_array_parameter_double_array_parameter_double_a_43a3f43ccab2:
                     rule_order_xtab_ytab_ztab_weight_to_void:
@@ -6423,7 +6423,7 @@ math:
                         #   weight (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_228cc93902b1a2d5
                         lmx_stroud_tetra_unit_set:
-                            c.lmx_stroud_tetra_unit_set(rule, order, sys\storage(xtab), sys\storage(ytab), sys\storage(ztab), sys\storage(weight))
+                            c.lmx_stroud_tetra_unit_set(rule, order, sys.storage(xtab), sys.storage(ytab), sys.storage(ztab), sys.storage(weight))
                 ---
                 mixed_int_int_double_array_parameter_double_array_parameter_double_array_parameter:
                     rule_order_xtab_ytab_weight_to_void:
@@ -6441,7 +6441,7 @@ math:
                         #   weight (double [ ]): [out] the ORDER weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_609bf4e9a98107e9
                         lmx_stroud_circle_xy_set:
-                            c.lmx_stroud_circle_xy_set(rule, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            c.lmx_stroud_circle_xy_set(rule, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                         # Arguments:
                         #   rule (int): [in] the rule desired. 1, 1 point, degree 1; 2, 4 points, degree 3; 3, 7 points, degree 3; 4, 7
                         #   points, degree 5;
@@ -6451,7 +6451,7 @@ math:
                         #   weight (double [ ]): [out] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_91a9f7639092519d
                         lmx_stroud_hexagon_unit_set:
-                            c.lmx_stroud_hexagon_unit_set(rule, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            c.lmx_stroud_hexagon_unit_set(rule, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                         # Arguments:
                         #   rule (int): [in] the rule number. 1, order 1, degree 1 rule. 2, order 4, degree 3, rule. 3, order 9, degree 5
                         #   rule. 4, order 12 degree 7 rule, Stroud number C2:7-1. 5, order 13 degree 7 rule, Stroud number C2:7-3. 6,
@@ -6462,7 +6462,7 @@ math:
                         #   weight (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_c36fd3100a8ccda2
                         lmx_stroud_square_unit_set:
-                            c.lmx_stroud_square_unit_set(rule, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            c.lmx_stroud_square_unit_set(rule, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                         # Arguments:
                         #   rule (int): [in] the order of the 1D rule.
                         #   order (int): [in] the order of the rule.
@@ -6471,7 +6471,7 @@ math:
                         #   weight (double [ ]): [out] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_bfdfcb41539082bd
                         lmx_stroud_triangle_unit_product_set:
-                            c.lmx_stroud_triangle_unit_product_set(rule, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            c.lmx_stroud_triangle_unit_product_set(rule, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                         # Arguments:
                         #   rule (int): [in] the index of the rule.
                         #   order (int): [in] the order of the rule.
@@ -6480,7 +6480,7 @@ math:
                         #   weight (double [ ]): [out] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_1220b55eedb438ac
                         lmx_stroud_triangle_unit_set:
-                            c.lmx_stroud_triangle_unit_set(rule, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            c.lmx_stroud_triangle_unit_set(rule, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_int_int_double_array_parameter_int_array_parameter:
                     dim_num_point_num_x_expon_to_ref_double:
@@ -6495,7 +6495,7 @@ math:
                         #   expon (int [ ]): [in] the exponents.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_9a3a7e6df36aa051
                         lmx_stroud_monomial_value:
-                            return: c.lmx_stroud_monomial_value(dim_num, point_num, sys\storage(x), sys\storage(expon))
+                            return: c.lmx_stroud_monomial_value(dim_num, point_num, sys.storage(x), sys.storage(expon))
                 ---
                 mixed_int_int_double_double_double_double_double_array_parameter_double_array_parameter:
                     n_o_gamma0_delta0_c1_volume_1d_x_w_to_void:
@@ -6513,7 +6513,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_0e8382774b43c3a0
                         lmx_stroud_gw_02_xiu:
-                            c.lmx_stroud_gw_02_xiu(n, o, gamma0, delta0, c1, volume_1d, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_gw_02_xiu(n, o, gamma0, delta0, c1, volume_1d, sys.storage(x), sys.storage(w))
                 ---
                 mixed_int_int_int_array_parameter_ref_int:
                     dim_num_base_a_more_to_void:
@@ -6528,7 +6528,7 @@ math:
                         #   vectors or subsets remain.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_c132bc5496d5f0bb
                         lmx_stroud_vec_lex_next:
-                            c.lmx_stroud_vec_lex_next(dim_num, base, sys\storage(a), more)
+                            c.lmx_stroud_vec_lex_next(dim_num, base, sys.storage(a), more)
                 ---
                 mixed_int_int_int_array_parameter_ref_int_ref_int:
                     n_k_a_in_iout_to_void:
@@ -6544,7 +6544,7 @@ math:
                         #   iout (int *): [out] the element of the input subset which is not in the output subset.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_98eb53ce6a889d55
                         lmx_stroud_ksub_next2:
-                            c.lmx_stroud_ksub_next2(n, k, sys\storage(a), in, iout)
+                            c.lmx_stroud_ksub_next2(n, k, sys.storage(a), in, iout)
                 ---
                 mixed_int_int_int_double_array_parameter_double_array_parameter:
                     n_option_o_x_w_to_void:
@@ -6559,7 +6559,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_b9557d07e5b3d1a1
                         lmx_stroud_cn_leg_05_1:
-                            c.lmx_stroud_cn_leg_05_1(n, option, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_cn_leg_05_1(n, option, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. 2 <= N <= 7.
                         #   option (int): [in] selects option 1 or 2.
@@ -6568,7 +6568,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_8ccec4fb63a43774
                         lmx_stroud_en_r2_05_1:
-                            c.lmx_stroud_en_r2_05_1(n, option, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_05_1(n, option, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. N = 3, 4, 6 or 7.
                         #   option (int): [in] chooses rule option 1 or 2.
@@ -6577,7 +6577,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_906238075cd2e91c
                         lmx_stroud_en_r2_07_1:
-                            c.lmx_stroud_en_r2_07_1(n, option, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_07_1(n, option, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. 3 <= N <= 6.
                         #   option (int): [in] chooses rule option 1 or 2.
@@ -6586,7 +6586,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_c3ed75496d716a88
                         lmx_stroud_en_r2_07_3:
-                            c.lmx_stroud_en_r2_07_3(n, option, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_07_3(n, option, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. 3 <= N <= 6.
                         #   option (int): [in] chooses rule option 1 or 2.
@@ -6595,7 +6595,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_81b97906a7509ec2
                         lmx_stroud_en_r2_09_1:
-                            c.lmx_stroud_en_r2_09_1(n, option, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_09_1(n, option, o, sys.storage(x), sys.storage(w))
                         # Arguments:
                         #   n (int): [in] the spatial dimension. 3 <= N <= 5.
                         #   option (int): [in] chooses rule option 1 or 2.
@@ -6604,7 +6604,7 @@ math:
                         #   w (double [ ]): [out] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_c6701baf8424a524
                         lmx_stroud_en_r2_11_1:
-                            c.lmx_stroud_en_r2_11_1(n, option, o, sys\storage(x), sys\storage(w))
+                            c.lmx_stroud_en_r2_11_1(n, option, o, sys.storage(x), sys.storage(w))
                 ---
                 mixed_int_int_int_int_double_array_parameter_double_array_parameter_59fa5ac29f06:
                     rule_nr_nt_nc_ra_rw_ta_tw_cw_to_void:
@@ -6623,7 +6623,7 @@ math:
                         #   cw (double *): Receives the quadrature weight of the circle center.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_f2a82be6f69e6472
                         lmx_stroud_circle_rt_set:
-                            c.lmx_stroud_circle_rt_set(rule, nr, nt, nc, sys\storage(ra), sys\storage(rw), sys\storage(ta), sys\storage(tw), cw)
+                            c.lmx_stroud_circle_rt_set(rule, nr, nt, nc, sys.storage(ra), sys.storage(rw), sys.storage(ta), sys.storage(tw), cw)
                 ---
                 mixed_int_ref_int_ref_int_ref_int:
                     rule_nr_nt_nc_to_void:
@@ -6655,7 +6655,7 @@ math:
                         #   of angles used will be 4*NR, for a total of 4*NR*NR points.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_2d12d70a31307ab8
                         lmx_stroud_circle_annulus:
-                            return: c.lmx_stroud_circle_annulus(func, sys\storage(center), radius1, radius2, nr)
+                            return: c.lmx_stroud_circle_annulus(func, sys.storage(center), radius1, radius2, nr)
                 ---
                 mixed_lmx_stroud_circle_annulus_sector_func_callback_double_array_2_4e61fa41ba12:
                     func_center_radius1_radius2_theta1_theta2_nr_to_double:
@@ -6677,7 +6677,7 @@ math:
                         #   of angles used will be 4*NR, for a total of 4*NR*NR points.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_f97c252d46251905
                         lmx_stroud_circle_annulus_sector:
-                            return: c.lmx_stroud_circle_annulus_sector(func, sys\storage(center), radius1, radius2, theta1, theta2, nr)
+                            return: c.lmx_stroud_circle_annulus_sector(func, sys.storage(center), radius1, radius2, theta1, theta2, nr)
                 ---
                 mixed_lmx_stroud_circle_cum_func_callback_double_array_2_parameter_double_int:
                     func_center_radius_order_to_double:
@@ -6693,7 +6693,7 @@ math:
                         #   order (int): [in] the number of points to use.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_22716804c9d869b6
                         lmx_stroud_circle_cum:
-                            return: c.lmx_stroud_circle_cum(func, sys\storage(center), radius, order)
+                            return: c.lmx_stroud_circle_cum(func, sys.storage(center), radius, order)
                 ---
                 mixed_lmx_stroud_circle_rt_sum_func_callback_double_array_2_paramete_dcab2b643e5f:
                     func_center_radius_nr_ra_rw_nt_ta_tw_zw_to_double:
@@ -6719,7 +6719,7 @@ math:
                         #   zw (double): [in] the weight to use for the center.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_fe4463ccaba2852f
                         lmx_stroud_circle_rt_sum:
-                            return: c.lmx_stroud_circle_rt_sum(func, sys\storage(center), radius, nr, sys\storage(ra), sys\storage(rw), nt, sys\storage(ta), sys\storage(tw), zw)
+                            return: c.lmx_stroud_circle_rt_sum(func, sys.storage(center), radius, nr, sys.storage(ra), sys.storage(rw), nt, sys.storage(ta), sys.storage(tw), zw)
                 ---
                 mixed_lmx_stroud_circle_sector_func_callback_double_array_2_paramete_865cc18dd628:
                     func_center_radius_theta1_theta2_nr_to_double:
@@ -6740,7 +6740,7 @@ math:
                         #   Higher values improve the accuracy of the integration, at the cost of more function evaluations.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_23aced4951d3a3e5
                         lmx_stroud_circle_sector:
-                            return: c.lmx_stroud_circle_sector(func, sys\storage(center), radius, theta1, theta2, nr)
+                            return: c.lmx_stroud_circle_sector(func, sys.storage(center), radius, theta1, theta2, nr)
                 ---
                 mixed_lmx_stroud_circle_xy_sum_func_callback_double_array_2_paramete_fbb42055d7c4:
                     func_center_r_order_xtab_ytab_weight_to_double:
@@ -6762,7 +6762,7 @@ math:
                         #   weight (double [ ]): [in] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_1b6cf91ad3eba4fc
                         lmx_stroud_circle_xy_sum:
-                            return: c.lmx_stroud_circle_xy_sum(func, sys\storage(center), r, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_circle_xy_sum(func, sys.storage(center), r, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_hexagon_sum_func_callback_double_array_2_parameter_db7578a88840:
                     func_center_r_order_xtab_ytab_weight_to_double:
@@ -6783,7 +6783,7 @@ math:
                         #   weight (double [ ]): [in] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_1a913caf6954ba3d
                         lmx_stroud_hexagon_sum:
-                            return: c.lmx_stroud_hexagon_sum(func, sys\storage(center), r, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_hexagon_sum(func, sys.storage(center), r, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_lens_half_2d_func_callback_double_array_2_parameter_ad351bf1c1b3:
                     func_center_r_theta1_theta2_order_to_double:
@@ -6804,7 +6804,7 @@ math:
                         #   64.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_688a31987eff7ef5
                         lmx_stroud_lens_half_2d:
-                            return: c.lmx_stroud_lens_half_2d(func, sys\storage(center), r, theta1, theta2, order)
+                            return: c.lmx_stroud_lens_half_2d(func, sys.storage(center), r, theta1, theta2, order)
                 ---
                 mixed_lmx_stroud_qmult_1d_func_callback_double_double:
                     func_a_b_to_double:
@@ -6872,7 +6872,7 @@ math:
                         #   b (double [ 3 ]): [in] the lower and upper limits for X, Y and Z. (argument 2 of the source group `a, b`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_cc8e623267a53e7a
                         lmx_stroud_rectangle_3d:
-                            return: c.lmx_stroud_rectangle_3d(func, sys\storage(a), sys\storage(b))
+                            return: c.lmx_stroud_rectangle_3d(func, sys.storage(a), sys.storage(b))
                 ---
                 mixed_lmx_stroud_rectangle_sub_2d_func_callback_double_array_2_param_5d73b59a9af3:
                     func_xval_yval_nsub_order_xtab_ytab_weight_to_double:
@@ -6893,7 +6893,7 @@ math:
                         #   weight (double [ ]): [in] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_7886309de41437ad
                         lmx_stroud_rectangle_sub_2d:
-                            return: c.lmx_stroud_rectangle_sub_2d(func, sys\storage(xval), sys\storage(yval), sys\storage(nsub), order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_rectangle_sub_2d(func, sys.storage(xval), sys.storage(yval), sys.storage(nsub), order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_square_sum_func_callback_double_array_2_parameter_d_f6a93def3fc9:
                     func_center_r_order_xtab_ytab_weight_to_double:
@@ -6913,7 +6913,7 @@ math:
                         #   weight (double [ ]): [in] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_513cecbaf69d35f0
                         lmx_stroud_square_sum:
-                            return: c.lmx_stroud_square_sum(func, sys\storage(center), r, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_square_sum(func, sys.storage(center), r, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_square_unit_sum_func_callback_int_double_array_para_4a16ef30993c:
                     func_order_xtab_ytab_weight_to_double:
@@ -6929,7 +6929,7 @@ math:
                         #   weight (double [ ]): [in] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_fd3bffe810130ae9
                         lmx_stroud_square_unit_sum:
-                            return: c.lmx_stroud_square_unit_sum(func, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_square_unit_sum(func, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_tetra_07_func_callback_double_array_parameter_doubl_61340a29e4aa:
                     func_x_y_z_to_double:
@@ -6944,7 +6944,7 @@ math:
                         #   z (double [ ]): [in] the coordinates of the vertices. (argument 3 of the source group `x, y, z`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_34093cdb29fe3e68
                         lmx_stroud_tetra_07:
-                            return: c.lmx_stroud_tetra_07(func, sys\storage(x), sys\storage(y), sys\storage(z))
+                            return: c.lmx_stroud_tetra_07(func, sys.storage(x), sys.storage(y), sys.storage(z))
                 ---
                 mixed_lmx_stroud_tetra_sum_func_callback_double_array_4_parameter_do_209d6d8cd32a:
                     func_x_y_z_order_xtab_ytab_ztab_weight_to_double:
@@ -6966,7 +6966,7 @@ math:
                         #   weight (double [ ]): [in] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_d7f8213cbca89d4b
                         lmx_stroud_tetra_sum:
-                            return: c.lmx_stroud_tetra_sum(func, sys\storage(x), sys\storage(y), sys\storage(z), order, sys\storage(xtab), sys\storage(ytab), sys\storage(ztab), sys\storage(weight))
+                            return: c.lmx_stroud_tetra_sum(func, sys.storage(x), sys.storage(y), sys.storage(z), order, sys.storage(xtab), sys.storage(ytab), sys.storage(ztab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_tetra_tproduct_func_callback_int_double_array_4_par_ec233ebd3278:
                     func_order_x_y_z_to_double:
@@ -6983,7 +6983,7 @@ math:
                         #   z (double [ 4 ]): [in] the vertices of the tetrahedron. (argument 3 of the source group `x, y, z`).
                         # Usage and sources: help/base_stroud_rule.md#method-capi_fff4421576ecd1d0
                         lmx_stroud_tetra_tproduct:
-                            return: c.lmx_stroud_tetra_tproduct(func, order, sys\storage(x), sys\storage(y), sys\storage(z))
+                            return: c.lmx_stroud_tetra_tproduct(func, order, sys.storage(x), sys.storage(y), sys.storage(z))
                 ---
                 mixed_lmx_stroud_tetra_unit_sum_func_callback_int_double_array_param_4cd00bcd8967:
                     func_order_xtab_ytab_ztab_weight_to_double:
@@ -7001,7 +7001,7 @@ math:
                         #   weight (double [ ]): [in] the weights.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_d6594da25572b01a
                         lmx_stroud_tetra_unit_sum:
-                            return: c.lmx_stroud_tetra_unit_sum(func, order, sys\storage(xtab), sys\storage(ytab), sys\storage(ztab), sys\storage(weight))
+                            return: c.lmx_stroud_tetra_unit_sum(func, order, sys.storage(xtab), sys.storage(ytab), sys.storage(ztab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_torus_14s_func_callback_double_double:
                     func_r1_r2_to_double:
@@ -7110,7 +7110,7 @@ math:
                         #   weight (double [ ]): [in] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_34b7a4f599c158a3
                         lmx_stroud_triangle_sub:
-                            return: c.lmx_stroud_triangle_sub(func, sys\storage(xval), sys\storage(yval), nsub, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_triangle_sub(func, sys.storage(xval), sys.storage(yval), nsub, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_triangle_sum_adjusted_func_callback_int_double_arra_ee796dd63d8a:
                     func_order_xtab_ytab_weight_to_double:
@@ -7126,7 +7126,7 @@ math:
                         #   weight (double [ ]): [in] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_8b1f78284e0ef887
                         lmx_stroud_triangle_sum_adjusted:
-                            return: c.lmx_stroud_triangle_sum_adjusted(func, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_triangle_sum_adjusted(func, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_triangle_sum_func_callback_double_array_3_parameter_88bfb2b4fe86:
                     func_xval_yval_order_xtab_ytab_weight_to_double:
@@ -7145,7 +7145,7 @@ math:
                         #   weight (double [ ]): [in] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_ec049ef3a0729dca
                         lmx_stroud_triangle_sum:
-                            return: c.lmx_stroud_triangle_sum(func, sys\storage(xval), sys\storage(yval), order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_triangle_sum(func, sys.storage(xval), sys.storage(yval), order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_lmx_stroud_triangle_unit_sum_func_callback_int_double_array_pa_4a1fca580d81:
                     func_order_xtab_ytab_weight_to_double:
@@ -7161,7 +7161,7 @@ math:
                         #   weight (double [ ]): [in] the weights of the rule.
                         # Usage and sources: help/base_stroud_rule.md#method-capi_76ff4808627daff9
                         lmx_stroud_triangle_unit_sum:
-                            return: c.lmx_stroud_triangle_unit_sum(func, order, sys\storage(xtab), sys\storage(ytab), sys\storage(weight))
+                            return: c.lmx_stroud_triangle_unit_sum(func, order, sys.storage(xtab), sys.storage(ytab), sys.storage(weight))
                 ---
                 mixed_ref_int_ref_int_ref_double:
                     n_data_n_area_to_void:
@@ -9871,7 +9871,7 @@ math:
                         # Types: enum glm_euler_seq
                         # Usage and sources: help/extras_cglm.md#method-capi_2367eaea45e994ce
                         euler_order:
-                            return: c.glm_euler_order(sys\storage(ord))
+                            return: c.glm_euler_order(sys.storage(ord))
                 ---
                 int_ptr_restrict:
                     v_to_ivec2s:
@@ -14147,7 +14147,7 @@ math:
                         #   struct-vector elements into the raw-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_8544584ac4ec0cfa
                         glms_ivec2_unpack:
-                            c.glms_ivec2_unpack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_ivec2_unpack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_ivec2_type_FILE_ptr___restrict:
                     vec_ostream_to_void:
@@ -14407,7 +14407,7 @@ math:
                         #   vector elements into the struct-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_c70859e2783ae367
                         glms_ivec2_pack:
-                            c.glms_ivec2_pack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_ivec2_pack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_ivec2s_int:
                     v_val_to__Bool:
@@ -14546,7 +14546,7 @@ math:
                         #   struct-vector elements into the raw-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_375ef378f51dbb9c
                         glms_ivec3_unpack:
-                            c.glms_ivec3_unpack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_ivec3_unpack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_ivec3_type_FILE_ptr___restrict:
                     vec_ostream_to_void:
@@ -14827,7 +14827,7 @@ math:
                         #   vector elements into the struct-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_31ba2fd71c28ed02
                         glms_ivec3_pack:
-                            c.glms_ivec3_pack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_ivec3_pack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_ivec3s_int:
                     v3_last_to_ivec4s:
@@ -14979,7 +14979,7 @@ math:
                         #   struct-vector elements into the raw-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_be7645672f5c410c
                         glms_ivec4_unpack:
-                            c.glms_ivec4_unpack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_ivec4_unpack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_ivec4_type_FILE_ptr___restrict:
                     vec_ostream_to_void:
@@ -15201,7 +15201,7 @@ math:
                         #   vector elements into the struct-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_d199febb71634391
                         glms_ivec4_pack:
-                            c.glms_ivec4_pack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_ivec4_pack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_ivec4s_int:
                     vs:
@@ -16759,38 +16759,38 @@ math:
                         #   dest (float [ 6 ]): [out] array
                         # Usage and sources: help/extras_cglm.md#method-capi_20e203d607945ee2
                         glmc_persp_decompv:
-                            c.glmc_persp_decompv(proj, sys\storage(dest))
+                            c.glmc_persp_decompv(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
                         # Usage and sources: help/extras_cglm.md#method-capi_749e96f47b54a78a
                         glmc_persp_decompv_lh_no:
-                            c.glmc_persp_decompv_lh_no(proj, sys\storage(dest))
+                            c.glmc_persp_decompv_lh_no(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
                         # Usage and sources: help/extras_cglm.md#method-capi_9c41b8b0210d4db6
                         glmc_persp_decompv_lh_zo:
-                            c.glmc_persp_decompv_lh_zo(proj, sys\storage(dest))
+                            c.glmc_persp_decompv_lh_zo(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
                         # Usage and sources: help/extras_cglm.md#method-capi_b440d91077eaee9f
                         glmc_persp_decompv_rh_no:
-                            c.glmc_persp_decompv_rh_no(proj, sys\storage(dest))
+                            c.glmc_persp_decompv_rh_no(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
                         # Usage and sources: help/extras_cglm.md#method-capi_b314382b0a4938b7
                         glmc_persp_decompv_rh_zo:
-                            c.glmc_persp_decompv_rh_zo(proj, sys\storage(dest))
+                            c.glmc_persp_decompv_rh_zo(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
                         # decomposes frustum values of perspective projection. this makes easy to get all values at once
                         # Usage and sources: help/extras_cglm.md#method-capi_5492bf7b5717afdd
                         persp_decompv:
-                            c.glm_persp_decompv(proj, sys\storage(dest))
+                            c.glm_persp_decompv(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
@@ -16798,7 +16798,7 @@ math:
                         # 1]. this makes easy to get all values at once
                         # Usage and sources: help/extras_cglm.md#method-capi_2ae1dcc7e21b95ad
                         persp_decompv_lh_no:
-                            c.glm_persp_decompv_lh_no(proj, sys\storage(dest))
+                            c.glm_persp_decompv_lh_no(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
@@ -16806,7 +16806,7 @@ math:
                         # clip-space of [0, 1]. this makes easy to get all values at once
                         # Usage and sources: help/extras_cglm.md#method-capi_398ae00b3a4633a8
                         persp_decompv_lh_zo:
-                            c.glm_persp_decompv_lh_zo(proj, sys\storage(dest))
+                            c.glm_persp_decompv_lh_zo(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
@@ -16814,7 +16814,7 @@ math:
                         # 1]. this makes easy to get all values at once
                         # Usage and sources: help/extras_cglm.md#method-capi_eeabcc36ea8c5b8a
                         persp_decompv_rh_no:
-                            c.glm_persp_decompv_rh_no(proj, sys\storage(dest))
+                            c.glm_persp_decompv_rh_no(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
@@ -16822,7 +16822,7 @@ math:
                         # clip-space of [0, 1]. this makes easy to get all values at once
                         # Usage and sources: help/extras_cglm.md#method-capi_99f1ee088b44d589
                         persp_decompv_rh_zo:
-                            c.glm_persp_decompv_rh_zo(proj, sys\storage(dest))
+                            c.glm_persp_decompv_rh_zo(proj, sys.storage(dest))
                 ---
                 mixed_mat4_float_mat4:
                     m_angle_dest_to_void:
@@ -17707,7 +17707,7 @@ math:
                         #   dest (mat4): [out] result
                         # Usage and sources: help/extras_cglm.md#method-capi_4cacc0a6447e835d
                         glmc_mat4_mulN:
-                            c.glmc_mat4_mulN(sys\storage(matrices), len, dest)
+                            c.glmc_mat4_mulN(sys.storage(matrices), len, dest)
                         # Arguments:
                         #   matrices (mat4 * __restrict [ ]): [in] mat4 * array
                         #   len (uint32_t): [in] matrices count
@@ -17715,7 +17715,7 @@ math:
                         # mupliply N mat4 matrices and store result in dest
                         # Usage and sources: help/extras_cglm.md#method-capi_86f17b27f15a4441
                         mat4_mulN:
-                            c.glm_mat4_mulN(sys\storage(matrices), len, dest)
+                            c.glm_mat4_mulN(sys.storage(matrices), len, dest)
                 ---
                 mixed_mat4_ptr___restrict_size_t:
                     mat_count_to_void:
@@ -18002,13 +18002,13 @@ math:
                         # extracts view frustum planes
                         # Usage and sources: help/extras_cglm.md#method-capi_843dd914354301dd
                         frustum_planes:
-                            c.glm_frustum_planes(m, sys\storage(dest))
+                            c.glm_frustum_planes(m, sys.storage(dest))
                         # Arguments:
                         #   m (mat4): [in] matrix (see brief)
                         #   dest (vec4 [ 6 ]): [out] extracted view frustum planes (see brief)
                         # Usage and sources: help/extras_cglm.md#method-capi_8b0fe8249d8d779f
                         glmc_frustum_planes:
-                            c.glmc_frustum_planes(m, sys\storage(dest))
+                            c.glmc_frustum_planes(m, sys.storage(dest))
                 ---
                 mixed_mat4_vec4_array_8:
                     invMat_dest_to_void:
@@ -18020,13 +18020,13 @@ math:
                         # extracts view frustum corners using clip-space coordinates
                         # Usage and sources: help/extras_cglm.md#method-capi_040d92d452dccbe4
                         frustum_corners:
-                            c.glm_frustum_corners(invMat, sys\storage(dest))
+                            c.glm_frustum_corners(invMat, sys.storage(dest))
                         # Arguments:
                         #   invMat (mat4): [in] matrix (see brief)
                         #   dest (vec4 [ 8 ]): [out] exracted view frustum corners (see brief)
                         # Usage and sources: help/extras_cglm.md#method-capi_8d1eb8a94189b646
                         glmc_frustum_corners:
-                            c.glmc_frustum_corners(invMat, sys\storage(dest))
+                            c.glmc_frustum_corners(invMat, sys.storage(dest))
                 ---
                 mixed_mat4_vec4_type_mat4_vec3_type:
                     mtrs_to_void:
@@ -18457,7 +18457,7 @@ math:
                         # decomposes frustum values of perspective projection. this makes easy to get all values at once
                         # Usage and sources: help/extras_cglm.md#method-capi_8a127b992de40d24
                         glms_persp_decompv:
-                            c.glms_persp_decompv(proj, sys\storage(dest))
+                            c.glms_persp_decompv(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4s): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
@@ -18465,7 +18465,7 @@ math:
                         # coordinate system and a clip-space of [-1, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_3ea45725ff56c760
                         glms_persp_decompv_lh_no:
-                            c.glms_persp_decompv_lh_no(proj, sys\storage(dest))
+                            c.glms_persp_decompv_lh_no(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4s): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
@@ -18473,7 +18473,7 @@ math:
                         # coordinate system and a clip-space of [0, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_70be4f0804705ded
                         glms_persp_decompv_lh_zo:
-                            c.glms_persp_decompv_lh_zo(proj, sys\storage(dest))
+                            c.glms_persp_decompv_lh_zo(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4s): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
@@ -18481,7 +18481,7 @@ math:
                         # coordinate system and a clip-space of [-1, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_f7a8bcec955d57ef
                         glms_persp_decompv_rh_no:
-                            c.glms_persp_decompv_rh_no(proj, sys\storage(dest))
+                            c.glms_persp_decompv_rh_no(proj, sys.storage(dest))
                         # Arguments:
                         #   proj (mat4s): [in] perspective projection matrix
                         #   dest (float [ 6 ]): [out] array
@@ -18489,7 +18489,7 @@ math:
                         # coordinate system and a clip-space of [0, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_cba24e0e5cac85e4
                         glms_persp_decompv_rh_zo:
-                            c.glms_persp_decompv_rh_zo(proj, sys\storage(dest))
+                            c.glms_persp_decompv_rh_zo(proj, sys.storage(dest))
                 ---
                 mixed_mat4s_float_ptr_restrict:
                     proj_farZ_to_void:
@@ -18881,7 +18881,7 @@ math:
                         #   len (uint32_t): [in] Matrices count. Operation: Multiply the supplied sequence of matrices in array order.
                         # Usage and sources: help/extras_cglm.md#method-capi_815a05a8d935e49f
                         glms_mat4_mulN:
-                            return: c.glms_mat4_mulN(sys\storage(matrices), len)
+                            return: c.glms_mat4_mulN(sys.storage(matrices), len)
                 ---
                 mixed_mat4s_ptr___restrict_size_t:
                     mat_count_to_void:
@@ -19004,7 +19004,7 @@ math:
                         # extracts view frustum planes
                         # Usage and sources: help/extras_cglm.md#method-capi_c7718980b9df1594
                         glms_frustum_planes:
-                            c.glms_frustum_planes(m, sys\storage(dest))
+                            c.glms_frustum_planes(m, sys.storage(dest))
                 ---
                 mixed_mat4s_vec4s_array_8:
                     invMat_dest_to_void:
@@ -19016,7 +19016,7 @@ math:
                         # extracts view frustum corners using clip-space coordinates
                         # Usage and sources: help/extras_cglm.md#method-capi_1a883246a5ceed9e
                         glms_frustum_corners:
-                            c.glms_frustum_corners(invMat, sys\storage(dest))
+                            c.glms_frustum_corners(invMat, sys.storage(dest))
                 ---
                 mixed_mat4s_vec4s_ptr___restrict_mat4s_ptr___restrict_vec3s_ptr___restrict:
                     mtrs_to_void:
@@ -19316,14 +19316,14 @@ math:
                         # apply transform to Axis-Aligned Bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_5dc151aaf118ea24
                         aabb2d_transform:
-                            c.glm_aabb2d_transform(sys\storage(aabb), m, sys\storage(dest))
+                            c.glm_aabb2d_transform(sys.storage(aabb), m, sys.storage(dest))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         #   m (mat3): [in] transform matrix
                         #   dest (vec2 [ 2 ]): [out] transformed bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_701a98564c199162
                         glmc_aabb2d_transform:
-                            c.glmc_aabb2d_transform(sys\storage(aabb), m, sys\storage(dest))
+                            c.glmc_aabb2d_transform(sys.storage(aabb), m, sys.storage(dest))
                 ---
                 mixed_vec2_array_2_vec2_type:
                     aabb_dest_to_void:
@@ -19335,26 +19335,26 @@ math:
                         # computes center point of AABB
                         # Usage and sources: help/extras_cglm.md#method-capi_e64e049e0b8ec2ac
                         aabb2d_center:
-                            c.glm_aabb2d_center(sys\storage(aabb), dest)
+                            c.glm_aabb2d_center(sys.storage(aabb), dest)
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         #   dest (vec2): [out] size
                         # size of aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_4fbb723693997f13
                         aabb2d_sizev:
-                            c.glm_aabb2d_sizev(sys\storage(aabb), dest)
+                            c.glm_aabb2d_sizev(sys.storage(aabb), dest)
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         #   dest (vec2): [out] center of bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_d22106a823580d46
                         glmc_aabb2d_center:
-                            c.glmc_aabb2d_center(sys\storage(aabb), dest)
+                            c.glmc_aabb2d_center(sys.storage(aabb), dest)
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         #   dest (vec2): [out] size
                         # Usage and sources: help/extras_cglm.md#method-capi_9d7a566c2adcad47
                         glmc_aabb2d_sizev:
-                            c.glmc_aabb2d_sizev(sys\storage(aabb), dest)
+                            c.glmc_aabb2d_sizev(sys.storage(aabb), dest)
                     ---
                     aabb_point_to__Bool:
                         aabb :@[]vec2_type
@@ -19366,7 +19366,7 @@ math:
                         # check if point is inside of AABB
                         # Usage and sources: help/extras_cglm.md#method-capi_c41524256d026b3c
                         aabb2d_point:
-                            return: c.glm_aabb2d_point(sys\storage(aabb), point)
+                            return: c.glm_aabb2d_point(sys.storage(aabb), point)
                     ---
                     aabb_point_to_native_bool:
                         aabb :@[]vec2_type
@@ -19377,7 +19377,7 @@ math:
                         #   point (vec2): [in] point
                         # Usage and sources: help/extras_cglm.md#method-capi_e8cef601fd8cb849
                         glmc_aabb2d_point:
-                            return: c.glmc_aabb2d_point(sys\storage(aabb), point)
+                            return: c.glmc_aabb2d_point(sys.storage(aabb), point)
                 ---
                 mixed_vec2_array_2_vec3_type:
                     aabb_c_to__Bool:
@@ -19390,7 +19390,7 @@ math:
                         # check if AABB intersects with a circle
                         # Usage and sources: help/extras_cglm.md#method-capi_34995e756c6c080b
                         aabb2d_circle:
-                            return: c.glm_aabb2d_circle(sys\storage(aabb), c)
+                            return: c.glm_aabb2d_circle(sys.storage(aabb), c)
                     ---
                     aabb_s_to_native_bool:
                         aabb :@[]vec2_type
@@ -19401,7 +19401,7 @@ math:
                         #   s (vec3): [in] solid circle
                         # Usage and sources: help/extras_cglm.md#method-capi_e1fced1a645b8278
                         glmc_aabb2d_circle:
-                            return: c.glmc_aabb2d_circle(sys\storage(aabb), s)
+                            return: c.glmc_aabb2d_circle(sys.storage(aabb), s)
                 ---
                 mixed_vec2_array_vec2s_array_size_t:
                     dst_src_len_to_void:
@@ -19417,7 +19417,7 @@ math:
                         #   struct-vector elements into the raw-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_25b0be152f3f7409
                         glms_vec2_unpack:
-                            c.glms_vec2_unpack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_vec2_unpack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_vec2_type_FILE_ptr___restrict:
                     vec_ostream_to_void:
@@ -19814,7 +19814,7 @@ math:
                         #   vector elements into the struct-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_af6f4bf1c2fa4fd7
                         glms_vec2_pack:
-                            c.glms_vec2_pack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_vec2_pack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_vec2s_float:
                     as:
@@ -20030,7 +20030,7 @@ math:
                         #   ostream (FILE * __restrict): C file stream used by the operation.
                         # Usage and sources: help/extras_cglm.md#method-capi_c724aec6bd95f2d7
                         aabb_print:
-                            c.glm_aabb_print(sys\storage(bbox), tag, ostream)
+                            c.glm_aabb_print(sys.storage(bbox), tag, ostream)
                 ---
                 mixed_vec3_array_2_float_mat4:
                     box_padding_dest_to_void:
@@ -20043,70 +20043,70 @@ math:
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_0a4031173da9ebb4
                         glmc_ortho_aabb_p:
-                            c.glmc_ortho_aabb_p(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_p(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_46f7dd0b8921425b
                         glmc_ortho_aabb_p_lh_no:
-                            c.glmc_ortho_aabb_p_lh_no(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_p_lh_no(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_76eca5cd1f2fc542
                         glmc_ortho_aabb_p_lh_zo:
-                            c.glmc_ortho_aabb_p_lh_zo(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_p_lh_zo(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_848377dbb7783d7d
                         glmc_ortho_aabb_p_rh_no:
-                            c.glmc_ortho_aabb_p_rh_no(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_p_rh_no(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_e5d1c41b4bc51b16
                         glmc_ortho_aabb_p_rh_zo:
-                            c.glmc_ortho_aabb_p_rh_zo(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_p_rh_zo(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_e9895cedc6e4a39b
                         glmc_ortho_aabb_pz:
-                            c.glmc_ortho_aabb_pz(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_pz(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_8859388d32f78d58
                         glmc_ortho_aabb_pz_lh_no:
-                            c.glmc_ortho_aabb_pz_lh_no(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_pz_lh_no(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_d871ae2ba476223c
                         glmc_ortho_aabb_pz_lh_zo:
-                            c.glmc_ortho_aabb_pz_lh_zo(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_pz_lh_zo(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_6fb27d5fd368371a
                         glmc_ortho_aabb_pz_rh_no:
-                            c.glmc_ortho_aabb_pz_rh_no(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_pz_rh_no(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_d6effd72bdbdc149
                         glmc_ortho_aabb_pz_rh_zo:
-                            c.glmc_ortho_aabb_pz_rh_zo(sys\storage(box), padding, dest)
+                            c.glmc_ortho_aabb_pz_rh_zo(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -20114,7 +20114,7 @@ math:
                         # set up orthographic projection matrix using bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_362a3f5cf47f9eaa
                         ortho_aabb_p:
-                            c.glm_ortho_aabb_p(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_p(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -20123,7 +20123,7 @@ math:
                         # [-1, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_e7abc0eb6f8d9fb2
                         ortho_aabb_p_lh_no:
-                            c.glm_ortho_aabb_p_lh_no(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_p_lh_no(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -20132,7 +20132,7 @@ math:
                         # [0, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_2289b34170d58b99
                         ortho_aabb_p_lh_zo:
-                            c.glm_ortho_aabb_p_lh_zo(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_p_lh_zo(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -20141,7 +20141,7 @@ math:
                         # [-1, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_d144793966157c1f
                         ortho_aabb_p_rh_no:
-                            c.glm_ortho_aabb_p_rh_no(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_p_rh_no(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -20150,7 +20150,7 @@ math:
                         # with depth values from zero to one.
                         # Usage and sources: help/extras_cglm.md#method-capi_9de26043316ed8d1
                         ortho_aabb_p_rh_zo:
-                            c.glm_ortho_aabb_p_rh_zo(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_p_rh_zo(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -20158,7 +20158,7 @@ math:
                         # set up orthographic projection matrix using bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_6455a65d31d421de
                         ortho_aabb_pz:
-                            c.glm_ortho_aabb_pz(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_pz(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -20167,7 +20167,7 @@ math:
                         # [-1, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_0b91b78e35cc0f73
                         ortho_aabb_pz_lh_no:
-                            c.glm_ortho_aabb_pz_lh_no(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_pz_lh_no(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -20176,7 +20176,7 @@ math:
                         # [0, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_332e344bc3bd6db9
                         ortho_aabb_pz_lh_zo:
-                            c.glm_ortho_aabb_pz_lh_zo(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_pz_lh_zo(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -20185,7 +20185,7 @@ math:
                         # [-1, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_8c0591b5b1a14e2b
                         ortho_aabb_pz_rh_no:
-                            c.glm_ortho_aabb_pz_rh_no(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_pz_rh_no(sys.storage(box), padding, dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -20194,7 +20194,7 @@ math:
                         # with depth values from zero to one.
                         # Usage and sources: help/extras_cglm.md#method-capi_c2a12d64802b6907
                         ortho_aabb_pz_rh_zo:
-                            c.glm_ortho_aabb_pz_rh_zo(sys\storage(box), padding, dest)
+                            c.glm_ortho_aabb_pz_rh_zo(sys.storage(box), padding, dest)
                 ---
                 mixed_vec3_array_2_mat4:
                     box_dest_to_void:
@@ -20205,38 +20205,38 @@ math:
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_99fa5debef67fb7d
                         glmc_ortho_aabb:
-                            c.glmc_ortho_aabb(sys\storage(box), dest)
+                            c.glmc_ortho_aabb(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_10e0b028afc7c95f
                         glmc_ortho_aabb_lh_no:
-                            c.glmc_ortho_aabb_lh_no(sys\storage(box), dest)
+                            c.glmc_ortho_aabb_lh_no(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_0de83c181141776d
                         glmc_ortho_aabb_lh_zo:
-                            c.glmc_ortho_aabb_lh_zo(sys\storage(box), dest)
+                            c.glmc_ortho_aabb_lh_zo(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_0aa1247ddbac458f
                         glmc_ortho_aabb_rh_no:
-                            c.glmc_ortho_aabb_rh_no(sys\storage(box), dest)
+                            c.glmc_ortho_aabb_rh_no(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_155349e974cc0eb6
                         glmc_ortho_aabb_rh_zo:
-                            c.glmc_ortho_aabb_rh_zo(sys\storage(box), dest)
+                            c.glmc_ortho_aabb_rh_zo(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
                         # set up orthographic projection matrix using bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_dd6c4c6d3981d09f
                         ortho_aabb:
-                            c.glm_ortho_aabb(sys\storage(box), dest)
+                            c.glm_ortho_aabb(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
@@ -20244,7 +20244,7 @@ math:
                         # [-1, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_a5b660e4528b0ac3
                         ortho_aabb_lh_no:
-                            c.glm_ortho_aabb_lh_no(sys\storage(box), dest)
+                            c.glm_ortho_aabb_lh_no(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
@@ -20252,7 +20252,7 @@ math:
                         # [0, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_4354c1ea6db8bec1
                         ortho_aabb_lh_zo:
-                            c.glm_ortho_aabb_lh_zo(sys\storage(box), dest)
+                            c.glm_ortho_aabb_lh_zo(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
@@ -20260,7 +20260,7 @@ math:
                         # [-1, 1].
                         # Usage and sources: help/extras_cglm.md#method-capi_d6002f4ffd13a935
                         ortho_aabb_rh_no:
-                            c.glm_ortho_aabb_rh_no(sys\storage(box), dest)
+                            c.glm_ortho_aabb_rh_no(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] AABB
                         #   dest (mat4): [out] result matrix
@@ -20268,7 +20268,7 @@ math:
                         # with depth values from zero to one.
                         # Usage and sources: help/extras_cglm.md#method-capi_dfea6b562c78cb49
                         ortho_aabb_rh_zo:
-                            c.glm_ortho_aabb_rh_zo(sys\storage(box), dest)
+                            c.glm_ortho_aabb_rh_zo(sys.storage(box), dest)
                 ---
                 mixed_vec3_array_2_mat4_vec3_array_2:
                     box_m_dest_to_void:
@@ -20282,14 +20282,14 @@ math:
                         # apply transform to Axis-Aligned Bounding Box
                         # Usage and sources: help/extras_cglm.md#method-capi_221f0e7d2821e3ea
                         aabb_transform:
-                            c.glm_aabb_transform(sys\storage(box), m, sys\storage(dest))
+                            c.glm_aabb_transform(sys.storage(box), m, sys.storage(dest))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         #   m (mat4): [in] transform matrix
                         #   dest (vec3 [ 2 ]): [out] transformed bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_5dbc9cccb13019cc
                         glmc_aabb_transform:
-                            c.glmc_aabb_transform(sys\storage(box), m, sys\storage(dest))
+                            c.glmc_aabb_transform(sys.storage(box), m, sys.storage(dest))
                 ---
                 mixed_vec3_array_2_vec3_type:
                     box_dest_to_void:
@@ -20301,13 +20301,13 @@ math:
                         # computes center point of AABB
                         # Usage and sources: help/extras_cglm.md#method-capi_c5e656cb24232502
                         aabb_center:
-                            c.glm_aabb_center(sys\storage(box), dest)
+                            c.glm_aabb_center(sys.storage(box), dest)
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         #   dest (vec3): [out] center of bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_afd745a2f1ba8ca3
                         glmc_aabb_center:
-                            c.glmc_aabb_center(sys\storage(box), dest)
+                            c.glmc_aabb_center(sys.storage(box), dest)
                     ---
                     box_point_to__Bool:
                         box :@[]vec3_type
@@ -20319,7 +20319,7 @@ math:
                         # check if point is inside of AABB
                         # Usage and sources: help/extras_cglm.md#method-capi_6f755a9cae58c27c
                         aabb_point:
-                            return: c.glm_aabb_point(sys\storage(box), point)
+                            return: c.glm_aabb_point(sys.storage(box), point)
                     ---
                     box_point_to_native_bool:
                         box :@[]vec3_type
@@ -20330,7 +20330,7 @@ math:
                         #   point (vec3): [in] point
                         # Usage and sources: help/extras_cglm.md#method-capi_23a3dc4c534e98f5
                         glmc_aabb_point:
-                            return: c.glmc_aabb_point(sys\storage(box), point)
+                            return: c.glmc_aabb_point(sys.storage(box), point)
                 ---
                 mixed_vec3_array_2_vec4_array_6:
                     box_planes_to__Bool:
@@ -20343,7 +20343,7 @@ math:
                         # check if AABB intersects with frustum planes
                         # Usage and sources: help/extras_cglm.md#method-capi_d8f3ad8110823e84
                         aabb_frustum:
-                            return: c.glm_aabb_frustum(sys\storage(box), sys\storage(planes))
+                            return: c.glm_aabb_frustum(sys.storage(box), sys.storage(planes))
                     ---
                     box_planes_to_native_bool:
                         box :@[]vec3_type
@@ -20354,7 +20354,7 @@ math:
                         #   planes (vec4 [ 6 ]): [in] frustum planes
                         # Usage and sources: help/extras_cglm.md#method-capi_1d1434935fdf4747
                         glmc_aabb_frustum:
-                            return: c.glmc_aabb_frustum(sys\storage(box), sys\storage(planes))
+                            return: c.glmc_aabb_frustum(sys.storage(box), sys.storage(planes))
                 ---
                 mixed_vec3_array_2_vec4_type:
                     box_s_to__Bool:
@@ -20367,7 +20367,7 @@ math:
                         # check if AABB intersects with sphere
                         # Usage and sources: help/extras_cglm.md#method-capi_497a394f59373836
                         aabb_sphere:
-                            return: c.glm_aabb_sphere(sys\storage(box), s)
+                            return: c.glm_aabb_sphere(sys.storage(box), s)
                     ---
                     box_s_to_native_bool:
                         box :@[]vec3_type
@@ -20378,7 +20378,7 @@ math:
                         #   s (vec4): [in] solid sphere
                         # Usage and sources: help/extras_cglm.md#method-capi_fa45c4ecfd0e6fb9
                         glmc_aabb_sphere:
-                            return: c.glmc_aabb_sphere(sys\storage(box), s)
+                            return: c.glmc_aabb_sphere(sys.storage(box), s)
                 ---
                 mixed_vec3_array_vec3s_array_size_t:
                     dst_src_len_to_void:
@@ -20394,7 +20394,7 @@ math:
                         #   struct-vector elements into the raw-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_e23bc4d8c721dc66
                         glms_vec3_unpack:
-                            c.glms_vec3_unpack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_vec3_unpack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_vec3_type_FILE_ptr___restrict:
                     vec_ostream_to_void:
@@ -21838,7 +21838,7 @@ math:
                         #   ostream (FILE * __restrict): C file stream used by the operation.
                         # Usage and sources: help/extras_cglm.md#method-capi_9ee63e0e35bd067f
                         glms_aabb_print:
-                            c.glms_aabb_print(sys\storage(bbox), tag, ostream)
+                            c.glms_aabb_print(sys.storage(bbox), tag, ostream)
                 ---
                 mixed_vec3s_array_2_float:
                     box_padding_to_mat4s:
@@ -21852,7 +21852,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_ec946bf0b253f641
                         glms_ortho_aabb_p:
-                            return: c.glms_ortho_aabb_p(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_p(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -21861,7 +21861,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_cd9958621b510a50
                         glms_ortho_aabb_p_lh_no:
-                            return: c.glms_ortho_aabb_p_lh_no(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_p_lh_no(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -21870,7 +21870,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_2cc4bbab08e89593
                         glms_ortho_aabb_p_lh_zo:
-                            return: c.glms_ortho_aabb_p_lh_zo(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_p_lh_zo(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -21879,7 +21879,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_f8241b7afb8de84a
                         glms_ortho_aabb_p_rh_no:
-                            return: c.glms_ortho_aabb_p_rh_no(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_p_rh_no(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding
@@ -21888,7 +21888,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_029490eed82abf94
                         glms_ortho_aabb_p_rh_zo:
-                            return: c.glms_ortho_aabb_p_rh_zo(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_p_rh_zo(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -21896,7 +21896,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_bf0825ce942ed326
                         glms_ortho_aabb_pz:
-                            return: c.glms_ortho_aabb_pz(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_pz(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -21905,7 +21905,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_b2d8ac2724d762ce
                         glms_ortho_aabb_pz_lh_no:
-                            return: c.glms_ortho_aabb_pz_lh_no(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_pz_lh_no(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -21914,7 +21914,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_fc4ede751d3b5e3d
                         glms_ortho_aabb_pz_lh_zo:
-                            return: c.glms_ortho_aabb_pz_lh_zo(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_pz_lh_zo(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -21923,7 +21923,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_b0c9cab8557f9e3f
                         glms_ortho_aabb_pz_rh_no:
-                            return: c.glms_ortho_aabb_pz_rh_no(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_pz_rh_no(sys.storage(box), padding)
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         #   padding (float): [in] padding for near and far
@@ -21932,7 +21932,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_a8d5eac1a464db33
                         glms_ortho_aabb_pz_rh_zo:
-                            return: c.glms_ortho_aabb_pz_rh_zo(sys\storage(box), padding)
+                            return: c.glms_ortho_aabb_pz_rh_zo(sys.storage(box), padding)
                 ---
                 mixed_vec3s_array_2_mat4s_vec3s_array_2:
                     box_m_dest_to_void:
@@ -21948,7 +21948,7 @@ math:
                         #   write the resulting box.
                         # Usage and sources: help/extras_cglm.md#method-capi_2e5731df520eee5b
                         glms_aabb_transform:
-                            c.glms_aabb_transform(sys\storage(box), m, sys\storage(dest))
+                            c.glms_aabb_transform(sys.storage(box), m, sys.storage(dest))
                 ---
                 mixed_vec3s_array_2_vec3s:
                     box_point_to__Bool:
@@ -21960,7 +21960,7 @@ math:
                         #   point (vec3s): [in] Point. Operation: Test whether the point lies inside the bounding box.
                         # Usage and sources: help/extras_cglm.md#method-capi_b830bd1a1a9433d9
                         glms_aabb_point:
-                            return: c.glms_aabb_point(sys\storage(box), point)
+                            return: c.glms_aabb_point(sys.storage(box), point)
                 ---
                 mixed_vec3s_array_2_vec4s:
                     box_s_to__Bool:
@@ -21972,7 +21972,7 @@ math:
                         #   s (vec4s): [in] Solid sphere. Operation: Test intersection of the bounding box and the sphere.
                         # Usage and sources: help/extras_cglm.md#method-capi_702b0b463b24f238
                         glms_aabb_sphere:
-                            return: c.glms_aabb_sphere(sys\storage(box), s)
+                            return: c.glms_aabb_sphere(sys.storage(box), s)
                 ---
                 mixed_vec3s_array_2_vec4s_array_6:
                     box_planes_to__Bool:
@@ -21984,7 +21984,7 @@ math:
                         #   planes (vec4s [ 6 ]): [in] Frustum planes. Operation: Test the bounding box against the view-frustum planes.
                         # Usage and sources: help/extras_cglm.md#method-capi_e9b1b178308c52be
                         glms_aabb_frustum:
-                            return: c.glms_aabb_frustum(sys\storage(box), sys\storage(planes))
+                            return: c.glms_aabb_frustum(sys.storage(box), sys.storage(planes))
                 ---
                 mixed_vec3s_array_vec3_array_size_t:
                     dst_src_len_to_void:
@@ -22000,7 +22000,7 @@ math:
                         #   vector elements into the struct-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_6b9bdef2c87f24b0
                         glms_vec3_pack:
-                            c.glms_vec3_pack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_vec3_pack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_vec3s_float:
                     as:
@@ -22477,7 +22477,7 @@ math:
                         # finds planes corners which is between near and far planes (parallel)
                         # Usage and sources: help/extras_cglm.md#method-capi_8bc8345847424a56
                         frustum_corners_at:
-                            c.glm_frustum_corners_at(sys\storage(corners), splitDist, farDist, sys\storage(planeCorners))
+                            c.glm_frustum_corners_at(sys.storage(corners), splitDist, farDist, sys.storage(planeCorners))
                         # Arguments:
                         #   corners (vec4 [ 8 ]): [in] view frustum corners
                         #   splitDist (float): [in] split distance
@@ -22485,7 +22485,7 @@ math:
                         #   planeCorners (vec4 [ 4 ]): [out] plane corners [LB, LT, RT, RB]
                         # Usage and sources: help/extras_cglm.md#method-capi_3aedad845427f083
                         glmc_frustum_corners_at:
-                            c.glmc_frustum_corners_at(sys\storage(corners), splitDist, farDist, sys\storage(planeCorners))
+                            c.glmc_frustum_corners_at(sys.storage(corners), splitDist, farDist, sys.storage(planeCorners))
                 ---
                 mixed_vec4_array_8_mat4_vec3_array_2:
                     corners_m_box_to_void:
@@ -22499,14 +22499,14 @@ math:
                         # finds bounding box of frustum relative to given matrix e.g. view mat
                         # Usage and sources: help/extras_cglm.md#method-capi_d5f52dd163d0b847
                         frustum_box:
-                            c.glm_frustum_box(sys\storage(corners), m, sys\storage(box))
+                            c.glm_frustum_box(sys.storage(corners), m, sys.storage(box))
                         # Arguments:
                         #   corners (vec4 [ 8 ]): [in] view frustum corners
                         #   m (mat4): [in] matrix to convert existing conners
                         #   box (vec3 [ 2 ]): [out] bounding box as array [min, max]
                         # Usage and sources: help/extras_cglm.md#method-capi_eb193ae2c8ca590b
                         glmc_frustum_box:
-                            c.glmc_frustum_box(sys\storage(corners), m, sys\storage(box))
+                            c.glmc_frustum_box(sys.storage(corners), m, sys.storage(box))
                 ---
                 mixed_vec4_array_8_vec4_type:
                     corners_dest_to_void:
@@ -22518,13 +22518,13 @@ math:
                         # finds center of view frustum
                         # Usage and sources: help/extras_cglm.md#method-capi_b35fa9020eaebc03
                         frustum_center:
-                            c.glm_frustum_center(sys\storage(corners), dest)
+                            c.glm_frustum_center(sys.storage(corners), dest)
                         # Arguments:
                         #   corners (vec4 [ 8 ]): [in] view frustum corners
                         #   dest (vec4): [out] view frustum center
                         # Usage and sources: help/extras_cglm.md#method-capi_20b00c93d452ec63
                         glmc_frustum_center:
-                            c.glmc_frustum_center(sys\storage(corners), dest)
+                            c.glmc_frustum_center(sys.storage(corners), dest)
                 ---
                 mixed_vec4_array_vec4s_array_size_t:
                     dst_src_len_to_void:
@@ -22540,7 +22540,7 @@ math:
                         #   struct-vector elements into the raw-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_75ad7bcb0e66ab18
                         glms_vec4_unpack:
-                            c.glms_vec4_unpack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_vec4_unpack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_vec4_type_FILE_ptr___restrict:
                     vec_ostream_to_void:
@@ -23073,7 +23073,7 @@ math:
                         # finds planes corners which is between near and far planes (parallel)
                         # Usage and sources: help/extras_cglm.md#method-capi_c5fb8b52c6b80ec4
                         glms_frustum_corners_at:
-                            c.glms_frustum_corners_at(sys\storage(corners), splitDist, farDist, sys\storage(planeCorners))
+                            c.glms_frustum_corners_at(sys.storage(corners), splitDist, farDist, sys.storage(planeCorners))
                 ---
                 mixed_vec4s_array_8_mat4s_vec3s_array_2:
                     corners_m_box_to_void:
@@ -23087,7 +23087,7 @@ math:
                         # finds bounding box of frustum relative to given matrix e.g. view mat
                         # Usage and sources: help/extras_cglm.md#method-capi_b5e8369de12f5563
                         glms_frustum_box:
-                            c.glms_frustum_box(sys\storage(corners), m, sys\storage(box))
+                            c.glms_frustum_box(sys.storage(corners), m, sys.storage(box))
                 ---
                 mixed_vec4s_array_vec4_array_size_t:
                     dst_src_len_to_void:
@@ -23103,7 +23103,7 @@ math:
                         #   vector elements into the struct-vector destination array.
                         # Usage and sources: help/extras_cglm.md#method-capi_bdac9e16d24d1ade
                         glms_vec4_pack:
-                            c.glms_vec4_pack(sys\storage(dst), sys\storage(src), len)
+                            c.glms_vec4_pack(sys.storage(dst), sys.storage(src), len)
                 ---
                 mixed_vec4s_float:
                     edge_x:
@@ -24043,14 +24043,14 @@ math:
                         # merges two AABB bounding aabb and creates new one
                         # Usage and sources: help/extras_cglm.md#method-capi_366cbd151b20ae34
                         aabb2d_merge:
-                            c.glm_aabb2d_merge(sys\storage(aabb1), sys\storage(aabb2), sys\storage(dest))
+                            c.glm_aabb2d_merge(sys.storage(aabb1), sys.storage(aabb2), sys.storage(dest))
                         # Arguments:
                         #   aabb1 (vec2 [ 2 ]): [in] bounding aabb 1
                         #   aabb2 (vec2 [ 2 ]): [in] bounding aabb 2
                         #   dest (vec2 [ 2 ]): [out] merged bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_efd88be539aafa85
                         glmc_aabb2d_merge:
-                            c.glmc_aabb2d_merge(sys\storage(aabb1), sys\storage(aabb2), sys\storage(dest))
+                            c.glmc_aabb2d_merge(sys.storage(aabb1), sys.storage(aabb2), sys.storage(dest))
                     ---
                     aabb_cropAabb_clampAabb_dest_to_void:
                         @[]vec2_type: aabb cropAabb clampAabb dest
@@ -24062,7 +24062,7 @@ math:
                         # crops a bounding aabb with another one.
                         # Usage and sources: help/extras_cglm.md#method-capi_cff46a17191757e3
                         aabb2d_crop_until:
-                            c.glm_aabb2d_crop_until(sys\storage(aabb), sys\storage(cropAabb), sys\storage(clampAabb), sys\storage(dest))
+                            c.glm_aabb2d_crop_until(sys.storage(aabb), sys.storage(cropAabb), sys.storage(clampAabb), sys.storage(dest))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         #   cropAabb (vec2 [ 2 ]): [in] crop aabb
@@ -24070,7 +24070,7 @@ math:
                         #   dest (vec2 [ 2 ]): [out] cropped bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_7929d382702227cd
                         glmc_aabb2d_crop_until:
-                            c.glmc_aabb2d_crop_until(sys\storage(aabb), sys\storage(cropAabb), sys\storage(clampAabb), sys\storage(dest))
+                            c.glmc_aabb2d_crop_until(sys.storage(aabb), sys.storage(cropAabb), sys.storage(clampAabb), sys.storage(dest))
                     ---
                     aabb_cropAabb_dest_to_void:
                         @[]vec2_type: aabb cropAabb dest
@@ -24081,14 +24081,14 @@ math:
                         # crops a bounding aabb with another one.
                         # Usage and sources: help/extras_cglm.md#method-capi_fc7e439f92baee43
                         aabb2d_crop:
-                            c.glm_aabb2d_crop(sys\storage(aabb), sys\storage(cropAabb), sys\storage(dest))
+                            c.glm_aabb2d_crop(sys.storage(aabb), sys.storage(cropAabb), sys.storage(dest))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb 1
                         #   cropAabb (vec2 [ 2 ]): [in] crop aabb
                         #   dest (vec2 [ 2 ]): [out] cropped bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_0ab4772e9b5274e8
                         glmc_aabb2d_crop:
-                            c.glmc_aabb2d_crop(sys\storage(aabb), sys\storage(cropAabb), sys\storage(dest))
+                            c.glmc_aabb2d_crop(sys.storage(aabb), sys.storage(cropAabb), sys.storage(dest))
                     ---
                     aabb_dest_to_void:
                         @[]vec2_type: aabb dest
@@ -24098,13 +24098,13 @@ math:
                         # copy all members of [aabb] to [dest]
                         # Usage and sources: help/extras_cglm.md#method-capi_0add44387619f4c9
                         aabb2d_copy:
-                            c.glm_aabb2d_copy(sys\storage(aabb), sys\storage(dest))
+                            c.glm_aabb2d_copy(sys.storage(aabb), sys.storage(dest))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] source
                         #   dest (vec2 [ 2 ]): [out] destination
                         # Usage and sources: help/extras_cglm.md#method-capi_3092f31a0c6382f7
                         glmc_aabb2d_copy:
-                            c.glmc_aabb2d_copy(sys\storage(aabb), sys\storage(dest))
+                            c.glmc_aabb2d_copy(sys.storage(aabb), sys.storage(dest))
                     ---
                     aabb_other_to__Bool:
                         @[]vec2_type: aabb other
@@ -24115,14 +24115,14 @@ math:
                         # check if two AABB intersects
                         # Usage and sources: help/extras_cglm.md#method-capi_6ce50acf2815dffb
                         aabb2d_aabb:
-                            return: c.glm_aabb2d_aabb(sys\storage(aabb), sys\storage(other))
+                            return: c.glm_aabb2d_aabb(sys.storage(aabb), sys.storage(other))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         #   other (vec2 [ 2 ]): [in] other bounding aabb
                         # check if AABB contains other AABB
                         # Usage and sources: help/extras_cglm.md#method-capi_6f20727aa6b2a2f8
                         aabb2d_contains:
-                            return: c.glm_aabb2d_contains(sys\storage(aabb), sys\storage(other))
+                            return: c.glm_aabb2d_contains(sys.storage(aabb), sys.storage(other))
                     ---
                     aabb_other_to_native_bool:
                         @[]vec2_type: aabb other
@@ -24132,13 +24132,13 @@ math:
                         #   other (vec2 [ 2 ]): [in] other bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_69a995d926fbb135
                         glmc_aabb2d_aabb:
-                            return: c.glmc_aabb2d_aabb(sys\storage(aabb), sys\storage(other))
+                            return: c.glmc_aabb2d_aabb(sys.storage(aabb), sys.storage(other))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         #   other (vec2 [ 2 ]): [in] other bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_71c1c5a79016cd4b
                         glmc_aabb2d_contains:
-                            return: c.glmc_aabb2d_contains(sys\storage(aabb), sys\storage(other))
+                            return: c.glmc_aabb2d_contains(sys.storage(aabb), sys.storage(other))
                     ---
                     aabb_to__Bool:
                         aabb :@[]vec2_type
@@ -24148,7 +24148,7 @@ math:
                         # check if AABB is valid or not
                         # Usage and sources: help/extras_cglm.md#method-capi_0059f91b7a1d57b8
                         aabb2d_isvalid:
-                            return: c.glm_aabb2d_isvalid(sys\storage(aabb))
+                            return: c.glm_aabb2d_isvalid(sys.storage(aabb))
                     ---
                     aabb_to_float:
                         aabb :@[]vec2_type
@@ -24158,23 +24158,23 @@ math:
                         # distance between of min and max
                         # Usage and sources: help/extras_cglm.md#method-capi_d17d15fc291b7f13
                         aabb2d_diag:
-                            return: c.glm_aabb2d_diag(sys\storage(aabb))
+                            return: c.glm_aabb2d_diag(sys.storage(aabb))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         # radius of sphere which surrounds AABB
                         # Usage and sources: help/extras_cglm.md#method-capi_70c7cdf81efebe28
                         aabb2d_radius:
-                            return: c.glm_aabb2d_radius(sys\storage(aabb))
+                            return: c.glm_aabb2d_radius(sys.storage(aabb))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_8910433192d20747
                         glmc_aabb2d_diag:
-                            return: c.glmc_aabb2d_diag(sys\storage(aabb))
+                            return: c.glmc_aabb2d_diag(sys.storage(aabb))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_f32ee43e2dde2b08
                         glmc_aabb2d_radius:
-                            return: c.glmc_aabb2d_radius(sys\storage(aabb))
+                            return: c.glmc_aabb2d_radius(sys.storage(aabb))
                     ---
                     aabb_to_native_bool:
                         aabb :@[]vec2_type
@@ -24183,7 +24183,7 @@ math:
                         #   aabb (vec2 [ 2 ]): [in] bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_3037a517dbcfddb1
                         glmc_aabb2d_isvalid:
-                            return: c.glmc_aabb2d_isvalid(sys\storage(aabb))
+                            return: c.glmc_aabb2d_isvalid(sys.storage(aabb))
                     ---
                     aabb_to_void:
                         aabb :@[]vec2_type
@@ -24192,24 +24192,24 @@ math:
                         # invalidate AABB min and max values
                         # Usage and sources: help/extras_cglm.md#method-capi_1790d63a15ce56cd
                         aabb2d_invalidate:
-                            c.glm_aabb2d_invalidate(sys\storage(aabb))
+                            c.glm_aabb2d_invalidate(sys.storage(aabb))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in, out] aabb
                         # make [aabb] zero
                         # Usage and sources: help/extras_cglm.md#method-capi_04a567549c3a0f39
                         aabb2d_zero:
-                            c.glm_aabb2d_zero(sys\storage(aabb))
+                            c.glm_aabb2d_zero(sys.storage(aabb))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in, out] bounding aabb
                         # Usage and sources: help/extras_cglm.md#method-capi_c88db1c999ba7b2a
                         glmc_aabb2d_invalidate:
-                            c.glmc_aabb2d_invalidate(sys\storage(aabb))
+                            c.glmc_aabb2d_invalidate(sys.storage(aabb))
                         # Arguments:
                         #   aabb (vec2 [ 2 ]): [in, out] aabb
                         # DEPRECATED! use _diag
                         # Usage and sources: help/extras_cglm.md#method-capi_8752de98eceda354
                         glmc_aabb2d_zero:
-                            c.glmc_aabb2d_zero(sys\storage(aabb))
+                            c.glmc_aabb2d_zero(sys.storage(aabb))
                 ---
                 vec2_type_arguments:
                     a_b_dest_to_void:
@@ -25260,14 +25260,14 @@ math:
                         # merges two AABB bounding box and creates new one
                         # Usage and sources: help/extras_cglm.md#method-capi_cda4552b32831709
                         aabb_merge:
-                            c.glm_aabb_merge(sys\storage(box1), sys\storage(box2), sys\storage(dest))
+                            c.glm_aabb_merge(sys.storage(box1), sys.storage(box2), sys.storage(dest))
                         # Arguments:
                         #   box1 (vec3 [ 2 ]): [in] bounding box 1
                         #   box2 (vec3 [ 2 ]): [in] bounding box 2
                         #   dest (vec3 [ 2 ]): [out] merged bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_8bab67cf938fd728
                         glmc_aabb_merge:
-                            c.glmc_aabb_merge(sys\storage(box1), sys\storage(box2), sys\storage(dest))
+                            c.glmc_aabb_merge(sys.storage(box1), sys.storage(box2), sys.storage(dest))
                     ---
                     box_cropBox_clampBox_dest_to_void:
                         @[]vec3_type: box cropBox clampBox dest
@@ -25279,7 +25279,7 @@ math:
                         # crops a bounding box with another one.
                         # Usage and sources: help/extras_cglm.md#method-capi_ce29ef2b6e5b059c
                         aabb_crop_until:
-                            c.glm_aabb_crop_until(sys\storage(box), sys\storage(cropBox), sys\storage(clampBox), sys\storage(dest))
+                            c.glm_aabb_crop_until(sys.storage(box), sys.storage(cropBox), sys.storage(clampBox), sys.storage(dest))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         #   cropBox (vec3 [ 2 ]): [in] crop box
@@ -25287,7 +25287,7 @@ math:
                         #   dest (vec3 [ 2 ]): [out] cropped bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_6d1232b70b8d96aa
                         glmc_aabb_crop_until:
-                            c.glmc_aabb_crop_until(sys\storage(box), sys\storage(cropBox), sys\storage(clampBox), sys\storage(dest))
+                            c.glmc_aabb_crop_until(sys.storage(box), sys.storage(cropBox), sys.storage(clampBox), sys.storage(dest))
                     ---
                     box_cropBox_dest_to_void:
                         @[]vec3_type: box cropBox dest
@@ -25298,14 +25298,14 @@ math:
                         # crops a bounding box with another one.
                         # Usage and sources: help/extras_cglm.md#method-capi_d993c328a052268e
                         aabb_crop:
-                            c.glm_aabb_crop(sys\storage(box), sys\storage(cropBox), sys\storage(dest))
+                            c.glm_aabb_crop(sys.storage(box), sys.storage(cropBox), sys.storage(dest))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box 1
                         #   cropBox (vec3 [ 2 ]): [in] crop box
                         #   dest (vec3 [ 2 ]): [out] cropped bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_1bb2dd3cc444f10f
                         glmc_aabb_crop:
-                            c.glmc_aabb_crop(sys\storage(box), sys\storage(cropBox), sys\storage(dest))
+                            c.glmc_aabb_crop(sys.storage(box), sys.storage(cropBox), sys.storage(dest))
                     ---
                     box_other_to__Bool:
                         @[]vec3_type: box other
@@ -25316,14 +25316,14 @@ math:
                         # check if two AABB intersects
                         # Usage and sources: help/extras_cglm.md#method-capi_164da08c98386c28
                         aabb_aabb:
-                            return: c.glm_aabb_aabb(sys\storage(box), sys\storage(other))
+                            return: c.glm_aabb_aabb(sys.storage(box), sys.storage(other))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         #   other (vec3 [ 2 ]): [in] other bounding box
                         # check if AABB contains other AABB
                         # Usage and sources: help/extras_cglm.md#method-capi_cc7b4afeb969b474
                         aabb_contains:
-                            return: c.glm_aabb_contains(sys\storage(box), sys\storage(other))
+                            return: c.glm_aabb_contains(sys.storage(box), sys.storage(other))
                     ---
                     box_other_to_native_bool:
                         @[]vec3_type: box other
@@ -25333,13 +25333,13 @@ math:
                         #   other (vec3 [ 2 ]): [in] other bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_701275b47c4f527e
                         glmc_aabb_aabb:
-                            return: c.glmc_aabb_aabb(sys\storage(box), sys\storage(other))
+                            return: c.glmc_aabb_aabb(sys.storage(box), sys.storage(other))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         #   other (vec3 [ 2 ]): [in] other bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_b3739c87a6bf21f0
                         glmc_aabb_contains:
-                            return: c.glmc_aabb_contains(sys\storage(box), sys\storage(other))
+                            return: c.glmc_aabb_contains(sys.storage(box), sys.storage(other))
                     ---
                     box_to__Bool:
                         box :@[]vec3_type
@@ -25349,7 +25349,7 @@ math:
                         # check if AABB is valid or not
                         # Usage and sources: help/extras_cglm.md#method-capi_6b6ab7c5a02440f9
                         aabb_isvalid:
-                            return: c.glm_aabb_isvalid(sys\storage(box))
+                            return: c.glm_aabb_isvalid(sys.storage(box))
                     ---
                     box_to_float:
                         box :@[]vec3_type
@@ -25359,23 +25359,23 @@ math:
                         # radius of sphere which surrounds AABB
                         # Usage and sources: help/extras_cglm.md#method-capi_f72151c2cab619a4
                         aabb_radius:
-                            return: c.glm_aabb_radius(sys\storage(box))
+                            return: c.glm_aabb_radius(sys.storage(box))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         # distance between of min and max
                         # Usage and sources: help/extras_cglm.md#method-capi_2991a9ea85b46c5e
                         aabb_size:
-                            return: c.glm_aabb_size(sys\storage(box))
+                            return: c.glm_aabb_size(sys.storage(box))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_2a45d861b958b5e5
                         glmc_aabb_radius:
-                            return: c.glmc_aabb_radius(sys\storage(box))
+                            return: c.glmc_aabb_radius(sys.storage(box))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_2e4a6a4288f13c1b
                         glmc_aabb_size:
-                            return: c.glmc_aabb_size(sys\storage(box))
+                            return: c.glmc_aabb_size(sys.storage(box))
                     ---
                     box_to_native_bool:
                         box :@[]vec3_type
@@ -25384,7 +25384,7 @@ math:
                         #   box (vec3 [ 2 ]): [in] bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_1e6e2f1b49b2ec0f
                         glmc_aabb_isvalid:
-                            return: c.glmc_aabb_isvalid(sys\storage(box))
+                            return: c.glmc_aabb_isvalid(sys.storage(box))
                     ---
                     box_to_void:
                         box :@[]vec3_type
@@ -25393,12 +25393,12 @@ math:
                         # invalidate AABB min and max values
                         # Usage and sources: help/extras_cglm.md#method-capi_d05e7563fd47c378
                         aabb_invalidate:
-                            c.glm_aabb_invalidate(sys\storage(box))
+                            c.glm_aabb_invalidate(sys.storage(box))
                         # Arguments:
                         #   box (vec3 [ 2 ]): [in, out] bounding box
                         # Usage and sources: help/extras_cglm.md#method-capi_48a6d45004febaf5
                         glmc_aabb_invalidate:
-                            c.glmc_aabb_invalidate(sys\storage(box))
+                            c.glmc_aabb_invalidate(sys.storage(box))
                 ---
                 vec3_type_arguments:
                     a_b_dest_to_void:
@@ -27077,7 +27077,7 @@ math:
                         #   dest (vec3s [ 2 ]): [out] Merged bounding box. Operation: Write a bounding box containing both supplied boxes.
                         # Usage and sources: help/extras_cglm.md#method-capi_ad2bcb2ff621b0bf
                         glms_aabb_merge:
-                            c.glms_aabb_merge(sys\storage(box1), sys\storage(box2), sys\storage(dest))
+                            c.glms_aabb_merge(sys.storage(box1), sys.storage(box2), sys.storage(dest))
                     ---
                     box_cropBox_clampBox_dest_to_void:
                         @[]vec3s: box cropBox clampBox dest
@@ -27089,7 +27089,7 @@ math:
                         #   clipping box.
                         # Usage and sources: help/extras_cglm.md#method-capi_c97a3fe6c00265b4
                         glms_aabb_crop_until:
-                            c.glms_aabb_crop_until(sys\storage(box), sys\storage(cropBox), sys\storage(clampBox), sys\storage(dest))
+                            c.glms_aabb_crop_until(sys.storage(box), sys.storage(cropBox), sys.storage(clampBox), sys.storage(dest))
                     ---
                     box_cropBox_dest_to_void:
                         @[]vec3s: box cropBox dest
@@ -27100,7 +27100,7 @@ math:
                         #   clipping box.
                         # Usage and sources: help/extras_cglm.md#method-capi_02c4c4575e82c4b4
                         glms_aabb_crop:
-                            c.glms_aabb_crop(sys\storage(box), sys\storage(cropBox), sys\storage(dest))
+                            c.glms_aabb_crop(sys.storage(box), sys.storage(cropBox), sys.storage(dest))
                     ---
                     box_other_to__Bool:
                         @[]vec3s: box other
@@ -27110,14 +27110,14 @@ math:
                         #   other (vec3s [ 2 ]): [in] Other bounding box. Operation: Test whether the two bounding boxes intersect.
                         # Usage and sources: help/extras_cglm.md#method-capi_d99fe93337d30443
                         glms_aabb_aabb:
-                            return: c.glms_aabb_aabb(sys\storage(box), sys\storage(other))
+                            return: c.glms_aabb_aabb(sys.storage(box), sys.storage(other))
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] Bounding box. Operation: Test whether the first bounding box contains the other box.
                         #   other (vec3s [ 2 ]): [in] Other bounding box. Operation: Test whether the first bounding box contains the
                         #   other box.
                         # Usage and sources: help/extras_cglm.md#method-capi_6989d7677ab5cab0
                         glms_aabb_contains:
-                            return: c.glms_aabb_contains(sys\storage(box), sys\storage(other))
+                            return: c.glms_aabb_contains(sys.storage(box), sys.storage(other))
                     ---
                     box_to__Bool:
                         box :@[]vec3s
@@ -27126,7 +27126,7 @@ math:
                         #   box (vec3s [ 2 ]): [in] Bounding box. Operation: Test whether the bounding-box extrema describe a valid box.
                         # Usage and sources: help/extras_cglm.md#method-capi_2a5c334c8dd33eed
                         glms_aabb_isvalid:
-                            return: c.glms_aabb_isvalid(sys\storage(box))
+                            return: c.glms_aabb_isvalid(sys.storage(box))
                     ---
                     box_to_float:
                         box :@[]vec3s
@@ -27136,13 +27136,13 @@ math:
                         #   box.
                         # Usage and sources: help/extras_cglm.md#method-capi_83c7a23529a12a5c
                         glms_aabb_radius:
-                            return: c.glms_aabb_radius(sys\storage(box))
+                            return: c.glms_aabb_radius(sys.storage(box))
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] Bounding box. Operation: Return the distance between the minimum and maximum box
                         #   corners.
                         # Usage and sources: help/extras_cglm.md#method-capi_68fc20b29964a443
                         glms_aabb_size:
-                            return: c.glms_aabb_size(sys\storage(box))
+                            return: c.glms_aabb_size(sys.storage(box))
                     ---
                     box_to_mat4s:
                         box :@[]vec3s
@@ -27153,7 +27153,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_cb08f8681bfadbe0
                         glms_ortho_aabb:
-                            return: c.glms_ortho_aabb(sys\storage(box))
+                            return: c.glms_ortho_aabb(sys.storage(box))
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         # set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of
@@ -27161,7 +27161,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_09697bbe411254c5
                         glms_ortho_aabb_lh_no:
-                            return: c.glms_ortho_aabb_lh_no(sys\storage(box))
+                            return: c.glms_ortho_aabb_lh_no(sys.storage(box))
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         # set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of
@@ -27169,7 +27169,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_10aa8b6f459b1a4e
                         glms_ortho_aabb_lh_zo:
-                            return: c.glms_ortho_aabb_lh_zo(sys\storage(box))
+                            return: c.glms_ortho_aabb_lh_zo(sys.storage(box))
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         # set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of
@@ -27177,7 +27177,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_ba57767fe61810ff
                         glms_ortho_aabb_rh_no:
-                            return: c.glms_ortho_aabb_rh_no(sys\storage(box))
+                            return: c.glms_ortho_aabb_rh_no(sys.storage(box))
                         # Arguments:
                         #   box (vec3s [ 2 ]): [in] AABB
                         # set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of
@@ -27185,7 +27185,7 @@ math:
                         # Result: result matrix
                         # Usage and sources: help/extras_cglm.md#method-capi_a08ed77a99e538eb
                         glms_ortho_aabb_rh_zo:
-                            return: c.glms_ortho_aabb_rh_zo(sys\storage(box))
+                            return: c.glms_ortho_aabb_rh_zo(sys.storage(box))
                     ---
                     box_to_vec3s:
                         box :@[]vec3s
@@ -27195,7 +27195,7 @@ math:
                         #   coordinates.
                         # Usage and sources: help/extras_cglm.md#method-capi_9b3819837b5ed58c
                         glms_aabb_center:
-                            return: c.glms_aabb_center(sys\storage(box))
+                            return: c.glms_aabb_center(sys.storage(box))
                     ---
                     box_to_void:
                         box :@[]vec3s
@@ -27204,7 +27204,7 @@ math:
                         #   empty/uninitialized.
                         # Usage and sources: help/extras_cglm.md#method-capi_e198c112459b7baf
                         glms_aabb_invalidate:
-                            c.glms_aabb_invalidate(sys\storage(box))
+                            c.glms_aabb_invalidate(sys.storage(box))
                 ---
                 vec4_type_arguments:
                     a_b_dest_to_void:
@@ -28429,7 +28429,7 @@ math:
                         # Result: view frustum center
                         # Usage and sources: help/extras_cglm.md#method-capi_c13fd489f70fa7ef
                         glms_frustum_center:
-                            return: c.glms_frustum_center(sys\storage(corners))
+                            return: c.glms_frustum_center(sys.storage(corners))
                 ---
                 versor_arguments:
                     p_q_dest_to_void:

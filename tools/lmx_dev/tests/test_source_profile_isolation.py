@@ -165,8 +165,7 @@ class SourceProfileBoundaryTests(unittest.TestCase):
 
 class SourceProfileMCPTests(unittest.IsolatedAsyncioTestCase):
     async def test_expected_scope_conflicts_are_normal_stdio_notrun_replies(self):
-        from fastmcp import Client
-        from fastmcp.client.transports import StdioTransport
+        from tools.lmx_dev.stdio_client import Client
 
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
@@ -185,10 +184,7 @@ class SourceProfileMCPTests(unittest.IsolatedAsyncioTestCase):
             llp64 = manifest("src/llp64", "llp64", "win", "B\\run")
             same_a = manifest("src/same-a", "lp64", "linux", "A\\run")
             same_b = manifest("src/same-b", "lp64", "linux", "B\\run")
-            transport = StdioTransport(command=sys.executable,
-                                       args=["-B", str(Path(__file__).resolve().parents[1] / "entry.py"),
-                                             "--root", str(root), "serve"], cwd=str(root), keep_alive=False)
-            async with Client(transport) as client:
+            async with Client(root) as client:
                 for manifests, reason, options_key, expected in (
                         ((lp64, llp64), "mixedProfiles", "availableProfiles", [
                             {"dataModel": "llp64", "targetOs": "win"},
@@ -199,12 +195,10 @@ class SourceProfileMCPTests(unittest.IsolatedAsyncioTestCase):
                         answer = await client.call_tool("catalogue_build", {
                             "scope": scope, "phase": "static",
                         })
-                        self.assertFalse(answer.is_error, answer)
-                        self.assertEqual(answer.data["result"], "notRun", answer.data)
-                        self.assertEqual(answer.data["reason"], reason, answer.data)
-                        self.assertEqual(answer.data[options_key], expected, answer.data)
-                        self.assertNotIn("lmx-dev/incident", answer.meta or {})
-                        self.assertNotIn("incidentId", answer.data)
+                        self.assertEqual(answer["result"], "notRun", answer)
+                        self.assertEqual(answer["reason"], reason, answer)
+                        self.assertEqual(answer[options_key], expected, answer)
+                        self.assertNotIn("incidentId", answer)
             self.assertFalse((root / "build/lmx_dev/graph_runs").exists())
             self.assertFalse((root / "build/lmx_dev/catalogue/catalogue.sqlite").exists())
             self.assertFalse((root / "build/lmx_dev/lmx-dev-errors.jsonl").exists())

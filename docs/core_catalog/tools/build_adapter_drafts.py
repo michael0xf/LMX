@@ -22,13 +22,13 @@ import build_c_catalog as catalog
 import extract_inventory as census
 import native_bindings
 import native_type_resolution
-from lmx_declarations import single, single_from_old
+from lmx_declarations import single, single_from_old, metadata_text, metadata_inspection_text
 
 TYPES_DIR = Path(__file__).resolve().parents[1] / "types"
 sys.path.insert(0, str(TYPES_DIR))
 from c_abi_types import classify_c_type, normalize_base
 
-INPUT_PATHS = (Path(__file__).resolve(), Path(catalog.__file__).resolve(),
+INPUT_PATHS = (Path(__file__).resolve(), Path(__file__).resolve().with_name("lmx_declarations.py"), Path(catalog.__file__).resolve(),
                Path(census.__file__).resolve(), TYPES_DIR / "c_abi_types.py",
                Path(__file__).resolve().with_name("signature_callbacks.py"),
                Path(native_bindings.__file__).resolve(),
@@ -503,13 +503,13 @@ def encode_component(component, plans):
         lines += ["        @: " + PREFIXES[name] + str(i // CHUNK) + " " + catalog.native(tuple(pool.rows[i:i+CHUNK])) for i in range(0, len(pool.rows), CHUNK)]
     lines += ["    ---", "    Entries:"]
     lines += ["        @: " + eid + " " + catalog.native(value) for eid, value in entries]
-    return "\n".join(lines) + "\n"
+    return metadata_text("\n".join(lines) + "\n")
 
 
 def _read_component(path):
     tables, rows, component, table = {name: [] for name in PREFIXES}, [], None, None
     format_, chunk_size, columns, sections, identities = None, None, set(), set(), set()
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in metadata_inspection_text(path.read_text(encoding="utf-8")).splitlines():
         m = re.fullmatch(r"    \[\]char: format (.*)", line)
         if m:
             if format_ is not None:

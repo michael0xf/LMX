@@ -1,0 +1,12 @@
+probe:
+    A:
+        x :int 7
+    Holder:
+        named :@A @A
+        return: int
+        read:
+            return: named\x
+    Seen:
+        from_named :int 0
+    run:
+        Seen\from_named := Holder\read()

@@ -1,2 +1,2 @@
-@db\redis\apr_util\apr_redis_server_t: address := db\redis\apr_util\redis_find_server_hash(rc hash)
-int: hasAddress := address != 0
+address :@db\redis\apr_util\apr_redis_server_t db\redis\apr_util\redis_find_server_hash(rc hash)
+hasAddress :int (address != 0)

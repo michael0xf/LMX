@@ -192,7 +192,7 @@ def system_rows(project):
     start = next(i for i, line in enumerate(lines) if line == '<a id="system-receivers"></a>')
     end = next(i for i in range(start + 1, len(lines)) if lines[i] == '<a id="system-indexof"></a>')
     text = '\n'.join(lines[start:end])
-    names = list(dict.fromkeys(re.findall(r'sys\\([A-Za-z][A-Za-z0-9]*)', text)))
+    names = list(dict.fromkeys(re.findall(r'sys\.([A-Za-z][A-Za-z0-9]*)', text)))
     rows = []
     signatures = {
         'check': 'check(S)', 'checkL3': 'checkL3(S)', 'translate': 'translate(S)',
@@ -205,8 +205,8 @@ def system_rows(project):
         'name': 'name(NAME)', 'priority': 'priority(nameText)', 'eval': 'eval(rawOccurrence)'
     }
     for name in names:
-        first = next(i for i,line in enumerate(lines, 1) if 'sys\\'+name in line)
-        row = dict(name=name, package='sys', target='sys\\'+name,
+        first = next(i for i,line in enumerate(lines, 1) if 'sys.'+name in line)
+        row = dict(name=name, package='sys', target='sys.'+name,
                    signature=signatures.get(name,'see governing source'), source=rel.as_posix(), sourceLine=first,
                    status='NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED', cSymbol='', executed=False)
         if name in {'translate', 'compile'}:
@@ -216,6 +216,8 @@ def system_rows(project):
         ('type','type(var)', '<a id="get-type"></a>', 'graph'),
         ('type@','type@(ptr)', '<a id="get-type"></a>', 'graph'),
         ('choose','choose(T)', '<a id="choose-type-branch"></a>', 'graph'),
+        ('switch','switch(name) / switch(names)', '<a id="choose-type-branch"></a>', 'graph'),
+        ('dispatch','dispatch(methods, code, args)', '<a id="choose-type-branch"></a>', 'call'),
         ('parent','parent(S=current DATA)', '<a id="parent-receiver"></a>', 'graph'),
         ('length','length(S=current DATA)', '<a id="parent-receiver"></a>', 'graph'),
         ('moveField','see governing source', 'The `moveField` method moves', 'graph'),
@@ -289,8 +291,8 @@ def profile_role_rows(project):
         ('bigint','number','## 19. Numeric operations','One semantic extended integer family; provider implementation separate'),
         ('real','number','## 19. Numeric operations','One semantic extended real family; explicit precision/rounding context'),
         ('decimal','number','## 19. Numeric operations','One semantic decimal family; exponent/quantization context'),
-        ('insert','sys\\debug','### Insert new source','Owner-side insertion of exact source with explicit target/context; not seq/insert'),
-        ('interpreter.next','sys\\debug','### Interpreter control','One specific real continuation; no hidden switch from native to interpreter'),
+        ('insert','sys.debug','### Insert new source','Owner-side insertion of exact source with explicit target/context; not seq/insert'),
+        ('interpreter.next','sys.debug','### Interpreter control','One specific real continuation; no hidden switch from native to interpreter'),
         ('table/query/provider','graph','## 21. Tables, queries','Ordinary data/selected profiles; no additional implicit lookup namespace')
     ]:
         i=next(i for i,line in enumerate(lines,1) if line.startswith(anchor))

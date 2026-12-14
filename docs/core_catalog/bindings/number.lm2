@@ -6919,7 +6919,7 @@ number:
                         # print conditions to buffer, in list form
                         # Usage and sources: help/base_mpdecimal.md#method-capi_e760e0d7a553359f
                         lsnprint_flags:
-                            return: c.mpd_lsnprint_flags(dest, nmemb, flags, sys\storage(flag_string))
+                            return: c.mpd_lsnprint_flags(dest, nmemb, flags, sys.storage(flag_string))
                     ---
                     dest_nmemb_flags_signal_string_to_int:
                         dest :@char
@@ -6935,7 +6935,7 @@ number:
                         # print signals to buffer, in list form
                         # Usage and sources: help/base_mpdecimal.md#method-capi_36313788b7d65c73
                         lsnprint_signals:
-                            return: c.mpd_lsnprint_signals(dest, nmemb, flags, sys\storage(signal_string))
+                            return: c.mpd_lsnprint_signals(dest, nmemb, flags, sys.storage(signal_string))
                 ---
                 mixed_ref_const_mpd_t_const_char_ptr_ref_const_mpd_context_t_ref_uint32_t:
                     dec_fmt_ctx_status_to_ref_char:

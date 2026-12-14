@@ -1,6 +1,6 @@
 D: [
     Outer:
         Inner:
-            int: x 1
-    int: y 2
+            x :int 1
+    y :int 2
 ]

@@ -1,8 +1,0 @@
-Example:
-    []int: items
-    return: @
-    run:
-        throws: copy(@FxSum\sum\throws)
-        @: calibrated items * 3
-        @: total FxSum\sum(calibrated)
-        return: (calibrated, \total)

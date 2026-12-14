@@ -1,0 +1,16 @@
+include: "<stdio.h>"
+
+probe:
+    Seen:
+        first :int 0
+        second :int 0
+        eof :int 0
+    run:
+        stream :@ c.tmpfile()
+        c.fputs("AB" stream)
+        c.rewind(stream)
+        Seen\first := c.fgetc(stream)
+        Seen\second := c.fgetc(stream)
+        c.fgetc(stream)
+        Seen\eof := c.feof(stream) != 0
+        c.fclose(stream)

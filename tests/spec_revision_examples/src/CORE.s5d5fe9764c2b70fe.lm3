@@ -1,9 +1,0 @@
-SumSignature :: (int: first second; return: int)
-
-SumContext:
-    int: a b
-    return: int
-    sum:
-        return: a + b
-
-@SumSignature: sumPtr := @SumContext\sum

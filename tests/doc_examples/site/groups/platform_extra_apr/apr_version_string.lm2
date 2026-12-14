@@ -1,2 +1,2 @@
-const: @char: address := os\apr\version_string()
-int: hasAddress := address != 0
+const: address :@char os\apr\version_string()
+hasAddress :int (address != 0)

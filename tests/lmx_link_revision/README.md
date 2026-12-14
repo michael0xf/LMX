@@ -16,6 +16,13 @@ repeated fields, indexed names, repeated declarations, reading a signature,
 a grouped right operand and a producer skipped by short-circuit evaluation.
 
 [Case 005](src/005_duplicate_variable_rejected.lm3) constructs a graph. Both
-fields remain visible. `Owner\[0]x` selects 1 and `Owner\[1]x` selects 2.
-The additional checks on declarations apply when a method uses its parent's
-DATA. See [graph occurrences and call validation](../../docs/spec/LMX_semantics_guide.en.md#graph-field-occurrences).
+fields remain visible. `Owner\(0)x` selects 1 and `Owner\(1)x` selects 2.
+Repeated declarations are allowed; the historical filename is not a current
+refusal expectation. See [graph occurrences and call validation](../../docs/spec/LMX_semantics_guide.en.md#graph-field-occurrences).
+
+Cases 003 and 009 explicitly register their ordinary method address and binary
+template in `sys.operators` before translating/grouping the probe. Their
+`pretranslation_setup` records this dependency. The template has one left and
+one right side; a service type argument does not consume either side. No
+`PRIORITY`-based implicit operator discovery is assumed. All current sources
+and expected observations remain **PENDING_KERNEL3 / NOT_RUN**.

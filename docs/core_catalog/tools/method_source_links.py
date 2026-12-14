@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 
 from build_c_catalog import NativeReader, Pool, catalog_dir, ident, read_component
+from lmx_declarations import metadata_inspection_text
 
 
 @dataclass(frozen=True)
@@ -56,7 +57,7 @@ def enrich_source_catalogue(records, catalogue, snapshots=None):
 
     schema = capture(catalog_dir(catalogue) / "schema.lmx")
     models = Pool()
-    for line in schema.read_text().splitlines():
+    for line in metadata_inspection_text(schema.read_text()).splitlines():
         if match := re.fullmatch(r"        @: m[0-9]+ (.*)", line):
             models.rows.append(NativeReader(match[1]).read())
     if not models.rows:
@@ -68,7 +69,7 @@ def enrich_source_catalogue(records, catalogue, snapshots=None):
         if parsed.cid != component:
             raise ValueError("Source catalogue component mismatch: " + str(source))
         positions = defaultdict(list)
-        for number, line in enumerate(source.read_text().splitlines(), 1):
+        for number, line in enumerate(metadata_inspection_text(source.read_text()).splitlines(), 1):
             if match := re.match(r"^        @: (capi_[A-Za-z0-9_]+) ", line):
                 positions[match[1]].append(number)
         for record in wanted:

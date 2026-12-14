@@ -1,2 +1,2 @@
-const: @char: address := number\decimal\decnumber\decSingleVersion()
-int: hasAddress := address != 0
+const: address :@char number\decimal\decnumber\decSingleVersion()
+hasAddress :int (address != 0)

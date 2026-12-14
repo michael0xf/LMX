@@ -109,7 +109,7 @@ C99Help_geospatial_geodesic:
             observeDistanceMeters :@C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters
             return: int
             check:
-                throws: copy(@observeDistanceMeters\throws)
+                throws: copy(@(observeDistanceMeters\throws))
                 savedDistanceMeters :@C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters observeDistanceMeters
                 const: input00_00 :@geo\geodesic\struct_geod_geodesic g
                 double:

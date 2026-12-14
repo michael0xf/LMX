@@ -5,10 +5,10 @@ include: "../bindings/extensions/systems_microtar.lm2"
 MoreSystemsTarMember:
     return: int
     run:
-        archive\microtar\mtar_t: tar
-        archive\microtar\mtar_header_t: header
-        []char: text := "milk, bread"
-        [12]char: restored
+        tar :archive\microtar\mtar_t
+        header :archive\microtar\mtar_header_t
+        text :[]char "milk, bread"
+        restored :[12]char
         Standard\memset(@restored[0] 0 12)
         Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
         Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())

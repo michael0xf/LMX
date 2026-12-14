@@ -1,0 +1,151 @@
+include: "<stddef.h>"
+
+# Check of the function emission (L1EmitFn, kernel/l1_emit_fn.lm2, P2-C-BODIES section 7n) on exact texts: the C name of a method
+# by its path (the path rule, with the FNV-1a hashes of the paths computed apart), the names of one unit (kept for their path,
+# refused for another path, forgotten by unit_begin), and the text of a method. An exported method keeps its written name and is
+# the former reference lm_p0_line_break_width_at, byte for byte, without a static prefix (l1trans.lm1.c:362-377); a method that is
+# not exported takes the path name with the static prefix. The checks call the flat entries of the module, which take their
+# inputs as named actuals. Each failed check returns its own code.
+L1EmitFnCheck:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        result :int L1EmitFnCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_emit_fn: PASS")
+        return: result
+    arena_root:
+        arena :@KernelArena
+        return: int
+        # the text is the expected one when the two are equal byte for byte
+        same:
+            @char: text expected
+            return: int
+            run:
+                if: text = 0 || expected = 0
+                    return: 1
+                count :size_t Memory\text\measure(expected)
+                if: Memory\text\measure(text) != count
+                    return: 1
+                if: Memory\left_right_count\compare(text expected count) != 0
+                    return: 1
+                return: 0
+        ---
+        checks:
+            # the C name of a method is l_ + the readable path + _ + the FNV-1a hash of the full path (section 7n)
+            clock_name :@char L1EmitFn\c_name_of(function_path := "Clock\\ulong\\now")
+            if: clock_name = 0
+                return: 10
+            if: same\run(clock_name "l_Clock_ulong_now_14bc9bfa61860438") != 0
+                return: 11
+            # two groups, each with a refuse method, give two different names
+            @char:
+                refusal_name := L1EmitFn\c_name_of(function_path := "refusal\\refuse")
+                other_name := L1EmitFn\c_name_of(function_path := "other\\refuse")
+            if: refusal_name = 0 || other_name = 0
+                return: 12
+            if: same\run(refusal_name "l_refusal_refuse_5a30c5f8e27c3d09") != 0
+                return: 13
+            if: same\run(other_name "l_other_refuse_9078d1d6313f35df") != 0
+                return: 14
+            if: same\run(refusal_name other_name) = 0
+                return: 15
+            # two groups, each with a refuse method, give two different names in one unit, and the functions follow in order
+            two_groups :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "refusal:\n    refuse:\n        return\nother:\n    refuse:\n        return\n"))
+            if: two_groups = 0
+                return: 20
+            # the functions of the unit are the work of its binding (section 7q): both refuse methods are entries here
+            two_work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: two_work = 0
+                return: 23
+            two_first_cell :@@ L1Graph\slot_at\address(two_groups 0U)
+            two_first :@KernelLmx two_first_cell@
+            two_first_method :@@ L1Graph\slot_at\address(two_first 0U)
+            two_method_a :@KernelLmx two_first_method@
+            two_second_cell :@@ L1Graph\slot_at\address(two_groups 1U)
+            two_second :@KernelLmx two_second_cell@
+            two_second_method :@@ L1Graph\slot_at\address(two_second 0U)
+            two_method_b :@KernelLmx two_second_method@
+            if: Binding\work_method\add(two_work two_method_a) < 0 || Binding\work_method\add(two_work two_method_b) < 0
+                return: 24
+            two_text :@char L1EmitFn\unit_text(arena := arena, unit_body := two_groups, work := two_work)
+            if: two_text = 0
+                return: 21
+            if: same\run(two_text "static void l_refusal_refuse_5a30c5f8e27c3d09(void)\n{\n    return;\n}\nstatic void l_other_refuse_9078d1d6313f35df(void)\n{\n    return;\n}\n") != 0
+                return: 22
+            # an exported method keeps its written name: the former reference lm_p0_line_break_width_at, byte for byte
+            unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "line_break_width:\n    immutable: source :@char\n    length :size_t\n    index :size_t\n    return: size_t\n    lm_p0_line_break_width_at:\n        if: index >= length\n            return: 0U\n        if: source[index] = 13\n            if: index + 1U < length && source[index + 1U] = 10\n                return: 2U\n            return: 1U\n        if: source[index] = 10\n            return: 1U\n        return: 0U\n"))
+            if: unit = 0
+                return: 30
+            group_cell :@@ L1Graph\slot_at\address(unit 0U)
+            group_value :@KernelLmx group_cell@
+            group_count :size_t L1Graph\slots\count(group_value)
+            method_cell :@@ L1Graph\slot_at\address(group_value group_count - 1U)
+            @KernelLmx: method_name := L1Graph\cell_name\lookup(arena method_cell), method_code := method_cell@
+            exported_text :@char L1EmitFn\function_text(arena := arena, function_data := group_value, function_code := method_code, function_method := method_name, function_path := "line_break_width\\lm_p0_line_break_width_at", function_exported := 1)
+            if: exported_text = 0
+                return: 32
+            if: same\run(exported_text "size_t lm_p0_line_break_width_at(const char * source, size_t length, size_t index)\n{\n    if (index >= length) {\n    return 0U;\n    }\n    if (source[index] == 13) {\n    if (index + 1U < length && source[index + 1U] == 10) {\n    return 2U;\n    }\n    return 1U;\n    }\n    if (source[index] == 10) {\n    return 1U;\n    }\n    return 0U;\n}\n") != 0
+                return: 33
+            # the same method, not exported: the path name with the static prefix, and the same body
+            static_text :@char L1EmitFn\function_text(arena := arena, function_data := group_value, function_code := method_code, function_method := method_name, function_path := "line_break_width\\lm_p0_line_break_width_at", function_exported := 0)
+            if: static_text = 0
+                return: 34
+            if: same\run(static_text "static size_t l_line_break_width_lm_p0_line_break_width__fa69a18f0db71258(const char * source, size_t length, size_t index)\n{\n    if (index >= length) {\n    return 0U;\n    }\n    if (source[index] == 13) {\n    if (index + 1U < length && source[index + 1U] == 10) {\n    return 2U;\n    }\n    return 1U;\n    }\n    if (source[index] == 10) {\n    return 1U;\n    }\n    return 0U;\n}\n") != 0
+                return: 35
+            # a method with no return: void, and (void) as its parameter list
+            L1EmitFn\unit_begin()
+            reset_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "reset:\n    lm_reset_state:\n        return\n"))
+            if: reset_unit = 0
+                return: 40
+            reset_cell :@@ L1Graph\slot_at\address(reset_unit 0U)
+            reset_group :@KernelLmx reset_cell@
+            reset_count :size_t L1Graph\slots\count(reset_group)
+            reset_method :@@ L1Graph\slot_at\address(reset_group reset_count - 1U)
+            @KernelLmx: reset_name := L1Graph\cell_name\lookup(arena reset_method), reset_code := reset_method@
+            reset_text :@char L1EmitFn\function_text(arena := arena, function_data := reset_group, function_code := reset_code, function_method := reset_name, function_path := "reset\\lm_reset_state", function_exported := 1)
+            if: reset_text = 0
+                return: 42
+            if: same\run(reset_text "void lm_reset_state(void)\n{\n    return;\n}\n") != 0
+                return: 43
+            # a CODE method with locals (section 7n): a typed record is its declaration in place and then its value as an assignment, a
+            # declaration with no value is its declaration only, and a Structure named by a TYPE takes the rest of it as its value
+            local_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "counting:\n    return: uint\n    count_twice:\n        total :uint 0U\n        step :int\n        wide :ulong (total_count + 1U)\n        return: total\n"))
+            if: local_unit = 0
+                return: 50
+            local_group_cell :@@ L1Graph\slot_at\address(local_unit 0U)
+            local_group :@KernelLmx local_group_cell@
+            local_count :size_t L1Graph\slots\count(local_group)
+            local_method_cell :@@ L1Graph\slot_at\address(local_group local_count - 1U)
+            @KernelLmx:
+                local_method_name := L1Graph\cell_name\lookup(arena local_method_cell)
+                local_method_code := local_method_cell@
+            local_text :@char L1EmitFn\function_text(arena := arena, function_data := local_group, function_code := local_method_code, function_method := local_method_name, function_path := "counting\\count_twice", function_exported := 1)
+            if: local_text = 0
+                return: 51
+            if: same\run(local_text "unsigned int count_twice(void)\n{\n    unsigned int total = 0U;\n    int step;\n    unsigned long wide = total_count + 1U;\n    return total;\n}\n") != 0
+                return: 52
+            # an external group exports its method under the written name, and a prototype group gives no function (section 21)
+            export_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    lm_exported:\n        return\nprototype:\n    lm_declared:\n        return: size_t\n        x :size_t\n"))
+            if: export_unit = 0
+                return: 60
+            export_text :@char L1EmitFn\unit_text(arena := arena, unit_body := export_unit)
+            if: export_text = 0
+                return: 61
+            if: same\run(export_text "void lm_exported(void)\n{\n    return;\n}\n") != 0
+                return: 62
+            return: 0

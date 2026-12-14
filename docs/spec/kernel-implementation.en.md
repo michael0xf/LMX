@@ -66,7 +66,7 @@ removed; `\` remains lexical.
 
 The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `x :int (2 + 2)` yields a leaf `x` holding `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`. The write to `x` and the call to `f` await execution. In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at execution. [Primitives in the graph](LMX_semantics.en.md#primitive-graph-values).
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common value-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. When the builder replaces an intermediate `literal_spelling` with a numeric record, it explicitly transfers the name to the new value address. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 Import, copying, merging, argument binding, and expression planning do not rewrite their source
 receiver records. Ordinary explicit graph assignment can replace any receiver structure,
@@ -136,7 +136,7 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
 | Stage | Responsibility | What survives the stage |
 |---|---|---|
 | P0 parser | Preserve groups, order, source positions, lexical links and atom spellings | Input for the builder |
-| Graph builder | Group expressions, fold known primitive values and associate names with slot addresses | The Lmx graph, typed records and name table |
+| Graph builder | Group expressions, fold known primitive values and associate names with value addresses | The Lmx graph, typed records and name table |
 | Interpreter | Use the binary R0 entry and read the graph under current roles/namespace; execute reached operations | Program-authorized graph changes and ordinary live execution state |
 | Translator | Analyze the same graph and emit L1/C/native; use common admission and expression rules | Generated code and successful explicit call/native installations |
 | Generated loader | Allocate records and restore the same links/names through common constructors; restore native bindings in existing call tables | The restored clean graph and legitimate arena tables |
@@ -187,7 +187,7 @@ and no future T cell or inner record reserved. The layout is not a C union.
 
 There are three storage cases.
 
-1. A word carrying only a name needs a single TypeRef. A declaration without a value also has `sizeof(value) = 0`. The common slot-address-to-name table holds all names and reuses one canonical string address for identical spellings. Brackets and separators receive no names.
+1. A word carrying only a name needs a single TypeRef. A declaration without a value also has `sizeof(value) = 0`, but every such atom still receives its own record address; equal absence types do not share one named record. The common value-address-to-name table holds all names and reuses one canonical string address for identical spellings. Brackets and separators receive no names.
 2. A finished primitive in a declaration, assignment or argument occupies `value`. The leaf in `i :int 5` has name `i` and record `{int 5}`. A number occupying its own slot in an expression has both a name and a numeric value. The name preserves its exact spelling. For instance, `0x7` remains the key after the builder fills in `{typeHex 7}`. The special TYPE describes the literal family and numeric representation. The interpreter can use the number without repeated text conversion.
 3. LMX Structures themselves, of every kind, custom ones and arrays included; the contents of `value` depend
    on the `type` field of the `{type value}` record and how the arena is organized, as described above.
@@ -407,7 +407,7 @@ in pointer context. Indexability alone does not validate a graph record.
 Named Array writes copy admitted elements into existing storage; ordinary pointer writes
 use pointer/address admission or target-write behavior from the obtained RHS type,
 including numeric-address conversion under `satisfies`. Raw `[]@` element
-writes replace the stored address while preserving the slot's name. Dense int
+writes into a raw view of graph storage replace the stored address; name lookup then reads the name of the new target value. Dense int
 element writes store ints. [Storage contract](ARRAY_STORAGE.en.md#direct-storage).
 
 <a id="get-descriptor"></a>
@@ -743,7 +743,7 @@ The actual `parent(C)`, including `0`, determines the DATA declarations and argu
 
 With a shared declaration `x :int 1`, let `run` set `x := 5`. A direct sibling `set()` gets its own initial 5 and `set(7)` gets 7. Writing `x := 10` in either call leaves 5 in `run`. In `nested\change` with no own `x` the same write changes the place in `run` to 10. The graph retains 1 throughout. Only explicit supply in the current invocation counts for `required`.
 
-Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no CODE locals without `context`. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
+Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. A free name in nested CODE can resolve to an already reached local place in an active lexical frame, including a CODE declaration. This lexical access requires no `context`; a same-named own declaration in the callee retains its own place. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
 
 <a id="call-frame-20261115"></a>
 ### Call-local declarations and passed forms
@@ -842,12 +842,12 @@ Language operator and receiver words use these same canonical strings and ordina
 
 ### 5.1. Address to name
 
-The common `{address, name}` table associates addressable occurrences with canonical name strings. Pointer-array occurrences use their storage addresses; named dense elements use their element addresses. This covers direct declarations, grouped dense declarations, uninitialized source descriptions and numeric literals without a second name table. Replacing a pointer in a named slot preserves that slot's name; copying or releasing an occurrence creates or removes its corresponding row.
+The common `{address, name}` table associates value addresses with canonical name strings. For a Structure field, the key is the value address stored in its slot, not the address of the slot. A named dense element, including a pointer element of `[]@`, uses its own element address, not its pointee. This covers direct declarations, grouped dense declarations, source descriptions without a value and numeric literals without a second name table. Ordinary writes to a named value keep its address and name. Replacing a raw pointer in Structure storage instead selects another value and that value's name. Copying the stored address shares the existing name; a builder or deep-copy operation explicitly binds the name when it creates a new record. Releasing one alias does not remove the name of a value that remains live.
 
 <a id="names-not-at-execution"></a>
-The slot-address-to-name table supports name resolution, field selection and graph output. The interpreter compares canonical name pointers. Once a name is resolved, data access needs only addresses and indexes. Native L2 performs no name lookup. A system method retrieves the name for a known address. Searching the compilation catalogue by name returns all matching occurrences.
+The value-address-to-name table supports name resolution, field selection and graph output. The interpreter compares canonical name pointers. Once a name is resolved, data access needs only addresses and indexes. Native L2 performs no name lookup. A system method retrieves the name for a known address. Searching the compilation catalogue by name returns all matching occurrences.
 
-A pointer to a Structure holds the address of its body. When printing `ptr :@Struct @Struct`, the serializer uses the known slot or searches the specified owner's slots for the occurrence. Two slots with different names can share a target. If the owner is unknown or several slots match, the body address alone cannot identify a name.
+A pointer variable and its target have distinct value addresses. In `ptr :@Struct @Struct`, the pointer variable's value address carries the name `ptr`, while the target body's address carries the name `Struct`. Two separately named pointer variables may hold the same target address. Two Structure storage slots holding the same value address observe that value's same name. The table retrieves the name directly from the known value address; selecting one occurrence among repeated references still requires the containing Structure and, when ambiguous, an occurrence number.
 
 The elements of a Structure start directly at element zero of its `storage`; there is no
 hidden service element before them (the author's clarifications of 2026-11-30).

@@ -13,6 +13,7 @@ import threading
 
 from .backend import Backend, WorkerError
 from .tool_registry import TOOLS, BY_NAME, arguments, route
+from tools.lmx_dev.incidents import record
 
 
 VERSIONS = ("2025-11-25", "2025-06-18")
@@ -61,6 +62,25 @@ class Server:
         message["error" if error else "result"] = ({"code": error.code, "message": str(error)} if error else result)
         self.send(message)
 
+    def result(self, request_id, name, payload, failed=False, kind=None):
+        """Keep the native service's incident evidence on the stdlib transport."""
+        config = getattr(self.backend, "config", None)
+        note = record(config, name, request_id, payload, kind) if config is not None else None
+        if note and note["kind"] == "serverError":
+            payload = {**payload, "serverIssue": note}
+            failed = True
+        result = tool_result(payload, failed)
+        metadata = {}
+        if note:
+            metadata["lmx-dev/incident"] = note
+            result["content"].append({"type": "text", "text": note["message"]})
+        stale = self.backend.status(TOOLS, self.version)
+        if name != "service_status" and stale["stale"]:
+            metadata.update(serverStale=True, action=stale["action"])
+        if metadata:
+            result["_meta"] = metadata
+        return result
+
     async def execute_tool(self, request_id, name, supplied):
         try:
             values = arguments(name, supplied)
@@ -70,22 +90,20 @@ class Server:
                 payload = {**payload, "server": self.backend.status(TOOLS, self.version)}
             failed = (payload.get("execution") in {"protocolError", "crash", "unavailable", "timeout", "resourceLimit"}
                       or payload.get("status") in {"invalidRequest", "indexError"})
-            result = tool_result(payload, failed)
-            stale = self.backend.status(TOOLS, self.version)
-            if name != "service_status" and stale["stale"]:
-                result["_meta"] = {"serverStale": True, "action": stale["action"]}
-            self.respond(request_id, result=result)
+            self.respond(request_id, result=self.result(request_id, name, payload, failed))
         except asyncio.CancelledError:
             # MCP cancellation is a notification; do not send a late response.
             raise
         except (ValueError, WorkerError) as error:
             payload = {"execution": "protocolError", "result": "indeterminate",
                        "errorType": getattr(error, "kind", type(error).__name__), "message": str(error)}
-            self.respond(request_id, result=tool_result(payload, True))
+            kind = "requestError" if isinstance(error, ValueError) or getattr(error, "kind", None) == "ValueError" else "serverError"
+            self.respond(request_id, result=self.result(request_id, name, payload, True, kind))
         except Exception as error:
             print(f"astra-mcp tool failure: {type(error).__name__}: {error}", file=sys.stderr)
-            self.respond(request_id, result=tool_result({"execution": "protocolError", "result": "indeterminate",
-                         "errorType": type(error).__name__, "message": str(error)}, True))
+            self.respond(request_id, result=self.result(request_id, name,
+                         {"execution": "protocolError", "result": "indeterminate",
+                          "errorType": type(error).__name__, "message": str(error)}, True, "serverError"))
         finally:
             self.pending.pop(request_id, None)
 
@@ -138,7 +156,7 @@ class Server:
                 self.version = params["protocolVersion"] if params["protocolVersion"] in VERSIONS else VERSIONS[0]
                 self.state = "initializing"
                 self.respond(request_id, result={"protocolVersion": self.version, "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "astra-mcp-stdlib", "version": "1.1.0"},
+                    "serverInfo": {"name": getattr(self.backend, "implementation", "astra-mcp-stdlib"), "version": "1.2.0"},
                     "instructions": "Current LMX document rules and restored JS syntax checks. "
                                     "Unsupported syntax is reported separately; parsing is not semantic admission. "
                                     "Other backend gates remain unchanged."})

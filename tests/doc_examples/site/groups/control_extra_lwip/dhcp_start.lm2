@@ -1,2 +1,2 @@
-net\lwip\err_t: observed := net\lwip\dhcp_start(netif)
-int: matched := observed = expectedStatus
+observed :net\lwip\err_t net\lwip\dhcp_start(netif)
+matched :int (observed = expectedStatus)

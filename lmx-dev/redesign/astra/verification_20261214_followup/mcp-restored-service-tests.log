@@ -1,0 +1,7 @@
+s.....................................{"server":"lmx-dev-python","incidentId":"20261214-180107-c143ac8f43ef","kind":"sourceRejected","operation":"check_file","requestId":7,"receipt":null,"log":null,"message":"LMX-DEV PRODUCER REJECTION [20261214-180107-c143ac8f43ef]. Read the diagnostic or build log and correct the checked input. Detail: bad source"}
+.sandbox-build log: /tmp/tmppd_9bs_o/runs/sandbox-builds/20261214-180107-ea96e089b301/output.log
+........................
+----------------------------------------------------------------------
+Ran 63 tests in 15.003s
+
+OK (skipped=1)

@@ -87,7 +87,7 @@ C99Help_storage_extra_spiffs:
             observeBuf :@C99Help_storage_extra_spiffs\Contracts\ObserveBuf
             return: int
             check:
-                throws: copy(@observeBuf\throws)
+                throws: copy(@(observeBuf\throws))
                 savedBuf :@C99Help_storage_extra_spiffs\Contracts\ObserveBuf observeBuf
                 input00_00 :@fs\spiffs\spiffs fs
                 input00_01 :fs\spiffs\spiffs_file fh

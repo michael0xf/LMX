@@ -1,5 +1,5 @@
 NodeElements:
-    const: @ml\kann\kad_node_t: node
+    const: node :@ml\kann\kad_node_t
     return: int
     run:
         return: ml\kann\kad_len(node)

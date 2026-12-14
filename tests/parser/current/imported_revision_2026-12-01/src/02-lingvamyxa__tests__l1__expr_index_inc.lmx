@@ -1,5 +1,5 @@
 take:
-    int: value
+    value :int
     return: int
     run:
         return: value
@@ -8,9 +8,9 @@ external:
     main:
         return: int
         run:
-            []int: xs []
-            sys\resize(xs; 4)
-            int: i 1
+            xs :[]int []
+            sys.resize(xs; 4)
+            i :int 1
             xs[0] := 10
             xs[1] := 20
             xs[2] := 30

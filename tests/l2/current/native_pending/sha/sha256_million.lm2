@@ -7,8 +7,8 @@ include: "<stdio.h>"
 run:
     return: int
     run:
-        @char: a c.malloc(1000000U)
-        @char: got c.calloc(65U, 1U)
+        a :@char c.malloc(1000000U)
+        got :@char c.calloc(65U, 1U)
         if: a = 0 || got = 0
             return: 80
         c.memset(a, 97, 1000000U)

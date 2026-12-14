@@ -1,6 +1,6 @@
 {
   "schema": "lmx-draft-examples-cases-v1",
-  "revision": "2026-12-11",
+  "revision": "2026-12-14",
   "status": "DRAFT_PENDING_PRODUCTION",
   "execution": {
     "production_p0": "NOT_RUN",
@@ -133,8 +133,8 @@
       "id": "runtime_table",
       "canonical": "docs/runtime_server/examples/01_table_and_tree.lmx",
       "mirror": "src/runtime_server/01_table_and_tree.lmx",
-      "sha256": "0b6bd1aca4265cad94ac8c3cf0d9731cf646619b5ca9b7d7bb94bb389565f098",
-      "bytes": 1416,
+      "sha256": "ec9ba41e180bbb2cd373cfd9c94491ef0e6141ec1f64aa61adcbecc773b102f7",
+      "bytes": 1369,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -171,14 +171,15 @@
         }
       ],
       "incoming_sha256": "18ee54fb1589c1ddd2ce2ceb7d572275098ca7da83ad9f4712e3509f80435351",
-      "source_revision_id": "runtime_table.v5.9ea7c47505c6"
+      "source_revision_id": "runtime_table.20261214.ec9ba41e180b",
+      "previous_source_sha256": "0b6bd1aca4265cad94ac8c3cf0d9731cf646619b5ca9b7d7bb94bb389565f098"
     },
     {
       "id": "runtime_ask",
       "canonical": "docs/runtime_server/examples/02_user_ask.lmx",
       "mirror": "src/runtime_server/02_user_ask.lmx",
-      "sha256": "31e9ba905350d8b12e98ecf44691dce811a6f5f2882070ab29946daa6815e2ce",
-      "bytes": 1071,
+      "sha256": "ee1487b034eccdac7f199af60423199eddc55bd7cc6e7df6bec2ab53ad1c16ec",
+      "bytes": 957,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -236,14 +237,16 @@
           "required_inputs": [],
           "declared_return": null
         }
-      ]
+      ],
+      "previous_source_sha256": "31e9ba905350d8b12e98ecf44691dce811a6f5f2882070ab29946daa6815e2ce",
+      "source_revision_id": "runtime_ask.20261214.ee1487b034ec"
     },
     {
       "id": "runtime_messages",
       "canonical": "docs/runtime_server/examples/03_local_messages.lmx",
       "mirror": "src/runtime_server/03_local_messages.lmx",
-      "sha256": "23720296e716c24a4ef8d25ed7ae8277afa4edd6238fe60a50e722f7727f3b23",
-      "bytes": 1549,
+      "sha256": "92e67419a75f4d766a0a1e2cf78fa9fcf03ba5ba5f0dc667d8d52bdaef494415",
+      "bytes": 1511,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -334,14 +337,16 @@
           "required_inputs": [],
           "declared_return": null
         }
-      ]
+      ],
+      "previous_source_sha256": "23720296e716c24a4ef8d25ed7ae8277afa4edd6238fe60a50e722f7727f3b23",
+      "source_revision_id": "runtime_messages.20261214.92e67419a75f"
     },
     {
       "id": "map_messages",
       "canonical": "docs/com.mtk.map/examples/message_case.lmx",
       "mirror": "src/com.mtk.map/examples/message_case.lmx",
-      "sha256": "89cc0e4c973ddffff5baeb15f68abc9fa8488a37196a41ff3439f153b138adba",
-      "bytes": 1427,
+      "sha256": "2b9be308f2585efc8516fe7423e3d41da0efb42352779eb1b7d28033e3899032",
+      "bytes": 1411,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -538,14 +543,15 @@
         }
       ],
       "incoming_sha256": "1a777361bc9ea752d841f38bbd6115fee77a95adaaa09780645f0087a5157c99",
-      "source_revision_id": "map_messages.v5.cf31b8e75bac"
+      "source_revision_id": "map_messages.20261214.2b9be308f258",
+      "previous_source_sha256": "89cc0e4c973ddffff5baeb15f68abc9fa8488a37196a41ff3439f153b138adba"
     },
     {
       "id": "map_tags",
       "canonical": "docs/com.mtk.map/examples/tag_cases.lmx",
       "mirror": "src/com.mtk.map/examples/tag_cases.lmx",
-      "sha256": "241180324a48dc62512a5fc96e8a719c165460bbea1716c7a8d6cef8e14c24c2",
-      "bytes": 7873,
+      "sha256": "5ec5cabc42f8121df29956d957589f95af7c73eb857c9a5ed31c8b9037446290",
+      "bytes": 7915,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -640,14 +646,15 @@
         }
       ],
       "incoming_sha256": "902caaf59451f1a83472af7c9dc85f93ad7395333d1e2a425c7e93c3ceaa824f",
-      "source_revision_id": "map_tags.v5.de1ee7af0787"
+      "source_revision_id": "map_tags.20261214.5ec5cabc42f8",
+      "previous_source_sha256": "241180324a48dc62512a5fc96e8a719c165460bbea1716c7a8d6cef8e14c24c2"
     },
     {
       "id": "p0_integration",
       "canonical": "docs/com.mtk.map/p0/example.lmx",
       "mirror": "src/com.mtk.map/p0/example.lmx",
-      "sha256": "d0a4a1a13915bd7982ae356cf1f91ee3a02709ed608420dbdceaa6736dfe362b",
-      "bytes": 7567,
+      "sha256": "e66e3ea51ccc11a8af7448432eea82edbb46f26bc1349c57701a5476c9e128ae",
+      "bytes": 7581,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -815,14 +822,15 @@
         }
       ],
       "incoming_sha256": "0f1748c102794e895d1d6923646799e5a94861e4c4e5d723b13ea13bdbb15214",
-      "source_revision_id": "p0_integration.v5.3becaa80c6b2"
+      "source_revision_id": "p0_integration.20261214.e66e3ea51ccc",
+      "previous_source_sha256": "d0a4a1a13915bd7982ae356cf1f91ee3a02709ed608420dbdceaa6736dfe362b"
     },
     {
       "id": "p0_cases",
       "canonical": "docs/com.mtk.map/p0/cases.lmx",
       "mirror": "src/com.mtk.map/p0/cases.lmx",
-      "sha256": "f58ba262d92211ff5e2d557d023712680ca562789f3921465fd5f3561b50681b",
-      "bytes": 2973,
+      "sha256": "da0aeab76a8a5073e8109a51f89c46c64da4a1807bfff5255025decba9f71808",
+      "bytes": 2987,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -922,14 +930,15 @@
         }
       ],
       "incoming_sha256": "0470eea134855268d0f203aa48d33230753af7ac2adb71996ed662e56d80e310",
-      "source_revision_id": "p0_cases.v5.3349e9ab2ff1"
+      "source_revision_id": "p0_cases.20261214.da0aeab76a8a",
+      "previous_source_sha256": "f58ba262d92211ff5e2d557d023712680ca562789f3921465fd5f3561b50681b"
     },
     {
       "id": "c_sqrt_wrapper",
       "canonical": "docs/core_catalog/core/wrapper_examples.lm2",
       "mirror": "src/core_catalog/wrapper_examples.lm2",
-      "sha256": "938b52db76c4d85fae86f4062a58d4f1aeeb1a018f649c45461add259db36bfa",
-      "bytes": 779,
+      "sha256": "679abcc9720551e6c2994ca8a1fba050db189a80380581af2ce364d86ab223d1",
+      "bytes": 776,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -967,14 +976,15 @@
       ],
       "aliases": [
         {
-          "entry": "mathExample\\@\\sqrt",
+          "entry": "mathExample\\sqrt",
           "target": "mathExample\\sqrtContext\\sqrt",
-          "written_target": "@sqrtContext\\sqrt",
+          "written_target": "@(sqrtContext\\sqrt)",
           "address_of_named_code": true
         }
       ],
       "incoming_sha256": "4e2ad3a9167f7f966abd37cdfcdb460467b674ae66d449e26bafc13af43c123e",
-      "source_revision_id": "c_sqrt_wrapper.v5.d417e31d9c87"
+      "source_revision_id": "c_sqrt_wrapper.20261214.679abcc97205",
+      "previous_source_sha256": "938b52db76c4d85fae86f4062a58d4f1aeeb1a018f649c45461add259db36bfa"
     }
   ],
   "cases": [
@@ -2454,7 +2464,7 @@
     {
       "id": "CW01_alias_positive",
       "source_id": "c_sqrt_wrapper",
-      "entry": "mathExample\\@\\sqrt",
+      "entry": "mathExample\\sqrt",
       "arguments": {
         "value": 9.0
       },
@@ -2488,7 +2498,7 @@
     {
       "id": "CW02_zero",
       "source_id": "c_sqrt_wrapper",
-      "entry": "mathExample\\@\\sqrt",
+      "entry": "mathExample\\sqrt",
       "arguments": {
         "value": 0.0
       },
@@ -2518,7 +2528,7 @@
     {
       "id": "CW03_negative_domain",
       "source_id": "c_sqrt_wrapper",
-      "entry": "mathExample\\@\\sqrt",
+      "entry": "mathExample\\sqrt",
       "arguments": {
         "value": -1.0
       },
@@ -2550,7 +2560,7 @@
     {
       "id": "CW04_fresh_value_absent",
       "source_id": "c_sqrt_wrapper",
-      "entry": "mathExample\\@\\sqrt",
+      "entry": "mathExample\\sqrt",
       "arguments": {},
       "setup": [
         "Use a fresh DATA context with no current value and no active lexical DATA owner supplying value."
@@ -2602,7 +2612,7 @@
       "expected": {
         "status": "PENDING_PRODUCTION_OBSERVATION",
         "observations": [
-          "The nullary client calls mathExample\\@\\sqrt with literal 9.0 and returns 3.0.",
+          "The nullary client calls mathExample\\sqrt with literal 9.0 and returns 3.0.",
           "Its declared NumericDomain catch is present but is not reached by this positive-input case. The separate negative alias case does not count as execution of the client catch."
         ],
         "return_value": 3.0
@@ -2611,7 +2621,7 @@
     {
       "id": "CW06_lexical_value",
       "source_id": "c_sqrt_wrapper",
-      "entry": "mathExample\\@\\sqrt",
+      "entry": "mathExample\\sqrt",
       "arguments": {},
       "setup": [
         "Invoke while the actual lexical sqrtContext DATA frame is active and its value is 81.0 after ordinary argument admission; leave the source double:value declaration uninitialized."
@@ -2645,5 +2655,6 @@
     "Existing tag/p0 expectations retain their own NOT_RUN status; exact mirrors do not upgrade it.",
     "No full binding inventory, implementation-only adapters, historical retired sources or unmodified examples are duplicated.",
     "The source client hardcodes sqrt(9.0); exercising its NumericDomain catch would need an additional call scenario, not a success claim for this positive-input mirror."
-  ]
+  ],
+  "source_profile": "repair-2026-12-14"
 }

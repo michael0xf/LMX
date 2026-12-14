@@ -1,0 +1,13 @@
+Producer:
+    calls :int 0
+    return: int
+    make:
+        \calls += 1
+        return: 9
+
+LocalCode:
+    return: int
+    demo:
+        i :int Producer\make()
+        i := 12
+        return: i

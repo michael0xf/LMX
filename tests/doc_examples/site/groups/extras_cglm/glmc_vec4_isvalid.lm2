@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := math\linear\cglm\glmc_vec4_isvalid(v)
+matches :int 0
+flag :native_bool math\linear\cglm\glmc_vec4_isvalid(v)
 if: flag
     matches += 1

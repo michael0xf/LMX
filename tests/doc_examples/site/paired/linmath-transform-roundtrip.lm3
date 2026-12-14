@@ -17,7 +17,7 @@ LinmathTransformRoundtrip:
         Standard\assert(world[1] = 0.0)
         Standard\assert(world[2] = 8.0)
         Standard\assert(world[3] = 1.0)
-        int: i := 0
+        i :int 0
         while: i < 4
             Standard\assert(math\fabs(restored[i] - local[i]) < 1e-6)
             i := i + 1

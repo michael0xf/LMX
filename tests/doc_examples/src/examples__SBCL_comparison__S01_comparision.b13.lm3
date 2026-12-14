@@ -1,0 +1,17 @@
+Example:
+    items :[]int
+    int: gain offset
+    return: @
+    run:
+        throws: copy(@(sys.resize\throws))
+        calibrated :[]int []
+        sys.resize(calibrated, length(items))
+        int:
+            total := 0
+            i := 0
+        while: i < length(items)
+            value :int (items[i] * gain + offset)
+            calibrated[i] := value
+            total += value
+            i += 1
+        return: (calibrated; total)

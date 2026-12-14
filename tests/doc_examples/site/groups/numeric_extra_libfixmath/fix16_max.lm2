@@ -1,6 +1,6 @@
 ReadFix16Max:
-    number\fixed\libfixmath\fix16_t: x
-    number\fixed\libfixmath\fix16_t: y
+    x :number\fixed\libfixmath\fix16_t
+    y :number\fixed\libfixmath\fix16_t
     return: number\fixed\libfixmath\fix16_t
     run:
         return: number\fixed\libfixmath\fix16_max(x y)

@@ -1,0 +1,20 @@
+Services:
+    return: int
+    answer:
+        return: 42
+    fallback:
+        return: 0
+
+Locator:
+    key :int
+    return: @
+    resolve:
+        if: key = 1
+            return: Services\answer
+        return: Services\fallback
+
+Client:
+    locator :@ @Locator
+    return: int
+    demo:
+        return: locator\resolve(1)()

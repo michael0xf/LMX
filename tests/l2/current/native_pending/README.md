@@ -1,4 +1,4 @@
-# Native integration scenarios awaiting current ABI — 2026-12-02
+# Native integration scenarios awaiting current ABI — repair 2026-12-14
 
 The 15 `.lm2` sources in this directory are selected in
 [`other_migration.pending.json`](../other_migration.pending.json) with
@@ -25,12 +25,13 @@ The principal unresolved contracts are:
 | `timing/values.lm2` | Supply current timing ports and target integer-width ABI. |
 | `sha/*.lm2` | Supply the current SHA module callable/signature and an ordinary root driver; historical digest constants are expected data, not new execution evidence. |
 
-Obvious current-language spellings in seven sources were corrected: pointer
-declarations, explicit whole-link addresses, two-source `merge`, and intended
-foreign-record assignments with `:=`. Those changes do not solve the ABI
-dependencies. Incoming pending bytes are retained in
-[`array_link_revision_2026-12-02`](../../history/array_link_revision_2026-12-02/manifest.json)
-with new source revision IDs for the changed candidates.
+All fifteen sources now use current singleton declarations, postfix
+dereference, adjacent unary operators and grouped whole-path addresses.
+Foreign type aliases remain ABI dependencies, not substitute type descriptors.
+Those source changes do not solve the integration requirements. Incoming
+pending bytes are identified by the historical manifest and
+[`retired_source_files.json`](../../../retired_source_files.json); current
+candidates have new source revision IDs. No old receipt is copied to them.
 
 Before promotion, rebase each case against the current normative contracts,
 record its actual source role and ordinary R0/setup path, obtain the current

@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+include: "<stdlib.h>"
+layout:
+    lmx:
+        parent :@lmx
+        length :size_t
+        storage :@
+end: layout
+sys.c\layout:

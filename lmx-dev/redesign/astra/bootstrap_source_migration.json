@@ -1,0 +1,1067 @@
+{
+  "format": "astra-bootstrap-migration-1",
+  "base": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+  "sources": [
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/actual_bound_after_evaluation.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/actual_bound_after_evaluation.lm2",
+      "sourceSha256": "5fdd557f9c29cdabfba6b242fdd141462dfe852e67a6a685d6b053a467abe0e3",
+      "editedSha256": "970b4ed6104d7a9ecf2a7511393350d0cef0904ec7f1aa6cf8b123da31994854",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/actual_order.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/actual_order.lm2",
+      "sourceSha256": "d915c8c367ccadefee6291839a04ee2c98d4ee958e260efa55817b5416665611",
+      "editedSha256": "d38021b5099cfa3512d271d71a887055f2775055173d923f88e04786ca8fbc5e",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_actual_first_call.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_actual_first_call.lm2",
+      "sourceSha256": "27b75f8336aed58ac2a4d0a57a623bc67e07ddc7279cb2c03e12698aae0405de",
+      "editedSha256": "d115ecd9124d8bc45a9348e13fb8b49ab05025d39c6d2559ada7291923b3a4f7",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_coordinates.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_coordinates.lm2",
+      "sourceSha256": "3cb2e4b5191a0f269e770df1421c036295bd84d9f4fcd72b667e218c2dd99da0",
+      "editedSha256": "29a8d7c3b55f9383ecb52a507a34af323a446eb47699acc43ce11adf7b56cc06",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_literal_record.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_literal_record.lm2",
+      "sourceSha256": "f2b9949d7c52b9e8007c252669dd5112d459ff217709edd566e9af226dd92240",
+      "editedSha256": "0a42fe54fc4e193f909bcdd7d4b50a38a3b43bdf2eacef157affa1f8afefed47",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_mixed_tree.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_mixed_tree.lm2",
+      "sourceSha256": "47bedc023961a9ccef911b7d61de28934c17d9acbd090dea151b96f28fa09e33",
+      "editedSha256": "440bbdc66693460d113b6044c0698eabdaf89de7eb4e855ce3def102d7f8d980",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_pointer_actual.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_pointer_actual.lm2",
+      "sourceSha256": "90b0f17c2c65b84380334c6ac89a73565617b26fd6038a6df50421ffb9375b6d",
+      "editedSha256": "16f40b629b1b302fc5102a25c6c3fa0e60eefcf1d0c1c5023119749bfc00ba29",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_pointer_explicit_wrong_element.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_pointer_explicit_wrong_element.lm2",
+      "sourceSha256": "63a85b1126eca8b166104a939471ec060cba446b74fb4ef06f35d75780f6726a",
+      "editedSha256": "f5adbe008d1a238cf4431a9640a9d283514a2d06723a085d03c8b8c76a732ee1",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_pointer_implicit_actual.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_pointer_implicit_actual.lm2",
+      "sourceSha256": "195b360f4f30c3fe9281a5349d8dd40137b168f19da6b4f3c98eb661b9850b52",
+      "editedSha256": "48e6882676c33e68d73b8b040b3c390b68eb1d86debeb0afbac2d7a257f64f39",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_pointer_implicit_wrong_element.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_pointer_implicit_wrong_element.lm2",
+      "sourceSha256": "8009afe6341a81c1f7b77e1fabc5ac64a1d8cd50a0dfea8656adf5cebe06e931",
+      "editedSha256": "a48e1f006b8ecdfea77e3bff680f24f1b9074028f88177bcf7b5e76028105927",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/array_value_copy.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/array_value_copy.lm2",
+      "sourceSha256": "d6d7372a46bd89f4684ec327e1faf367c1017e696a655c498fb3a13d2e2daa26",
+      "editedSha256": "aef583beb92f2ede50baa0165cbee816f3157bdfc158c2265c693b6315e8ad3a",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/assignment_in_expression.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/assignment_in_expression.lm2",
+      "sourceSha256": "70abc9fc05066b5fa8ea0afe822733c94822743d1eda12779eb71ef9634d1584",
+      "editedSha256": "0d1452518505dea1d16cfebd01b93d5c78e6c91607a5e90d0c433187ef3f0b5c",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/author_frame_without_print.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/author_frame_without_print.lm2",
+      "sourceSha256": "3412bc3f1cf09f75627d784b2a9a215b8868c7a50cda7fd99a4b4bdfd9bd6bc1",
+      "editedSha256": "66624158f2d997c83436ebfd75955de548f2c2415a46c0b244ab4d60106c0745",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/bind_natives.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/bind_natives.lm2",
+      "sourceSha256": "70a6bb5a5f70a5199ca821d66d34e56ec0af3d53519b4fb8193ca39d7ed3e55d",
+      "editedSha256": "d04ea82153ae958935f2e5f955c202679ff97200afe376c902edd4232d2394b2",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/bind_natives_refused.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/bind_natives_refused.lm2",
+      "sourceSha256": "f4db47e0dce4316d327a556e413947d31f724f2aa7b3d35fb5d43e55de9e391f",
+      "editedSha256": "20068e82a51fa935d660ab060de22b452ed9a2c54208896e01e5c3c24beae5f8",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/branch_initialized.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/branch_initialized.lm2",
+      "sourceSha256": "7585244e9688154256313d5ef10709ebc357807b0af0f8e18ae091a60aa53d83",
+      "editedSha256": "638a97668485f18afd61db61d2ef66c00c19c330fd9af3031caebc3d92e1d97a",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/branch_uninitialized.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/branch_uninitialized.lm2",
+      "sourceSha256": "1cfb825387d04eaa03e397a144d39a0a7b2668a3f6aa67106a25c42cfb257bdd",
+      "editedSha256": "d118e514278c7566a6d697fc4a7f554fe4be6052058fc223d3017f9df9d4dce7",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/c_layout_bare_use.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/c_layout_bare_use.lm2",
+      "sourceSha256": "4b31e090b40cb4667caca033843d301f56a90d95415fbc270672a23b0fd82c37",
+      "editedSha256": "eb0345a6119a5310aea8c27210791d77e3eae322067d10f02864d9afde266add",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/c_layout_registry.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/c_layout_registry.lm2",
+      "sourceSha256": "3c16b1c2ff255d92fc30f170b922f6942f9578b8eb9b58c2be117681e4da2a21",
+      "editedSha256": "e6ce5e5972b4d6c3ce949876ae2481158cf0eea60c4078ee48a42c7b22af55d6",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/c_layout_registry_bare.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/c_layout_registry_bare.lm2",
+      "sourceSha256": "95f5e18454203359817ed72fbce4d2c5441c722a8476a138331b71163a3ed356",
+      "editedSha256": "5e1c202dfeb61c7921df48bcacbc22a689a6f09a784e84cbd280da96dc215b2c",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/c_layout_use.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/c_layout_use.lm2",
+      "sourceSha256": "31eca5b6d381ee6760c6f63cb83e317d0670b430721f101079d9e401523dc56f",
+      "editedSha256": "2faaa24dd450bf2bf6e84caf2455492131b85354480b970bc7b4e0b03b0920f1",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/c_math_door.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/c_math_door.lm2",
+      "sourceSha256": "efc64cf788f2de2dda6cdf6e271fc69754c2d0f516c74569fe0d69682153ebbc",
+      "editedSha256": "3d7412a344192c3fbde985b4ba05765c66a4253aaa471c56bd4bc4e2bc4fed29",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/c_memory_door.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/c_memory_door.lm2",
+      "sourceSha256": "c83b11e8f0f3b3a904ff7938b25d29044f32b2c8499fa3b09fa349d05f59f3a7",
+      "editedSha256": "b4fd3447a6515b5ac54fc869d48635753d7294e7f0300eabd157573c5fc5f918",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/c_stdio_door.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/c_stdio_door.lm2",
+      "sourceSha256": "5c0ee27ed8895f9075a56118f6b65c010b43c219a539f4b8e3c5b531a99d2b40",
+      "editedSha256": "d38f1dda24380eba8c462d3fa1fdf16ba2fe9605139bf5782d307bb4a798d317",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/call_order.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/call_order.lm2",
+      "sourceSha256": "23f89c2abc90e8c4985d3fcfa1f4fc67fce32d1262db474d7588591d3d491ad4",
+      "editedSha256": "8a1137d4b6f9ca4aad706e4af63fc549bc38ab79c2965c49afe08e7fb9f839e4",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/change_parent_refused.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/change_parent_refused.lm2",
+      "sourceSha256": "b23b9153eb1bf72c21ede21672215705a03fff60fbf05e330e916bb0cf6ac1b8",
+      "editedSha256": "7a543b35f806d1e24668794cf511ec290700b540a5266153d3bcc69baab73696",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/change_parent_zero.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/change_parent_zero.lm2",
+      "sourceSha256": "c216c9f5a6375c6d86f201615c40d647b1b34eb202d0ccd1cd1a1ac5ecfcb797",
+      "editedSha256": "afb732e81f532f91ffbbcf193c7f639251d7100f7e15f9324dc30b948c2b75e8",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/code_dedent.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/code_dedent.lm2",
+      "sourceSha256": "95eacd38818695494e87f5cddbaf38d7c2b3ef035da21516d0b0d3f4d1e92009",
+      "editedSha256": "56ab1b81727ef8294ba783d2177900990ee815bc7877c99de6b6ef9015fd0c45",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/colon_calls.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/colon_calls.lm2",
+      "sourceSha256": "ccca97efd73194f909eb5cd4d0095baac91734f902e4f87879bd1d4acd792e94",
+      "editedSha256": "8959a9105d83f39efac37582ac5d30c59db793443c383b38253a365cebf72ae5",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/compact_pointer_declaration.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/compact_pointer_declaration.lm2",
+      "sourceSha256": "d9d16316289f95139ced95a024bb1ad340b08cea3a5eb4eb6ef6464e6ae58fb3",
+      "editedSha256": "729805a712254771d181034ccbcafac8c4e3185456e36e114c7d5f7f15d458d7",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/conditional_statements.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/conditional_statements.lm2",
+      "sourceSha256": "ee2b00a01c4cc001bc3cf3f70d9545072b4927b5285388904d2ca4aa45803ae7",
+      "editedSha256": "35596f6448657375c7dfbc15d4c845591f0b47a8c02204b84d6c8b07829c5796",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/cross_file_library.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/cross_file_library.lm2",
+      "sourceSha256": "a39a4632ed0cfffa96caff66df540eb4d4029b4e9a19d1ebc86442687787bf30",
+      "editedSha256": "1c682d0f75375288660c5f93597bc25733e9563785d2d642a794aeb7453d653d",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/cross_file_main.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/cross_file_main.lm2",
+      "sourceSha256": "f798a7de5922715d28dd997b9e21fb0e94c486ae7d1b746951700d0eca6d597a",
+      "editedSha256": "9f1490f499998abbc4ccc3cd0127e629a39666d471ba148658013b322e9f0469",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/data_forward_atom.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/data_forward_atom.lm2",
+      "sourceSha256": "e3e675220ab18cab9d79c0c4819e531e02c9e61503ac10e3136717d871a56b85",
+      "editedSha256": "30ee8f1d769c6900c2ea2c4748316063ae31574c820015b34d8e8722e8fbb0f2",
+      "reviewNotes": [],
+      "reviewedInitializers": [
+        {
+          "type": "int",
+          "name": "a",
+          "value": "b",
+          "reason": "The following declaration in the same DATA supplies b=7; read returns a."
+        }
+      ],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/data_forward_explicit_path.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/data_forward_explicit_path.lm2",
+      "sourceSha256": "a3a2062d695cc817d386f3863381e93bacea0f77bb595e17b5a88b565801327a",
+      "editedSha256": "601df00c78a1138803230c854658c209c17ddb8e7ba4ffe0bbc0039e94de43c7",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/deferred_defaults.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/deferred_defaults.lm2",
+      "sourceSha256": "fdde2ffaa2f1a317e699196589526c9b1f1a00d0e98b91d11820973dd78830be",
+      "editedSha256": "97b5e73fa0ab810e1431ca72bcf8b0502f32d2eefeff0e1f217d11dcbc888b7d",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/end_data_name.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/end_data_name.lm2",
+      "sourceSha256": "f8ec758be97da9322b886793ed7c78a60314e33a0374d8f2b4ee610028713f8c",
+      "editedSha256": "daf0e3aed862510167cce390a62933b13dcf7c68229658ddd7ee2a305e356621",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/fixed_char_explicit_nul.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/fixed_char_explicit_nul.lm2",
+      "sourceSha256": "d1b7e00a377bf2a6987d8cd957a9f6fcb741f880bedbe546769fe35e2a4261be",
+      "editedSha256": "0dd40c9b85015db1ec43db12052b207515b080241ddf8873bfad0f6fccd3c4df",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/fixed_char_literal.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/fixed_char_literal.lm2",
+      "sourceSha256": "36f86837c63d0074a0d35d388fbb12079e1b27c37e7ec6a80205ad61d5a2963b",
+      "editedSha256": "34c592fcc35fccb01901b14ae7a1cac4d0b08a424f787dba39172b53564e0143",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/fixed_string_extent_mismatch.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/fixed_string_extent_mismatch.lm2",
+      "sourceSha256": "79b9fa7709b220c85b3e7230ec32d1b88e7c36f426866fe75812a98ef4f00335",
+      "editedSha256": "139d55e9e56a77dcedfaf302d14bce2262bac52498babeed3f03566dfe11ce5a",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/foreign_layout.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/foreign_layout.lm2",
+      "sourceSha256": "67777b4d9357e55e19363f4be57dddbc6aa6f90c056372ef44b7f5ceac54d6cb",
+      "editedSha256": "90c659fc17e240756f6d8ad8a08b2f85eb56effd5715048a57454331d31cf11c",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/foreign_layout_both.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/foreign_layout_both.lm2",
+      "sourceSha256": "f6ae15f122fe668159abddfd6dfced1e497c7b004ce0675f6b506a0d57425678",
+      "editedSha256": "7a467f6df813e66981d49ca491af010bf3e0e523f45bc1c0ae3b6c99a06a4d9b",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/foreign_layout_refuted.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/foreign_layout_refuted.lm2",
+      "sourceSha256": "8d1efbe04f9d8e8a232ce61e9c09a2cec5b95baf9bfec8c7e116ecc7030efedb",
+      "editedSha256": "dac63a8835d1c6af69ef02c242db5a2b55b353dbb7247b12472c271cc9fbe32b",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/foreign_layout_unsigned.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/foreign_layout_unsigned.lm2",
+      "sourceSha256": "02410b40e4842531959db37dd1d53c3909152fce1212eae54813bf374fca0431",
+      "editedSha256": "0865c15949573f4968ab7acd4ae250467d4407364fed0163649ab4bf1f18169e",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/future_local_outer_binding.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/future_local_outer_binding.lm2",
+      "sourceSha256": "3f4301d6a2d3ee020871e2dbed4f0fc26492d636a3bc394af6aa8687af9407ac",
+      "editedSha256": "dedc05dfecfdfcbc239199b60f2bc907514b2a0caedd0250a3dd2caf752ec22a",
+      "reviewNotes": [],
+      "reviewedInitializers": [
+        {
+          "type": "int",
+          "name": "y",
+          "value": "x",
+          "reason": "The outer x=5 is read before the local x=7 declaration."
+        }
+      ],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/graph_forms.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/graph_forms.lm2",
+      "sourceSha256": "9a18813e434b484bdb088d4ca32cf1453b7f24ed0193113aafa715424aecf631",
+      "editedSha256": "a9cf4796fa8a28eb0b9aef7fb443ce31fc25ea40c76f3caf5854ce7c14ce5dd0",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/grouped_address.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/grouped_address.lm2",
+      "sourceSha256": "289dea05e23ea7350d863a0c9f15b731d2b1b3e93920237e2e3b98ce7dde008f",
+      "editedSha256": "3f57ac4ccd4116201c0bba8b91a8f3c3b08973eff1594faced0ac758779c183c",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/header_operators.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/header_operators.lm2",
+      "sourceSha256": "f0aa4676a6738489a1c59ddaecfaf98b8eae7eb6f19f24c9d910ab811285ba50",
+      "editedSha256": "ac313145fa16b80c1990bd9e3555b28a7cf4ef1f0fe08cb08858e4a563c53f0b",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/header_operators_layout.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/header_operators_layout.lm2",
+      "sourceSha256": "f153a347569bddd6d23b918e10b8b762d3ea86f80ee19f3f3490b9777b6d6fe5",
+      "editedSha256": "1bf0681119087b97932ae7ded063ff4470cc7cfe38bad874bdc2b00e0a760cdc",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/helper_tree_active_owner.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/helper_tree_active_owner.lm2",
+      "sourceSha256": "398e0dad675ae664f66f3d38bde3bd8f455593f00b524c2abcd46aa526d042e8",
+      "editedSha256": "c191ab9b653fb011daceeac0a3d72bb010610cf323229b33dfa4f136fe8d2ed6",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/helper_tree_free_lexical.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/helper_tree_free_lexical.lm2",
+      "sourceSha256": "39fc4d791a0878c01e694f5d9199fb5611144857b4c7da5ad546d5e3e131e581",
+      "editedSha256": "f7ad4ab1957d4598c2830abeee8f0fdf907c123ee2be2560878effbc72ad8fd9",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/helper_tree_known_alias.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/helper_tree_known_alias.lm2",
+      "sourceSha256": "ba1b17bd1d2b82cafd64019664f0696f9c3428ec957c01181df6a66becdc1c0d",
+      "editedSha256": "67b3e1aea58a3ecde4754314bb6c5d4e68af623fbcb82e5deca0e095739b27a0",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/helper_tree_uninitialized.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/helper_tree_uninitialized.lm2",
+      "sourceSha256": "97a98877be9f4707d1aebb9d6ad5421f12cfadf11fb56d849865caf832847813",
+      "editedSha256": "c5e4c08fa3720555ceca24ba2d11f217a9bd68c5e531ef6b21321fc50ed2a52e",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/inactive_lexical_owner.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/inactive_lexical_owner.lm2",
+      "sourceSha256": "4b6a82d44733a16e7cb08a8c5c5fd0b9da973c16fb34717974ca58d308620d5d",
+      "editedSha256": "85e6fda32b10e96e845ad91547282d68fe9d61dcdac7324ecf86753842b03c22",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/leaf_recheck_uninitialized.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/leaf_recheck_uninitialized.lm2",
+      "sourceSha256": "04b59435c99e922976e4da89a762956a41ae389f176731c1b560ce09305edd92",
+      "editedSha256": "1361f851551360af8fa02a9af9bc7ae3cdaaafaf9e57ef31de16f12d86e2fc7b",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/loop_uninitialized.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/loop_uninitialized.lm2",
+      "sourceSha256": "1d65ac7c31c427188e28ebd76105cc0692e18de0f2c52fdb9dd59e3118a67371",
+      "editedSha256": "d676a3d7bc759d20d5a299ef55c00d0c618713206717f9b0223a8fe957b96007",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/m1_data_code_semantics.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/m1_data_code_semantics.lm2",
+      "sourceSha256": "aae62c53e7d308099f561a6a4f7357e2fd186bc6af87ae503d0111271ff6342f",
+      "editedSha256": "ff5a4bff044e7a5784abc87b7c8b4d17cccc8d33000f814538a9e0b99daf52b3",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/m1_data_default_demand.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/m1_data_default_demand.lm2",
+      "sourceSha256": "49ffdecc15c2db8c141319d89155d913b3e8f60cff428aae477c378cb4240ba4",
+      "editedSha256": "962c0cd8283b06b2f85c1f85fc887076bc4ff7ed80a4bdfe1cba146979b0e67e",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/m1_nested_fixed_array_interim.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/m1_nested_fixed_array_interim.lm2",
+      "sourceSha256": "477e6918c34325d5f88514e846d3a663831bad727a54c05ae4cc0b860edc07af",
+      "editedSha256": "358ea28d918719096e0008bae619849f664ff87b8dd5828c19f89baa123b0dc4",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/m1_record_reference_native.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/m1_record_reference_native.lm2",
+      "sourceSha256": "e6ac5b05bce48e7e4619f603a9220cd999077c3c82eefd10bd7e4596dcdfcd72",
+      "editedSha256": "55a0c9a9e2813b220d1dbf81baa72c070e7e1b28b24490e9cd15b6695a67eb22",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/mutable_method_pointer.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/mutable_method_pointer.lm2",
+      "sourceSha256": "98adaade07a68f8cc83674f3470b8a49548b4747a1bb67098f737863495aa848",
+      "editedSha256": "ec2067817faf435bd06b12b9d1087545dca39dc41beb17f8d8f435aa3ab2a441",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/named_copy_data.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/named_copy_data.lm2",
+      "sourceSha256": "37b5dedb458a08a3307878d006554e91e69441c02b3b6ffbe021d94634f56b35",
+      "editedSha256": "4c50f8f3ca13fa8b4f85f1fa1db0a615cbed8dc36e95af3114c2e06d86b7eb15",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/named_current_then_positional.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/named_current_then_positional.lm2",
+      "sourceSha256": "ecb4733ecdbbe79c57f60c4a69ef6064bafbdf3deee2c10cf6750e18749ca647",
+      "editedSha256": "a176178681a3771a2be41dcb6175d6c75931ba76b36a56f34f46076a1a7fd6a5",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/named_noncurrent_then_positional.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/named_noncurrent_then_positional.lm2",
+      "sourceSha256": "5a13d2bc87e5d1f240e9783fe9a41ca8b92a04b81387259566fd8e6d362e8dac",
+      "editedSha256": "1e25d7383837eb0fa56e0685b65a55fa316b6f7cd17f12da090d81b84f39ac48",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/native_atomic.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/native_atomic.lm2",
+      "sourceSha256": "58dd98b19a178cda376ebcdb7547d94007ae368f31e7a071b860319d6ae15ab4",
+      "editedSha256": "82f1b8420a83b9da15dd02e17c5910474b333481539a8275d73a8fd33d89c67a",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/native_callback.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/native_callback.lm2",
+      "sourceSha256": "2bed40737f474dfb7192a41bc20998a2143d653c3f03f7bc63486e0190a2b56f",
+      "editedSha256": "cfa5d08ba487194037068e1319bbb3cfb372885bfecb061f1a63976d72299d41",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/native_callback_address.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/native_callback_address.lm2",
+      "sourceSha256": "def65bd9aaee7d9c418cf4f1c24f6cac16ee1180d324d5467ae03de30cf50488",
+      "editedSha256": "ca22e57de9adb8a42858c2b17014970a9301a5df2ac5c9b1b9997b980fd0dacf",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/native_callback_again.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/native_callback_again.lm2",
+      "sourceSha256": "9984b37493a943acdc681ff57b1a978bd31e3e4bb2eb485a43da1f9488aa1632",
+      "editedSha256": "c3b7130fa16df6fe9aefe62bcb6589656e6349c427949cf2e119a451e62399a0",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/native_callback_sync.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/native_callback_sync.lm2",
+      "sourceSha256": "aaee76507e768fb019642466bcc37ec7f7fcb4d809d28a7fc1c8b06596225155",
+      "editedSha256": "32651b4f0bf7e3fd8d49499c82cf52a6721f257d800c423df55dd2a3f7937303",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/native_clock.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/native_clock.lm2",
+      "sourceSha256": "70bb03ba8211b2accbade63c2e8e3e86abfd7466f8d28182a4e5d44c7e7308e8",
+      "editedSha256": "a5fdc23d69cd604374a135233e8068f19340648ad2a4fa0c277e53319c46fadb",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/native_timespec.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/native_timespec.lm2",
+      "sourceSha256": "afc7ac38b976f0ef4aa54c037b9a3995d86fc161375b2c14c64e1b900c0d7996",
+      "editedSha256": "9a21e834e39d2be264d6c19b288b12803e71ef35c40161a6d7cde80c8acd0815",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/native_tls.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/native_tls.lm2",
+      "sourceSha256": "519ef9b61bcdc06ff33d9b6908d20a4925cdec4245e01b93a223fe61cf6e656c",
+      "editedSha256": "84f581c26dd5aeb43abb26a4a414bee4fc75bd33605b9f377697ebc9296d261e",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/numeric_promotions.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/numeric_promotions.lm2",
+      "sourceSha256": "51d1b5b37eed864258ac5a8165c8cbae2ffd434000e6986ca588e75213e5c2bc",
+      "editedSha256": "660b48104d75f0d763f079706cb97d5ce5f11e262c40915bf6b547d4b1f24ef6",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/operator_type_sizes.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/operator_type_sizes.lm2",
+      "sourceSha256": "cd8a0ee389c913287cb102e9b7f4cf40e50fa33db2c1db8ded6ddc5e54c069ab",
+      "editedSha256": "3e73ba8c9c61ecaacdd3172e79277c155634e9503191f54a5bb19292326c070c",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/pointer_depth_formal.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/pointer_depth_formal.lm2",
+      "sourceSha256": "f157662a4e044d6dc8a814595d25d662e767a018444ff35322229881fa03cb98",
+      "editedSha256": "c3be9a68d75e59d7a00fbe61773ba0c6206be462b326282b13da152a94a56a24",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/pointer_depth_outside_actual.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/pointer_depth_outside_actual.lm2",
+      "sourceSha256": "e2412d46a3792c32196882315c4ce36770a7ba7da11774e9a55eedbd77cb27be",
+      "editedSha256": "ef119f2bb83c6c5a76a034e69137402daf7c8ecafe8453b886b641264aacba4b",
+      "reviewNotes": [],
+      "reviewedInitializers": [
+        {
+          "type": "@Node",
+          "name": "here",
+          "value": "item",
+          "reason": "count reads its own item formal into the local traversal pointer."
+        }
+      ],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/pointer_depth_recursive_actual.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/pointer_depth_recursive_actual.lm2",
+      "sourceSha256": "26f59bb56957b1aeeb1ce8e25a2335c0ad6eb3ae301b691820f5e5d1979f1bed",
+      "editedSha256": "da9a010108b3a80b2807754e625f61c92e64032a2815f23cf2230109532599e3",
+      "reviewNotes": [],
+      "reviewedInitializers": [
+        {
+          "type": "@Node",
+          "name": "here",
+          "value": "item",
+          "reason": "count reads its own item formal into the local traversal pointer."
+        }
+      ],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/pointer_numeric_comparison.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/pointer_numeric_comparison.lm2",
+      "sourceSha256": "03dcf132cb1c06ccdb4453f5c693f9673ad57244d7be8563cf1e267e5aca13a7",
+      "editedSha256": "007adc6d77c481bf1d2aff0bb4df4ee91738d6fab03f825c613adf8937eec698",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/pointer_place_identity.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/pointer_place_identity.lm2",
+      "sourceSha256": "f8451c2300d2c1a9a4db5769d6b0e5d1185159a4024fb062add4b88dd0c67d79",
+      "editedSha256": "aab314426041747e6056cf3a16b1e833dab71c36819a6bf3cad1b0e70adf1b7a",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/posix_tls_failure.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/posix_tls_failure.lm2",
+      "sourceSha256": "c48f3593c65198809498bf4bfe10a29f249fc0e4666463667b14431c5b75cf38",
+      "editedSha256": "c48f3593c65198809498bf4bfe10a29f249fc0e4666463667b14431c5b75cf38",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/posix_tls_failure_tls.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/posix_tls_failure_tls.lm2",
+      "sourceSha256": "47c92513006b688c0ee79f5644350963eeb24fd2acc6315b08d83e4742bf8b45",
+      "editedSha256": "d60e07bbd81acd1e9d2713fad27da1c1b2d86dfb3dcd069049655949ac26365c",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/ready_source_snapshot.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/ready_source_snapshot.lm2",
+      "sourceSha256": "895dfb7403da73c44ab30fd3eb0738b5a73b5c51bee33d86761239eb09c6a204",
+      "editedSha256": "5f91103707503808692b63543d26adf6fe6cba96a6f5c0cbc00da4bdce48fa55",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/receiving_default_outer.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/receiving_default_outer.lm2",
+      "sourceSha256": "24caea9fa5290107b95bc62a367e8de1e1f34a849784f6b8abb32cf2298be4cd",
+      "editedSha256": "f2d646f2da6668ccd50c03af605b79875e0758e473373e2dc81dd0bb78dc4581",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/receiving_places.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/receiving_places.lm2",
+      "sourceSha256": "3398b0f6cb3f44f9b6a633b7f1442d5da052d77d0d56f943268cea00da0c5777",
+      "editedSha256": "7afccaee4b13521a6f680044176c959c23860751b614be770165db43d57fe6b9",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/record_model_outer.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/record_model_outer.lm2",
+      "sourceSha256": "68b559854acc06094925f33f5b8eb9c2e8d70051dfd51a811a962ba0a63dc146",
+      "editedSha256": "d545085aa2cce29a36917b304024e97dc3ac755ef799c38db4601f7e496ea5e7",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/recursive_flags_uninitialized.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/recursive_flags_uninitialized.lm2",
+      "sourceSha256": "4f5600955ccdef004626641b702ce2c7839861c5c3711ef0f4a195312a187a80",
+      "editedSha256": "8313f8f898a28c80dae394a18fe3ec5cd4a5ddf140bce8492f68dffad55342d4",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/recursive_mutual.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/recursive_mutual.lm2",
+      "sourceSha256": "7aa3cfbee58cdf69c835eaca4bcfecd0704556fbdf25261826e1dbc538c295ee",
+      "editedSha256": "bd66ef35b9e2de5004b23cf8088cf05cdff1276ea682c13df309d55e5669a3aa",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/recursive_pointer_uninitialized.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/recursive_pointer_uninitialized.lm2",
+      "sourceSha256": "026b738d79de0a54ee7cb04c02dcadb734a6688c6a3472aa40159c7eb128feec",
+      "editedSha256": "0809cf6b5f284c3926be286d16c2dd54c428db378bfcae2a003610a4a3dc0c24",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/recursive_self_branching.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/recursive_self_branching.lm2",
+      "sourceSha256": "cec2c10cdd838c8fc9d6ab7badb02153389c5bd840b07e7362066f61132cbfd2",
+      "editedSha256": "6c928e6852f7b0032d10655b106879263a8ce767d358977c25798d3245de37ba",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/recursive_walk_tree.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/recursive_walk_tree.lm2",
+      "sourceSha256": "3fcdb8e85937491d7fb6c745daf9d79b20ddd9126c86663027c8988fa4dace15",
+      "editedSha256": "2dccfa545d13ac8b77007e4f1b46bc78506a3776bb05d58980ca11a4f0477bf0",
+      "reviewNotes": [],
+      "reviewedInitializers": [
+        {
+          "type": "@Node",
+          "name": "here",
+          "value": "item",
+          "reason": "count reads its own item formal into the local traversal pointer."
+        }
+      ],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/reference_roles.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/reference_roles.lm2",
+      "sourceSha256": "b7a07dbcc1af1d5c0f7b7e771edeb5e759873199b3f392a58f1f805c70f231ae",
+      "editedSha256": "0a92e104705034f319728ea4f53646e26c2ebb35870c7ade43c4c883d2299272",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/return_scope.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/return_scope.lm2",
+      "sourceSha256": "eb55dc0da249f01006f45c57bb5d0b1c72cfa83bbaa65a61e46155bd4f7cf557",
+      "editedSha256": "54a4ac84302ced7cd5ad119d69197f8b27e537de5be7f9ff5defe8b5e58fca60",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/semicolon_call.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/semicolon_call.lm2",
+      "sourceSha256": "8aaa7c91281699492fe2bc322485bdf65f58af729136c3f74cece9cbaf340051",
+      "editedSha256": "387735ba553d3b504969dceb7b402506f3ea3c11775fcedab0d8e6c914999d92",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/sibling_return.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/sibling_return.lm2",
+      "sourceSha256": "78962710463d8770176560f19bcb8d48ec2fd827267a0017b5a16eca47f7a1e4",
+      "editedSha256": "ad44eedc7ef68320888df1d1fa43753628a2bdc960daa6a28467250a1d10d2c6",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/signature_actual_parent.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/signature_actual_parent.lm2",
+      "sourceSha256": "ae5c6ded33c937dd64120ff95bd2ae51e4e89ceb595f64bd0f55e6f4d32d1992",
+      "editedSha256": "ad7f8311b92d5249db375c59fd4b4f74dc7c04303cbce39f0af482ceeb59b168",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/signature_alias_receive.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/signature_alias_receive.lm2",
+      "sourceSha256": "bd9a4059e6f7a87c4cda4594a42ac8d21da6a80b9e5703cc76ade3a634b55bbf",
+      "editedSha256": "67332ee92aba894f775d253b5a13cc16cb81b24997718b1e8754f2ed38904f3c",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/sizeof_prefix_types.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/sizeof_prefix_types.lm2",
+      "sourceSha256": "24ac5c57dadea63c16d4c552e43250cc4360de2ddde4cff6cb4491633489a320",
+      "editedSha256": "a0c470f6d44d2c19bb2788daff96d8c14796d5b8e0320604c3e1bf342ec61c1c",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/sizeof_unevaluated.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/sizeof_unevaluated.lm2",
+      "sourceSha256": "f2e0aa5fe92a58558831075c92b00a3cdd015ed483378969025899bebf3cfe7f",
+      "editedSha256": "6196d279c685d85652e64f56a32500a59accc44f97d7463b112923b2c4f91f1e",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/sizeof_unevaluated_updates.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/sizeof_unevaluated_updates.lm2",
+      "sourceSha256": "ab3505a8110e4b9fc4bcf0d3dc830787c85c30c4e9665c024175c462a5287394",
+      "editedSha256": "67a606f26b7bdad75b783c2e7c7d3a54950cb9e67857c08661456333ddbbaf19",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/source_method_pointer_refresh.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/source_method_pointer_refresh.lm2",
+      "sourceSha256": "4c8a2045136b25fc5ad6668e7314ef34cbc38163bf5ed0337c8a337741cb9287",
+      "editedSha256": "2573bab798b60c8e58b31a7afe19f64869b4164ceea1ead1608b8c9bc199e293",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/source_pointer_refresh.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/source_pointer_refresh.lm2",
+      "sourceSha256": "a458a1aa8b7320a195a2765700535bdd26dd846910fb70716f18ef9838e645ec",
+      "editedSha256": "0959e167880bf82e0c81537d27832b7b482617c9ca9fd65405c5ce6ed354d1e3",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/static_reference_read.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/static_reference_read.lm2",
+      "sourceSha256": "370e48ee988512afd7d42a589705bda472f6267c0b5b52fe81617746f202d2eb",
+      "editedSha256": "26544e0df68ed053051f308c34ce09340a278822d29c07ccdcf11bc800d00da4",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/static_size_code.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/static_size_code.lm2",
+      "sourceSha256": "de9eaa26f0a5d8906a335d50b0273aa7c11e2a8e3af80edb32733ffb19be829a",
+      "editedSha256": "ed906ceff606cc36f747d12d87e9ea48d7ac5db2dc2ebeaa211b69b3c50fea92",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/string_array_length.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/string_array_length.lm2",
+      "sourceSha256": "e10e91b6be38962016e5e86347ca8d26defeb2592847334fd21f8cb3a7e4c9c5",
+      "editedSha256": "008eec7df68c32c5257859b27042a82ff5df9014f51839e4d7e54dedeaf963fd",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/string_pointer_record.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/string_pointer_record.lm2",
+      "sourceSha256": "0cd02c3159de210b7b68e4d8d8bbc40e5af3da70c87e59a826fa735f845a9413",
+      "editedSha256": "6ba4fb82728e06aa5f00f120aa43032a95b4e7519a4fc5a77ecde43c10327a1d",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/string_pointer_write.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/string_pointer_write.lm2",
+      "sourceSha256": "5f5046d1566bca566f840d9fb307f5989be28b8c608c2754f1e40fe38956bf6c",
+      "editedSha256": "3b602acb1515b0fde75c44fe105d4060871d238a586519841ce0441f7f754cbc",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/typed_api_pointer.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/typed_api_pointer.lm2",
+      "sourceSha256": "b6aa643329cbaba2e62ca85f945f8e78d5d3f3800b79a900cb2f6b1be90902b2",
+      "editedSha256": "9cf36a249baac52d628ba7c5a783d6988731a927e0db15d98ecc2408140c72e8",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/unconsumed_body.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/unconsumed_body.lm2",
+      "sourceSha256": "23c2f78f7c2c151497d517fd57b5ac145433ec4ddb07bf19ecee32d5aca60dc2",
+      "editedSha256": "d8c8acf0d434b643a3149e710f344236435f643ff9a066b87054a824157d6690",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/uninitialized_graph_write.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/uninitialized_graph_write.lm2",
+      "sourceSha256": "acab6f36511dfdb8864cdf59fba65f4e46333893e57b63ae8e6a99dc06a0851a",
+      "editedSha256": "c1232bba7f9dbe67f53b73d118f2c2e38c0735aa6a691050259d886d5dfbe00e",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/uninitialized_read.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/uninitialized_read.lm2",
+      "sourceSha256": "12fa17699d002cb5fef68386b3b0012799b6cdea280094bce80f90347757e2e1",
+      "editedSha256": "fac86a9ab5877e2650575a93a3369e22fde002e4ca8b5c04642d6c9d508cb576",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/unknown_actual.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/unknown_actual.lm2",
+      "sourceSha256": "b6f3466acbb075ad1376fdef8c5c81baa31b3ef49de4f91271862996e12b1162",
+      "editedSha256": "1039908addb5d6712605154b29ad0f6ab2b6c3faf1c5e5b70dd91f815ab1f43a",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/unknown_array_coordinates.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/unknown_array_coordinates.lm2",
+      "sourceSha256": "a8fe7abc5dc06fa869851cc72249195d7adbce0505a7feca0f0430072dbcf86e",
+      "editedSha256": "4b735b5976cf55ab62807ac6365ffbae0d423d5dfcc751f7427ea52141586ee4",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/unread_uninitialized_input.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/unread_uninitialized_input.lm2",
+      "sourceSha256": "ba87d45eba6b5a0f23a32df63d8d791bce2fe418d1dff901097ed25878a47d14",
+      "editedSha256": "d32943919d9b8b81c710a7b7d2be94c5c30e566c90a4063aab592ebfa16de24a",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    },
+    {
+      "path": "lmx-dev/bootstrap/tests/fixtures/wrong_actual_type.lm2",
+      "source": "lmx-dev/old/bootstrap/tests/fixtures/wrong_actual_type.lm2",
+      "sourceSha256": "fd42164f4f4fe82d27963db6f30c7be14001019068a0499260c1e0ab3e49b039",
+      "editedSha256": "cf20a93adbc431ef20f0ac25b5347878fcbd5f25076f1dfd33d7523df1f1d9d7",
+      "reviewNotes": [],
+      "reviewedInitializers": [],
+      "runtimeStatus": "NOT_RUN"
+    }
+  ]
+}

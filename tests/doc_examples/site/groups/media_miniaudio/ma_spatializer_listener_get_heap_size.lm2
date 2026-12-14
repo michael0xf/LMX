@@ -1,9 +1,9 @@
 ListenerLayout:
-    const: @audio\miniaudio\ma_spatializer_listener_config: listener
+    const: listener :@audio\miniaudio\ma_spatializer_listener_config
     return: int
     run:
-        size_t: bytes := 0
-        audio\miniaudio\ma_result: status := audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
+        bytes :size_t 0
+        status :audio\miniaudio\ma_result audio\miniaudio\ma_spatializer_listener_get_heap_size(listener, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 128

@@ -48,7 +48,7 @@ as `{type value}` at the addresses held by Structure cells. These leaves are par
 The semantics also fixes code-only zero-payload [uninit](LMX_semantics.en.md#uninit-zero-payload) and ordinary graph-fragment replacement, including executable receiver structures ([graph assignment](LMX_semantics.en.md#graph-fragment-assignment));
 the existing compile/endturn boundary handles required machine updates. Computations and transformations belong
 to the namespace. Historical excerpts or examples
-do not authorize graph rewriting, executable fn/sub forms, a sys operand registry, or container-valued merge.
+do not authorize graph rewriting, executable fn/sub forms or container-valued merge. User operator forms are explicitly registered in `sys.operators` under the current contract.
 
 Reported source SHA-256 values:
 
@@ -68,7 +68,7 @@ Reported source SHA-256 values:
 | `` `->`(A B) `` / `A -> B` | Same signature kind; input TYPE tokens precede the final result TYPE token; interchangeable in other uses |
 | `import: fun` then `curry`, `partial`, `map`, etc. | Ordinary direct receiver names referring to their actual owners |
 | A Structure used as an argument/result vector | The existing Array<@> storage, without an items wrapper |
-| `(value record)` | A reference to a prepared typed value record with ordinary lifetime rules |
+| `record(value)` | A reference to a prepared typed value record with ordinary lifetime rules |
 | Maybe / Result / Bounce | Ordinary library Structures over record references and explicit tags |
 
 See the [complete receiver chapter](LMX_semantics.en.md#functional-receivers)

@@ -1,0 +1,13 @@
+Slots:
+    x :int 1
+    y :int 2
+
+Replacement:
+    z :int 9
+
+SlotProbe:
+    return: int
+    run:
+        same :@ @Slots
+        same[1] := Replacement[0]
+        return: length(@Slots) * 100 + Slots\z

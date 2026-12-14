@@ -1,0 +1,236 @@
+{
+  "status": "ADAPTER_CONSISTENCY_PASS",
+  "checks": {
+    "retained_default_choices": 84,
+    "unchanged_source_plans": 54970,
+    "metadata_without_executable_wrapper": 21714,
+    "direct_native_wrappers": 32707,
+    "explicit_source_requirements": 549,
+    "static_sources": 208
+  },
+  "entries": 54970,
+  "plans": 54970,
+  "native_wrappers": 32707,
+  "source_requirements": 549,
+  "errors": [],
+  "native_declaration_fixtures": [
+    {
+      "source": "const char *",
+      "parameter": false,
+      "pass": true
+    },
+    {
+      "source": "char * const",
+      "parameter": false,
+      "pass": true
+    },
+    {
+      "source": "struct timeval",
+      "parameter": false,
+      "pass": true
+    },
+    {
+      "source": "void * ( * ) ( size_t )",
+      "parameter": false,
+      "pass": true
+    },
+    {
+      "source": "void ( * * ) ( int )",
+      "parameter": true,
+      "pass": true
+    },
+    {
+      "source": "int [ 7 ]",
+      "parameter": true,
+      "pass": true
+    },
+    {
+      "source": "int [ 3 ] [ 4 ]",
+      "parameter": true,
+      "pass": true
+    },
+    {
+      "source": "int ( * ) [ 4 ]",
+      "parameter": true,
+      "pass": true
+    },
+    {
+      "source": "int [ restrict static 5 ]",
+      "parameter": true,
+      "pass": true
+    },
+    {
+      "source": "int [ 5 ]",
+      "parameter": false,
+      "reject": true,
+      "pass": true
+    },
+    {
+      "source": "int [ 2 ] [ n ]",
+      "parameter": true,
+      "reject": true,
+      "pass": true
+    },
+    {
+      "source": "int; invalid",
+      "parameter": false,
+      "reject": true,
+      "pass": true
+    },
+    {
+      "source": "int (*",
+      "parameter": false,
+      "reject": true,
+      "pass": true
+    },
+    {
+      "source": "void",
+      "parameter": true,
+      "reject": true,
+      "pass": true
+    },
+    {
+      "source": "Callback",
+      "expected": "@c.Callback",
+      "pass": true
+    },
+    {
+      "source": "Callback",
+      "expected": "c.Callback",
+      "pass": true
+    },
+    {
+      "source": "Callback *",
+      "expected": "@c.Callback",
+      "pass": true
+    },
+    {
+      "source": "LIBSSH2_PUBLICKEY *",
+      "expected": "@c.LIBSSH2_PUBLICKEY",
+      "pass": true
+    },
+    {
+      "case": "resolved_export_annotation",
+      "expected_available": true,
+      "pass": true
+    },
+    {
+      "case": "unknown_return_macro",
+      "expected_available": false,
+      "pass": true
+    },
+    {
+      "case": "mismatched_return_macro",
+      "expected_available": false,
+      "pass": true
+    },
+    {
+      "case": "unresolved_argument_in_export",
+      "expected_available": false,
+      "pass": true
+    },
+    {
+      "case": "yaml_parenthesized_census_return",
+      "pass": true
+    },
+    {
+      "case": "yaml_mismatched_source_return",
+      "pass": true
+    },
+    {
+      "case": "ordinary_DATA_name_end",
+      "pass": true
+    },
+    {
+      "case": "ordinary_DATA_name_copy",
+      "pass": true
+    },
+    {
+      "case": "ordinary_DATA_name_include",
+      "pass": true
+    },
+    {
+      "case": "ordinary_DATA_name_merge",
+      "pass": true
+    },
+    {
+      "case": "ordinary_DATA_name_lmx",
+      "pass": true
+    },
+    {
+      "case": "ordinary_DATA_name_size_t",
+      "pass": true
+    },
+    {
+      "case": "bson_pinned_linkage_prefix",
+      "pass": true
+    },
+    {
+      "case": "unknown_linkage_prefix",
+      "pass": true
+    },
+    {
+      "case": "bson_prefix_outside_pinned_component",
+      "pass": true
+    },
+    {
+      "case": "bson_prefix_return_mismatch",
+      "pass": true
+    },
+    {
+      "case": "ordinary_sub_method",
+      "pass": true
+    },
+    {
+      "case": "ordinary_fn_method",
+      "pass": true
+    },
+    {
+      "case": "ordinary_required_method",
+      "pass": true
+    },
+    {
+      "case": "legacy_sub_declaration",
+      "pass": true
+    },
+    {
+      "case": "legacy_fn_declaration",
+      "pass": true
+    },
+    {
+      "case": "explicit_required_flag",
+      "pass": true
+    },
+    {
+      "case": "supplied_tensor_header_implementation",
+      "pass": true
+    },
+    {
+      "case": "tensor_without_definition",
+      "pass": true
+    },
+    {
+      "case": "tensor_wrong_definition_signature",
+      "pass": true
+    },
+    {
+      "case": "tensor_disabled_definition",
+      "pass": true
+    },
+    {
+      "case": "unimplemented_not_enabled_by_body",
+      "pass": true
+    },
+    {
+      "case": "application_hook_not_enabled_by_body",
+      "pass": true
+    }
+  ],
+  "runtime": "NOT_RUN",
+  "C_ABI_validation": "NOT_ESTABLISHED_BY_THIS_CHECK",
+  "tools_sha256": {
+    "check_adapter_drafts.py": "a649a516fc609bce740675fb30c8bd8ccb6342dd7cc6141073217bd9578912da",
+    "build_adapter_drafts.py": "c3ab1bc0a635e9b5d6c65d57148c2677c720ff122d80b508a9e691418aca3af8",
+    "native_bindings.py": "38402a0ef054102eb9f8b225c61a6dbd475e76a95d9db543f4a90e4451ecb080"
+  }
+}

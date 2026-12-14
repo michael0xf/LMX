@@ -1,2 +1,2 @@
-@net\event\libevent\struct_evrpc_base: address := net\event\libevent\evrpc_init(server)
-int: hasAddress := address != 0
+address :@net\event\libevent\struct_evrpc_base net\event\libevent\evrpc_init(server)
+hasAddress :int (address != 0)

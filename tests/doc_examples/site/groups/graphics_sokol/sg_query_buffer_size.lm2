@@ -1,2 +1,2 @@
-size_t: measured := image\gpu\sokol\sg_query_buffer_size(buf)
-int: atLeast16 := measured >= 16
+measured :size_t image\gpu\sokol\sg_query_buffer_size(buf)
+atLeast16 :int (measured >= 16)

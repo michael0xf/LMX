@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := db\document\mongo_c_driver\mongoc_error_has_label(reply label)
+matches :int 0
+flag :native_bool db\document\mongo_c_driver\mongoc_error_has_label(reply label)
 if: flag
     matches += 1

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "manifests": [
+    {
+      "manifest": "docs/spec/patterns/LMX_Fn_Receivers/MANIFEST.json",
+      "entries": 207
+    },
+    {
+      "manifest": "docs/spec/ARCHIVE_MANIFEST.json",
+      "entries": 2362
+    },
+    {
+      "manifest": "docs/spec/patterns/MANIFEST.sha256",
+      "entries": 1328
+    }
+  ],
+  "mismatches": [],
+  "execution": "NOT_RUN"
+}

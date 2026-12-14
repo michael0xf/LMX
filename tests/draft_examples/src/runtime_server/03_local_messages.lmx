@@ -3,9 +3,9 @@
 # live arena, not a string, serialized copy, numeric object ID or evaluated call.
 
 LmxServerExampleLocalText:
-    @LmxServerService: service
-    @: sink
-    []char: source
+    service :@LmxServerService
+    sink :@
+    source :[]char
     start:
         post:
             ask:
@@ -13,12 +13,12 @@ LmxServerExampleLocalText:
             answer:
                 sink\Receiver\accept
             catch:
-                @: cause
+                cause :@
                 LmxServerPortFailure:
                     sink\Failure\accept(cause := cause)
 
 LmxServerExampleLocalGraph:
-    @LmxServerService: service
+    service :@LmxServerService
     @: sink readyGraph
     start:
         post:
@@ -27,7 +27,7 @@ LmxServerExampleLocalGraph:
             answer:
                 sink\Receiver\accept
             catch:
-                @: cause
+                cause :@
                 LmxServerPortFailure:
                     sink\Failure\accept(cause := cause)
 
@@ -35,16 +35,16 @@ LmxServerExampleLocalGraph:
 # It does not flatten an error, no-result, suspension or turn boundary to @0.
 LmxServerExampleReceiptSink:
     State:
-        @LmxServerReceipt: last := 0
-        @: failure := 0
+        last :@LmxServerReceipt 0
+        failure :@ 0
     Receiver:
-        @LmxServerReceipt: receipt
+        receipt :@LmxServerReceipt
         accept:
-            @: owner := parent(node)
-            owner\State\@LmxServerReceipt\last := receipt
+            owner :@ parent(\)
+            owner\State\last := receipt
     ---
     Failure:
-        @: cause
+        cause :@
         accept:
-            @: owner := parent(node)
-            owner\State\@\failure := cause
+            owner :@ parent(\)
+            owner\State\failure := cause

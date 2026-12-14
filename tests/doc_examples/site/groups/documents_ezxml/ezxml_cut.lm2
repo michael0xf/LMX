@@ -1,5 +1,5 @@
 ReadEzxmlCut:
-    document\markup\ezxml\ezxml_t: xml
+    xml :document\markup\ezxml\ezxml_t
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_cut(xml)

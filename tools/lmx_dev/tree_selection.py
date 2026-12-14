@@ -6,9 +6,9 @@ import os
 from pathlib import Path, PurePosixPath
 
 
-DEFAULT_TREE = "lmx-dev/kernel-draft"
-KERNEL2_TREE = "lmx-dev/kernel-2"
-KERNEL_TREES = (DEFAULT_TREE, KERNEL2_TREE)
+DEFAULT_TREE = "lmx-dev/kernel-3"
+DRAFT_TREE = "lmx-dev/kernel-draft"
+KERNEL_TREES = (DEFAULT_TREE, DRAFT_TREE)
 
 
 @dataclass(frozen=True)
@@ -39,7 +39,7 @@ class KernelTree:
     @property
     def catalogue(self) -> Path:
         base = self.root / "build/lmx_dev/catalogue"
-        path = base / ("catalogue.sqlite" if self.name == DEFAULT_TREE else "kernel-2/catalogue.sqlite")
+        path = base / ("catalogue.sqlite" if self.name == DEFAULT_TREE else "kernel-draft/catalogue.sqlite")
         if path.resolve() != path:
             raise ValueError("Selected catalogue path must not resolve through a link")
         return path
@@ -63,7 +63,7 @@ def select_tree(root: Path, value: str = DEFAULT_TREE, *, require_exists: bool =
         raise ValueError("--tree-root must name a permitted repository-relative tree")
     name = parts.as_posix().rstrip("/")
     if name not in KERNEL_TREES:
-        raise ValueError("--tree-root must be lmx-dev/kernel-draft or lmx-dev/kernel-2")
+        raise ValueError("--tree-root must be lmx-dev/kernel-3 or lmx-dev/kernel-draft")
     expected = root.joinpath(*PurePosixPath(name).parts)
     actual = expected.resolve()
     if actual != expected or not actual.is_relative_to(root):

@@ -1,0 +1,125 @@
+id	kind	line	code	line_arg	column_arg	message	definition	definition_line	group	step	label
+D001	call	125	1	line	source_column	out of memory while storing indentation levels	lm_p0_indent_stack_push	113	3.2. Строчные и блочные формы	3	carried
+D002	call	151	1	0U	0U	out of memory while creating indentation stack	lm_p0_indent_stack_new	147	3.2. Строчные и блочные формы	3	carried
+D003	call	178	1	line	column	out of memory while copying indentation levels	lm_p0_indent_stack_copy	165	3.2. Строчные и блочные формы	3	carried
+D004	call	191	1	line	column	out of memory while copying indentation levels	lm_p0_indent_stack_clone	187	3.2. Строчные и блочные формы	3	carried
+D005	call	918	25	line	column	dash delimiter fence length exceeds 80 characters	lm_p0_validate_dash_fence_line	914	3.2. Строчные и блочные формы	3	carried
+D006	call	921	26	line	column	dash delimiter line must contain only the dash fence, whitespace, or a line comment	lm_p0_validate_dash_fence_line	914	3.2. Строчные и блочные формы	3	carried
+D007	call	1006	1	line	column	out of memory while registering parser lazy text edge	lm_p0_document_register_lazy_text	998	3.6. Имена и записи	-	deleted
+D008	call	1017	1	line	column	out of memory while allocating parser text	lm_p0_new_text	1013	3.6. Имена и записи	2	rewritten
+D009	call	1039	1	line	column	out of memory while allocating parser structure	lm_p0_new_structure	1035	3.6. Имена и записи	2	rewritten
+D010	call	1049	1	line	column	out of memory while allocating parser frame	lm_p0_new_frame	1045	3.6. Имена и записи	2	rewritten
+D011	call	1065	1	line	column	out of memory while allocating parser trailer	lm_p0_new_trailer	1061	3.8. Trailer'ы	-	deleted
+D012	call	1178	17	line	source_column	unindent does not match any outer indentation level	lm_p0_indent_level_from_column	1163	3.2. Строчные и блочные формы	3	carried
+D013	call	1544	23	refusal_line	refusal_column	raw quote fence length exceeds 80 characters	lm_p0_layout_scan_run	1312	3.3. Скобки	3	rewritten
+D014	call	1841	31	diagnostic_line	diagnostic_column	unterminated brace mark	lm_p0_skip_brace_mark_ex	1828	3.5. Комментарии, `%` и Mix	5	carried
+D015	call	2000	23	scan\line	1U	raw comment fence length exceeds 80 characters	lm_p0_fence_scan_run	1980	3.5. Комментарии, `%` и Mix	3	rewritten
+D016	call	2002	23	scan\line	1U	block string fence length exceeds 80 characters	lm_p0_fence_scan_run	1980	3.5. Комментарии, `%` и Mix	3	rewritten
+D017	call	2017	27	scan\line	1U	raw comment fence line must contain only the star fence and whitespace	lm_p0_fence_scan_run	1980	3.5. Комментарии, `%` и Mix	3	rewritten
+D018	call	2019	29	scan\line	1U	block string fence line must contain only the equals fence and whitespace	lm_p0_fence_scan_run	1980	3.5. Комментарии, `%` и Mix	3	rewritten
+D019	call	2090	24	scan\line	1U	unterminated raw comment block	lm_p0_fence_scan_run	1980	3.5. Комментарии, `%` и Mix	3	rewritten
+D020	call	2092	20	scan\line	1U	unterminated block string literal	lm_p0_fence_scan_run	1980	3.5. Комментарии, `%` и Mix	3	rewritten
+D021	call	2138	1	0U	0U	out of memory while allocating parser node	lm_p0_new_node	2134	3.6. Имена и записи	2	rewritten
+D022	call	2142	1	0U	0U	out of memory while allocating parser node span	lm_p0_new_node	2134	3.6. Имена и записи	2	rewritten
+D023	call	2146	1	0U	0U	out of memory while allocating parser node payload	lm_p0_new_node	2134	3.6. Имена и записи	2	rewritten
+D024	call	2198	1	lm_p0_tmp_14	lm_p0_tmp_15	out of memory while allocating parser field	lm_p0_append_field	2182	3.6. Имена и записи	2	rewritten
+D025	copy	2336	payload	-	-	-	lm_p0_copy_payload_diagnostic	2332	3.9. Вход, поток и диагностика	2	carried
+D026	call	2413	1	base_line	base_column	out of memory while promoting the lazy text edges of a nested document	lm_p0_nested_chain	2402	3.3. Скобки	5	rewritten
+D027	call	2417	1	base_line	base_column	out of memory while moving the tree of a nested document into the parser arena	lm_p0_nested_chain	2402	3.3. Скобки	5	rewritten
+D028	call	2447	1	base_line	base_column	a nested document lies outside the source of its document	lm_p0_parse_nested	2439	3.3. Скобки	5	rewritten
+D029	call	2452	1	base_line	base_column	out of memory while creating a nested document	lm_p0_parse_nested	2439	3.3. Скобки	5	rewritten
+D030	call	2457	1	base_line	base_column	out of memory while creating the owners of a nested document	lm_p0_parse_nested	2439	3.3. Скобки	5	rewritten
+D031	call	2482	1	base_line	base_column	a nested document failed without a diagnostic	lm_p0_parse_nested	2439	3.3. Скобки	5	rewritten
+D032	call	2665	1	atom_line	atom_column	out of memory while reading the marks of a string	lm_p0_scan_string_marks	2646	3.5. Комментарии, `%` и Mix	5	rewritten
+D033	call	2678	1	atom_line	atom_column	out of memory while reading the marks of a string	lm_p0_scan_string_marks	2646	3.5. Комментарии, `%` и Mix	5	rewritten
+D034	call	2821	4	diagnostic_line	diagnostic_column	unterminated C character literal	lm_p0_scan_c_char	2814	3.1. Лексер	4	carried
+D035	call	2835	4	diagnostic_line	diagnostic_column	unterminated C prefixed literal	lm_p0_scan_c_prefixed_quote	2828	3.1. Лексер	4	carried
+D036	call	2882	6	diagnostic_line	diagnostic_column	surface head without a name after its prefix	lm_p0_surface_tail_refused	2878	3.1. Лексер	4	carried
+D037	call	3090	6	value\span\line	value\span\column	a third slice separator in an index	lm_p0_index_content	3016	3.4. Квадратные мини-подпарсеры	4	rewritten
+D038	call	3418	17	line	source_column	unindent does not match any outer indentation level	lm_p0_relaxed_level_from_column	3377	3.2. Строчные и блочные формы	3	carried
+D039	call	3486	13	diagnostic_line	diagnostic_column	bounded form continuation must stay inside the form	lm_p0_skip_field_space	3462	3.2. Строчные и блочные формы	3	rewritten
+D040	call	3508	23	diagnostic_line	diagnostic_column	raw quote fence length exceeds 80 characters	lm_p0_scan_python_string	3500	3.1. Лексер	4	carried
+D041	call	3514	4	diagnostic_line	diagnostic_column	unterminated python-like string literal	lm_p0_scan_python_string	3500	3.1. Лексер	4	carried
+D042	call	3548	19	diagnostic_line	diagnostic_column	unescaped newline in string literal	lm_p0_scan_quoted	3521	3.1. Лексер	4	carried
+D043	call	3555	30	diagnostic_line	diagnostic_column	NUL byte in exact quoted identifier	lm_p0_scan_quoted	3521	3.1. Лексер	4	carried
+D044	call	3568	4	diagnostic_line	diagnostic_column	unterminated quoted token	lm_p0_scan_quoted	3521	3.1. Лексер	4	carried
+D045	call	3579	18	diagnostic_line	diagnostic_column	missing separator after quoted token	lm_p0_require_quoted_token_boundary	3573	3.1. Лексер	4	carried
+D046	call	3633	5	diagnostic_line	diagnostic_column	unclosed parenthesized form	lm_p0_find_matching_paren	3584	3.3. Скобки	4	carried
+D047	call	3696	5	diagnostic_line	diagnostic_column	unclosed index bracket form	lm_p0_find_matching_bracket	3638	3.3. Скобки	4	carried
+D048	call	3747	30	diagnostic_line	diagnostic_column	NUL byte in exact quoted identifier	lm_p0_find_colon	3701	3.2. Строчные и блочные формы	4	carried
+D049	call	3925	6	diagnostic_line	diagnostic_column	unexpected dot before a designator; write .(expression)op for depth	lm_p0_joined_dot_refused	3917	3.1. Лексер	4	carried
+D050	call	3979	6	diagnostic_line	diagnostic_column	depth decorator without an operation designator	lm_p0_depth_designator	3931	3.1. Лексер	4	carried
+D051	call	4122	18	diagnostic_line	diagnostic_column	missing separator before quoted token	lm_p0_scan_head	4032	3.2. Строчные и блочные формы	4	carried
+D052	call	4181	1	line	column	out of memory while creating parser field stack	lm_p0_field_parse_loop_stack_new	4177	3.2. Строчные и блочные формы	4	carried
+D053	call	4200	1	line	column	out of memory while growing parser field stack	lm_p0_field_parse_loop_push	4196	3.2. Строчные и блочные формы	4	carried
+D054	call	4226	1	line	column	out of memory while growing parser field stack	lm_p0_field_parse_loop_push	4196	3.2. Строчные и блочные формы	4	carried
+D055	call	4364	1	field_line	field_column	out of memory while creating block string event	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D056	call	4421	6	semicolon_line	semicolon_column	conditional question without its colon before the separator	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D057	call	4473	1	line	column	out of memory while creating indentation stack	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D058	call	4529	1	line	column	out of memory while creating indentation stack	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D059	call	4580	1	line	column	out of memory while creating indentation stack	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D060	call	4669	1	line	column	out of memory while creating indentation stack	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D061	call	4725	1	line	column	out of memory while creating indentation stack	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D062	call	4890	1	line	column	out of memory while creating indentation stack	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D063	call	4940	1	line	column	out of memory while creating indentation stack	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D064	call	5031	33	diagnostic_line	diagnostic_column	unmatched closing bracket	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D065	call	5037	33	diagnostic_line	diagnostic_column	unmatched closing brace	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D066	call	5039	6	diagnostic_line	diagnostic_column	unexpected character in field list	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D067	call	5085	33	lost_line	lost_column	unmatched closing parenthesis	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D068	call	5191	5	diagnostic_line	diagnostic_column	unclosed parenthesized form	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D069	call	5242	1	line	column	internal parser field stack continuation error	lm_p0_parse_fields_until_with_layout	4268	3.2. Строчные и блочные формы	4	rewritten
+D070	call	5254	1	line	column	out of memory while creating indentation stack	lm_p0_parse_fields_until	5249	3.2. Строчные и блочные формы	4	carried
+D071	call	5287	13	line	source_column	bounded form continuation must stay inside the form	lm_p0_stream_dot_level	5282	3.2. Строчные и блочные формы	3	carried
+D072	call	5310	13	line	source_column	bounded form continuation must stay inside the form	lm_p0_stream_indent_level	5297	3.2. Строчные и блочные формы	3	carried
+D073	call	5336	1	0U	0U	out of memory while growing parser stack	lm_p0_stack_ensure	5316	3.2. Строчные и блочные формы	3	rewritten
+D074	call	5340	1	0U	0U	out of memory while growing parser stack	lm_p0_stack_ensure	5316	3.2. Строчные и блочные формы	3	rewritten
+D075	call	5345	1	0U	0U	out of memory while growing parser stack	lm_p0_stack_ensure	5316	3.2. Строчные и блочные формы	3	rewritten
+D076	call	5497	1	lm_p0_tmp_19	lm_p0_tmp_20	out of memory while storing pending delimiter	lm_p0_pending_delimiter_set	5479	3.2. Строчные и блочные формы	3	carried
+D077	call	5550	1	(cast: (size_t) event\line)	(cast: (size_t) event\column)	out of memory while storing pending MIX marks	lm_p0_pending_mix_push	5537	3.5. Комментарии, `%` и Mix	5	carried
+D078	call	5660	8	line	column	source level has no open parent structure	lm_p0_stack_open_implicit_anonymous	5655	3.2. Строчные и блочные формы	3	rewritten
+D079	call	5696	10	line	column	this parser node cannot receive a trailer	lm_p0_attach_trailer	5691	3.8. Trailer'ы	-	deleted
+D080	call	5699	11	line	column	parser node already has a trailer	lm_p0_attach_trailer	5691	3.8. Trailer'ы	-	deleted
+D081	call	5759	12	line	column	trailer spelling is empty	lm_p0_parse_trailer_item	5710	3.8. Trailer'ы	-	deleted
+D082	call	5826	8	(cast: (size_t) event\line)	(cast: (size_t) event\column)	source level has no open parent structure	lm_p0_stream_resolve_pending_delimiter	5774	3.2. Строчные и блочные формы	3	rewritten
+D083	call	5880	13	(cast: (size_t) event\line)	(cast: (size_t) event\column)	tail-cutter target is not valid for this receiver	lm_p0_stream_apply_item_event	5852	3.2. Строчные и блочные формы	3	rewritten
+D084	call	5905	13	(cast: (size_t) event\line)	(cast: (size_t) event\column)	source level jumps too deep	lm_p0_stream_apply_item_event	5852	3.2. Строчные и блочные формы	3	rewritten
+D085	call	5914	8	(cast: (size_t) event\line)	(cast: (size_t) event\column)	source level has no open parent structure	lm_p0_stream_apply_item_event	5852	3.2. Строчные и блочные формы	3	rewritten
+D086	call	5951	13	(cast: (size_t) event\line)	(cast: (size_t) event\column)	unexpected stream item event kind	lm_p0_stream_apply_item_event	5852	3.2. Строчные и блочные формы	3	rewritten
+D087	call	6000	13	(cast: (size_t) event\line)	(cast: (size_t) event\column)	source level jumps too deep	lm_p0_stream_apply_mix_event	5983	3.5. Комментарии, `%` и Mix	5	rewritten
+D088	call	6009	8	(cast: (size_t) event\line)	(cast: (size_t) event\column)	source level has no open parent structure	lm_p0_stream_apply_mix_event	5983	3.5. Комментарии, `%` и Mix	5	rewritten
+D089	call	6058	1	0U	0U	out of memory while flushing pending MIX event	lm_p0_pending_mix_flush	6047	3.5. Комментарии, `%` и Mix	5	carried
+D090	call	6148	33	diagnostic_line	diagnostic_column	unmatched closing parenthesis	lm_p0_validate_disabled_item_text	6090	3.5. Комментарии, `%` и Mix	5	rewritten
+D091	call	6158	33	diagnostic_line	diagnostic_column	unmatched closing bracket	lm_p0_validate_disabled_item_text	6090	3.5. Комментарии, `%` и Mix	5	rewritten
+D092	call	6168	33	diagnostic_line	diagnostic_column	unmatched closing brace	lm_p0_validate_disabled_item_text	6090	3.5. Комментарии, `%` и Mix	5	rewritten
+D093	call	6384	13	(cast: (size_t) event\line)	(cast: (size_t) event\column)	disabled block source level jumps too deep	lm_p0_disabled_state_accept_event	6362	3.5. Комментарии, `%` и Mix	5	rewritten
+D094	call	6398	8	(cast: (size_t) event\line)	(cast: (size_t) event\column)	disabled block source level has no open parent	lm_p0_disabled_state_accept_event	6362	3.5. Комментарии, `%` и Mix	5	rewritten
+D095	call	6408	13	(cast: (size_t) event\line)	(cast: (size_t) event\column)	disabled block source level decrease must be one step unless a tail cutter is used	lm_p0_disabled_state_accept_event	6362	3.5. Комментарии, `%` и Mix	5	rewritten
+D096	call	6417	8	(cast: (size_t) event\line)	(cast: (size_t) event\column)	disabled block source level has no open parent	lm_p0_disabled_state_accept_event	6362	3.5. Комментарии, `%` и Mix	5	rewritten
+D097	call	6458	22	m\header_line	m\header_column	unterminated disabled block	lm_p0_disabled_scan_run	6432	3.5. Комментарии, `%` и Mix	5	rewritten
+D098	call	6512	1	header_line	header_column	out of memory while creating disabled block state	lm_p0_disabled_scan_open	6487	3.5. Комментарии, `%` и Mix	5	rewritten
+D099	call	6519	1	header_line	header_column	out of memory while creating disabled block event	lm_p0_disabled_scan_open	6487	3.5. Комментарии, `%` и Mix	5	rewritten
+D100	call	6649	1	0U	0U	out of memory while creating the stream state	lm_p0_stream_state_new	6633	3.9. Вход, поток и диагностика	3	carried
+D101	call	6657	1	0U	0U	out of memory while creating the scan records of the stream state	lm_p0_stream_state_new	6633	3.9. Вход, поток и диагностика	3	carried
+D102	call	6683	1	0U	0U	out of memory while creating pending stream state	lm_p0_stream_state_new	6633	3.9. Вход, поток и диагностика	3	carried
+D103	call	6698	1	0U	0U	out of memory while creating stream event	lm_p0_stream_state_new	6633	3.9. Вход, поток и диагностика	3	carried
+D104	call	6791	1	header_line	header_column	out of memory while creating the measurement of a disabled block	lm_p0_stream_disabled_open	6784	3.5. Комментарии, `%` и Mix	5	rewritten
+D105	call	7051	21	line	marker_column	disabled marker must be followed by a source item	lm_p0_parse_stream_step	6840	3.9. Вход, поток и диагностика	3	rewritten
+D106	call	7080	13	line	(cast: (size_t) event\column)	source level increase must be one step	lm_p0_parse_stream_step	6840	3.9. Вход, поток и диагностика	3	rewritten
+D107	call	7083	13	line	(cast: (size_t) event\column)	source level decrease must be one step unless a tail cutter is used	lm_p0_parse_stream_step	6840	3.9. Вход, поток и диагностика	3	rewritten
+D108	call	7092	1	line	((cast: (size_t) (mix_prefix_start - line_start)) + 1U)	out of memory while creating leading MIX event	lm_p0_parse_stream_step	6840	3.9. Вход, поток и диагностика	3	rewritten
+D109	call	7541	6	value\span\line	value\span\column	empty conditional else-arm	lm_p0_check_conditionals_structure	7520	3.2. Строчные и блочные формы	4	rewritten
+D110	call	7546	6	value\span\line	value\span\column	conditional question without a condition	lm_p0_check_conditionals_structure	7520	3.2. Строчные и блочные формы	4	rewritten
+D111	call	7554	6	value\span\line	value\span\column	empty conditional then-arm	lm_p0_check_conditionals_structure	7520	3.2. Строчные и блочные формы	4	rewritten
+D112	call	7558	6	value\span\line	value\span\column	empty conditional else-arm	lm_p0_check_conditionals_structure	7520	3.2. Строчные и блочные формы	4	rewritten
+D113	call	7562	6	value\span\line	value\span\column	empty conditional else-arm before a separator	lm_p0_check_conditionals_structure	7520	3.2. Строчные и блочные формы	4	rewritten
+D114	call	7574	6	prior_node\span\line	prior_node\span\column	conditional colon without an else arm	lm_p0_check_conditionals_structure	7520	3.2. Строчные и блочные формы	4	rewritten
+D115	call	7578	6	last_question\span\line	last_question\span\column	conditional question without its colon	lm_p0_check_conditionals_structure	7520	3.2. Строчные и блочные формы	4	rewritten
+D116	call	7811	1	0U	0U	out of memory while promoting parser lazy text edges	lm_p0_parse_end	7796	3.9. Вход, поток и диагностика	3	rewritten
+D117	call	8273	1	line	column	out of memory while allocating parser field	lm_p0_lower_types_insert	8265	3.11. Понижение типов	-	deleted
+D118	call	8323	34	line	column	the base of the typed head has no fields	lm_p0_lower_types_base	8306	3.11. Понижение типов	-	deleted
+D119	call	8371	34	line	column	the array type in a head waits for the answer of the author	lm_p0_lower_types_frame	8335	3.11. Понижение типов	-	deleted
+D120	call	8380	34	line	column	the typed head has no name	lm_p0_lower_types_frame	8335	3.11. Понижение типов	-	deleted
+D121	call	8511	6	p0_node\span\line	p0_node\span\column	slice separator requires its expression projection	lm_p0_lower_types_node	8495	3.11. Понижение типов	-	deleted
+D122	call	8516	6	p0_node\span\line	p0_node\span\column	conditional operator requires its expression projection	lm_p0_lower_types_node	8495	3.11. Понижение типов	-	deleted
+D123	call	8526	6	p0_node\span\line	p0_node\span\column	bare := requires its Expression projection	lm_p0_lower_types_node	8495	3.11. Понижение типов	-	deleted
+D124	call	8533	6	p0_node\span\line	p0_node\span\column	operand depth requires its expression projection	lm_p0_lower_types_node	8495	3.11. Понижение типов	-	deleted

@@ -1,2 +1,2 @@
-size_t: measured := document\pdf\pdfio\pdfioObjGetLength(obj)
-int: atLeast16 := measured >= 16
+measured :size_t document\pdf\pdfio\pdfioObjGetLength(obj)
+atLeast16 :int (measured >= 16)

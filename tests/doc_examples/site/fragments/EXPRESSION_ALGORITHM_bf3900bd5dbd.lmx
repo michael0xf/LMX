@@ -1,0 +1,4 @@
+S: 2 + 3
+Example:
+    code:
+        result :int (10 * S)

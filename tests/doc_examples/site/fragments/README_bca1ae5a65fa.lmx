@@ -1,0 +1,9 @@
+ExternalOps:
+    T :lmx
+    @: left right
+    required: left right
+    return: @
+    mipMax:
+        return: Solvers\maximize(left@, right@)
+    cutBetween:
+        return: Solvers\minCut(left@, right@)

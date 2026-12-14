@@ -1,0 +1,19 @@
+math:
+    sdl:
+        case:
+            double:
+                x:
+                    x :double
+                    return: double
+                    sqrt:
+                        return: c.SDL_sqrt(x)
+                    ---
+                    atan:
+                        return: c.SDL_atan(x)
+        ---
+        SDL_double_x :: math\sdl\case\double\x
+        sqrt :@SDL_double_x @(math\sdl\case\double\x\sqrt)
+        atan :@SDL_double_x @(math\sdl\case\double\x\atan)
+    ---
+    sqrt :@math\sdl\SDL_double_x @(math\sdl\case\double\x\sqrt)
+    atan :@math\sdl\SDL_double_x @(math\sdl\case\double\x\atan)

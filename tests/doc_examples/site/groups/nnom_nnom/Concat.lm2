@@ -1,2 +1,2 @@
-@ml\nnom\nnom_layer_t: address := ml\nnom\Concat(axis)
-int: hasAddress := address != 0
+address :@ml\nnom\nnom_layer_t ml\nnom\Concat(axis)
+hasAddress :int (address != 0)

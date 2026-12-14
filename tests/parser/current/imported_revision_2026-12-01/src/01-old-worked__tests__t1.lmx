@@ -2,7 +2,7 @@ L2:
     table:
         source
         name: HelloConfig
-        columns: (class: class) (class: field_type) (class: owner) (char: default)
+        columns: (class: class) (class: field_type) (class: owner) (default :char)
         rows:
                  greeting  Text  owned  "Hello World"
                  maxI      int   value  3
@@ -11,7 +11,7 @@ L2:
     table:
         source
         name: HelloConfig_rules
-        columns: (class: class) (char: condition)
+        columns: (class: class) (condition :char)
         rows:
                  positiveBounds  "maxI > 0 && maxJ > 0"
     end: table
@@ -47,7 +47,7 @@ L3:
             yield: "World"
     ---
     factorial:
-        int: n
+        n :int
         return: int
         run:
             if: n <= 1

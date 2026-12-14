@@ -1,2 +1,2 @@
-@document\json\cjson\cJSON: address := document\json\cjson\ParseWithLength(givenValue buffer_length)
-int: hasAddress := address != 0
+address :@document\json\cjson\cJSON document\json\cjson\ParseWithLength(givenValue buffer_length)
+hasAddress :int (address != 0)

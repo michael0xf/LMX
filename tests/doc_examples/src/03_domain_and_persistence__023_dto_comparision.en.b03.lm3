@@ -1,0 +1,5 @@
+Export:
+    account :@
+    return: @
+    dto:
+        return: (int: id := account\id, cents := account\cents)

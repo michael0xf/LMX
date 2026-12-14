@@ -107,7 +107,7 @@ C99Help_documents_md4c:
             observeBalancedHeadingEvents :@C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents
             return: int
             check:
-                throws: copy(@observeEventCount\throws) copy(@observeHeadingLevel\throws) copy(@observeHeadingText\throws) copy(@observeBalancedHeadingEvents\throws)
+                throws: copy(@(observeEventCount\throws)) copy(@(observeHeadingLevel\throws)) copy(@(observeHeadingText\throws)) copy(@(observeBalancedHeadingEvents\throws))
                 savedEventCount :@C99Help_documents_md4c\Contracts\ObserveEventCount observeEventCount
                 savedHeadingLevel :@C99Help_documents_md4c\Contracts\ObserveHeadingLevel observeHeadingLevel
                 savedHeadingText :@C99Help_documents_md4c\Contracts\ObserveHeadingText observeHeadingText

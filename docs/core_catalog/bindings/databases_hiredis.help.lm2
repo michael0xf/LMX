@@ -85,7 +85,7 @@ C99Help_databases_hiredis:
             observeOutputBytes :@C99Help_databases_hiredis\Contracts\ObserveOutputBytes
             return: int
             check:
-                throws: copy(@observeOutputBytes\throws)
+                throws: copy(@(observeOutputBytes\throws))
                 savedOutputBytes :@C99Help_databases_hiredis\Contracts\ObserveOutputBytes observeOutputBytes
                 input00_00 :@db\redis\hiredis\sds target
                 input00_01 :int argc

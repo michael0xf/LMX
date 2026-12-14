@@ -1,0 +1,40 @@
+ProducerMessage:
+    items :[]int
+    @: worker collector
+    start:
+        i :int 0
+        while: i < length(items)
+            post:
+                ask:
+                    worker\Add\add(value := items[i])
+            ---
+            i += 1
+        post:
+            ask:
+                worker\Finish\finish()
+            answer:
+                collector\accept
+
+WorkerMessage:
+    total :int 0
+    Add:
+        value :int
+        add:
+            owner :@ parent()
+            owner\total += value
+    ---
+    Finish:
+        return: int
+        finish:
+            owner :@ parent()
+            success := 1
+            return: owner\total
+
+CollectorMessage:
+    value :int
+    result :int 0
+    completed :int 0
+    accept:
+        \result := value
+        \completed := 1
+        success := 1

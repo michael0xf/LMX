@@ -1,2 +1,2 @@
-@net\event\libevent\struct_evhttp_connection: address := net\event\libevent\evrpc_hook_get_connection(ctx)
-int: hasAddress := address != 0
+address :@net\event\libevent\struct_evhttp_connection net\event\libevent\evrpc_hook_get_connection(ctx)
+hasAddress :int (address != 0)

@@ -1,8 +1,8 @@
 ReadCpMakeAtlas:
     int: atlasWidth atlasHeight
-    const: @image\cute_png\cp_image_t: pngs
-    int: png_count
-    @image\cute_png\cp_atlas_image_t: imgs_out
+    const: pngs :@image\cute_png\cp_image_t
+    png_count :int
+    imgs_out :@image\cute_png\cp_atlas_image_t
     return: image\cute_png\cp_image_t
     run:
         return: image\cute_png\cp_make_atlas(atlasWidth atlasHeight pngs png_count imgs_out)

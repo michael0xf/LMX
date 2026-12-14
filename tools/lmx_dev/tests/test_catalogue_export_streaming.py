@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from tools.lmx_dev.graph_tools import GraphTools
 from tools.lmx_dev.source_catalogue import SourceCatalogue, producer_hash
-from tools.lmx_dev.tree_selection import DEFAULT_TREE, KERNEL2_TREE
+from tools.lmx_dev.tree_selection import DEFAULT_TREE, DRAFT_TREE
 
 
 class CatalogueExportStreaming(unittest.TestCase):
@@ -22,7 +22,7 @@ class CatalogueExportStreaming(unittest.TestCase):
         bootstrap = self.root / "lmx-dev/bootstrap"
         bootstrap.mkdir(parents=True)
         (bootstrap / "bootstrap.py").write_text("# synthetic producer\n", encoding="utf-8")
-        for tree in (DEFAULT_TREE, KERNEL2_TREE):
+        for tree in (DEFAULT_TREE, DRAFT_TREE):
             path = self.root / tree
             (path / "tests").mkdir(parents=True)
             (path / "module-ledger.json").write_text('{"modules":[]}\n', encoding="utf-8")
@@ -123,14 +123,14 @@ class CatalogueExportStreaming(unittest.TestCase):
 
     def test_pretty_and_compact_exports_keep_cross_file_graph_links(self):
         export = self._cross_file_export()
-        for tree, style in ((DEFAULT_TREE, "pretty"), (KERNEL2_TREE, "compact")):
+        for tree, style in ((DEFAULT_TREE, "pretty"), (DRAFT_TREE, "compact")):
             with self.subTest(tree=tree, style=style):
                 path = self._write_export(tree.replace("/", "-") + ".json", export, style)
                 result = GraphTools(self.root).ingest_export(path, self._request(tree, ("a.lm2", "b.lm2", "c.lm2")))
                 self.assertEqual(result["filesUpdated"], 3)
 
         default_rows = self._relationship_snapshot(DEFAULT_TREE)
-        kernel2_rows = self._relationship_snapshot(KERNEL2_TREE)
+        kernel2_rows = self._relationship_snapshot(DRAFT_TREE)
         self.assertEqual(default_rows, kernel2_rows)
         parents, scopes, refs = default_rows
         self.assertEqual(parents, [
@@ -151,10 +151,10 @@ class CatalogueExportStreaming(unittest.TestCase):
     def test_malformed_tail_after_file_writes_rolls_back_rows_and_claims(self):
         original = self._cross_file_export()
         original_path = self._write_export("original.json", original, "compact")
-        request = self._request(KERNEL2_TREE, ("a.lm2", "b.lm2", "c.lm2"))
+        request = self._request(DRAFT_TREE, ("a.lm2", "b.lm2", "c.lm2"))
         tools = GraphTools(self.root)
         self.assertEqual(tools.ingest_export(original_path, request)["filesUpdated"], 3)
-        catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
+        catalogue = SourceCatalogue(self.root, DRAFT_TREE)
 
         tables = ("file", "node", "decl", "ref", "diag", "csym", "ledger", "metadata")
 
@@ -165,7 +165,7 @@ class CatalogueExportStreaming(unittest.TestCase):
 
         before = snapshot()
         source_before = {name: (self.root / name).read_bytes() for name in request["sourceHashes"]}
-        ledger = self.root / KERNEL2_TREE / "module-ledger.json"
+        ledger = self.root / DRAFT_TREE / "module-ledger.json"
         ledger_before = ledger.read_bytes()
         changed = deepcopy(original)
         changed["files"][0]["nodes"][1]["value"] = "replacement-must-rollback"
@@ -221,14 +221,14 @@ class CatalogueExportStreaming(unittest.TestCase):
                 path = self.root / "exports" / (name + ".json")
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(text.encode("utf-8"))
-                request = self._request(KERNEL2_TREE, (name,))
+                request = self._request(DRAFT_TREE, (name,))
                 with patch("tools.lmx_dev.catalogue_export._CHUNK", 64):
                     result = tools.ingest_export(path, request)
                 self.assertEqual(result["filesUpdated"], 1)
                 self.assertEqual(offset % 64, 63)
-                query = SourceCatalogue(self.root, KERNEL2_TREE).query(
+                query = SourceCatalogue(self.root, DRAFT_TREE).query(
                     "SELECT n.value FROM node n JOIN file f ON f.id=n.file WHERE f.path=:path",
-                    {"path": f"{KERNEL2_TREE}/tests/{name}"})
+                    {"path": f"{DRAFT_TREE}/tests/{name}"})
                 self.assertEqual(query["result"], "passed", query)
                 self.assertEqual(query["items"], [{"value": value}])
 
@@ -236,10 +236,10 @@ class CatalogueExportStreaming(unittest.TestCase):
         export = {"format": "lmx-source-graph-1", "files": [],
                   "analysis": {"targets": 0}, "coverage": "empty synthetic export"}
         path = self._write_export("empty.json", export, "pretty")
-        request = self._request(KERNEL2_TREE)
+        request = self._request(DRAFT_TREE)
         result = GraphTools(self.root).ingest_export(path, request)
         self.assertEqual(result["filesUpdated"], 0)
-        catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
+        catalogue = SourceCatalogue(self.root, DRAFT_TREE)
         self.assertEqual(catalogue.query("SELECT path FROM file")["items"], [])
         with closing(sqlite3.connect(catalogue.path)) as db:
             self.assertEqual(db.execute("SELECT value FROM metadata WHERE key='ledgerHash'").fetchone()[0],

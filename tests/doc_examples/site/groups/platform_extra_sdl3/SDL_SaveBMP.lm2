@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := image\sdl\SaveBMP(surface file)
+matches :int 0
+flag :native_bool image\sdl\SaveBMP(surface file)
 if: flag
     matches += 1

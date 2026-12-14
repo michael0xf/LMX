@@ -1,5 +1,5 @@
 ReadWebPAnimDecoderHasMoreFrames:
-    const: @image\libwebp\WebPAnimDecoder: dec
+    const: dec :@image\libwebp\WebPAnimDecoder
     return: image\libwebp\WEBP_NODISCARD_int
     run:
         return: image\libwebp\WebPAnimDecoderHasMoreFrames(dec)

@@ -1,2 +1,2 @@
-long: observed := orbit\sgp4\parseEpoch(rec str)
-int: matches := observed = expected
+observed :long orbit\sgp4\parseEpoch(rec str)
+matches :int (observed = expected)

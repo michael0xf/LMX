@@ -1,7 +1,7 @@
 include: "l1src/p0.lm1.h" "<stdlib.h>"
 add_sz:
-    size_t: a
-    size_t: b
+    a :size_t
+    b :size_t
     return: size_t
     run:
         return: a + b
@@ -10,7 +10,7 @@ external:
     main:
         return: int
         run:
-            @LmP0Text: p
+            p :@LmP0Text nil
             p := c.malloc(c.sizeof(c.LmP0Text))
             if: p = 0
                 return: 1

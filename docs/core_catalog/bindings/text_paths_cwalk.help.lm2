@@ -86,7 +86,7 @@ C99Help_text_paths_cwalk:
             observeBuffer :@C99Help_text_paths_cwalk\Contracts\ObserveBuffer
             return: int
             check:
-                throws: copy(@observeBuffer\throws)
+                throws: copy(@(observeBuffer\throws))
                 savedBuffer :@C99Help_text_paths_cwalk\Contracts\ObserveBuffer observeBuffer
                 const: input00_00 :@char path
                 input00_01 :@char buffer
@@ -146,7 +146,7 @@ C99Help_text_paths_cwalk:
             line :int 1
             role :[]char "Source of this example and its expected behavior; not the LMX test entry."
             note :[]char "Current local adapter-layout guidance; native declarations and behavioral evidence are recorded separately. This document is not an upstream C source."
-            sha256 :[]char "20ae77095f5bd6c7dce915e04169e1cc1f520566df064be12c029f26041b40c4"
+            sha256 :[]char "3ce377727af41ddbaf22446d28f304b3f7eb8185f2adf3bb082932f7840b3687"
         upstream000:
             url :[]char "https://likle.github.io/cwalk/reference/cwk_path_normalize.html"
             review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."

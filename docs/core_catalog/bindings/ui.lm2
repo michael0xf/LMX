@@ -13581,7 +13581,7 @@ ui:
                     # returns NULL on cancel
                     # Usage and sources: help/extras_tinyfiledialogs.md#method-capi_e09d422fd0a1f36f
                     tinyfd_colorChooser:
-                        return: c.tinyfd_colorChooser(aTitle, aDefaultHexRGB, sys\storage(aDefaultRGB), sys\storage(aoResultRGB))
+                        return: c.tinyfd_colorChooser(aTitle, aDefaultHexRGB, sys.storage(aDefaultRGB), sys.storage(aoResultRGB))
             ---
             mixed_const_char_ptr_const_char_ptr_int_const_char_ptr_const_ptr_const_char_ptr:
                 aTitle_aDefaultPathAndOrFile_aNumOfFilterPatterns_aFilterPatterns_aS_9232e5bdfb23:
@@ -13662,7 +13662,7 @@ ui:
                     # windows only - utf-16 version
                     # Usage and sources: help/extras_tinyfiledialogs.md#method-capi_21a08e64e3f97f8b
                     tinyfd_colorChooserW:
-                        return: c.tinyfd_colorChooserW(aTitle, aDefaultHexRGB, sys\storage(aDefaultRGB), sys\storage(aoResultRGB))
+                        return: c.tinyfd_colorChooserW(aTitle, aDefaultHexRGB, sys.storage(aDefaultRGB), sys.storage(aoResultRGB))
             ---
             mixed_const_wchar_t_ptr_const_wchar_t_ptr_const_wchar_t_ptr_const_wchar_t_ptr_int:
                 aTitle_aMessage_aDialogType_aIconType_aDefaultButton_to_int:

@@ -3131,7 +3131,7 @@ document:
                         # Result: The index of the matched string, or `count` in case of error
                         # Usage and sources: help/archives_mpack.md#method-capi_16ca5f6cda78d682
                         mpack_node_enum:
-                            return: c.mpack_node_enum(node, sys\storage(strings), count)
+                            return: c.mpack_node_enum(node, sys.storage(strings), count)
                         # Arguments:
                         #   node (mpack_node_t): The node
                         #   strings (const char * [ ]): An array of expected strings of length count
@@ -3141,7 +3141,7 @@ document:
                         # Result: The index of the matched string, or `count` in case of error
                         # Usage and sources: help/archives_mpack.md#method-capi_6f94fe316114a355
                         mpack_node_enum_optional:
-                            return: c.mpack_node_enum_optional(node, sys\storage(strings), count)
+                            return: c.mpack_node_enum_optional(node, sys.storage(strings), count)
                 ---
                 mixed_mpack_node_t_const_char_ptr_size_t:
                     node_str_length:
@@ -3708,7 +3708,7 @@ document:
                         # bool array and returning its index.
                         # Usage and sources: help/archives_mpack.md#method-capi_728bef234dd6cd2e
                         mpack_expect_key_cstr:
-                            return: c.mpack_expect_key_cstr(reader, sys\storage(keys), sys\storage(found), count)
+                            return: c.mpack_expect_key_cstr(reader, sys.storage(keys), sys.storage(found), count)
                 ---
                 mixed_ref_mpack_reader_t_const_char_ptr_array_parameter_size_t:
                     reader_strings_count_to_size_t:
@@ -3724,7 +3724,7 @@ document:
                         # Result: The index of the matched string, or `count` in case of error
                         # Usage and sources: help/archives_mpack.md#method-capi_a7aff0bee924c185
                         mpack_expect_enum:
-                            return: c.mpack_expect_enum(reader, sys\storage(strings), count)
+                            return: c.mpack_expect_enum(reader, sys.storage(strings), count)
                         # Arguments:
                         #   reader (mpack_reader_t *): The reader
                         #   strings (const char * [ ]): An array of expected strings of length count
@@ -3734,7 +3734,7 @@ document:
                         # Result: The index of the matched string, or `count` if it does not match or an error occurs
                         # Usage and sources: help/archives_mpack.md#method-capi_d666452d7ad60b87
                         mpack_expect_enum_optional:
-                            return: c.mpack_expect_enum_optional(reader, sys\storage(strings), count)
+                            return: c.mpack_expect_enum_optional(reader, sys.storage(strings), count)
                 ---
                 mixed_ref_mpack_reader_t_const_char_ptr_ptr:
                     reader_data_to_size_t:
@@ -4073,7 +4073,7 @@ document:
                         # returning it.
                         # Usage and sources: help/archives_mpack.md#method-capi_ffe428eb0d09b6d3
                         mpack_expect_key_uint:
-                            return: c.mpack_expect_key_uint(reader, sys\storage(found), count)
+                            return: c.mpack_expect_key_uint(reader, sys.storage(found), count)
                 ---
                 mixed_ref_mpack_reader_t_ref_:
                     reader_context_to_void:
@@ -18267,7 +18267,7 @@ document:
                         #   len (uint32_t *): Receives the number of UTF-8 bytes written.
                         # Usage and sources: help/databases_mongo_c_driver.md#method-capi_41d16f89f6f004dd
                         bson_utf8_from_unichar:
-                            c.bson_utf8_from_unichar(unichar, sys\storage(utf8), len)
+                            c.bson_utf8_from_unichar(unichar, sys.storage(utf8), len)
                 ---
                 mixed_bson_vector_float32_const_view_t_float_ptr_BSON_RESTRICT_size_t_size_t:
                     view_values_out_element_count_vector_offset_elements_to_native_bool:
@@ -20648,7 +20648,7 @@ document:
                         #   str (char [ 25 ]): Destination for the 24 hexadecimal ObjectID characters plus the terminating NUL.
                         # Usage and sources: help/databases_mongo_c_driver.md#method-capi_5484ce8e8cf58652
                         bson_oid_to_string:
-                            c.bson_oid_to_string(oid, sys\storage(str))
+                            c.bson_oid_to_string(oid, sys.storage(str))
                 ---
                 mixed_ref_const_bson_oid_t_ref_bson_oid_t:
                     src_dst_to_void:
@@ -23745,7 +23745,7 @@ document:
                         # error.
                         # Usage and sources: help/documents_tomlc99.md#method-capi_47901208b90c119c
                         toml_ucs_to_utf8:
-                            return: c.toml_ucs_to_utf8(code, sys\storage(buf))
+                            return: c.toml_ucs_to_utf8(code, sys.storage(buf))
                 ---
                 mixed_ref_FILE_ref_char_int:
                     fp_errbuf_errbufsz_to_ref_toml_table_t:
@@ -44460,7 +44460,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_ef0d1862ff93ce6d
                         H5Dset_extent_async:
-                            return: c.H5Dset_extent_async(app_file, app_func, app_line, dset_id, sys\storage(size), es_id)
+                            return: c.H5Dset_extent_async(app_file, app_func, app_line, dset_id, sys.storage(size), es_id)
                 ---
                 mixed_const_char_ptr_const_char_ptr_uint_hid_t_hid_t:
                     app_file_app_func_app_line_attr_id_es_id_to_herr_t:
@@ -45090,7 +45090,7 @@ document:
                         #   es_id (hid_t): [in] Event-set identifier used to track completion and errors of the asynchronous operation.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_c4ed27cdac5ff92b
                         H5Dread_multi_async:
-                            return: c.H5Dread_multi_async(app_file, app_func, app_line, count, sys\storage(dset_id), sys\storage(mem_type_id), sys\storage(mem_space_id), sys\storage(file_space_id), dxpl_id, sys\storage(buf), es_id)
+                            return: c.H5Dread_multi_async(app_file, app_func, app_line, count, sys.storage(dset_id), sys.storage(mem_type_id), sys.storage(mem_space_id), sys.storage(file_space_id), dxpl_id, sys.storage(buf), es_id)
                 ---
                 mixed_const_char_ptr_const_char_ptr_uint_size_t_hid_t_array_hid_t_ar_a91170d11ead:
                     app_file_app_func_app_line_count_dset_id_mem_type_id_mem_space_id_fi_be1c5a301dbc:
@@ -45125,7 +45125,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_658c26e7403a8afb
                         H5Dwrite_multi_async:
-                            return: c.H5Dwrite_multi_async(app_file, app_func, app_line, count, sys\storage(dset_id), sys\storage(mem_type_id), sys\storage(mem_space_id), sys\storage(file_space_id), dxpl_id, sys\storage(buf), es_id)
+                            return: c.H5Dwrite_multi_async(app_file, app_func, app_line, count, sys.storage(dset_id), sys.storage(mem_type_id), sys.storage(mem_space_id), sys.storage(file_space_id), dxpl_id, sys.storage(buf), es_id)
                 ---
                 mixed_const_char_ptr_hid_t:
                     connector_name_vipl_id_to_hid_t:
@@ -46122,7 +46122,7 @@ document:
                         # Result: \hid_t{dataspace}
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_f7b275027135e0a8
                         H5Scombine_hyperslab:
-                            return: c.H5Scombine_hyperslab(space_id, op, sys\storage(start), sys\storage(stride), sys\storage(count), sys\storage(block))
+                            return: c.H5Scombine_hyperslab(space_id, op, sys.storage(start), sys.storage(stride), sys.storage(count), sys.storage(block))
                     ---
                     space_id_op_start_stride_count_block_to_herr_t:
                         space_id :hid_t
@@ -46141,7 +46141,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_35fdb579fa434aac
                         H5Sselect_hyperslab:
-                            return: c.H5Sselect_hyperslab(space_id, op, sys\storage(start), sys\storage(stride), sys\storage(count), sys\storage(block))
+                            return: c.H5Sselect_hyperslab(space_id, op, sys.storage(start), sys.storage(stride), sys.storage(count), sys.storage(block))
                 ---
                 mixed_hid_t_H5S_seloper_t_hid_t:
                     space1_id_op_space2_id:
@@ -46482,7 +46482,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_a3607476dd3a0206
                         H5Pget_filter_by_id2:
-                            return: c.H5Pget_filter_by_id2(plist_id, filter_id, flags, cd_nelmts, sys\storage(cd_values), namelen, sys\storage(name), filter_config)
+                            return: c.H5Pget_filter_by_id2(plist_id, filter_id, flags, cd_nelmts, sys.storage(cd_values), namelen, sys.storage(name), filter_config)
                 ---
                 mixed_hid_t_H5Z_filter_t_ref_uint_ref_size_t_uint_array_parameter_si_66b6d279a2dd:
                     plist_id_id_flags_cd_nelmts_cd_values_namelen_name_to_herr_t:
@@ -46506,7 +46506,7 @@ document:
                         # Result: Returns a non-negative value if successful; Otherwise returns a negative value.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_294fa83d295d95bf
                         H5Pget_filter_by_id1:
-                            return: c.H5Pget_filter_by_id1(plist_id, id, flags, cd_nelmts, sys\storage(cd_values), namelen, sys\storage(name))
+                            return: c.H5Pget_filter_by_id1(plist_id, id, flags, cd_nelmts, sys.storage(cd_values), namelen, sys.storage(name))
                 ---
                 mixed_hid_t_H5Z_filter_t_uint_size_t_const_uint_array_parameter:
                     plist_id_filter_flags_cd_nelmts_cd_values_to_herr_t:
@@ -46527,7 +46527,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_1701c90f80f656d0
                         H5Pmodify_filter:
-                            return: c.H5Pmodify_filter(plist_id, filter, flags, cd_nelmts, sys\storage(cd_values))
+                            return: c.H5Pmodify_filter(plist_id, filter, flags, cd_nelmts, sys.storage(cd_values))
                         # Arguments:
                         #   plist_id (hid_t): [in] Object creation property list identifier
                         #   filter (H5Z_filter_t): [in] Filter identifier for the filter to be added to the pipeline
@@ -46539,7 +46539,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_4ad62bb2b585eb8c
                         H5Pset_filter:
-                            return: c.H5Pset_filter(plist_id, filter, flags, cd_nelmts, sys\storage(cd_values))
+                            return: c.H5Pset_filter(plist_id, filter, flags, cd_nelmts, sys.storage(cd_values))
                 ---
                 mixed_hid_t_H5_index_t_H5_iter_order_t_H5L_iterate1_t_ref_:
                     grp_id_idx_type_order_op_op_data_to_herr_t:
@@ -50340,7 +50340,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_08f60e28328ff5f7
                         H5Dextend:
-                            return: c.H5Dextend(dset_id, sys\storage(size))
+                            return: c.H5Dextend(dset_id, sys.storage(size))
                         # Arguments:
                         #   dset_id (hid_t): [in] Dataset identifier
                         #   size (const hsize_t [ ]): [in] [] Array containing the new magnitude of each dimension of the dataset
@@ -50350,7 +50350,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_137ce6b1ee518e4b
                         H5Dset_extent:
-                            return: c.H5Dset_extent(dset_id, sys\storage(size))
+                            return: c.H5Dset_extent(dset_id, sys.storage(size))
                 ---
                 mixed_hid_t_const_void_ptr_hid_t_size_t_ref__H5D_gather_func_t_ref_:
                     src_space_id_src_buf_type_id_dst_buf_size_dst_buf_op_op_data_to_herr_t:
@@ -51305,7 +51305,7 @@ document:
                         # negative value.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_5c0ae1644858d651
                         H5Tget_array_dims2:
-                            return: c.H5Tget_array_dims2(type_id, sys\storage(dims))
+                            return: c.H5Tget_array_dims2(type_id, sys.storage(dims))
                 ---
                 mixed_hid_t_hsize_t_array_hsize_t_array:
                     space_id_dims_maxdims_to_int:
@@ -51321,7 +51321,7 @@ document:
                         # Result: Returns the number of dimensions in the dataspace if successful; otherwise returns a negative value.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_64382d68f400784b
                         H5Sget_simple_extent_dims:
-                            return: c.H5Sget_simple_extent_dims(space_id, sys\storage(dims), sys\storage(maxdims))
+                            return: c.H5Sget_simple_extent_dims(space_id, sys.storage(dims), sys.storage(maxdims))
                     ---
                     spaceid_start_end_to_herr_t:
                         spaceid :hid_t
@@ -51337,7 +51337,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_8b682029da92001f
                         H5Sget_select_bounds:
-                            return: c.H5Sget_select_bounds(spaceid, sys\storage(start), sys\storage(end))
+                            return: c.H5Sget_select_bounds(spaceid, sys.storage(start), sys.storage(end))
                 ---
                 mixed_hid_t_hsize_t_array_hsize_t_array_hsize_t_array_hsize_t_array:
                     spaceid_start_stride_count_block_to_htri_t:
@@ -51355,7 +51355,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_a4639dfa3bf2c104
                         H5Sget_regular_hyperslab:
-                            return: c.H5Sget_regular_hyperslab(spaceid, sys\storage(start), sys\storage(stride), sys\storage(count), sys\storage(block))
+                            return: c.H5Sget_regular_hyperslab(spaceid, sys.storage(start), sys.storage(stride), sys.storage(count), sys.storage(block))
                 ---
                 mixed_hid_t_hsize_t_array_int_array_parameter:
                     type_id_dims_perm_to_int:
@@ -51373,7 +51373,7 @@ document:
                         # negative value.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_cb4dacd1105d9076
                         H5Tget_array_dims1:
-                            return: c.H5Tget_array_dims1(type_id, sys\storage(dims), sys\storage(perm))
+                            return: c.H5Tget_array_dims1(type_id, sys.storage(dims), sys.storage(perm))
                 ---
                 mixed_hid_t_hsize_t_hid_t:
                     fapl_id_memb_size_memb_fapl_id_to_herr_t:
@@ -51429,7 +51429,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_1b8a0befd3b4b76d
                         H5Sget_select_hyper_blocklist:
-                            return: c.H5Sget_select_hyper_blocklist(spaceid, startblock, numblocks, sys\storage(buf))
+                            return: c.H5Sget_select_hyper_blocklist(spaceid, startblock, numblocks, sys.storage(buf))
                     ---
                     spaceid_startpoint_numpoints_buf_to_herr_t:
                         spaceid :hid_t
@@ -51448,7 +51448,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_99f039b108968290
                         H5Sget_select_elem_pointlist:
-                            return: c.H5Sget_select_elem_pointlist(spaceid, startpoint, numpoints, sys\storage(buf))
+                            return: c.H5Sget_select_elem_pointlist(spaceid, startpoint, numpoints, sys.storage(buf))
                 ---
                 mixed_hid_t_hsize_t_ref_char_size_t:
                     loc_id_idx_name_size_to_native_ssize_t:
@@ -51506,7 +51506,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_445236f296ebe132
                         H5Pset_chunk:
-                            return: c.H5Pset_chunk(plist_id, ndims, sys\storage(dim))
+                            return: c.H5Pset_chunk(plist_id, ndims, sys.storage(dim))
                 ---
                 mixed_hid_t_int_const_hsize_t_array_const_hsize_t_array:
                     space_id_rank_dims_max_to_herr_t:
@@ -51523,7 +51523,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_ec6983e79dbfb335
                         H5Sset_extent_simple:
-                            return: c.H5Sset_extent_simple(space_id, rank, sys\storage(dims), sys\storage(max))
+                            return: c.H5Sset_extent_simple(space_id, rank, sys.storage(dims), sys.storage(max))
                 ---
                 mixed_hid_t_int_const_hsize_t_array_const_int_array_parameter:
                     base_id_ndims_dim_perm:
@@ -51542,7 +51542,7 @@ document:
                         # Result: \hid_t{array datatype}
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_e6ce748c51d49c5d
                         H5Tarray_create1:
-                            return: c.H5Tarray_create1(base_id, ndims, sys\storage(dim), sys\storage(perm))
+                            return: c.H5Tarray_create1(base_id, ndims, sys.storage(dim), sys.storage(perm))
                 ---
                 mixed_hid_t_int_hsize_t_array:
                     plist_id_max_ndims_dim_to_int:
@@ -51559,7 +51559,7 @@ document:
                         # Result: Returns chunk dimensionality if successful; otherwise returns a negative value.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_55fd136050832bba
                         H5Pget_chunk:
-                            return: c.H5Pget_chunk(plist_id, max_ndims, sys\storage(dim))
+                            return: c.H5Pget_chunk(plist_id, max_ndims, sys.storage(dim))
                 ---
                 mixed_hid_t_int_size_t_size_t_double:
                     plist_id_mdc_nelmts_rdcc_nslots_rdcc_nbytes_rdcc_w0_to_herr_t:
@@ -54955,7 +54955,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_1fb746707012d8a4
                         H5ESget_err_info:
-                            return: c.H5ESget_err_info(es_id, num_err_info, sys\storage(err_info), err_cleared)
+                            return: c.H5ESget_err_info(es_id, num_err_info, sys.storage(err_info), err_cleared)
                 ---
                 mixed_hid_t_size_t_const_void_ptr:
                     table_id_nrecords_data_to_H5HL_DLL_herr_t:
@@ -55715,7 +55715,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_1f3c06a85b8768a1
                         H5Pset_dataset_io_hyperslab_selection:
-                            return: c.H5Pset_dataset_io_hyperslab_selection(plist_id, rank, op, sys\storage(start), sys\storage(stride), sys\storage(count), sys\storage(block))
+                            return: c.H5Pset_dataset_io_hyperslab_selection(plist_id, rank, op, sys.storage(start), sys.storage(stride), sys.storage(count), sys.storage(block))
                 ---
                 mixed_hid_t_uint_array_2_parameter_uint_array_2_parameter_uint_array_af476fded1e3:
                     file_id_accesses_hits_misses_evictions_bypasses_to_herr_t:
@@ -55739,7 +55739,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_24277aa8f56d16e5
                         H5Fget_page_buffering_stats:
-                            return: c.H5Fget_page_buffering_stats(file_id, sys\storage(accesses), sys\storage(hits), sys\storage(misses), sys\storage(evictions), sys\storage(bypasses))
+                            return: c.H5Fget_page_buffering_stats(file_id, sys.storage(accesses), sys.storage(hits), sys.storage(misses), sys.storage(evictions), sys.storage(bypasses))
                 ---
                 mixed_hid_t_uint_const_char_ptr:
                     did_idx_label_to_H5HL_DLL_herr_t:
@@ -55774,7 +55774,7 @@ document:
                         # Result: \hid_t{array datatype}
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_a77ce635069ed867
                         H5Tarray_create2:
-                            return: c.H5Tarray_create2(base_id, ndims, sys\storage(dim))
+                            return: c.H5Tarray_create2(base_id, ndims, sys.storage(dim))
                 ---
                 mixed_hid_t_uint_const_hsize_t_array_H5D_append_cb_t_ref_:
                     dapl_id_ndims_boundary_func_udata_to_herr_t:
@@ -55795,7 +55795,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_ec50b40c654f475b
                         H5Pset_append_flush:
-                            return: c.H5Pset_append_flush(dapl_id, ndims, sys\storage(boundary), func, udata)
+                            return: c.H5Pset_append_flush(dapl_id, ndims, sys.storage(boundary), func, udata)
                 ---
                 mixed_hid_t_uint_hsize_t_array_ref_H5D_append_cb_t_ref_ref_:
                     dapl_id_dims_boundary_func_udata_to_herr_t:
@@ -55815,7 +55815,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_78bc168b870d169e
                         H5Pget_append_flush:
-                            return: c.H5Pget_append_flush(dapl_id, dims, sys\storage(boundary), func, udata)
+                            return: c.H5Pget_append_flush(dapl_id, dims, sys.storage(boundary), func, udata)
                 ---
                 mixed_hid_t_uint_ref_:
                     type_id_membno_value_to_herr_t:
@@ -55908,7 +55908,7 @@ document:
                         # offset algorithm
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_db838ca24061b40b
                         H5Pget_filter2:
-                            return: c.H5Pget_filter2(plist_id, idx, flags, cd_nelmts, sys\storage(cd_values), namelen, sys\storage(name), filter_config)
+                            return: c.H5Pget_filter2(plist_id, idx, flags, cd_nelmts, sys.storage(cd_values), namelen, sys.storage(name), filter_config)
                 ---
                 mixed_hid_t_uint_ref_uint_ref_size_t_uint_array_parameter_size_t_char_array_parameter:
                     plist_id_filter_flags_cd_nelmts_cd_values_namelen_name_to_H5Z_filter_t:
@@ -55934,7 +55934,7 @@ document:
                         # Result: Returns the filter identifier if successful; Otherwise returns a negative value. See: #H5Z_filter_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_4fc4faf838eab19e
                         H5Pget_filter1:
-                            return: c.H5Pget_filter1(plist_id, filter, flags, cd_nelmts, sys\storage(cd_values), namelen, sys\storage(name))
+                            return: c.H5Pget_filter1(plist_id, filter, flags, cd_nelmts, sys.storage(cd_values), namelen, sys.storage(name))
                 ---
                 mixed_hid_t_uint_ref_uint_ref_uint:
                     plist_id_index_num_mesg_type_flags_min_mesg_size_to_herr_t:
@@ -56128,7 +56128,7 @@ document:
                         # Result: \hid_t{dataspace}
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_c2d5abe6aea0eeb0
                         H5Screate_simple:
-                            return: c.H5Screate_simple(rank, sys\storage(dims), sys\storage(maxdims))
+                            return: c.H5Screate_simple(rank, sys.storage(dims), sys.storage(maxdims))
                 ---
                 mixed_ref_H5E_auto1_t_ref_ref_:
                     func_client_data_to_herr_t:
@@ -56311,7 +56311,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_08ef8ad352e33f12
                         H5FDwrite_from_selection:
-                            return: c.H5FDwrite_from_selection(file, type, dxpl_id, count, sys\storage(mem_space_ids), sys\storage(file_space_ids), sys\storage(offsets), sys\storage(element_sizes), sys\storage(bufs))
+                            return: c.H5FDwrite_from_selection(file, type, dxpl_id, count, sys.storage(mem_space_ids), sys.storage(file_space_ids), sys.storage(offsets), sys.storage(element_sizes), sys.storage(bufs))
                     ---
                     file_type_dxpl_id_count_mem_spaces_file_spaces_offsets_element_sizes_bufs_to_herr_t:
                         file :@H5FD_t
@@ -56343,7 +56343,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_a7cad08330af53f8
                         H5FDwrite_selection:
-                            return: c.H5FDwrite_selection(file, type, dxpl_id, count, sys\storage(mem_spaces), sys\storage(file_spaces), sys\storage(offsets), sys\storage(element_sizes), sys\storage(bufs))
+                            return: c.H5FDwrite_selection(file, type, dxpl_id, count, sys.storage(mem_spaces), sys.storage(file_spaces), sys.storage(offsets), sys.storage(element_sizes), sys.storage(bufs))
                         # Arguments:
                         #   file (H5FD_t *): HDF5 virtual file-driver instance.
                         #   type (H5FD_mem_t): HDF5 memory-allocation category, or one category per vector entry, selecting the file
@@ -56365,7 +56365,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_e78c44f68bfae609
                         H5FDwrite_vector_from_selection:
-                            return: c.H5FDwrite_vector_from_selection(file, type, dxpl_id, count, sys\storage(mem_spaces), sys\storage(file_spaces), sys\storage(offsets), sys\storage(element_sizes), sys\storage(bufs))
+                            return: c.H5FDwrite_vector_from_selection(file, type, dxpl_id, count, sys.storage(mem_spaces), sys.storage(file_spaces), sys.storage(offsets), sys.storage(element_sizes), sys.storage(bufs))
                 ---
                 mixed_ref_H5FD_t_H5FD_mem_t_hid_t_uint32_t_hid_t_array_hid_t_array_h_a3ef85c178c5:
                     file_type_dxpl_id_count_mem_space_ids_file_space_ids_offsets_element_006a1d21cd50:
@@ -56400,7 +56400,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_592c8ef2157c1ea5
                         H5FDread_from_selection:
-                            return: c.H5FDread_from_selection(file, type, dxpl_id, count, sys\storage(mem_space_ids), sys\storage(file_space_ids), sys\storage(offsets), sys\storage(element_sizes), sys\storage(bufs))
+                            return: c.H5FDread_from_selection(file, type, dxpl_id, count, sys.storage(mem_space_ids), sys.storage(file_space_ids), sys.storage(offsets), sys.storage(element_sizes), sys.storage(bufs))
                     ---
                     file_type_dxpl_id_count_mem_spaces_file_spaces_offsets_element_sizes_bufs_to_herr_t:
                         file :@H5FD_t
@@ -56429,7 +56429,7 @@ document:
                         #   destination per entry.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_9acd78d64188d345
                         H5FDread_selection:
-                            return: c.H5FDread_selection(file, type, dxpl_id, count, sys\storage(mem_spaces), sys\storage(file_spaces), sys\storage(offsets), sys\storage(element_sizes), sys\storage(bufs))
+                            return: c.H5FDread_selection(file, type, dxpl_id, count, sys.storage(mem_spaces), sys.storage(file_spaces), sys.storage(offsets), sys.storage(element_sizes), sys.storage(bufs))
                         # Arguments:
                         #   file (H5FD_t *): HDF5 virtual file-driver instance.
                         #   type (H5FD_mem_t): HDF5 memory-allocation category, or one category per vector entry, selecting the file
@@ -56447,7 +56447,7 @@ document:
                         #   destination per entry.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_6ab947ea5525b738
                         H5FDread_vector_from_selection:
-                            return: c.H5FDread_vector_from_selection(file, type, dxpl_id, count, sys\storage(mem_spaces), sys\storage(file_spaces), sys\storage(offsets), sys\storage(element_sizes), sys\storage(bufs))
+                            return: c.H5FDread_vector_from_selection(file, type, dxpl_id, count, sys.storage(mem_spaces), sys.storage(file_spaces), sys.storage(offsets), sys.storage(element_sizes), sys.storage(bufs))
                 ---
                 mixed_ref_H5FD_t_hid_t_native_bool:
                     file_dxpl_id_closing_to_herr_t:
@@ -56512,7 +56512,7 @@ document:
                         #   destination per entry.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_910504f3e5520467
                         H5FDread_vector:
-                            return: c.H5FDread_vector(file, dxpl_id, count, sys\storage(types), sys\storage(addrs), sys\storage(sizes), sys\storage(bufs))
+                            return: c.H5FDread_vector(file, dxpl_id, count, sys.storage(types), sys.storage(addrs), sys.storage(sizes), sys.storage(bufs))
                 ---
                 mixed_ref_H5FD_t_hid_t_uint32_t_H5FD_mem_t_array_haddr_t_array_size_9d6581e16103:
                     file_dxpl_id_count_types_addrs_sizes_bufs_to_herr_t:
@@ -56536,7 +56536,7 @@ document:
                         #   source per entry.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_8e999d714d25a40b
                         H5FDwrite_vector:
-                            return: c.H5FDwrite_vector(file, dxpl_id, count, sys\storage(types), sys\storage(addrs), sys\storage(sizes), sys\storage(bufs))
+                            return: c.H5FDwrite_vector(file, dxpl_id, count, sys.storage(types), sys.storage(addrs), sys.storage(sizes), sys.storage(bufs))
                 ---
                 mixed_ref_H5FD_t_native_bool:
                     file_rw_to_herr_t:
@@ -58016,7 +58016,7 @@ document:
                         # Result: \herr_t SUCCEED / FAIL -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_ff1e6d93ff6246ca
                         H5ESfree_err_info:
-                            return: c.H5ESfree_err_info(num_err_info, sys\storage(err_info))
+                            return: c.H5ESfree_err_info(num_err_info, sys.storage(err_info))
                 ---
                 mixed_size_t_hid_t_array_hid_t_array_hid_t_array_hid_t_array_hid_t_c_82096fdaa02c:
                     count_dset_id_mem_type_id_mem_space_id_file_space_id_dxpl_id_buf_to_herr_t:
@@ -58041,7 +58041,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_966b54bc358fdcf2
                         H5Dwrite_multi:
-                            return: c.H5Dwrite_multi(count, sys\storage(dset_id), sys\storage(mem_type_id), sys\storage(mem_space_id), sys\storage(file_space_id), dxpl_id, sys\storage(buf))
+                            return: c.H5Dwrite_multi(count, sys.storage(dset_id), sys.storage(mem_type_id), sys.storage(mem_space_id), sys.storage(file_space_id), dxpl_id, sys.storage(buf))
                 ---
                 mixed_size_t_hid_t_array_hid_t_array_hid_t_array_hid_t_array_hid_t_v_b1ba03134673:
                     count_dset_id_mem_type_id_mem_space_id_file_space_id_dxpl_id_buf_to_herr_t:
@@ -58065,7 +58065,7 @@ document:
                         # Result: \herr_t
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_57f0eec12f5f8042
                         H5Dread_multi:
-                            return: c.H5Dread_multi(count, sys\storage(dset_id), sys\storage(mem_type_id), sys\storage(mem_space_id), sys\storage(file_space_id), dxpl_id, sys\storage(buf))
+                            return: c.H5Dread_multi(count, sys.storage(dset_id), sys.storage(mem_type_id), sys.storage(mem_space_id), sys.storage(file_space_id), dxpl_id, sys.storage(buf))
                 ---
                 mixed_size_t_native_bool:
                     size_clear_to_ref_:
@@ -58126,7 +58126,7 @@ document:
                         #   req (void * *): Request token used by the VOL connector for asynchronous completion.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_d8871261f657a035
                         H5VLdataset_write:
-                            return: c.H5VLdataset_write(count, sys\storage(dset), connector_id, sys\storage(mem_type_id), sys\storage(mem_space_id), sys\storage(file_space_id), plist_id, sys\storage(buf), req)
+                            return: c.H5VLdataset_write(count, sys.storage(dset), connector_id, sys.storage(mem_type_id), sys.storage(mem_space_id), sys.storage(file_space_id), plist_id, sys.storage(buf), req)
                 ---
                 mixed_size_t_void_ptr_array_parameter_hid_t_hid_t_array_hid_t_array_eb72cbc275fe:
                     count_dset_connector_id_mem_type_id_mem_space_id_file_space_id_plist_61712ca2efcd:
@@ -58153,7 +58153,7 @@ document:
                         #   req (void * *): Request token used by the VOL connector for asynchronous completion.
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_20fc279d7082dd23
                         H5VLdataset_read:
-                            return: c.H5VLdataset_read(count, sys\storage(dset), connector_id, sys\storage(mem_type_id), sys\storage(mem_space_id), sys\storage(file_space_id), plist_id, sys\storage(buf), req)
+                            return: c.H5VLdataset_read(count, sys.storage(dset), connector_id, sys.storage(mem_type_id), sys.storage(mem_space_id), sys.storage(file_space_id), plist_id, sys.storage(buf), req)
                 ---
                 mixed_uint_H5I_free_t:
                     reserved_free_func_to_H5I_type_t:
@@ -66968,7 +66968,7 @@ document:
                         #   entropy (const uint8_t [ 16 ]): Sixteen entropy bytes used to randomize the parser's hash state.
                         # Usage and sources: help/xlsxio_expat.md#method-capi_b6cc821d0286eb16
                         XML_SetHashSalt16Bytes:
-                            return: c.XML_SetHashSalt16Bytes(parser, sys\storage(entropy))
+                            return: c.XML_SetHashSalt16Bytes(parser, sys.storage(entropy))
                 ---
                 mixed_XML_Parser_enum_XML_ParamEntityParsing:
                     parser_parsing_to_int:
@@ -68495,7 +68495,7 @@ document:
                         # Prints a helpstring to stdout and exits with status EXIT_SUCCESS (typically 0)
                         # Usage and sources: help/knowledge_extra_matio.md#method-capi_14a09d69a1866858
                         Mat_Help:
-                            return: c.Mat_Help(sys\storage(helpstr))
+                            return: c.Mat_Help(sys.storage(helpstr))
                 ---
                 enum_matio_types_arguments:
                     data_type_to_EXTERN_size_t:
@@ -77453,7 +77453,7 @@ document:
                         # Result: ::NC_NOERR No error.
                         # Usage and sources: help/scientific_formats_netcdf.md#method-capi_8a7bd71771cf02ac
                         nc_free_vlens:
-                            return: c.nc_free_vlens(nelems, sys\storage(vlens))
+                            return: c.nc_free_vlens(nelems, sys.storage(vlens))
                 ---
                 mixed_size_t_ref_ref_char:
                     nelems_data_to_int:
@@ -80294,7 +80294,7 @@ document:
                         # Begin non-blocking data access functions
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_91542b5e0e96406b
                         ncmpi_wait:
-                            return: c.ncmpi_wait(ncid, count, sys\storage(array_of_requests), sys\storage(array_of_statuses))
+                            return: c.ncmpi_wait(ncid, count, sys.storage(array_of_requests), sys.storage(array_of_statuses))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   count (int): [in] Number of request IDs in the request array, or a supported
@@ -80304,7 +80304,7 @@ document:
                         #   statuses.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_2322ba7e06ba27df
                         ncmpi_wait_all:
-                            return: c.ncmpi_wait_all(ncid, count, sys\storage(array_of_requests), sys\storage(array_of_statuses))
+                            return: c.ncmpi_wait_all(ncid, count, sys.storage(array_of_requests), sys.storage(array_of_statuses))
                 ---
                 mixed_int_int_int_const_void_ptr:
                     ncid_varid_no_fill_fill_value:
@@ -88702,7 +88702,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3bc32602882629ce
                         ncmpi_mget_var_text:
-                            return: c.ncmpi_mget_var_text(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_text(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -88712,7 +88712,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_fa2e859f6aba6c22
                         ncmpi_mget_var_text_all:
-                            return: c.ncmpi_mget_var_text_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_text_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_char_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -88756,7 +88756,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_f0d504d6e1f798bb
                         ncmpi_mget_var_double:
-                            return: c.ncmpi_mget_var_double(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_double(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -88766,7 +88766,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_dfbe349a1517ef0a
                         ncmpi_mget_var_double_all:
-                            return: c.ncmpi_mget_var_double_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_double_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_double_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -88810,7 +88810,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_408d5a536a619c79
                         ncmpi_mget_var_float:
-                            return: c.ncmpi_mget_var_float(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_float(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -88820,7 +88820,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_aed1963885c05e43
                         ncmpi_mget_var_float_all:
-                            return: c.ncmpi_mget_var_float_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_float_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_float_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -88864,7 +88864,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_a493c1d53f923841
                         ncmpi_mget_var_int:
-                            return: c.ncmpi_mget_var_int(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_int(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -88874,7 +88874,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_13ec8be7c75e3a54
                         ncmpi_mget_var_int_all:
-                            return: c.ncmpi_mget_var_int_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_int_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_int_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -88918,7 +88918,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_e63b0cac0097d1c6
                         ncmpi_mget_var_long:
-                            return: c.ncmpi_mget_var_long(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_long(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -88928,7 +88928,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_f5192fc03ca64e93
                         ncmpi_mget_var_long_all:
-                            return: c.ncmpi_mget_var_long_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_long_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_long_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -88972,7 +88972,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_b615729e3257a68a
                         ncmpi_mget_var_longlong:
-                            return: c.ncmpi_mget_var_longlong(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_longlong(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -88982,7 +88982,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_17a8d2f3540e414d
                         ncmpi_mget_var_longlong_all:
-                            return: c.ncmpi_mget_var_longlong_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_longlong_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_longlong_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -89046,7 +89046,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_ae748c6bc7a53c47
                         ncmpi_mget_var1_text:
-                            return: c.ncmpi_mget_var1_text(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_text(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89058,7 +89058,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_5cb446fcf36bd3b0
                         ncmpi_mget_var1_text_all:
-                            return: c.ncmpi_mget_var1_text_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_text_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_char_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -89110,7 +89110,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_8df47a8b6168452d
                         ncmpi_mget_var1_double:
-                            return: c.ncmpi_mget_var1_double(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_double(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89122,7 +89122,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3e15cbb033e7ff55
                         ncmpi_mget_var1_double_all:
-                            return: c.ncmpi_mget_var1_double_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_double_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_double_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -89174,7 +89174,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_d3fa8aed680e64c1
                         ncmpi_mget_var1_float:
-                            return: c.ncmpi_mget_var1_float(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_float(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89186,7 +89186,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_75dd55a1286136b0
                         ncmpi_mget_var1_float_all:
-                            return: c.ncmpi_mget_var1_float_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_float_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_float_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -89238,7 +89238,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_eb577a8761f284f2
                         ncmpi_mget_var1_int:
-                            return: c.ncmpi_mget_var1_int(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_int(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89250,7 +89250,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3a95e3c965c92e7b
                         ncmpi_mget_var1_int_all:
-                            return: c.ncmpi_mget_var1_int_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_int_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_int_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -89302,7 +89302,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_9f0e89a0253e26a5
                         ncmpi_mget_var1_long:
-                            return: c.ncmpi_mget_var1_long(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_long(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89314,7 +89314,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_c657f3b0aaa98e18
                         ncmpi_mget_var1_long_all:
-                            return: c.ncmpi_mget_var1_long_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_long_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_long_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -89366,7 +89366,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_ef7679ec2d3b3b97
                         ncmpi_mget_var1_longlong:
-                            return: c.ncmpi_mget_var1_longlong(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_longlong(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89378,7 +89378,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_182639c5bf59651f
                         ncmpi_mget_var1_longlong_all:
-                            return: c.ncmpi_mget_var1_longlong_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_longlong_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_longlong_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -89438,7 +89438,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_6826e89f6d68ae6b
                         ncmpi_mget_varm_longlong:
-                            return: c.ncmpi_mget_varm_longlong(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_longlong(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89456,7 +89456,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_75292164c9b8c4b0
                         ncmpi_mget_varm_longlong_all:
-                            return: c.ncmpi_mget_varm_longlong_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_longlong_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_04d26813a336:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -89534,7 +89534,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_c3ea09509454244d
                         ncmpi_mget_varm:
-                            return: c.ncmpi_mget_varm(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_varm(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs), bufcounts, datatypes)
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89556,7 +89556,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_0ee89cb60b635749
                         ncmpi_mget_varm_all:
-                            return: c.ncmpi_mget_varm_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_varm_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs), bufcounts, datatypes)
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_06d8b956d63d:
                     ncid_num_varids_starts_counts_strides_bufs:
@@ -89581,7 +89581,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_b16e9edfe9bce51a
                         ncmpi_mget_vars_ulonglong:
-                            return: c.ncmpi_mget_vars_ulonglong(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_ulonglong(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89598,7 +89598,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_c48f76fb1ed5be66
                         ncmpi_mget_vars_ulonglong_all:
-                            return: c.ncmpi_mget_vars_ulonglong_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_ulonglong_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_07f823904889:
                     ncid_num_varids_starts_counts_strides_imaps_bufs:
@@ -89624,7 +89624,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_1ed10a6afd7b1ed0
                         ncmpi_mget_varm_int:
-                            return: c.ncmpi_mget_varm_int(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_int(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89642,7 +89642,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_7c3729bc5a4c0737
                         ncmpi_mget_varm_int_all:
-                            return: c.ncmpi_mget_varm_int_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_int_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_08ce0504fdd8:
                     ncid_num_varids_starts_counts_buf:
@@ -89701,7 +89701,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_97a70087cedd4025
                         ncmpi_mget_vara_uint:
-                            return: c.ncmpi_mget_vara_uint(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_uint(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89716,7 +89716,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_7b39b14c5045cec3
                         ncmpi_mget_vara_uint_all:
-                            return: c.ncmpi_mget_vara_uint_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_uint_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_0992538049eb:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -89834,7 +89834,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_9776b27cd16c31e0
                         ncmpi_mput_varm:
-                            return: c.ncmpi_mput_varm(ncid, num, varids, starts, counts, strides, imaps, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_varm(ncid, num, varids, starts, counts, strides, imaps, buf, bufcounts, sys.storage(datatypes))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89856,7 +89856,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_a5b8e40ecf3bc565
                         ncmpi_mput_varm_all:
-                            return: c.ncmpi_mput_varm_all(ncid, num, varids, starts, counts, strides, imaps, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_varm_all(ncid, num, varids, starts, counts, strides, imaps, buf, bufcounts, sys.storage(datatypes))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_103c4d319881:
                     ncid_num_varids_starts_counts_buf:
@@ -89916,7 +89916,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_4c2395e994acc945
                         ncmpi_mget_vara_longlong:
-                            return: c.ncmpi_mget_vara_longlong(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_longlong(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -89930,7 +89930,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_4543817488c0831e
                         ncmpi_mget_vara_longlong_all:
-                            return: c.ncmpi_mget_vara_longlong_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_longlong_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_1414cbd2b6d8:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -90001,7 +90001,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3a6a373f1920612b
                         ncmpi_mget_vars_schar:
-                            return: c.ncmpi_mget_vars_schar(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_schar(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90018,7 +90018,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_9f64f71f568d10ce
                         ncmpi_mget_vars_schar_all:
-                            return: c.ncmpi_mget_vars_schar_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_schar_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_18db8d19cf73:
                     ncid_num_varids_starts_counts_buf:
@@ -90164,7 +90164,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_bcae9a91dcca996b
                         ncmpi_mget_vara_int:
-                            return: c.ncmpi_mget_vara_int(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_int(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90178,7 +90178,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_232aeacf2fb0a946
                         ncmpi_mget_vara_int_all:
-                            return: c.ncmpi_mget_vara_int_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_int_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_24a251a221f0:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -90283,7 +90283,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_178fd8952b19fbab
                         ncmpi_mget_vara_schar:
-                            return: c.ncmpi_mget_vara_schar(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_schar(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90298,7 +90298,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_77dcdb2fe59bd94c
                         ncmpi_mget_vara_schar_all:
-                            return: c.ncmpi_mget_vara_schar_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_schar_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_3508c816545c:
                     ncid_num_varids_starts_counts_bufs:
@@ -90320,7 +90320,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_20b7f2dd2bba4c12
                         ncmpi_mget_vara_long:
-                            return: c.ncmpi_mget_vara_long(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_long(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90334,7 +90334,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_2819b519be8afe9b
                         ncmpi_mget_vara_long_all:
-                            return: c.ncmpi_mget_vara_long_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_long_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_3696232a18bc:
                     ncid_num_varids_starts_counts_bufs:
@@ -90357,7 +90357,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_935bfa2dcb80e82f
                         ncmpi_mget_vara_ulonglong:
-                            return: c.ncmpi_mget_vara_ulonglong(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_ulonglong(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90372,7 +90372,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_5441e5800b0f34c5
                         ncmpi_mget_vara_ulonglong_all:
-                            return: c.ncmpi_mget_vara_ulonglong_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_ulonglong_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_37ecdcef4564:
                     ncid_num_varids_starts_counts_strides_buf:
@@ -90441,7 +90441,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_5e44019d61320113
                         ncmpi_mget_varm_uint:
-                            return: c.ncmpi_mget_varm_uint(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_uint(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90460,7 +90460,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_053eef216e765421
                         ncmpi_mget_varm_uint_all:
-                            return: c.ncmpi_mget_varm_uint_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_uint_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_39c82a038cef:
                     ncid_num_varids_starts_counts_strides_bufs:
@@ -90484,7 +90484,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_bcee465ea230fc2d
                         ncmpi_mget_vars_float:
-                            return: c.ncmpi_mget_vars_float(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_float(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90500,7 +90500,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_29db225d60468164
                         ncmpi_mget_vars_float_all:
-                            return: c.ncmpi_mget_vars_float_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_float_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_416dd08a74d9:
                     ncid_num_varids_starts_counts_strides_bufs:
@@ -90524,7 +90524,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_d7a28e7be8506d31
                         ncmpi_mget_vars_int:
-                            return: c.ncmpi_mget_vars_int(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_int(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90540,7 +90540,7 @@ document:
                         #   bufs (int * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_414f901af622015e
                         ncmpi_mget_vars_int_all:
-                            return: c.ncmpi_mget_vars_int_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_int_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_43a7085a473b:
                     ncid_num_varids_starts_counts_strides_buf:
@@ -90606,7 +90606,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_a12ae7b3493cfdc4
                         ncmpi_mget_varm_float:
-                            return: c.ncmpi_mget_varm_float(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_float(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90624,7 +90624,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_699b97a8089d5ed9
                         ncmpi_mget_varm_float_all:
-                            return: c.ncmpi_mget_varm_float_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_float_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_4c716c2f1ae2:
                     ncid_num_varids_starts_counts_buf:
@@ -90757,7 +90757,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_efc0da105dfed368
                         ncmpi_mget_vars_uint:
-                            return: c.ncmpi_mget_vars_uint(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_uint(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90774,7 +90774,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_9d3fa485acacfb33
                         ncmpi_mget_vars_uint_all:
-                            return: c.ncmpi_mget_vars_uint_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_uint_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_596b2dd40ed6:
                     ncid_num_varids_starts_counts_strides_imaps_bufs:
@@ -90800,7 +90800,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_67f34423994edae5
                         ncmpi_mget_varm_short:
-                            return: c.ncmpi_mget_varm_short(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_short(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90818,7 +90818,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3b54b1f611532195
                         ncmpi_mget_varm_short_all:
-                            return: c.ncmpi_mget_varm_short_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_short_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_5b39b24d5e00:
                     ncid_num_varids_starts_counts_strides_bufs:
@@ -90843,7 +90843,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_136bc6713cdd6ad5
                         ncmpi_mget_vars_uchar:
-                            return: c.ncmpi_mget_vars_uchar(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_uchar(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90860,7 +90860,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_640a2d414aa9b37f
                         ncmpi_mget_vars_uchar_all:
-                            return: c.ncmpi_mget_vars_uchar_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_uchar_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_5d677f6dfa13:
                     ncid_num_varids_starts_counts_bufs:
@@ -90882,7 +90882,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_648826af1aa32c2b
                         ncmpi_mget_vara_float:
-                            return: c.ncmpi_mget_vara_float(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_float(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90896,7 +90896,7 @@ document:
                         #   bufs (float * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_30dc01c968d831e1
                         ncmpi_mget_vara_float_all:
-                            return: c.ncmpi_mget_vara_float_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_float_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_5dfc3e7be3ba:
                     ncid_num_varids_starts_counts_strides_bufs:
@@ -90920,7 +90920,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_6fbbb43aa01f55c6
                         ncmpi_mget_vars_long:
-                            return: c.ncmpi_mget_vars_long(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_long(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90936,7 +90936,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_948a6164163b0422
                         ncmpi_mget_vars_long_all:
-                            return: c.ncmpi_mget_vars_long_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_long_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_61eecb15276a:
                     ncid_num_varids_starts_counts_strides_bufs_bufcounts_datatypes:
@@ -90966,7 +90966,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_944afeafdae59c9c
                         ncmpi_mget_vars:
-                            return: c.ncmpi_mget_vars(ncid, num, varids, starts, counts, strides, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_vars(ncid, num, varids, starts, counts, strides, sys.storage(bufs), bufcounts, datatypes)
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -90986,7 +90986,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_306dab8d9b0123f2
                         ncmpi_mget_vars_all:
-                            return: c.ncmpi_mget_vars_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_vars_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs), bufcounts, datatypes)
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_6a9164602121:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -91176,7 +91176,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_738de9567645de5b
                         ncmpi_mget_vars_text:
-                            return: c.ncmpi_mget_vars_text(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_text(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91192,7 +91192,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_c835c11486e90ce3
                         ncmpi_mget_vars_text_all:
-                            return: c.ncmpi_mget_vars_text_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_text_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_747caa6c7366:
                     ncid_num_varids_starts_counts_strides_imaps_bufs:
@@ -91218,7 +91218,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_efbfed10dbd79999
                         ncmpi_mget_varm_double:
-                            return: c.ncmpi_mget_varm_double(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_double(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91236,7 +91236,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_a66965c497210a96
                         ncmpi_mget_varm_double_all:
-                            return: c.ncmpi_mget_varm_double_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_double_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_7833f987ef78:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -91344,7 +91344,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_545c7d6a36a48b7d
                         ncmpi_mget_vars_double:
-                            return: c.ncmpi_mget_vars_double(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_double(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91360,7 +91360,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_c2c7806bfcbd54aa
                         ncmpi_mget_vars_double_all:
-                            return: c.ncmpi_mget_vars_double_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_double_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_84881f6006cd:
                     ncid_num_varids_starts_counts_bufs:
@@ -91382,7 +91382,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_5bd777ad871da857
                         ncmpi_mget_vara_short:
-                            return: c.ncmpi_mget_vara_short(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_short(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91396,7 +91396,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_cd7057a9ca0e48da
                         ncmpi_mget_vara_short_all:
-                            return: c.ncmpi_mget_vara_short_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_short_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_85f37f2dc6e4:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -91464,7 +91464,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3fc0a711adccc3ae
                         ncmpi_mget_vara_text:
-                            return: c.ncmpi_mget_vara_text(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_text(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91478,7 +91478,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_ea4aca0f439fdbe3
                         ncmpi_mget_vara_text_all:
-                            return: c.ncmpi_mget_vara_text_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_text_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_8b74c3fdc3d5:
                     ncid_num_varids_starts_counts_strides_imaps_bufs:
@@ -91505,7 +91505,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_5fdfb78fe3ea40c7
                         ncmpi_mget_varm_ulonglong:
-                            return: c.ncmpi_mget_varm_ulonglong(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_ulonglong(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91524,7 +91524,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_1ddb8055c78595f8
                         ncmpi_mget_varm_ulonglong_all:
-                            return: c.ncmpi_mget_varm_ulonglong_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_ulonglong_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_8bb7ffa2cfb4:
                     ncid_num_varids_starts_counts_strides_bufs:
@@ -91549,7 +91549,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_ebb0e1c2982d0d5e
                         ncmpi_mget_vars_ushort:
-                            return: c.ncmpi_mget_vars_ushort(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_ushort(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91566,7 +91566,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3ce950494e08adf5
                         ncmpi_mget_vars_ushort_all:
-                            return: c.ncmpi_mget_vars_ushort_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_ushort_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_91e940c65ff4:
                     ncid_num_varids_starts_counts_strides_buf:
@@ -91630,7 +91630,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_acadc66675c7fb53
                         ncmpi_mget_vara_double:
-                            return: c.ncmpi_mget_vara_double(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_double(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91644,7 +91644,7 @@ document:
                         #   bufs (double * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_156f72c54154a872
                         ncmpi_mget_vara_double_all:
-                            return: c.ncmpi_mget_vara_double_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_double_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_9896cf12e246:
                     ncid_num_varids_starts_counts_strides_imaps_bufs:
@@ -91671,7 +91671,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_b2b7c2c11da6079c
                         ncmpi_mget_varm_ushort:
-                            return: c.ncmpi_mget_varm_ushort(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_ushort(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91690,7 +91690,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_267cd02ee9c87e69
                         ncmpi_mget_varm_ushort_all:
-                            return: c.ncmpi_mget_varm_ushort_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_ushort_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_9cb0adf81924:
                     ncid_num_varids_starts_counts_strides_buf:
@@ -91758,7 +91758,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_c846c4144904edc7
                         ncmpi_mget_varm_text:
-                            return: c.ncmpi_mget_varm_text(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_text(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91776,7 +91776,7 @@ document:
                         #   bufs (char * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_a610e19c3060ba35
                         ncmpi_mget_varm_text_all:
-                            return: c.ncmpi_mget_varm_text_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_text_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_a3c98b15eeff:
                     ncid_num_varids_starts_counts_strides_buf:
@@ -91845,7 +91845,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_d8defc551e6ef64b
                         ncmpi_mget_varm_uchar:
-                            return: c.ncmpi_mget_varm_uchar(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_uchar(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91864,7 +91864,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_88efedb0d178c232
                         ncmpi_mget_varm_uchar_all:
-                            return: c.ncmpi_mget_varm_uchar_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_uchar_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_a6e5f70880e8:
                     ncid_num_varids_starts_counts_buf:
@@ -91964,7 +91964,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_e605d3ea5aa8f15c
                         ncmpi_mget_varm_long:
-                            return: c.ncmpi_mget_varm_long(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_long(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -91982,7 +91982,7 @@ document:
                         #   bufs (long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_b8c3cf037c967ec6
                         ncmpi_mget_varm_long_all:
-                            return: c.ncmpi_mget_varm_long_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_long_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_b90007b51ae9:
                     ncid_num_varids_starts_counts_strides_buf_bufcounts_datatypes:
@@ -92012,7 +92012,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_9b7764d0ada3eb64
                         ncmpi_mput_vars:
-                            return: c.ncmpi_mput_vars(ncid, num, varids, starts, counts, strides, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_vars(ncid, num, varids, starts, counts, strides, buf, bufcounts, sys.storage(datatypes))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92032,7 +92032,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_af2addd42afa179c
                         ncmpi_mput_vars_all:
-                            return: c.ncmpi_mput_vars_all(ncid, num, varids, starts, counts, strides, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_vars_all(ncid, num, varids, starts, counts, strides, buf, bufcounts, sys.storage(datatypes))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_bb49dab2cbc5:
                     ncid_num_varids_starts_counts_buf_bufcounts_datatypes:
@@ -92060,7 +92060,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_7b5734aaf96e4c8b
                         ncmpi_mput_vara:
-                            return: c.ncmpi_mput_vara(ncid, num, varids, starts, counts, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_vara(ncid, num, varids, starts, counts, buf, bufcounts, sys.storage(datatypes))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92078,7 +92078,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_be8571905251b77b
                         ncmpi_mput_vara_all:
-                            return: c.ncmpi_mput_vara_all(ncid, num, varids, starts, counts, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_vara_all(ncid, num, varids, starts, counts, buf, bufcounts, sys.storage(datatypes))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_be5cf4aafec2:
                     ncid_num_varids_starts_counts_strides_buf:
@@ -92266,7 +92266,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_e41a3f6dd21f3e4c
                         ncmpi_mget_vars_longlong:
-                            return: c.ncmpi_mget_vars_longlong(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_longlong(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92282,7 +92282,7 @@ document:
                         #   bufs (long long * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_a64232fa66ebd4f2
                         ncmpi_mget_vars_longlong_all:
-                            return: c.ncmpi_mget_vars_longlong_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_longlong_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_d9d352c9bcd4:
                     ncid_num_varids_starts_counts_strides_imaps_bufs:
@@ -92309,7 +92309,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_8f37af81cd231d0c
                         ncmpi_mget_varm_schar:
-                            return: c.ncmpi_mget_varm_schar(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_schar(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92328,7 +92328,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_373994c05f5fe844
                         ncmpi_mget_varm_schar_all:
-                            return: c.ncmpi_mget_varm_schar_all(ncid, num, varids, starts, counts, strides, imaps, sys\storage(bufs))
+                            return: c.ncmpi_mget_varm_schar_all(ncid, num, varids, starts, counts, strides, imaps, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_e31f2f31c3b9:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -92435,7 +92435,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_a40efca855aeb51e
                         ncmpi_mget_vara_uchar:
-                            return: c.ncmpi_mget_vara_uchar(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_uchar(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92450,7 +92450,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_22fd61c845a1e29e
                         ncmpi_mget_vara_uchar_all:
-                            return: c.ncmpi_mget_vara_uchar_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_uchar_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_e721054c486e:
                     ncid_num_varids_starts_counts_bufs:
@@ -92473,7 +92473,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_f574c0ea04c7d7f1
                         ncmpi_mget_vara_ushort:
-                            return: c.ncmpi_mget_vara_ushort(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_ushort(ncid, num, varids, starts, counts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92488,7 +92488,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_17ba9dd1cc3ec84f
                         ncmpi_mget_vara_ushort_all:
-                            return: c.ncmpi_mget_vara_ushort_all(ncid, num, varids, starts, counts, sys\storage(bufs))
+                            return: c.ncmpi_mget_vara_ushort_all(ncid, num, varids, starts, counts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_efeacb64d2ec:
                     ncid_num_varids_starts_counts_strides_bufs:
@@ -92512,7 +92512,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_e5dc4c9e90d13582
                         ncmpi_mget_vars_short:
-                            return: c.ncmpi_mget_vars_short(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_short(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92528,7 +92528,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_921b6f246b3b97ee
                         ncmpi_mget_vars_short_all:
-                            return: c.ncmpi_mget_vars_short_all(ncid, num, varids, starts, counts, strides, sys\storage(bufs))
+                            return: c.ncmpi_mget_vars_short_all(ncid, num, varids, starts, counts, strides, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ref_MPI_Offset_ptr_co_f33c7407a72c:
                     ncid_num_varids_starts_counts_strides_imaps_buf:
@@ -92640,7 +92640,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_64d89278d3fa7d93
                         ncmpi_mget_vara:
-                            return: c.ncmpi_mget_vara(ncid, num, varids, starts, counts, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_vara(ncid, num, varids, starts, counts, sys.storage(bufs), bufcounts, datatypes)
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92658,7 +92658,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_b7b6128c54a35531
                         ncmpi_mget_vara_all:
-                            return: c.ncmpi_mget_vara_all(ncid, num, varids, starts, counts, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_vara_all(ncid, num, varids, starts, counts, sys.storage(bufs), bufcounts, datatypes)
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_schar_ptr_array_parameter:
                     ncid_num_varids_starts_bufs:
@@ -92679,7 +92679,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_6ce4da0faf06f5a4
                         ncmpi_mget_var1_schar:
-                            return: c.ncmpi_mget_var1_schar(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_schar(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92692,7 +92692,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_909f00e075fef051
                         ncmpi_mget_var1_schar_all:
-                            return: c.ncmpi_mget_var1_schar_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_schar_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_schar_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -92746,7 +92746,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_13dc20ac85eec055
                         ncmpi_mget_var1_short:
-                            return: c.ncmpi_mget_var1_short(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_short(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92758,7 +92758,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_b9cae002c4ed02cd
                         ncmpi_mget_var1_short_all:
-                            return: c.ncmpi_mget_var1_short_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_short_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_short_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -92811,7 +92811,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_378b9fb493555190
                         ncmpi_mget_var1_uchar:
-                            return: c.ncmpi_mget_var1_uchar(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_uchar(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92824,7 +92824,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_86444400305422c0
                         ncmpi_mget_var1_uchar_all:
-                            return: c.ncmpi_mget_var1_uchar_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_uchar_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_uchar_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -92879,7 +92879,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_ef75fcbbb36fb1e1
                         ncmpi_mget_var1_uint:
-                            return: c.ncmpi_mget_var1_uint(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_uint(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92892,7 +92892,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_470e6d43c8d5eae0
                         ncmpi_mget_var1_uint_all:
-                            return: c.ncmpi_mget_var1_uint_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_uint_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_uint_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -92947,7 +92947,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_81fca5083efb3732
                         ncmpi_mget_var1_ulonglong:
-                            return: c.ncmpi_mget_var1_ulonglong(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_ulonglong(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -92960,7 +92960,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_de6079021c320007
                         ncmpi_mget_var1_ulonglong_all:
-                            return: c.ncmpi_mget_var1_ulonglong_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_ulonglong_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ulonglong_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -93015,7 +93015,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_42f4b203b177668a
                         ncmpi_mget_var1_ushort:
-                            return: c.ncmpi_mget_var1_ushort(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_ushort(ncid, num, varids, starts, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93028,7 +93028,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_cd679dcbf7fb2bcf
                         ncmpi_mget_var1_ushort_all:
-                            return: c.ncmpi_mget_var1_ushort_all(ncid, num, varids, starts, sys\storage(bufs))
+                            return: c.ncmpi_mget_var1_ushort_all(ncid, num, varids, starts, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_ushort_ptr_const_ptr:
                     ncid_num_varids_starts_buf:
@@ -93088,7 +93088,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_098be5a0e6113474
                         ncmpi_mget_var1:
-                            return: c.ncmpi_mget_var1(ncid, num, varids, starts, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_var1(ncid, num, varids, starts, sys.storage(bufs), bufcounts, datatypes)
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93104,7 +93104,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_e36f0590a70a007e
                         ncmpi_mget_var1_all:
-                            return: c.ncmpi_mget_var1_all(ncid, num, varids, starts, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_var1_all(ncid, num, varids, starts, sys.storage(bufs), bufcounts, datatypes)
                 ---
                 mixed_int_int_ref_int_ref_MPI_Offset_ptr_const_void_ptr_const_ptr_re_36cde4ece93a:
                     ncid_num_varids_starts_buf_bufcounts_datatypes:
@@ -93130,7 +93130,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_b1ec5bb6578e2102
                         ncmpi_mput_var1:
-                            return: c.ncmpi_mput_var1(ncid, num, varids, starts, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_var1(ncid, num, varids, starts, buf, bufcounts, sys.storage(datatypes))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93146,7 +93146,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_29039778508dcdce
                         ncmpi_mput_var1_all:
-                            return: c.ncmpi_mput_var1_all(ncid, num, varids, starts, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_var1_all(ncid, num, varids, starts, buf, bufcounts, sys.storage(datatypes))
                 ---
                 mixed_int_int_ref_int_ref_int:
                     ncid_num_reqs_statuses:
@@ -93193,7 +93193,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3b4d054ba3ab200d
                         ncmpi_mget_var_schar:
-                            return: c.ncmpi_mget_var_schar(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_schar(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93204,7 +93204,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_3f0f2477189c5754
                         ncmpi_mget_var_schar_all:
-                            return: c.ncmpi_mget_var_schar_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_schar_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_schar_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -93250,7 +93250,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_5206dfd00f3986df
                         ncmpi_mget_var_short:
-                            return: c.ncmpi_mget_var_short(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_short(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93260,7 +93260,7 @@ document:
                         #   bufs (short * [ ]): [out] Array of num writable buffer pointers; buffer i receives values from varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_ae364cd05eabe598
                         ncmpi_mget_var_short_all:
-                            return: c.ncmpi_mget_var_short_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_short_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_short_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -93305,7 +93305,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_23c3562513f47745
                         ncmpi_mget_var_uchar:
-                            return: c.ncmpi_mget_var_uchar(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_uchar(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93316,7 +93316,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_cadb943596fee6b8
                         ncmpi_mget_var_uchar_all:
-                            return: c.ncmpi_mget_var_uchar_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_uchar_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_uchar_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -93363,7 +93363,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_609f6e556181fe3c
                         ncmpi_mget_var_uint:
-                            return: c.ncmpi_mget_var_uint(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_uint(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93374,7 +93374,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_bc0be4362d50cc4e
                         ncmpi_mget_var_uint_all:
-                            return: c.ncmpi_mget_var_uint_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_uint_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_uint_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -93421,7 +93421,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_9e3615d771adc6da
                         ncmpi_mget_var_ulonglong:
-                            return: c.ncmpi_mget_var_ulonglong(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_ulonglong(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93432,7 +93432,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_47836c919ca17a6b
                         ncmpi_mget_var_ulonglong_all:
-                            return: c.ncmpi_mget_var_ulonglong_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_ulonglong_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ulonglong_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -93479,7 +93479,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_125720ea623fa623
                         ncmpi_mget_var_ushort:
-                            return: c.ncmpi_mget_var_ushort(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_ushort(ncid, num, varids, sys.storage(bufs))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93490,7 +93490,7 @@ document:
                         #   varids[i].
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_fdfec6b9729cfae1
                         ncmpi_mget_var_ushort_all:
-                            return: c.ncmpi_mget_var_ushort_all(ncid, num, varids, sys\storage(bufs))
+                            return: c.ncmpi_mget_var_ushort_all(ncid, num, varids, sys.storage(bufs))
                 ---
                 mixed_int_int_ref_int_ushort_ptr_const_ptr:
                     ncid_num_varids_buf:
@@ -93542,7 +93542,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_e49aed3ec82d5a2c
                         ncmpi_mget_var:
-                            return: c.ncmpi_mget_var(ncid, num, varids, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_var(ncid, num, varids, sys.storage(bufs), bufcounts, datatypes)
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93556,7 +93556,7 @@ document:
                         #   with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_bc2fa0c4e2b37f75
                         ncmpi_mget_var_all:
-                            return: c.ncmpi_mget_var_all(ncid, num, varids, sys\storage(bufs), bufcounts, datatypes)
+                            return: c.ncmpi_mget_var_all(ncid, num, varids, sys.storage(bufs), bufcounts, datatypes)
                 ---
                 mixed_int_int_ref_int_void_ptr_const_ptr_ref_const_MPI_Offset_const_MPI_Datatype_array:
                     ncid_num_varids_buf_bufcounts_datatypes:
@@ -93580,7 +93580,7 @@ document:
                         # skip all mput/mget APIs as Fortran cannot handle array of buffers
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_5bd5328a709ce3f8
                         ncmpi_mput_var:
-                            return: c.ncmpi_mput_var(ncid, num, varids, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_var(ncid, num, varids, buf, bufcounts, sys.storage(datatypes))
                         # Arguments:
                         #   ncid (int): [in] ID of the open netCDF dataset, returned by ncmpi_open or ncmpi_create.
                         #   num (int): [in] Number of variable operations; the varids and per-variable buffer/layout arrays have this many
@@ -93594,7 +93594,7 @@ document:
                         #   paired with bufcounts.
                         # Usage and sources: help/scientific_formats_pnetcdf.md#method-capi_be85d52947ce11f4
                         ncmpi_mput_var_all:
-                            return: c.ncmpi_mput_var_all(ncid, num, varids, buf, bufcounts, sys\storage(datatypes))
+                            return: c.ncmpi_mput_var_all(ncid, num, varids, buf, bufcounts, sys.storage(datatypes))
                 ---
                 mixed_int_int_ref_long:
                     ncid_varid_ip:
@@ -97336,7 +97336,7 @@ document:
                         # Result: 0 on success, < 0 on failure
                         # Usage and sources: help/documents_pdfgen.md#method-capi_75e90b0934ed70ed
                         pdf_add_filled_polygon:
-                            return: c.pdf_add_filled_polygon(pdf, page, sys\storage(x), sys\storage(y), count, border_width, colour)
+                            return: c.pdf_add_filled_polygon(pdf, page, sys.storage(x), sys.storage(y), count, border_width, colour)
                         # Arguments:
                         #   pdf (struct pdf_doc *): PDF document to add to
                         #   page (struct pdf_object *): Page to add object to (NULL => most recently added page)
@@ -97349,7 +97349,7 @@ document:
                         # Result: 0 on success, < 0 on failure
                         # Usage and sources: help/documents_pdfgen.md#method-capi_989a3135dd634eb5
                         pdf_add_polygon:
-                            return: c.pdf_add_polygon(pdf, page, sys\storage(x), sys\storage(y), count, border_width, colour)
+                            return: c.pdf_add_polygon(pdf, page, sys.storage(x), sys.storage(y), count, border_width, colour)
                 ---
                 mixed_ref_struct_pdf_doc_ref_struct_pdf_object_float_float:
                     pdf_page_width_height_to_int:
@@ -98827,7 +98827,7 @@ document:
                         #   white_point (const double [ 3 ]): [in] White point
                         # Usage and sources: help/pdf_extra_pdfio.md#method-capi_0cc06e5fcf141931
                         pdfioArrayCreateColorFromMatrix:
-                            return: c.pdfioArrayCreateColorFromMatrix(pdf, num_colors, gamma, sys\storage(matrix), sys\storage(white_point))
+                            return: c.pdfioArrayCreateColorFromMatrix(pdf, num_colors, gamma, sys.storage(matrix), sys.storage(white_point))
                 ---
                 mixed_ref_pdfio_file_t_size_t_double_double_double_double_double_dou_a935caf0172e:
                     pdf_num_colors_gamma_wx_wy_rx_ry_gx_gy_bx_by_to_ref_pdfio_array_t:
@@ -104130,7 +104130,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_30f69b296f4d21c5
                         H5TBmake_table:
-                            return: c.H5TBmake_table(table_title, loc_id, dset_name, nfields, nrecords, type_size, sys\storage(field_names), field_offset, field_types, chunk_size, fill_data, compress, buf)
+                            return: c.H5TBmake_table(table_title, loc_id, dset_name, nfields, nrecords, type_size, sys.storage(field_names), field_offset, field_types, chunk_size, fill_data, compress, buf)
                 ---
                 mixed_hid_t_const_char_ptr_char_ptr_array_parameter_ref_size_t_ref_size_t_ref_size_t:
                     loc_id_dset_name_field_names_field_sizes_field_offsets_type_size_to_H5HL_DLL_herr_t:
@@ -104157,7 +104157,7 @@ document:
                         # -------------------------------------------------------------------------
                         # Usage and sources: help/scientific_formats_hdf5.md#method-capi_e449f75908d025a9
                         H5TBget_field_info:
-                            return: c.H5TBget_field_info(loc_id, dset_name, sys\storage(field_names), field_sizes, field_offsets, type_size)
+                            return: c.H5TBget_field_info(loc_id, dset_name, sys.storage(field_names), field_sizes, field_offsets, type_size)
                 ---
                 mixed_hid_t_const_char_ptr_const_char_ptr:
                     loc_id_dset_name_field_name_to_H5HL_DLL_herr_t:

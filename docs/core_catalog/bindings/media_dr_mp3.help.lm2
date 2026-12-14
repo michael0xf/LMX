@@ -89,7 +89,7 @@ C99Help_media_dr_mp3:
             observeDetectedLayer :@C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer
             return: int
             check:
-                throws: copy(@observeDetectedLayer\throws)
+                throws: copy(@(observeDetectedLayer\throws))
                 savedDetectedLayer :@C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer observeDetectedLayer
                 input00_00 :@audio\dr_mp3\drmp3dec dec
                 const: input00_01 :@audio\dr_mp3\drmp3_uint8 mp3

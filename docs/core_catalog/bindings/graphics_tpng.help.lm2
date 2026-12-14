@@ -89,7 +89,7 @@ C99Help_graphics_tpng:
             observeHeight :@C99Help_graphics_tpng\Contracts\ObserveHeight
             return: int
             check:
-                throws: copy(@observeWidth\throws) copy(@observeHeight\throws)
+                throws: copy(@(observeWidth\throws)) copy(@(observeHeight\throws))
                 savedWidth :@C99Help_graphics_tpng\Contracts\ObserveWidth observeWidth
                 savedHeight :@C99Help_graphics_tpng\Contracts\ObserveHeight observeHeight
                 const: input00_00 :@uint8_t rawData

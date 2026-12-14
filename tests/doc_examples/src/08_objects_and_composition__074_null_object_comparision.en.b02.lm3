@@ -1,0 +1,14 @@
+Silent:
+    value :int
+    write:
+        return
+
+Client:
+    value :int
+    log :@ @(Silent\write)
+    return: int
+    execute:
+        log(value)
+        return: value
+    demo:
+        return: execute(10)

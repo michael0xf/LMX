@@ -56,9 +56,9 @@ The `lmx` type denotes an **lmx-link**, a reference to an existing LMX Structure
 
 `@link` takes the address of the link variable’s place, like `@p` for any other pointer variable. `@Struct` addresses a directly named Structure itself. Postfix `@` dereferences; `@link@` returns the link value. Address taking binds more tightly than dereferencing, which binds more tightly than a path transition.
 
-Elements of `[]lmx` are lmx-links; elements of `[]@` are ordinary pointers; elements of `[]int` are numbers. Dense elements have no individual `{type value}` prefix. Structure storage instead holds addresses of separate typed records' value parts. A name belongs to the **slot address**, the place holding a reference to a record.
+Elements of `[]lmx` are lmx-links; elements of `[]@` are ordinary pointers; elements of `[]int` are numbers. Dense elements have no individual `{type value}` prefix. Structure storage instead holds addresses of separate typed records' value parts. A name belongs to the **value address** stored in a graph slot. A named dense element uses its own element address in the same table.
 
-This explains the distinction between writes. Named access changes the admitted value of the selected typed record. Writing a `[]@` element replaces its stored address while retaining the slot's name. Conversion from `lmx` to `[]@` is admitted; the reverse requires validation of the graph addresses. An Array pointer supports Array operations without another header, but indexing alone does not enable `lmx` expansion. [Storage contract](ARRAY_STORAGE.en.md#direct-storage).
+This explains the distinction between writes. Named access changes the admitted value of the selected typed record. Writing through the raw `[]@` view of graph storage replaces the stored value address, so graph-name lookup reads the new target's name. Conversion from `lmx` to `[]@` is admitted; the reverse requires validation of the graph addresses. An Array pointer supports Array operations without another header, but indexing alone does not enable `lmx` expansion. [Storage contract](ARRAY_STORAGE.en.md#direct-storage).
 
 <a id="interpretable-tree"></a>
 ### 2.1. Interpretable tree
@@ -69,7 +69,7 @@ The graph builder uses the common grouper and knows every kernel operator. Acros
 
 An uninitialized scalar has only a TypeRef. An initializer that depends on a call remains available until execution. Its known argument subexpressions are folded in the same way.
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common value-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. When the builder replaces an intermediate `literal_spelling` with a numeric record, it explicitly transfers the name to the new value address. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 During a call, the selected Structure performs the CODE role, and its actual parent performs the DATA role ([§11](#call-receivers)). The translator or interpreter examines DATA for root declarations and their `context`, `required`, `const`, `immutable`, and `independent` modifiers. Variables declared through these modifiers are also root-level ones. A nested receiver is executed only when its consuming operation's contract requires it. [Processing DATA declarations](LMX_semantics.en.md#data-root-declaration-execution).
 
@@ -555,7 +555,7 @@ The actual `parent(C)`, including `0`, determines the DATA declarations and argu
 
 With a shared declaration `x :int 1`, let `run` set `x := 5`. A direct sibling `set()` gets its own initial 5 and `set(7)` gets 7. Writing `x := 10` in either call leaves 5 in `run`. In `nested\change` with no own `x` the same write changes the place in `run` to 10. The graph retains 1 throughout. Only explicit supply in the current invocation counts for `required`.
 
-Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. Executable CODE declares no nested functions and implicitly captures no CODE locals without `context`. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
+Active outer lexical DATA owners are retained at arbitrary depth and across descendant branches. Own declarations still shadow farther owners; inactive intermediate DATA is not initialized. A saved CODE reference does not keep an ended frame alive, and an independent later call does not reuse an ended activation. A free name in nested CODE can resolve to an already reached local place in an active lexical frame, including a CODE declaration. This lexical access requires no `context`; a same-named own declaration in the callee retains its own place. Explicit values/references/addresses and passed RAW/body source contexts keep their established contracts. See the [full DATA-frame rule](LMX_semantics.en.md#retained-data-frame) and [paired witness](examples/data_frames/README.md#own-and-retained-outer).
 
 <a id="call-frame-20261115"></a>
 ### Call frame
@@ -675,7 +675,7 @@ caller: resumption uses the state of the saved activation and the ordinary lifet
 
 When `throw` is delivered, its name selects a handler in the original enclosing scope. Ordinary traversal skips the handler bodies; after error handling, execution continues after the entire `catch`. Control exits, `throws`, and cleanup retain their delivery rules.
 
-An explicit handler call returns to its own call site. Grouping the handlers does not capture outer CODE locals. [Full contract](LMX_semantics.en.md#catch-common-model).
+An explicit handler call returns to its own call site. Grouping handlers preserves ordinary lexical access to already reached places in the active outer frame; it creates no separate hidden environment. [Full contract](LMX_semantics.en.md#catch-common-model).
 
 <a id="native-structures"></a>
 <a id="direct-access-cache"></a>
@@ -909,7 +909,7 @@ For a namespace variable, unary `@x` addresses the selected logical place: the c
 
 For computed input `x :int next()`, `@x` obtains its value and the address of its ordinary local int cell. When `D\x` selects a ready source-graph place, `@(D\x)` retains that place's own address.
 
-When the data retains computed declaration `field :int getValue()`, `@(D\int)` addresses the enclosing `int` and `@(D\field)` addresses the written field. Neither executes `getValue()`.
+When the data retains computed declaration `field :int getValue()`, `@(D\field)` addresses the written field, with no intermediate `int` Structure. It does not execute `getValue()`.
 
 A write into the clean graph changes the value of a field declared with a value; into the Structure of a computed declaration and into a record without a value it is impossible. No automatic transfer connects the local place and the graph. [Common rule](LMX_semantics.en.md#computed-field-address).
 

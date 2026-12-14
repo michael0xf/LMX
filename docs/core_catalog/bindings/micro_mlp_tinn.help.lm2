@@ -84,7 +84,7 @@ C99Help_micro_mlp_tinn:
             observePrediction :@C99Help_micro_mlp_tinn\Contracts\ObservePrediction
             return: int
             check:
-                throws: copy(@observePrediction\throws)
+                throws: copy(@(observePrediction\throws))
                 savedPrediction :@C99Help_micro_mlp_tinn\Contracts\ObservePrediction observePrediction
                 input00_00 :ml\tinn\Tinn arg1
                 const: @float:

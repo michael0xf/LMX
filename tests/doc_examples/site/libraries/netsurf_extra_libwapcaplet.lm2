@@ -1,7 +1,7 @@
 SharedName:
-    const: @char: letters
-    @@text\libwapcaplet\lwc_string: result
+    const: letters :@char
+    result :@@text\libwapcaplet\lwc_string
     return: text\libwapcaplet\lwc_error
     run:
-        size_t: length := 3
+        length :size_t 3
         return: text\libwapcaplet\lwc_intern_string(letters length result)

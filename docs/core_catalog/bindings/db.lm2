@@ -17400,7 +17400,7 @@ db:
                         #   argv (char * [ ]): Array of strings to join into one SDS string.
                         # Usage and sources: help/databases_hiredis.md#method-capi_3140008981a5ca51
                         sdsTest:
-                            return: c.sdsTest(argc, sys\storage(argv))
+                            return: c.sdsTest(argc, sys.storage(argv))
                 ---
                 mixed_int_ref__int:
                     fd_privdata_mask_to_void:

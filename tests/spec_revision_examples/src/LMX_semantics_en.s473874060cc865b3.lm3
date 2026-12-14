@@ -1,0 +1,17 @@
+SelectSignature :: (count :int; text :[]char; return: int)
+
+First:
+    n :int
+    s :[]char
+    return: int
+    select:
+        return: n
+
+Reordered:
+    text :[]char
+    count :int
+    return: int
+    select:
+        return: count
+
+chosen :@SelectSignature @(First\select)

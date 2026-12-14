@@ -1,4 +1,0 @@
-@: state := @closed
-state()
-state := @opened
-state()

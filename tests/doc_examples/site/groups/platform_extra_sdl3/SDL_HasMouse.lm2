@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := io\input\sdl\HasMouse()
+matches :int 0
+flag :native_bool io\input\sdl\HasMouse()
 if: flag
     matches += 1

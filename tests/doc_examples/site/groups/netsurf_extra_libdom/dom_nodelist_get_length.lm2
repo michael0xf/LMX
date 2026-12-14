@@ -1,2 +1,2 @@
-document\dom\libdom\dom_exception: observed := document\dom\libdom\dom_nodelist_get_length(list length)
-int: matched := observed = expectedStatus
+observed :document\dom\libdom\dom_exception document\dom\libdom\dom_nodelist_get_length(list length)
+matched :int (observed = expectedStatus)

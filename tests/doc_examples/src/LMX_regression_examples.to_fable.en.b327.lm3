@@ -1,0 +1,12 @@
+DeliveryQuote:
+    int: quantity price weight zone
+    return: int
+    subtotal:
+        return: quantity * price
+    fee:
+        return: weight * 2 + zone * 5
+    quote:
+        return: subtotal(quantity price) + fee(weight := weight, zone := zone)
+    demo:
+        first :int quote(2 7 4 2)
+        return: first + quote(0 7 4 2)

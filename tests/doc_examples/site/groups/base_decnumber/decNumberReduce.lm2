@@ -1,2 +1,2 @@
-@number\decimal\decnumber\decNumber: address := number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
-int: hasAddress := address != 0
+address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
+hasAddress :int (address != 0)

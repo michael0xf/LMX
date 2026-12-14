@@ -1,0 +1,39 @@
+{
+  "status": "SOURCE_INVENTORY_REFRESHED",
+  "summary": {
+    "baseline_commit": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
+    "baseline_source_files": 6271,
+    "current_source_files": 4754,
+    "by_category": {
+      "array_pointer_revision": 11,
+      "catch_groups": 2,
+      "doc_examples": 3164,
+      "draft_examples": 8,
+      "l2": 74,
+      "lmx_link_revision": 10,
+      "parser": 1312,
+      "primitive_graph": 1,
+      "required_actual": 17,
+      "spec_revision_examples": 155
+    },
+    "by_extension": {
+      ".lmx": 1580,
+      ".lm3": 1203,
+      ".lm2": 1971
+    },
+    "changed_paths": {
+      "revised_bytes": 1920,
+      "new_path": 971,
+      "unchanged_bytes": 1863
+    },
+    "removed_paths": 2488,
+    "historical_live_lmx_files": 0
+  },
+  "changedSourcesSinceRecoveredPackage": [
+    "tests/l2/current/os/os_bodies.lm2",
+    "tests/l2/current/os_twins/recursion_os.lm2",
+    "tests/l2/current/os_twins/recursion_unit.lm2"
+  ],
+  "inventorySha256": "12b132ced0e5a042d92db2434183c2fe621af47624c1288f2672d8c109e810f7",
+  "productionExecution": "NOT_RUN"
+}

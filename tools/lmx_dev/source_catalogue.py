@@ -9,7 +9,7 @@ import re
 import sqlite3
 import time
 from datetime import datetime, timezone
-from .tree_selection import DEFAULT_TREE, KERNEL2_TREE, select_tree
+from .tree_selection import DEFAULT_TREE, DRAFT_TREE, select_tree
 
 SCHEMA = '''
 PRAGMA foreign_keys=ON;
@@ -79,7 +79,7 @@ class SourceCatalogue:
         self.root=root.resolve()
         self.tree=select_tree(self.root, tree_root, require_exists=False)
         self.path=self.tree.catalogue
-        if self.tree.name == KERNEL2_TREE and self.path.resolve() != self.path:
+        if self.tree.name == DRAFT_TREE and self.path.resolve() != self.path:
             raise ValueError('Selected catalogue path must not resolve through a link')
 
     def _source_path(self, name):
@@ -87,8 +87,8 @@ class SourceCatalogue:
         actual=lexical.resolve()
         if not lexical.is_relative_to(self.root) or not actual.is_relative_to(self.root):
             raise ValueError('Export path must name a file inside the project')
-        kernel2=self.root/KERNEL2_TREE
-        if self.tree.name == KERNEL2_TREE:
+        kernel2=self.root/DRAFT_TREE
+        if self.tree.name == DRAFT_TREE:
             if not lexical.is_relative_to(self.tree.path) or not actual.is_relative_to(self.tree.path):
                 raise ValueError('Export path must stay inside the selected kernel tree')
         elif lexical.is_relative_to(kernel2) or actual.is_relative_to(kernel2):
@@ -99,7 +99,7 @@ class SourceCatalogue:
         current=select_tree(self.root, self.tree.name, require_exists=False)
         if current.path != self.tree.path:
             raise ValueError('Selected tree identity changed')
-        if current.name == KERNEL2_TREE and self.path.resolve() != self.path:
+        if current.name == DRAFT_TREE and self.path.resolve() != self.path:
             raise ValueError('Selected catalogue path must not resolve through a link')
 
     def ingest(self, export: dict, mapping: dict, hashes: dict, producer: str, phase: str, context=None):

@@ -1,9 +1,9 @@
 include: "<stdlib.h>"
 include: "<string.h>"
-@char: s "abc"
-@char: p 0
-@char: q 0
-int: code 7
+s :@char "abc"
+p :@char 0
+q :@char 0
+code :int 7
 p := c.strdup(s)
 if: p = 0
     code := 80

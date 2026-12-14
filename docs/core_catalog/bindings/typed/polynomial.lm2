@@ -10,7 +10,7 @@ audio:
                 return: int
                 # Usage and sources: ../help/acoustic_liquid_dsp.md#method-capi_171fdad98ae31e9c
                 poly_findroots_durandkerner:
-                    return: c.lmx_poly_findroots_durandkerner(sys\storage(coefficients), count, sys\storage(roots))
+                    return: c.lmx_poly_findroots_durandkerner(sys.storage(coefficients), count, sys.storage(roots))
             ---
             roots_from_float:
                 coefficients :@[]float
@@ -19,7 +19,7 @@ audio:
                 return: int
                 # Usage and sources: ../help/acoustic_liquid_dsp.md#method-capi_7f4dcfac3dc36578
                 polyf_findroots_durandkerner:
-                    return: c.lmx_polyf_findroots_durandkerner(sys\storage(coefficients), count, sys\storage(roots))
+                    return: c.lmx_polyf_findroots_durandkerner(sys.storage(coefficients), count, sys.storage(roots))
             ---
             roots_from_double_complex:
                 coefficients :@[]double_complex
@@ -28,7 +28,7 @@ audio:
                 return: int
                 # Usage and sources: ../help/acoustic_liquid_dsp.md#method-capi_0f32d2228a61ca86
                 polyc_findroots_durandkerner:
-                    return: c.lmx_polyc_findroots_durandkerner(sys\storage(coefficients), count, sys\storage(roots))
+                    return: c.lmx_polyc_findroots_durandkerner(sys.storage(coefficients), count, sys.storage(roots))
             ---
             roots_from_float_complex:
                 coefficients :@[]float_complex
@@ -37,7 +37,7 @@ audio:
                 return: int
                 # Usage and sources: ../help/acoustic_liquid_dsp.md#method-capi_c58b131823cdf0ca
                 polycf_findroots_durandkerner:
-                    return: c.lmx_polycf_findroots_durandkerner(sys\storage(coefficients), count, sys\storage(roots))
+                    return: c.lmx_polycf_findroots_durandkerner(sys.storage(coefficients), count, sys.storage(roots))
             ---
             RootsFromDouble :: audio\dsp\liquid_dsp\roots_from_double
             poly_findroots_durandkerner :@RootsFromDouble @(audio\dsp\liquid_dsp\roots_from_double\poly_findroots_durandkerner)

@@ -75,7 +75,7 @@ C99Help_storage_extra_tinycbor:
             observeBuffer02 :@C99Help_storage_extra_tinycbor\Contracts\ObserveBuffer02
             return: int
             check:
-                throws: copy(@observeBuffer02\throws)
+                throws: copy(@(observeBuffer02\throws))
                 savedBuffer02 :@C99Help_storage_extra_tinycbor\Contracts\ObserveBuffer02 observeBuffer02
                 const: input00_00 :@document\binary\tinycbor\CborEncoder encoder
                 const: input00_01 :@uint8_t buffer

@@ -127,7 +127,7 @@ def create_server(runner) -> FastMCP:
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def catalogue_build(scope: list[str] | str, phase: Literal["syntax", "static", "translate"] = "syntax",
                               entry: str = "", offset: int = 0, limit: int = 100,
-                              tree_root: str = "lmx-dev/kernel-draft") -> dict:
+                              tree_root: str = "lmx-dev/kernel-3") -> dict:
         """Index a source manifest, source tree or files using the existing bootstrap parser and analysis.
 
         Saves a derived SQLite catalogue under build/lmx_dev; never edits sources or executes LMX.
@@ -139,7 +139,7 @@ def create_server(runner) -> FastMCP:
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def query_catalogue(query: str = "", parameters: dict | None = None, sql: str = "",
                               offset: int = 0, limit: int = 100, timeout_ms: int = 1000,
-                              tree_root: str = "lmx-dev/kernel-draft") -> dict:
+                              tree_root: str = "lmx-dev/kernel-3") -> dict:
         """Read current source graph facts with a named query or a bounded read-only SELECT.
 
         Named queries: definition, references, forms, diagnostics, symbol, ledger. SQL runs on a

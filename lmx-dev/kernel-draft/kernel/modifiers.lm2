@@ -1,0 +1,64 @@
+# Each arena supplies one ordinary association head per modifier. A row
+# means true for its address; absence means false. No false-valued rows and
+# no modifier combinations in TYPE descriptors. This API is explicit graph
+# preparation/interpretation work, never injected into native loads/stores.
+Modifiers:
+    head_address:
+        head :@@
+        address :@
+        return: int
+        contains:
+            return: Tables\head_key\find(head address) != 0
+    ---
+    arena_head_address:
+        arena :@KernelArena
+        head :@@
+        address :@
+        return: int
+        add:
+            if: arena = 0 || head = 0 || address = 0
+                return: 1
+            if: Tables\head_key\find(head address) != 0
+                return: 0
+            row :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelAssociationFields) / sizeof(@))
+            if: row = 0
+                return: 1
+            fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+            previous :@ head@
+            fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @address))
+            # The member's own address is the present marker, never a boolean.
+            fields\value := address
+            fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
+            if: fields\key = 0 || fields\next = 0
+                return: 1
+            head@ := row
+            return: 0
+        remove:
+            if: head = 0 || address = 0
+                return: 1
+            link :@@ head
+            while: link@ != 0
+                row :@KernelLmx (cast: (@KernelLmx) link@)
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                if: (fields\key)@ = address
+                    link@ := (fields\next)@
+                    return: 0
+                link := fields\next
+            return: 0
+    ---
+    arena_head_children:
+        arena :@KernelArena
+        head :@@
+        children :@KernelLmx
+        return: int
+        # case/const mark immediate children only. No recursive propagation.
+        mark:
+            if: children = 0
+                return: 1
+            slots :@@ (cast: (@@) children\storage)
+            i :size_t 0U
+            while: i < length(children)
+                if: Modifiers\arena_head_address\add(arena head slots[i]) != 0
+                    return: 1
+                i += 1U
+            return: 0

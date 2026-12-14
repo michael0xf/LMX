@@ -1,0 +1,15 @@
+commands:
+    value :int 0
+    return: int
+    actions:
+        command :lmx @add_two
+        add_two:
+            value += 2
+        twice:
+            value *= 2
+        invoke:
+            command()
+    demo:
+        actions\invoke()
+        actions\invoke(@(actions\twice))
+        return: value

@@ -88,7 +88,7 @@ C99Help_systems_libvterm:
             observeCursorCol :@C99Help_systems_libvterm\Contracts\ObserveCursorCol
             return: int
             check:
-                throws: copy(@observeCursorRow\throws) copy(@observeCursorCol\throws)
+                throws: copy(@(observeCursorRow\throws)) copy(@(observeCursorCol\throws))
                 savedCursorRow :@C99Help_systems_libvterm\Contracts\ObserveCursorRow observeCursorRow
                 savedCursorCol :@C99Help_systems_libvterm\Contracts\ObserveCursorCol observeCursorCol
                 input00_00 :@ui\terminal\libvterm\VTerm vt

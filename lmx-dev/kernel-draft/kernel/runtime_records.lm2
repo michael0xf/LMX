@@ -1,0 +1,76 @@
+include: "<string.h>"
+
+RuntimeRecords:
+    arena_parent_count:
+        arena :@KernelArena
+        parent :@KernelLmx
+        count :size_t
+        return: @KernelLmx
+        create_shape:
+            if: arena = 0 || arena\ready = 0
+                return: 0
+            item :@KernelLmx
+            item := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) parent count)
+            if: item != 0 && count != 0U
+                Memory\destination_value_count\fill(item\storage, 0, count * sizeof(@))
+            return: item
+        create_array:
+            if: arena = 0 || arena\ready = 0
+                return: 0
+            description :@KernelLmx Types\arena_to_ref_lmx\pointer_array(arena)
+            if: description = 0
+                return: 0
+            item :@KernelLmx
+            item := Arrays\arena_description_parent_count_source\create(arena description parent count 0)
+            if: item != 0 && count != 0U
+                Memory\destination_value_count\fill(item\storage, 0, count * sizeof(@))
+            return: item
+        ---
+    arena_value_to_ref_ref:
+        arena :@KernelArena
+        value :@
+        return: @@
+        make:
+            return: (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @value))
+        ---
+    arena_value_to_ref_size_t:
+        arena :@KernelArena
+        value :size_t
+        return: @size_t
+        make:
+            return: (cast: (@size_t) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @value))
+        ---
+    arena_value_to_ref_int:
+        arena :@KernelArena
+        value :int
+        return: @int
+        make:
+            return: (cast: (@int) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @value))
+        ---
+    arena_value_to_ref_uint:
+        arena :@KernelArena
+        value :uint
+        return: @uint
+        make:
+            return: (cast: (@uint) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\unsigned_integer(arena) @value))
+        ---
+    arena_value_to_ref_ulong:
+        arena :@KernelArena
+        value :ulong
+        return: @ulong
+        make:
+            return: (cast: (@ulong) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\long_integer(arena) @value))
+        ---
+    item:
+        item :@KernelLmx
+        return: int
+        complete:
+            if: item = 0 || (length(item) != 0U && item\storage = 0)
+                return: 0
+            values :@@ (cast: (@@) item\storage)
+            index :size_t 0U
+            while: index < length(item)
+                if: values[index] = 0
+                    return: 0
+                index += 1U
+            return: 1

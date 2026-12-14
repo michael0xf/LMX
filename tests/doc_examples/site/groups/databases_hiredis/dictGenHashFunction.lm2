@@ -1,2 +1,2 @@
-uint: observed := db\redis\hiredis\dictGenHashFunction(buf len)
-int: matches := observed = expected
+observed :uint db\redis\hiredis\dictGenHashFunction(buf len)
+matches :int (observed = expected)

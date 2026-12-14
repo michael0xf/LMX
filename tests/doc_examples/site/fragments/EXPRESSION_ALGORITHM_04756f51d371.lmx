@@ -1,0 +1,11 @@
+operators:
+    T :lmx
+    left :T
+    right :T
+    return: T
+    acceleration:
+        if: left = nil
+            required: right
+            return: right / 2
+        else:
+            return: left * 2

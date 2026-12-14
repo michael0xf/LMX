@@ -1,2 +1,2 @@
-const: @char: address := audio\dsp\liquid_dsp\liquid_libversion()
-int: hasAddress := address != 0
+const: address :@char audio\dsp\liquid_dsp\liquid_libversion()
+hasAddress :int (address != 0)

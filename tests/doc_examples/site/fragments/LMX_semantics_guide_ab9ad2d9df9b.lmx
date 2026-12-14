@@ -1,4 +1,0 @@
-Sample:
-    int: step := 2 + 2
-    run:
-        show(step + (2 + 2))

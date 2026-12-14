@@ -1,0 +1,8 @@
+Data:
+    length :int 40
+    width :int 7
+
+HeaderProbe:
+    return: size_t
+    count:
+        return: length(@Data)

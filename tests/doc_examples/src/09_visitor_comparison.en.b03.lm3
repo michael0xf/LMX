@@ -1,0 +1,39 @@
+Nodes:
+    return: int
+    on_number:
+        throws: NoAction
+        throw: NoAction()
+    on_pair: copy(@on_number)
+    Number:
+        value :int 3
+        return: int
+        accept:
+            throws: NoAction
+            context: on_number :lmx
+            return: on_number()
+    ---
+    Pair:
+        int: left := 4, right := 5
+        return: int
+        accept:
+            throws: NoAction
+            context: on_pair :lmx
+            return: on_pair()
+
+Actions:
+    return: int
+    on_number:
+        context: value :int
+        return: value
+    on_pair:
+        context: int: left right
+        return: left + right
+    demo:
+        result :int 0
+        result := Nodes\Number\accept()
+        result += Nodes\Pair\accept()
+        catch:
+            NoAction:
+                result := -1
+        ---
+        return: result

@@ -1,1 +1,1 @@
-int: z sizeof(@int)
+z :int sizeof(@int)

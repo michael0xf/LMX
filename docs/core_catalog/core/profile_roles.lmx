@@ -273,7 +273,7 @@ PlannedProfileRoles:
         executed :int 0
     entry0031:
         role :[]char "insert"
-        package :[]char "sys\\debug"
+        package :[]char "sys.debug"
         signature :[]char "see selected profile"
         contract :[]char "Owner-side insertion of exact source with explicit target/context; not seq/insert"
         source :[]char "docs/spec/LMX_semantics.en.md"
@@ -282,7 +282,7 @@ PlannedProfileRoles:
         executed :int 0
     entry0032:
         role :[]char "interpreter.next"
-        package :[]char "sys\\debug"
+        package :[]char "sys.debug"
         signature :[]char "see selected profile"
         contract :[]char "One specific real continuation; no hidden switch from native to interpreter"
         source :[]char "docs/spec/LMX_semantics.en.md"

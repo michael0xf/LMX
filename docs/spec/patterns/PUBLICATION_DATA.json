@@ -2013,11 +2013,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 374,
-              "characters_with_whitespace": 594,
-              "nonblank_lines": 21,
-              "utf8_bytes": 594,
-              "sha256": "1b18c70c33f00e0009bbabf45421714a203e6d4d46db2c473378dde6dfe085b5"
+              "characters": 340,
+              "characters_with_whitespace": 543,
+              "nonblank_lines": 20,
+              "utf8_bytes": 543,
+              "sha256": "aa05f7f00fde93996a7293757854a5ff093d9eda72d905552bdb6413f38e223a"
             },
             "Go": {
               "characters": 517,
@@ -7897,7 +7897,7 @@
                 [
                   "088",
                   "Structured Concurrency",
-                  374,
+                  340,
                   517,
                   602,
                   "Сценарий"
@@ -12377,7 +12377,7 @@
                   "Асинхронность, исполнители и Message",
                   "Сценарий",
                   15,
-                  6173,
+                  6139,
                   null,
                   null,
                   "Go",

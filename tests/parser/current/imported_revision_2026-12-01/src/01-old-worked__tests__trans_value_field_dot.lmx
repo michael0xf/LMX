@@ -10,7 +10,7 @@ L2:
     table:
         source
         name: LmRawBox
-        columns: (class: class) (class: `field.class`) (size_t: `field.index`) (size_t: `field.address-depth`)
+        columns: (class: class) (class: `field.class`) (`field.index` :size_t) (`field.address-depth` :size_t)
         rows:
             value  int  0  0
     end: table

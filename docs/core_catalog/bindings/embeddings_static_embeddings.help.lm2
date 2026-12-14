@@ -104,7 +104,7 @@ C99Help_embeddings_static_embeddings:
             observeSecondMean :@C99Help_embeddings_static_embeddings\Contracts\ObserveSecondMean
             return: int
             check:
-                throws: copy(@observeFirstMean\throws) copy(@observeSecondMean\throws)
+                throws: copy(@(observeFirstMean\throws)) copy(@(observeSecondMean\throws))
                 savedFirstMean :@C99Help_embeddings_static_embeddings\Contracts\ObserveFirstMean observeFirstMean
                 savedSecondMean :@C99Help_embeddings_static_embeddings\Contracts\ObserveSecondMean observeSecondMean
                 const: input00_00 :@ml\embedding\static_embeddings\lmx_embedding_table table

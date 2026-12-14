@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from tools.lmx_dev.incidents import category, record
+from tools.lmx_dev.graph_tools import GraphTools
 from tools.lmx_dev.new_sources import MANIFEST, source_set
 from tools.lmx_dev.runner import Runner, machine_lock, write_json
 from tools.lmx_dev.sandbox import run as sandbox_run
@@ -24,11 +25,11 @@ class NewSourceTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         shutil.copytree(ROOT / "lmx-dev/bootstrap", self.root / "lmx-dev/bootstrap",
                         ignore=shutil.ignore_patterns("tests", "__pycache__"))
-        self.area = self.root / "lmx-dev/kernel-draft"
+        self.area = self.root / "lmx-dev/kernel-3"
         self.area.mkdir()
         self.source = self.area / "check.lm2"
         self.source.write_text('include: "<stdio.h>"\nCheck:\n    return: int\n    run:\n'
-                               '        @: stream c.fopen("must-not-execute" "w")\n'
+                               '        stream :@ c.fopen("must-not-execute" "w")\n'
                                '        c.fclose(stream)\n        return: 0\n', encoding="utf-8")
         self.manifest = self.area / MANIFEST
         write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["check.lm2"],
@@ -72,7 +73,8 @@ class NewSourceTests(unittest.TestCase):
         self.assertEqual(answer["diagnostics"][0]["file"], self.source.relative_to(self.root).as_posix())
         self.assertGreater(answer["diagnostics"][0]["line"], 1)
         self.source.write_text("Check:\n    run:\n        copy(@Check)\n")
-        self.assertEqual(self.check("static")["result"], "rejected")
+        unsupported = self.check("static")
+        self.assertEqual((unsupported["execution"], unsupported["result"]), ("unavailable", "notRun"))
         self.source.write_text('Check:\n    return: int\n    run:\n        return: "wrong result"\n')
         translated = self.check("translate")
         self.assertEqual(translated["result"], "rejected", translated)
@@ -96,9 +98,30 @@ class NewSourceTests(unittest.TestCase):
             answer = self.check(phase, entry="run")
             self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
 
+    def test_nested_single_declaration_reports_emitter_limit_in_all_source_routes(self):
+        self.source.write_text("Check:\n    return: int\n    run:\n        if: 1\n"
+                               "            value :int 3\n            return: value\n        return: 0\n")
+        for phase in ("static", "translate"):
+            with self.subTest(route="check_file", phase=phase):
+                answer = self.check(phase)
+                self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
+                self.assertEqual(answer["diagnostics"][0]["message"], "physical TYPE-head field place is not bound")
+                self.assertEqual(answer["diagnostics"][0]["line"], 5)
+                self.assertFalse(answer["stale"])
+                self.assertFalse((Path(answer["runDirectory"]) / "output.c").exists())
+            with self.subTest(route="catalogue_build", phase=phase):
+                tools = GraphTools(self.root)
+                # This temporary source tree has no Git history; the actual
+                # parser/lowering worker and catalogue ingestion remain real.
+                with patch.object(tools, "_revision", return_value="fixture-without-git-history"):
+                    answer = tools.catalogue_build("lmx-dev/kernel-3", phase=phase)
+                self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
+                self.assertEqual(answer["items"][0]["phase"], "syntax")
+                self.assertEqual(answer["diagnostics"][0]["message"], "physical TYPE-head field place is not bound")
+
     def test_manifest_is_complete_closure_and_cannot_escape_repository(self):
         lib = self.area / "lib.lm2"
-        lib.write_text("Library:\n    input:\n        int: x\n        return: int\n        plus:\n            return: x + 1\n")
+        lib.write_text("Library:\n    input:\n        x :int\n        return: int\n        plus:\n            return: x + 1\n")
         self.source.write_text("Check:\n    return: int\n    run:\n        return: Library\\input\\plus(4)\n")
         write_json(self.manifest, {"format": "lmx-bootstrap-check-1", "inputs": ["."], "entry": r"Check\run",
                                    "data_model": "lp64", "targetOs": "linux"})
@@ -236,33 +259,34 @@ class ParityTests(unittest.TestCase):
 
 class BootstrapProtocolTests(unittest.IsolatedAsyncioTestCase):
     async def test_real_stdio_new_source_route_and_incident_metadata(self):
-        from fastmcp import Client
-        from fastmcp.client.transports import StdioTransport
+        from tools.lmx_dev.stdio_client import Client
         fixture = NewSourceTests()
         fixture.setUp()
         try:
-            transport = StdioTransport(command=sys.executable,
-                                       args=["-B", str(ROOT / "tools/lmx_dev/entry.py"),
-                                             "--root", str(fixture.root), "serve"],
-                                       cwd=str(fixture.root))
-            async with Client(transport) as client:
-                listed = {tool.name: tool for tool in await client.list_tools()}
+            async with Client(fixture.root) as client:
+                listed = {tool["name"]: tool for tool in await client.list_tools()}
                 self.assertEqual(set(listed), {"get_spec_rule", "check_file", "bootstrap", "service_status", "check_docs_edit",
                                               "catalogue_build", "query_catalogue", "check_doc_examples", "graph_diff"})
-                self.assertIn("entry", listed["check_file"].inputSchema["properties"])
+                self.assertIn("entry", listed["check_file"]["inputSchema"]["properties"])
                 answer = await client.call_tool("service_status", {})
-                self.assertEqual(answer.data["sourceChecks"]["name"], "python-bootstrap")
+                self.assertEqual(answer["sourceChecks"]["name"], "python-bootstrap")
                 for phase in ("syntax", "static", "translate"):
-                    answer = await client.call_tool("check_file", {"file": str(fixture.source), "phase": phase})
-                    self.assertEqual(answer.data["result"], "passed", answer)
-                    self.assertEqual(answer.data["catalogue"]["filesUpdated"], 1)
-                    self.assertEqual(answer.data["catalogue"]["producer"], answer.data["bootstrapProducerSha256"])
-                    self.assertEqual(answer.data["catalogue"]["path"], "build/lmx_dev/catalogue/catalogue.sqlite")
+                    answer = await client.call_tool("check_file", {"file": str(fixture.source), "phase": phase,
+                                                                  "closure": "python-bootstrap"})
+                    self.assertEqual(answer["result"], "passed", answer)
+                    self.assertEqual(answer["catalogue"]["filesUpdated"], 1)
+                    self.assertEqual(answer["catalogue"]["producer"], answer["bootstrapProducerSha256"])
+                    self.assertEqual(answer["catalogue"]["path"], "build/lmx_dev/catalogue/catalogue.sqlite")
                 fixture.source.write_text("Check:\n    return: int\n    run:\n        return: missing()\n")
-                answer = await client.call_tool("check_file", {"file": str(fixture.source), "phase": "static"})
-                self.assertEqual(answer.data["result"], "rejected")
-                self.assertEqual(answer.data["diagnostics"][0]["file"], fixture.source.relative_to(fixture.root).as_posix())
-                self.assertEqual(answer.meta["lmx-dev/incident"]["kind"], "sourceRejected")
+                reply = await client.call_tool("check_file", {"file": str(fixture.source), "phase": "static"}, raw=True)
+                answer = reply["structuredContent"]
+                self.assertFalse(reply["isError"])
+                self.assertEqual(answer["result"], "rejected")
+                self.assertEqual(answer["diagnostics"][0]["file"], fixture.source.relative_to(fixture.root).as_posix())
+                incident = reply["_meta"]["lmx-dev/incident"]
+                self.assertEqual(incident["kind"], "sourceRejected")
+                journal = fixture.root / "build/lmx_dev/lmx-dev-errors.jsonl"
+                self.assertEqual(json.loads(journal.read_text().splitlines()[-1]), incident)
                 self.assertFalse((fixture.root / "must-not-execute").exists())
         finally:
             fixture.doCleanups()

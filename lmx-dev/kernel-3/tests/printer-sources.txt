@@ -1,0 +1,111 @@
+== A [*] B
+== A [*: 1:0] B
+== A [*(1:0)] B
+== A [lo(1:0)] B
+== [+: 1:] A
+== A[*] B
+== A [*: a:b] B
+== values[lo: a:b]
+== values[w: a:b]
+== values[-1:1:0]
+== A [-: 1:0] B
+== values[lo:hi:step]
+== values[1:hi:2]
+== r: values[::2]
+== values[0::2]
+== values[1:]
+== values[:hi]
+== a[::]
+== a[()]
+== values[flag ? 1 : 2:6]
+== values[f(x):g(y):step(z)]
+== a[b[1:2]:3]
+== arr[i]
+== arr[i][*]arr2
+== arr[*]arr2
+== arr[*][1 2]
+== x [1:2] y
+== A [**] n
+== A [*: -> 1 0] B
+== A [*: ()] B
+== A [*: 0=0, 2:1] B
+== A [*: 1:0 -> 1,0] B
+== A [+: 1:0; reduce := min] B
+== r: S\[5]name
+== #(a b)
+== #a\b: 1
+=x 6 a path is an atom stream: # is glued to the word a, which heads no structure (author, 8 Dec: «#abc пусть будет ошибкой»)
+== #[*: 1:0] A
+== #a: x[1:2]
+== r: values[1:2:3:4]
+== values[foo: 1:0]
+== a[1:2]: 5
+== [rows() + 1][cols()]int: a makeValues()
+== [(length(A [*: 1:0] B))]int: a
+== [*: 1:0]int: a
+== a[*]: 1
+== r: flag ? values[2:6]
+== values[
+=+     1:2
+=+ ]
+== values[
+=+     lo():
+=+     hi()
+=+ ]
+== A [*:
+=+     1:0
+=+ ] B
+== #a:
+=+     x[1:2]
+=+     y [*] z
+== a[x; y:z]
+== x: ёж$a + data\поле[i]
+== $cost: 5 µs
+== #[2]field: 1
+== #[](3)x: 1
+== #@(2)T: p
+== m[i][j] [k]
+== f(a)[i] g()[0][1]
+== (a b)[i] .(1)[j]
+== x: f(a)[i]
+== m[i][j]: x
+== f(x)[0]: y
+== int(x 5)[0]
+== r:
+=+     f(a)[i]
+=+     b
+== f(99999999999999999999 1e999 '\x100' '\u0436' 0x10000000000000000ULL)
+== int: big 99999999999999999999
+== [2][2]int: m [1 2; 3 -4]
+== [][2]int: n [(5 6) [7 8]]
+== [2][2][2]int: q [1 2; 3 4;; 5 6; 7 8]
+== []int: o [1 2; 3 4]
+== [][]int: m [[1 2] [3 4]]
+== [2]int: z [0 0]
+== []char: t ""
+== [1]char: u "\0"
+== []int: e []
+== [][0]int: f [[] []]
+== float: g 0.1
+== []float: h [0.1 -2.5 16777217]
+== double: i 9007199254740993
+== []@char: names ["ab" "c"]
+== [2]@char: p ["x" 0]
+== @wchar_t: w L"ab"
+== @char: s ""
+== x @[1 2] @@[a] [@[b] c] f(@[d]) @[e][f]
+== []int: j (1 2)
+== [][]int: k ((1 2) (3 -4))
+== x: (a, .(2)) f(.(2), b) 0x 08 1e+x 1.2.foo
+== @wchar_t: w L"é€ж\t\"\x41F\xD800z"
+== x: L'é' L'ж' L"жé" L'\x20AC'
+== --- # a
+=+ . --- # b
+=+ . . # c
+=+ . . y
+== [n]int: v
+== @(a)[](b)int: v
+== [5][n]int: v
+== [](2)@(3): v
+== @@@@int: v
+== [][][]int: v

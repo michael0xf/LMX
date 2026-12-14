@@ -1,0 +1,42 @@
+Indicator:
+    command :int
+    fault :int 0
+    commanded :int 0
+    sensed :int 0
+    writes :int 0
+    reads :int 0
+    trace :int 0
+    return: int
+    mark:
+        \trace := \trace * 10 + command
+        return: 1
+    set:
+        \commanded := command
+        \writes += 1
+        mark(command)
+        if: \fault = 0
+            \sensed := command
+        if: \fault = 1
+            \sensed := 0
+        if: \fault = 2
+            \sensed := 1
+        return: 1
+    observe:
+        \reads += 1
+        mark(2)
+        return: \sensed
+
+Commissioning:
+    candidate :@
+    command :int
+    return: int
+    cycle:
+        int:
+            ack := candidate\set(command := command)
+            seen := candidate\observe()
+        return: ack = 1 && seen = command
+    check:
+        int:
+            on := cycle(candidate := candidate, command := 1)
+            off := cycle(candidate := candidate, command := 0)
+        return: on && off

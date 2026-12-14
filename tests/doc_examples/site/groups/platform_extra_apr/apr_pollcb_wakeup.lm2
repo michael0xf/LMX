@@ -1,2 +1,2 @@
-net\event\apr\apr_status_t: observed := net\event\apr\pollcb_wakeup(pollcb)
-int: matched := observed = expectedStatus
+observed :net\event\apr\apr_status_t net\event\apr\pollcb_wakeup(pollcb)
+matched :int (observed = expectedStatus)

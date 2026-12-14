@@ -1,0 +1,57 @@
+include: "<limits.h>"
+include: "<stdint.h>"
+
+# Materialization boundary after ordinary argument/default evaluation.
+# frame_arena belongs to this invocation. The caller evaluates every written
+# type expression in that frame before passing extents here. There is no
+# spelling cache and no global interning of an evaluated type instance.
+FrameTypes:
+    frame_arena_element_axes:
+        frame_arena :@KernelArena
+        @KernelLmx: element axes
+        return: @KernelLmx
+        create:
+            if: frame_arena = 0 || element = 0 || axes = 0 || length(axes) = 0U
+                return: 0
+            # Explicit rank policy. Product and byte overflow are checked even
+            # for unit axes; the rank bound alone never proves a valid size.
+            if: length(axes) > sizeof(size_t) * c.CHAR_BIT - 1U
+                return: 0
+            shape :@@ (cast: (@@) axes\storage)
+            size_t: count := 1U, i := 0U
+            zero :int 0
+            while: i < length(axes)
+                if: ((cast: (@size_t) shape[i]))@ = 0U
+                    zero := 1
+                i += 1U
+            if: zero != 0
+                count := 0U
+            else:
+                i := 0U
+                while: i < length(axes)
+                    extent :size_t ((cast: (@size_t) shape[i]))@
+                    if: count > c.SIZE_MAX / extent
+                        return: 0
+                    count := count * extent
+                    i += 1U
+                ---
+            ---
+            width :size_t Types\item\bytes(element)
+            if: width != 0U && count > c.SIZE_MAX / width
+                return: 0
+            item :@KernelLmx Records\arena_description_parent_count\create(frame_arena Types\arena_to_ref_lmx\meta(frame_arena) frame_arena\root sizeof(KernelTypeFields) / sizeof(@))
+            if: item = 0
+                return: 0
+            saved :@KernelLmx Graph\arena_parent_count\create(frame_arena item length(axes))
+            if: saved = 0
+                return: 0
+            into :@@ (cast: (@@) saved\storage)
+            i := 0U
+            while: i < length(axes)
+                into[i] := Records\arena_description_source\write(frame_arena Types\arena_to_ref_lmx\size(frame_arena) shape[i])
+                if: into[i] = 0
+                    return: 0
+                i += 1U
+            if: Types\arena_item_family_bytes_alignment_target_axes\link(frame_arena item Types\arena_to_ref_lmx\characters(frame_arena) sizeof(KernelLmx) sys.alignof(KernelLmx) element saved 0 0 0) != 0
+                return: 0
+            return: item

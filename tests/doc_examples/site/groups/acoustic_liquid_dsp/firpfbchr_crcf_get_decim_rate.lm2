@@ -1,2 +1,2 @@
-uint: measured := audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
-int: atLeast16 := measured >= 16
+measured :uint audio\dsp\liquid_dsp\firpfbchr_crcf_get_decim_rate(_q)
+atLeast16 :int (measured >= 16)

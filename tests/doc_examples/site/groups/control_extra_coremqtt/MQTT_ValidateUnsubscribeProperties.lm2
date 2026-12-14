@@ -1,2 +1,2 @@
-net\mqtt\coremqtt\MQTTStatus_t: observed := net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
-int: matched := observed = expectedStatus
+observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
+matched :int (observed = expectedStatus)

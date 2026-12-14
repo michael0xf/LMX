@@ -1,0 +1,21 @@
+Probe:
+    calls :int 0
+    Test:
+        value :int
+        return: int
+        run:
+            Probe\calls += 1
+            return: value > 0
+
+Example:
+    items :[]int
+    return: @
+    run:
+        throws: copy(@(any\throws)) copy(@(all\throws))
+        Probe\calls := 0
+        int:
+            a := (any items Probe\Test\run)
+            ac := Probe\calls
+        Probe\calls := 0
+        b :int (all items Probe\Test\run)
+        return: (a; ac; b; Probe\calls)

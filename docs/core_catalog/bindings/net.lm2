@@ -2484,7 +2484,7 @@ net:
                     # Result: CURLMcode type, general multi error code.
                     # Usage and sources: help/base_curl.md#method-capi_d0627e579b718477
                     curl_multi_poll:
-                        return: c.curl_multi_poll(m, sys\storage(extra_fds), extra_nfds, timeout_ms, ret)
+                        return: c.curl_multi_poll(m, sys.storage(extra_fds), extra_nfds, timeout_ms, ret)
                     # Arguments:
                     #   m (CURLM *): libcurl multi handle coordinating several transfers.
                     #   extra_fds (struct curl_waitfd [ ]): Additional application socket descriptors and requested/returned readiness
@@ -2496,7 +2496,7 @@ net:
                     # Result: CURLMcode type, general multi error code.
                     # Usage and sources: help/base_curl.md#method-capi_ba9e42482d3e61cd
                     curl_multi_wait:
-                        return: c.curl_multi_wait(m, sys\storage(extra_fds), extra_nfds, timeout_ms, ret)
+                        return: c.curl_multi_wait(m, sys.storage(extra_fds), extra_nfds, timeout_ms, ret)
             ---
             mixed_ref_CURLM_uint:
                 m_notification_to_CURLMcode:
@@ -10614,7 +10614,7 @@ net:
                         # Create two new sockets that are connected to each other.
                         # Usage and sources: help/network_extra_libevent.md#method-capi_0bf5b85169b3abda
                         evutil_socketpair:
-                            return: c.evutil_socketpair(d, type, protocol, sys\storage(sv))
+                            return: c.evutil_socketpair(d, type, protocol, sys.storage(sv))
                 ---
                 mixed_ref__const_char_ptr_const_void_ptr_size_t:
                     ctx_key_data_data_size_to_void:
@@ -12785,7 +12785,7 @@ net:
                         # Result: 0 on success, -1 on failure.
                         # Usage and sources: help/network_extra_libevent.md#method-capi_d20dd404394b1e79
                         bufferevent_pair_new:
-                            return: c.bufferevent_pair_new(base, options, sys\storage(pair))
+                            return: c.bufferevent_pair_new(base, options, sys.storage(pair))
                 ---
                 mixed_ref_struct_event_base_ref_FILE:
                     arg1_arg2_to_void:
@@ -30110,7 +30110,7 @@ net:
                         # libssh2_publickey_add_ex
                         # Usage and sources: help/systems_libssh2.md#method-capi_c8fc0a4d736106dd
                         publickey_add_ex:
-                            return: c.libssh2_publickey_add_ex(pkey, name, name_len, blob, blob_len, overwrite, num_attrs, sys\storage(attrs))
+                            return: c.libssh2_publickey_add_ex(pkey, name, name_len, blob, blob_len, overwrite, num_attrs, sys.storage(attrs))
                 ---
                 mixed_ref_LIBSSH2_PUBLICKEY_const_uchar_ptr_ulong_const_uchar_ptr_ulong:
                     pkey_name_name_len_blob_blob_len_to_int:
@@ -32127,7 +32127,7 @@ net:
                         # Set record counter threshold for periodic renegotiation. (Default: 2^48 - 1)
                         # Usage and sources: help/base_mbedtls.md#method-capi_4e0fca0091589b19
                         mbedtls_ssl_conf_renegotiation_period:
-                            c.mbedtls_ssl_conf_renegotiation_period(conf, sys\storage(period))
+                            c.mbedtls_ssl_conf_renegotiation_period(conf, sys.storage(period))
                 ---
                 mixed_ref_mbedtls_ssl_config_const_uchar_ptr_size_t_const_uchar_ptr_size_t:
                     conf_dhm_P_P_len_dhm_G_G_len_to_int:
@@ -33184,7 +33184,7 @@ net:
                         # Result: `0` on success. A negative error code on failure.
                         # Usage and sources: help/base_mbedtls.md#method-capi_d25abd9b26373505
                         mbedtls_ssl_get_peer_cid:
-                            return: c.mbedtls_ssl_get_peer_cid(ssl, enabled, sys\storage(peer_cid), peer_cid_len)
+                            return: c.mbedtls_ssl_get_peer_cid(ssl, enabled, sys.storage(peer_cid), peer_cid_len)
                 ---
                 mixed_ref_mbedtls_ssl_context_ref_int_unsigned_char_array_MBEDTLS_SS_e11979ee10a8:
                     ssl_enabled_own_cid_own_cid_len_to_int:
@@ -33207,7 +33207,7 @@ net:
                         # Result: `0` on success. A negative error code on failure.
                         # Usage and sources: help/base_mbedtls.md#method-capi_d765d7283e12cfd7
                         mbedtls_ssl_get_own_cid:
-                            return: c.mbedtls_ssl_get_own_cid(ssl, enabled, sys\storage(own_cid), own_cid_len)
+                            return: c.mbedtls_ssl_get_own_cid(ssl, enabled, sys.storage(own_cid), own_cid_len)
                 ---
                 mixed_ref_mbedtls_ssl_context_ref_mbedtls_ssl_export_keys_t_ref_:
                     ssl_f_export_keys_p_export_keys_to_void:

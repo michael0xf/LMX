@@ -1,0 +1,38 @@
+{
+  "schema": "lmx-tests-support-checks-v1",
+  "revision": "2026-12-14",
+  "production_parser": "NOT_RUN",
+  "production_runtime": "NOT_RUN",
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests -p 'test_parser_pending.py'",
+      "tests": 4,
+      "passed": 4,
+      "exit": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests/viewer -p 'test_*.py'",
+      "tests": 20,
+      "passed": 20,
+      "exit": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests/spec_revision_examples -p '*_test.py'",
+      "tests": 8,
+      "passed": 8,
+      "exit": 0
+    },
+    {
+      "command": "node --test tests/viewer/prism_c.test.mjs tests/viewer/prism_languages.test.mjs tests/viewer/source_links.test.mjs",
+      "tests": 65,
+      "passed": 65,
+      "exit": 0
+    },
+    {
+      "command": "py_compile of every tests Python source, tools/run_parser.py and data_frames/register.py",
+      "files": 23,
+      "passed": 23,
+      "exit": 0
+    }
+  ]
+}

@@ -11,7 +11,7 @@ PathExtension:
         @char:
             output := Standard\malloc(128)
             extension := 0
-        size_t: length := 0
+        length :size_t 0
         Standard\assert(output != 0)
         os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
         Standard\assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)

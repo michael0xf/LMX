@@ -5,15 +5,15 @@
 OsTwin:
     return: int
     State:
-        int: last 0
+        last :int 0
     os:
         win:
             Mix:
-                int: a
-                @State: state
+                a :int
+                state :@State
                 return: int
                 run:
-                    int: last 0
+                    last :int 0
                     last := a * 2
                     state\last := last
                     return: last
@@ -22,11 +22,11 @@ OsTwin:
         end: win
         default:
             Mix:
-                int: a
-                @State: state
+                a :int
+                state :@State
                 return: int
                 run:
-                    int: last 0
+                    last :int 0
                     last := a * 2 + 1
                     state\last := last
                     return: last
@@ -36,6 +36,6 @@ OsTwin:
     end: os
     run:
         State\last := 0
-        int: r Mix\run(3 @State)
-        int: s State\last
+        r :int Mix\run(3 @State)
+        s :int State\last
         return: s + 1

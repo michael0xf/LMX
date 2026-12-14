@@ -1,5 +1,5 @@
 Owner:
-    @int: a; @int: b
+    a :@int; b :@int
     return: int
     run:
         return: 0

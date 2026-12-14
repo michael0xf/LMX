@@ -1,9 +1,9 @@
 RejectHum:
-    const: @audio\miniaudio\ma_notch2_config: notch
+    const: notch :@audio\miniaudio\ma_notch2_config
     return: int
     run:
-        size_t: bytes := 0
-        audio\miniaudio\ma_result: status := audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
+        bytes :size_t 0
+        status :audio\miniaudio\ma_result audio\miniaudio\ma_notch2_get_heap_size(notch, @bytes)
         if: status != 0
             return: 0
         return: bytes <= 64

@@ -1,0 +1,26 @@
+SagaMessage:
+    phase :int 0
+    kind :int
+    ok :int
+    transport :@
+    handle:
+        action :int 0
+        if: kind = 0 && \phase = 0
+            action := 1
+        if: kind = 1 && \phase = 1
+            if: ok
+                action := 2
+            else:
+                action := 4
+        ---
+        if: kind = 2 && \phase = 2
+            if: ok
+                action := 5
+            else:
+                action := 3
+        ---
+        if: kind = 3 && \phase = 3 && ok
+            action := 4
+        if: action != 0
+            \phase := action
+            \transport\publish(action)

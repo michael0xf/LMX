@@ -1,0 +1,52 @@
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
+# Handle one pending business request. Ordinary post owns transport correlation.
+AskReply:
+    token :i64 0
+    value :int 0
+
+AskClientMessage:
+    value :int
+    token :i64
+    response :@AskReply
+    @: service timer selfAddress events
+    active :int 0
+    next :i64 0
+    current :i64 0
+    start:
+        if: \active = 1
+            events\rejected(1)
+            return
+        if: \next = 9223372036854775807
+            events\rejected(2)
+            return
+        \next += 1
+        \current := \next
+        \active := 1
+        timer\schedule(\current selfAddress)
+        post:
+            ask:
+                service\compute(token := \current, value := value)
+            answer:
+                selfAddress\received
+    received:
+        if: \active = 0 || response\token != \current
+            return
+        \active := 0
+        events\finished(response\token 0 response\value)
+    expire:
+        if: \active = 0 || token != \current
+            return
+        \active := 0
+        events\finished(token 1 0)
+    query:
+        events\status(\active \current)
+
+AskServiceMessage:
+    token :i64
+    value :int
+    return: @AskReply
+    compute:
+        result :@AskReply (token :i64 0; value :int 0)
+        result\token := token
+        result\value := value * 2
+        return: result

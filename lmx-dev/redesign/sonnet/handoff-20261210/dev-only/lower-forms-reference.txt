@@ -1,0 +1,36 @@
+== address_of_method 103 208
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+fnptr: Bridge_1 (@Ctx: e; @Frame_1: args) int
+bridge:
+    @Ctx: e
+    @Frame_1: args
+    return: int
+    run:
+        return: 1
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_a
+        Bridge_1: p @bridge\run
+        return: p(e, @lm_a)
+== address_cast 103 162
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+fnptr: Bridge_1 (@Ctx: e; @Frame_1: args) int
+bridge:
+    @Ctx: e
+    @Frame_1: args
+    return: int
+    run:
+        return: 1
+probe:
+    @Ctx: e
+    return: @
+    run:
+        return: cast: (@) @bridge\run

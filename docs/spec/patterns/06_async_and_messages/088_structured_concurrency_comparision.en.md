@@ -12,30 +12,29 @@ The parent-child hierarchy alone does not compute the joined result. A stuck, un
 
 ## LMX
 
-**Status:** OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.
+**Status:** Published state fields have direct paths. Runtime validation of the revised example remains NOT_RUN.
 
 ```lmx
-# OCC occurrence selection requires new P0 support; not yet validated.
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
 ScopeMessage:
     int: childId ok value
     seen :[]int [0 0]
-    int:
-        remaining := 2
-        failed := 0
-        total := 0
+    remaining :int 2
+    failed :int 0
+    total :int 0
     @: lifecycle result
     stopped:
         if: \seen[childId] = 1
             return
         \seen[childId] := 1
         if: ok = 0
-            \(1)int\failed := 1
+            \failed := 1
             lifecycle\requestStopChildren()
         if: ok = 1
-            \(1)int\total += value
-        \(1)int\remaining -= 1
-        if: \(1)int\remaining = 0
-            result\finish(1 - \(1)int\failed, \(1)int\total)
+            \total += value
+        \remaining -= 1
+        if: \remaining = 0
+            result\finish(1 - \failed, \total)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
@@ -112,7 +111,7 @@ LMX uses the Message hierarchy already described and adds an explicit result bar
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 374 | 21 |
+| LMX | 340 | 20 |
 | Go | 517 | 20 |
 | Erlang | 602 | 18 |
 

@@ -75,7 +75,7 @@ C99Help_media_dr_flac:
             observeCurrentFrame :@C99Help_media_dr_flac\Contracts\ObserveCurrentFrame
             return: int
             check:
-                throws: copy(@observeCurrentFrame\throws)
+                throws: copy(@(observeCurrentFrame\throws))
                 savedCurrentFrame :@C99Help_media_dr_flac\Contracts\ObserveCurrentFrame observeCurrentFrame
                 input00_00 :@audio\dr_flac\drflac pFlac
                 input00_01 :audio\dr_flac\drflac_uint64 pcmFrameIndex

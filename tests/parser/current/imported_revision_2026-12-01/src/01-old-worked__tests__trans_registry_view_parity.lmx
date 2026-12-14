@@ -3,7 +3,7 @@ L2:
     table:
         source
         name: `registry.view.parity.lookup`
-        columns: (class: class) (@char: value)
+        columns: (class: class) (value :@char)
         rows:
                  default      localDefault
                  localExact   localExactValue
@@ -14,7 +14,7 @@ L2:
     table:
         source
         name: `registry.view.parity.multi`
-        columns: (class: class) (@char: left) (@char: right)
+        columns: (class: class) (left :@char) (right :@char)
         rows:
                  localMulti   localLeft         localRight
                  sharedMulti  localSharedLeft   None
@@ -32,7 +32,7 @@ L2:
     table:
         source
         name: `registry.view.parity.allnone`
-        columns: (class: class) (@char: left) (@char: middle) (@char: right)
+        columns: (class: class) (left :@char) (middle :@char) (right :@char)
         rows:
                  localAllNone      None       None         None
                  duplicateAllNone  None       None         None
@@ -41,14 +41,14 @@ L2:
     table:
         source
         name: `registry.view.parity.duplicateColumns`
-        columns: (class: class) (@char: value) (@char: value)
+        columns: (class: class) (value :@char) (value :@char)
         rows:
                  localDuplicateColumns  localFirst  localSecond
                  partialDuplicate       survives    None
     end: table
     join: (registryViewParityWideA registryViewParityWideB) registryViewParityWideJoined
         source
-        columns: (class: class) (@char: left) (@char: middle) (@char: right)
+        columns: (class: class) (left :@char) (middle :@char) (right :@char)
         rows:
                  localWide       localLeft  None         localRight
                  localWideNone   None       None         None
@@ -56,7 +56,7 @@ L2:
     end: join
     join: (registryViewParityJoinBase) registryViewParityJoined
         source
-        columns: (class: class) (@char: value)
+        columns: (class: class) (value :@char)
         rows:
                  localJoin  localJoinValue
     end: join

@@ -1,1 +1,1 @@
-call(int: a; b)
+call(a :int; b)

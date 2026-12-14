@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := os\sdl\IsTV()
+matches :int 0
+flag :native_bool os\sdl\IsTV()
 if: flag
     matches += 1

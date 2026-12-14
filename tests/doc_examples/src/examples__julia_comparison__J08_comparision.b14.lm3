@@ -1,0 +1,13 @@
+Negative:
+    value :int
+    return: int
+    accepts:
+        return: value < 0
+
+Example:
+    xs :[]int
+    seed :int
+    return: @
+    run:
+        throws: copy(@(scanl\throws)) copy(@(record\throws)) copy(@(filter\throws))
+        return: filter(scanl(xs, (record(seed)), `+`), @(Negative\accepts))

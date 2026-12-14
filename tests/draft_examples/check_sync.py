@@ -13,13 +13,15 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/astra_mcp'))
+from documentation_migration import declaration_items, is_type
 
 
 BARE = re.compile(r"^( *)([A-Za-z_][A-Za-z_0-9]*):\s*$")
-FIELD = re.compile(
-    r"^(?P<type>(?:\[\])*(?:@[A-Za-z_0-9]*|[A-Za-z_][A-Za-z_0-9]*)):\s+"
-    r"(?P<name>[A-Za-z_][A-Za-z_0-9]*)(?:\s+(?P<initializer>.*))?$"
-)
+SINGLE = re.compile(r"^(?P<name>[A-Za-z_]\w*) +:(?P<type>\S+)(?:\s+(?P<initializer>.*))?$")
+GROUP = re.compile(r"^(?P<type>(?:\[\])*(?:@[A-Za-z_0-9]*|[A-Za-z_][A-Za-z_0-9]*)):\s*(?P<body>.*)$")
 NON_FIELD = {"required", "return", "throws", "throw", "catch", "include"}
 NOT_RUN = {"production_p0": "NOT_RUN", "type_effect_admission": "NOT_RUN",
            "production_runtime": "NOT_RUN", "native_gate_execution": "NOT_RUN"}
@@ -68,9 +70,9 @@ def outline(data: bytes):
             stack.pop()
         parent = stack[-1][1] if stack else None
         path = parent + "\\" + name if parent else name
-        if path in nodes:
-            raise ValueError("ambiguous literal header: " + path)
-        nodes[path] = {"line": index + 1, "indent": indent, "parent": parent}
+        repeated = path in nodes
+        nodes[path] = {"line": index + 1, "indent": indent, "parent": parent,
+                       "ambiguous": repeated}
         stack.append((indent, path))
     return lines, nodes
 
@@ -78,6 +80,7 @@ def outline(data: bytes):
 def direct_data(lines, nodes, parent):
     node = nodes[parent]
     fields, required, result = [], [], None
+    group_type = None
     for line in lines[node["line"]:]:
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
@@ -85,25 +88,37 @@ def direct_data(lines, nodes, parent):
         indent = len(line) - len(line.lstrip(" "))
         if indent <= node["indent"]:
             break
+        if indent == node["indent"] + 8 and group_type:
+            items = declaration_items(stripped)
+            if items is None:
+                raise ValueError('unsupported grouped DATA declaration: '+stripped)
+            fields.extend({'name':name,'type':group_type,'initializer':value or None}
+                          for name,value in items)
+            continue
         if indent != node["indent"] + 4:
             continue
+        group_type = None
         if stripped.startswith("required:"):
             required.extend(stripped.split(":", 1)[1].split())
         elif stripped.startswith("return:"):
             result = stripped.split(":", 1)[1].strip()
         else:
-            match = FIELD.fullmatch(stripped)
-            if match and match["type"] not in NON_FIELD:
-                names = [match["name"]]
-                initializer = match["initializer"]
-                if initializer and initializer.startswith(":="):
-                    initializer = initializer[2:].strip()
-                elif initializer and re.fullmatch(r"[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*", initializer):
-                    # Consecutive uninitialized inputs share the type head.
-                    names.extend(initializer.split())
-                    initializer = None
-                fields.extend({"name": name, "type": match["type"], "initializer": initializer}
-                              for name in names)
+            match = SINGLE.fullmatch(stripped)
+            if match:
+                fields.append({'name':match['name'],'type':match['type'],
+                               'initializer':match['initializer'] or None})
+                continue
+            match = GROUP.fullmatch(stripped)
+            type_variables = {field['name'] for field in fields if field['type'] == 'lmx'}
+            if (match and match['type'] not in NON_FIELD
+                    and is_type(match['type'], type_variables)):
+                if not match['body']:
+                    group_type = match['type']
+                    continue
+                items = declaration_items(match['body'])
+                if items is not None:
+                    fields.extend({'name':name,'type':match['type'],'initializer':value or None}
+                                  for name,value in items)
     return {"declared_inputs": fields, "declared_arity": len(fields),
             "required_inputs": required, "declared_return": result}
 
@@ -111,6 +126,8 @@ def direct_data(lines, nodes, parent):
 def written_signature(data: bytes, entry: str):
     lines, nodes = outline(data)
     node = nodes[entry]
+    if node.get('ambiguous'):
+        raise ValueError('selected callable needs an explicit occurrence: '+entry)
     if node["parent"] is None:
         raise ValueError("callable must have a recorded DATA parent: " + entry)
     return {"entry": entry, "data_parent": node["parent"],
@@ -172,9 +189,9 @@ def check(project: Path, bundle: Path):
             signature_count += 1
         lines, nodes = outline(raw)
         for alias in source.get("aliases", []):
-            parent, head, field = alias["entry"].rsplit("\\", 2)
+            parent, field = alias["entry"].rsplit("\\", 1)
             declarations = direct_data(lines, nodes, parent)["declared_inputs"]
-            matches = [v for v in declarations if v["type"] == head and v["name"] == field]
+            matches = [v for v in declarations if v["name"] == field]
             require(len(matches) == 1 and matches[0]["initializer"] == alias["written_target"],
                     "alias declaration changed: " + alias["entry"])
             written_target = alias["written_target"]
@@ -182,6 +199,8 @@ def check(project: Path, bundle: Path):
                 require(written_target.startswith("@"),
                         "named CODE pointer alias must take its target address: " + alias["entry"])
                 written_target = written_target[1:]
+                if written_target.startswith('(') and written_target.endswith(')'):
+                    written_target = written_target[1:-1]
             require(parent + "\\" + written_target == alias["target"],
                     "alias target path does not match the written relative path")
             require(alias["target"] in signatures, "alias has no callable mapping")

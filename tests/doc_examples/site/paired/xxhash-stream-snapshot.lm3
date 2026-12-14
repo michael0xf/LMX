@@ -8,10 +8,10 @@ XxhashStreamSnapshot:
             first := "first-"
             second := "second"
             whole := "first-second"
-        @hash\xxhash_modern\XXH64_state_t: state := hash\XXH64_createState()
+        state :@hash\xxhash_modern\XXH64_state_t hash\XXH64_createState()
         if: state = 0
             return: 1
-        int: failed := hash\XXH64_reset(state 42) != 0
+        failed :int (hash\XXH64_reset(state 42) != 0)
         if: failed = 0
             failed := hash\XXH64_update(state @first[0] 6) != 0
         if: failed = 0

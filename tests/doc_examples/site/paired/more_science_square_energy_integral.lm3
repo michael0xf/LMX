@@ -4,14 +4,14 @@ include: "../bindings/math.lm2"
 SquareEnergyIntegral:
     return: int
     run:
-        [8]double: nodes
-        [4]double: weights
+        nodes :[8]double
+        weights :[4]double
         double:
             integral := 0
             mass := 0
         Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
         math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
-        int: i := 0
+        i :int 0
         while: i < 4
             double:
                 x := nodes[2 * i]

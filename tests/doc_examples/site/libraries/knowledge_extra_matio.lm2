@@ -1,7 +1,7 @@
 LastMatrixOffset:
-    const: @int: dimensions
-    const: @int: indices
+    const: dimensions :@int
+    const: indices :@int
     return: document\matrix\matio\EXTERN_int
     run:
-        int: rank := 2
+        rank :int 2
         return: document\matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)

@@ -1,0 +1,6 @@
+Example:
+    text :[]char
+    return: []char
+    run:
+        throws: copy(@(translate\throws)) copy(@(reverse\throws))
+        return: reverse(translate(text "ACGT" "TGCA"))@

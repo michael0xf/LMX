@@ -1,9 +1,9 @@
 eqbytes:
-    const: @(char a)
-    const: @(char b)
+    const: a :@char
+    const: b :@char
     return: int
     run:
-        int: i 0
+        i :int 0
         if: a = 0 || b = 0
             return: 0
         while: 1
@@ -15,12 +15,12 @@ eqbytes:
         return: 0
 ---
 pair:
-    const: @(char a)
-    const: @(char b)
+    const: a :@char
+    const: b :@char
     return: int
     run:
-        const: @(char want_a) "a\n) # not syntax\n\"\"\" stays data\nb"
-        const: @(char want_b) "c"
+        const: want_a :@char "a\n) # not syntax\n\"\"\" stays data\nb"
+        const: want_b :@char "c"
         if: eqbytes\run(a, want_a) = 0
             return: 1
         if: eqbytes\run(b, want_b) = 0

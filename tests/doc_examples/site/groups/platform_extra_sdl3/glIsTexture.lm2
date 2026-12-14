@@ -1,5 +1,5 @@
 ReadGlIsTexture:
-    image\gpu\sdl\GLuint: texture
+    texture :image\gpu\sdl\GLuint
     return: image\gpu\sdl\GLAPI_GLboolean_GLAPIENTRY
     run:
         return: image\gpu\sdl\glIsTexture(texture)

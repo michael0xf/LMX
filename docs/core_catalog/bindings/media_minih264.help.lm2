@@ -83,7 +83,7 @@ C99Help_media_minih264:
             observeScratchSizeUnchanged :@C99Help_media_minih264\Contracts\ObserveScratchSizeUnchanged
             return: int
             check:
-                throws: copy(@observePersistentSizeUnchanged\throws) copy(@observeScratchSizeUnchanged\throws)
+                throws: copy(@(observePersistentSizeUnchanged\throws)) copy(@(observeScratchSizeUnchanged\throws))
                 savedPersistentSizeUnchanged :@C99Help_media_minih264\Contracts\ObservePersistentSizeUnchanged observePersistentSizeUnchanged
                 savedScratchSizeUnchanged :@C99Help_media_minih264\Contracts\ObserveScratchSizeUnchanged observeScratchSizeUnchanged
                 const: input00_00 :@video\minih264\H264E_create_param_t param

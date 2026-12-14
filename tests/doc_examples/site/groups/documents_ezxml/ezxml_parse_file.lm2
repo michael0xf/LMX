@@ -1,5 +1,5 @@
 ReadEzxmlParseFile:
-    const: @char: file
+    const: file :@char
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_parse_file(file)

@@ -1,9 +1,9 @@
 NumericAddressData:
-    int: initial 17
+    initial :int 17
 
 NumericAddressAdmission:
     return: int
     run:
-        @int: selected @NumericAddressData\initial
+        selected :@int @(NumericAddressData\initial)
         selected := 16384
-        return: \selected
+        return: selected@

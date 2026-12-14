@@ -1,8 +1,8 @@
 ReadHeading:
-    const: @document\markup\md4c\MD_CHAR: markdown
-    const: @document\markup\md4c\MD_PARSER: parser
-    @: events
+    const: markdown :@document\markup\md4c\MD_CHAR
+    const: parser :@document\markup\md4c\MD_PARSER
+    events :@
     return: int
     run:
-        document\markup\md4c\MD_SIZE: length := 3
+        length :document\markup\md4c\MD_SIZE 3
         return: document\markup\md4c\md_parse(markdown length parser events)

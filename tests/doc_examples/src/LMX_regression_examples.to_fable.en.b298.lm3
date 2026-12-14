@@ -1,0 +1,16 @@
+numeric_ops:
+    T :lmx
+    T: left right
+    required: left right
+    return: int
+    subtract:
+        return: left - right
+
+arithmetic:
+    return: int
+    precedence:
+        import: numeric_ops
+        return: 30 subtract 4 * 3
+    association:
+        import: numeric_ops
+        return: 30 subtract 4 subtract 3

@@ -1,0 +1,20 @@
+probe:
+    box:
+        x :int 1
+    pointer:
+        p :@int
+        return: int
+        bump:
+            p@ := p@ + 1
+            return: p@
+    ---
+    Seen:
+        local :int 0
+        returned :int 0
+        graph :int 0
+    run:
+        x :int 5
+        Seen\returned := pointer\bump(@x)
+        Seen\local := x
+        pointer\bump(@(box\x))
+        Seen\graph := box\x

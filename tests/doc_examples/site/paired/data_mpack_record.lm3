@@ -9,10 +9,10 @@ MpackRecord:
             nameKey := "name\0"
             personName := "Ada\0"
             retriesKey := "retries\0"
-        document\binary\mpack\mpack_writer_t: writer
-        document\binary\mpack\mpack_tree_t: tree
-        @char: data := 0
-        size_t: bytes := 0
+        writer :document\binary\mpack\mpack_writer_t
+        tree :document\binary\mpack\mpack_tree_t
+        data :@char 0
+        bytes :size_t 0
         document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
         document\binary\mpack_start_map(@writer, 2)
         document\binary\mpack_write_cstr(@writer, @nameKey[0])

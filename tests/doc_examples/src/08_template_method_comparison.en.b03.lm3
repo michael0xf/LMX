@@ -1,0 +1,16 @@
+pipeline:
+    value :int
+    @: prepare finish
+    return: int
+    increment:
+        return: value + 1
+    twice:
+        return: value * 2
+    square:
+        return: value * value
+    execute:
+        value := prepare(value)
+        return: finish(value)
+    demo:
+        first :int execute(4, @increment, @twice)
+        return: first + execute(4, @increment, @square)

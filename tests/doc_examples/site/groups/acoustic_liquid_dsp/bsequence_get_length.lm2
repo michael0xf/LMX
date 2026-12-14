@@ -1,2 +1,2 @@
-uint: measured := audio\dsp\liquid_dsp\bsequence_get_length(_bs)
-int: atLeast16 := measured >= 16
+measured :uint audio\dsp\liquid_dsp\bsequence_get_length(_bs)
+atLeast16 :int (measured >= 16)

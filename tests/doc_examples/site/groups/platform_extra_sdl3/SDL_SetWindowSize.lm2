@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := ui\window\sdl\SetWindowSize(window w h)
+matches :int 0
+flag :native_bool ui\window\sdl\SetWindowSize(window w h)
 if: flag
     matches += 1

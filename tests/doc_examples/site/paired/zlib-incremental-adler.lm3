@@ -4,10 +4,10 @@ include: "../bindings/archive.lm2"
 ZlibIncrementalAdler:
     return: int
     run:
-        []uchar: message := [87 105 107 105 112 101 100 105 97]
-        archive\zlib\uLong: state := archive\zlib\adler32(0 0 0)
+        message :[]uchar [87 105 107 105 112 101 100 105 97]
+        state :archive\zlib\uLong archive\zlib\adler32(0 0 0)
         state := archive\zlib\adler32(state @message[0] 2)
-        archive\zlib\uLong: prefix := state
+        prefix :archive\zlib\uLong state
         if: archive\zlib\adler32(state @message[2] 0) != prefix
             return: 1
         state := archive\zlib\adler32(state @message[2] 4)

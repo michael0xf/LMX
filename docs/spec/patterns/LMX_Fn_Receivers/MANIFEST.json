@@ -267,13 +267,13 @@
     },
     {
       "path": "KERNEL_REQUIREMENTS.md",
-      "bytes": 42968,
-      "sha256": "e4a369fa7245585e20b86387225561d3cc6beab958bda633d5faff3a54f13f72"
+      "bytes": 43242,
+      "sha256": "f0e96ba4a497c3374ce2ebe6ac6f3911afc9e9d214adaf7ae11daf4d8b597629"
     },
     {
       "path": "LMX_Receivers.lmx",
-      "bytes": 393173,
-      "sha256": "139062884474965073197384adbfd7753d3e0c2137867e963c5565016b20502f"
+      "bytes": 393256,
+      "sha256": "e0ef5a5315d83fbbb829e286a64010eea4391cfa5bfb608b6acbfec174dc71b4"
     },
     {
       "path": "OPERATOR_REGISTRATION_MIGRATION.md",
@@ -302,8 +302,8 @@
     },
     {
       "path": "SEQUENCES_IMPLEMENTATION.md",
-      "bytes": 26089,
-      "sha256": "b13512c35e770a935825f396d1fbc24f9cf8f63796293ebee9c077ec6bbe0a9d"
+      "bytes": 26482,
+      "sha256": "0b8851312a1f23a20ffd97d7a0441a833cc3fa92249fa713de010d9c986e214b"
     },
     {
       "path": "STANDARD_OBJECT_COVERAGE.csv",
@@ -312,8 +312,8 @@
     },
     {
       "path": "TENSOR_OPERATIONS_IMPLEMENTATION.md",
-      "bytes": 20236,
-      "sha256": "f080b8ccfdce112d29980268f8c0e5a5a9d8371a989fed2817e7e1cf3fa42a81"
+      "bytes": 20649,
+      "sha256": "2d94d7d864d25080ea9941dafd3d56670a6796c72d64325d33d822a690268f52"
     },
     {
       "path": "catalog.json",
@@ -462,8 +462,8 @@
     },
     {
       "path": "src/generic_functions.lmx",
-      "bytes": 17259,
-      "sha256": "84c36212f579e91301a7cb412b2ffbc53243cdbffe2ea2af7ffe8566410f21bb"
+      "bytes": 17342,
+      "sha256": "596b2d0ff442d0052880c2caa67878b59c760bf0438d6f4b890969d738a95916"
     },
     {
       "path": "src/generic_runtime.lmx",

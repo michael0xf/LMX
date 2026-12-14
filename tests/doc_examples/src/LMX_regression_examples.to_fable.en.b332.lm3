@@ -1,0 +1,40 @@
+Badge:
+    value :int
+    return: int
+    render:
+        return: value
+
+Border:
+    value :int
+    badge :@
+    return: int
+    render:
+        return: value + badge\render()
+
+Day:
+    return: @
+    badge:
+        return: (merge(@Badge, (value :int 3)))
+    border:
+        return: (merge(@Border, (value :int 30)))
+
+Night:
+    return: @
+    badge:
+        return: (merge(@Badge, (value :int 4)))
+    border:
+        return: (merge(@Border, (value :int 40)))
+
+Screen:
+    factory :@
+    return: int
+    render:
+        @: badge := factory\badge(), border := factory\border()
+        return: border\render(badge := badge)
+    demo:
+        total :int (render(factory := @Day) + render(factory := @Night))
+        @: first := Day\badge(), second := Day\badge()
+        first\value := 9
+        if: second\value != 3
+            return: -1
+        return: total

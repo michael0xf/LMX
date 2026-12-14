@@ -1,2 +1,2 @@
-@net\enet\ENetPacket: address := net\enet\enet_peer_receive(inputENetPeer1 channelID)
-int: hasAddress := address != 0
+address :@net\enet\ENetPacket net\enet\enet_peer_receive(inputENetPeer1 channelID)
+hasAddress :int (address != 0)

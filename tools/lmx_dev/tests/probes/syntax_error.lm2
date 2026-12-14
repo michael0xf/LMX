@@ -1,1 +1,1 @@
-int: service_value "unterminated
+service_value :int "unterminated

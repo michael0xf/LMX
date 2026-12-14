@@ -1,2 +1,2 @@
-const: @: address := image\gpu\sokol\sapp_win32_get_hwnd()
-int: hasAddress := address != 0
+const: address :@ image\gpu\sokol\sapp_win32_get_hwnd()
+hasAddress :int (address != 0)

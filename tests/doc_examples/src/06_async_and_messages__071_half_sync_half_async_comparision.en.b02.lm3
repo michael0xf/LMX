@@ -1,0 +1,16 @@
+IngressMessage:
+    frame :int
+    worker :@
+    received:
+        post:
+            ask:
+                worker\process(frame := frame)
+
+WorkerMessage:
+    frame :int
+    writer :@
+    process:
+        result :int (frame * frame)
+        post:
+            ask:
+                writer\write(value := result)

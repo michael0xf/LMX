@@ -1,0 +1,11 @@
+probe:
+    data:
+        x :int
+        return: int
+        read:
+            return: x
+    Seen:
+        value :int 0
+    run:
+        Seen\value := data\read(7)
+        Seen\value := data\read()

@@ -33,7 +33,7 @@ of the existing `type`. The consumer
 and the written boundary select the role before execution. `name :@` retains
 its universal-reference contract.
 
-Primitives, pointers and Arrays use complete shared descriptors; `@[]int` and `@[N]int` include the target Array type. A pointer declaration alone does not create that Array. A Structure is its own type, and structural `satisfies` preserves the receiving requirement. Permanent common types use their complete normalized requirements; computed descriptions are resolved in the local descriptor of each frame. Initializer length, row boundaries and reserve do not silently redefine the requirement. See [type identity](ARRAY_STORAGE.en.md#array-profiles).
+Primitives, pointers and Arrays use complete type descriptions; `@[]int` and `@[N]int` include the target Array type. A pointer declaration alone does not create that Array. A Structure is its own type, and structural `satisfies` preserves the receiving requirement. Permanent common types share descriptions of their complete normalized requirements; each evaluation of a computed type creates its description in the current frame's local type descriptor. Initializer length, row boundaries and reserve do not silently redefine the requirement. See [type identity](ARRAY_STORAGE.en.md#array-profiles).
 
 See the [grammar](LMX_grammar.en.md#paths), [place declarations](LMX_semantics.en.md#receiver-args-only), [complete type contract](CORE_SEQUENCES_REGEX.en.md#types), and [computed TYPE and occurrence templates](#computed-type-templates).
 
@@ -93,8 +93,8 @@ redeclarations in one program.
 | --- | --- | --- |
 | T01 | `p :@Model` | A named, uninitialized reference with the complete Model requirement. |
 | T02 | `left :@int` | A named, uninitialized reference to int. |
-| T03 | `arr :[]Model` | A named dynamic Array with an instance descriptor; elements satisfy Model. |
-| T04 | `values :[]int` | A named empty dynamic int Array with its instance descriptor already present. |
+| T03 | `arr :[]Model` | A named Array place filled by the ordinary argument rules; admitted elements must satisfy Model. It has no own initializer. |
+| T04 | `values :[]int` | A named dynamic int Array place without its own initializer. Ordinary filling supplies its value; explicit `[]` is required to supply an empty value when no other source is available. |
 | T05 | `arr :[]Model [@Model @Model]` | One named array initialized with two references to the existing Model value. |
 | T06 | `[]Model: [@Model @Model]` | One anonymous array with the same two element values; no variable is invented. |
 | T07 | `values :[]int [1 2 3]` | One named int array initialized with three elements. |
@@ -128,7 +128,7 @@ does not retag its actual elements or invent a new storage layout.
 <a id="initializer-literals"></a>
 ### Numeric literals in a typed initializer
 
-The builder stores each representable number in a `{type value}` record. A free literal keeps its original spelling as its slot name. Its source descriptor identifies the literal family, such as decimal or hexadecimal. The common table maps a slot address to its name. A standalone `2 + 2` becomes one value named `4`. In `x :int (2 + 2)` the value 4 has the declared type `int` and the slot keeps the name `x`. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
+The builder stores each representable number in a `{type value}` record. A free literal keeps its original spelling as its name. Its source descriptor identifies the literal family, such as decimal or hexadecimal. The common `address → name` table maps the value address to that name, not the address of a parent storage slot. A standalone `2 + 2` becomes one value named `4`. In `x :int (2 + 2)` the value 4 has the declared type `int` and keeps the name `x`. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
 
 In a typed Array initializer, the complete left requirement supplies the element type.
 
@@ -243,9 +243,9 @@ Here Source is an existing Structure and destinationPointer is a compatible writ
 | Check | Required observation |
 | --- | --- |
 | Positive forms T01–T08 | Every exact source above is retained in the readable acceptance material and accepted through the ordinary declaration mechanism. |
-| Head and name | Resolve an existing binding first. A new atom takes its type from its enclosing Structure. |
+| Head and name | A declaration operator introduces the place: `name :TYPE value` creates a directly named record; a primitive or computed `TYPE:` group declares its dense elements. An ordinary user Structure does not type unknown atoms or declare variables merely by containing them. |
 | Anonymous square initialization | T06 and T08 yield one Array value and declare no invented name; named and anonymous initializers have the same element admission. |
-| Array construction versus pointer absence | T03/T04 have instance descriptors immediately; explicit empty initialization is also valid. T01/T02 may retain absent pointer values without constructing pointees. |
+| Array construction versus pointer absence | T03/T04 use ordinary filling; only a supplied or constructed Array value has an instance descriptor. Explicit `[]` supplies an empty value, while a missing required source fails. T01/T02 may retain absent pointer values without constructing pointees. |
 | Model identity | Both positions of `[@Model @Model]` preserve the original reference identity without deep copy or reparenting. |
 | Composition | Pointer/array prefix order, complete model requirements and arbitrary supported finite depth survive normalization, copy, serialization, interpreter and native lowering. |
 | Value initializers | Genuine `model :@ @Model` and `resource :@ @Resource` remain valid universal-reference initializers. |

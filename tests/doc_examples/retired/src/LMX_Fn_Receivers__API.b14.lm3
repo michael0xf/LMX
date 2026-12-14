@@ -1,2 +1,0 @@
-@: result apply(operation := chosen, args := (7))
-int: answer \result

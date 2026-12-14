@@ -1,14 +1,14 @@
-int: hits 0
+hits :int 0
 pick:
-    int: i
+    i :int
     return: int
     run:
         hits := hits + 1
         return: i
 ---
 add:
-    int: a
-    int: b
+    a :int
+    b :int
     return: int
     run:
         return: a + b
@@ -17,8 +17,8 @@ external:
     main:
         return: int
         run:
-            []int: xs []
-            sys\resize(xs; 2)
+            xs :[]int []
+            sys.resize(xs; 2)
             xs[0] := 4
             xs[1] := 5
             if: add\run(xs[pick\run(1)], 1) != 6

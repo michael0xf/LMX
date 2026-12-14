@@ -1,0 +1,16 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/text.lm2"
+
+  Utf8Lengths:
+      return: int
+      run:
+          inputBytes :[]char "Привет, LMX!\0"
+          const: input :@text\utf8\utf8_int8_t @inputBytes[0]
+          Standard\assert(text\utf8valid(input) = 0)
+          size_t:
+              characters := text\utf8len(input)
+              bytes := text\utf8size_lazy(input)
+          Standard\assert(characters = 12 && bytes = 18)
+          Standard\assert(characters = 12 && bytes = 18)
+          Standard\puts("code points: 12, bytes: 18")
+          return: 0

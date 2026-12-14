@@ -1,0 +1,21 @@
+Library:
+    const: factor :int 3
+    mutableValue :int 90
+    Inputs:
+        n :int
+        return: int
+    TransformSignature :: @Inputs
+    Transform:
+        n :int
+        return: int
+        apply:
+            return: n * 3
+    ---
+    selected :@TransformSignature @(Transform\apply)
+
+Use:
+    import: @Library
+    return: int
+    demo:
+        chosen :@TransformSignature @(Transform\apply)
+        return: chosen(4) + factor

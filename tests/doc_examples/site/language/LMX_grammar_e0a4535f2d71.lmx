@@ -1,8 +1,0 @@
-Record:
-    int: x := 10
-    int: y := 20
-    int: x := 30
-end: Record
-
-Record\[0]int\x
-Record\[2]int\x

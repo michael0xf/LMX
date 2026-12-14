@@ -1,0 +1,31 @@
+Example:
+    []char: text needle replacement
+    return: @
+    run:
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]char []
+        int:
+            changed := 0
+            i := 0
+        while: 1
+            int:
+                same := length(needle) <= length(text) - i
+                j := 0
+            while: same != 0 && j < length(needle)
+                if: text[i + j] != needle[j]
+                    same := 0
+                j += 1
+            if: same != 0
+                changed += 1
+                j := 0
+                while: j < length(replacement)
+                    FxSeqPush\append(out, (record(replacement[j])))
+                    j += 1
+                if: length(needle) != 0
+                    i += length(needle)
+                    continue
+            ---
+            if: i = length(text)
+                return: (out; changed)
+            FxSeqPush\append(out, (record(text[i])))
+            i += 1

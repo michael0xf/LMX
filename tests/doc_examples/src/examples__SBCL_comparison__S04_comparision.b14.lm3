@@ -1,0 +1,8 @@
+Example:
+    []int: quantities prices
+    return: @
+    run:
+        throws: copy(@(zipWith\throws)) copy(@(sum\throws))
+        totals :@ (zipWith quantities prices `*`)
+        count :int length(totals)
+        return: (totals; (sum totals)@; length(quantities) - count; length(prices) - count)

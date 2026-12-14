@@ -1537,8 +1537,12 @@ var :[]Struct [a b]
 supplied element must satisfy it. `[2]Struct` means “Array of Struct with length
 2”; the following `: [a b]` constructs an anonymous initialized value. With a
 NAME before the initializer, the same requirement declares that named place.
-No missing name or new user-visible type box is invented. Without an initializer,
-`var :[2]Struct` immediately creates a fixed descriptor and storage for two elements, without capacity; the element values need not yet be initialized.
+No missing name or new user-visible type box is invented. With no own initializer,
+`var :[2]Struct` receives its value under the ordinary argument rules. A supplied
+actual suppresses the default. Without an actual, available lexical/contextual
+source or permitted initializer, required filling fails. After the type and value
+are obtained, the materialized fixed Array has a descriptor and storage for two
+elements, without capacity; the type alone does not construct a value.
 
 ### Common parse and role handoff
 
@@ -1573,15 +1577,16 @@ into a valid smaller count.
 
 `[N]T` adds one axis of size N, `[](N)T` adds N unspecified axes, and `@(N)T` adds N pointer levels. Axis count and pointer depth are positive; an axis size may be zero.
 
-The complete type requirement is stored in a shared immutable TYPE description. Equal requirements use one type reference, **TypeRef**. Variable names, initializer rows and lengths, and reserved storage do not form part of type identity. Specified sizes come from TYPE; a single missing size is derived from the current length only when the result is unambiguous.
+A complete constant type requirement is stored in a shared immutable TYPE description; equal constant requirements use one type reference, **TypeRef**. A computed form retains its source expression and lexical bindings, and each evaluation creates its concrete description in the current frame’s local type descriptor. Matching obtained requirements do not imply identical addresses for those local descriptions. Variable names, initializer rows and lengths, and reserved storage do not form part of type identity. Specified sizes come from TYPE; a single missing size is derived from the current length only when the result is unambiguous.
 
 A fixed-size array has no separate `capacity`. A dynamic array may have reserve: when capacity equals length, no separate record is needed; a larger reserve is described separately without changing TYPE. The original initializer is not retained as a hidden instance shape.
 
 Admission as another type does not change the value's own type or remove its constraints. Resizing operations respect specified bounds and check the current size. [Canonical types](ARRAY_STORAGE.en.md#array-profiles) and [array representation](ARRAY_STORAGE.en.md#side-metadata) explain these storage rules.
 
 `sys.descriptor(type(obj))` remains two ordinary nested method Frames.
-The TypeRef returned by `type` already points to a canonical system TYPE
-Structure, so the more specific descriptor contract returns that same Structure.
+The TypeRef returned by `type` already points to a TYPE-description Structure:
+shared for a constant type or local for a computed type. The more specific
+descriptor contract returns that same Structure.
 An ordinary Array/Structure argument keeps the existing three-field-address
 result. P0 introduces no integer-code lookup, raw-address cast or per-Array
 description allocation. [Descriptor contract](ARRAY_STORAGE.en.md#type-descriptor).

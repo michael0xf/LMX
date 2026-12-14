@@ -1,0 +1,81 @@
+# One DATA header describes a method. Only a use in an expression has
+# a prefix, suffix or infix form. Built-in signs keep their own syntax.
+Operand:
+    class:
+        absent :int 0
+        operation :int 1
+        type :int 2
+        value :int 3
+    ---
+    # Bit masks for syntactic uses, never templates of user methods.
+    uses:
+        infix :int 1
+        prefix :int 2
+        suffix :int 4
+    ---
+    arena_slot_to_lmx:
+        arena :@KernelArena
+        slot :@@
+        return: @KernelLmx
+        descriptor:
+            if: slot = 0 || Printer\arena_place\field(arena slot) != Printer\field\record
+                return: 0
+            if: Printer\arena_value\head(arena (cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            return: Names\arena_slot\lookup(arena slot)
+    ---
+    arena_data_name_to_int:
+        arena :@KernelArena
+        @KernelLmx: data name
+        return: int
+        # A head denoting the lmx input is a type expression in DATA.
+        computed:
+            if: data = 0 || name = 0
+                return: 0
+            slots :@@ (cast: (@@) data\storage)
+            at :size_t 0U
+            while: at < length(data)
+                if: Operand\arena_slot_to_lmx\descriptor(arena slots + at) = name
+                    return: 1
+                at += 1U
+            return: 0
+    ---
+    walk_operation_row_to_int:
+        walk :@BindingWalk
+        operation :@
+        row :@ExpressionSign
+        return: int
+        read:
+            allowed :int OperatorRegistry\arena_registry_operation_to_int\uses(walk\arena walk\operators operation)
+            if: allowed <= 0
+                return: allowed
+            if: row != 0
+                row\uses := allowed
+                row\priority := 170
+                row\threshold := 170
+                row\rightward := 0
+                row\kind := Expression\kinds\word
+            return: 1
+    ---
+    row_to_int:
+        row :@ExpressionSign
+        return: int
+        allowed:
+            if: row = 0
+                return: 0
+            return: row\uses
+    ---
+    left_right_allowed_to_int:
+        int: left right allowed
+        return: int
+        # Candidate availability is checked only after the frontend selected
+        # adjacency/fixity. It cannot turn an unspaced binary sign into infix.
+        usage:
+            if: left = Operand\class\value
+                if: right = Operand\class\value && (allowed & Operand\uses\infix) != 0
+                    return: Operand\uses\infix
+                if: (allowed & Operand\uses\suffix) != 0
+                    return: Operand\uses\suffix
+            if: right = Operand\class\value
+                return: allowed & Operand\uses\prefix
+            return: 0

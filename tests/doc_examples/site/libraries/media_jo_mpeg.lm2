@@ -1,6 +1,6 @@
 BlackVideoFrame:
-    @FILE: file
-    const: @uchar: pixels
+    file :@FILE
+    const: pixels :@uchar
     run:
         int:
             width := 16

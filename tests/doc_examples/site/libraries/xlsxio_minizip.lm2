@@ -1,6 +1,6 @@
 SameEntryName:
-    const: @char: first
-    const: @char: second
+    const: first :@char
+    const: second :@char
     return: int
     run:
         int:

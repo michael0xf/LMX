@@ -1,0 +1,22 @@
+RxElement:
+    value :@
+    return: @
+    element:
+        return: RxPrimitiveMake\make(@(RxElementProbe\probe), value)
+
+RxElementProbe:
+    payload :@
+    source :@RxPreparedSource
+    position :int
+    captures :@
+    return: int
+    probe:
+        throws: copy(@(FxThrows\pattern))
+        @: heldPayload := payload, heldSource := source
+        heldPosition :int position
+        heldCaptures :@ captures
+        if: heldPosition = length(heldSource\units)
+            return: -1
+        if: FxValueSame\test(FxSeqRead\read(heldSource\units heldPosition), heldPayload) = 0
+            return: -1
+        return: heldPosition + 1

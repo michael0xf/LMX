@@ -1,0 +1,10 @@
+include: "<stdlib.h>"
+
+probe:
+    Seen:
+        value :int 0
+    run:
+        x :int
+        if: c.rand() != 0
+            x := 1
+        Seen\value := x

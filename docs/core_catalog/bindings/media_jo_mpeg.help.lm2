@@ -110,7 +110,7 @@ C99Help_media_jo_mpeg:
             observeFrameRateByte :@C99Help_media_jo_mpeg\Contracts\ObserveFrameRateByte
             return: int
             check:
-                throws: copy(@observeSequenceStartCode\throws) copy(@observeHeaderWidth\throws) copy(@observeHeaderHeight\throws) copy(@observeFrameRateByte\throws)
+                throws: copy(@(observeSequenceStartCode\throws)) copy(@(observeHeaderWidth\throws)) copy(@(observeHeaderHeight\throws)) copy(@(observeFrameRateByte\throws))
                 savedSequenceStartCode :@C99Help_media_jo_mpeg\Contracts\ObserveSequenceStartCode observeSequenceStartCode
                 savedHeaderWidth :@C99Help_media_jo_mpeg\Contracts\ObserveHeaderWidth observeHeaderWidth
                 savedHeaderHeight :@C99Help_media_jo_mpeg\Contracts\ObserveHeaderHeight observeHeaderHeight

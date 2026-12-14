@@ -1,2 +1,2 @@
-const: @char: address := image\tiff\libtiff\TIFFGetVersion()
-int: hasAddress := address != 0
+const: address :@char image\tiff\libtiff\TIFFGetVersion()
+hasAddress :int (address != 0)

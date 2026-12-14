@@ -1,6 +1,6 @@
 RootNameLength:
-    @document\markup\yxml\yxml_t: parser
-    const: @char: elementName
+    parser :@document\markup\yxml\yxml_t
+    const: elementName :@char
     return: size_t
     run:
         return: document\markup\yxml\yxml_symlen(parser elementName)

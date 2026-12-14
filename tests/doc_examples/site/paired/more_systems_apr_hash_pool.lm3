@@ -7,14 +7,14 @@ MoreSystemsAprHashPool:
     return: int
     run:
         Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
-        @os\memory\apr\apr_pool_t: pool := 0
+        pool :@os\memory\apr\apr_pool_t 0
         Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
-        @seq\apr\apr_hash_t: settings := seq\apr\hash_make(pool)
+        settings :@seq\apr\apr_hash_t seq\apr\hash_make(pool)
         Standard\assert(settings != 0)
         seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
         seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
         Standard\assert(seq\apr\hash_count(settings) = 2)
-        @char: port := seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+        port :@char seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
         Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
         seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
         Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)

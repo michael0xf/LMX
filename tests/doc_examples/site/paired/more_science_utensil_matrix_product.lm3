@@ -4,7 +4,7 @@ include: "../bindings/extensions/tensors_utensil.lm2"
 UtensilMatrixProduct:
     return: int
     run:
-        [2]int: shape := [2, 2]
+        shape :[2]int [2, 2]
         [4]float:
             av := [1, 2, 3, 4]
             bv := [2, 0, 1, 2]
@@ -13,10 +13,10 @@ UtensilMatrixProduct:
             a := tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
             b := tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
         Standard\assert(a != 0 && b != 0)
-        @tensor\utensil\ut_tensor: out := tensor\ut_matmul(a b)
+        out :@tensor\utensil\ut_tensor tensor\ut_matmul(a b)
         Standard\assert(out != 0)
         Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
-        int: i := 0
+        i :int 0
         while: i < 4
             Standard\assert(out\data[i] = expected[i])
             i := i + 1

@@ -1,8 +1,0 @@
-Holder:
-    return: int
-    anon:
-        int: r := 0
-        ---
-            int: q := 4
-            r := q
-        return: r

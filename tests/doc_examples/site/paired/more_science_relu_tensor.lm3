@@ -4,7 +4,7 @@ include: "../bindings/extensions/nnabla_c_runtime_nnabla_c_runtime.lm2"
 ReluTensor:
     return: int
     run:
-        [1]int: shape := [4]
+        shape :[1]int [4]
         [4]float:
             values := [-2, 0, 3, -0.5]
             result := [0, 0, 0, 0]
@@ -25,7 +25,7 @@ ReluTensor:
             inputs := [@input]
             outputs := [@output]
         NnablaNative\ReluContext: local
-        ml\nnabla\nnabla_c_runtime\rt_function_t: operation
+        operation :ml\nnabla\nnabla_c_runtime\rt_function_t
         Standard\memset(@local 0 sizeof(local))
         Standard\memset(@operation 0 sizeof(operation))
         operation\num_of_inputs := 1
@@ -35,7 +35,7 @@ ReluTensor:
         operation\local_context := @local
         Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
         Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
-        int: i := 0
+        i :int 0
         while: i < 4
             Standard\assert(result[i] = expected[i])
             i := i + 1

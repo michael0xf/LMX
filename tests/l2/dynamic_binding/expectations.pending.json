@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-13",
+  "revision": "2026-12-14",
   "kind": "pending_semantic_expectations_not_runner_configuration",
   "production_parser": "NOT_RUN",
   "production_translator": "NOT_RUN",
@@ -124,8 +124,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "28631971565c6b04d03bc538011c7538ffaae1484a8a299e9e2b2f52adc51489",
-      "observation_revision_id": "dynamic_binding__001_typed_own.20261213.28631971565c"
+      "source_sha256": "4bf12bc474ad21f6fe2025c5790bf2550439df3dfbab9f956f114eedaacd8542",
+      "observation_revision_id": "dynamic_binding__001_typed_own.20261214.4bf12bc474ad"
     },
     {
       "id": "dynamic_binding__002_computed_formal_01",
@@ -143,8 +143,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "d40b4a694f66e332f6a95ec42f9dccf2f0539ab28e22fc84c4510356ca7e1e13",
-      "observation_revision_id": "dynamic_binding__002_computed_formal_01.20261213.d40b4a694f66"
+      "source_sha256": "0e94c7174907172bc720b5ffed7353fc66d6dea25c530f7dc4378c93e4ce9639",
+      "observation_revision_id": "dynamic_binding__002_computed_formal_01.20261214.0e94c7174907"
     },
     {
       "id": "dynamic_binding__002_computed_formal_02",
@@ -162,8 +162,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "d40b4a694f66e332f6a95ec42f9dccf2f0539ab28e22fc84c4510356ca7e1e13",
-      "observation_revision_id": "dynamic_binding__002_computed_formal_02.20261213.d40b4a694f66"
+      "source_sha256": "0e94c7174907172bc720b5ffed7353fc66d6dea25c530f7dc4378c93e4ce9639",
+      "observation_revision_id": "dynamic_binding__002_computed_formal_02.20261214.0e94c7174907"
     },
     {
       "id": "dynamic_binding__003_computed_local",
@@ -181,8 +181,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "caa3a68c90f04b1ed38e7ce25b9acc0f6998d2c8bc3731d89b6dc911ce608d90",
-      "observation_revision_id": "dynamic_binding__003_computed_local.20261213.caa3a68c90f0"
+      "source_sha256": "54b2bb25e5a7dd70c784a7e991413a35acd78c99dcaf0d7e9ab79ea9c65f4841",
+      "observation_revision_id": "dynamic_binding__003_computed_local.20261214.54b2bb25e5a7"
     },
     {
       "id": "dynamic_binding__004_external_place",
@@ -200,8 +200,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "70d7b436d1effa6c277044e46238267fb3f417232e9b55c6ef7195cbf46b40e3",
-      "observation_revision_id": "dynamic_binding__004_external_place.20261213.70d7b436d1ef"
+      "source_sha256": "4f64e79b78ce5772a41231371595167c19ba752d149c1b3807cfdc830a0d88a4",
+      "observation_revision_id": "dynamic_binding__004_external_place.20261214.4f64e79b78ce"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_01",
@@ -219,8 +219,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "e9ee1f677bcb92b7a6e9196fd30273de1b8cd0954fb89300d04db256950672bc",
-      "observation_revision_id": "dynamic_binding__005_lexical_and_default_01.20261213.e9ee1f677bcb"
+      "source_sha256": "031c4b2102a3cdef3427fd5d8539ae8132bc933bfb873998b3ef741d7152c7d9",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_01.20261214.031c4b2102a3"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_02",
@@ -238,8 +238,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "e9ee1f677bcb92b7a6e9196fd30273de1b8cd0954fb89300d04db256950672bc",
-      "observation_revision_id": "dynamic_binding__005_lexical_and_default_02.20261213.e9ee1f677bcb"
+      "source_sha256": "031c4b2102a3cdef3427fd5d8539ae8132bc933bfb873998b3ef741d7152c7d9",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_02.20261214.031c4b2102a3"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_03",
@@ -257,8 +257,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "e9ee1f677bcb92b7a6e9196fd30273de1b8cd0954fb89300d04db256950672bc",
-      "observation_revision_id": "dynamic_binding__005_lexical_and_default_03.20261213.e9ee1f677bcb"
+      "source_sha256": "031c4b2102a3cdef3427fd5d8539ae8132bc933bfb873998b3ef741d7152c7d9",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_03.20261214.031c4b2102a3"
     },
     {
       "id": "dynamic_binding__006_unmarked_missing",
@@ -276,8 +276,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "ordinary_refusal",
-      "source_sha256": "0f83962781d067971130efed121377ee4684e506d8a6e0b345e2612292938043",
-      "observation_revision_id": "dynamic_binding__006_unmarked_missing.20261213.0f83962781d0"
+      "source_sha256": "17c657be74820376712c1b3e612b74afdfa33589ab961ddb419483f3395dfd0e",
+      "observation_revision_id": "dynamic_binding__006_unmarked_missing.20261214.17c657be7482"
     },
     {
       "id": "dynamic_binding__007_source_write_permission_01",
@@ -295,8 +295,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "d3f1fa7fa0879a7c4ab39ab7c6a655d3bda2f63ad495aa0ee52650759307ceac",
-      "observation_revision_id": "dynamic_binding__007_source_write_permission_01.20261213.d3f1fa7fa087"
+      "source_sha256": "6cf1883eb427e7f2e1f4106af8d73771265eb95300e4472a8a28e07e33123db4",
+      "observation_revision_id": "dynamic_binding__007_source_write_permission_01.20261214.6cf1883eb427"
     },
     {
       "id": "dynamic_binding__007_source_write_permission_02",
@@ -314,8 +314,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "ordinary_refusal",
-      "source_sha256": "d3f1fa7fa0879a7c4ab39ab7c6a655d3bda2f63ad495aa0ee52650759307ceac",
-      "observation_revision_id": "dynamic_binding__007_source_write_permission_02.20261213.d3f1fa7fa087"
+      "source_sha256": "6cf1883eb427e7f2e1f4106af8d73771265eb95300e4472a8a28e07e33123db4",
+      "observation_revision_id": "dynamic_binding__007_source_write_permission_02.20261214.6cf1883eb427"
     },
     {
       "id": "array_expressions__002_fused_update__1",
@@ -333,8 +333,8 @@
       "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "3df40a3dd3614904cc45319d0bb7bc647ce599b08dcd83cd90c46ea6f6663dab",
-      "observation_revision_id": "array_expressions__002_fused_update__1.20261213.3df40a3dd361"
+      "source_sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "observation_revision_id": "array_expressions__002_fused_update__1.20261214.d741adf8ff3b"
     },
     {
       "id": "array_expressions__002_fused_update__2",
@@ -352,8 +352,8 @@
       "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "3df40a3dd3614904cc45319d0bb7bc647ce599b08dcd83cd90c46ea6f6663dab",
-      "observation_revision_id": "array_expressions__002_fused_update__2.20261213.3df40a3dd361"
+      "source_sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "observation_revision_id": "array_expressions__002_fused_update__2.20261214.d741adf8ff3b"
     },
     {
       "id": "array_expressions__002_fused_update__3",
@@ -371,8 +371,8 @@
       "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "3df40a3dd3614904cc45319d0bb7bc647ce599b08dcd83cd90c46ea6f6663dab",
-      "observation_revision_id": "array_expressions__002_fused_update__3.20261213.3df40a3dd361"
+      "source_sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "observation_revision_id": "array_expressions__002_fused_update__3.20261214.d741adf8ff3b"
     },
     {
       "id": "assignment_forms__012_fused_assignment",
@@ -407,8 +407,8 @@
       "result_kind": "value",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "396745b9bc051d4f5d2353a8d7d945b22629b2fdb04cd6a8c558323281ff996a",
-      "observation_revision_id": "assignment_forms__012_fused_assignment.20261213.396745b9bc05"
+      "source_sha256": "79f2911e1ee47811f8fab9b3783f0fce70ec4a9421f1994f75bfe978be50c09f",
+      "observation_revision_id": "assignment_forms__012_fused_assignment.20261214.79f2911e1ee4"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__1",
@@ -451,7 +451,7 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
@@ -465,8 +465,8 @@
           "implementation": "REQUIRE_IMPLEMENTATION"
         }
       ],
-      "source_sha256": "0d889535c4aac360467e75d18df2fb674103680c71ddd52a512b5a486373949e",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.20261213.c68b2a19db83"
+      "source_sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.20261214.11e4308c475d"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__2",
@@ -499,14 +499,14 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "0d889535c4aac360467e75d18df2fb674103680c71ddd52a512b5a486373949e",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.20261213.c68b2a19db83"
+      "source_sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.20261214.11e4308c475d"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__3",
@@ -541,14 +541,14 @@
       },
       "negative": false,
       "result_kind": "structure_value",
-      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\@\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "0d889535c4aac360467e75d18df2fb674103680c71ddd52a512b5a486373949e",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.20261213.c68b2a19db83"
+      "source_sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.20261214.11e4308c475d"
     },
     {
       "id": "dynamic_binding__008_frame_value_binding_01",
@@ -566,8 +566,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "756946ec6f1192f8fdcc4f352f333dfb61894ec17e312567f9977376e9dae3ec",
-      "observation_revision_id": "dynamic_binding__008_frame_value_binding_01.20261213.756946ec6f11"
+      "source_sha256": "bd57ec65bb973d918aee1e46d00defa333925332e4bccc37331da164a2905d80",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_01.20261214.bd57ec65bb97"
     },
     {
       "id": "dynamic_binding__008_frame_value_binding_02",
@@ -585,8 +585,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "756946ec6f1192f8fdcc4f352f333dfb61894ec17e312567f9977376e9dae3ec",
-      "observation_revision_id": "dynamic_binding__008_frame_value_binding_02.20261213.756946ec6f11"
+      "source_sha256": "bd57ec65bb973d918aee1e46d00defa333925332e4bccc37331da164a2905d80",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_02.20261214.bd57ec65bb97"
     },
     {
       "id": "dynamic_binding__008_frame_value_binding_03",
@@ -604,8 +604,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "756946ec6f1192f8fdcc4f352f333dfb61894ec17e312567f9977376e9dae3ec",
-      "observation_revision_id": "dynamic_binding__008_frame_value_binding_03.20261213.756946ec6f11"
+      "source_sha256": "bd57ec65bb973d918aee1e46d00defa333925332e4bccc37331da164a2905d80",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_03.20261214.bd57ec65bb97"
     },
     {
       "id": "dynamic_binding__009_uninit_graph_write_rejected",
@@ -623,8 +623,8 @@
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "ordinary_refusal",
-      "source_sha256": "85a9a831c80809980d3df01b73768bdf3cab7c46efa83a21aacb45525829f64c",
-      "observation_revision_id": "dynamic_binding__009_uninit_graph_write_rejected.20261213.85a9a831c808"
+      "source_sha256": "6cc643ae88e7c9b3fb4e284c82f877a11d2669c4ffddd8c6dca5aef03de52200",
+      "observation_revision_id": "dynamic_binding__009_uninit_graph_write_rejected.20261214.6cc643ae88e7"
     }
   ],
   "revised_l2_fixtures": [
@@ -641,7 +641,7 @@
       ],
       "invariant": "Own last remains local; both results are also written through explicit State actual. The caller observes the same result by State\\last.",
       "production_runtime": "NOT_RUN",
-      "sha256": "4d3f04b8776f8ff572c30dd34e7c071a6b998f43ca5c0c1a9cbf5c96369f7b62",
+      "sha256": "5b543528501ed14cf0be5dafa4477b4cd76ebda36f0432e7ba58abc8b7b0c75d",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -657,8 +657,10 @@
         "original_sha256": "29f62fd6775c852ac276f8886aa1812d30a16487dade963a4c190abf29c5eecb",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
       },
-      "source_revision_id": "l2-20261202-4d3f04b8776f8ff5",
-      "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control."
+      "source_revision_id": "l2-20261214-5b543528501ed14c",
+      "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control.",
+      "source_sha256_before_repair": "4d3f04b8776f8ff572c30dd34e7c071a6b998f43ca5c0c1a9cbf5c96369f7b62",
+      "source_profile": "repair-2026-12-14"
     },
     {
       "source": "tests/l2/current/os/os_walk_values_const.lm2",
@@ -673,7 +675,7 @@
       ],
       "invariant": "Intentional constant result survives the state rewrite: win second call=47 fails the nonconstant-result check; it is not repaired into a positive test.",
       "production_runtime": "NOT_RUN",
-      "sha256": "6f1a5e49839ca96c3723fd758af370aa4909d509a00949ca49389f8404d4ec13",
+      "sha256": "2ea21bc48199b5dbd62672b0008c1e0c229a7bd0536f5d39a958d7dd13afb0a2",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -689,8 +691,10 @@
         "original_sha256": "9426af907eaf4590e245ce9ac44ef151eabac4bc3748de18536da6dfbfa1d4dd",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
       },
-      "source_revision_id": "l2-20261202-6f1a5e49839ca96c",
-      "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control."
+      "source_revision_id": "l2-20261214-2ea21bc48199b5db",
+      "source_review_2026_12_02": "Pass the actual graph State by address; preserve the deliberately wrong win branch in the _const control.",
+      "source_sha256_before_repair": "6f1a5e49839ca96c3723fd758af370aa4909d509a00949ca49389f8404d4ec13",
+      "source_profile": "repair-2026-12-14"
     },
     {
       "source": "tests/l2/current/os_twins/root_path_read_os.lm2",
@@ -705,7 +709,7 @@
       ],
       "invariant": "Selected os method writes the explicitly passed State; the root reads State\\last.",
       "production_runtime": "NOT_RUN",
-      "sha256": "ce3784c388f7574878c7a8ac31a6f5b83ea29cb5626b9900c7aff469f6eeae8f",
+      "sha256": "3318c28c6eb07cd8e76ba29d1d24aa9e27aa6c1d2000356c045b4351887a6e12",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -721,8 +725,10 @@
         "original_sha256": "8ceb5dc7a1bcc31b78d7ac090d45ea03c8b1383c51b4adee2691ec376ab7c63e",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
       },
-      "source_revision_id": "l2-20261202-ce3784c388f75748",
-      "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior."
+      "source_revision_id": "l2-20261214-3318c28c6eb07cd8",
+      "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior.",
+      "source_sha256_before_repair": "ce3784c388f7574878c7a8ac31a6f5b83ea29cb5626b9900c7aff469f6eeae8f",
+      "source_profile": "repair-2026-12-14"
     },
     {
       "source": "tests/l2/current/os_twins/root_path_read_unit.lm2",
@@ -736,7 +742,7 @@
       ],
       "invariant": "Unit twin has the same explicit state contract; there is no automatic callee-local publication.",
       "production_runtime": "NOT_RUN",
-      "sha256": "f1a2de9b975d6eccd56c93f1bb6878f6b2ac36df73de1cf04525294d1f7b6a7e",
+      "sha256": "ea32e635e2b6d590896b045ec798e9f588f68c2b24524d73998a4b827c09d2f5",
       "source_format": "STRUCTURAL_DATA_CODE",
       "change_scope": "Current structural DATA/CODE source with explicit State transport and the existing branch-specific pending observations.",
       "current_language_norm_compliance": "SOURCE_MIGRATED_PRODUCTION_NOT_RUN",
@@ -752,8 +758,10 @@
         "original_sha256": "dbd9fec62388108756664f2cb71fa11439754dc895c9b5f63fd9851396da9fb5",
         "note": "Provenance only; this removed file is not a selectable source endpoint and its old execution receipts are not transferred."
       },
-      "source_revision_id": "l2-20261202-f1a2de9b975d6ecc",
-      "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior."
+      "source_revision_id": "l2-20261214-ea32e635e2b6d590",
+      "source_review_2026_12_02": "Pass the whole State while preserving explicit writes and retained DATA behavior.",
+      "source_sha256_before_repair": "f1a2de9b975d6eccd56c93f1bb6878f6b2ac36df73de1cf04525294d1f7b6a7e",
+      "source_profile": "repair-2026-12-14"
     }
   ],
   "old_expectations_status": "Preserved TSV expected result 7 remains a win-target expectation for the os twins/smoke rows, not a universal branch result. Pending branch-specific expectations above expose default=8. The constant control win=82 must remain a controlled failure of the original positive witness.",
@@ -772,5 +780,6 @@
     "current_migration": "tests/l2/current/migration.json",
     "data_frame_cohort": "tests/l2/current/data_frames/expectations.pending.json",
     "note": "The four revised_l2_fixtures now select existing current structural sources with current SHA-256 values. Removed source paths and original hashes are isolated in retired_origin; old receipts are not applied to the current inputs."
-  }
+  },
+  "source_profile": "repair-2026-12-14"
 }

@@ -1,0 +1,12 @@
+Example:
+    xs :[]int
+    limit :int
+    return: @
+    run:
+        throws: copy(@(some\throws)) copy(@(none\throws))
+        i :int 0
+        while: i < length(xs)
+            if: xs[i] > limit
+                return: some(i)
+            i += 1
+        return: none()

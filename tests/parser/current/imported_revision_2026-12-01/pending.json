@@ -1,6 +1,6 @@
 {
   "schema": "lmx-imported-structural-counterparts-v1",
-  "revision": "2026-12-01",
+  "revision": "2026-12-14",
   "parser_execution": "NOT_RUN",
   "build_execution": "NOT_RUN",
   "runtime_execution": "NOT_RUN",
@@ -75,7 +75,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "4c2cff7e8fce2004ba07e898b76e1778ff66e162f9eb1daa004c29aa17f0b438",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/return_inside_block_body_not_trailer.lmx",
@@ -106,7 +109,10 @@
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
       "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "825dede47a1e6a3eaa59c907d9bac6ad769c607af2b5dedca9848032cf02ee45",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/t1.lmx",
@@ -125,7 +131,10 @@
         "n <= 1",
         "i = 2 && j = 2"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "17ff255c81793f1ea38825f267ff374b6ff3bdc226155bb67354b0ce5c1ed76f",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/t2.lmx",
@@ -150,7 +159,10 @@
         "i = 2 && j = 2"
       ],
       "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "d61ae6dd2853ad1ce3edf52718ec9dab59e3f76427133d2904297574dc32eb17",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/tail_multilevel_cutters.lmx",
@@ -192,7 +204,10 @@
         "`space name` \\ `field name` != 9",
         "`space name` \\[0]field != 7"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "c4cafebef1a10266e212cfb5bc1bf5b5ca4554e0b7b1d991151062aed848aad5",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_array_reference_quoted_formal.lm2",
@@ -208,7 +223,10 @@
       "ordinary_call": "external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "02a344765da712a18457e28d44afc37e24e054eeabf1b6933bf0163a78194a88",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_c_surface_call_parens.lm2",
@@ -224,7 +242,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "d997b3f21f8160553c5953c9268293e4f09fc5f44e3c7e9e8fdd0331f3e7f942",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_c_surface_compact.lm2",
@@ -240,7 +261,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "7ac2f150c29e7df278709b35e4dd5c79fca0bfacc2092ac7e5050e5eaaeb3b58",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_c_surface_variable_expr.lm2",
@@ -256,7 +280,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "9cad0ebee0940db8755b97f5db113eeae69459bdad448396f239deb6f71c6a8f",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_contextual_literal_none_ok.lmx",
@@ -272,7 +299,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "6608961f0102d5ab30b76fee168df144a6e63cb28e7d0386187af62a1b6863dd",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_getenv_index_probe.lm2",
@@ -293,7 +323,10 @@
         "c.getenv(name) = 0",
         "c.getenv(name)[0] = '0'"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "2d48755575ae4265a60b9a14fb3fd2c787c2a66dc4a47b42db7e3274c8b4dfbb",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_index_bracket_spaces.lm2",
@@ -309,7 +342,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "5fa9be4f9b8ad1a3d9c4a716d884dc1b6a71285b6b8c342a520ed61171ab4d6a",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_index_semantic_nested.lm2",
@@ -327,7 +363,10 @@
       "preserved_failure_conditions": [
         "result != 30"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "edf810bc14f958fc58d7100704f68620bb213f03efe40db83a6c95ee2f0e8ff1",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_l2_table_module_c_surface_prefix_collision.lm2",
@@ -343,7 +382,10 @@
       "ordinary_call": "external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "a49fc9363e719df80a2018fab7461761adfb69850cad22087798db243362fc90",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_l4_generic_table_key.lmx",
@@ -359,7 +401,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "36298f91b7a93d1370fb0dd4a2fa4fcbe828f4213172ef7869172864fe4c0760",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_multiline_paren_expr.lm2",
@@ -375,7 +420,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "0556ee467c6459512c1f83324e8820b27b5d70733ec6aa30034c714a376bb2a6",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_nested_call_namespace.lm2",
@@ -391,7 +439,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "2c1a4711f128b04c04ceb889e01140e08fe4f8117b6459695b0d0e6dca02514d",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_parser_managed_abi.lm2",
@@ -426,7 +477,10 @@
         "lm_message_thread_arena_count(c.lm_lmx_message_thread) != arena_count + 4U",
         "lm_message_thread_arena_count(c.lm_lmx_message_thread) != arena_count"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "8468f7ef3434c0b9e3de2d30e32c7c0c2368a33720bc8a9bcc4c88cb24ecd727",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_parser_thread_registry_isolation.lm2",
@@ -479,7 +533,10 @@
         "threadA != 0",
         "threadB != 0"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "64f8e4bd280cfdb1da794e6a07450d1cc55f1a5ec43af0a49e2f8264cc547462",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_registry_default_lookup.lmx",
@@ -495,7 +552,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "43072f3e352d45c27e4b58638b8c93af52d7520d717a684da72eb675072c002b",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_registry_empty_join.lmx",
@@ -511,7 +571,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "bd2b5c8f32d83992545c70a85b5983facb7530079eacf10b6cc6be202f6e9046",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_registry_multicolumn.lmx",
@@ -527,7 +590,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "f1c2443b8df1b48271a6655ffa7c26622982f07e78cf33c3b6612b8187a889c2",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_registry_none_cell.lmx",
@@ -543,7 +609,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "2fc1c9b85a9c5a3081d504fd1e7ba8ca31aee31627f04ec91bfef55323b0bdc7",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_registry_view_parity.lmx",
@@ -559,7 +628,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "a72daf33e0ea6ce4e6ff73cbbe0a036467dab7441cb48c7e88e8a77c2751211e",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/01-old-worked/tests/trans_value_field_dot.lm2",
@@ -575,7 +647,10 @@
       "ordinary_call": "L2\\external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "515919b3e25dc7c3b9afc0cf56c878284cf99fcb7fea841e0ce780d6dbee79ed",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/l1src/make.lm1",
@@ -628,7 +703,10 @@
         "strcmp(argv[1], \"copy\") = 0",
         "argc != 4"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "a202e63ac6df97fbc4305cc593e104ab089700dd4e6daef13fe887faa485c2e0",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_arg_segments.lm1",
@@ -649,7 +727,10 @@
         "result != 21",
         "i != 1"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "3d0984cf70f0d3bb3d05e68f7c84cf7100fb4f46d6680cbb1db9b5199e9508c9",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_binop_unary_arg.lm1",
@@ -667,7 +748,10 @@
       "preserved_failure_conditions": [
         "add\\run(1 + 2 * 3, -4) != 3"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "452617cfbee6b77f92af983792e6bfcf086575926b79b1b5fc9b12f1c46e2a5e",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_c_surface_reference.lm1",
@@ -694,7 +778,10 @@
         "c.variable2 - c.variable != 6",
         "variable != 8 || \\c.pointer != 8"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "cd9b236b514bef24e3c8115f1466ba20280e1f1ab2b9d6d144e514bc9f827b11",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_cast.lm1",
@@ -714,7 +801,10 @@
         "id\\run(cast: (uchar) 259) != 3",
         "id\\run(cast: (uchar 259)) != 3"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "b2dc113545d32b0c2338fa3656f53ce63c5222472a6e94de435ac2a077996b5d",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_cast_bound.lm1",
@@ -733,7 +823,10 @@
         "id\\run(2 * (cast: (uchar) 128 + 128)) != 512",
         "id\\run(2 * cast: (uchar) 128 + 128) != 512"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "5b2ac0c198eca724d02e0452c3f7fe63233634c91172ef5366aa767ca2563af8",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_deref_arg.lm1",
@@ -751,7 +844,10 @@
       "preserved_failure_conditions": [
         "add\\run(\\p, 1) != 5"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "0477cb6db476d6d0bfd114f5aff42302067c76f438beb00e49963bb381fec89e",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_deref_assign.lm1",
@@ -770,7 +866,10 @@
         "setOne\\run(@ value) != 0 || value != 1",
         "setTwo\\run(@ p) != 0 || value != 2"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "34fec64b4c38c773539583f63f97948cdc0eea9a121e027cbf186a345c67d4fa",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_deref_call.lm1",
@@ -789,7 +888,10 @@
         "\\getp\\run() != 4",
         "hits != 1"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "c49f96b9af4fa7c653b4f4403f641d9fc34f94baa8d5f8c81d5096ee7a181fa2",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_deref_mix.lm1",
@@ -813,7 +915,10 @@
         "add\\run(\\ @ \\ p, 1) != 5",
         "add\\run(\\ @ \\ p + 1, 1) != 6"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "3ad5db880f8bb003065e2aa253623d640057efa6f958cb94c5723f04240c5ad8",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_deref_read.lm1",
@@ -832,7 +937,10 @@
         "\\p + 1 != 5",
         "\\\\pp != 4"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "4cfb45ad7727f2aadb2b1408b4da8e70a823f91521145345b2470ae6656fb2ef",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_field_arg.lm1",
@@ -851,7 +959,10 @@
         "p = 0",
         "add_sz\\run(p\\length, p\\length) != 4U"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "3f931225699c1c91064d0acf77ac04be60652275ea29e238e0edb9b8ffda1b51",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_inc_arg.lm1",
@@ -876,7 +987,10 @@
         "take\\run(- --i) != -2 || i != 2",
         "take\\run(+ ++i) != 4 || i != 4"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "5e714ea5b8c91a6b277c1e567a72cc74bbf1415345dd4411bc8e3e0dab874aef",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_index_arg.lm1",
@@ -894,7 +1008,10 @@
       "preserved_failure_conditions": [
         "add\\run(xs[1], xs[0]) != 30"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "cbcf0c83d29e832c23efc044c636704483eb5e807035ac92f0ce01fa0e838d45",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_index_call.lm1",
@@ -913,7 +1030,10 @@
         "add\\run(xs[pick\\run(1)], 1) != 6",
         "hits != 1"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "69aa4959e8df525dd05d21119363a5eda301cf69812c5c43fdde85729be41ede",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_index_deref.lm1",
@@ -932,7 +1052,10 @@
         "xs[\\p] != 20",
         "take\\run(xs[\\p]) != 20"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "3243b5bdb86782b765318b93bd226922f516d821819738d33a3438fde12ffa8e",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_index_inc.lm1",
@@ -951,7 +1074,10 @@
         "take\\run(xs[i++]) != 20 || i != 2",
         "take\\run(xs[i--]) != 30 || i != 1"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "11ad35123e124aeec4387c28272f89fcf23ddb0a23484863c73a91a473493cde",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_mix_anchor.lm1",
@@ -972,7 +1098,10 @@
         "same\\run(quoted_close, \"keep {text: \\\"}\\\" tail} exact\") = 0",
         "same\\run(unclosed, \"keep {unclosed exact\") = 0"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "566c84095463bdd6d54c33f36aa5d57a38d07006bbe2b1edd0c9073462b3bf89",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_nested_call.lm1",
@@ -991,7 +1120,10 @@
         "add\\run(add\\run(bump\\run(1), 2), 3) != 6",
         "hits != 1"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "6a4f5220e68bd7c180caf496bc82e48b4613e9c241030fda1ca721366cab2f36",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_parens.lm1",
@@ -1011,7 +1143,10 @@
         "1 + 2 * 3 != 7",
         "add\\run((1 + 2) * 3, 1 + 2 * 3) != 16"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "b6c944933239cd5594390d80b35275f931477b57c53c960a5b5551e688ebe861",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_str_fence.lm1",
@@ -1041,7 +1176,10 @@
         "slen\\run(inc) != 2 || inc[0] != 43 || inc[1] != 43 || inc[2] != 0",
         "slen\\run(tb) != 2 || tb[0] != 9 || tb[1] != 48 || tb[2] != 0"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "abea47453a64f9aa411980c4be76af0847e39f2bc31010b284cfd8f687348fd7",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_str_quoted.lm1",
@@ -1061,7 +1199,10 @@
         "take\\run(\"ok\")[0] != 111 || take\\run(\"ok\")[1] != 107",
         "(cast: (int) 'A') != 65"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "80524609c69f47c3acbab23245a108c4326505e64409e187245827301ce5140a",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_str_triple_args.lm1",
@@ -1083,7 +1224,10 @@
         "eqbytes\\run(a, want_a) = 0",
         "eqbytes\\run(b, want_b) = 0"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "960059ad9179de4771ddc197583da480909d8203685822bba5e0cb8e2540cee7",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_str_triple_double.lm1",
@@ -1107,7 +1251,10 @@
         "t[0] != 63 || t[1] != 63 || t[2] != 61 || t[3] != 0",
         "u[0] != 63 || u[1] != 63 || u[2] != 47 || u[3] != 110 || u[4] != 0"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "1a7c152e5beefd198bbeb25284ad2dee4e9667824a3b182d9a2e51082810edb4",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_str_triple_single.lm1",
@@ -1130,7 +1277,10 @@
         "eqbytes\\run(r, want_r) = 0",
         "take\\run(r)[0] != 111"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "c3a34d22a5b96d528cc77092017d8262ff1e00b9edee3d58a72b0d8405581164",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/expr_strict_slash.lm1",
@@ -1153,7 +1303,10 @@
         "id_text\\run(p)\\length != 4U || (p)\\length != 4U",
         "xs[1] != 9U"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "4f6093d1dce421b1ecee2ba9e7dd882560a2a46e99e6c819aace78c36f8893ea",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/integer_add.lm1",
@@ -1169,7 +1322,10 @@
       "ordinary_call": "external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "7fb98ff03209ca25ae4bfab8bb7f1c1406e2304e45d840900c8d0977afe10984",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/invalid_deref_target.lm1",
@@ -1185,7 +1341,10 @@
       "ordinary_call": "external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "88f4877bab531e6668eae93e626b9cba6aeec42e0b05b623e0e406dfe1599cf9",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/quote_run.lm1",
@@ -1201,7 +1360,10 @@
       "ordinary_call": "external\\main\\run()",
       "dependencies": "Written predef/include, native ABI/table receivers and source fixtures remain integration requirements; these source checks are not a claim those dependencies are implemented in this documentation snapshot.",
       "preserved_failure_conditions": [],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "66e4ab8708f4a3b64ea5a8fe0172dab198f35d347758720256af8c2955dfb1c4",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/l1/return_bare.lmx",
@@ -1234,7 +1396,10 @@
         "v != 4",
         "v != 2"
       ],
-      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations."
+      "expected_property": "When the written gate dependencies are supplied, preserve every conditional failure check and return/graph property in the source. Parsing alone does not establish these semantic observations.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "7c3aaa695867fe575a4618964008e67785bc9f68583623673a9a4f7d8b33a7bc",
+      "expectation_status": "PENDING_KERNEL3"
     },
     {
       "original": "tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_eq_long_opener.lmx",
@@ -1316,11 +1481,16 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "preserved_property": "The registry table retains every row, duplicate column/key and None cell; typed column requirements use complete prefix types."
+      "preserved_property": "The registry table retains every row, duplicate column/key and None cell; typed column requirements use complete prefix types.",
+      "source_sha256_before_repair": null,
+      "current_source_sha256": "c6d0b1c7e56cf345b6f9d979e9b952b08c04048e2f83c561b6b01b1d6ad085db",
+      "expectation_status": "PENDING_KERNEL3"
     }
   ],
-  "grammar_expectations_note": "H26 (decisions 6-9 of the lead on the H25 review): expectations derived from the grammar text and the 6 December rule, never from a run. Exact stdout trees are not derived for these files; the former P0 second check needs the compiler window and has not been run. H26 flags: the former P0 second check has run (check:syntax, 20 minutes window, 7 December); its results are recorded in the notes; the verdicts of cases 37, 67 and 85 are now accept, and case 78 is refuse at 91:5 with no code.",
-  "grammar_expectations": [
+  "grammar_expectations_note": "Former grammar verdicts describe previous bytes/rules and are retained as history. Current semantic assertions are in tests/parser/current/expectations.json; exact kernel-3 serialization is pending.",
+  "grammar_expectations": [],
+  "source_profile": "repair-2026-12-14",
+  "historical_grammar_expectations": [
     {
       "case": "01-old-worked__tests__trans_anonymous_structure_quoted_names.lmx",
       "current_source": "tests/parser/current/imported_revision_2026-12-01/src/01-old-worked__tests__trans_anonymous_structure_quoted_names.lmx",

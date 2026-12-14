@@ -1,0 +1,96 @@
+include: "<stdio.h>"
+
+ProcessDeadline:
+    Entry :: @(ProcessDeadline\payload)
+    arena_deadline:
+        arena :@KernelArena
+        deadline :size_t
+        return: @KernelLmx
+        arm:
+            # the deadline is kept absolute: the watcher starts when its OS thread runs, and must not add that delay (A6)
+            if: deadline = 0U
+                return: 0
+            item :@KernelLmx
+            item := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ProcessDeadlineFields) / sizeof(@))
+            if: item = 0
+                return: 0
+            fields :@ProcessDeadlineFields (cast: (@ProcessDeadlineFields) item\storage)
+            fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\callback := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena, deadline)
+            fields\signaled := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\armed := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            if: RuntimeRecords\item\complete(item) = 0
+                return: 0
+            handle :@ Platform\ref\create()
+            if: handle = 0
+                return: 0
+            entry :@Entry @(payload\watch)
+            callback :@ sys.c\callback(entry item)
+            if: callback = 0
+                Memory\address\free(handle)
+                return: 0
+            (fields\thread)@ := handle,
+            (fields\callback)@ := callback
+            if: Platform\carrier_callback\start(handle callback) != 0
+                (fields\thread)@ := 0,
+                (fields\callback)@ := 0
+                Platform\callback_release\release(callback)
+                Memory\address\free(handle)
+                return: 0
+            (fields\armed)@ := 1
+            return: item
+        ---
+    item:
+        item :@KernelLmx
+        return: int
+        disarm:
+            if: item = 0
+                return: 0
+            if: item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)
+                return: 1
+            fields :@ProcessDeadlineFields (cast: (@ProcessDeadlineFields) item\storage)
+            if: (fields\armed)@ = 0
+                return: 0
+            @: handle := (cast: (@) (fields\thread)@), callback := (cast: (@) (fields\callback)@)
+            Memory\flag_value\release(fields\signaled 1)
+            if: Platform\carrier\join(handle) != 0
+                return: 1
+            Platform\callback_release\release(callback)
+            Memory\address\free(handle),
+            (fields\thread)@ := 0,
+            (fields\callback)@ := 0,
+            (fields\deadline)@ := 0U,
+            (fields\armed)@ := 0
+            return: 0
+        ---
+    payload:
+        payload :@
+        return: int
+        returned:
+            return: int
+            expire:
+                Platform\text\abort("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n")
+                return: 1
+            ---
+        watch:
+            item :@KernelLmx
+            item := (cast: (@KernelLmx) payload)
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)
+                return: 1
+            fields :@ProcessDeadlineFields (cast: (@ProcessDeadlineFields) item\storage)
+            limit :size_t (fields\deadline)@
+            while: Memory\flag\acquire(fields\signaled) = 0
+                remaining :size_t 0U
+                if: (fields\deadline)@ != 0U
+                    remaining := Clock\deadline_now_to_size_t\milliseconds(limit Clock\size_t\now())
+                if: remaining = 0U
+                    break
+                if: remaining > 10U
+                    remaining := 10U
+                if: Platform\ms\milliseconds((cast: (uint) remaining)) != 0
+                    break
+                ---
+            if: Memory\flag\acquire(fields\signaled) != 0
+                return: 0
+            return: returned\expire()

@@ -1,8 +1,8 @@
 HasLocalPalette:
-    const: @image\libnsgif\nsgif_t: gif
-    @[]uint32_t: palette
-    @size_t: entries
+    const: gif :@image\libnsgif\nsgif_t
+    palette :@[]uint32_t
+    entries :@size_t
     return: native_bool
     run:
-        uint32_t: frame := 0
+        frame :uint32_t 0
         return: image\libnsgif\nsgif_local_palette(gif frame palette entries)

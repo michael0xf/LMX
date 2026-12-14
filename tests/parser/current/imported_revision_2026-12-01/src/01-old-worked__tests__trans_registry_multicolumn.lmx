@@ -2,7 +2,7 @@ L2:
     table:
         source
         name: `registry.multicolumn.smoke`
-        columns: (class: class) (@char: left)  (@char: right)
+        columns: (class: class) (left :@char)  (right :@char)
         rows:
                  sample        one          None
     end: table

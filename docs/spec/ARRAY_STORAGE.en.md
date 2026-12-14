@@ -2,7 +2,7 @@
 
 An array has a **shape**, the lengths of its axes, and **storage** for its elements. Two rows of three numbers occupy six cells. Finding a cell takes both the coordinates and the shape.
 
-A declaration creates a **descriptor**, a record describing one particular array. Even an empty array has a descriptor. Many arrays can share a type description (TYPE). Array assignment `destination := source` copies elements from `source` storage to `destination` storage. It preserves the destination descriptor, parent, type, length, and storage address. C does not permit assigning one array to another with `=`.
+Constructing an array value creates a **descriptor**, a record describing that particular array. Even an explicitly empty array has a descriptor. A declared place receives its value under the ordinary argument/default rules; the declaration alone does not invent an empty array. Many arrays with a constant type can share its description (TYPE); computed types have frame-local descriptions. Array assignment `destination := source` copies elements from `source` storage to `destination` storage. It preserves the destination descriptor, parent, type, length, and storage address. C does not permit assigning one array to another with `=`.
 
 <a id="rank"></a>
 <a id="array-declaration"></a>
@@ -212,19 +212,23 @@ zero extents, and diagnostics.
 <a id="fixed-and-dynamic"></a>
 ## 2. Fixed and dynamic instances
 
-Every declared Array has its own primary `Lmx` in `value`, with `parent`, `length`
-and `storage`. Its record's `type` points to the shared immutable TYPE description.
+Every materialized Array has its own primary `Lmx` in `value`, with `parent`, `length`
+and `storage`. Its record's `type` points to the complete TYPE description: shared
+for a constant type, or local to the frame that evaluates a computed type.
 Any number of admitted pointers and lmx-links may address the same instance.
 Explicit link-value copying shares the target without another header. Ordinary
 pointer assignment uses the RHS type and admission: a pointer or admitted numeric
 address RHS rebinds the pointer; a nonpointer, nonnumeric Array RHS selects an
 operation on its target storage. lmx-link has its separate translation
-contract and is not automatically an ordinary pointer RHS.
+contract and is not automatically an ordinary pointer RHS. Materialization follows
+ordinary place filling after the type and value sources are obtained. A supplied
+actual suppresses the declaration's own default; missing a required source is an
+error rather than a request to allocate an empty value.
 
 | Complete Array requirement | Instance allocation and size contract |
 | --- | --- |
-| All axis lengths explicitly specified, for example `[2][3]int` | Fixed. Declaration immediately allocates storage for the product of the lengths. Length is immutable; there is **no capacity** or capacity entry. A zero product still has an instance descriptor. |
-| At least one unspecified axis, for example `[]int`, `[][3]int`, `[][]int` | Dynamic. Declaration immediately creates the descriptor. Reserve is proportional to the explicitly specified axes; no exact factor for unspecified axes is prescribed here. Initialization supplies elements under the existing shape contract. |
+| All axis lengths explicitly specified, for example `[2][3]int` | Fixed. Constructing the value allocates storage for the product of the lengths. Length is immutable; there is **no capacity** or capacity entry. A constructed zero-volume value still has an instance descriptor. |
+| At least one unspecified axis, for example `[]int`, `[][3]int`, `[][]int` | Dynamic. Constructing the value creates the descriptor. Reserve is proportional to the explicitly specified axes; no exact factor for unspecified axes is prescribed here. Initialization supplies elements under the existing shape contract. |
 
 For a dynamic Array, `capacity >= length`. When capacity equals length, an
 implementation may omit the separate reserve entry and recover capacity from
@@ -447,7 +451,7 @@ stored in those slots. These two write contracts therefore remain distinct:
 | Target | What changes |
 | --- | --- |
 | Named place `T\y` | A scalar/pointer write changes its admitted payload; an Array write copies elements into its existing storage. Declared `type` stays. An explicitly consumed lmx-link value copies its target address; this is a separate TYPE/translation contract. |
-| Pointer-array element `p[i]`, where `p` has type `[]@` | The pointer value stored in slot i. A field name associated with that slot still selects the same slot. |
+| Pointer-array element `p[i]`, where `p` has type `[]@` | The pointer value stored in element i. For a raw view of Structure storage, replacing that pointer selects another record and its name; there is no separate graph-slot name. |
 | Dense element `a[i]`, where `a` has type `[]int` | The int stored directly at i; there is no implicit record-pointer replacement. |
 
 The `copy` operation on Structure fields copies the **addresses stored in the source slots**

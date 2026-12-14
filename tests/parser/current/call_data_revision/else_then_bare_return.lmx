@@ -1,7 +1,7 @@
 Owner:
-    int: a
+    a :int
     run:
-        int: y 0
+        y :int 0
         if: a = 0
             y := 1
         else:

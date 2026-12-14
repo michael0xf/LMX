@@ -376,22 +376,21 @@ class StaticCase(unittest.TestCase):
                          "a located line of the translation phase keeps its phase")
 
     def test_mcp_tool_describes_the_phase_and_refuses_an_undeclared_frontend(self):
-        from fastmcp import Client
-
-        from tools.lmx_dev.server import create_server
-        from tools.lmx_dev.spec import SpecIndex
+        from tools.lmx_dev.stdio_client import Client
         self.window()
 
         async def call():
-            server = create_server(self.runner)
-            async with Client(server) as client:
-                tool = next(t for t in await client.list_tools() if t.name == "check_file")
-                self.assertIn('"static"', json.dumps(tool.inputSchema))
-                self.assertIn("not the normative sys", tool.description)
-                self.assertIn("no library or machine context", tool.description)
-                return await client.call_tool("check_file", {"file": str(self.source), "phase": "static", "closure": OLD})
+            async with Client(self.root, self.config) as client:
+                tool = next(t for t in await client.list_tools() if t["name"] == "check_file")
+                self.assertIn('"static"', json.dumps(tool["inputSchema"]))
+                self.assertIn("without execution or machine-code compilation", tool["description"])
+                self.assertIn("not full semantic or runtime admission", tool["description"])
+                reply = await client.call_tool("check_file", {"file": str(self.source), "phase": "static", "closure": OLD},
+                                               raw=True)
+                self.assertTrue(reply["isError"])
+                return reply["structuredContent"]
 
-        answer = asyncio.run(call()).data
+        answer = asyncio.run(call())
         self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
 
 

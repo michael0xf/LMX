@@ -1,6 +1,6 @@
 Parts: 2 + 3
 Sink:
-    int: value
+    value :int
     return: int
     read:
         return: value

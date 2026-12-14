@@ -1,0 +1,240 @@
+include: "<stddef.h>"
+
+# Check of the phase P2 declaration writer (L1EmitDecl, kernel/l1_emit_decl.lm2) on exact expected texts: a struct
+# definition, a struct forward declaration, a function-pointer typedef, a type alias, and an empty struct, each read from
+# its L1 text and compared byte for byte with the C lines of lm1/build/l1src/p0.lm1.h, the reference output of the same
+# declarations in l1src/p0.h.lm1. Each failed check returns its own code.
+L1EmitDeclCheck:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        result :int L1EmitDeclCheck\arena_root\checks(arena)
+        if: result = 0
+            result := L1EmitDeclCheck\arena_root\enums(arena)
+        if: result = 0
+            result := L1EmitDeclCheck\arena_root\prototype_lines(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_emit_decl: PASS")
+        return: result
+    arena_root:
+        arena :@KernelArena
+        return: int
+        checks:
+            node_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: LmP0Node\n    LmP0NodeKind: kind 0\n    flags :unsigned 0\n    span :@LmP0Span 0\n    as :@LmP0NodeAs 0\n"))
+            if: node_unit = 0
+                return: 10
+            node_cell :@@ L1Headers\cells\nth(arena node_unit 0U)
+            if: node_cell = 0
+                return: 11
+            node_value :@KernelLmx node_cell@
+            node_text :@char L1EmitDecl\struct_def_text(arena := arena, body := node_value)
+            if: L1EmitDeclCheck\same\run(node_text "struct LmP0Node {\n    LmP0NodeKind kind;\n    unsigned flags;\n    LmP0Span * span;\n    LmP0NodeAs * as;\n};\n\n") != 0
+                return: 12
+            name_word :@KernelLmx L1Headers\frame\name\of(arena node_value)
+            forward_text :@char L1EmitDecl\struct_forward_text(arena := arena, body := node_value)
+            if: L1EmitDeclCheck\same\run(forward_text "typedef struct LmP0Node LmP0Node;\n") != 0
+                return: 13
+            stack_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: LmOwnPtrStack\n    items :@@void 0\n    count :size_t 0\n    capacity :size_t 0\n    LmOwnDelete: delete_item 0\n"))
+            if: stack_unit = 0
+                return: 14
+            stack_cell :@@ L1Headers\cells\nth(arena stack_unit 0U)
+            if: stack_cell = 0
+                return: 15
+            stack_value :@KernelLmx stack_cell@
+            stack_text :@char L1EmitDecl\struct_def_text(arena := arena, body := stack_value)
+            if: L1EmitDeclCheck\same\run(stack_text "struct LmOwnPtrStack {\n    void ** items;\n    size_t count;\n    size_t capacity;\n    LmOwnDelete delete_item;\n};\n\n") != 0
+                return: 28
+            fn_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "fnptr: LmOwnDestroyFields (object :@void 0) void\n"))
+            if: fn_unit = 0
+                return: 17
+            fn_cell :@@ L1Headers\cells\nth(arena fn_unit 0U)
+            if: fn_cell = 0
+                return: 18
+            fn_value :@KernelLmx fn_cell@
+            fn_text :@char L1EmitDecl\fnptr_def_text(arena := arena, body := fn_value)
+            if: L1EmitDeclCheck\same\run(fn_text "typedef void (*LmOwnDestroyFields)(void * object);\n\n") != 0
+                return: 19
+            uchar_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "type: Byte uchar\ntype: Index size_t\n"))
+            if: uchar_unit = 0
+                return: 20
+            uchar_cell :@@ L1Headers\cells\nth(arena uchar_unit 0U)
+            if: uchar_cell = 0
+                return: 21
+            uchar_value :@KernelLmx uchar_cell@
+            uchar_text :@char L1EmitDecl\type_alias_text(arena := arena, body := uchar_value)
+            if: L1EmitDeclCheck\same\run(uchar_text "typedef unsigned char Byte;\n") != 0
+                return: 22
+            index_cell :@@ L1Headers\cells\nth(arena uchar_unit 1U)
+            if: index_cell = 0
+                return: 23
+            index_value :@KernelLmx index_cell@
+            index_text :@char L1EmitDecl\type_alias_text(arena := arena, body := index_value)
+            if: L1EmitDeclCheck\same\run(index_text "typedef size_t Index;\n") != 0
+                return: 24
+            empty_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: E\n"))
+            if: empty_unit = 0
+                return: 25
+            empty_cell :@@ L1Headers\cells\nth(arena empty_unit 0U)
+            if: empty_cell = 0
+                return: 26
+            empty_value :@KernelLmx empty_cell@
+            empty_text :@char L1EmitDecl\struct_def_text(arena := arena, body := empty_value)
+            if: L1EmitDeclCheck\same\run(empty_text "struct E {\n};\n\n") != 0
+                return: 27
+            return: 0
+        # an enumeration: its items are name cells, each followed by the cell of its value; a comment is not an item
+        enums:
+            color_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Color\n    red 0\n    green 1\n"))
+            if: color_unit = 0
+                return: 30
+            color_cell :@@ L1Headers\cells\nth(arena color_unit 0U)
+            if: color_cell = 0
+                return: 31
+            color_value :@KernelLmx color_cell@
+            color_text :@char L1EmitDecl\enum_def_text(arena := arena, body := color_value)
+            if: L1EmitDeclCheck\same\run(color_text "typedef enum Color {\n    red = 0,\n    green = 1\n} Color;\n\n") != 0
+                return: 32
+            flags_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Flags\n    # first flag\n    A 0\n    B 0x10\n    C 2U\n"))
+            if: flags_unit = 0
+                return: 33
+            flags_cell :@@ L1Headers\cells\nth(arena flags_unit 0U)
+            if: flags_cell = 0
+                return: 34
+            flags_value :@KernelLmx flags_cell@
+            flags_text :@char L1EmitDecl\enum_def_text(arena := arena, body := flags_value)
+            if: L1EmitDeclCheck\same\run(flags_text "typedef enum Flags {\n    A = 0,\n    B = 16,\n    C = 2\n} Flags;\n\n") != 0
+                return: 35
+            # refusals: an item without a value, a value above int, a floating value and an enumeration with no item
+            mode_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Mode\n    off\n    on 1\n"))
+            if: mode_unit = 0
+                return: 36
+            mode_cell :@@ L1Headers\cells\nth(arena mode_unit 0U)
+            if: mode_cell = 0
+                return: 37
+            mode_value :@KernelLmx mode_cell@
+            if: L1EmitDecl\enum_def_text(arena := arena, body := mode_value) != 0
+                return: 38
+            big_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Big\n    A 4294967296\n"))
+            if: big_unit = 0
+                return: 39
+            big_cell :@@ L1Headers\cells\nth(arena big_unit 0U)
+            if: big_cell = 0
+                return: 40
+            big_value :@KernelLmx big_cell@
+            if: L1EmitDecl\enum_def_text(arena := arena, body := big_value) != 0
+                return: 41
+            real_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Real\n    A 1.5\n"))
+            if: real_unit = 0
+                return: 42
+            real_cell :@@ L1Headers\cells\nth(arena real_unit 0U)
+            if: real_cell = 0
+                return: 43
+            real_value :@KernelLmx real_cell@
+            if: L1EmitDecl\enum_def_text(arena := arena, body := real_value) != 0
+                return: 44
+            # a floating zero has the bits of integer zero: only the numeric class of its TYPE refuses it
+            zero_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Zero\n    A 0.0\n"))
+            if: zero_unit = 0
+                return: 48
+            zero_cell :@@ L1Headers\cells\nth(arena zero_unit 0U)
+            if: zero_cell = 0
+                return: 49
+            zero_value :@KernelLmx zero_cell@
+            if: L1EmitDecl\enum_def_text(arena := arena, body := zero_value) != 0
+                return: 50
+            none_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Empty\n"))
+            if: none_unit = 0
+                return: 45
+            none_cell :@@ L1Headers\cells\nth(arena none_unit 0U)
+            if: none_cell = 0
+                return: 46
+            none_value :@KernelLmx none_cell@
+            if: L1EmitDecl\enum_def_text(arena := arena, body := none_value) != 0
+                return: 47
+            return: 0
+        # the prototype lines of the reference header lm1/build/l1src/p0.lm1.h (its lines 263 to 281), written from the
+        # prototype unit of the same declarations in l1src/p0.h.lm1 (immutable: is the const of the old source)
+        prototype_lines:
+            proto_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "prototype:\n    lm_p0_parse_string:\n        immutable: source :@char\n        out_document :@@LmP0Document\n        return: int\n    lm_p0_parse_bytes:\n        immutable: source :@char\n        source_length :size_t\n        out_document :@@LmP0Document\n        return: int\n    lm_p0_parse_file:\n        immutable: path :@char\n        out_document :@@LmP0Document\n        return: int\n    lm_p0_document_destroy:\n        document :@LmP0Document\n    lm_p0_document_root:\n        immutable: document :@LmP0Document\n        return: immutable: @LmP0Node\n    lm_p0_document_mutable_root:\n        document :@LmP0Document\n        return: @LmP0Node\n    lm_p0_document_diagnostic:\n        immutable: document :@LmP0Document\n        return: immutable: @LmP0Diagnostic\n    lm_p0_node_structure:\n        immutable: node :@LmP0Node\n        return: immutable: @LmP0Structure\n    lm_p0_node_frame:\n        immutable: node :@LmP0Node\n        return: immutable: @LmP0Frame\n    lm_p0_node_atom:\n        immutable: node :@LmP0Node\n        return: immutable: @LmP0Text\n    lm_p0_structure_trailer:\n        immutable: structure :@LmP0Structure\n        return: immutable: @LmP0Trailer\n    lm_p0_frame_head:\n        immutable: frame :@LmP0Frame\n        return: immutable: @LmP0Text\n    lm_p0_frame_body:\n        immutable: frame :@LmP0Frame\n        return: immutable: @LmP0Structure\n    lm_p0_frame_trailer:\n        immutable: frame :@LmP0Frame\n        return: immutable: @LmP0Trailer\n    lm_p0_trailer_spelling:\n        immutable: trailer :@LmP0Trailer\n        return: immutable: @LmP0Text\n    lm_p0_trailer_body:\n        immutable: trailer :@LmP0Trailer\n        return: immutable: @LmP0Structure\n    lm_p0_node_kind_class_name:\n        LmP0NodeKind: kind\n        return: immutable: @char\n    lm_p0_dump_alloc:\n        immutable: document :@LmP0Document\n        return: @char\n    lm_p0_free:\n        ptr :@void\n        return: void\n"))
+            if: proto_unit = 0
+                return: 51
+            proto_cell :@@ L1Headers\cells\nth(arena proto_unit 0U)
+            if: proto_cell = 0
+                return: 52
+            proto_value :@KernelLmx proto_cell@
+            proto_text :@char L1EmitDecl\prototype_text(arena := arena, body := proto_value)
+            if: proto_text = 0 || L1EmitDeclCheck\same\run(proto_text "int lm_p0_parse_string(const char * source, LmP0Document ** out_document);\nint lm_p0_parse_bytes(const char * source, size_t source_length, LmP0Document ** out_document);\nint lm_p0_parse_file(const char * path, LmP0Document ** out_document);\nvoid lm_p0_document_destroy(LmP0Document * document);\nconst LmP0Node * lm_p0_document_root(const LmP0Document * document);\nLmP0Node * lm_p0_document_mutable_root(LmP0Document * document);\nconst LmP0Diagnostic * lm_p0_document_diagnostic(const LmP0Document * document);\nconst LmP0Structure * lm_p0_node_structure(const LmP0Node * node);\nconst LmP0Frame * lm_p0_node_frame(const LmP0Node * node);\nconst LmP0Text * lm_p0_node_atom(const LmP0Node * node);\nconst LmP0Trailer * lm_p0_structure_trailer(const LmP0Structure * structure);\nconst LmP0Text * lm_p0_frame_head(const LmP0Frame * frame);\nconst LmP0Structure * lm_p0_frame_body(const LmP0Frame * frame);\nconst LmP0Trailer * lm_p0_frame_trailer(const LmP0Frame * frame);\nconst LmP0Text * lm_p0_trailer_spelling(const LmP0Trailer * trailer);\nconst LmP0Structure * lm_p0_trailer_body(const LmP0Trailer * trailer);\nconst char * lm_p0_node_kind_class_name(LmP0NodeKind kind);\nchar * lm_p0_dump_alloc(const LmP0Document * document);\nvoid lm_p0_free(void * ptr);\n") != 0
+                return: 53
+            # the protections of a field: const protects the pointer cell, immutable its target, and both together
+            wrap_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: W\n    const: p :@char 0\n    immutable: q :@char 0\n    const: immutable: r :@char 0\n"))
+            if: wrap_unit = 0
+                return: 54
+            wrap_cell :@@ L1Headers\cells\nth(arena wrap_unit 0U)
+            if: wrap_cell = 0
+                return: 55
+            wrap_value :@KernelLmx wrap_cell@
+            wrap_text :@char L1EmitDecl\struct_def_text(arena := arena, body := wrap_value)
+            if: wrap_text = 0 || L1EmitDeclCheck\same\run(wrap_text "struct W {\n    char * const p;\n    const char * q;\n    const char * const r;\n};\n\n") != 0
+                return: 56
+            # a bare [] field is a language Array (L1_spec section 20): refused, with its message
+            array_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: A\n    items :[] 0\n"))
+            if: array_unit = 0
+                return: 57
+            array_cell :@@ L1Headers\cells\nth(arena array_unit 0U)
+            if: array_cell = 0
+                return: 58
+            array_value :@KernelLmx array_cell@
+            if: L1EmitDecl\struct_def_text(arena := arena, body := array_value) != 0
+                return: 59
+            # an element with no parameter lists void; with no return: its result is void
+            none_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "prototype:\n    lm_init:\n        return: int\n    lm_stop:\n"))
+            if: none_unit = 0
+                return: 61
+            none_cell :@@ L1Headers\cells\nth(arena none_unit 0U)
+            if: none_cell = 0
+                return: 62
+            none_value :@KernelLmx none_cell@
+            none_text :@char L1EmitDecl\prototype_text(arena := arena, body := none_value)
+            if: none_text = 0 || L1EmitDeclCheck\same\run(none_text "int lm_init(void);\nvoid lm_stop(void);\n") != 0
+                return: 63
+            # a parameter that is a language Array is refused in a prototype too (L1_spec section 20)
+            array_proto :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "prototype:\n    f:\n        items :[]\n"))
+            if: array_proto = 0
+                return: 64
+            array_proto_cell :@@ L1Headers\cells\nth(arena array_proto 0U)
+            if: array_proto_cell = 0
+                return: 65
+            array_proto_value :@KernelLmx array_proto_cell@
+            if: L1EmitDecl\prototype_text(arena := arena, body := array_proto_value) != 0
+                return: 66
+            return: 0
+    ---
+    # 0 when the text is the expected text, byte for byte (the C texts are NUL-terminated)
+    same:
+        @char: text expected
+        return: int
+        run:
+            if: text = 0 || expected = 0
+                return: 1
+            count :size_t Memory\text\measure(expected)
+            if: Memory\text\measure(text) != count
+                return: 1
+            if: Memory\left_right_count\compare(text expected count) != 0
+                return: 1
+            return: 0
+        ---
+    ---

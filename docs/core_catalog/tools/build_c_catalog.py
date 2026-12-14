@@ -18,6 +18,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from lmx_declarations import metadata_text, metadata_inspection_text
 
 
 CATALOG_PATH = Path("bindings/source/catalog")
@@ -45,7 +46,7 @@ def ident(value):
 def load_plan(path):
     components, rules = {}, []
     mode, item = None, None
-    for line in path.read_text().splitlines():
+    for line in metadata_inspection_text(path.read_text()).splitlines():
         if line == "    Components:": mode = "components"
         elif line == "    Rules:": mode = "rules"
         elif re.fullmatch(r"        [A-Za-z0-9_]+:", line):
@@ -505,7 +506,7 @@ class Component:
         for eid, row in self.entries.items():
             row = (row[0], self.inline_spec(row[1])) + row[2:7] + (tuple(self.get("VariantLists", row[7])),) + row[8:]
             lines.append("        @: " + eid + " " + native(row))
-        return "\n".join(lines) + "\n"
+        return metadata_text("\n".join(lines) + "\n")
 
 
 class NativeReader:
@@ -546,7 +547,7 @@ class NativeReader:
 
 
 def read_component(path, models):
-    text = path.read_text()
+    text = metadata_inspection_text(path.read_text())
     cm = re.search(r'^    @: component (.*)$', text, re.M)
     if not cm: raise ValueError("No component metadata: " + str(path))
     component = Component(unpack(NativeReader(cm[1]).read()), models)
@@ -619,7 +620,7 @@ def method_path(e):
 def read_catalog(root, component_filter=None, entry_id=None):
     models = Pool()
     schema = catalog_dir(root) / "schema.lmx"
-    for line in schema.read_text().splitlines():
+    for line in metadata_inspection_text(schema.read_text()).splitlines():
         m = re.fullmatch(r"        @: m[0-9]+ (.*)", line)
         if m: models.rows.append(NativeReader(m[1]).read())
     if component_filter:
@@ -629,7 +630,7 @@ def read_catalog(root, component_filter=None, entry_id=None):
         files = [p for p in sorted(catalog_dir(root).glob("*.lmx")) if p.name != "schema.lmx"]
         if entry_id:
             marker = "        @: " + entry_id + " "
-            files = [p for p in files if marker in p.read_text()]
+            files = [p for p in files if marker in metadata_inspection_text(p.read_text())]
     components = [read_component(p, models) for p in files]
     if component_filter and any(c.cid != component_filter for c in components):
         raise ValueError("Component filename identity mismatch")
@@ -654,11 +655,11 @@ def source_coverage_text(data):
              "    @: targets " + native(tuple(targets.rows)), "    Headers:"]
     for start in range(0, len(rows), TABLE_CHUNK_SIZE):
         lines.append("        @: h" + str(start // TABLE_CHUNK_SIZE) + " " + native(tuple(rows[start:start + TABLE_CHUNK_SIZE])))
-    return "\n".join(lines) + "\n"
+    return metadata_text("\n".join(lines) + "\n")
 
 
 def read_source_coverage(root):
-    text = (catalog_dir(root) / "schema.lmx").read_text().split("\nC99SourceCoverage:\n", 1)[1]
+    text = metadata_inspection_text((catalog_dir(root) / "schema.lmx").read_text()).split("\nC99SourceCoverage:\n", 1)[1]
     def field(name):
         m = re.search(r'^    (?:@|\[\]char): ' + name + r' (.*)$', text, re.M)
         if not m: raise ValueError("Missing source coverage field " + name)
@@ -707,7 +708,7 @@ def projections(out, components, extra_summary=None):
         for eid, row in c.entries.items():
             e, p = c.decode_entry(eid, row); entries.append(e); placements[eid] = p; catalogs[eid] = (CATALOG_PATH / (c.ci + ".lmx")).as_posix()
         for n, line in enumerate((catalog_dir(out) / (c.ci + ".lmx")).read_text().splitlines(), 1):
-            m = re.match(r"        @: (capi_[A-Za-z0-9_]+) ", line)
+            m = re.match(r"        @: (capi_[A-Za-z0-9_]+) ", metadata_inspection_text(line))
             if m: lines[m[1]] = n
     names, collisions = publication_names(entries, placements)
     grouped = {}
@@ -797,7 +798,7 @@ def projections(out, components, extra_summary=None):
            '    []char: bodyPath "bindings/index.json.gz entries.body_path; identical complete native DATA is shared"',
            '    []char: nativeDeclarations "bindings/native/*.lmx"',
            '    []char: status "source aliases generated; native admission per entry; runtime NOT_RUN"']
-    write(out / "publication.lmx", "\n".join(pub) + "\n")
+    write(out / "publication.lmx", metadata_text("\n".join(pub) + "\n"))
     md = ["# Пакеты C API", "", "Первичный план: [package_plan.lmx](package_plan.lmx). [Компактный формат](CATALOG_FORMAT.ru.md). Полные объявления и каждый вариант сохранены в LMX; большие JSON/C-проекции создаются по запросу.", "",
           "| Пакет | Кандидаты функций | Все записи |", "|---|---:|---:|"]
     md += [f"| `{p}` | {v['callables']} | {v['entries']} |" for p, v in sorted(packages.items())]
@@ -814,7 +815,7 @@ FORMAT_RU = r'''# Компактный C-каталог в обычных LMX-с
 
 Первичный материал — файлы [bindings/source/catalog/](bindings/source/catalog/). Каждая строка `@: name (a; b; ...)` хранит позиционную **Structure**. Вложенные последовательности — тоже обычные Structures, включая одиночную `(x)` и пустую `()`. Это не новый синтаксис языка и не JSON в строке. Порядок полей объявлен один раз в `Columns` каждого компонента; общие правила и LMX-модели находятся в [schema.lmx](bindings/source/catalog/schema.lmx). Проверка генератора читает только этот узкий формат данных и **не является P0-парсером, компилятором или доказательством запуска L3**.
 
-Повторяющиеся справочники записаны группами по **32 логические записи** — `tableChunkSize`. Например, `Signatures` содержит `@: s0 ("первая сигнатура"; ...; "тридцать вторая")`, затем `@: s1 (...)`. Ссылка `N` означает поле `N % 32` (нумерация с нуля) внутри группы с суффиксом `N // 32`. Последняя группа может быть короче. Это правило действует для всех таблиц компонента кроме `Columns` и `Entries`; `Models` в общей схеме имеет отдельные именованные строки `mN`. Группировка убирает повторение объявления узла на каждой справочной строке. Она сохраняет каждую строку C-сигнатуры целиком и не вводит сжатого бинарного payload.
+Повторяющиеся справочники записаны группами по **32 логические записи** — `tableChunkSize`. Например, `Signatures` содержит `s0 :@ ("первая сигнатура"; ...; "тридцать вторая")`, затем `s1 :@ (...)`. Ссылка `N` означает поле `N % 32` (нумерация с нуля) внутри группы с суффиксом `N // 32`. Последняя группа может быть короче. Это правило действует для всех таблиц компонента кроме `Columns` и `Entries`; `Models` в общей схеме имеет отдельные именованные строки `mN`. Группировка убирает повторение объявления узла на каждой справочной строке. Она сохраняет каждую строку C-сигнатуры целиком и не вводит сжатого бинарного payload.
 
 ## Как читать одну функцию
 
@@ -939,7 +940,7 @@ def run_import(args):
               "    []char: actorTransfer \"retain references to independent immutable definitions; mutable invocation data and native resources keep explicit owners\"",
               "    []char: errors \"preserve native status then map explicitly\"", "    Models:"]
     schema += ["        @: m" + str(i) + " " + native(row) for i, row in enumerate(models.rows)]
-    write(catalog_dir(out) / "schema.lmx", "\n".join(schema) + "\n" + source_coverage_text(data))
+    write(catalog_dir(out) / "schema.lmx", metadata_text("\n".join(schema) + "\n") + source_coverage_text(data))
     write(out / "CATALOG_FORMAT.ru.md", FORMAT_RU)
     # Parse the delivered text, not in-memory tables, then compare full entries.
     reread, reread_models = read_catalog(out)

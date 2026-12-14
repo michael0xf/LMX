@@ -1,2 +1,2 @@
-size_t: measured := os\apr\skiplist_size(sl)
-int: atLeast16 := measured >= 16
+measured :size_t os\apr\skiplist_size(sl)
+atLeast16 :int (measured >= 16)

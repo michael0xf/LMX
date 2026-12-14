@@ -1,0 +1,27 @@
+Cycles:
+    @: iteration body
+    iterate:
+        while: 1
+            iteration()
+            catch:
+                Stop:
+                    break
+            ---
+            body()
+
+Numbers:
+    position :int 0
+    return: int
+    next:
+        throws: Stop
+        if: \position >= 3
+            throw: Stop()
+        \position += 1
+        return: \position
+    demo:
+        \position := 0
+        total :int 0
+        Cycles\iterate: item :int Numbers\next()
+            item *= 2
+            total += item
+        return: total

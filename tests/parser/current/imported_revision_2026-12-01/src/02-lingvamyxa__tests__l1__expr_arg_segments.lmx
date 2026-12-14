@@ -1,15 +1,15 @@
 nested:
-    int: value
-    int: mix
+    value :int
+    mix :int
     return: int
     run:
         return: value + mix
 ---
 sum4:
-    int: a
-    int: b
-    int: c
-    int: d
+    a :int
+    b :int
+    c :int
+    d :int
     return: int
     run:
         return: a + b + c + d
@@ -18,16 +18,16 @@ external:
     main:
         return: int
         run:
-            []int: arr []
-            sys\resize(arr; 4)
-            int: a 2
-            int: b 3
-            int: c 5
-            int: i 1
-            int: index 1
-            int: x 6
-            int: y 3
-            int: result 0
+            arr :[]int []
+            sys.resize(arr; 4)
+            a :int 2
+            b :int 3
+            c :int 5
+            i :int 1
+            index :int 1
+            x :int 6
+            y :int 3
+            result :int 0
             arr[0] := 1
             arr[1] := 2
             arr[2] := 3

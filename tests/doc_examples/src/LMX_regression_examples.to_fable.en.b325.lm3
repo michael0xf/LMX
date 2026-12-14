@@ -1,0 +1,22 @@
+Weight:
+    value :int
+    return: int
+    total:
+        return: value
+
+Bundle:
+    @:
+        left
+        right
+    return: int
+    total:
+        return: left\total() + right\total()
+    demo:
+        @:
+            a := (merge(@Weight, (value :int 1)))
+            b := (merge(@Weight, (value :int 4)))
+            c := (merge(@Weight, (value :int 6)))
+            inner := (merge(@Bundle, (@: left := b, right := c)))
+            tree := (merge(@Bundle, (@: left := a, right := inner)))
+        c\value := 100
+        return: tree\total()

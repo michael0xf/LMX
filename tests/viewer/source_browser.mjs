@@ -321,7 +321,7 @@ try {
   }
 
   await page.goto(site + "html/read.html?lang=ru");
-  const unknown = "root:\n    int: local 17\n";
+  const unknown = "root:\n    local :int 17\n";
   await page.locator('input[type="file"]').setInputFiles({ name: "source-browser-unknown.lm2",
     mimeType: "text/plain", buffer: Buffer.from(unknown) });
   await sourceContent("local:source-browser-unknown.lm2", Buffer.from(unknown));

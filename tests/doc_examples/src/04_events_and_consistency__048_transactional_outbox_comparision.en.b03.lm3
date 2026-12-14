@@ -1,0 +1,19 @@
+OutboxMessage:
+    db :@
+    int: accountId cents eventId
+    write:
+        db\updateAccount(accountId cents)
+        db\insertOutbox(eventId accountId cents)
+    execute:
+        db\atomic(@write)
+
+RelayMessage:
+    db :@, transport :@
+    relay:
+        batch :@ \db\pending()
+        i :int 0
+        while: i < length(batch)
+            event :@ batch[i]
+            \transport\publish(event := event)
+            \db\markSent(event\id)
+            i += 1

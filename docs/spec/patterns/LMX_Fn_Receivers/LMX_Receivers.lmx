@@ -706,7 +706,8 @@ FxPreparedOperands:
 # DATA/TYPE/RAW/PLACE and whole-family profiles retain their consuming roles.
 # An explicit depth requires a declared applicable profile; a mismatch is a
 # translator/interpreter diagnostic, never an invented callable throw.
-# Suffix record selects one occurrence and obtains its typed value once.
+# The ordinary record call selects one occurrence and obtains its typed value once.
+# A suffix spelling needs an explicit registration and unary adjacency.
 # Its VALUE_WHOLE consumer retains that record without dereferencing its payload.
 # There is no fabricated right input or empty-right vector.
 FxRecordOperands:

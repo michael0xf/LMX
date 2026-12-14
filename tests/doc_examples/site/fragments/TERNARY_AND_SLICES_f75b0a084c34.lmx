@@ -1,0 +1,4 @@
+L2:
+    values :[]int [10 20 30]
+    p :@int @values[1]
+    previous :int \(p - 1)

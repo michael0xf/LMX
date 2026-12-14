@@ -1,0 +1,29 @@
+PreparedOps:
+    T :lmx
+    @: left right
+    required: left right
+    return: int
+    twice:
+        return: left@ + left@
+
+RawOps:
+    T :lmx
+    @: left right
+    required: left right
+    return: int
+    twice:
+        return: sys.eval(left) + sys.eval(left)
+
+Meter:
+    calls :int 0
+    return: int
+    next:
+        \calls += 1
+        return: \calls
+
+Evaluation:
+    return: int
+    prepared:
+        return: (Meter\next() PreparedOps\twice 0)
+    raw:
+        return: (Meter\next() RawOps\twice 0)

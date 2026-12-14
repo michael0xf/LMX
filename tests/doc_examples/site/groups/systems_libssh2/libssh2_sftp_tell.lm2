@@ -1,2 +1,2 @@
-size_t: observed := net\ssh\libssh2\sftp_tell(handle)
-int: matches := observed = expected
+observed :size_t net\ssh\libssh2\sftp_tell(handle)
+matches :int (observed = expected)

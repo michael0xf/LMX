@@ -2,46 +2,46 @@
 # NOT_RUN. Providers must be supplied; there are no success stubs or sys exports.
 
 ArrayActualType:
-    @ArrayDescriptorPort: port
-    @: source
+    port :@ArrayDescriptorPort
+    source :@
     return: @
     get:
         throws: BridgeLowerError
-        return: port\@ArrayActualTypeAPI\actualType(source := source)
+        return: port\actualType(source := source)
 
 ArrayRank:
-    @ArrayDescriptorPort: port
-    @: source
+    port :@ArrayDescriptorPort
+    source :@
     return: size_t
     get:
         throws: BridgeLowerError
-        @: actual := port\@ArrayActualTypeAPI\actualType(source := source)
-        return: port\@ArrayTypeRankAPI\typeRank(arrayType := actual)
+        actual :@ port\actualType(source := source)
+        return: port\typeRank(arrayType := actual)
 
 ArrayAxis:
-    @ArrayDescriptorPort: port
-    @: source
-    size_t: axis
+    port :@ArrayDescriptorPort
+    source :@
+    axis :size_t
     return: @ArrayAxisConstraint
     get:
         throws: BridgeLowerError
-        @: actual := port\@ArrayActualTypeAPI\actualType(source := source)
-        return: port\@ArrayTypeAxisAPI\typeAxis(arrayType := actual, axis := axis)
+        actual :@ port\actualType(source := source)
+        return: port\typeAxis(arrayType := actual, axis := axis)
 
 ArrayExtent:
-    @ArrayDescriptorPort: port
-    @: source
-    size_t: axis
+    port :@ArrayDescriptorPort
+    source :@
+    axis :size_t
     return: size_t
     get:
         throws: BridgeLowerError
-        return: port\@ArrayExtentAPI\extent(source := source, axis := axis)
+        return: port\extent(source := source, axis := axis)
 
 ArrayDenseStride:
-    @ArrayDescriptorPort: port
-    @: source
-    size_t: axis
+    port :@ArrayDescriptorPort
+    source :@
+    axis :size_t
     return: size_t
     get:
         throws: BridgeLowerError
-        return: port\@ArrayDenseStrideAPI\denseStride(source := source, axis := axis)
+        return: port\denseStride(source := source, axis := axis)

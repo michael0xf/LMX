@@ -35,18 +35,18 @@ class ReadableTypeRefreshTests(unittest.TestCase):
         self.assertEqual(projection["counts"]["data_groups"], 2)
         text = outputs["bindings/api.lm2"].decode()
         self.assertEqual(text.count("value :@[]int"), 2)
-        self.assertIn("c.small(sys\\storage(value))", text)
-        self.assertIn("c.large(sys\\storage(value))", text)
+        self.assertIn("c.small(sys.storage(value))", text)
+        self.assertIn("c.large(sys.storage(value))", text)
         lowered, count = names.lower_native_type_declarations(text, projection["entries"])
         self.assertEqual(count, 4)
         self.assertIn("value :c.array_4", lowered)
         self.assertIn("value :c.array_8", lowered)
         self.assertIn("c.small(value)", lowered)
         self.assertIn("c.large(value)", lowered)
-        self.assertNotIn("sys\\storage", lowered)
+        self.assertNotIn("sys.storage", lowered)
         self.assertEqual(names.lower_native_type_declarations(lowered, projection["entries"]), (lowered, 0))
         with self.assertRaisesRegex(names.TypeTableError, "Array-storage call differs"):
-            names.lower_native_type_declarations(text.replace("c.small(sys\\storage(value))", "c.foreign(value)"),
+            names.lower_native_type_declarations(text.replace("c.small(sys.storage(value))", "c.foreign(value)"),
                                                  projection["entries"])
         for eid, row in projection["entries"].items():
             self.assertEqual(row["data"][0]["type"], "@[]int")

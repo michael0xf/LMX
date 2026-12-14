@@ -1,3 +1,0 @@
-f :: (int -> (int int))
-g :: (int: first second; return: int)
-h :: (int: x := makeInitial(); return: int)

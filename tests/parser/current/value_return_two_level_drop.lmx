@@ -1,6 +1,6 @@
 offer:
-    size_t: credit 1U
+    credit :size_t 1U
     post:
         ask:
-            size_t: v 2U
+            v :size_t 2U
     return: 1

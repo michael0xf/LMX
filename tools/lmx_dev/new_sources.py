@@ -16,7 +16,7 @@ import time
 import uuid
 
 from .process import available_memory_mb, execute
-from .tree_selection import KERNEL2_TREE, tree_for_source
+from .tree_selection import DRAFT_TREE, tree_for_source
 
 # The folder name written by run(): UTC second, then twelve hex digits. Lexical order is chronological.
 RUN_FOLDER = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{12}$")
@@ -113,7 +113,7 @@ def source_set(root: Path, source: Path, entry: str = "", target: dict | None = 
             "data_model": model, "target_os": target_os, "manifest": str(manifest) if manifest else None,
             "inputs": [str(path) for path in arguments]}
     if tree is not None:
-        if manifest != tree.manifest and (manifest is not None or tree.name == KERNEL2_TREE):
+        if manifest != tree.manifest and (manifest is not None or tree.name == DRAFT_TREE):
             raise ValueError("Kernel source needs its selected tree's bootstrap-check manifest")
         ledger = tree.member(tree.ledger)
         try:
@@ -192,6 +192,8 @@ def status(runner) -> dict:
               "producer": str(producer), "configured": producer.is_file(),
               "legacyPermitRequired": False, "executesProgram": False,
               "phases": PHASES,
+              "defaultSyntax": "current JS parser, outside this explicit bootstrap route",
+              "modelStatus": "partial repair: source spelling and direct declarations; full kernel-3 graph/runtime acceptance pending",
               "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build."}
     try:
         config = settings(runner)

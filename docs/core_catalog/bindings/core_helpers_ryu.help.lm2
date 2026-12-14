@@ -74,7 +74,7 @@ C99Help_core_helpers_ryu:
             observeOutputBytes :@C99Help_core_helpers_ryu\Contracts\ObserveOutputBytes
             return: int
             check:
-                throws: copy(@observeOutputBytes\throws)
+                throws: copy(@(observeOutputBytes\throws))
                 savedOutputBytes :@C99Help_core_helpers_ryu\Contracts\ObserveOutputBytes observeOutputBytes
                 input00_00 :double f
                 input00_01 :@char result

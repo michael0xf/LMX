@@ -2,7 +2,7 @@ L2:
     table:
         source
         name: `registry.generic-key.smoke`
-        columns: (@char: key) (@char: value)
+        columns: (key :@char) (value :@char)
         rows:
                  sample  ok
     end: table

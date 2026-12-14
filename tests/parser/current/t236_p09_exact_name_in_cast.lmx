@@ -1,1 +1,1 @@
-int: z (cast: (@`a b`) y)
+z :int (cast: (@`a b`) y)

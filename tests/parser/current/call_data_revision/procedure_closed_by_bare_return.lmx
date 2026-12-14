@@ -1,4 +1,4 @@
 Owner:
     run:
-        int: y 3
+        y :int 3
         return

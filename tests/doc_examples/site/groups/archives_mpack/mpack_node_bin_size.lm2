@@ -1,2 +1,2 @@
-size_t: measured := document\binary\mpack\mpack_node_bin_size(givenNode)
-int: atLeast16 := measured >= 16
+measured :size_t document\binary\mpack\mpack_node_bin_size(givenNode)
+atLeast16 :int (measured >= 16)

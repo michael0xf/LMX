@@ -147,7 +147,7 @@ C99Help_systems_jsmn:
             observeTokens2End :@C99Help_systems_jsmn\Contracts\ObserveTokens2End
             return: int
             check:
-                throws: copy(@observeTokens0Type\throws) copy(@observeTokens0Start\throws) copy(@observeTokens0End\throws) copy(@observeTokens1Type\throws) copy(@observeTokens1Start\throws) copy(@observeTokens1End\throws) copy(@observeTokens2Type\throws) copy(@observeTokens2Start\throws) copy(@observeTokens2End\throws)
+                throws: copy(@(observeTokens0Type\throws)) copy(@(observeTokens0Start\throws)) copy(@(observeTokens0End\throws)) copy(@(observeTokens1Type\throws)) copy(@(observeTokens1Start\throws)) copy(@(observeTokens1End\throws)) copy(@(observeTokens2Type\throws)) copy(@(observeTokens2Start\throws)) copy(@(observeTokens2End\throws))
                 savedTokens0Type :@C99Help_systems_jsmn\Contracts\ObserveTokens0Type observeTokens0Type
                 savedTokens0Start :@C99Help_systems_jsmn\Contracts\ObserveTokens0Start observeTokens0Start
                 savedTokens0End :@C99Help_systems_jsmn\Contracts\ObserveTokens0End observeTokens0End

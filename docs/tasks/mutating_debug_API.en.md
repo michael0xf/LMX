@@ -1,8 +1,7 @@
 # Mutating debug API for an AI chat
 
-**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+**Working revision · 14 December 2026.** Requirements and examples follow the [repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md). Dated results retain their original scope and do not certify the repaired runtime. [Current migration checks](../MIGRATION_2026-12-14_DRAFTS.ru.md).
 
-> **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 Applied application-interface requirements, reconciled through 2026-11-21. These define required behavior, not a claim of completed implementation and not a new LMX level. General language contracts belong to [L3](../spec/LMX_semantics.en.md), [L2](../spec/L2_spec_en.md), and the [grammar](../spec/LMX_grammar.en.md).
 
@@ -74,7 +73,7 @@ Merge deeply copies the complete used graph, including required referenced value
 <a id="placement"></a>
 ## 10. Placement in a live application
 
-Structure uses common variable-array resizing: sys\resize changes length/storage while preserving
+Structure uses common variable-array resizing: sys.resize changes length/storage while preserving
 the descriptor address. L2 storage addresses are not repaired after relocation;
 an L3 element reference holds the descriptor and index. An element assignment does not append a field.
 
@@ -90,10 +89,10 @@ graph-assignment mechanism can replace `for`, `if`, `merge`, `copy`, `import`, t
 receiver structures. These application operations add no restriction making executable source unreplaceable
 and require no second graph or special mutation protocol. Existing ownership/protection contracts still apply.
 
-Graph edits are not tracked to clear native. Explicit sys\compile prepares a machine update through
+Graph edits are not tracked to clear native. Explicit sys.compile prepares a machine update through
 clean-graph construction/checking → the required build/test phase → L1/C → compilation/registration.
 The build/test phase executes checks reached through ordinary receiving contracts and may call candidates;
-it does not launch the selected application's entry or recursively enumerate all nested DATA tests. sys\endturn runs registered
+it does not launch the selected application's entry or recursively enumerate all nested DATA tests. sys.endturn runs registered
 finally blocks to the ordinary turn boundary; catch does not intercept it and it does not return
 to its call site. Before the boundary, executable edit timing is unspecified; only successful
 compilation followed by endturn guarantees the updated next entry. Endturn itself does not compile.

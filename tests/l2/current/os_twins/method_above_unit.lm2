@@ -5,14 +5,14 @@
 OsTwin:
     return: int
     Early:
-        int: v
+        v :int
         return: int
         run:
             return: Twice\run(v) + 1
         end: run
     end: Early
     Twice:
-        int: x
+        x :int
         return: int
         run:
             return: x + x

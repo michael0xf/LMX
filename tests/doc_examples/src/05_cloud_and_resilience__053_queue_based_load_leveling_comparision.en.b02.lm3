@@ -1,0 +1,9 @@
+BufferMessage:
+    job :int
+    @: queue process
+    accept:
+        queue\push(job)
+    tick:
+        if: queue\size() > 0
+            next :int queue\pop()
+            process(next)

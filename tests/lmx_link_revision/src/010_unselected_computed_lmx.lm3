@@ -1,13 +1,13 @@
 Parts: 2 7
 Factory:
-    int: calls 0
+    calls :int 0
     return: lmx
     produce:
-        node\calls += 1
+        \calls += 1
         return: @Parts
 
 Probe:
     return: int
     run:
-        int: ignored 0 && Factory\produce()
+        ignored :int (0 && Factory\produce())
         return: Factory\calls

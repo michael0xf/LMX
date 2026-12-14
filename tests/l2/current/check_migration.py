@@ -15,8 +15,15 @@ def check(root):
     issues = []
     def read(relative):
         return json.loads((root / relative).read_text())
+    retired = {row['removed_source']: row for row in
+               read('tests/retired_source_files.json')['sources']}
     def verify(relative, expected, kind):
         path = root / relative
+        if not path.exists() and relative in retired:
+            record = retired[relative]
+            if (record['sha256'] == expected and record.get('source_git')
+                    and (root / record['current_counterpart']).is_file()):
+                return
         if not path.is_file() or digest(path) != expected:
             issues.append({'kind': kind, 'path': relative})
     provenance = read('tests/l2/history/call_data_revision_2026-11-30/manifest.json')
@@ -48,7 +55,8 @@ def check(root):
             review = row.get('revision_2026_12_02')
             if review:
                 verify(review['incoming_source'], review['incoming_sha256'], 'incoming_pending_history_hash')
-                expected_id = 'l2-20261202-' + row['current_sha256'][:16]
+                revision = '20261214' if row.get('source_profile') == 'repair-2026-12-14' else '20261202'
+                expected_id = 'l2-' + revision + '-' + row['current_sha256'][:16]
                 if row.get('source_revision_id') != expected_id:
                     issues.append({'kind': 'revised_source_identity', 'path': row['current']})
         elif not row.get('blocker') and not row.get('limitations'):
@@ -93,7 +101,8 @@ def check(root):
     for row in exact:
         if not (root / row['path']).is_file():
             issues.append({'kind': 'missing_exact_source', 'path': row['path']})
-        elif row['path'] in pending_sources:
+        elif (row['path'] in pending_sources
+              and row.get('expectation_status') != 'PENDING_KERNEL3'):
             verdict = {0: 'accept', 1: 'refuse'}.get(row.get('exit'))
             if not verdict or reviewed.get(row['path']) != (digest(root / row['path']), verdict):
                 issues.append({'kind': 'pending_source_with_old_exact_receipt', 'path': row['path']})
@@ -145,7 +154,9 @@ def check(root):
             'l2_original_sources': len(originals), 'l2_current_sources': len(selected),
             'l2_removed_rule_cases': len(originals)-len(selected),
             'l2_blocked_current_abi_sources': sum(row.get('migration_status') == 'BLOCKED_CURRENT_ABI' for row in migration['cases']),
-            'parser_exact_unchanged_records': len(exact), 'pending_mapping_records': records,
+            'parser_expectation_records': len(exact),
+            'parser_pending_kernel3_records': sum(r.get('expectation_status') == 'PENDING_KERNEL3' for r in exact),
+            'pending_mapping_records': records,
             'pending_source_files': len(pending_sources),
             'dynamic_mirror_sources': len(dynamic['sources']), 'dynamic_l2_endpoints': len(dynamic_l2), 'issues': issues,
             'parser_execution': 'NOT_RUN', 'build_execution': 'NOT_RUN', 'runtime_execution': 'NOT_RUN'}

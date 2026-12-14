@@ -5,7 +5,7 @@ MoreSystemsCircleContact:
     return: int
     run:
         geo\collision\cute_c2\c2Circle: a b
-        geo\collision\cute_c2\c2Manifold: contact
+        contact :geo\collision\cute_c2\c2Manifold
         a\p\x := 0
         a\p\y := 0
         a\r := 1

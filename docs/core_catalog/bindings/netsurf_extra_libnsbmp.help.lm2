@@ -86,7 +86,7 @@ C99Help_netsurf_extra_libnsbmp:
             observeSelectedHeight :@C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight
             return: int
             check:
-                throws: copy(@observeSelectedWidth\throws) copy(@observeSelectedHeight\throws)
+                throws: copy(@(observeSelectedWidth\throws)) copy(@(observeSelectedHeight\throws))
                 savedSelectedWidth :@C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedWidth observeSelectedWidth
                 savedSelectedHeight :@C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight observeSelectedHeight
                 input00_00 :@image\libnsbmp\ico_collection ico

@@ -77,7 +77,7 @@ C99Help_netsurf_extra_libhubbub:
             observeTextIsLmx :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx
             return: int
             check:
-                throws: copy(@observeEofTokens\throws) copy(@observeTextIsLmx\throws)
+                throws: copy(@(observeEofTokens\throws)) copy(@(observeTextIsLmx\throws))
                 savedEofTokens :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens observeEofTokens
                 savedTextIsLmx :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx observeTextIsLmx
                 input00_00 :@document\html\libhubbub\hubbub_parser parser

@@ -1,0 +1,8 @@
+DispatchSize:
+    size_t: count := 1000, groupSize := 64
+    return: size_t
+    groups:
+        full :size_t (count / groupSize)
+        if: count % groupSize != 0
+            return: full + 1
+        return: full

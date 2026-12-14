@@ -1,0 +1,27 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/archive.lm2"
+
+  # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
+  ZlibMessageRoundtrip:
+      return: int
+      run:
+          input :[]uchar [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
+          inputSize :archive\zlib\uLong 29
+          packedSize :archive\zlib\uLongf archive\zlib\compressBound(inputSize)
+          packed :@archive\zlib\Bytef Standard\malloc(packedSize)
+          if: packed = 0
+              return: 1
+          result :int archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
+          if: result != 0
+              Standard\free(packed)
+              return: 1
+          restored :[29]uchar
+          restoredSize :archive\zlib\uLongf 29
+          result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
+          Standard\free(packed)
+          if: result != 0 || restoredSize != inputSize
+              return: 1
+          if: Standard\memcmp(@input[0] @restored[0] inputSize) != 0
+              return: 1
+          Standard\puts("zlib-message-roundtrip: ok")
+          return: 0

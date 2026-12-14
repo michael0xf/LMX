@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := io\sdl\GetAsyncIOResult(queue outcome)
+matches :int 0
+flag :native_bool io\sdl\GetAsyncIOResult(queue outcome)
 if: flag
     matches += 1

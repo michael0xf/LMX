@@ -1,4 +1,4 @@
-size_t: headerBytes := archive\zstd\frameHeaderSize(source sourceBytes)
-uint: failed := archive\zstd\isError(headerBytes)
+headerBytes :size_t archive\zstd\frameHeaderSize(source sourceBytes)
+failed :uint archive\zstd\isError(headerBytes)
 if: failed = 0
-    size_t: firstBlockOffset := headerBytes
+    firstBlockOffset :size_t headerBytes

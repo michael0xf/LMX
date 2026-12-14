@@ -8,6 +8,11 @@ import re
 import subprocess
 import sys
 
+if __package__:
+    from .bootstrap_worker import unsupported_message
+else:
+    from bootstrap_worker import unsupported_message
+
 
 def diagnostic(error, file, phase):
     return {'file':file,'line':getattr(error,'line',1),'column':getattr(error,'column',1),
@@ -71,7 +76,12 @@ def build(request):
             except BootstrapError as error:errors.append(diagnostic(error,name,'syntax'))
     export=export_graph(sources,program,backend,trees=None if program else trees,diagnostics=errors,
                         phase=phase if program is not None else 'syntax',programs=programs if program is not None else None)
-    result={'result':'rejected' if errors else 'passed','export':export,'diagnostics':errors}
+    unsupported = bool(errors) and all(unsupported_message(row['message']) for row in errors)
+    result={'result':'notRun' if unsupported else 'rejected' if errors else 'passed',
+            'export':export,'diagnostics':errors}
+    if unsupported:
+        result.update(execution='unavailable', message=errors[0]['message'],
+                      coverage='The requested phase needs unsupported bootstrap lowering; only syntax facts are available.')
     if program is not None:
         # The export and receipt share the evidence generated from the same
         # completed GraphBuildResult; no pair is inferred from the request.

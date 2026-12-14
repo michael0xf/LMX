@@ -1,0 +1,296 @@
+# The machine checks of the template descriptors (S3a, the rows of S3A-EXPECTATIONS, the section
+# "The machine cases of F3"): each entry of s3a-machine-reference.txt is a minimal probe module
+# with one or two declarations in run; the runner parses it the way the expression matches does
+# (Parser + Builder, no thread), binds it, asks the head of every declaration the way typing asks
+# it (the slot of the declaration in the run body names the head) and prints the lines the table
+# pins: the template name and the fields of the counters Structure (mode 0), the internal name of
+# the placed TYPE (mode 1), one type or different types for a pair (mode 2), the answer of
+# Arrays\arena_description_product_unknown\read on the marker axis (mode 3). A placed declaration
+# is a record item of the body, an unplaced one a frame; both are collected. The fields' words are
+# the names of the parts' first slots (one name one descriptor: the fields are the first
+# declaration's, so [](arr)int and [](n)int print the same fields line).
+S3aMachineCheck:
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        count :size_t 0U
+        reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/s3a-machine-reference.txt" @count)
+        if: reference = 0
+            return: 3
+        written :@char (cast: (@char) Memory\count_size\allocate(65536U 1U))
+        if: written = 0
+            return: 4
+        size_t:
+            at := 0U
+            found := 0U
+            failed := 0U
+        while: at < count
+            # == name mode source-bytes expected-bytes
+            space :size_t (at + 3U)
+            while: reference[space] != ' '
+                space := space + 1U
+            next :size_t (space + 1U)
+            mode :int (cast: (int) (reference[next] - '0'))
+            next := next + 2U
+            size_t:
+                source_bytes := BindingCheck\reference_cursor\number(reference @next)
+                expected_bytes := BindingCheck\reference_cursor\number(reference @next)
+                used := 0U
+            outcome :int S3aMachineCheck\entry\check(reference + next source_bytes mode written @used)
+            if: outcome != 0
+                reference[space] := 0
+                Platform\text\line("failed case:")
+                Platform\text\line(reference + at + 3U)
+                Platform\text_code\line("check error" outcome)
+                failed := failed + 1U
+            if: outcome = 0
+                if: used != expected_bytes || Memory\left_right_count\compare(written reference + next + source_bytes used) != 0
+                    reference[space] := 0
+                    Platform\text\line("failed case:")
+                    Platform\text\line(reference + at + 3U)
+                    Platform\text\line(written)
+                    failed := failed + 1U
+            at := next + source_bytes + expected_bytes
+            found := found + 1U
+        Memory\address\free(written)
+        Memory\address\free(reference)
+        if: failed != 0U
+            Platform\text_code\line("failed cases:" (cast: (int) failed))
+            return: 6
+        if: found < 21U
+            return: 7
+        Platform\text\line("kernel s3a machine: PASS")
+        return: 0
+    ---
+    entry:
+        text :@char
+        count :size_t
+        mode :int
+        written :@char
+        used :@size_t
+        return: int
+        # the whole check of one entry: parse, build, bind, find the declaration slots, ask the
+        # descriptors the way typing asks them, write the lines. The used is the caller's pointer,
+        # written once at each exit; the helpers of the old shape are inlined here because the
+        # flow check refuses an output pointer passed through a group field.
+        check:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 9
+            document :@P0Document Parser\arena_source_count\parse(arena text count)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                return: 1
+            @KernelLmx: group := BindingCheck\arena_root_to_lmx\probe(arena document\root), code := 0
+            if: group != 0
+                code := BindingCheck\arena_group\method(arena group)
+            if: code = 0
+                return: 2
+            roots :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: roots = 0
+                return: 3
+            held :@@ (cast: (@@) roots\storage)
+            held[0] := (cast: (@) document\root)
+            context :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: context = 0
+                return: 4
+            refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: refusal = 0
+                return: 10
+            refusal\rule := 0
+            bound :int Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+            Binding\walk_to_int\release(context)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            if: bound != 0
+                return: 5
+            Parser\document\close(document)
+            body :@@ (cast: (@@) code\storage)
+            size_t:
+                total := length(code)
+                i := 0U
+                frames := 0U
+            @@: first_slot := 0, second_slot := 0
+            while: i < total
+                if: Printer\arena_place\field(arena body + i) = Printer\field\frame || Printer\arena_place\field(arena body + i) = Printer\field\record
+                    if: frames = 0U
+                        first_slot := body + i
+                    if: frames = 1U
+                        second_slot := body + i
+                    frames := frames + 1U
+                i := i + 1U
+            if: frames = 0U
+                return: 6
+            if: mode = 2 && frames != 2U
+                Platform\text_code\line("pair total" (cast: (int) total))
+                pi :size_t 0U
+                while: pi < total
+                    Platform\text_code\line("pair kind" (cast: (int) Printer\arena_place\field(arena body + pi)))
+                    pi := pi + 1U
+                return: 7
+            if: mode != 2 && frames != 1U
+                return: 8
+            at :size_t 0U
+            # the heads: the slot of a declaration names it
+            head :@KernelLmx Names\arena_slot\lookup(arena first_slot)
+            if: head = 0
+                return: 11
+            status :int 0
+            if: mode = 4 || mode = 5
+                # the mutate trip: the counter word renamed after the bind, into a word
+                # the probe declares; the name comes from the form, the fields from the
+                # graph (the renamed slot)
+                tslots :@@ (cast: (@@) head\storage)
+                ti :size_t 0U
+                renamed :int 0
+                while: ti < length(head) && renamed = 0
+                    tkind :int Printer\arena_place\field(arena tslots + ti)
+                    if: tkind = Printer\field\group || tkind = Printer\field\square
+                        holder_part :@KernelLmx (cast: (@KernelLmx) tslots[ti])
+                        wslots :@@ (cast: (@@) holder_part\storage)
+                        counter_word :@KernelLmx Names\arena_slot\lookup(arena wslots)
+                        if: counter_word != 0 && Printer\arena_name_word\equals(arena counter_word "n") != 0
+                            replacement :@KernelLmx 0
+                            if: mode = 4
+                                replacement := Names\arena_bytes_count\intern(arena "arr" 3U)
+                            if: mode = 5
+                                replacement := Names\arena_bytes_count\intern(arena "b" 1U)
+                            if: replacement = 0 || Names\arena_slot_record\rename(arena wslots replacement) != 0
+                                return: 27
+                            renamed := 1
+                    ti := ti + 1U
+                if: renamed = 0
+                    return: 28
+            if: mode = 0 || mode = 4 || mode = 5
+                made :@KernelLmx Builder\arena_head_status_template_to_ref_lmx\classify(arena head @status)
+                if: made = 0
+                    at := ExpressionCheck\written_used_text\add(written at "name none")
+                    written[at] := '\n'
+                    at := at + 1U,
+                    used@ := at
+                    return: 0
+                named :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena made)
+                if: named = 0
+                    return: 12
+                at := ExpressionCheck\written_used_text\add(written at "name ")
+                at := BindingCheck\written_at_lmx\copy(written at named)
+                written[at] := '\n'
+                at := at + 1U
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) made\storage)
+                holder :@@ (cast: (@@) (fields\template)@)
+                counters :@KernelLmx 0
+                if: holder != 0
+                    counters := (cast: (@KernelLmx) holder@)
+                if: counters = 0
+                    return: 13
+                at := ExpressionCheck\written_used_text\add(written at "fields ")
+                at := Builder\text_number_used_to_size_t\write(written length(counters) at)
+                at := ExpressionCheck\written_used_text\add(written at ": ")
+                fslots :@@ (cast: (@@) counters\storage)
+                f :size_t 0U
+                while: f < length(counters)
+                    if: f != 0U
+                        at := ExpressionCheck\written_used_text\add(written at ", ")
+                    part :@KernelLmx (cast: (@KernelLmx) fslots[f])
+                    pslots :@@ (cast: (@@) part\storage)
+                    word :@KernelLmx Names\arena_slot\lookup(arena pslots)
+                    if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
+                        return: 14
+                    at := BindingCheck\written_at_lmx\copy(written at word)
+                    f := f + 1U
+                written[at] := '\n'
+                at := at + 1U,
+                used@ := at
+                return: 0
+            if: mode = 1
+                # the route of typing's declared (typing.lm2:619-628): the type of a placed
+                # declaration is the type of the record at the slot, the target under an
+                # absent-size wrapper
+                placed_record :@KernelLmx Records\value\type_of((cast: (@byte) first_slot@))
+                if: placed_record = 0
+                    return: 14
+                plain :@KernelLmx placed_record
+                placed_fields :@KernelTypeFields (cast: (@KernelTypeFields) placed_record\storage)
+                if: placed_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                    plain := (cast: (@KernelLmx) (placed_fields\target)@)
+                if: plain = 0
+                    return: 15
+                plain_fields :@KernelTypeFields (cast: (@KernelTypeFields) plain\storage)
+                if: plain_fields\family != Types\arena_to_ref_lmx\pointer(arena) && plain_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                    Platform\text_code\line("m11 family" (cast: (int) plain_fields\family))
+                    used@ := at
+                    return: 25
+                internal :@KernelLmx Types\arena_type_to_ref_lmx\internal_name(arena plain)
+                if: internal = 0
+                    return: 16
+                at := ExpressionCheck\written_used_text\add(written at "internal ")
+                at := BindingCheck\written_at_lmx\copy(written at internal)
+                written[at] := '\n'
+                at := at + 1U,
+                used@ := at
+                return: 0
+            if: mode = 2
+                # the descriptor of each item by one rule: a frame item is classified (the
+                # template method, then the plain walk), a record item is its own type
+                first_plain :@KernelLmx 0
+                if: Printer\arena_place\field(arena first_slot) = Printer\field\record
+                    first_plain := Records\value\type_of((cast: (@byte) first_slot@))
+                if: first_plain = 0
+                    first_head :@KernelLmx Names\arena_slot\lookup(arena first_slot)
+                    if: first_head != 0
+                        first_status :int 0
+                        made_first :@KernelLmx Builder\arena_head_status_template_to_ref_lmx\classify(arena first_head @first_status)
+                        first_plain := made_first
+                        if: made_first = 0
+                            first_plain := Builder\arena_head_status_to_ref_lmx\classify(arena first_head @first_status 0 0)
+                second_plain :@KernelLmx 0
+                if: Printer\arena_place\field(arena second_slot) = Printer\field\record
+                    second_plain := Records\value\type_of((cast: (@byte) second_slot@))
+                if: second_plain = 0
+                    second_head :@KernelLmx Names\arena_slot\lookup(arena second_slot)
+                    if: second_head != 0
+                        second_status :int 0
+                        made_second :@KernelLmx Builder\arena_head_status_template_to_ref_lmx\classify(arena second_head @second_status)
+                        second_plain := made_second
+                        if: made_second = 0
+                            second_plain := Builder\arena_head_status_to_ref_lmx\classify(arena second_head @second_status 0 0)
+                if: first_plain = 0 || second_plain = 0
+                    return: 18
+                if: first_plain = second_plain
+                    at := ExpressionCheck\written_used_text\add(written at "one type")
+                else:
+                    at := ExpressionCheck\written_used_text\add(written at "different types")
+                written[at] := '\n'
+                at := at + 1U,
+                used@ := at
+                return: 0
+            # mode 3: the marker axis
+            made :@KernelLmx Builder\arena_head_status_template_to_ref_lmx\classify(arena head @status)
+            if: made = 0
+                return: 19
+            named :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena made)
+            if: named = 0
+                return: 20
+            at := ExpressionCheck\written_used_text\add(written at "marker ")
+            at := BindingCheck\written_at_lmx\copy(written at named)
+            at := ExpressionCheck\written_used_text\add(written at ": product ")
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) made\storage)
+            shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+            if: shape = 0 || length(shape) != 1U
+                return: 21
+            axis_slots :@@ (cast: (@@) shape\storage)
+            if: Records\value\type_of((cast: (@byte) axis_slots[0])) != Types\arena_to_ref_lmx\expression_size(arena)
+                return: 22
+            size_t: product := 0U, unknown := 0U
+            if: Arrays\arena_description_product_unknown\read(arena made @product @unknown) != 0
+                return: 23
+            at := Builder\text_number_used_to_size_t\write(written product at)
+            at := ExpressionCheck\written_used_text\add(written at " unknown ")
+            at := Builder\text_number_used_to_size_t\write(written unknown at)
+            written[at] := '\n'
+            at := at + 1U,
+            used@ := at
+            Arena\arena\release(arena)
+            return: 0
+end: S3aMachineCheck

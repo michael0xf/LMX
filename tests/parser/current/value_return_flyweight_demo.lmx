@@ -1,6 +1,6 @@
 drawing:
     render:
-        size_t: w 2U
+        w :size_t 2U
     demo:
-        size_t: first 4U
+        first :size_t 4U
     return: 81

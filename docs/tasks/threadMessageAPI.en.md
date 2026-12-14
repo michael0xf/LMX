@@ -1,8 +1,7 @@
 # Ordinary LMX calls over Message transport: `post` and reply waits
 
-**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+**Working revision · 14 December 2026.** Requirements and examples follow the [repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md). Dated results retain their original scope and do not certify the repaired runtime. [Current migration checks](../MIGRATION_2026-12-14_DRAFTS.ru.md).
 
-> **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 Applied transport requirements, reconciled through 2026-11-21. The governing contract is [L3 §28](../spec/LMX_semantics.en.md#thread-message-api); migration of the old entry points has a [separate instruction](threadMessageAPI_migration.en.md). This document retains the detailed acceptance matrix. Its directory name does not create an alternative or optional Thread API, and no test success is asserted.
 
@@ -28,7 +27,7 @@ For M explicit `ask` calls and N `answer` destinations there are M source execut
 
 ## 5. Required: reuse ordinary validation; do not create a postal type system
 
-Arguments, `implements`, available conversions, tests, declared `throws`, and `catch` use the ordinary local-call mechanisms. The selected executable Structure keeps its actual DATA parent. Named `name :: data` requirements compare ordered input types and result; explicitly supplied structural templates require their whole described tree. Place-declaration receiver arguments preserve their DATA forms and do not run initializers merely during supply. Actuals follow the same target-first processing as local calls: a single sequence fills the selected target’s known DATA places. Reached lmx values, including computed results, use the common operator matching or expansion mechanism, while anonymous groups retain their written boundaries. `import`, `copy`, and `merge` always use CODE arguments, including inside DATA; anonymous groups remain groups, whole named Structures are supplied as `@Struct`, and explicit source calls execute on demand. A resulting lmx continues through common expansion without repeating effects. Result routes are prepared on the sender before sending; incompatibility is refused there rather than triggering listener search. A declared failure and payload are not replaced by a normal result or delivery failure. Transport does not extend an expired activation's lifetime merely by retaining a reference.
+Arguments, `satisfies`, available conversions, tests, declared `throws`, and `catch` use the ordinary local-call mechanisms. The selected executable Structure keeps its actual DATA parent. Named `name :: data` requirements compare ordered input types and result; explicitly supplied structural templates require their whole described tree. Place-declaration receiver arguments preserve their DATA forms and do not run initializers merely during supply. Actuals follow the same target-first processing as local calls: a single sequence fills the selected target’s known DATA places. Reached lmx values, including computed results, use the common operator matching or expansion mechanism, while anonymous groups retain their written boundaries. `import`, `copy`, and `merge` always use CODE arguments, including inside DATA; anonymous groups remain groups, whole named Structures are supplied as `@Struct`, and explicit source calls execute on demand. A resulting lmx continues through common expansion without repeating effects. Result routes are prepared on the sender before sending; incompatibility is refused there rather than triggering listener search. A declared failure and payload are not replaced by a normal result or delivery failure. Transport does not extend an expired activation's lifetime merely by retaining a reference.
 
 ## 6. Required: preserve delivery, timeout, and user-policy boundaries
 
@@ -38,9 +37,9 @@ Arguments, `implements`, available conversions, tests, declared `throws`, and `c
 
 `post`, explicit send, and explicit receive use the same queue, ownership, publication, and state operations. One letter cannot be taken independently by two routes. No second loop, GUI entry point, global dispatcher, or OS thread for every `post` is required; supported native/walker and stepped/threaded modes must agree observably.
 
-## 8. REQUIRED GENERAL SUPPORT: `ms: int: time`
+## 8. REQUIRED GENERAL SUPPORT: `ms: time :int`
 
-In `timeout: ms: int: time 500`, `timeout` and `ms` remain written structural forms. The terminal primitive declaration `time` has the direct `{type value}` representation, so its source path is `timeout\ms\time`, without an extra `int` node. This is the primitive leaf's physical source representation, included in the complete graph; it does not permit evaluating arbitrary RHS forms or flattening receivers. Namespace computations and admission leave the clean source graph intact. Incoming `(ms: int: time)` binds through ordinary structural checking. Handler `time` and configured timeout `time` are distinct places. Other names and deeper structures use the same algorithm; no postal parser is added.
+In `timeout: ms: time :int 500`, `timeout` and `ms` remain written structural forms. The terminal primitive declaration `time` has the direct `{type value}` representation, so its source path is `timeout\ms\time`, without an extra `int` node. This is the primitive leaf's physical source representation, included in the complete graph; it does not permit evaluating arbitrary RHS forms or flattening receivers. Namespace computations and admission leave the clean source graph intact. Incoming `(ms: time :int)` binds through ordinary structural checking. Handler `time` and configured timeout `time` are distinct places. Other names and deeper structures use the same algorithm; no postal parser is added.
 
 ## 9. Reference outcomes
 
@@ -70,8 +69,8 @@ Locate the current common call and mail mechanisms, connect `post` to them, and 
 | T12 | Replies arrive out of order | Original-message correlation preserves the correct waits/routes without user IDs or reply ordinal/total fields. |
 | T13 | Q2 is undelivered and the sender later changes `x/y` | The handler receives Q2's already formed original arguments. |
 | T14 | Declared `axisOutOfBound` | Ordinary matching `catch` receives the declared payload; no normal color or fabricated delivery failure replaces it. |
-| T15 | `timeout: ms: int: time 500` | Setting is readable as `timeout\ms\time`; `int` is a receiver, not an extra data node. |
-| T16 | Incoming `(ms: int: time)` in local and postal calls | Ordinary structural checking preserves `ms` and binds the received value to local `time`. |
+| T15 | `timeout: ms: time :int 500` | Setting is readable as `timeout\ms\time`; `int` is a receiver, not an extra data node. |
+| T16 | Incoming `(ms: time :int)` in local and postal calls | Ordinary structural checking preserves `ms` and binds the received value to local `time`. |
 | T17 | Different branch names, leaf receivers, and greater nesting | The same general argument mechanism works without hardcoded timeout/unit cases. |
 | T18 | Missing/different semantic branch | Ordinary rejection unless the explicitly supplied conversion context admits the necessary structural conversion. |
 | T19 | Handler `time` differs from the configured timeout | Both sources remain distinct and refer to the correct exchange. |

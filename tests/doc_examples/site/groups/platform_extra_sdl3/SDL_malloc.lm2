@@ -1,2 +1,2 @@
-@os\memory\sdl\SDL_MALLOC_void: address := os\memory\sdl\malloc(size)
-int: hasAddress := address != 0
+address :@os\memory\sdl\SDL_MALLOC_void os\memory\sdl\malloc(size)
+hasAddress :int (address != 0)

@@ -10,19 +10,19 @@ external:
     main:
         return: int
         run:
-            LmMessageThread: threadA 0
-            LmMessageThread: threadB 0
-            @: reusable 0
-            LmP0Document: documentA 0
-            LmP0Document: documentB 0
-            LmP0Document: reusableDocument 0
-            @: registryA 0
-            @: registryB 0
-            @char: dumpB 0
-            const: @char: kindName 0
-            size_t: arenaA 0U
-            size_t: arenaB 0U
-            int: status 0
+            threadA :LmMessageThread 0
+            threadB :LmMessageThread 0
+            reusable :@ 0
+            documentA :LmP0Document 0
+            documentB :LmP0Document 0
+            reusableDocument :LmP0Document 0
+            registryA :@ 0
+            registryB :@ 0
+            dumpB :@char 0
+            const: kindName :@char 0
+            arenaA :size_t 0U
+            arenaB :size_t 0U
+            status :int 0
             threadA := lm_message_thread_new()
             threadB := lm_message_thread_new()
             if: threadA = 0 || threadB = 0
@@ -33,11 +33,11 @@ external:
                 if: arenaA != 1U || arenaB != 1U || lm_message_thread_component_count(threadA) != 0U || lm_message_thread_component_count(threadB) != 0U
                     status := 2
             ---
-            if: status = 0 && (c.lm_p0_parse_string(threadA, "value\n", @ documentA) != 0 || documentA = 0)
+            if: status = 0 && (c.lm_p0_parse_string(threadA, "value\n", @documentA) != 0 || documentA = 0)
                 status := 3
             if: status = 0 && (lm_message_thread_component_count(threadA) != 1U || lm_message_thread_component_count(threadB) != 0U || lm_message_thread_arena_count(threadA) != arenaA + 4U || lm_message_thread_arena_count(threadB) != arenaB)
                 status := 4
-            if: status = 0 && (c.lm_p0_parse_string(threadB, "other\n", @ documentB) != 0 || documentB = 0)
+            if: status = 0 && (c.lm_p0_parse_string(threadB, "other\n", @documentB) != 0 || documentB = 0)
                 status := 5
             if: status = 0 && (lm_message_thread_component_count(threadA) != 1U || lm_message_thread_component_count(threadB) != 1U || lm_message_thread_arena_count(threadB) != arenaB + 4U)
                 status := 6
@@ -92,7 +92,7 @@ external:
                     status := 14
                 ---
             ---
-            if: status = 0 && (c.lm_p0_parse_string(reusable, "again\n", @ reusableDocument) != 0 || reusableDocument = 0)
+            if: status = 0 && (c.lm_p0_parse_string(reusable, "again\n", @reusableDocument) != 0 || reusableDocument = 0)
                 status := 15
             if: status = 0 && (lm_message_thread_component_count(reusable) != 1U || lm_message_thread_arena_count(reusable) != 5U)
                 status := 16

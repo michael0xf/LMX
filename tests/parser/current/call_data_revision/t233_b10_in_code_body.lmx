@@ -1,4 +1,4 @@
 Owner:
     return: int
     run:
-        @@(Model): p
+        p :@@(Model)

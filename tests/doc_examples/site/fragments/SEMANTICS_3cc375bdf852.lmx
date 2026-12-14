@@ -1,0 +1,10 @@
+catch:
+    badValue :int
+    InvalidValue:
+        observed :int badValue
+    ---
+    OutOfRange:
+        observed :int badValue
+    ---
+    UnsupportedValue:
+        observed :int badValue

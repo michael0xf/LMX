@@ -1,0 +1,21 @@
+ReadSource:
+    calls :int 0
+    return: int
+    next:
+        \calls += 1
+        return: 40 + \calls
+
+ComputedInput:
+    value :int ReadSource\next()
+    return: int
+    changeLocal:
+        seen :int value
+        value := 99
+        return: seen
+
+ComputedProbe:
+    return: int
+    run:
+        ReadSource\calls := 0
+        int: first := ComputedInput\changeLocal(), second := ComputedInput\changeLocal()
+        return: first * 100 + second

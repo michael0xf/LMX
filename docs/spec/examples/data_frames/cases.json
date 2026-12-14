@@ -76,7 +76,7 @@
         }
       ],
       "structural_checks": [
-        "Each call to change has its own x, with or without an actual. The free x in Deep reaches the active outer place. The graph retains Scope\\int\\x = 5."
+        "Each call to change has its own x, with or without an actual. The free x in Deep reaches the active outer place. The graph retains Scope\\x = 5."
       ]
     },
     {

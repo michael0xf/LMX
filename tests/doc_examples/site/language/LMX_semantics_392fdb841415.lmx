@@ -1,0 +1,10 @@
+ArrayCopyProbe:
+    return: @
+    run:
+        throws: copy(@`:=`\throws) ReceiverIndex
+        destination :[]int [1 2 3]
+        source :[3]int [8 13 21]
+        destination := source
+        reference :@[]int @source
+        reference[0] := 99
+        return: (destination[0] source[0] reference[0])

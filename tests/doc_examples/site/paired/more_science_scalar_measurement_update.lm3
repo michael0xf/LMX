@@ -5,8 +5,8 @@ include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
 ScalarMeasurementUpdate:
     return: int
     run:
-        math\filter\fixkalman\kalman16_t: filter
-        math\filter\fixkalman\kalman16_observation_t: observation
+        filter :math\filter\fixkalman\kalman16_t
+        observation :math\filter\fixkalman\kalman16_observation_t
         math\filter\kalman_filter_initialize(@filter 1 0)
         math\filter\kalman_observation_initialize(@observation 1 1)
         filter\x\data[0][0] := 10 * LibFixMathNative\one()

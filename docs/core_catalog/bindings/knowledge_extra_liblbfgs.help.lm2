@@ -98,7 +98,7 @@ C99Help_knowledge_extra_liblbfgs:
             observeObjective :@C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective
             return: int
             check:
-                throws: copy(@observeObjective\throws)
+                throws: copy(@(observeObjective\throws))
                 savedObjective :@C99Help_knowledge_extra_liblbfgs\Contracts\ObserveObjective observeObjective
                 input00_00 :int n
                 @math\optimize\liblbfgs\lbfgsfloatval_t:

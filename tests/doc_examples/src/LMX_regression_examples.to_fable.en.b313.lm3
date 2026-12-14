@@ -1,0 +1,23 @@
+Measurement:
+    gain :int
+    read :@
+    return: int
+    sample:
+        return: read() * gain
+    biased:
+        return: read() * gain + 1
+    reads_twice:
+        discarded :int read()
+        return: read() * gain
+
+SamplingCheck:
+    candidate :@
+    calls :int 0
+    return: int
+    fixed_read:
+        \calls += 1
+        return: 7
+    check:
+        \calls := 0
+        result :int candidate(gain := 4, read := fixed_read)
+        return: result = 28 && \calls = 1

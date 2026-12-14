@@ -1,0 +1,69 @@
+include: "<string.h>"
+
+Graph:
+    arena_parent_count:
+        arena :@KernelArena
+        parent :@KernelLmx
+        count :size_t
+        return: @KernelLmx
+        create:
+            if: arena = 0 || arena\ready = 0 || count > (cast: (size_t) -1) / sizeof(@)
+                return: 0
+            result :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) parent count)
+            if: result = 0 || count = 0U
+                return: result
+            absent_type :@KernelLmx Types\arena_to_ref_lmx\absent_pointer(arena)
+            if: absent_type = 0
+                return: 0
+            fields :@@ (cast: (@@) result\storage)
+            index :size_t 0U
+            while: index < count
+                fields[index] := Records\arena_description\fresh(arena absent_type)
+                if: fields[index] = 0
+                    return: 0
+                index += 1U
+            return: result
+    ---
+    arena_owner_index_value:
+        arena :@KernelArena
+        owner :@KernelLmx
+        index :size_t
+        value :@byte
+        return: int
+        put:
+            if: arena = 0 || arena\ready = 0 || owner = 0 || value = 0
+                return: 1
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) owner)) = 0 || index >= length(owner)
+                return: 1
+            if: Records\value\type_of((cast: (@byte) owner)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            fields :@@ (cast: (@@) owner\storage)
+            fields[index] := value
+            return: 0
+    ---
+    arena_source_source_index_destination_destination_index_count:
+        arena :@KernelArena
+        source :@KernelLmx
+        source_index :size_t
+        destination :@KernelLmx
+        size_t: destination_index count
+        return: int
+        copy_slots:
+            if: arena = 0 || arena\ready = 0 || source = 0 || destination = 0
+                return: 1
+            if: Arena\arena_address\held_value(arena, (cast: (@byte) source)) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) destination)) = 0
+                return: 1
+            structure_type :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+            if: Records\value\type_of((cast: (@byte) source)) != structure_type || Records\value\type_of((cast: (@byte) destination)) != structure_type
+                return: 1
+            if: source_index > length(source) || destination_index > length(destination)
+                return: 1
+            if: count > length(source) - source_index || count > length(destination) - destination_index
+                return: 1
+            if: count > (cast: (size_t) -1) / sizeof(@)
+                return: 1
+            if: count = 0U
+                return: 0
+            @@: from := (cast: (@@) source\storage), into := (cast: (@@) destination\storage)
+            Memory\destination_source_count\move(@into[destination_index], @from[source_index], count * sizeof(@))
+            return: 0

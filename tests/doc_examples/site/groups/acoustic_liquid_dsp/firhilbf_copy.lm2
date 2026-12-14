@@ -1,5 +1,5 @@
 ReadFirhilbfCopy:
-    audio\dsp\liquid_dsp\firhilbf: _q
+    _q :audio\dsp\liquid_dsp\firhilbf
     return: audio\dsp\liquid_dsp\firhilbf
     run:
         return: audio\dsp\liquid_dsp\firhilbf_copy(_q)

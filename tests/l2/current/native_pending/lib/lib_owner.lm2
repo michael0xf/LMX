@@ -22,48 +22,48 @@
 # received or whose y M's body wrote, 25 a refused binding of M or another callable result.
 include: "<stdio.h>"
 LibA:
-    int: count 0
+    count :int 0
     lib_a_next :: (return: int)
 end: LibA
 LibB:
-    int: count 0
+    count :int 0
     lib_b_next :: (return: int)
 end: LibB
 LibC:
-    int: count 0
+    count :int 0
     lib_c_next :: (return: int)
 end: LibC
 Leaf:
-    int: v 6
-    int: pad 3
-    int: w 4
+    v :int 6
+    pad :int 3
+    w :int 4
 end: Leaf
 Point:
-    int: pad 9
-    int: y 2
-    int: x 1
-    @Leaf: next 0
+    pad :int 9
+    y :int 2
+    x :int 1
+    next :@Leaf 0
 end: Point
 Thin:
-    int: pad 5
-    int: y 6
+    pad :int 5
+    y :int 6
 end: Thin
 Bare:
-    int: v 8
-    int: pad 2
+    v :int 8
+    pad :int 2
 end: Bare
 Far:
-    int: pad 7
-    int: y 2
-    int: x 1
-    @Bare: next 0
+    pad :int 7
+    y :int 2
+    x :int 1
+    next :@Bare 0
 end: Far
 Model:
-    int: y 0
+    y :int 0
 end: Model
 nullary :: (return: int)
 LibM:
-    int: count 0
+    count :int 0
     lib_m_bump :: (Model: m; return: int)
     lib_m_take :: (nullary: f; return: int)
 end: LibM
@@ -85,8 +85,8 @@ plus1:
 try_c:
     return: int
     run:
-        int: r 0
-        @LibC: c1 lib_c_new()
+        r :int 0
+        c1 :@LibC lib_c_new()
         r := c1\lib_c_next()
         catch:
             satisfies:
@@ -97,19 +97,19 @@ try_c:
 try_m:
     return: int
     run:
-        @LibM: m1 lib_m_new()
-        @: p (merge(@Point; ()))
-        @: q (merge(@Leaf; ()))
+        m1 :@LibM lib_m_new()
+        p :@ (merge(@Point; ()))
+        q :@ (merge(@Leaf; ()))
         p\next := q
-        int: r m1\lib_m_bump(p)
+        r :int m1\lib_m_bump(p)
         return: (r * 10000 + p\y * 100 + p\x * 10 + p\pad) * 100 + q\w
 ---
 try_n:
     return: int
     run:
-        int: r 0
-        @LibM: m2 lib_m_new()
-        @: q (merge(@Thin; ()))
+        r :int 0
+        m2 :@LibM lib_m_new()
+        q :@ (merge(@Thin; ()))
         r := m2\lib_m_bump(q)
         catch:
             satisfies:
@@ -120,10 +120,10 @@ try_n:
 try_k:
     return: int
     run:
-        int: r 0
-        @LibM: m4 lib_m_new()
-        @: f (merge(@Far; ()))
-        @: g (merge(@Bare; ()))
+        r :int 0
+        m4 :@LibM lib_m_new()
+        f :@ (merge(@Far; ()))
+        g :@ (merge(@Bare; ()))
         f\next := g
         r := m4\lib_m_bump(f)
         catch:
@@ -135,9 +135,9 @@ try_k:
 try_f:
     return: int
     run:
-        int: r 0
-        @LibM: m3 lib_m_new()
-        r := m3\lib_m_take(@seven\run) * 10 + plus1\run(@seven\run)
+        r :int 0
+        m3 :@LibM lib_m_new()
+        r := m3\lib_m_take(@(seven\run)) * 10 + plus1\run(@(seven\run))
         catch:
             satisfies:
                 r := 25
@@ -147,18 +147,18 @@ try_f:
 run:
     return: int
     run:
-        @LibA: a1 lib_a_new()
-        @LibA: a2 lib_a_new()
-        @LibB: b1 lib_b_new()
-        int: v1 a1\lib_a_next()
-        int: v2 a2\lib_a_next()
-        int: v3 b1\lib_b_next()
-        int: v4 a1\lib_a_next()
-        int: v5 b1\lib_b_next()
-        int: v6 a2\lib_a_next()
-        int: c1 a1\count
-        int: c2 a2\count
-        int: c3 b1\count
+        a1 :@LibA lib_a_new()
+        a2 :@LibA lib_a_new()
+        b1 :@LibB lib_b_new()
+        v1 :int a1\lib_a_next()
+        v2 :int a2\lib_a_next()
+        v3 :int b1\lib_b_next()
+        v4 :int a1\lib_a_next()
+        v5 :int b1\lib_b_next()
+        v6 :int a2\lib_a_next()
+        c1 :int a1\count
+        c2 :int a2\count
+        c3 :int b1\count
         c.printf("S81 calls A1=%d A2=%d B1=%d A1=%d B1=%d A2=%d\n", v1, v2, v3, v4, v5, v6)
         c.printf("S81 counts A1=%d A2=%d B1=%d\n", c1, c2, c3)
         if: v1 != 41
@@ -178,35 +178,35 @@ run:
         if: a1 = a2
             return: 18
         a1\count := 100
-        int: v7 a1\lib_a_next()
-        int: v8 a2\lib_a_next()
+        v7 :int a1\lib_a_next()
+        v8 :int a2\lib_a_next()
         c.printf("S81 after A1 count 100: A1=%d A2=%d\n", v7, v8)
         if: v7 != 101
             return: 19
         if: v8 != 43
             return: 20
-        int: vc try_c\run()
+        vc :int try_c\run()
         c.printf("S81 C refused at its binding: %d\n", vc)
         if: vc != 30
             return: 21
-        int: vm try_m\run()
+        vm :int try_m\run()
         c.printf("S81 runtime candidate r=%d p.y=%d p.x=%d p.pad=%d q.w=%d\n", vm / 1000000, (vm / 10000) % 100, (vm / 1000) % 10, (vm / 100) % 10, vm % 100)
         if: vm != 142421910
             return: 22
-        int: vn try_n\run()
+        vn :int try_n\run()
         c.printf("S81 a Thin without x refused where M receives it: %d\n", vn)
         if: vn != 33
             return: 23
-        int: vk try_k\run()
+        vk :int try_k\run()
         c.printf("S81 a Far whose Bare has no w refused before M's body: %d y=%d\n", vk / 100, vk % 100)
         if: vk != 3402
             return: 24
-        int: vf try_f\run()
+        vf :int try_f\run()
         c.printf("S81 seven taken by a formal M's body does not call: %d, called by plus1: %d\n", vf / 10, vf % 10)
         if: vf != 38
             return: 25
         return: 7
 ---
-int: ok run\run()
+ok :int run\run()
 sendMessage: exit(exit_code: ok; stdout: ""; stderr: "")
 return

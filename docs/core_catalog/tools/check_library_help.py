@@ -440,7 +440,7 @@ def run(project):
                     require(len(signatures) == 1 and
                             [field for row in signatures[0].split('; ') for field in single_fields(row)] == expected,
                             cid, 'observer does not take exact native inputs/result')
-                    require(f'copy(@{formal}\\throws)' in check, cid, 'observer exception contract missing')
+                    require(f'copy(@({formal}\\throws))' in check, cid, 'observer exception contract missing')
                     require(0 <= check.find(local + ' := ' + formal) < check.find(example_path + '('), cid, 'observer reference not preserved before call')
                     observers.append((token, local, typ, observation))
                 require(native_result != 'void' or bool(observers), cid, 'void operation has no output assertion')

@@ -1,1 +1,1 @@
-int: z (cast: (@Holder\f) x)
+z :int (cast: (@(Holder\f)) x)

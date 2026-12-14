@@ -1,4 +1,4 @@
-int: matches := 0
-native_bool: flag := ui\window\sdl\SetWindowModal(window modal)
+matches :int 0
+flag :native_bool ui\window\sdl\SetWindowModal(window modal)
 if: flag
     matches += 1

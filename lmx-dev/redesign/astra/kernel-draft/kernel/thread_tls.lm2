@@ -1,0 +1,5 @@
+tls:
+    lmx_thread_current :@ 0
+    lmx_unattributed :size_t 0
+    lmx_counts :@ 0
+sys.c\tls:

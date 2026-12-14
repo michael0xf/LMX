@@ -1,0 +1,199 @@
+include: "<stddef.h>"
+
+# Check of the expression printer (L1EmitExpr, kernel/l1_emit_expr.lm2) on exact expected texts: the expressions whose text the
+# former printer wrote in lm1/build (the L1 form is the same), the forms that the printer writes by its own rules (assignment,
+# dereference, address, cast and sizes), and the refusal of each form that waits for P4 (P2-C-BODIES section 7l). An expression
+# is read as the value of the statement x of its source. Each failed check returns its own code.
+L1EmitExprCheck:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        result :int L1EmitExprCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_emit_expr: PASS")
+        return: result
+    arena_root:
+        arena :@KernelArena
+        return: int
+        # the printed text of the stream of x, which must be the expected text
+        written:
+            @char: source expected
+            return: int
+            expect:
+                @KernelLmx:
+                    text := PrinterCheck\arena_text\made(arena source)
+                    unit := L1Graph\read\source(text)
+                if: unit = 0
+                    return: 1
+                top :@@ L1Headers\cells\nth(arena unit 0U)
+                if: top = 0
+                    return: 2
+                stream :@KernelLmx top@
+                rule :@char 0
+                named_node :@KernelLmx 0
+                made :@char L1EmitExpr\expr_text(arena := arena, body := stream, refused_rule := @rule, refused_node := @named_node)
+                if: made = 0
+                    return: 3
+                size :size_t Memory\text\measure(expected)
+                if: Memory\text\measure(made) != size || Memory\left_right_count\compare(made expected size) != 0
+                    return: 4
+                return: 0
+        ---
+        # the stream of x, which must be refused with the rule that is expected
+        refused:
+            @char: source rule_expected
+            return: int
+            expect:
+                @KernelLmx:
+                    text := PrinterCheck\arena_text\made(arena source)
+                    unit := L1Graph\read\source(text)
+                if: unit = 0
+                    return: 1
+                top :@@ L1Headers\cells\nth(arena unit 0U)
+                if: top = 0
+                    return: 2
+                stream :@KernelLmx top@
+                rule :@char 0
+                named_node :@KernelLmx 0
+                made :@char L1EmitExpr\expr_text(arena := arena, body := stream, refused_rule := @rule, refused_node := @named_node)
+                if: made != 0
+                    return: 5
+                size :size_t Memory\text\measure(rule_expected)
+                if: rule = 0 || Memory\text\measure(rule) != size || Memory\left_right_count\compare(rule rule_expected size) != 0
+                    return: 6
+                return: 0
+        ---
+        checks:
+            # the texts of the former printer, whose L1 form is the same
+            if: written\expect("x: lm_own_alloc_fails - 1" "lm_own_alloc_fails - 1") != 0
+                return: 10
+            if: written\expect("x: index + 1U" "index + 1U") != 0
+                return: 11
+            if: written\expect("x: arena\\allocations != 0" "arena -> allocations != 0") != 0
+                return: 12
+            if: written\expect("x: arena\\allocations\\count > 0U" "arena -> allocations -> count > 0U") != 0
+                return: 13
+            if: written\expect("x: stack\\count = stack\\capacity" "stack -> count == stack -> capacity") != 0
+                return: 14
+            if: written\expect("x: lm_own_should_fail() != 0" "lm_own_should_fail() != 0") != 0
+                return: 15
+            if: written\expect("x: size = 0U" "size == 0U") != 0
+                return: 16
+            if: written\expect("x: (start + 1U) >= end_index" "(start + 1U) >= end_index") != 0
+                return: 17
+            if: written\expect("x: ((column / 8U) + 1U) * 8U" "((column / 8U) + 1U) * 8U") != 0
+                return: 18
+            if: written\expect("x: sizeof(items[0]) != 0U" "sizeof(items[0]) != 0U") != 0
+                return: 19
+            if: written\expect("x: length = (cast: (size_t) -1)" "length == (((size_t)-1))") != 0
+                return: 20
+            if: written\expect("x: items[index + 1]" "items[index + 1]") != 0
+                return: 21
+            # the forms that the printer writes by its own rules
+            if: written\expect("x: -1" "-1") != 0
+                return: 22
+            if: written\expect("x: !a" "!a") != 0
+                return: 23
+            if: written\expect("x: t := a = b" "t = a == b") != 0
+                return: 24
+            if: written\expect("x: \\p" "*p") != 0
+                return: 25
+            if: written\expect("x: @p" "&p") != 0
+                return: 26
+            if: written\expect("x: f(a + b, c)" "f(a + b, c)") != 0
+                return: 27
+            if: written\expect("x: f(a)[i]" "f(a)[i]") != 0
+                return: 28
+            if: refused\expect("x: cast: (int) a + b" L1EmitExpr\rule\cast_value()) != 0
+                return: 29
+            # the forms that wait for P4 or for their own writer: refused with their rule
+            # a text is a C literal of the same bytes; the apostrophe, the quote and the backslash are escaped
+            if: written\expect("x: \"abc\"" "\"abc\"") != 0
+                return: 30
+            # a hexadecimal number is written in its radix, as the C99 numeric model takes it (section 7r)
+            if: written\expect("x: 0x1F" "0x1f") != 0
+                return: 31
+            if: refused\expect("x: \\p\\f" L1EmitExpr\rule\deref_step()) != 0
+                return: 32
+            if: refused\expect("x: \\p[i]" L1EmitExpr\rule\deref_step()) != 0
+                return: 33
+            if: refused\expect("x: \\fp(a)" L1EmitExpr\rule\deref_call()) != 0
+                return: 34
+            if: refused\expect("x: a && t := b" L1EmitExpr\rule\assign()) != 0
+                return: 35
+            if: refused\expect("x: a + t := b" L1EmitExpr\rule\assign()) != 0
+                return: 36
+            # the TYPE argument of sys\alignof has its class from binding's log (section 7s): without a log it is refused
+            if: refused\expect("x: sys\\alignof(int)" L1EmitExpr\rule\type_class()) != 0
+                return: 37
+            # a pointer type is its base type with a star (L1_spec sections 19 and 21)
+            if: written\expect("x: cast: (@byte) a" "((unsigned char *)a)") != 0
+                return: 38
+            # the value of a cast is a primary, a path or a group in its brackets; a compound value waits for P4
+            if: written\expect("x: cast: (int) a" "((int)a)") != 0
+                return: 39
+            if: written\expect("x: cast: (int) a\\b" "((int)a -> b)") != 0
+                return: 40
+            if: written\expect("x: cast: (@@char) a" "((char **)a)") != 0
+                return: 44
+            if: written\expect("x: '\\\\'" "'\\\\'") != 0
+                return: 45
+            if: written\expect("x: '\"'" "'\\\"'") != 0
+                return: 46
+            if: written\expect("x: \"'\"" "\"\\'\"") != 0
+                return: 47
+            if: written\expect("x: 'a'" "'a'") != 0
+                return: 48
+            if: written\expect("x: \"a\\nb\"" "\"a\\012b\"") != 0
+                return: 49
+            if: written\expect("x: \"é\"" "\"\\303\\251\"") != 0
+                return: 50
+            if: written\expect("x: c.labs(-7)" "labs(-7)") != 0
+                return: 51
+            # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it
+            if: refused\expect("x: '\\\\0'" L1EmitExpr\rule\literal()) != 0
+                return: 52
+            # sys\alignof of a TYPE needs the binding log (section 7s); the TYPE spellings are checked by the unit case of sys\alignof
+            if: refused\expect("x: sys\\alignof(@byte)" L1EmitExpr\rule\type_class()) != 0
+                return: 53
+            if: refused\expect("x: sys\\alignof(@)" L1EmitExpr\rule\type_class()) != 0
+                return: 54
+            # sys\c\zero(c.T) takes the class of c.T from binding's log (section 7s): without a log it is refused
+            if: refused\expect("x: sys\\c\\zero(c.timespec)" L1EmitExpr\rule\type_class()) != 0
+                return: 55
+            # sys\c\callback needs the callback runtime, which has no LMX description: refused with its rule (section 7r)
+            if: refused\expect("x: sys\\c\\callback(m a)" L1EmitExpr\rule\native_callback()) != 0
+                return: 56
+            if: refused\expect("x: sys\\c\\zero(int)" L1EmitExpr\rule\zero_type()) != 0
+                return: 57
+            # the TYPE argument of sizeof has its class from binding: with no binding log an @ argument is refused
+            if: refused\expect("x: sizeof(@)" L1EmitExpr\rule\type_class()) != 0
+                return: 58
+            # an octal number keeps its radix, and an unsigned one its suffix
+            if: written\expect("x: 017" "017") != 0
+                return: 59
+            if: written\expect("x: 0xFFU" "0xffU") != 0
+                return: 60
+            if: written\expect("x: cast: (int) (a + b)" "((int)(a + b))") != 0
+                return: 41
+            # a step inside a call's actual is unspaced, as the former printer wrote it (l1trans.lm1.c:7379)
+            if: written\expect("x: l1_node_ignored(field\\value)" "l1_node_ignored(field->value)") != 0
+                return: 42
+            # fields separated by spaces are two actuals, written with a comma (grammar 2.3: f(a b) and f(a, b))
+            if: written\expect("x: f(a b)" "f(a, b)") != 0
+                return: 43
+            return: 0

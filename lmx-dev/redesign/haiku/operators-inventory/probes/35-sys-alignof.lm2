@@ -1,0 +1,3 @@
+probe:
+    run:
+        a :size_t sys.alignof(int)

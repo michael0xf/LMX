@@ -52,7 +52,7 @@ In the actual parent's DATA, `x` occupies an input position. In CODE it declares
 
 The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `x :int (2 + 2)` yields a leaf `x` holding `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`. The write to `x` and the call to `f` await execution. In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at execution. [Primitives in the graph](LMX_semantics.en.md#primitive-graph-values).
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common value-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. When the builder replaces an intermediate `literal_spelling` with a numeric record, it explicitly transfers the name to the new value address. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
@@ -125,7 +125,7 @@ with its TYPE. Indexability alone does not validate a graph record.
 Named Array writes copy admitted elements into existing storage; ordinary pointer writes
 use pointer/address admission or target-write behavior from the obtained RHS type,
 including numeric-address conversion under `satisfies`. Raw `[]@` element
-writes replace the stored address while preserving the slot's name. Dense int
+writes into a raw view of graph storage replace the stored address; name lookup then reads the name of the new target value. Dense int
 element writes store ints. [Storage contract](ARRAY_STORAGE.en.md#direct-storage).
 
 <a id="source-migration"></a>
@@ -144,25 +144,27 @@ binding, actual selection, common admission, expression evaluation, copying, nat
 and source serialization. Avoid adding branches keyed to the demonstration names iteration,
 item, body, add, or a particular primitive spelling.
 
-### Array declaration and writes, 2 December 2026
+### Array declaration and writes, 14 December 2026
 
-An Array declaration immediately creates its instance `Lmx(parent/length/storage)`
-in `value`; `type` refers to the shared canonical Array TYPE description. There
-is no uninitialized Array. Primitive-element initialization is separate: allocation
-does not promise zero-filled elements. Every consumed Array TYPE is materialized
-or interned even when used only as the target of `@[]T` or another pointer TYPE.
-A pointer TYPE refers to its target description; a pointer-only declaration does
-not allocate a target Array instance and may retain ordinary uninitialized pointer
-state.
+An Array place is filled by the ordinary argument/default rules. A supplied
+actual suppresses its own default; without an actual, available lexical/contextual
+source or permitted initializer, required filling fails. Once its type and value
+sources are obtained, a materialized Array has its instance
+`Lmx(parent/length/storage)` in `value`; no `uninit:Array` payload is introduced.
+Allocation does not promise zero-filled primitive elements. Constant Array types
+use shared descriptions; every evaluation of a computed type creates its concrete
+description in the current frame's local type descriptor. A pointer TYPE refers
+to its target description without allocating a target Array instance. A pointer
+place may retain ordinary uninitialized pointer state.
 
-If all axis lengths are specified, declaration immediately allocates fixed storage
+If all axis lengths are specified, constructing the value allocates fixed storage
 for their product, including a zero product. This fixed Array has no capacity and
 its length cannot change. If any axis length is unspecified, the Array is dynamic;
 reserve is proportional to the explicitly specified axes without a prescribed
 unknown-axis factor. Only dynamic Arrays have `sys.capacity`/`sys.reserve` and
 admitted resize. A dynamic instance may omit its extra reserve entry when capacity
 equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capacity
-from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
+from length. Rank/axis constraints belong to the complete TYPE; reserve and access/lifetime
 context belong to the instance and do not create a reserve-specific TYPE.
 
 Array `:=` copies elements into the existing destination storage. Exact shape,
@@ -1107,7 +1109,7 @@ The actual G1 frontend confirmed profile byte equality with quoted FILE; normal 
 G2 render35 paired/14 cases/both snapshots PASS, with unchanged generated semantics and grammar.
 Docs-check01/final index02 PASS35/14/27/44/615, links/LF28235/28262; commit/push392 follow. Record392 (original reference: `../steps/witnesses/m11-receiving-view-20261114/notes.md`)
 retains the complete checks and history of intermediate attempts.
-General typed storage/admission and the actual C-door bridge, full M11.7/8, M13/M14 and runtime `merge`/`sys\fromLmx` remain OPEN.
+General typed storage/admission and the actual C-door bridge, full M11.7/8, M13/M14 and runtime `merge`/`sys.fromLmx` remain OPEN.
 
 **Previous state, 2026-11-14, slice391 -- bounded implementation; code gates and docs-check passed.**
 Only Run changes: private `construct_slot`/`construct_atom`/`construct_value` helpers extend bounded constructor390
@@ -1116,7 +1118,7 @@ to proven paths. Exports Graph75/Run58, ABI, layout and the public API are uncha
 or resolving a WORD as a Structure name.
 Only literal indices are used; index expressions are not executed. A named path retains exact source → F
 and the existing masks (§3.5). Typed/qualified/common admission, full M11.7/8, M13/M14 and new construction
-during runtime `merge`/`sys\fromLmx` remain OPEN; a held F without a native entry uses the walker.
+during runtime `merge`/`sys.fromLmx` remain OPEN; a held F without a native entry uses the walker.
 6 sources/5 expected files were added, including `construction_paths_owned_data`; final Source07:907, SHA-256
 `329fba48883be5014759e1fc74c4236873286c6050b69567c4ce3206f23ce9c3`.
 The previous Source03/private48 triple and39 complete AFTER checks passed before the last correction, including43 existing
@@ -1155,7 +1157,7 @@ private Runtime03 matches the G2 driver. The genuine G2 graph-tool is built, SHA
 and 33 complete negative AFTER checks on existing binaries passed. All code gates390 PASS.
 Normal render35/14 and fresh docs-check01 PASS35/14/27/44/615, links/LF28087; final index before commit.
 This route is bounded to direct two-argument `@`; paths, type fields and new construction
-during runtime `merge`/`sys\fromLmx` remain OPEN. A held F without a native entry uses the walker.
+during runtime `merge`/`sys.fromLmx` remain OPEN. A held F without a native entry uses the walker.
 Full M11.7/8 and M13/M14 remain OPEN.
 
 **Previous state, 2026-11-14, slice388 -- bounded code and documentary acceptance are confirmed; commit/push follow.**

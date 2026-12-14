@@ -1,2 +1,2 @@
-net\curl\CURLcode: status := net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
-int: filterReady := status = 0
+status :net\curl\CURLcode net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
+filterReady :int (status = 0)

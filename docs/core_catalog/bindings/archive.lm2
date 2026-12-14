@@ -303,7 +303,7 @@ archive:
                     # Result: the return code - 0 on success, negative number (< 0) on error.
                     # Usage and sources: help/archives_kuba_zip.md#method-capi_cd79a07b71af3108
                     zip_create:
-                        return: c.zip_create(zipname, sys\storage(filenames), len)
+                        return: c.zip_create(zipname, sys.storage(filenames), len)
             ---
             mixed_const_char_ptr_const_char_ptr_zip_extract_on_extract_entry_callback_ref_:
                 zipname_dir_on_extract_entry_arg_to_int:
@@ -533,7 +533,7 @@ archive:
                     # Result: the number of deleted entries, or negative number (< 0) on error.
                     # Usage and sources: help/archives_kuba_zip.md#method-capi_58c22a1bf46c20dd
                     zip_entries_delete:
-                        return: c.zip_entries_delete(zip, sys\storage(entries), len)
+                        return: c.zip_entries_delete(zip, sys.storage(entries), len)
             ---
             mixed_ref_struct_zip_t_const_char_ptr:
                 zip_entryname_to_int:
@@ -679,7 +679,7 @@ archive:
                     # Result: the number of deleted entries, or negative number (< 0) on error.
                     # Usage and sources: help/archives_kuba_zip.md#method-capi_7310ee83d2f9a8a6
                     zip_entries_deletebyindex:
-                        return: c.zip_entries_deletebyindex(zip, sys\storage(entries), len)
+                        return: c.zip_entries_deletebyindex(zip, sys.storage(entries), len)
             ---
             mixed_ref_struct_zip_t_size_t_size_t_ref_:
                 zip_offset_size_buf_to_native_ssize_t:
@@ -4713,7 +4713,7 @@ archive:
                     #   function (UInt32): CPUID query leaf placed in EAX.
                     # Usage and sources: help/archives_lzma_sdk.md#method-capi_63c63ab0931369dd
                     z7_x86_cpuid:
-                        return: c.z7_x86_cpuid(sys\storage(a), function)
+                        return: c.z7_x86_cpuid(sys.storage(a), function)
             ---
             mixed_UInt32_const_void_ptr_size_t:
                 crc_data_size_to_UInt32_Z7_FASTCALL:

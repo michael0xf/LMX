@@ -1,9 +1,9 @@
 import: "tests/l1/str_fence_lib.lm1"
 slen:
-    const: @(char s)
+    const: s :@char
     return: int
     run:
-        int: n 0
+        n :int 0
         if: s = 0
             return: -1
         while: s[n] != 0
@@ -11,11 +11,11 @@ slen:
         return: n
 ---
 eqbytes:
-    const: @(char a)
-    const: @(char b)
+    const: a :@char
+    const: b :@char
     return: int
     run:
-        int: i 0
+        i :int 0
         if: a = 0 || b = 0
             return: 0
         while: 1
@@ -30,45 +30,45 @@ external:
     main:
         return: int
         run:
-            const: @(char d)
+            const: d :@char
 ---
 ===
 alpha
     beta
 ===
-        const: @(char e)
+        const: e :@char
 ====
 alpha
 === literal content
 beta
 ====
-        const: @(char f)
+        const: f :@char
 ===
 """abc"""
 ===
-        const: @(char eq)
+        const: eq :@char
 ===
 =
 ===
-        const: @(char sl)
+        const: sl :@char
 ===
 \
 ===
-        const: @(char br)
+        const: br :@char
 ===
 [
 ===
-        const: @(char inc)
+        const: inc :@char
 ===
 ++
 ===
-        const: @(char tb)
+        const: tb :@char
 ===
         0
 ===
-        const: @(char want_d) "alpha\n    beta"
-        const: @(char want_e) "alpha\n=== literal content\nbeta"
-        const: @(char want_imp) "from-import"
+        const: want_d :@char "alpha\n    beta"
+        const: want_e :@char "alpha\n=== literal content\nbeta"
+        const: want_imp :@char "from-import"
         if: eqbytes\run(d, want_d) = 0
             return: 1
         if: eqbytes\run(e, want_e) = 0

@@ -26,8 +26,8 @@ OsCase:
             Poison:
                 return: int
                 run:
-                    int: value "text"
-                    @MissingModel: model
+                    value :int "text"
+                    model :@MissingModel
                     return: value
                 end: run
             end: Poison

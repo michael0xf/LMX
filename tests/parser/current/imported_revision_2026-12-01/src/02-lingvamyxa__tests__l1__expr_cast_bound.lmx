@@ -1,6 +1,6 @@
 include: "l1src/p0.lm1.h"
 id:
-    int: x
+    x :int
     return: int
     run:
         return: x

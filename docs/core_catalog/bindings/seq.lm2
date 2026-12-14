@@ -2695,7 +2695,7 @@ seq:
                     #   n (int): Number of positions by which the selected entry moves left.
                     # Usage and sources: help/base_klib.md#method-capi_164756a04184d721
                     ketopt_permute:
-                        c.ketopt_permute(sys\storage(argv), j, n)
+                        c.ketopt_permute(sys.storage(argv), j, n)
             ---
             mixed_const_char_ptr_const_char_ptr_int_ref_ref_int:
                 str_pat_n__prep_to_ref_char:
@@ -3543,7 +3543,7 @@ seq:
                     # an unknown option or an ambiguous long option; ':' if an option argument is missing
                     # Usage and sources: help/base_klib.md#method-capi_267113ae0eade2bf
                     ketopt:
-                        return: c.ketopt(s, argc, sys\storage(argv), permute, ostr, longopts)
+                        return: c.ketopt(s, argc, sys.storage(argv), permute, ostr, longopts)
             ---
             mixed_ref_kexpr_t_const_char_ptr_const_char_ptr:
                 ke_var_x_to_int:
@@ -5872,7 +5872,7 @@ seq:
                     # move argv[j] over n elements to the left
                     # Usage and sources: help/base_stc.md#method-capi_f805820a4f496ba2
                     coption_permute_:
-                        c.coption_permute_(sys\storage(argv), j, n)
+                        c.coption_permute_(sys.storage(argv), j, n)
             ---
             mixed_const_char_ptr_const_char_ptr_csview_array:
                 pattern_input_match_to_int:
@@ -5886,7 +5886,7 @@ seq:
                     # match + compile RE pattern
                     # Usage and sources: help/base_stc.md#method-capi_9a4e35cc19ed9451
                     cregex_match_aio:
-                        return: c.cregex_match_aio(pattern, input, sys\storage(match))
+                        return: c.cregex_match_aio(pattern, input, sys.storage(match))
             ---
             mixed_const_char_ptr_csview_const_char_ptr_int_cregex_replace_aio_pr_d4318f091892:
                 pattern_input_replace_count_transform_crflags_to_cstr:
@@ -6286,7 +6286,7 @@ seq:
                     #   match (csview [ ]): Output string-view array for the whole match and captured groups.
                     # Usage and sources: help/base_stc.md#method-capi_dd4c6120768043c4
                     cregex_match:
-                        return: c.cregex_match(re, input, sys\storage(match))
+                        return: c.cregex_match(re, input, sys.storage(match))
                     # Arguments:
                     #   re (const cregex *): Regular-expression object containing the compiled pattern and capture-group metadata.
                     #   input (const char *): Text or bounded string view searched for regular-expression matches.
@@ -6294,7 +6294,7 @@ seq:
                     #   groups.
                     # Usage and sources: help/base_stc.md#method-capi_e29bd49cbf965bf6
                     cregex_match_next:
-                        return: c.cregex_match_next(re, input, sys\storage(match))
+                        return: c.cregex_match_next(re, input, sys.storage(match))
             ---
             mixed_ref_const_cregex_const_char_ptr_csview_array_int:
                 re_input_match_mflags_to_int:
@@ -6311,7 +6311,7 @@ seq:
                     # return CREG_OK, CREG_NOMATCH or CREG_MATCHERROR.
                     # Usage and sources: help/base_stc.md#method-capi_30b65a9b776c12cd
                     cregex_match_pro:
-                        return: c.cregex_match_pro(re, input, sys\storage(match), mflags)
+                        return: c.cregex_match_pro(re, input, sys.storage(match), mflags)
             ---
             mixed_ref_const_cregex_csview_const_char_ptr_int_cregex_replace_pro_e9b81997bda7:
                 re_input_replace_count_transform_rflags_to_cstr:
@@ -6348,14 +6348,14 @@ seq:
                     #   groups.
                     # Usage and sources: help/base_stc.md#method-capi_c712bd4a776fdb20
                     cregex_match_next_sv:
-                        return: c.cregex_match_next_sv(re, input, sys\storage(match))
+                        return: c.cregex_match_next_sv(re, input, sys.storage(match))
                     # Arguments:
                     #   re (const cregex *): Regular-expression object containing the compiled pattern and capture-group metadata.
                     #   input (csview): Text or bounded string view searched for regular-expression matches.
                     #   match (csview [ ]): Output string-view array for the whole match and captured groups.
                     # Usage and sources: help/base_stc.md#method-capi_6f699756a2a890e5
                     cregex_match_sv:
-                        return: c.cregex_match_sv(re, input, sys\storage(match))
+                        return: c.cregex_match_sv(re, input, sys.storage(match))
             ---
             mixed_ref_coption_int_char_ptr_array_parameter_const_char_ptr_ref_const_coption_long:
                 opt_argc_argv_shortopts_longopts_to_int:
@@ -6377,7 +6377,7 @@ seq:
                     # unknown option or an ambiguous long option; ':' if an option argument is missing
                     # Usage and sources: help/base_stc.md#method-capi_e923c076bc8143ea
                     coption_get:
-                        return: c.coption_get(opt, argc, sys\storage(argv), shortopts, longopts)
+                        return: c.coption_get(opt, argc, sys.storage(argv), shortopts, longopts)
             ---
             mixed_ref_crand32_uint32_t:
                 rng_seed_to_void:

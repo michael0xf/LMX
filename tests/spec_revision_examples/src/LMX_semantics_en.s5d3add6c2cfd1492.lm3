@@ -1,0 +1,12 @@
+Library:
+    const: limit :int 10
+    counter :int 0
+    Settings:
+        width :int 2
+
+Other:
+    Tool:
+        value :int 3
+
+Use:
+    import: @Library @Other

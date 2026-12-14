@@ -1,6 +1,6 @@
 ReadMidiHeader:
-    const: @: data
+    const: data :@
     return: @audio\TinySoundFont\TMLDEF_tml_message
     run:
-        int: length := 14
+        length :int 14
         return: audio\TinySoundFont\tml_load_memory(data length)

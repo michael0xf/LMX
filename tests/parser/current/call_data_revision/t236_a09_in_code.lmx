@@ -1,6 +1,6 @@
 Owner:
-    @int: p
+    p :@int
     return: int
     run:
-        @int: q p
-        return: \q
+        q :@int p
+        return: q@

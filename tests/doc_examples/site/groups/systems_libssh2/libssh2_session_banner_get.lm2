@@ -1,2 +1,2 @@
-const: @char: address := net\ssh\libssh2\session_banner_get(session)
-int: hasAddress := address != 0
+const: address :@char net\ssh\libssh2\session_banner_get(session)
+hasAddress :int (address != 0)

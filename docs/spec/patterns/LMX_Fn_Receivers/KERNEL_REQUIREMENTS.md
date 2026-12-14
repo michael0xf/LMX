@@ -439,15 +439,19 @@ and 2 select scalar products; depth 1 selects rows and requires a base method
 that admits rows. No second automatic Map is inserted. `[*]` without a modifier
 is matmul, and `.(1)[*]` computes corresponding row dots.
 
-TypeRef is a direct canonical descriptor reference. Shape constraints belong to
+TypeRef directly references the complete description: shared for a constant type,
+or created in the evaluating frame's local type descriptor for a computed type.
+Shape constraints belong to
 the complete type; only dynamic Arrays have capacity, describing reserve rather than shape. Parent can
 lead to an ordinary access context with source/lifetime/offset/strides/maps and
 permissions. The primary header remains parent/length/storage. No second reserve
 descriptor is needed for a dynamic Array when capacity=length. A fixed Array
-has no capacity, and all Array declarations already have an instance descriptor.
-A pointer TYPE mentioning that Array creates only its shared TYPE descriptor.
+has no capacity. Array instances are materialized under ordinary place filling,
+after the type and value sources are obtained. A supplied actual suppresses its
+own default; a missing required source is an error, not an empty Array value.
+A pointer TYPE describes its Array target without constructing that target.
 The TYPE branch of `sys.descriptor`
-returns the canonical type description rather than interpreting an integer code.
+returns the existing type-description Structure rather than interpreting an integer code.
 
 RAW/DATA/TYPE/NAME/PLACE/callable roles are not blindly routed through this VALUE
 provider. Their selected contract admits a compatible explicit depth profile or

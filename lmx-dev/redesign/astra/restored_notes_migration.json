@@ -1,0 +1,884 @@
+{
+  "format": "astra-restored-notes-1",
+  "documents": [
+    {
+      "path": "lmx-dev/bootstrap/VERIFICATION.md",
+      "archive": "lmx-dev/old/bootstrap/VERIFICATION.md",
+      "archiveSha256": "6e287d957a8b3fc51767da8b76a0733d98119a5b8d89dad12a6f596ebfa08143",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "8eef5f5a0179b1030589df6a0edfa8e2b79e6e9586cd31a4c304a540eee48bf9"
+    },
+    {
+      "path": "lmx-dev/js-parser/VERIFICATION.md",
+      "archive": "lmx-dev/old/js-parser/VERIFICATION.md",
+      "archiveSha256": "3ac38f1c9e79b9688ef4ccf6efc031dd550698331a90d71db7e3418f8a52737a",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "d1b2ba8fc990038a182836b716db27d659973d82cef700a89a3486a946784a11"
+    },
+    {
+      "path": "lmx-dev/redesign/fable/bootstrap-probe/REPORT.md",
+      "archive": "lmx-dev/old/redesign/fable/bootstrap-probe/REPORT.md",
+      "archiveSha256": "d474a6651e1c8a9748f2e46111c2f1508d9d02c880a4cdf7cc5cb2b499759fc9",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "ecf8d5323a39fee1817e7a050cb55c7fbe43356c5137b959dadcc13c5c3e10fc"
+    },
+    {
+      "path": "lmx-dev/redesign/fable/dot-path-probe/RESULT.md",
+      "archive": "lmx-dev/old/redesign/fable/dot-path-probe/RESULT.md",
+      "archiveSha256": "9815c49863f34a6561b8e4ca18cebc36b8d9754448e5126a4eb0af608e8c0aff",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "c70403b3b2eef1374b8d607345280faad45ac2eb0fcb722124096f1d0cfee6e3"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/DRAFT-REVIEW-LOOKUPS.md",
+      "archive": "lmx-dev/old/redesign/haiku/DRAFT-REVIEW-LOOKUPS.md",
+      "archiveSha256": "dc1079862b3cd07146387f077ab5fbed75173067e2d64f119f7cd43a9f55a554",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "825ee10f5de291639263f208071e07756b1342445250d383720cb6c19858df07"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/FIRST-BUILD-FORMS.md",
+      "archive": "lmx-dev/old/redesign/haiku/FIRST-BUILD-FORMS.md",
+      "archiveSha256": "a2f700599ecfb7a514c861eaef543a655306fafc4748cff9561016052677f4dd",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "lowering",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "7e96b77edae7ffa48a4fd3338b8f3442ca31c898b0ff924ccd1b9db6ed84ac6e"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/MODULE-LEDGER.md",
+      "archive": "lmx-dev/old/redesign/haiku/MODULE-LEDGER.md",
+      "archiveSha256": "aa77e14f38401fbd99c4e6d2d6552608819afd13fd7c81c07fe16b0e1125750d",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "4515466c50c21b55cdb3315fd339d85c33dc465d4a0dac1db03cff8293cd84fe"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/PLAN-RENAME-INVENTORY.md",
+      "archive": "lmx-dev/old/redesign/haiku/PLAN-RENAME-INVENTORY.md",
+      "archiveSha256": "e8063e47b2f44db73a29e8d84a5db4611bcfc4295fe1790c560cd5168b978c5d",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "names",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "785889f28b62f81351d8972d0da8f6acefee5e80ae383df9c3029f6ddc2b9a60"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/PLAN-RENAME-VERIFY.md",
+      "archive": "lmx-dev/old/redesign/haiku/PLAN-RENAME-VERIFY.md",
+      "archiveSha256": "12102fdf342e2cc038b7f5d154f9cb5dbea21556af58f1650d315af8582d74c1",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "names",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "adc1065d1b348484f786b4fc19966e93884a18052810401d6dac724b8d57811c"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/PLAN-V3-INVENTORY.md",
+      "archive": "lmx-dev/old/redesign/haiku/PLAN-V3-INVENTORY.md",
+      "archiveSha256": "7d41a30b144f9cb6427fa69cd9d4f49869faad303a5d2e04909a972a54ff18bc",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "539fc27aecec9bda9a708c8812a34cb086aff04b049deefe25aa7c726c2d9103"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/PROBE-DOC-SEARCH.md",
+      "archive": "lmx-dev/old/redesign/haiku/PROBE-DOC-SEARCH.md",
+      "archiveSha256": "faaa9633162c9dfae7219a8c4fb097580bbae9eb864297dc1d1d2e1363e36d0b",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "c29e9fff0419fb8e03cc712f05bcf639931581069be90106dabebad9ff0f9b83"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/closure-inventory-docs-20261206.md",
+      "archive": "lmx-dev/old/redesign/haiku/closure-inventory-docs-20261206.md",
+      "archiveSha256": "0af6bf782565347f180cfa72269199cd2c18041922947b702180852780ae7496",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "26952e66e421fcb7a716e6a214684079dcb302d3cdf073de2575fc1f0a068daa"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/compile/INPUT.md",
+      "archive": "lmx-dev/old/redesign/haiku/compile/INPUT.md",
+      "archiveSha256": "0e6175c65abc8146ca76055389f5db35923aa0fac7b87a5c28bd0206766e0713",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "lowering",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "b32aa93b2972545f5dea0b3fdeec949ebc9c4e1e76916010fa6a656738d468d4"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/draft-25-modules-review-20261206.md",
+      "archive": "lmx-dev/old/redesign/haiku/draft-25-modules-review-20261206.md",
+      "archiveSha256": "88b2947522614619955a38ee62720f60a9333442e8741f639f06bc54d51e6598",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "259ea4637966c9c244fdc29b3e85a97fa0a7432a9087e68cac1d9c2af0ee1f5d"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/ACCEPTANCE-LEDGER.md",
+      "archive": "lmx-dev/old/redesign/haiku/first-item/ACCEPTANCE-LEDGER.md",
+      "archiveSha256": "cfb990d1380f90f203393f8a6e6b878ace453dd1737be05764a551fdd8e64cf9",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "e9a13b52307c48d5f527a43ef8313ef38c0881d137ca61ae928c7ce811af6059"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/first-item/probes/README.md",
+      "archive": "lmx-dev/old/redesign/haiku/first-item/probes/README.md",
+      "archiveSha256": "5dd74df66158036356e3bdc74764478dd87ee109b05a09aa4a681b9c51dbc91d",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "d6046a4d14bd7323d2ae0bf40343cb1718630781de7dd64e663c072facf8487a"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/general-form-audit-20261206.md",
+      "archive": "lmx-dev/old/redesign/haiku/general-form-audit-20261206.md",
+      "archiveSha256": "6a5d06cf6cee8d0d7711528f230cee515ddf066a152030f181c1d3d3d06cd1ea",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "11c20bbb2e3b61bbf1a47f60294a24ecdc8e2993763f840484231e6c60aef8ba"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/group-names-table-20261206-v2.md",
+      "archive": "lmx-dev/old/redesign/haiku/group-names-table-20261206-v2.md",
+      "archiveSha256": "ff8714edf84dd11b1afe8a6c7e60de4ba4959ed3199c8ead20ce1843ae7347c2",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "names",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "f58f1c09f45bc009232563a006779f671c4a67ca44aef4d5e53dfd3de1ad0b3f"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/group-names-table-20261206.md",
+      "archive": "lmx-dev/old/redesign/haiku/group-names-table-20261206.md",
+      "archiveSha256": "5b024beea3a325cc551170add27dadf459bf2735243100e94f7a4e542929f119",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "names",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "cc7b41d01d0e3926b968c774ac931af76691e30b86be17626faf7f06bf4e0f03"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/handoff-20261210/README.md",
+      "archive": "lmx-dev/old/redesign/haiku/handoff-20261210/README.md",
+      "archiveSha256": "fac525b7df0801499eb7e40c0cd072543f0155b742b56e9bc37667a0589c118b",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "8b1bf53e6458db2b1548140631ff0deea112041d60536137d25f12d3de885805"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/handoff-20261210/carrier-plan.md",
+      "archive": "lmx-dev/old/redesign/haiku/handoff-20261210/carrier-plan.md",
+      "archiveSha256": "96690234219964c0eb12d6c765864a97d3d901429390543c2d3da3e44014d5d8",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "lowering",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "4b93765cdb10397bd300bffde7551562c9391503322ca49d79251185b52f1efd"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/handoff-20261210/facts-mix-root-and-empty-quote.md",
+      "archive": "lmx-dev/old/redesign/haiku/handoff-20261210/facts-mix-root-and-empty-quote.md",
+      "archiveSha256": "736f8710b4f0a2d3f234078cee5be3983ee243f93306968a0a3975971c7cb682",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "a597e9d4002ef67c2f4e2fb9d40215569a0018f47c9d596140c9070e8e00ce89"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/nesting/APPLIED.md",
+      "archive": "lmx-dev/old/redesign/haiku/nesting/APPLIED.md",
+      "archiveSha256": "cc76ca25b78bed9e7aa00455bbe44720b77b8240c07838599e58ee3d01fa618d",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "f00b3a87534fc9bf337e6b44f9f5d6ae9c3859fefa309122c2650a835160cd26"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/nesting/REPORT.md",
+      "archive": "lmx-dev/old/redesign/haiku/nesting/REPORT.md",
+      "archiveSha256": "5bb3c013bfd19840f1f4867ffcdd4ee8037ef3f6b9088c1fde69ca068a7f9474",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "1cc32bbd50ed59fb8dd75f32231ed1d83c8c56c8879de656c5f26051d8279d53"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/README.md",
+      "archive": "lmx-dev/old/redesign/haiku/old-p0-check/README.md",
+      "archiveSha256": "aba1e01780285ca966fae5320f623ade70c70ceb112409a4ad646ae99cb7c04e",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "8cb2699c46e364e0ff892ef9c6b85f07ea8be41e11477247c5b60586c9c01b94"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/REPORT-blank.md",
+      "archive": "lmx-dev/old/redesign/haiku/old-p0-check/REPORT-blank.md",
+      "archiveSha256": "1c5848974d22a877513abf08945d271d58ab804603936fb4a061afee5e24156b",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "b75cb246a80c65a9420380031553a1d1d5912033517781e58974b249cfe324b0"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/REPORT-closers.md",
+      "archive": "lmx-dev/old/redesign/haiku/old-p0-check/REPORT-closers.md",
+      "archiveSha256": "9f9aeec7a7c78c1984e0665863314823a8842e5f94985c34d255da56edb7a03e",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "e98c766e3cb03f479e4360af03e46e477b80eb2fc32ebd1fb321e368ea47e9c2"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/old-p0-check/REPORT.md",
+      "archive": "lmx-dev/old/redesign/haiku/old-p0-check/REPORT.md",
+      "archiveSha256": "b231f133e3ed22b0d9735461be45c847df3ca588c801e0c7a05903b7e8ad024f",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "9d9a7ed90ede83c3ead8f94719a601a5b137e22a6a618f92165125a56a6318f2"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/operators-inventory/REPORT.md",
+      "archive": "lmx-dev/old/redesign/haiku/operators-inventory/REPORT.md",
+      "archiveSha256": "84fd775ca31f9193219b0e67236ebb85e9b1708e9fa0b869b6601314f1afeb7c",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "operators",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "fd71391e08204aa9b4a08b34d1e95e25d368f3871928ae4a28fb254d8419f5df"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/operators-inventory/SITES.md",
+      "archive": "lmx-dev/old/redesign/haiku/operators-inventory/SITES.md",
+      "archiveSha256": "eba133eba202c6036648c4ed0e4064c9afab1647eac163a1a9359c1fa5cda1be",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "operators",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "41e6b0da8d87dd70664c9f5a8f68a5acd480bdb87d40d50560bfe8ca6c8e96a9"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/p4-handover.md",
+      "archive": "lmx-dev/old/redesign/haiku/p4-handover.md",
+      "archiveSha256": "08d67a6bd70e6e66eb592337966678f42862e1ff1a5c650cbada2decb28dd320",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "lowering",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "a2a49ea3164cd62d8d3fcacc7357b67ae36a4f06818347ccc64f91dc49478ce9"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/AUTHOR-SET.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/AUTHOR-SET.md",
+      "archiveSha256": "317fc258b91115a80341185d24b97d62cbca36a0cc2b768795b14e1817e549d7",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "9beb572f3b693096a074125117b4d9ad8f89b5b6cbda852d86a677cf739dd4c4"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/DIAGNOSTICS.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/DIAGNOSTICS.md",
+      "archiveSha256": "f42194fdf2f433b6bf173b4acdeda9ee72d1ba1b096244983effc66f397e3d8a",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "c5b643b826554ceeeebace50d233c86e94d91e6d442100b07e48bde7a8531e81"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/FORMS-IN-DOCS.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/FORMS-IN-DOCS.md",
+      "archiveSha256": "1cfd458a8e27947cecf3827712cd67657cd1f16653f4c34470352308b7d2f442",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "df9a16f3908e3f11cf4a75632f9da9eaa134ca516d1a7db3e2407726b91b466f"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/GRAPH-builder-map.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/GRAPH-builder-map.md",
+      "archiveSha256": "1d8ffe89acb3b95714e9128a78eb189fe5add8798ddf548a18d2e0d9e378d2c8",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "0ca2fef74ddc0656b0c8d05ae372c4a4c384d44798cfeee8d375fc49e3ace462"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/GRAPH-tolmx-map.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/GRAPH-tolmx-map.md",
+      "archiveSha256": "00ae6342301efd711d6d9c18d8d9664c60006d41ee4af072e57a371c64605dab",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "007735cc545c85095e8378fd4bde14cc0e7f876f711b40e25e261d0176715ab0"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/GRAPH.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/GRAPH.md",
+      "archiveSha256": "0edf9342f709c4ca6da9424fd66c89dba7c6afb7f2f91270995e026b721eaa83",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "1aecddf1141b2a3edcb43a0695225f200ab3f28ebd31e82fe7662e9ea1a3234b"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/GROUPS.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/GROUPS.md",
+      "archiveSha256": "0dc670e8d17d9b1aa8693e6450723258394e05b68a26ca40cee4def7288e4c8e",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "26c24bb27b95370f9740418e09b41fa122a6ea8f10f1b6c7c6bd5967331563c3"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/H27-ASSIGN-SHORT-FORM.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/H27-ASSIGN-SHORT-FORM.md",
+      "archiveSha256": "e0dafc36d7db1811f9061f368b04a7b8ccc8f9de0a8912e72533bd969924c461",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "dfcf7ecbb5cc2ccf262c3449b2b78beb3af895c9efd289af3f48be2d0dd399d5"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/INVENTORY.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/INVENTORY.md",
+      "archiveSha256": "c3ccc736b3cf7422d86aceef8e5ae319196fce9544a8468337832604fd8369a7",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "40a14aeb87a85b69da3c28a74a20e8265dbbdc5d5ba58b7fb912b6a2d11307f4"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/REPRESENTATION.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/REPRESENTATION.md",
+      "archiveSha256": "045e30c3acf5d6c93301626df20f608925abea6d09ea16cbf1e685a8e864bf04",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "names",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "d1b4862560c1c467aa0949063571e7c1b0db6fa358f6966c99a4436ebc75a937"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/author-cases.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/author-cases.md",
+      "archiveSha256": "0a02c7289d89b81b94effce67902664b930dc057ddd17e4d239f9f8e4d553740",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "3ffe89a634d2300d6942459621371cc1fb4790ae8990bf20d7496e6324ad8bab"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/author-set/README.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/author-set/README.md",
+      "archiveSha256": "1d20d146afdf27e7be0d9e6bcd35de1476304ec7cda5eae10a90888747adb45b",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "009e1ba6a6b6c06f2a9ee6ef1f6a35e5c8a7eaebd6b291bc38f7c735c3794f46"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/author-set/STEPS.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/author-set/STEPS.md",
+      "archiveSha256": "59967b00b202cd3271098f4f41ebd5579752f19771defd4ff404476799622dc5",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "15c6038f4c456a52f546f16591e5ba7234ecc6d48e292fe2d58d217f22757d80"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/p0-module-map.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/p0-module-map.md",
+      "archiveSha256": "d22eda99aa6d7ed795b172ff3e90b736115b2541d78a66e9d5d243222b2e347f",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "e8d3b1b971b590426d27b34ba5f4ea2f1d54130b9daf916f6c050ea5e7ec777a"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/parser-port/trailer-sites.md",
+      "archive": "lmx-dev/old/redesign/haiku/parser-port/trailer-sites.md",
+      "archiveSha256": "24f2ef87c09302c0fce9101a134a591eb977531d09d00e49dcd4b4ea22900653",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "79b112709a732a299ae158c6aa4e25b3676b23057b740826f7251ca434201a0c"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/reparent-differences-20261206.md",
+      "archive": "lmx-dev/old/redesign/haiku/reparent-differences-20261206.md",
+      "archiveSha256": "1de41a922c7f3c098d384ed493b826890481d22ae6ff035ef93e289f6b113202",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "beb1760dad0fe2fb59d230f85a804f5a419df7c09c9c95b057b22de5ae5205c5"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/CHECK-SOURCES.md",
+      "archive": "lmx-dev/old/redesign/haiku/stage-0/CHECK-SOURCES.md",
+      "archiveSha256": "cb153214474bd3075875d08db5c0bc0181daca7c49a2a5276c0daa37ed78a418",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "cbdd9efd4390f00414c69d72a48f092f276a32eb9f8338966136d4086e82c8cc"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/CLOSURE.md",
+      "archive": "lmx-dev/old/redesign/haiku/stage-0/CLOSURE.md",
+      "archiveSha256": "b3282b6ddbbbddcc6c7c5fcf050508a4290e1d793e413577a9309ea189facd00",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "7dde352943680a9c3f798c84f9ef4aa3251007e830b0ad1166a467816890059c"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/FREEZE.md",
+      "archive": "lmx-dev/old/redesign/haiku/stage-0/FREEZE.md",
+      "archiveSha256": "874b38deb074cb5c3fd93fb9b5c78598bdfe23f90fcd000f8888983ffadafa61",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "75d4988fd2007e0940392ac6ef7e04a8194b2271032b6748e421c686cd323aec"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-0/mechanisms/BRIEF.md",
+      "archive": "lmx-dev/old/redesign/haiku/stage-0/mechanisms/BRIEF.md",
+      "archiveSha256": "0a3dfd92dfda5547951f4b8104c82cea4810091d0a4fb79b2d9aae1b90c0f9ab",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "0315744409c17eb30df91f5613f207868f0a9ea016460f228b19606cd1f48470"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-1/COVERAGE.md",
+      "archive": "lmx-dev/old/redesign/haiku/stage-1/COVERAGE.md",
+      "archiveSha256": "211ccb59b03a53a266a86a8c483e46eb7a33bf614a219fedcf745ab096b93d7d",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "eed323596d7b057f65fc54c5475ecc33844fced90711499884f8855364045864"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-1/EVIDENCE.md",
+      "archive": "lmx-dev/old/redesign/haiku/stage-1/EVIDENCE.md",
+      "archiveSha256": "c6ae867ba70d57bebddbff393067d3ca31f679b82b63b49d8dfe0ff5e8d8a4b9",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "86cf202603c794f6c1cce82b87e5d86c8b23374f9be9e128016442b955fedc0f"
+    },
+    {
+      "path": "lmx-dev/redesign/haiku/stage-2/COVERAGE.md",
+      "archive": "lmx-dev/old/redesign/haiku/stage-2/COVERAGE.md",
+      "archiveSha256": "27dc9fda3358e16093111b9da6085410c54a13bb6b0409b38e3290a7573b5a88",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "ca92b067d08e8e51461749348ce54146bee1ee46ed341ae3e755ac34ce9260ac"
+    },
+    {
+      "path": "lmx-dev/redesign/opus/HANDOVER-CHECKS.md",
+      "archive": "lmx-dev/old/redesign/opus/HANDOVER-CHECKS.md",
+      "archiveSha256": "0bb76fd70c761b4588508f1de013dfb43626fa15abbb892e6ac7dee6c7d19857",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "cad61740c4110c68077570d250f5435b19a68b9feb875148a85c905adb41f51f"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/c-door/README.md",
+      "archive": "lmx-dev/old/redesign/sonnet/c-door/README.md",
+      "archiveSha256": "34f449131932eaf1ed6625e811a6d21386873b0f5c9f807624e5189b44fa7027",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "lowering",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "cdda783fecb94243d3814d49ccf43b84909224abb59fb22f3b907e947056ea9b"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/closure-inventory-code-20261206.md",
+      "archive": "lmx-dev/old/redesign/sonnet/closure-inventory-code-20261206.md",
+      "archiveSha256": "668067d1ee313a2509a5f2d1863cc39c3c0675959449773516bb0d011f2b82a7",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "tools",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "1b26191fc5f381abf055cc64a7bd00a7d602db69867bad2733767eb5ba67704e"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/gate/FEASIBILITY.md",
+      "archive": "lmx-dev/old/redesign/sonnet/gate/FEASIBILITY.md",
+      "archiveSha256": "681416b6a70abbfa4b9f76ec5572b3aae868144abaf2d785776ce72879b9ed2d",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "4fed9c45b3c4a3a3ac74ca99352a5e3569aff183e6a7bdf5f8097f8dee483315"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/handoff-20261210/README.md",
+      "archive": "lmx-dev/old/redesign/sonnet/handoff-20261210/README.md",
+      "archiveSha256": "2fb0b8005502430d4560aaf834028e8b11349129db6afcb69b03cba26c1ee212",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "dbd69aa668ce6eb4a2a7330f93bd6f3cb8e5899263e29bb85a221faedd1fcefa"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/lowering/STATUS.md",
+      "archive": "lmx-dev/old/redesign/sonnet/lowering/STATUS.md",
+      "archiveSha256": "e0da0e738232352fa2f3593df0f7fa572e52301087a5e8ec99daec6bc26ecbd4",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "lowering",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "440e0ff399ba3566df152b4832cae726c3788aa04d60fb02d44c8e63ca8151bb"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/HEADS.md",
+      "archive": "lmx-dev/old/redesign/sonnet/parser-port/HEADS.md",
+      "archiveSha256": "ad358f9b9204e0c263d1d2fadf61061e3ef97f778404b09facfbf3245076e59c",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "names",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "7445d450cf77eeab4005898f82f45f93714822da1b1b1f199faea6749070344d"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/P0-SCOPE.md",
+      "archive": "lmx-dev/old/redesign/sonnet/parser-port/P0-SCOPE.md",
+      "archiveSha256": "769809d0c3b8d33cf7e926fa3eeff8197e3b061a72ad52abf1a09ba5d1a13198",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "5090b0d44a21375daedbeeeb6691e31366add8c4611432145d83487cfb4a8f46"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/POSITIONS.md",
+      "archive": "lmx-dev/old/redesign/sonnet/parser-port/POSITIONS.md",
+      "archiveSha256": "06a5212d26b27b96b7275955e058bc278433bdf7e30d4c8db1ba129ddce90337",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "names",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "8e2c2aad22e8e322fd8370a208983ab43c7326d7bbd6c1f2ea536c2e314cf00c"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/SEMICOLON-TAIL.md",
+      "archive": "lmx-dev/old/redesign/sonnet/parser-port/SEMICOLON-TAIL.md",
+      "archiveSha256": "fd4388c7dd446ddd99981e1966e27ed9f25b3cd8d4ddb577b3c4784c50cadc5c",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "68fe68aea34c11809fcca39fe867ca62d53c9c090dbf83f861c2cd65f4fb450a"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/SEPARATOR.md",
+      "archive": "lmx-dev/old/redesign/sonnet/parser-port/SEPARATOR.md",
+      "archiveSha256": "98d3823bab2d4be7d2ae5fdd132ebea9f3b5e8bb9de056e81bd813290117afc4",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "c5acedbbf2a590dc11a97ec37752658d787f17f6f044b4fe118bb0873a1af459"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/STEP2-PLAN.md",
+      "archive": "lmx-dev/old/redesign/sonnet/parser-port/STEP2-PLAN.md",
+      "archiveSha256": "e94f8a8ddd8d29ff4bdcdf1cb559259ced7525be7ed0344eee9d57f27ced4bf3",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "b47d46623f7ae0652d785bef8fda7cc3f9215163f54909482578e27843e894d0"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/parser-port/STEPS.md",
+      "archive": "lmx-dev/old/redesign/sonnet/parser-port/STEPS.md",
+      "archiveSha256": "72314b18dc62568363da13aa4c4cd498df7ce041c33291d2cb216ae0df66324c",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "parser",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "46bf241b953376bc7b19e0653d83807849ecb72c8c984325f23283672dc75a63"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/rename/README.md",
+      "archive": "lmx-dev/old/redesign/sonnet/rename/README.md",
+      "archiveSha256": "20fba7ebfd2c59fd66ff1fce65826b2d5e4d1b1367d3953040db6540f6d075f8",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "names",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "149355383a25684c3a2f6186221a32291b1eee47ae1ac0a21868d39e1c5e581a"
+    },
+    {
+      "path": "lmx-dev/redesign/sonnet/stage-0/README.md",
+      "archive": "lmx-dev/old/redesign/sonnet/stage-0/README.md",
+      "archiveSha256": "cbc9be8ca778f5a6bec1606888f62510dd35e929f713e6c253abb99a4f28a5bc",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "88eed7f7a8d54a5133c34bbc571e2bffce975071a8fcf562f5e2b26a6403c0cf"
+    },
+    {
+      "path": "lmx-dev/redesign/terra-dot-kernel/PHASE-MAP.md",
+      "archive": "lmx-dev/old/redesign/terra-dot-kernel/PHASE-MAP.md",
+      "archiveSha256": "1d4269bd587a83872afb5bc7d6a9f40f88e0856d6bf7e9266e031eb953a50e12",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "9958ded5e33afd8419b38d9f7ee8e28df5d9fdfb8efa0c8987ee3ef8cd7a2fb6"
+    },
+    {
+      "path": "lmx-dev/review/09-Dec-2026-Astra-kernel-draft.md",
+      "archive": "lmx-dev/old/review/09-Dec-2026-Astra-kernel-draft.md",
+      "archiveSha256": "ec1de3e4e8004f398ebe1dbac48d59878e5c1c97f1fdd16bd8a45d52c26e2005",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "b5880061fee4f1feed4c7d17284ce926c6c884c87ab9b18faa8c030236056287"
+    },
+    {
+      "path": "lmx-dev/review/2026-12-07-astra-kernel-draft.md",
+      "archive": "lmx-dev/old/review/2026-12-07-astra-kernel-draft.md",
+      "archiveSha256": "efd5751d34ada43fc7bd54e884a2ada0c03d4838a3944f95f6fc2023e417e898",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "c9bae3de0cdfdf54362307225b9794277a7e681871a7a77635a1c97b1c1f503a"
+    },
+    {
+      "path": "lmx-dev/review/2026-12-07-astra-reproductions.md",
+      "archive": "lmx-dev/old/review/2026-12-07-astra-reproductions.md",
+      "archiveSha256": "74d4e676f80e28004e2c45287c632a58f043937b93cc35420abfe61452d94acd",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "68bacf6f24cab8c4dcf2810fa0718326b51ee8f8ac89e47b19a3fa0453b7ff66"
+    },
+    {
+      "path": "lmx-dev/review/2026-12-07-fable-kernel-draft.md",
+      "archive": "lmx-dev/old/review/2026-12-07-fable-kernel-draft.md",
+      "archiveSha256": "901546634da6f0315d12ac705c6f5c1b0d539dcac06a222dbe0e84160e41e1e4",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "6d7f2286cd4ea9abd70b859ee8f2dd59120a57e9c857267b7578a3a1fd9069c9"
+    },
+    {
+      "path": "lmx-dev/stage-0/ACCEPTANCE.md",
+      "archive": "lmx-dev/old/stage-0/ACCEPTANCE.md",
+      "archiveSha256": "38fb7fb6dbd055648718ee558231f6f27efb15f03689086aa1c9253f51da938f",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "9c6de2e5b36149f7730fea098217461ce87a8fdbb7c02ac4a1f1f6c43bc3cde5"
+    },
+    {
+      "path": "lmx-dev/stage-1/ACCEPTANCE.md",
+      "archive": "lmx-dev/old/stage-1/ACCEPTANCE.md",
+      "archiveSha256": "9c86b993fb25c1415e4fee2da39af7e749492f42f7c028191fc8a89a3e770618",
+      "action": "replace-obsolete-receipt-with-current-revalidation-map",
+      "topic": "acceptance",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "97ae4ae0a359dea1679ef8d70ac217386377aba6907ecf81296844334b199504"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/00-LMX-START.ru.md",
+      "archive": "lmx-dev/old/redesign/astra/00-LMX-START.ru.md",
+      "archiveSha256": "724d5f65bf9af8f3d28607d6957963459307c517416a49da15f13587edcc8f48",
+      "action": "current-thematic-route",
+      "target": "02-LMX-repair-map.ru.md",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "4c5d670c73d87034e8b5f31eb5988bf3b5ce5b57d7ee4ca258d19ac6aad7ab51"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/03-kernel.ru.md",
+      "archive": "lmx-dev/old/redesign/astra/03-kernel.ru.md",
+      "archiveSha256": "3db0ab743edb8a6b7df4ad8b21264cf3c1dc330a8920fcf419a1abb629994cf4",
+      "action": "current-thematic-route",
+      "target": "03-KERNEL-3-ARCHITECTURE.ru.md",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "d17a617823c3f6cd821b3fd8414e9792ec20cc182f4979df77b6db0b98298c95"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/04-values.ru.md",
+      "archive": "lmx-dev/old/redesign/astra/04-values.ru.md",
+      "archiveSha256": "cf0d938e0694a29e459589cc700be2e1a9b866e14a9dd9d3109d131b5ea4e9fe",
+      "action": "current-thematic-route",
+      "target": "03-KERNEL-3-ARCHITECTURE.ru.md",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "2cd2f9295f12a7a805ca0768abb30996649391bde9604cc9fda870859ede5144"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/05-bugs.ru.md",
+      "archive": "lmx-dev/old/redesign/astra/05-bugs.ru.md",
+      "archiveSha256": "da273c2c0b21a33686af49eab830cd82c3b555bf4ffaea6a9d8d43d28866ee9a",
+      "action": "current-thematic-route",
+      "target": "TOOLS-RESTORATION.ru.md",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "052436f164df9592cf9ed927817b02879e89693c662c4c8944102131048ac922"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/06-kernel-copy.ru.md",
+      "archive": "lmx-dev/old/redesign/astra/06-kernel-copy.ru.md",
+      "archiveSha256": "9bde7e815425a46d40df9b4a97a734b7c02d61e18ed279ce797581122b4a7437",
+      "action": "current-thematic-route",
+      "target": "03-KERNEL-3-ARCHITECTURE.ru.md",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "f9666654bc825d581830b316c45bf826f7b3c8d73af51e01b89247d0169dc6f0"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/07-tests-python.ru.md",
+      "archive": "lmx-dev/old/redesign/astra/07-tests-python.ru.md",
+      "archiveSha256": "c870b9bb07fc1be0b1aa0814b5d2466c6ae911f0747f7b29395501f7e5cb44f7",
+      "action": "current-thematic-route",
+      "target": "TOOLS-RESTORATION.ru.md",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "d657feef9242e79777117d2d41237a0c5107ac75e06ef7129a44908521fd73d1"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/ACCEPTANCE-FIRST-ITEM.md",
+      "archive": "lmx-dev/old/redesign/astra/kernel-draft/ACCEPTANCE-FIRST-ITEM.md",
+      "archiveSha256": "21751c62d81d24acc5cbcad27880c98444a274063193402cd1847ab2d6eefcdc",
+      "action": "aligned-copy-current-status",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "56e8d3cfe911630f0ec59f09af9307001288ea61b6b32d6b02e5130f563a769f"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/HANDOFF.md",
+      "archive": "lmx-dev/old/redesign/astra/kernel-draft/HANDOFF.md",
+      "archiveSha256": "8351897d0976a24f85ed6d0b044132c454d9480d2c2dc172eb6393f4d072a2ee",
+      "action": "aligned-copy-current-status",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "a3b79d6511d1c83c04fb7f47ad23e99eaf8060f92004407a8b47b3bcddcbdcb3"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/PORTING-RECONCILIATION-SITES.md",
+      "archive": "lmx-dev/old/redesign/astra/kernel-draft/PORTING-RECONCILIATION-SITES.md",
+      "archiveSha256": "d16e32070b2bd79256a5f2651a3a29558e7d91b47d493780b7ea06474f0b6399",
+      "action": "aligned-copy-current-status",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "b9935ae848170a00834dcface9a02ad31024556272abe23453824ac908d1bf66"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/PORTING-RECONCILIATION.md",
+      "archive": "lmx-dev/old/redesign/astra/kernel-draft/PORTING-RECONCILIATION.md",
+      "archiveSha256": "0d05dcf7c8ab3aba53c72ab1b115c39b80380781b5c61efd08963dbc139ca7e5",
+      "action": "aligned-copy-current-status",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "6961e40ec2288e491e86bcfde4432f518528fe9ee5e7d8c1aa5601fc474e937b"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/PORTING.md",
+      "archive": "lmx-dev/old/redesign/astra/kernel-draft/PORTING.md",
+      "archiveSha256": "e17c4239796d0197e097fede28ba11660d1c131d775673d9622b7a9eee9bd97c",
+      "action": "aligned-copy-current-status",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "5867dfc35117301694d4aa2ff45c5a2523485eae463e6415fff2bfa7e294953e"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/README.md",
+      "archive": "lmx-dev/old/redesign/astra/kernel-draft/README.md",
+      "archiveSha256": "1c9eca61d7454e4621492f22edf8ff8930025620c114c5dd6fc54c4b46b39a27",
+      "action": "aligned-copy-current-status",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "37db67b6c71bc6e27a7f821f315123cec1756691b067e3614a74664f77977bce"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/VERIFICATION.md",
+      "archive": "lmx-dev/old/redesign/astra/kernel-draft/VERIFICATION.md",
+      "archiveSha256": "4da17f1b3f3e1b03c0623d066ad74d94e873e0441ac17fcb414099b13513abdc",
+      "action": "aligned-copy-current-status",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "b52459c30dcf0dba36c545ea3f17c59651ab03d96da279cf56e258b14f7c9483"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/kernel-draft/tests/parser_random-coverage.md",
+      "archive": "lmx-dev/old/redesign/astra/kernel-draft/tests/parser_random-coverage.md",
+      "archiveSha256": "ba36f6c9143d5aafcb1ab558e8050b39ed53f7622237bbc7a5169eed2657c8c1",
+      "action": "aligned-copy-current-status",
+      "runtimeStatus": "NOT_RUN",
+      "activeSha256": "ec171aebfa284f86b799e2a9a3e4c887854663a815025af34d4363c9dd9dd6c3"
+    },
+    {
+      "path": "lmx-dev/C99.md",
+      "archive": "lmx-dev/old/C99.md",
+      "archiveSha256": "b67f2452b486492ac3c3776d621e16d80b2a5416ab77da3022f722ba693da33f",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "ca2ee5fa7c02492a4a665055a9fea8cbeb3775a1696332e7affceb1ebba2acef"
+    },
+    {
+      "path": "lmx-dev/bootstrap/README.md",
+      "archive": "lmx-dev/old/bootstrap/README.md",
+      "archiveSha256": "b4a377de7460407cafaf034edffe0d6e17d8d36045141493c4489f9a8398cb2b",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "72bcb4911777a1a3ef66551413bdbb404b5894febef9e21887ebfa795b688f3f"
+    },
+    {
+      "path": "lmx-dev/gate/README.md",
+      "archive": "lmx-dev/old/gate/README.md",
+      "archiveSha256": "495fbafca04973346fa116961d8c7a5103da94e334d7cf8c58bdf26494d46bd1",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "49f3b4055cbada8ebf0055ac92f387d409ca5fc553db442f9cc5bb1da172412a"
+    },
+    {
+      "path": "lmx-dev/js-parser/README.md",
+      "archive": "lmx-dev/old/js-parser/README.md",
+      "archiveSha256": "b59503b4aae7a7dce104a5554c8d12dfa0c28914d4a2a5c157f8347a4d2a5bd9",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "9bd200d6cb45213558c3866bd845cd26174cfe09b978c46f4540a7c00fe320d8"
+    },
+    {
+      "path": "lmx-dev/redesign/OCCURRENCES.ru.md",
+      "archive": "lmx-dev/old/redesign/OCCURRENCES.ru.md",
+      "archiveSha256": "a8485aeea15610c5acf492b7bd76159cc5752d276961b366b0bf4e713bf09e83",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "12b9a69d9096e01562bea9bbbc38340fe37781c67e98c8b66d8d6894021bbdea"
+    },
+    {
+      "path": "lmx-dev/redesign/astra/LMX-choose-plan.ru.md",
+      "archive": "lmx-dev/old/redesign/astra/LMX-choose-plan.ru.md",
+      "archiveSha256": "8887f6ff38f9d78e2cfc82fc7ca2055f55e4b5ba1ed957cca1e31dd5c6da2387",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "64cf4707cd94a2d9ea706b74b3b7900319f0bf6b49594f63e85e60cc9b415bfc"
+    },
+    {
+      "path": "lmx-dev/redesign/fable/01-kernel-2.ru.md",
+      "archive": "lmx-dev/old/redesign/fable/01-kernel-2.ru.md",
+      "archiveSha256": "8eba72ab7c3baa5e01cafc90012a7ff275d7e7d5aa373d0b657d0e8ee505c92f",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "e55dfd05285c5fae6e178378b36f4d952e216489825b342aaab2cd3f497a4bbd"
+    },
+    {
+      "path": "lmx-dev/redesign/fable/02-mcp.ru.md",
+      "archive": "lmx-dev/old/redesign/fable/02-mcp.ru.md",
+      "archiveSha256": "827eb011e2a32bda05f79feec44f5830aa617bb68eaab6de4d725ed709e44f61",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "bb12565b89ac553f792880a55a309c1b9643505be653ac949e6ed74721a2884c"
+    },
+    {
+      "path": "lmx-dev/redesign/fable/README.md",
+      "archive": "lmx-dev/old/redesign/fable/README.md",
+      "archiveSha256": "989ea59d79562f1eeb2dee4304c7b6b7be1a43019f6fe8bc26e3acb50aed5d43",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "d1f2c300ece05cb071a893f94611df5dfccb6702a98a342b8f27ce6ac84dc4f1"
+    },
+    {
+      "path": "lmx-dev/redesign/finally/README.md",
+      "archive": "lmx-dev/old/redesign/finally/README.md",
+      "archiveSha256": "fb2118865d5d6c8a9f619329a2c8fb98e962db73aa77f7a99265f8b714e6f35b",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "470f08e04d647b8b221e8a85058b5a9c4b0630adf6efd6a5da3a95c9350bd127"
+    },
+    {
+      "path": "lmx-dev/review/README.md",
+      "archive": "lmx-dev/old/review/README.md",
+      "archiveSha256": "fa39dcd34fb6ce9612b47e03a4b833fdf3f7ea913422d418911eb000800a4397",
+      "action": "current-plan-or-tool-instruction-rewrite",
+      "activeSha256": "8bfaf2b7028e600ed057a926ca207f55cd4c59f5ab90b874fd4320f8925ae875"
+    }
+  ]
+}

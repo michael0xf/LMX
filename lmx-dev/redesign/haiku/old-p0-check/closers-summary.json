@@ -1,0 +1,526 @@
+{
+  "revision": "691552c04024947243bdf5efb0ebebfd2ad86e9e",
+  "producer": "d1da669cb08b35edc8e97f03ce56ad89bc0abc60ff3f8bce7d618417ea99d17c",
+  "files": [
+    {
+      "file": "lmx-dev/kernel-draft/kernel/arena.lm2",
+      "status": "accepted",
+      "places": 3,
+      "blank": 0,
+      "dash": 3,
+      "detail": {
+        "runs": 7
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/arrays.lm2",
+      "status": "accepted",
+      "places": 1,
+      "blank": 0,
+      "dash": 1,
+      "detail": {
+        "runs": 3
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/calls.lm2",
+      "status": "accepted",
+      "places": 4,
+      "blank": 0,
+      "dash": 4,
+      "detail": {
+        "runs": 9
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/checkpoint.lm2",
+      "status": "accepted",
+      "places": 1,
+      "blank": 0,
+      "dash": 1,
+      "detail": {
+        "runs": 3
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/child.lm2",
+      "status": "accepted",
+      "places": 5,
+      "blank": 0,
+      "dash": 5,
+      "detail": {
+        "runs": 11
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/clock.lm2",
+      "status": "accepted",
+      "places": 7,
+      "blank": 0,
+      "dash": 7,
+      "detail": {
+        "runs": 15
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/collection.lm2",
+      "status": "accepted",
+      "places": 28,
+      "blank": 0,
+      "dash": 28,
+      "detail": {
+        "runs": 57
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/deliver.lm2",
+      "status": "accepted",
+      "places": 13,
+      "blank": 0,
+      "dash": 13,
+      "detail": {
+        "runs": 27
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/execution_roots.lm2",
+      "status": "accepted",
+      "places": 1,
+      "blank": 0,
+      "dash": 1,
+      "detail": {
+        "runs": 3
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/executor.lm2",
+      "status": "accepted",
+      "places": 13,
+      "blank": 0,
+      "dash": 13,
+      "detail": {
+        "runs": 27
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/executor_mail.lm2",
+      "status": "accepted",
+      "places": 16,
+      "blank": 0,
+      "dash": 16,
+      "detail": {
+        "runs": 33
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/graph.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/graph_transfer.lm2",
+      "status": "accepted",
+      "places": 19,
+      "blank": 0,
+      "dash": 19,
+      "detail": {
+        "runs": 39
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/layout.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/manager.lm2",
+      "status": "accepted",
+      "places": 8,
+      "blank": 0,
+      "dash": 8,
+      "detail": {
+        "runs": 17
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/manager_running.lm2",
+      "status": "accepted",
+      "places": 5,
+      "blank": 0,
+      "dash": 5,
+      "detail": {
+        "runs": 11
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/message.lm2",
+      "status": "accepted",
+      "places": 7,
+      "blank": 0,
+      "dash": 7,
+      "detail": {
+        "runs": 15
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/names.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/orphan.lm2",
+      "status": "accepted",
+      "places": 11,
+      "blank": 0,
+      "dash": 11,
+      "detail": {
+        "runs": 23
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/ownership.lm2",
+      "status": "accepted",
+      "places": 6,
+      "blank": 0,
+      "dash": 6,
+      "detail": {
+        "runs": 13
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/platform.lm2",
+      "status": "accepted",
+      "places": 15,
+      "blank": 0,
+      "dash": 15,
+      "detail": {
+        "runs": 31
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/post.lm2",
+      "status": "accepted",
+      "places": 22,
+      "blank": 0,
+      "dash": 22,
+      "detail": {
+        "runs": 45
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/process_deadline.lm2",
+      "status": "accepted",
+      "places": 4,
+      "blank": 0,
+      "dash": 4,
+      "detail": {
+        "runs": 9
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/records.lm2",
+      "status": "accepted",
+      "places": 12,
+      "blank": 0,
+      "dash": 12,
+      "detail": {
+        "runs": 25
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/reparent.lm2",
+      "status": "accepted",
+      "places": 20,
+      "blank": 0,
+      "dash": 20,
+      "detail": {
+        "runs": 41
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/retention.lm2",
+      "status": "accepted",
+      "places": 20,
+      "blank": 0,
+      "dash": 20,
+      "detail": {
+        "runs": 41
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/running_lane.lm2",
+      "status": "accepted",
+      "places": 2,
+      "blank": 0,
+      "dash": 2,
+      "detail": {
+        "runs": 5
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/running_work.lm2",
+      "status": "accepted",
+      "places": 4,
+      "blank": 0,
+      "dash": 4,
+      "detail": {
+        "runs": 9
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/runtime_records.lm2",
+      "status": "accepted",
+      "places": 6,
+      "blank": 0,
+      "dash": 6,
+      "detail": {
+        "runs": 13
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/schedule.lm2",
+      "status": "accepted",
+      "places": 4,
+      "blank": 0,
+      "dash": 4,
+      "detail": {
+        "runs": 9
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/service.lm2",
+      "status": "accepted",
+      "places": 13,
+      "blank": 0,
+      "dash": 13,
+      "detail": {
+        "runs": 27
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/settle.lm2",
+      "status": "accepted",
+      "places": 10,
+      "blank": 0,
+      "dash": 10,
+      "detail": {
+        "runs": 21
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/tables.lm2",
+      "status": "accepted",
+      "places": 3,
+      "blank": 0,
+      "dash": 3,
+      "detail": {
+        "runs": 7
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread.lm2",
+      "status": "accepted",
+      "places": 25,
+      "blank": 0,
+      "dash": 25,
+      "detail": {
+        "runs": 51
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread_mail.lm2",
+      "status": "accepted",
+      "places": 7,
+      "blank": 0,
+      "dash": 7,
+      "detail": {
+        "runs": 15
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/thread_tls.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/turn.lm2",
+      "status": "accepted",
+      "places": 5,
+      "blank": 0,
+      "dash": 5,
+      "detail": {
+        "runs": 11
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/kernel/types.lm2",
+      "status": "accepted",
+      "places": 13,
+      "blank": 0,
+      "dash": 13,
+      "detail": {
+        "runs": 27
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/acceptance.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/arrays.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/base.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/executor.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/executor_mail.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/graph_tables.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/mail.lm2",
+      "status": "accepted",
+      "places": 4,
+      "blank": 0,
+      "dash": 4,
+      "detail": {
+        "runs": 9
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/memory.lm2",
+      "status": "accepted",
+      "places": 3,
+      "blank": 0,
+      "dash": 3,
+      "detail": {
+        "runs": 7
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/names.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/ownership.lm2",
+      "status": "accepted",
+      "places": 6,
+      "blank": 0,
+      "dash": 6,
+      "detail": {
+        "runs": 13
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/physical.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/places.lm2",
+      "status": "accepted",
+      "places": 0,
+      "blank": 0,
+      "dash": 0,
+      "detail": {
+        "runs": 1
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/running.lm2",
+      "status": "accepted",
+      "places": 2,
+      "blank": 0,
+      "dash": 2,
+      "detail": {
+        "runs": 5
+      }
+    },
+    {
+      "file": "lmx-dev/kernel-draft/tests/thread.lm2",
+      "status": "accepted",
+      "places": 3,
+      "blank": 0,
+      "dash": 3,
+      "detail": {
+        "runs": 7
+      }
+    }
+  ]
+}

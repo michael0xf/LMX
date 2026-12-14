@@ -1,2 +1,2 @@
-uint: measured := audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
-int: atLeast16 := measured >= 16
+measured :uint audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
+atLeast16 :int (measured >= 16)

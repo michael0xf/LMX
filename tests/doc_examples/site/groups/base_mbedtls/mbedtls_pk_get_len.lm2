@@ -1,2 +1,2 @@
-size_t: observed := crypto\mbedtls\mbedtls_pk_get_len(ctx)
-int: matches := observed = expected
+observed :size_t crypto\mbedtls\mbedtls_pk_get_len(ctx)
+matches :int (observed = expected)

@@ -1,5 +1,5 @@
 take:
-    int: value
+    value :int
     return: int
     run:
         return: value
@@ -8,10 +8,10 @@ external:
     main:
         return: int
         run:
-            int: i 3
-            int: a 2
-            int: b 3
-            int: r 0
+            i :int 3
+            a :int 2
+            b :int 3
+            r :int 0
             if: take\run(i--) != 3 || i != 2
                 return: 1
             i := 3
@@ -30,10 +30,10 @@ external:
             if: r != 6 || a != 2 || b != 4
                 return: 6
             i := 3
-            if: take\run(- --i) != -2 || i != 2
+            if: take\run(-(--i)) != -2 || i != 2
                 return: 7
             i := 3
-            if: take\run(+ ++i) != 4 || i != 4
+            if: take\run(+(++i)) != 4 || i != 4
                 return: 8
             return: 0
 end: external

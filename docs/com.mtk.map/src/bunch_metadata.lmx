@@ -3,85 +3,85 @@
 # Overlap within either result document remains supported.
 
 MapCutRow:
-    @: item 0
-    int: begin 0
-    int: end 0
-    int: right 0
+    item :@ 0
+    begin :int 0
+    end :int 0
+    right :int 0
 
 MapCutAdmission:
-    int: documentId 0
-    int: revision 0
-    int: position 0
-    int: approved 0
-    @: rows 0
-    @: scopes 0
+    documentId :int 0
+    revision :int 0
+    position :int 0
+    approved :int 0
+    rows :@ 0
+    scopes :@ 0
 
 MapCutCapture:
-    @: plan
-    @: item
-    int: position
+    plan :@
+    item :@
+    position :int
     capture:
         throws: copy(@MapThrows)
-        int: begin MapCursor\position(item\cursor)
-        int: end MapCursor\position(item\tail)
+        begin :int MapCursor\position(item\cursor)
+        end :int MapCursor\position(item\tail)
         if: begin < position && end > position
             throw: MapFailure("cut crosses an annotated interval")
-        @: row (merge(@MapCutRow; ()))
+        row :@ (merge(@MapCutRow, ()))
         row\item := item
         row\begin := begin
         row\end := end
         row\right := begin >= position
-        MapVector\push(plan\rows; row)
+        MapVector\push(plan\rows, row)
 
 MapTagCutPrepare:
-    @: document
-    int: position
+    document :@
+    position :int
     return: @
     prepare:
         throws: copy(@MapThrows)
         if: position < 0 || position > MapTree\length(document) || document\txDepth != 0
             throw: MapFailure("metadata cut position")
-        @: page document\first
+        page :@ document\first
         while: page != MapNil
-            int: c 0
+            c :int 0
             while: c < MapVector\size(page\anchors)
                 if: page\anchors[c]\parserNode != MapNil
                     throw: MapFailure("detach/rebuild P0 binding before cutting document ownership")
                 c += 1
             page := page\next
-        @: plan (merge(@MapCutAdmission; ()))
+        plan :@ (merge(@MapCutAdmission, ()))
         plan\documentId := document\id
         plan\revision := document\revision
         plan\position := position
         plan\rows := MapVector\create()
         plan\scopes := MapVector\create()
-        int: i 0
+        i :int 0
         while: i < MapVector\size(document\tags)
-            @: tag MapVector\get(document\tags; i)
-            MapCutCapture\capture(plan; tag; position)
-            int: j 0
+            tag :@ MapVector\get(document\tags, i)
+            MapCutCapture\capture(plan, tag, position)
+            j :int 0
             while: j < MapVector\size(tag\attributes)
-                MapCutCapture\capture(plan; MapVector\get(tag\attributes; j); position)
+                MapCutCapture\capture(plan, MapVector\get(tag\attributes, j), position)
                 j += 1
-            if: tag\scope != MapNil && MapVector\indexOf(plan\scopes; tag\scope) < 0
-                MapVector\push(plan\scopes; tag\scope)
+            if: tag\scope != MapNil && MapVector\indexOf(plan\scopes, tag\scope) < 0
+                MapVector\push(plan\scopes, tag\scope)
             i += 1
         i := 0
         while: i < MapVector\size(document\entries)
-            @: mark MapVector\get(document\entries; i)
-            MapCutCapture\capture(plan; mark; position)
-            if: mark\scope != MapNil && MapVector\indexOf(plan\scopes; mark\scope) < 0
-                MapVector\push(plan\scopes; mark\scope)
-            if: mark\childDocument != MapNil && MapVector\indexOf(plan\scopes; mark\childDocument) < 0
-                MapVector\push(plan\scopes; mark\childDocument)
+            mark :@ MapVector\get(document\entries, i)
+            MapCutCapture\capture(plan, mark, position)
+            if: mark\scope != MapNil && MapVector\indexOf(plan\scopes, mark\scope) < 0
+                MapVector\push(plan\scopes, mark\scope)
+            if: mark\childDocument != MapNil && MapVector\indexOf(plan\scopes, mark\childDocument) < 0
+                MapVector\push(plan\scopes, mark\childDocument)
             i += 1
         i := 0
         while: i < MapVector\size(plan\scopes)
-            @: scope MapVector\get(plan\scopes; i)
+            scope :@ MapVector\get(plan\scopes, i)
             if: scope\document != document
                 throw: MapFailure("cut contains a foreign document scope")
-            int: a MapCursor\position(scope\head)
-            int: b MapCursor\position(scope\tail)
+            a :int MapCursor\position(scope\head)
+            b :int MapCursor\position(scope\tail)
             if: a < position && b > position
                 throw: MapFailure("cut crosses a bounded MIX document")
             i += 1
@@ -89,14 +89,14 @@ MapTagCutPrepare:
         # the new local document boundary. A broader profile needs a handle.
         i := 0
         while: i < MapVector\size(plan\rows)
-            @: row MapVector\get(plan\rows; i)
+            row :@ MapVector\get(plan\rows, i)
             if: row\item\kind != 1 && row\item\tag != MapNil
-                int: ownerSide MapCursor\position(row\item\tag\cursor) >= position
+                ownerSide :int (MapCursor\position(row\item\tag\cursor) >= position)
                 if: ownerSide != row\right
                     throw: MapFailure("cut separates variable from owning tag")
             ---
             if: row\item\valueKind = 2
-                int: side MapCursor\position(row\item\value\cursor) >= position
+                side :int (MapCursor\position(row\item\value\cursor) >= position)
                 if: side != row\right
                     throw: MapFailure("cut crosses an Item reference")
             ---
@@ -105,83 +105,83 @@ MapTagCutPrepare:
         return: plan
 
 MapTagCutApply:
-    @: document
-    int: position
+    document :@
+    position :int
     return: @
     split:
         throws: copy(@MapThrows)
-        @: plan MapTagCutPrepare\prepare(document; position)
+        plan :@ MapTagCutPrepare\prepare(document, position)
         # Capture scope coordinates before the raw cut changes the local bases.
-        @: scopes MapVector\create()
-        int: i 0
+        scopes :@ MapVector\create()
+        i :int 0
         while: i < MapVector\size(plan\scopes)
-            @: scope MapVector\get(plan\scopes; i)
-            @: row (merge(@MapCutRow; ()))
+            scope :@ MapVector\get(plan\scopes, i)
+            row :@ (merge(@MapCutRow, ()))
             row\item := scope
             row\begin := MapCursor\position(scope\head)
             row\end := MapCursor\position(scope\tail)
             row\right := row\begin >= position
-            MapVector\push(scopes; row)
+            MapVector\push(scopes, row)
             i += 1
-        @: target MapTree\splitBunch(document; position; plan)
+        target :@ MapTree\splitBunch(document, position, plan)
         i := 0
         while: i < MapVector\size(scopes)
-            @: row MapVector\get(scopes; i)
-            @: scope row\item
-            @: owner document
-            int: offset 0
+            row :@ MapVector\get(scopes, i)
+            scope :@ row\item
+            owner :@ document
+            offset :int 0
             if: row\right != 0
                 owner := target
                 offset := position
             scope\document := owner
-            MapCursor\rehome(scope\head; owner; row\begin - offset)
+            MapCursor\rehome(scope\head, owner, row\begin - offset)
             if: scope\tail != scope\head
-                MapCursor\rehome(scope\tail; owner; row\end - offset)
+                MapCursor\rehome(scope\tail, owner, row\end - offset)
             i += 1
         i := 0
         while: i < MapVector\size(plan\rows)
-            @: row MapVector\get(plan\rows; i)
-            @: item row\item
-            @: owner document
-            int: offset 0
-            int: isMark MapVector\contains(document\entries; item)
+            row :@ MapVector\get(plan\rows, i)
+            item :@ row\item
+            owner :@ document
+            offset :int 0
+            isMark :int MapVector\contains(document\entries, item)
             if: row\right != 0
                 owner := target
                 offset := position
                 if: item\kind = 1
-                    MapVector\removeValue(document\tags; item)
-                    MapVector\push(target\tags; item)
-                if: MapVector\indexOf(document\entries; item) >= 0
-                    MapVector\removeValue(document\entries; item)
-                    MapVector\push(target\entries; item)
+                    MapVector\removeValue(document\tags, item)
+                    MapVector\push(target\tags, item)
+                if: MapVector\indexOf(document\entries, item) >= 0
+                    MapVector\removeValue(document\entries, item)
+                    MapVector\push(target\entries, item)
                 if: item\key != MapNil && isMark = 0
-                    MapVector\removeValue(item\key\dictionary\mentions; item)
-                    MapDictionary\refresh(item; before := 1)
-                    @: old item\key
-                    item\key := MapKeys\intern(target; old\text)
+                    MapVector\removeValue(item\key\dictionary\mentions, item)
+                    MapDictionary\refresh(item, before := 1)
+                    old :@ item\key
+                    item\key := MapKeys\intern(target, old\text)
                     item\key\dictionary\calculator := old\dictionary\calculator
                     item\key\dictionary\constructor := old\dictionary\constructor
-                    MapVector\push(item\key\dictionary\mentions; item)
+                    MapVector\push(item\key\dictionary\mentions, item)
             ---
             if: row\right != 0
                 if: item\valueKind = 1
-                    item\value := MapLinks\clone(target; item\value)
-                if: MapVector\indexOf(target\entries; item) >= 0
+                    item\value := MapLinks\clone(target, item\value)
+                if: MapVector\indexOf(target\entries, item) >= 0
                     if: item\headKey != MapNil
-                        item\headKey := MapKeys\intern(target; item\headKey\text)
+                        item\headKey := MapKeys\intern(target, item\headKey\text)
                         item\key := item\headKey
                     if: item\closeKey != MapNil
-                        item\closeKey := MapKeys\intern(target; item\closeKey\text)
+                        item\closeKey := MapKeys\intern(target, item\closeKey\text)
             ---
             item\document := owner
-            MapCursor\rehome(item\cursor; owner; row\begin - offset)
+            MapCursor\rehome(item\cursor, owner, row\begin - offset)
             if: item\tail != item\cursor
-                MapCursor\rehome(item\tail; owner; row\end - offset)
+                MapCursor\rehome(item\tail, owner, row\end - offset)
             if: item\key != MapNil && isMark = 0
                 MapDictionary\refresh(item)
             i += 1
         return: target
 
 MapBunchMetadata:
-    @: prepare @MapTagCutPrepare\prepare
-    @: split @MapTagCutApply\split
+    prepare :@ @(MapTagCutPrepare\prepare)
+    split :@ @(MapTagCutApply\split)

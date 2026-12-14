@@ -90,7 +90,7 @@ C99Help_media_jo_mp1:
             observeOutputSamples :@C99Help_media_jo_mp1\Contracts\ObserveOutputSamples
             return: int
             check:
-                throws: copy(@observeOutputSamples\throws)
+                throws: copy(@(observeOutputSamples\throws))
                 savedOutputSamples :@C99Help_media_jo_mp1\Contracts\ObserveOutputSamples observeOutputSamples
                 const: input00_00 :@ input
                 input00_01 :int inputSize

@@ -31,7 +31,7 @@ class TypedAdapterTypeTests(unittest.TestCase):
                 '        Args:\n            const: @Thing: resource\n            const: @@@char: text\n'
                 '            @[]char: values\n'
                 '            return: const: @char\n            # method help #method-fixture\n'
-                '            consume:\n                return: c.consume(resource, text, sys\\storage(values))\n'
+                '            consume:\n                return: c.consume(resource, text, sys.storage(values))\n'
                 '        Signature :: api\\demo\\Args\n'
                 '        @Signature: consume := api\\demo\\Args\\consume\n')
             result = load_adapters(root)["fixture"]
@@ -39,7 +39,7 @@ class TypedAdapterTypeTests(unittest.TestCase):
                                                {"name": "text", "type": "const: @@@char"},
                                                {"name": "values", "type": "@[]char"}])
             self.assertEqual(result["return"], "const: @char")
-            self.assertEqual(result["call"], "c.consume(resource, text, sys\\storage(values))")
+            self.assertEqual(result["call"], "c.consume(resource, text, sys.storage(values))")
             valid = source.read_text()
             # The published form uses named primitive leaves. Their full TYPE
             # and the address of the method body must survive inspection.
@@ -66,7 +66,7 @@ class TypedAdapterTypeTests(unittest.TestCase):
             source.write_text(grouped.replace("resource text", "text resource"))
             with self.assertRaisesRegex(ValueError, "Review typed adapter parameters"):
                 load_adapters(root)
-            source.write_text(valid.replace("sys\\storage(values)", "values"))
+            source.write_text(valid.replace("sys.storage(values)", "values"))
             with self.assertRaisesRegex(ValueError, "Check C call"):
                 load_adapters(root)
             source.write_text(valid.replace("consume := ", "consume "))

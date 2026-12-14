@@ -1,5 +1,5 @@
 ReadH5TenumCreate:
-    document\hdf5\hdf5\hid_t: base_id
+    base_id :document\hdf5\hdf5\hid_t
     return: document\hdf5\hdf5\hid_t
     run:
         return: document\hdf5\hdf5\H5Tenum_create(base_id)

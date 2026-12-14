@@ -1,0 +1,5 @@
+Half:
+    right :@int
+    return: @int
+    half:
+        return: @(right@ / 2)

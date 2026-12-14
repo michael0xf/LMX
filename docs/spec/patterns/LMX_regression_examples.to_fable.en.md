@@ -572,7 +572,7 @@ Expect the same **22**, four `next()` calls and three body executions. Passing `
 The following on-position named actual followed by a positional actual is also admissible:
 
 ```lmx
-cycles\iterate(iteration := int: item := stream\next(), (item += 3; total += item; total += item))
+cycles\iterate(iteration := item :int stream\next(), (item += 3; total += item; total += item))
 ```
 
 Reject this off-position named actual followed by an unnamed actual:

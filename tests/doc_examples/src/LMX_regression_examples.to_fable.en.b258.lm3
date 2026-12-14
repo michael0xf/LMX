@@ -1,8 +1,0 @@
-LocalInitialization:
-    return: int
-    run:
-        ReadSource\int\calls := 0
-        int: i
-        i := ReadSource\next()
-        i += 3
-        return: i

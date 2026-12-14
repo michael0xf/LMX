@@ -1,0 +1,5 @@
+Plain:
+    value :int 5
+
+Structured:
+    value :int other

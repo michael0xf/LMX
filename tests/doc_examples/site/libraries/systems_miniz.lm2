@@ -1,7 +1,7 @@
 ZipChecksum:
-    const: @uchar: bytes
+    const: bytes :@uchar
     return: archive\miniz\mz_ulong
     run:
-        archive\miniz\mz_ulong: initial := 0
-        size_t: count := 9
+        initial :archive\miniz\mz_ulong 0
+        count :size_t 9
         return: archive\miniz\mz_crc32(initial bytes count)

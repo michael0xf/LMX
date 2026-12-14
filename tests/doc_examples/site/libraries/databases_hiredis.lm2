@@ -1,8 +1,8 @@
 PingLength:
-    @db\redis\hiredis\sds: command
-    const: @@char: words
-    const: @size_t: lengths
+    command :@db\redis\hiredis\sds
+    const: words :@@char
+    const: lengths :@size_t
     return: longlong
     run:
-        int: count := 1
+        count :int 1
         return: db\redis\hiredis\redisFormatSdsCommandArgv(command count words lengths)

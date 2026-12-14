@@ -6,7 +6,7 @@ constant
 layout
 prototype
 lm_test_quoted_array_formal:
-    []int: `array value`
+    `array value` :[]int
     return: int
     run:
         return: `array value` = 0
@@ -15,6 +15,6 @@ external:
     main:
         return: int
         run:
-            [2]int: values [3 7]
+            values :[2]int [3 7]
             return: lm_test_quoted_array_formal\run(values)
 end: external

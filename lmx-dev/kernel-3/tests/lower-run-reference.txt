@@ -1,0 +1,439 @@
+== named_actual_effect_order 0 412
+Counter:
+    int: calls
+    return: int
+    next:
+        calls := calls + 1
+        return: calls
+    read:
+        return: calls
+    run:
+        int: value Target\run(y := Counter\next(), x := Counter\next())
+        if: value != 21
+            return: 1
+        if: Counter\read() != 2
+            return: 2
+        return: 0
+Target:
+    int: x
+    int: y
+    return: int
+    run:
+        return: x * 10 + y
+== sum_literals 3 137
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        return: pair\sum(1 2)
+== sum_nested_actual 31 151
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        return: pair\sum(1 pair\sum(10 20))
+== sum_through_doubled 11 242
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+doubled:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: pair\sum(a b) * 2
+probe:
+    return: int
+    run:
+        return: pair\sum(5 doubled\sum(1 2))
+== fill_shares_the_frame 17 218
+a:
+    int: a
+    return: int
+    read:
+        return: a
+    fill:
+        a := 1
+        int: first read()
+        read(7)
+        return: first * 10 + read()
+probe:
+    return: int
+    run:
+        return: a\fill()
+== recursion_with_a_copy 1201 418
+n:
+    int: n
+    return: int
+    kept:
+        int: mine n
+        if: mine <= 1
+            return: 1
+        int: product kept(mine - 1)
+        return: mine * product
+    shared:
+        if: n <= 1
+            return: 1
+        int: product shared(n - 1)
+        return: product * n
+    check:
+        int: product kept(5)
+        return: product * 10 + n
+probe:
+    return: int
+    run:
+        return: n\check()
+== recursion_on_the_shared_place 1 420
+n:
+    int: n
+    return: int
+    kept:
+        int: mine n
+        if: mine <= 1
+            return: 1
+        int: product kept(mine - 1)
+        return: mine * product
+    shared:
+        if: n <= 1
+            return: 1
+        int: product shared(n - 1)
+        return: product * n
+    check:
+        int: product kept(5)
+        return: product * 10 + n
+probe:
+    return: int
+    run:
+        return: n\shared(5)
+== string_literal 5 102
+include: "<string.h>"
+probe:
+    return: int
+    run:
+        return: (cast: (int) c.strlen("hello"))
+== char_literals 75 87
+probe:
+    return: int
+    run:
+        return: (cast: (int) 'A') + (cast: (int) '\n')
+== hex_and_octal 39 59
+probe:
+    return: int
+    run:
+        return: 0x1F + 010
+== float_literal 10 74
+probe:
+    return: int
+    run:
+        return: (cast: (int) (2.5 * 4.0))
+== or_stops_at_a_true_left 11 225
+tick:
+    int: value
+    int: calls
+    return: int
+    ask:
+        calls := calls + 1
+        return: value
+    run:
+        int: r 0
+        if: ask(1) != 0 || ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== or_goes_on_at_a_false_left 12 225
+tick:
+    int: value
+    int: calls
+    return: int
+    ask:
+        calls := calls + 1
+        return: value
+    run:
+        int: r 0
+        if: ask(0) != 0 || ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== and_stops_at_a_false_left 1 225
+tick:
+    int: value
+    int: calls
+    return: int
+    ask:
+        calls := calls + 1
+        return: value
+    run:
+        int: r 0
+        if: ask(0) != 0 && ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== and_goes_on_at_a_true_left 12 225
+tick:
+    int: value
+    int: calls
+    return: int
+    ask:
+        calls := calls + 1
+        return: value
+    run:
+        int: r 0
+        if: ask(1) != 0 && ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== lexical_place_without_a_frame 5 223
+outer:
+    int: x 5
+    return: int
+    inner:
+        return: int
+        get:
+            return: x
+    change:
+        x := 7
+        return: inner\get()
+probe:
+    return: int
+    run:
+        return: outer\inner\get()
+== lexical_place_with_the_frame 7 220
+outer:
+    int: x 5
+    return: int
+    inner:
+        return: int
+        get:
+            return: x
+    change:
+        x := 7
+        return: inner\get()
+probe:
+    return: int
+    run:
+        return: outer\change()
+== ref_call_through_a_reference 82 828
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+probe:
+    return: int
+    run:
+        @lmx: arena 0
+        sys\bindNatives(arena)
+        @S: add @Pair\sum
+        @S: take @Pair\difference
+        int: x add(5 3)
+        int: y take(5 3)
+        return: x * 10 + y
+== ref_default_in_the_entry 7 678
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+Table:
+    @: add @Pair\sum
+    return: int
+    run:
+        return: 7
+== ref_default_address 82 880
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+probe:
+    return: int
+    run:
+        @lmx: arena 0
+        sys\bindNatives(arena)
+        return: Table\run()
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+Table:
+    @S: add @Pair\sum
+    @S: take @Pair\difference
+    return: int
+    run:
+        int: x add(5 3)
+        int: y take(5 3)
+        return: x * 10 + y
+== ref_assignment_and_actual 82 890
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: left
+    int: right
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+probe:
+    return: int
+    run:
+        @lmx: arena 0
+        sys\bindNatives(arena)
+        @S: chosen @Pair\sum
+        chosen := @Pair\difference
+        return: Use\run(@Pair\sum) * 10 + chosen(5 3)
+Use:
+    @S: target
+    return: int
+    run:
+        return: target(5 3)
+== ref_bare_method 2 796
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+    invoke:
+        @S: chosen @difference
+        return: chosen(a b)
+probe:
+    return: int
+    run:
+        @lmx: arena 0
+        sys\bindNatives(arena)
+        return: Pair\invoke(5 3)

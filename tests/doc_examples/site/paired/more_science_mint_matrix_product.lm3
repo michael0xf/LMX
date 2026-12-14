@@ -4,7 +4,7 @@ include: "../bindings/tensor.lm2"
 MintMatrixProduct:
     return: int
     run:
-        [2]int: shape := [2, 2]
+        shape :[2]int [2, 2]
         [4]float:
             av := [1, 2, 3, 4]
             bv := [2, 0, 1, 2]
@@ -13,10 +13,10 @@ MintMatrixProduct:
             a := tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
             b := tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
         Standard\assert(a != 0 && b != 0)
-        @tensor\mint\mt_tensor: out := tensor\mt_matmul(a b)
+        out :@tensor\mint\mt_tensor tensor\mt_matmul(a b)
         Standard\assert(out != 0)
         Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
-        int: i := 0
+        i :int 0
         while: i < 4
             Standard\assert(out\data[i] = expected[i])
             i := i + 1

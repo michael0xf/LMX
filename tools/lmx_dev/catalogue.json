@@ -36,6 +36,7 @@
     "docs/runtime_server/MCP.md": "implementation",
     "docs/runtime_server/ACCEPTANCE.md": "implementation",
     "work_plan.md": "implementation",
+    "lmx-dev/redesign/OCCURRENCES.ru.md": "normative",
     "lmx-dev/redesign/finally/README.md": "implementation",
     "docs/spec/CORE.md": "implementation",
     "docs/spec/L2_L3_CODING_INSTRUCTION.md": "implementation"
@@ -75,6 +76,7 @@
     {"id":"expression.c_subset", "source":"docs/short/SEMANTICS.md#c-expression-subset", "aliases":["выражения Си в LMX","совместимость выражений Си","C expression subset"], "related":["expression.notation","guide.short"]},
     {"id":"expression.power", "source":"docs/spec/EXPRESSION_ALGORITHM.md#power-priority", "aliases":["power priority","приоритет степени","**"]},
     {"id":"syntax.template_head", "source":"docs/spec/EXPRESSION_ALGORITHM.md#system-name-template-head", "aliases":["системное имя квадратной головы","шаблон головы P0","P0 system name template"], "related":["expression.path_steps","syntax.occurrence_selection"]},
+    {"id":"syntax.service_paths", "source":"lmx-dev/redesign/OCCURRENCES.ru.md#service-paths", "aliases":["служебные пути","точка после служебного слова","up.var","sys.descriptor","math.cephes","service paths","service root dot"], "related":["expression.path_steps","syntax.occurrence_selection","work_plan.md#service-paths-20261213"]},
     {"id":"expression.path_steps", "budget":3700, "source":"docs/spec/EXPRESSION_ALGORITHM.md#path-step-dereference", "aliases":["шаг пути","разыменование шага пути","path step dereference"], "related":["expression.lmx_expansion","syntax.occurrence_selection"]},
     {"id":"tensor.brackets", "budget":3000, "source":"docs/spec/BRACKET_SUBPARSER.en.md#3-interface-and-cursor-ownership", "aliases":["квадратный подпарсер","bracket subparser","square subparser"], "related":["tensor.square_receiver","plan.brackets"]},
     {"id":"tensor.square_receiver", "source":"docs/spec/BRACKET_SUBPARSER.en.md#square-receiver", "aliases":["ресивер []","square bracket receiver"], "related":["tensor.brackets","syntax.names","plan.brackets"]},

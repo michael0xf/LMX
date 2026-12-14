@@ -103,8 +103,11 @@ Thread:
         first:
             return: item_index\at(item 0U)
         next:
-            @lmx: parent := item_to_ref_lmx\parent(item)
-            size_t: index := 0U, count := item_to_size_t\count(parent)
+            @lmx: parent
+            parent := item_to_ref_lmx\parent(item)
+            size_t: index count
+            index := 0U
+            count := item_to_size_t\count(parent)
             while: index < count
                 if: item_index\at(parent index) = item
                     return: item_index\at(parent, index + 1U)
@@ -167,7 +170,8 @@ Thread:
         create:
             if: graph = 0 || limit = 0U
                 return: 0
-            @lmx: item := Message\arena_graph_view\thread(arena graph view)
+            @lmx: item
+            item := Message\arena_graph_view\thread(arena graph view)
             if: item = 0
                 return: 0
             @ThreadFields: fields := item_to_ref_ThreadFields\fields(item)
@@ -260,7 +264,9 @@ Thread:
         @lmx: parent child
         return: int
         contains:
-            size_t: index := 0U, count := item_to_size_t\count(parent)
+            size_t: index count
+            index := 0U
+            count := item_to_size_t\count(parent)
             while: index < count
                 if: item_index\at(parent index) = child
                     return: 1
@@ -506,7 +512,9 @@ Thread:
             return: status\ok
         children:
             @lmx: owner := item
-            size_t: count := item_to_size_t\count(item), index := 0U
+            size_t: count index
+            count := item_to_size_t\count(item)
+            index := 0U
             while: index < count
                 @lmx: child := item_index\at(owner index)
                 if: item_now_deadline\request(child now deadline) != status\ok || item_now\close(child now) != status\ok
@@ -532,7 +540,9 @@ Thread:
             return: status\ok
         poll_children:
             @lmx: owner := item
-            size_t: count := item_to_size_t\count(item), index := 0U
+            size_t: count index
+            count := item_to_size_t\count(item)
+            index := 0U
             while: index < count
                 @lmx: child := item_index\at(owner index)
                 @ThreadFields: fields := item_to_ref_ThreadFields\fields(child)
@@ -558,13 +568,15 @@ Thread:
     returned:
         return: int
         escape:
-            @lmx: item := ref_lmx\current()
+            @lmx: item
+            item := ref_lmx\current()
             @ThreadFields: fields := item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0
             return: Memory\flag\load(fields\running) = 0
         abort:
-            @lmx: item := ref_lmx\current()
+            @lmx: item
+            item := ref_lmx\current()
             @ThreadFields: fields := item_to_ref_ThreadFields\fields(item)
             if: fields = 0
                 return: 0

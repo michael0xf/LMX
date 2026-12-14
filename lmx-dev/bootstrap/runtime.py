@@ -5,7 +5,7 @@ operate on C locals and on the single source graph. The graph's records share
 one source graph; native callback activations own separate allocation arenas.
 """
 
-CORE_PRELUDE = r'''
+_CORE_PART_0 = r'''
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
 #endif
@@ -26,7 +26,14 @@ static void lmx_count_allocation(void);
 typedef struct Lmx Lmx;
 typedef const Lmx *TypeRef;
 struct Lmx { Lmx *parent; size_t length; void **storage; };
-typedef union LmAlignment { long double ld; void *p; long long n; } LmAlignment;
+'''
+
+_STRUCTURAL_NAME_PART_0 = r'''/* These are trusted values of one graph-builder run, not pointer validators. */
+typedef struct LmNameSlot { Lmx *owner; size_t index; void **storage; } LmNameSlot;
+typedef struct LmNameHead { Lmx *value; void **storage; int ready; } LmNameHead;
+'''
+
+_CORE_PART_1 = r'''typedef union LmAlignment { long double ld; void *p; long long n; } LmAlignment;
 typedef struct LmChunk {
     struct LmChunk *next;
     size_t used;
@@ -48,7 +55,12 @@ typedef struct LmContext {
     Lmx *root;
     Lmx *types;
     Lmx *names;
-    Lmx *comments;
+'''
+
+_STRUCTURAL_NAME_PART_1 = r'''    Lmx *structure_names;
+'''
+
+_CORE_PART_2 = r'''    Lmx *comments;
     Lmx *native;
     Lmx *requirements;
     Lmx *reserves;
@@ -460,7 +472,35 @@ static void lm_name(LmContext *context, void **slot, const char *name) {
     lm_name_at(context, slot, lm_intern(context, name));
 }
 
-static void lm_boot_description(LmContext *context, Lmx *description, const char *name,
+'''
+
+_STRUCTURAL_NAME_PART_2 = r'''/* The producer proves each slot has exactly one NAME, including text names.
+   The list contains (owner, index, Structure, next); it is not an execution lookup.
+   Both witnesses describe the same builder run and its context. They cannot be
+   supplied by source code or treated as validators of arbitrary C pointers.
+   Structural relocation/resize while this association is used is unsupported. */
+static int lm_name_record_at(LmContext *context, LmNameSlot slot, LmNameHead head) {
+    Lmx *row;
+    TypeRef type;
+    if (!context || !slot.owner || !head.value || !head.ready ||
+        slot.index >= slot.owner->length || !slot.owner->storage || slot.owner->storage != slot.storage ||
+        head.value->storage != head.storage || (head.value->length && !head.storage)) return 1;
+    memcpy(&type, (const unsigned char *)slot.owner - sizeof(TypeRef), sizeof type);
+    if (!type) return 1;
+    memcpy(&type, (const unsigned char *)head.value - sizeof(TypeRef), sizeof type);
+    if (type != context->structure_type) return 1;
+    row = lm_structure(context, context->structure_type, NULL, 4);
+    row->storage[0] = lm_record(context, context->pointer_type, sizeof slot.owner, LM_ALIGN(void *), &slot.owner);
+    row->storage[1] = lm_record(context, context->size_type, sizeof slot.index, LM_ALIGN(size_t), &slot.index);
+    row->storage[2] = head.value;
+    row->storage[3] = context->structure_names;
+    context->structure_names = row;
+    return 0;
+}
+
+'''
+
+_CORE_PART_3 = r'''static void lm_boot_description(LmContext *context, Lmx *description, const char *name,
                                  size_t size, size_t alignment) {
     size_t zero = 0;
     TypeRef no_target = NULL;
@@ -588,7 +628,12 @@ static void lm_context_rewind(LmContext *context, const LmMark *mark) {
     *context->reserve_count = 0;
     context->names->storage = NULL;
     context->names->length = 0;
-    context->comments->storage = NULL;
+'''
+
+_STRUCTURAL_NAME_PART_3 = r'''    context->structure_names = NULL;
+'''
+
+_CORE_PART_4 = r'''    context->comments->storage = NULL;
     context->comments->length = 0;
     memset(context->cells, 0, sizeof context->cells);
 }
@@ -746,6 +791,17 @@ static void lm_comment(LmContext *context, Lmx *owner, size_t index, size_t plac
     lm_append(context, context->comments, row);
 }
 '''
+
+CORE_PRELUDE = _CORE_PART_0 + _CORE_PART_1 + _CORE_PART_2 + _CORE_PART_3 + _CORE_PART_4
+STRUCTURAL_NAME_CORE_PRELUDE = (
+    _CORE_PART_0 + _STRUCTURAL_NAME_PART_0 + _CORE_PART_1 + _STRUCTURAL_NAME_PART_1
+    + _CORE_PART_2 + _STRUCTURAL_NAME_PART_2 + _CORE_PART_3 + _STRUCTURAL_NAME_PART_3 + _CORE_PART_4
+)
+
+def core_prelude(has_square_names: bool) -> str:
+    if type(has_square_names) is not bool:
+        raise TypeError("has_square_names must be bool")
+    return STRUCTURAL_NAME_CORE_PRELUDE if has_square_names else CORE_PRELUDE
 
 
 ATOMIC_DECLARATIONS = r"""

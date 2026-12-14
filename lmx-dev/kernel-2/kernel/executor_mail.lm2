@@ -248,7 +248,8 @@ ExecutorMail:
             @ExecutorFields: fields := Executor\item_to_ref_ExecutorFields\fields(item)
             if: fields = 0 || \fields\state != Executor\state\opened || code = 0
                 return: 1
-            @KernelArena: arena := (cast: (@KernelArena) \fields\parent_arena)
+            @KernelArena: arena
+            arena := (cast: (@KernelArena) \fields\parent_arena)
             @lmx: parent := (cast: (@lmx) \fields\parent), thread := (cast: (@lmx) \fields\thread)
             while: ThreadMail\item_queue_to_size_t\count(parent Post\lane\inbox) != 0U
                 @lmx: letter := ThreadMail\item_queue_to_ref_lmx\take(parent Post\lane\inbox)

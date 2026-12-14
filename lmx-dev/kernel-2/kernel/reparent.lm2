@@ -83,7 +83,8 @@ Reparent:
             int: external
             return: @lmx
             create:
-                @lmx: context := RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(ReparentFields) / sizeof(@))
+                @lmx: context
+                context := RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(ReparentFields) / sizeof(@))
                 if: context = 0
                     return: 0
                 @lmx:
@@ -394,7 +395,8 @@ Reparent:
                     if: Message\item_to_int\is_thread(subject) != 0
                         count := Thread\item_to_size_t\count(subject)
                     while: position < count
-                        @lmx: child := Thread\item_index\at(subject position)
+                        @lmx: child
+                        child := Thread\item_index\at(subject position)
                         if: child = 0
                             return: status\invalid
                         if: arena_items_value\append(scratch subjects child) != 0
@@ -443,9 +445,12 @@ Reparent:
             if: scratch = 0
                 return: status\invalid
             @lmx:
-                root := Graph\arena_parent_count\create(scratch 0 0U)
-                owner := Message\arena_graph\plain(scratch root)
-                context := scratch_moved_proposed_home_view_external\create(scratch moved proposed home view external)
+                root
+                owner
+                context
+            root := Graph\arena_parent_count\create(scratch 0 0U)
+            owner := Message\arena_graph\plain(scratch root)
+            context := scratch_moved_proposed_home_view_external\create(scratch moved proposed home view external)
             int: result := status\invalid
             if: owner != 0 && context != 0
                 if: prepare != 0

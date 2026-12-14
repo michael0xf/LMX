@@ -82,6 +82,34 @@ class Expr:
     written: list[Token] | None = None   # a call: the written region of its actuals
 
 
+class ExprCache(dict):
+    """Expression occurrences indexed by both endpoints and their first token."""
+
+    def __init__(self):
+        super().__init__()
+        # Most starts have exactly one end. A per-start dict for that common
+        # case multiplies heap use over a large source closure.
+        self.by_start: dict[int, tuple[int, Expr] | dict[int, Expr]] = {}
+
+    def __setitem__(self, key: tuple[int, int], value: Expr) -> None:
+        super().__setitem__(key, value)
+        previous = self.by_start.get(key[0])
+        if previous is None:
+            self.by_start[key[0]] = (key[1], value)
+        elif isinstance(previous, tuple):
+            self.by_start[key[0]] = ((key[1], value) if previous[0] == key[1]
+                                     else {previous[0]: previous[1], key[1]: value})
+        else:
+            previous[key[1]] = value
+
+    def setdefault(self, key: tuple[int, int], value: Expr) -> Expr:
+        existing = self.get(key)
+        if existing is not None:
+            return existing
+        self[key] = value
+        return value
+
+
 class BootstrapError(Exception):
     def __init__(self, message: str, token: Token | None = None,
                  source: str | None = None, line: int = 1, column: int = 1):
@@ -588,7 +616,7 @@ def _canonical_statements(statements: list[Statement]) -> list[Statement]:
 
     A line of several segments gives one statement each, and the block belongs to the form the last one opens.  A `;`
     that closes no short form divides the lines of its body up to a blank one; the bootstrap then takes one segment a
-    line.  The spellings of a declaration become TYPE: name value.
+    line. A vertical TYPE body keeps its written children and their boundaries.
     """
     divided = {statement.block for statement in statements if divides(statement.tokens)}
     result: list[Statement] = []
@@ -620,16 +648,13 @@ def _canonical_statements(statements: list[Statement]) -> list[Statement]:
 
 
 def canonical_declaration(statement: Statement) -> None:
-    """A declaration of a primitive or prefix TYPE in its one form: TYPE(name value) and a block of its name and value
-    under TYPE: become TYPE: name value."""
+    """Read a compact parenthesized TYPE head. A vertical body remains written children of that head."""
     tokens = statement.tokens
     end = head_end(tokens, 0) if tokens else 0
     if not 0 < end < len(tokens) or not (tokens[0].text in ("@", "[") or end == 1 and tokens[0].text in SCALARS):
         return
     if tokens[end].text == "(" and not statement.children and closing(tokens, end) == len(tokens) - 1:
         body = tokens[end + 1:-1]
-    elif tokens[end].text == ":" and end == len(tokens) - 1 and not any(item.children for item in statement.children):
-        body = [token for item in statement.children for token in item.tokens]
     else:
         return
     if body and body[0].kind == "name" and region_segments(body) == [(body, False)]:
@@ -704,13 +729,14 @@ def literal_value(expr: Expr | None) -> bool:
     return node.kind in ("number", "char", "string")
 
 
-def application(callee: Expr, written: list[Token], token: Token, short: bool = False) -> Expr:
+def application(callee: Expr, written: list[Token], token: Token, short: bool = False,
+                cache: dict | None = None) -> Expr:
     """`callee(written)` or, short, `callee: written`: a call, which keeps the written region of its actuals.  The
     analysis decides what the callee is, and it may read the region as a TYPE.  A region that opens as a TYPE spelling
     (@ or [) and is no list of expressions leaves its error as the one actual, for the analysis to report where no TYPE
     is taken."""
     try:
-        actuals = _actuals(written, short)
+        actuals = _actuals(written, short, cache)
     except BootstrapError as error:
         if written[0].text not in ("@", "["):
             raise
@@ -726,9 +752,11 @@ def _is_head(node: Expr) -> bool:
 
 
 class _ExpressionParser:
-    def __init__(self, tokens: list[Token]):
+    def __init__(self, tokens: list[Token], cache: dict | None = None):
         self.tokens = tokens
         self.pos = 0
+        self.cache = cache
+        self.token_positions: dict[int, int] | None = None
         self.pending = 0   # questions of this region still awaiting their colon (grammar 3.5)
         self.arms = 0      # conditional arms around the position
 
@@ -762,6 +790,23 @@ class _ExpressionParser:
         """One expression whose binary operators bind at `minimum` or more.  `dereferenced` reads the operand of a
         prefix \\, which is part of the destination that an assignment after it takes; `prefixed` reads the operand of
         a prefix @, which is part of the head that a colon after it takes."""
+        # An indexed previously read complete occurrence can be reused at
+        # an outer comma/end boundary. Tighter operands and conditional
+        # contexts still go through the ordinary precedence parser.
+        ordinary = (self.cache is not None and minimum <= 10 and not dereferenced and not prefixed
+                    and not self.pending and not self.arms)
+        start = self.pos
+        if ordinary and self.pos < len(self.tokens):
+            candidates = getattr(self.cache, "by_start", {}).get(id(self.tokens[self.pos]))
+            if candidates:
+                if self.token_positions is None:
+                    self.token_positions = {id(token): i for i, token in enumerate(self.tokens)}
+                entries = (candidates,) if isinstance(candidates, tuple) else candidates.items()
+                for end_id, node in entries:
+                    end = self.token_positions.get(end_id, -1) + 1
+                    if end > self.pos and (end == len(self.tokens) or self.tokens[end].text == ","):
+                        self.pos = end
+                        return node
         token = self.take()
         if token.kind in {"number", "string", "char"}:
             left = Expr(token.kind, token.text, token=token)
@@ -772,7 +817,7 @@ class _ExpressionParser:
         elif token.text in {"(", "["}:
             inner = self.region(token)
             left = Expr("group" if token.text == "(" else "array", None,
-                        _region_fields(inner), token)
+                        _region_fields(inner, self.cache), token)
         else:
             raise BootstrapError(f"unsupported expression start {token.text!r}", token)
         while (following := self.peek()) is not None:
@@ -786,12 +831,12 @@ class _ExpressionParser:
                     break
                 self.take()
                 if op == "(":
-                    left = application(left, self.region(following), following)
+                    left = application(left, self.region(following), following, cache=self.cache)
                 elif op == "[":
                     inner = self.region(following)
                     if not inner:
                         raise BootstrapError("an index needs an expression", following)
-                    left = Expr("index", None, [left, parse_expression(inner)], following)
+                    left = Expr("index", None, [left, parse_expression(inner, self.cache)], following)
                 elif op in {"\\", "."}:
                     name = self.take()
                     if name.kind != "name":
@@ -820,7 +865,7 @@ class _ExpressionParser:
                 else:
                     rest = self.tokens[self.pos:]
                     self.pos = len(self.tokens)
-                    left = application(left, rest, colon, short=True)
+                    left = application(left, rest, colon, short=True, cache=self.cache)
                 continue
             if op == "?":
                 if 20 < minimum:
@@ -850,11 +895,14 @@ class _ExpressionParser:
                 break
             self.take()
             left = Expr("binary", op, [left, self.expression(rbp)], following)
+        if ordinary and self.pos > start:
+            key = (id(self.tokens[start]), id(self.tokens[self.pos - 1]))
+            left = self.cache.setdefault(key, left)
         return left
 
 
-def _sequence(tokens: list[Token]) -> list[Expr]:
-    parser = _ExpressionParser(tokens)
+def _sequence(tokens: list[Token], cache: dict | None = None) -> list[Expr]:
+    parser = _ExpressionParser(tokens, cache)
     fields: list[Expr] = []
     expect_field = True
     while parser.peek() is not None:
@@ -869,7 +917,7 @@ def _sequence(tokens: list[Token]) -> list[Expr]:
     return fields
 
 
-def _region_fields(tokens: list[Token]) -> list[Expr]:
+def _region_fields(tokens: list[Token], cache: dict | None = None) -> list[Expr]:
     """The fields of a bounded region in the segments grammar 2.3 divides it into."""
     segments = region_segments(tokens)
     if any(not part for part, _ in segments):
@@ -877,9 +925,9 @@ def _region_fields(tokens: list[Token]) -> list[Expr]:
     fields: list[Expr] = []
     for part, wrapped in segments:
         if wrapped:
-            fields.append(Expr("group", "segment", _sequence(part), part[0]))
+            fields.append(Expr("group", "segment", _sequence(part, cache), part[0]))
         else:
-            fields.extend(_sequence(part))
+            fields.extend(_sequence(part, cache))
     return fields
 
 
@@ -892,13 +940,13 @@ def _named(field: Expr) -> Expr:
     return field
 
 
-def _actuals(tokens: list[Token], short: bool = False) -> list[Expr]:
+def _actuals(tokens: list[Token], short: bool = False, cache: dict | None = None) -> list[Expr]:
     """The actuals of a call.  An assignment to a bare name is named supply; any other assignment supplies nothing
     (model.match_actuals)."""
-    return [_named(item) for item in written_actuals(tokens, short)]
+    return [_named(item) for item in written_actuals(tokens, short, cache)]
 
 
-def written_actuals(tokens: list[Token], short: bool = False) -> list[Expr]:
+def written_actuals(tokens: list[Token], short: bool = False, cache: dict | None = None) -> list[Expr]:
     """The actuals of a region as written, no assignment read as named supply: the body of a short form (short) or a
     bounded region, in the segments grammar 2.3 divides it into."""
     if not tokens:
@@ -914,7 +962,7 @@ def written_actuals(tokens: list[Token], short: bool = False) -> list[Expr]:
         raise BootstrapError("skipped actual positions are outside the bootstrap subset", tokens[0])
     actuals: list[Expr] = []
     for part, wrapped in segments:
-        fields = _sequence(part)
+        fields = _sequence(part, cache)
         # := is an assignment operator.  Space/comma boundaries separate complete Expressions; a segment that grammar
         # 2.3 makes a Structure can unwrap its single field during evaluation, and a multi-field one stays one actual.
         if wrapped and len(fields) != 1:
@@ -923,12 +971,66 @@ def written_actuals(tokens: list[Token], short: bool = False) -> list[Expr]:
     return actuals
 
 
-def parse_expression(tokens: list[Token]) -> Expr:
+@dataclass(frozen=True)
+class HeadField:
+    """One written slot under a head, before its receiving role is decided.
+
+    `owner` is the written head. `statement` is the original line which owns
+    this occurrence; `tokens` are its original Token objects. `ordinal` is
+    its order under the written head, not a resolved physical slot. A nested
+    Frame or anonymous segment retains its Statement without an expression.
+    """
+    owner: Statement
+    statement: Statement
+    ordinal: int
+    tokens: tuple[Token, ...]
+    expression: Expr | None
+
+
+def written_head_fields(statement: Statement, cache: dict | None = None) -> tuple[HeadField, ...]:
+    """Read the immediate written fields of one colon head, without binding them.
+
+    A bare `name := value` is still an ordinary assignment expression here. Its
+    receiver decides whether the name declares a place, names an actual, or
+    writes an existing place. The caller keeps and reuses the returned Exprs.
+    """
+    colon = head_colon(statement.tokens)
+    if colon is None:
+        raise BootstrapError("a written field list needs a colon head", statement.tokens[0] if statement.tokens else None)
+    fields: list[HeadField] = []
+
+    def append(source: Statement, tokens: list[Token]) -> None:
+        if not tokens:
+            return
+        parser = _ExpressionParser(tokens, cache)
+        expect_field = True
+        while parser.peek() is not None:
+            if parser.peek().text == ",":
+                comma = parser.take()
+                if expect_field:
+                    raise BootstrapError("skipped field positions are outside the bootstrap subset", comma)
+                expect_field = True
+                continue
+            start = parser.pos
+            expression = parser.expression()
+            fields.append(HeadField(statement, source, len(fields), tuple(tokens[start:parser.pos]), expression))
+            expect_field = False
+
+    append(statement, statement.tokens[colon + 1:])
+    for child in statement.children:
+        if child.children or child.grouped or head_colon(child.tokens) is not None:
+            fields.append(HeadField(statement, child, len(fields), tuple(child.tokens), None))
+        else:
+            append(child, child.tokens)
+    return tuple(fields)
+
+
+def parse_expression(tokens: list[Token], cache: dict | None = None) -> Expr:
     """Parse one expression completely, preserving explicit group boundaries."""
     if not tokens:
         raise BootstrapError("expected an expression")
     _balanced(tokens)
-    parser = _ExpressionParser(tokens)
+    parser = _ExpressionParser(tokens, cache)
     expression = parser.expression()
     if parser.peek() is not None:
         raise BootstrapError(f"unexpected token {parser.peek().text!r} after expression", parser.peek())

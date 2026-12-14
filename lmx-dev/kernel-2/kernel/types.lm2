@@ -157,7 +157,8 @@ Types:
                 @lmx: previous := 0
                 while: index < 13U
                     # the primary TYPEs of the rows, in their order, taken by index (the start of the TYPEs uses no language Array)
-                    @lmx: item := 0
+                    @lmx: item
+                    item := 0
                     if: index = 0U
                         item := meta
                     if: index = 1U
@@ -522,7 +523,8 @@ Types:
         size_t: bytes alignment
         return: @lmx
         primary:
-            @lmx: item := Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\meta(arena), arena\root, sizeof(KernelTypeFields) / sizeof(@))
+            @lmx: item
+            item := Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\meta(arena), arena\root, sizeof(KernelTypeFields) / sizeof(@))
             if: item = 0 || Types\arena_item_family_bytes_alignment_target_axes\link(arena item item bytes alignment 0 0 0 0 0) != 0
                 return: 0
             return: item
@@ -898,7 +900,8 @@ Types:
             @lmx: row := (cast: (@lmx) \roots\type_rows)
             while: row != 0
                 @KernelLinkFields: link := (cast: (@KernelLinkFields) row\storage)
-                @lmx: item := link\value
+                @lmx: item
+                item := link\value
                 @KernelTypeFields: fields := (cast: (@KernelTypeFields) item\storage)
                 if: fields\template != 0 && \fields\template != 0
                     if: Names\arena_slot\lookup(canonical (cast: (@@) \fields\template)) = name
@@ -1377,7 +1380,8 @@ Types:
         intern:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            @KernelArena: canonical := arena_to_ref_KernelArena\canonical(arena)
+            @KernelArena: canonical
+            canonical := arena_to_ref_KernelArena\canonical(arena)
             if: canonical = 0
                 return: 0
             return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\canonical\intern(canonical)
@@ -1420,7 +1424,8 @@ Types:
                 @lmx: row := (cast: (@lmx) \roots\type_rows)
                 while: row != 0
                     @KernelLinkFields: link := (cast: (@KernelLinkFields) row\storage)
-                    @lmx: item := link\value
+                    @lmx: item
+                    item := link\value
                     @KernelTypeFields: fields := (cast: (@KernelTypeFields) item\storage)
                     if: fields\family = family && \fields\bytes = bytes && \fields\alignment = alignment && \fields\target = target && (cast: (@lmx) \fields\requirements) = requirements && (cast: (@lmx) \fields\rank) = rank
                         if: left_right\equal((cast: (@lmx) \fields\axes) shape) != 0
@@ -1431,7 +1436,8 @@ Types:
                                 return: item
                         ---
                     row := (cast: (@lmx) \link\next)
-                @lmx: item := Records\arena_description_parent_count\create(canonical, arena_to_ref_lmx\meta(canonical), canonical\root, sizeof(KernelTypeFields) / sizeof(@))
+                @lmx: item
+                item := Records\arena_description_parent_count\create(canonical, arena_to_ref_lmx\meta(canonical), canonical\root, sizeof(KernelTypeFields) / sizeof(@))
                 if: item = 0
                     return: 0
                 @lmx: saved_shape := 0

@@ -49,7 +49,8 @@ RunningReplyCheck:
         Thread\item\make_current(root)
         size_t: arenas_before := Thread\count\value\run(5)
         # one work, blocked on its gate: it is running until the gate opens, and its reply is in the inbox only after the post
-        @int: gate := (cast: (@int) RuntimeRecords\arena_value_to_ref_int\make(root_arena 0))
+        @int: gate
+        gate := (cast: (@int) RuntimeRecords\arena_value_to_ref_int\make(root_arena 0))
         if: gate = 0
             return: 4
         @lmx: work := RunningWork\arena_entry_argument\start(root_arena @RunningReplyCheck\gate\run (cast: (@) gate))

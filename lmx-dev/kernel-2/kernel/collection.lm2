@@ -11,7 +11,8 @@ Collection:
             @KernelArena: scratch arena
             return: @lmx
             create:
-                @lmx: state := RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(CollectionFields) / sizeof(@))
+                @lmx: state
+                state := RuntimeRecords\arena_parent_count\create_shape(scratch, scratch\root, sizeof(CollectionFields) / sizeof(@))
                 if: state = 0
                     return: 0
                 @CollectionFields: fields := (cast: (@CollectionFields) state\storage)
@@ -311,7 +312,8 @@ Collection:
             @KernelArena: scratch := Collection\arena_canonical\scratch(arena canonical)
             if: scratch = 0
                 return: 1
-            @lmx: state := scratch_arena\create(scratch arena)
+            @lmx: state
+            state := scratch_arena\create(scratch arena)
             if: state = 0
                 return: 1
             int: result := state_thread\mark(state thread)

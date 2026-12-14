@@ -112,7 +112,8 @@ Admission:
             @KernelTypeFields: type_fields := (cast: (@KernelTypeFields) type\storage)
             @lmx: shape := (cast: (@lmx) \type_fields\axes)
             @@: extents := (cast: (@@) shape\storage)
-            @AdmissionWalk: walk := (cast: (@AdmissionWalk) Memory\count_size\allocate(1U sizeof(AdmissionWalk)))
+            @AdmissionWalk: walk
+            walk := (cast: (@AdmissionWalk) Memory\count_size\allocate(1U sizeof(AdmissionWalk)))
             if: walk = 0
                 return: (cast: (size_t) -1)
             walk\arena := arena

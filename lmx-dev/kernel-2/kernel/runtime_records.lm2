@@ -9,7 +9,8 @@ RuntimeRecords:
         create_shape:
             if: arena = 0 || arena\ready = 0
                 return: 0
-            @lmx: item := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) parent count)
+            @lmx: item
+            item := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) parent count)
             if: item != 0 && count != 0U
                 Memory\destination_value_count\fill(item\storage, 0, count * sizeof(@))
             return: item
@@ -19,7 +20,8 @@ RuntimeRecords:
             @lmx: description := Types\arena_to_ref_lmx\pointer_array(arena)
             if: description = 0
                 return: 0
-            @lmx: item := Arrays\arena_description_parent_count_source\create(arena description parent count 0)
+            @lmx: item
+            item := Arrays\arena_description_parent_count_source\create(arena description parent count 0)
             if: item != 0 && count != 0U
                 Memory\destination_value_count\fill(item\storage, 0, count * sizeof(@))
             return: item

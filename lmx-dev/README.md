@@ -1,6 +1,6 @@
 # lmx-dev — активное дерево разработки LMX
 
-Начните с [карты ремонта](redesign/astra/02-LMX-repair-map.ru.md). [Правила](redesign/astra/01-LMX-rules.ru.md) фиксируют последние решения автора; [архитектура kernel-3](redesign/astra/03-KERNEL-3-ARCHITECTURE.ru.md) отделяет внесённые изменения от незавершённого переноса.
+Начните с [текущей очереди ядра 3.0](../work_plan.md#kernel-3-20261214) и [карты ремонта](redesign/astra/02-LMX-repair-map.ru.md). [Правила](redesign/astra/01-LMX-rules.ru.md) фиксируют последние решения автора; [архитектура kernel-3](redesign/astra/03-KERNEL-3-ARCHITECTURE.ru.md) отделяет внесённые изменения от незавершённого переноса.
 
 | Каталог | Назначение |
 | --- | --- |

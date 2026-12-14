@@ -388,7 +388,7 @@ Struct:
 
 Here `x` is an uninitialized `int`. Both `a` and `b` have type `int`. Both `first` and `second` have type `Struct` even if `other` has a different type. The value must pass ordinary admission. `[]int: items` constructs an Array even without an initializer. To supply initial values write `[]int: items := [1 2 3]`.
 
-A known name keeps its meaning. Inside `int`, `for` is still a control form and assignment to a bound name writes its selected place. Call namespace traversal visits declarations and modifiers. A frame sees the short name `x` while the graph path includes `int`. Redeclaration at one lexical level in a call is prohibited. Equal graph names do not merge Structures automatically.
+A known name keeps its meaning. Inside `int`, `for` is still a control form and assignment to a bound name writes its selected place. Call namespace traversal visits declarations and modifiers. A frame sees the short name `x` while the graph path includes `int`. An ambiguous name at that level requires the occurrence prefix `(i)`. Equal graph names do not merge Structures automatically.
 
 **Computed head.** Declaring `lmx: T` allows the value of `T` to serve as a type.
 

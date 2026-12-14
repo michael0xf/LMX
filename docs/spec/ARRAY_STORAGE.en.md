@@ -576,8 +576,10 @@ introduced. The rank-three examples may receive a ready Array with complete
 extents `[2,2,2]`.
 
 In a typed initializer the receiver supplies the element requirement.
-Written numeric literals initialize those places directly: `a :[2][2]double [2 0; 0 4]` does not first construct an int Array and convert it. A ready
-source value instead retains its actual type and follows ordinary admission.
+Each numeric spelling is read directly under the receiving element TYPE:
+`a :[2][2]double [2 0; 0 4]` does not first construct an int Array and convert
+it. A ready source value retains its actual TYPE and follows ordinary
+admission and explicit-conversion rules.
 [Literal and place types](TYPE_DECLARATION_FORMS.md#initializer-literals).
 
 ### 4.1. Anonymous Structures in typed initializers

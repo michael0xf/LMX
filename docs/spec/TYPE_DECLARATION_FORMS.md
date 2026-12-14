@@ -12,7 +12,7 @@ A grouped primitive declaration is a dense named array: `int: a := 1, b := 2` is
 
 Ordinary user Structures do not declare variables of their own type. Use `lmx` and typed pointers for structural values. Direct children of `case` are branch Structures even when their heads are primitive type names. Repeated declarations are allowed; once a same-level name repeats, use `(number)name` for an unambiguous occurrence.
 
-Both single and grouped declarations work in CODE. Actual arguments suppress defaults under ordinary binding rules; failure to fill a required place is an error. Published storage uses single declarations for direct field names. Other existing groups with two or more variables remain grouped; one-variable groups use the single spelling.
+Single and grouped declarations work in CODE. Actuals suppress defaults. An unfilled required place is an error. Use single declarations for published storage and one-variable groups. Keep other existing groups of two or more.
 
 All Array and pointer type constructors are prefixes, including in a standalone
 TYPE expression with no colon or declared name. Here `type` stands for a type
@@ -33,9 +33,12 @@ of the existing `type`. The consumer
 and the written boundary select the role before execution. `name :@` retains
 its universal-reference contract.
 
-Primitives, pointers and Arrays use complete type descriptions; `@[]int` and `@[N]int` include the target Array type. A pointer declaration alone does not create that Array. A Structure is its own type, and structural `satisfies` preserves the receiving requirement. Permanent common types share descriptions of their complete normalized requirements; each evaluation of a computed type creates its description in the current frame's local type descriptor. Initializer length, row boundaries and reserve do not silently redefine the requirement. See [type identity](ARRAY_STORAGE.en.md#array-profiles).
+See [type identity](#declaration-type-identity), the [grammar](LMX_grammar.en.md#paths), and [declarations of places](LMX_semantics.en.md#receiver-args-only).
 
-See the [grammar](LMX_grammar.en.md#paths), [place declarations](LMX_semantics.en.md#receiver-args-only), [complete type contract](CORE_SEQUENCES_REGEX.en.md#types), and [computed TYPE and occurrence templates](#computed-type-templates).
+<a id="declaration-type-identity"></a>
+## Type identity in declarations
+
+Primitives, pointers and Arrays use complete type descriptions. `@[]int` and `@[N]int` include the target Array type. A pointer declaration alone does not create that Array. A Structure is its own type, and structural `satisfies` preserves the receiving requirement. Permanent common types share descriptions of their complete normalized requirements. Each evaluation of a computed type creates its description in the current frame's local type descriptor. Initializer length, row boundaries and reserve keep the declared requirement. See [Array type identity](ARRAY_STORAGE.en.md#array-profiles), the [complete type contract](CORE_SEQUENCES_REGEX.en.md#types), and [computed TYPE and occurrence templates](#computed-type-templates).
 
 <a id="dynamic-computed-type"></a>
 <a id="context-computed-type"></a>
@@ -128,7 +131,7 @@ does not retag its actual elements or invent a new storage layout.
 <a id="initializer-literals"></a>
 ### Numeric literals in a typed initializer
 
-The builder stores each representable number in a `{type value}` record. A free literal keeps its original spelling as its name. Its source descriptor identifies the literal family, such as decimal or hexadecimal. The common `address → name` table maps the value address to that name, not the address of a parent storage slot. A standalone `2 + 2` becomes one value named `4`. In `x :int (2 + 2)` the value 4 has the declared type `int` and keeps the name `x`. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
+An unresolved numeric operand remains a typed spelling in the clean graph, including any suffix; it is not preconverted to a machine `double`. A free numeral keeps its full spelling as its name, so `7` and `0x7` remain distinct. The common `address → name` table associates completed value addresses with names, not parent storage slots. When a receiving place is known, its TYPE directly determines how the source spelling fills its value: `x :ldouble 0.1` is read at `ldouble` precision, without an intermediate `double` or second rounding. The suffixes in `0.1f` and `0.1L` remain present and select `float` or `ldouble` when obtaining a value. A ready numeric value keeps its actual TYPE and follows ordinary admission and explicit-conversion rules. Known built-in expressions still fold: standalone `2 + 2` is a value named `4`; in `x :int (2 + 2)` the initialized place `x` keeps its name. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
 
 In a typed Array initializer, the complete left requirement supplies the element type.
 
@@ -136,12 +139,12 @@ In a typed Array initializer, the complete left requirement supplies the element
 a :[2][2]double [2 0; 0 4]
 ```
 
-These representable literals initialize double elements. No intermediate
-int Array or implicit conversion of a ready int Array is required. A ready
-source value, in contrast, keeps its actual type and follows ordinary
-admission/conversion rules. This is the existing distinction between a
-number's source descriptor and the declared type of its receiving place,
-not a new promotion rule.
+Each written numeric spelling is read directly into these receiving
+elements under their declared double TYPE; no intermediate int Array is
+constructed. A ready source value instead keeps its actual TYPE and follows
+ordinary admission and explicit-conversion rules. This distinction between
+source spelling and the declared receiving TYPE does not introduce a new
+promotion rule.
 [Value records](kernel-implementation.en.md#value-record) ·
 [Typed square initializers](LMX_grammar.en.md#array-rank-and-values).
 

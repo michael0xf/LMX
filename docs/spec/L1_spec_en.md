@@ -75,7 +75,7 @@ In an argument list, an lmx-link target is processed within its own region under
 
 Lowering preserves the graph for the walker and `sys.toLmx`. A graph field can be selected by position or through the common name table. A typed primitive needs no additional wrapper. [L2 projection](L2_spec_en.md#interpretable-tree).
 
-The common value-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. When the builder replaces an intermediate `literal_spelling` with a numeric record, it explicitly transfers the name to the new value address. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+An unresolved numeric atom retains its typed spelling, including any suffix, and its own name in the clean graph; it is not made into a ready `double` in advance. When a place's TYPE is known, the spelling fills its value directly at that TYPE's precision: `x :ldouble 0.1` obtains an `ldouble` value without an intermediate `double` or second rounding. A ready value keeps its actual TYPE and follows ordinary admission and explicit-conversion rules without being reparsed from its spelling. A built-in computation can give its ready result a canonical name, such as `4` for `2 + 2`. In `Numbers: 7 7`, `(i)name` selects duplicate names; `7` and `0x7` remain distinct names.
 
 Lowering `sys.indexof(field parent)` finds the unique reference occurrence and returns its physical
 index; absence or ambiguity is an error. `sys.indexof(field index parent)` selects occurrence index,

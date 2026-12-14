@@ -770,12 +770,13 @@ At a machine call, the physical lexical reference is passed as mandatory paramet
 <a id="double-type"></a>
 `double` — примитивный тип для числа с плавающей точкой; по контракту это число с точностью профиля. Место объявляется по общему правилу ([объявление места](#receiver-args-only)): `x :double 1.5` объявляет место с требованием `double` и значением `1.5`, `x :double` без значения — типизированное отсутствие. Тот же тип пишется в голове объявления формала и результата метода и входит в общие формы типов, например `margin :[3]double [1.5 2.5 3.5]`.
 
-Представление значения и машинная числовая семантика совпадают с типом `double` C99 целевой платформы ([L2 §17](L2_spec_ru.md#lowlevel-scope)). Вещественные литералы записываются по C99 ([грамматика](LMX_grammar.ru.md#numbers)): литерал, имеющий по C99 тип `double`, даёт значение `double`. Для преобразований между `double` и другими численными описаниями действуют общие правила этой главы: преобразователь выбирается явно, а округление и потеря точности требуют правила численного профиля.
+Машинное представление и числовая семантика уже готового значения `double` соответствуют `double` C99 целевой платформы ([L2 §17](L2_spec_ru.md#lowlevel-scope)). Формы записи чисел соответствуют грамматике C99 ([грамматика](LMX_grammar.ru.md#numbers)), но тип литерала по C99 сам по себе не превращает неразрешённый числовой операнд в машинное значение `double`. В выражении сохраняется типизированное написание, включая суффикс; `f` и `L` сохраняются и задают точность `float` и `ldouble` при получении значения. Принимающее место известного типа напрямую заполняется из написания с точностью своего TYPE: например, `x :ldouble 0.1` получает значение `ldouble` без промежуточного `double` и второго округления. Уже готовое значение сохраняет фактический TYPE и не перечитывается по написанию. Преобразования между готовыми числовыми значениями следуют общим правилам этой главы: преобразователь выбирается явно, а округление и потеря точности требуют правила численного профиля.
 
-Это следует отличать от дескриптора написания числа в принимающей позиции.
-В `a :[2][2]double [2 0; 0 4]` представимые литералы непосредственно
-инициализируют места объявленного типа элемента double; готовый массив int
-для конверсии не создаётся. Готовые числовые значения сохраняют фактические типы.
+В типизированном Array требование элемента задаёт принимающее место: каждое
+числовое написание читается непосредственно по TYPE элемента. Например,
+`a :[2][2]double [2 0; 0 4]` не создаёт сначала массив int для конверсии.
+Это не означает, что готовое числовое значение меняет TYPE: оно сохраняет
+фактический тип и проходит обычные правила допуска и явного преобразования.
 [Числовой литерал и принимающее место](TYPE_DECLARATION_FORMS.md#initializer-literals).
 
 Описания составляются обычным `merge` с общим правилом [порядка вхождений](#fields). Поля `width`, `range` или `spelling` не создают автоматически арифметические методы. Такие операции задаются вызываемыми выражениями. Пример `u32` сочетает неотрицательный целочисленный контракт, 32-битное представление и диапазон 0…4294967295; `FILE` описывает непрозрачную идентичность ресурса. Слово `FILE` само по себе не доказывает возможность чтения или закрытия: такие требования выражаются путями структуры `File`.
@@ -799,12 +800,13 @@ The numeric contract chain is flag → nonnegative integer → integer → ratio
 <a id="double-type"></a>
 `double` is the primitive type of a floating-point number; by contract it is a profile-precision number. A place is declared under the common rule ([declaring a place](#receiver-args-only)): `x :double 1.5` declares a place with the requirement `double` and the value `1.5`, and `x :double` without a value is typed absence. The same type is written at the head of a formal and of a method result declaration and takes part in the common type forms, for example `margin :[3]double [1.5 2.5 3.5]`.
 
-The value representation and the machine numeric semantics are those of the C99 `double` of the target platform ([L2 §17](L2_spec_en.md#lowlevel-scope)). Floating literals are written as in C99 ([grammar](LMX_grammar.en.md#numbers)): a literal whose C99 type is `double` yields a `double` value. Conversions between `double` and other numeric descriptions follow the general rules of this chapter: the converter is selected explicitly, and rounding or precision loss requires a numeric-profile rule.
+The machine representation and numeric semantics of a ready `double` value match the target platform's C99 `double` ([L2 §17](L2_spec_en.md#lowlevel-scope)). Numeric spellings follow C99 grammar ([grammar](LMX_grammar.en.md#numbers)), but a numeral's C99 type does not by itself turn an unresolved operand into a machine `double`. An expression retains its typed spelling, including its suffix; `f` and `L` remain present and select `float` and `ldouble` precision when a value is obtained. A known receiving place is filled directly from the spelling at its own TYPE precision: for example, `x :ldouble 0.1` obtains an `ldouble` value without an intermediate `double` or second rounding. A ready value keeps its actual TYPE and is not reparsed from its spelling. Conversion between ready numeric values follows this chapter's general rules: the converter is selected explicitly, and rounding or precision loss requires a numeric-profile rule.
 
-This is distinct from the source descriptor of a number written in a receiving
-position. In `a :[2][2]double [2 0; 0 4]`, the representable literals initialize
-places of the declared double element type directly; no ready int Array is
-created and converted. Ready numeric values retain their actual types.
+In a typed Array, the receiving element place supplies the required TYPE, and
+each numeric spelling is read directly under that element TYPE. For example,
+`a :[2][2]double [2 0; 0 4]` does not first create an int Array and convert it.
+This does not change the TYPE of an already-ready numeric value: it keeps its
+actual type and follows ordinary admission and explicit-conversion rules.
 [Numeric literal and receiving place](TYPE_DECLARATION_FORMS.md#initializer-literals).
 
 Descriptions are composed with ordinary `merge` under the common [occurrence-order rule](#fields). Fields such as `width`, `range` or `spelling` do not automatically create arithmetic methods. Such operations are callable expressions. For example, `u32` combines a nonnegative integer contract, 32-bit representation and range 0…4294967295; `FILE` describes opaque resource identity. A `FILE` word alone does not establish that reading or closing is valid: such requirements are expressed through paths of a `File` Structure.
@@ -1097,7 +1099,7 @@ A thin handle does not prove resource validity or authority; its wrapper contrac
 <a id="primitive-graph-values"></a>
 ### Конечные примитивные значения во всём дереве
 
-В каждом присваивании, инициализаторе и передаваемом аргументе построитель графа сохраняет все уже определённые примитивы в записях `{type value}`. Общий группировщик устанавливает границы операндов и порядок операций. Построитель знает все встроенные операторы ядра, включая записанные буквами. Если их операнды известны и результат определён, он вычисляет его при построении. Это общее правило для DATA и CODE, в том числе для вложенных выражений, счётчиков типов, элементов массивов и возвращаемых значений.
+Когда примитивное значение в присваивании, инициализаторе или передаваемом аргументе уже определено, построитель графа сохраняет его в записи `{type value}` с TYPE принимающей роли. Это не означает, что каждый числовой атом заранее превращается в готовое машинное значение: написание неразрешённого числового операнда сохраняется по правилу ниже. Общий группировщик устанавливает границы операндов и порядок операций. Построитель знает все встроенные операторы ядра, включая записанные буквами, и вычисляет известный результат определённой операции при построении. Это общее правило для DATA и CODE, включая вложенные выражения, счётчики типов, элементы массивов и возвращаемые значения.
 
 | Написано | Что получает граф | Что остаётся выполнить |
 |---|---|---|
@@ -1111,13 +1113,13 @@ A thin handle does not prove resource validity or authority; its wrapper contrac
 
 ### Литерал и имя поля
 
-Число в выражении до выбора принимающего типа является нетипизированной числовой константой языка. У её записи в графе есть специальный TYPE и байты значения. Например, значение `7` в `n + 7` хранится как десятичный литерал. Описание литерала учитывает форму записи и числовое представление. При известном принимающем типе готовое значение записывается с этим типом по правилам допуска.
+Числовой атом, оставшийся частью неразрешённого выражения, сохраняется в чистом графе как типизированное написание, а не как готовое машинное значение с числовыми байтами. Форма `0.1` не становится `double` из-за десятичной записи. Суффиксы входят в написание и не отбрасываются: `0.1f` и `0.1L` сохраняют явно выбранную точность, когда значение получается как `float` или `ldouble`. Это написание не снимает обычных требований допуска принимающей роли.
 
-В промежуточной записи парсера `literal_spelling` значение указывает на текст числа. Для представимого числа построитель заменяет её записью значения с описанием литерала (`decimal`, `hex` или `octal` и соответствующее числовое представление). Если число невозможно представить, его написание остаётся для диагностики при употреблении.
+Когда TYPE принимающего места уже известен, исходное числовое написание напрямую заполняет значение этого места с точностью этого TYPE. Например, `x :ldouble 0.1` сразу получает значение `ldouble` без промежуточного `double` и повторного округления. Уже готовое значение `double` сохраняет свой фактический TYPE и не перечитывается из текста: для него действуют только обычные правила допуска и явного преобразования.
 
-Свободное вхождение числа имеет собственное имя. Это полное написание литерала, включая основание и суффикс. При замене промежуточной записи числовым значением построитель явно переносит эту привязку на новый адрес значения в общей таблице имён. Написания `7` и `0x7` служат разными ключами даже при равных числах. Для имени можно передать [строковый ключ](#field-name-keys) `"0x7"`. В `Numbers: 7 7` у двух слотов одно имя `7`. Они различаются номером вхождения по общему правилу `(i)имя` и доступны также по позициям `Numbers[0]` и `Numbers[1]`.
+Свободный атом числа имеет собственное имя — полное написание, включая основание и суффикс. `7` и `0x7` остаются разными именами при равном числовом значении; строковый ключ, например `"0x7"`, следует [общему правилу ключей](#field-name-keys). В `Numbers: 7 7` два вхождения имеют одно имя `7` и выбираются по общему правилу `(i)имя`; они также доступны по позициям `Numbers[0]` и `Numbers[1]`. Это не перенос имени с промежуточной записи на отдельный готовый числовой record.
 
-Если построитель получил самостоятельное число вычислением, имя задаётся канонической записью результата. Так, у результата `2 + 2` это `4`. Имя явно объявленного листа сохраняется. Для `x :int (2 + 2)` в `S` по пути `S\x` расположена запись `{int 4}` с именем `x`. Обращение по имени литерала не объявляет переменную кадра. Плотные элементы Array по-прежнему хранятся по договору массива.
+Если известная встроенная операция вычисляется при построении графа, самостоятельный готовый результат получает каноническое имя: для `2 + 2` это `4`. Явно объявленный лист сохраняет имя поля: в `x :int (2 + 2)` путь `S\x` выбирает запись `{int 4}` с именем `x`. Доступ по имени числового атома не объявляет переменную кадра. Плотные элементы Array следуют отдельному договору хранения.
 
 ### Готовое объявление
 
@@ -1827,7 +1829,7 @@ The graph contains declarations, finished values and code still to be run. The p
 <a id="primitive-graph-values"></a>
 ### Finished primitive values throughout the tree
 
-For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records. The common grouper establishes operand boundaries and operation order. The builder knows every kernel operator, including operators spelled with letters. When their operands are known and the result is defined, it computes that result during construction. This rule applies throughout DATA and CODE, including nested expressions, type counters, Array elements and return values.
+When a primitive value in an assignment, initializer or supplied argument is determined, the graph builder stores it in a `{type value}` record with the receiving role's TYPE. This does not mean every numeric atom is turned in advance into a ready machine value: an unresolved numeric operand retains its spelling under the rule below. The common grouper establishes operand boundaries and operation order. The builder knows every kernel operator, including operators spelled with letters, and computes a known result of a defined operation during construction. This rule applies throughout DATA and CODE, including nested expressions, type counters, Array elements and return values.
 
 | Written form | Graph contents | Work left for execution |
 |---|---|---|
@@ -1841,13 +1843,13 @@ A numeric constant under `const` with a finished record is also known to the bui
 
 ### Literals and field names
 
-A number in an expression is an untyped numeric constant of the language until the receiving type is selected. Its graph record has a special TYPE and value bytes. For example, the `7` in `n + 7` is stored as a decimal literal. The literal description accounts for the form of the numeral and its numeric representation. When the receiving type is known, the finished value is recorded with that type under the admission rules.
+A numeric atom that remains part of an unresolved expression is retained in the clean graph as a typed spelling, not as a ready machine value with numeric bytes. The form `0.1` does not become `double` merely because it is written as a decimal. Suffixes are part of the spelling and are retained: `0.1f` and `0.1L` keep their explicitly selected precision when a value is obtained as `float` or `ldouble`. The spelling does not waive ordinary admission requirements of the receiving role.
 
-The parser's intermediate `literal_spelling` record holds a pointer to the text of the numeral. For a representable number the builder replaces this with a value record whose description captures the literal family (`decimal`, `hex` or `octal`) and numeric representation. A number outside the supported representations retains its spelling for a diagnostic on use.
+When the receiving place's TYPE is already known, the source numeric spelling directly fills that place's value at the place's precision. For example, `x :ldouble 0.1` obtains an `ldouble` value without an intermediate `double` or second rounding. An already-ready `double` keeps its actual TYPE and is not reread from text: only ordinary admission and explicit-conversion rules apply to it.
 
-A standalone occurrence of a number has its own name, the full literal spelling including radix notation and suffix. When the builder replaces the intermediate record with a numeric value, it explicitly transfers this binding to the new value address in the common name table. The spellings `7` and `0x7` are distinct keys even when their numeric values coincide. A [string key](#field-name-keys) such as `"0x7"` can supply a name. In `Numbers: 7 7` two slots have the same name `7`. The ordinary `(i)name` rule distinguishes occurrences. Their positions `Numbers[0]` and `Numbers[1]` also select them.
+A free numeric atom has its own name: the full spelling, including radix and suffix. `7` and `0x7` remain different names even when their numeric values coincide; a string key such as `"0x7"` follows the [common key rule](#field-name-keys). In `Numbers: 7 7` the two occurrences share the name `7` and use the ordinary `(i)name` selector; they can also be selected by `Numbers[0]` and `Numbers[1]`. This is not a transfer of a name from an intermediate record to a separate ready numeric record.
 
-For a standalone number obtained by computation the canonical spelling of the result supplies the name. Thus `2 + 2` gives the name `4`. A leaf with an explicit declaration keeps its name. For `x :int (2 + 2)` in `S` the path `S\x` selects the record `{int 4}` named `x`. Accessing a literal by name declares no frame variable. Dense Array elements retain the Array storage contract.
+When a known built-in operation is computed during graph construction, a standalone ready result receives its canonical name: `2 + 2` is named `4`. An explicitly declared leaf keeps its field name: for `x :int (2 + 2)` in `S`, path `S\x` selects record `{int 4}` named `x`. Accessing a numeric atom by name does not declare a frame variable. Dense Array elements follow their separate storage contract.
 
 ### Finished declaration
 

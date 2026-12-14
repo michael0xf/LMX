@@ -6,7 +6,7 @@ Linear algebra — the cglm, libfixmatrix and linmath.h libraries.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\linear`.
+Group: `math.linear`.
 
 Named matrix methods operate on an entire matrix. Vector and matrix adapters specify dimensions, element types and result storage in their signatures: `vec3` holds three `float` values, `ivec3` three `int` values, and `dest` identifies the output storage.
 
@@ -48,30 +48,30 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 | Method | Action |
 | --- | --- |
-| `math\linear\inv(A)` | Inverse of a square nonsingular matrix. |
-| `math\linear\transpose(A)` | Transpose without complex conjugation. |
-| `math\linear\adjoint(A)` | Conjugate transpose. |
-| `math\linear\det(A)` | Determinant of a square matrix. |
-| `math\linear\slogdet(A)` | Determinant sign or phase and log absolute value: sign and logAbsDet. |
-| `math\linear\trace(A)` | Sum of main-diagonal elements. |
-| `math\linear\rank(A)` | Algebraic or numerical matrix rank. |
-| `math\linear\norm(A)` | Matrix norm; Frobenius by default. |
-| `math\linear\cond(A)` | Condition number; order := 2 by default. |
-| `math\linear\lu(A)` | LU factorization with the profile-defined permutations. |
-| `math\linear\qr(A)` | QR factorization. |
-| `math\linear\cholesky(A)` | Cholesky factorization of a positive-definite matrix. |
-| `math\linear\eig(A)` | Eigenvalues and selected eigenvectors. |
-| `math\linear\svd(A)` | Singular value decomposition. |
-| `math\linear\schur(A)` | Schur decomposition. |
-| `math\linear\pinv(A)` | Pseudoinverse. |
-| `math\linear\nullspace(A)` | Basis of the matrix null space. |
-| `math\linear\leastSquares(A, B)` | Least-squares solution. |
-| `math\linear\kron(A, B)` | Kronecker product. |
-| `math\linear\exp(A)` | Matrix exponential. |
-| `math\linear\log(A)` | Matrix logarithm. |
-| `math\linear\sqrt(A)` | Matrix square root. |
-| `math\linear\sin(A)` | Matrix sine. |
-| `math\linear\cos(A)` | Matrix cosine. |
+| `math.linear\inv(A)` | Inverse of a square nonsingular matrix. |
+| `math.linear\transpose(A)` | Transpose without complex conjugation. |
+| `math.linear\adjoint(A)` | Conjugate transpose. |
+| `math.linear\det(A)` | Determinant of a square matrix. |
+| `math.linear\slogdet(A)` | Determinant sign or phase and log absolute value: sign and logAbsDet. |
+| `math.linear\trace(A)` | Sum of main-diagonal elements. |
+| `math.linear\rank(A)` | Algebraic or numerical matrix rank. |
+| `math.linear\norm(A)` | Matrix norm; Frobenius by default. |
+| `math.linear\cond(A)` | Condition number; order := 2 by default. |
+| `math.linear\lu(A)` | LU factorization with the profile-defined permutations. |
+| `math.linear\qr(A)` | QR factorization. |
+| `math.linear\cholesky(A)` | Cholesky factorization of a positive-definite matrix. |
+| `math.linear\eig(A)` | Eigenvalues and selected eigenvectors. |
+| `math.linear\svd(A)` | Singular value decomposition. |
+| `math.linear\schur(A)` | Schur decomposition. |
+| `math.linear\pinv(A)` | Pseudoinverse. |
+| `math.linear\nullspace(A)` | Basis of the matrix null space. |
+| `math.linear\leastSquares(A, B)` | Least-squares solution. |
+| `math.linear\kron(A, B)` | Kronecker product. |
+| `math.linear\exp(A)` | Matrix exponential. |
+| `math.linear\log(A)` | Matrix logarithm. |
+| `math.linear\sqrt(A)` | Matrix square root. |
+| `math.linear\sin(A)` | Matrix sine. |
+| `math.linear\cos(A)` | Matrix cosine. |
 
 [Matrix contracts](../../docs/spec/TENSOR_EXPRESSIONS.md#matrix-contracts) · [Worked examples](../LMX_semantics.en.md#matrix-depth-example)
 
@@ -104,14 +104,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
 **Arguments:** `rgb` — Three RGB components; the function returns scalar luminance.
 
-- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L26637)
+- [`math.linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L26637)
 
   averages the color channels into one value
 
   **Call shape [`glm_luminance`](../../docs/core_catalog/bindings/math.lm2#L26637):**
 
   ```lm2
-  math\linear\cglm\luminance(input_rgb)
+  math.linear\cglm\luminance(input_rgb)
   ```
 
   <a id="worked-capi_16b5adbc4650f446"></a>
@@ -120,7 +120,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Compare pure green with half the luminance of white. Use rgb components 0, 1 and 0.
 
   ```lm2
-  float: brightness := math\linear\cglm\luminance(rgb)
+  float: brightness := math.linear\cglm\luminance(rgb)
   int: bright := brightness > 0.5
   ```
 
@@ -134,14 +134,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L27611)
+- [`math.linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L27611)
 
   averages the color channels into one value
 
   **Call shape [`glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L27611):**
 
   ```lm2
-  math\linear\cglm\glms_luminance(input_rgb)
+  math.linear\cglm\glms_luminance(input_rgb)
   ```
 
   **Implementation in header:** [color.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcolor.h&lang=en#line-23) · [LMX adapter: math.lm2:27605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27605)
@@ -162,14 +162,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 | `from`, `to`, `current`, `minVal`, `maxVal`, `edge`, `value` | Interval bounds, the current value or the operation’s threshold. |
 | `vector`, `matrix`, `quat`, `stream`, `ostream`, `width`, `decimals` | Object and output stream; for Q16.16, `width` sets field width and `decimals` the decimal places. |
 
-- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L8834)
+- [`math.linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L8834)
 
   prints current SIMD path in general
 
   **Call shape [`glm_arch_print`](../../docs/core_catalog/bindings/math.lm2#L8834):**
 
   ```lm2
-  math\linear\cglm\arch_print(input_ostream)
+  math.linear\cglm\arch_print(input_ostream)
   ```
 
   **Implementation in header:** [io.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-82) · [LMX adapter: math.lm2:8829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8829)
@@ -180,14 +180,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8840)
+- [`math.linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8840)
 
   prints current SIMD path in general
 
   **Call shape [`glm_arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8840):**
 
   ```lm2
-  math\linear\cglm\arch_print_name(input_ostream)
+  math.linear\cglm\arch_print_name(input_ostream)
   ```
 
   **Implementation in header:** [io.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-112) · [LMX adapter: math.lm2:8829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8829)
@@ -198,14 +198,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L9978)
+- [`math.linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L9978)
 
   clamp a number between min and max
 
   **Call shape [`glm_clamp`](../../docs/core_catalog/bindings/math.lm2#L9978):**
 
   ```lm2
-  math\linear\cglm\clamp(input_val input_minVal input_maxVal)
+  math.linear\cglm\clamp(input_val input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [util.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-191) · [LMX adapter: math.lm2:9970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9970)
@@ -216,14 +216,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9960)
+- [`math.linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9960)
 
   clamp a number to zero and one
 
   **Call shape [`glm_clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9960):**
 
   ```lm2
-  math\linear\cglm\clamp_zo(input_val)
+  math.linear\cglm\clamp_zo(input_val)
   ```
 
   **Implementation in header:** [util.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-202) · [LMX adapter: math.lm2:9954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9954)
@@ -234,14 +234,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9536)
+- [`math.linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9536)
 
   convert radians to degree
 
   **Call shape [`glm_deg`](../../docs/core_catalog/bindings/math.lm2#L9536):**
 
   ```lm2
-  math\linear\cglm\deg(input_rad)
+  math.linear\cglm\deg(input_rad)
   ```
 
   **Implementation in header:** [util.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-85) · [LMX adapter: math.lm2:9530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9530)
@@ -252,14 +252,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L9083)
+- [`math.linear\eq`](../../docs/core_catalog/bindings/math.lm2#L9083)
 
   check if two float equal with using EPSILON
 
   **Call shape [`glm_eq`](../../docs/core_catalog/bindings/math.lm2#L9083):**
 
   ```lm2
-  math\linear\cglm\eq(input_a input_b)
+  math.linear\cglm\eq(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-323) · [LMX adapter: math.lm2:9076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9076)
@@ -270,7 +270,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L10102)
+- [`math.linear\imax`](../../docs/core_catalog/bindings/math.lm2#L10102)
 
   find maximum of given two values
 
@@ -279,7 +279,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   **Call shape [`glm_imax`](../../docs/core_catalog/bindings/math.lm2#L10102):**
 
   ```lm2
-  math\linear\cglm\imax(input_a input_b)
+  math.linear\cglm\imax(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-176) · [LMX adapter: math.lm2:10094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10094)
@@ -290,7 +290,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L10110)
+- [`math.linear\imin`](../../docs/core_catalog/bindings/math.lm2#L10110)
 
   find minimum of given two values
 
@@ -299,7 +299,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   **Call shape [`glm_imin`](../../docs/core_catalog/bindings/math.lm2#L10110):**
 
   ```lm2
-  math\linear\cglm\imin(input_a input_b)
+  math.linear\cglm\imin(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-160) · [LMX adapter: math.lm2:10094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10094)
@@ -310,14 +310,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L24587)
+- [`math.linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L24587)
 
   convert existing radians to degree. this will override radians value
 
   **Call shape [`glm_make_deg`](../../docs/core_catalog/bindings/math.lm2#L24587):**
 
   ```lm2
-  math\linear\cglm\make_deg(input_rad)
+  math.linear\cglm\make_deg(input_rad)
   ```
 
   **Implementation in header:** [util.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-107) · [LMX adapter: math.lm2:24582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24582)
@@ -328,14 +328,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L24578)
+- [`math.linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L24578)
 
   convert existing degree to radians. this will override degrees value
 
   **Call shape [`glm_make_rad`](../../docs/core_catalog/bindings/math.lm2#L24578):**
 
   ```lm2
-  math\linear\cglm\make_rad(input_deg)
+  math.linear\cglm\make_rad(input_deg)
   ```
 
   **Implementation in header:** [util.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-96) · [LMX adapter: math.lm2:24573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24573)
@@ -346,14 +346,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L9065)
+- [`math.linear\max`](../../docs/core_catalog/bindings/math.lm2#L9065)
 
   find maximum of given two values
 
   **Call shape [`glm_max`](../../docs/core_catalog/bindings/math.lm2#L9065):**
 
   ```lm2
-  math\linear\cglm\max(input_a input_b)
+  math.linear\cglm\max(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-144) · [LMX adapter: math.lm2:9058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9058)
@@ -364,14 +364,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L9072)
+- [`math.linear\min`](../../docs/core_catalog/bindings/math.lm2#L9072)
 
   find minimum of given two values
 
   **Call shape [`glm_min`](../../docs/core_catalog/bindings/math.lm2#L9072):**
 
   ```lm2
-  math\linear\cglm\min(input_a input_b)
+  math.linear\cglm\min(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-130) · [LMX adapter: math.lm2:9058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9058)
@@ -382,14 +382,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9334)
+- [`math.linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9334)
 
   percentage of current value between start and end value
 
   **Call shape [`glm_percent`](../../docs/core_catalog/bindings/math.lm2#L9334):**
 
   ```lm2
-  math\linear\cglm\percent(input_from input_to input_current)
+  math.linear\cglm\percent(input_from input_to input_current)
   ```
 
   <details>
@@ -407,14 +407,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9342)
+- [`math.linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9342)
 
   clamped percentage of current value between start and end value
 
   **Call shape [`glm_percentc`](../../docs/core_catalog/bindings/math.lm2#L9342):**
 
   ```lm2
-  math\linear\cglm\percentc(input_from input_to input_current)
+  math.linear\cglm\percentc(input_from input_to input_current)
   ```
 
   **Implementation in header:** [util.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-356) · [LMX adapter: math.lm2:9326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9326)
@@ -443,8 +443,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
           int: i := 0
           while: i < 3
               float:
-                  fraction := math\linear\percentc(20.0 80.0 readings[i])
-                  pixels := math\linear\lerpc(0.0 200.0 fraction)
+                  fraction := math.linear\percentc(20.0 80.0 readings[i])
+                  pixels := math.linear\lerpc(0.0 200.0 fraction)
               Standard\assert(pixels = expected[i])
               i := i + 1
           Standard\puts("progress bars = 0, 50, 200 pixels")
@@ -455,14 +455,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm3&lang=en&ref=main#line-1)
 
-- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L10025)
+- [`math.linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L10025)
 
   multiplies given parameter with itself = x * x or powf(x, 2)
 
   **Call shape [`glm_pow2`](../../docs/core_catalog/bindings/math.lm2#L10025):**
 
   ```lm2
-  math\linear\cglm\pow2(input_x)
+  math.linear\cglm\pow2(input_x)
   ```
 
   **Implementation in header:** [util.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-118) · [LMX adapter: math.lm2:10019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10019)
@@ -473,14 +473,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L9244)
+- [`math.linear\rad`](../../docs/core_catalog/bindings/math.lm2#L9244)
 
   convert degree to radians
 
   **Call shape [`glm_rad`](../../docs/core_catalog/bindings/math.lm2#L9244):**
 
   ```lm2
-  math\linear\cglm\rad(input_deg)
+  math.linear\cglm\rad(input_deg)
   ```
 
   **Implementation in header:** [util.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-74) · [LMX adapter: math.lm2:9238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9238)
@@ -491,14 +491,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L10120)
+- [`math.linear\sign`](../../docs/core_catalog/bindings/math.lm2#L10120)
 
   get sign of 32 bit integer as +1, -1, 0
 
   **Call shape [`glm_sign`](../../docs/core_catalog/bindings/math.lm2#L10120):**
 
   ```lm2
-  math\linear\cglm\sign(input_val)
+  math.linear\cglm\sign(input_val)
   ```
 
   <details>
@@ -516,14 +516,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L9966)
+- [`math.linear\signf`](../../docs/core_catalog/bindings/math.lm2#L9966)
 
   get sign of 32 bit float as +1, -1, 0
 
   **Call shape [`glm_signf`](../../docs/core_catalog/bindings/math.lm2#L9966):**
 
   ```lm2
-  math\linear\cglm\signf(input_val)
+  math.linear\cglm\signf(input_val)
   ```
 
   <details>
@@ -541,7 +541,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L9268)
+- [`math.linear\step`](../../docs/core_catalog/bindings/math.lm2#L9268)
 
   threshold function
 
@@ -550,7 +550,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   **Call shape [`glm_step`](../../docs/core_catalog/bindings/math.lm2#L9268):**
 
   ```lm2
-  math\linear\cglm\step(input_edge input_x)
+  math.linear\cglm\step(input_edge input_x)
   ```
 
   <a id="worked-capi_6e36f5d7584ee4b2"></a>
@@ -562,7 +562,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   float:
       threshold := 0.6
       level := 0.8
-      high := math\linear\cglm\step(threshold level)
+      high := math.linear\cglm\step(threshold level)
   ```
 
   The signal exceeds the threshold, so `high` is 1.
@@ -575,14 +575,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L10052)
+- [`math.linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L10052)
 
   swap two float values
 
   **Call shape [`glm_swapf`](../../docs/core_catalog/bindings/math.lm2#L10052):**
 
   ```lm2
-  math\linear\cglm\swapf(input_a input_b)
+  math.linear\cglm\swapf(input_a input_b)
   ```
 
   **Implementation in header:** [util.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-368) · [LMX adapter: math.lm2:10046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10046)
@@ -593,14 +593,14 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32991)
+- [`math.linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32991)
 
   All print_*() functions have interface similar to fprintf().
 
   **Call shape [`print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32991):**
 
   ```lm2
-  math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
+  math.linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
   ```
 
   **C implementation:** [fixstring.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-4)
@@ -611,12 +611,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L33002)
+- [`math.linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L33002)
 
   **Call shape [`print_mf16`](../../docs/core_catalog/bindings/math.lm2#L33002):**
 
   ```lm2
-  math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
+  math.linear\libfixmatrix\print_mf16(input_stream input_matrix)
   ```
 
   **C implementation:** [fixstring.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-20)
@@ -627,12 +627,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L33013)
+- [`math.linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L33013)
 
   **Call shape [`print_qf16`](../../docs/core_catalog/bindings/math.lm2#L33013):**
 
   ```lm2
-  math\linear\libfixmatrix\print_qf16(input_stream input_quat)
+  math.linear\libfixmatrix\print_qf16(input_stream input_quat)
   ```
 
   **C implementation:** [fixstring.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-40)
@@ -643,12 +643,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L33024)
+- [`math.linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L33024)
 
   **Call shape [`print_v2d`](../../docs/core_catalog/bindings/math.lm2#L33024):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v2d(input_stream input_vector)
+  math.linear\libfixmatrix\print_v2d(input_stream input_vector)
   ```
 
   **C implementation:** [fixstring.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-63)
@@ -659,12 +659,12 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L33035)
+- [`math.linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L33035)
 
   **Call shape [`print_v3d`](../../docs/core_catalog/bindings/math.lm2#L33035):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v3d(input_stream input_vector)
+  math.linear\libfixmatrix\print_v3d(input_stream input_vector)
   ```
 
   **C implementation:** [fixstring.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-52)

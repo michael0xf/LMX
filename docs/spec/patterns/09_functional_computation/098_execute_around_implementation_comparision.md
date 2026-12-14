@@ -24,7 +24,7 @@ FxAround:
             useResource := action
             callArguments := arguments
             resourceArgs := (copy(()))
-        sys\resize(resourceArgs 1)
+        sys.resize(resourceArgs 1)
         resourceArgs[0] := FxApply\apply(openResource, ())
         finally:
             FxApply\apply(closeResource resourceArgs)

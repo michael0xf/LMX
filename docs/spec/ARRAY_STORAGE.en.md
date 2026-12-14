@@ -242,13 +242,13 @@ stores it. The absence of that optional entry does **not** make an Array fixed.
 Fixed/dynamic follows the complete TYPE requirement, not a comparison of two
 runtime numbers. The reserve amount does not create a new TypeRef.
 
-`sys\capacity` and `sys\reserve` apply to dynamic Arrays. The capacity query reads
+`sys.capacity` and `sys.reserve` apply to dynamic Arrays. The capacity query reads
 the reserve association or, only for a dynamic instance with no entry, returns
 length. A fixed Array has no capacity to query; no synthetic `capacity = length`
 answer or new sentinel is introduced. Dynamic resize respects all specified axis
 constraints. A fixed Array's length cannot be changed through resize or a raw
 header write. Element assignment is available for both kinds under normal rights
-and admission checks and never changes their length or storage pointer. The implicit arena of `sys\capacity`, `sys\reserve` and `sys\resize` is the running Thread's own arena, the only arena that a Thread writes or whose tables it reads: an Array of another arena, a fixed Array, or a failed allocation is an error, and `sys\reserve` and `sys\resize` return nothing.
+and admission checks and never changes their length or storage pointer. The implicit arena of `sys.capacity`, `sys.reserve` and `sys.resize` is the running Thread's own arena, the only arena that a Thread writes or whose tables it reads: an Array of another arena, a fixed Array, or a failed allocation is an error, and `sys.reserve` and `sys.resize` return nothing.
 
 Element size and stride follow the full element/storage contract. Owned dense
 Array dimensions follow TYPE and, where sufficient, length; an explicit valid
@@ -256,7 +256,7 @@ View context can supply its own access geometry. Initializer row boundaries are
 not retained as hidden instance state. The necessary access/lifetime context may
 remain in system parent for either kind.
 
-`sys\descriptor` on an ordinary Array/Structure still returns three live addresses
+`sys.descriptor` on an ordinary Array/Structure still returns three live addresses
 of its primary fields. Its [TypeRef overload](#type-descriptor) has a separate
 contract. User fields named `rank` or `capacity` gain no system role.
 
@@ -396,14 +396,14 @@ scalar/pointer places, not to an Array declaration, whose `value` already contai
 its instance descriptor. [Typed-record ABI](L2_spec_en.md#value-record).
 
 <a id="type-descriptor"></a>
-### 2.3. The system Structure itself: `sys\descriptor(type(obj))`
+### 2.3. The system Structure itself: `sys.descriptor(type(obj))`
 
 TypeRef already addresses the canonical system description. The existing
 receiver's TypeRef overload returns **that same canonical immutable Structure**;
 it does not look up an integer code, allocate a wrapper, or copy metadata for
 each call or Array. This rule applies to primitive and dynamically derived types.
 
-| Argument supplied to `sys\descriptor` | Result |
+| Argument supplied to `sys.descriptor` | Result |
 | --- | --- |
 | A canonical system TypeRef, including `type(obj)` | That same system type-description Structure. |
 | An ordinary Array or Structure value | The existing Structure of three live primary-field addresses: parent, length, storage. |
@@ -420,13 +420,13 @@ references receive the ordinary type refusal and lifetime rules.
 []int: arr := [1 2 3]
 lmx: savedType := type(arr)
 @:
-    instanceFields := sys\descriptor(arr)
-    typeInfo := sys\descriptor(savedType)
-    sameTypeInfo := sys\descriptor(type(arr))
+    instanceFields := sys.descriptor(arr)
+    typeInfo := sys.descriptor(savedType)
+    sameTypeInfo := sys.descriptor(type(arr))
 ```
 
 Here savedType, typeInfo, and sameTypeInfo refer to the same type Structure;
-instanceFields has the ordinary three live addresses. `sys\descriptor(type@(@int))`
+instanceFields has the ordinary three live addresses. `sys.descriptor(type@(@int))`
 returns the canonical primitive int description by the same rule. Description
 objects have a finite bootstrapped metatype; ordinary graph cycles can support
 `type(savedType)` without infinitely constructing more descriptions.
@@ -437,7 +437,7 @@ the policy for obtaining any dimension derivable from length, and direct
 compatibility/refinement relations. Unknown axes stay unspecified. Initializer
 rows never appear as extra exact dimensions.
 Actual instance length and reserve are not copied into a shared type description.
-For a dynamic Array, `sys\capacity(obj)` reads the optional reserve entry or
+For a dynamic Array, `sys.capacity(obj)` reads the optional reserve entry or
 returns length when the entry is absent. A fixed Array has no capacity. No new public field names or large mandatory
 metadata schema are required.
 
@@ -786,7 +786,7 @@ A multidimensional operation needs dimensions from TYPE/length or a valid explic
 access context and diagnoses unavailable geometry. No hidden initializer shape is
 recovered.
 
-Only dynamic Arrays have `sys\capacity`/`sys\reserve`. Reserve preserves length;
+Only dynamic Arrays have `sys.capacity`/`sys.reserve`. Reserve preserves length;
 resize changes length/storage coherently while retaining the instance and TypeRef.
 For `[][3]int`, the new length must respect width 3. Unknown dimensions of
 `[][]int` are not invented. An optional reserve entry may be absent when dynamic

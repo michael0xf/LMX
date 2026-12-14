@@ -17,9 +17,9 @@ ValueMessage:
     int: newValue value := 10
     return: int
     read:
-        return: node\int\value
+        return: up.int\value
     write:
-        node\int\value := newValue
+        up.int\value := newValue
         return: read()
 ```
 

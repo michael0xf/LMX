@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/knowledge_extra_liblbfgs.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\optimize](../bindings/math.lm2#L37463).
+Адаптеры: [math.optimize](../bindings/math.lm2#L37463).
 
 Версия: `1.10.0 snapshot`.
 Записей: **7**; кандидатов вызова: **5**; scalar prototypes: **0**.
 
-Пакеты: `math\optimize`.
+Пакеты: `math.optimize`.
 CMake: `LMX::lbfgs`.
 
 | Категория | Записи |

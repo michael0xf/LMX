@@ -115,7 +115,7 @@ and anonymous forms can be written in one program without redeclaring arr:
 []int: [1 2 3]
 ```
 
-There is no separate declaration tail meaning “allocate N elements”. An explicit size belongs to the complete head, as in `[N]int: cells`. If all axis lengths are specified, including zero, the declaration immediately creates a fixed descriptor and storage for that shape; its size is immutable and it has no capacity. If any length is unspecified, it creates a dynamic instance with reserve/capacity proportional to the explicitly specified axes, without a prescribed numerical multiplier. `[]int: cells` already creates an empty dynamic Array; an explicit `[]` initializer is also valid. Dynamic resizing is a separate `sys\resize(cells n)` operation, subject to the complete requirement. Neither declaration nor resize invents numeric-zero element values. [Sized prefixes](#sized-postfix) describe the constraints.
+There is no separate declaration tail meaning “allocate N elements”. An explicit size belongs to the complete head, as in `[N]int: cells`. If all axis lengths are specified, including zero, the declaration immediately creates a fixed descriptor and storage for that shape; its size is immutable and it has no capacity. If any length is unspecified, it creates a dynamic instance with reserve/capacity proportional to the explicitly specified axes, without a prescribed numerical multiplier. `[]int: cells` already creates an empty dynamic Array; an explicit `[]` initializer is also valid. Dynamic resizing is a separate `sys.resize(cells n)` operation, subject to the complete requirement. Neither declaration nor resize invents numeric-zero element values. [Sized prefixes](#sized-postfix) describe the constraints.
 
 For a new name, `name := initializer` initializes the place with the head’s requirement. A known name follows its existing contract. The square group after the colon in an anonymous declaration supplies its initializer directly.
 
@@ -288,7 +288,7 @@ Ordinary pointer RHS and numeric address candidates use existing pointer admissi
 
 Array value assignment copies into existing target storage and changes none of descriptor, parent, TypeRef, length or storage pointer. Exact shape and snapshot-before-writes still apply.
 
-The complete axis requirements select fixed storage with no capacity or dynamic storage with capacity. Only a dynamic instance may omit its optional reserve entry at capacity=length, when `sys\capacity` returns length; fixed capacity/reserve queries are inapplicable. No hidden shape prefix or Lmx field is introduced.
+The complete axis requirements select fixed storage with no capacity or dynamic storage with capacity. Only a dynamic instance may omit its optional reserve entry at capacity=length, when `sys.capacity` returns length; fixed capacity/reserve queries are inapplicable. No hidden shape prefix or Lmx field is introduced.
 
 A View's system-parent access context remains separate from the primary instance descriptor, shared TYPE and optional dynamic reserve.
 
@@ -610,18 +610,18 @@ A TypeRef is a direct address. For primitives, pointers and Arrays the translato
 ```lmx
 []int: arr := [1 2 3]
 lmx: arrayType := type(arr)
-@: description := sys\descriptor(arrayType)
+@: description := sys.descriptor(arrayType)
 ```
 
 arrayType and description refer to the same canonical system Structure.
-`sys\descriptor(type(obj))` therefore returns the description itself through
+`sys.descriptor(type(obj))` therefore returns the description itself through
 the more specific canonical system-TYPE contract. Since the description is
 already a Structure, this contract takes precedence over the ordinary object
 branch for that canonical object; no user field pattern or name grants that
 status. Integer-code lookup and treating an arbitrary int as an address are
 not compatibility aliases.
 
-For an ordinary Array/Structure value, `sys\descriptor(obj)` still returns the
+For an ordinary Array/Structure value, `sys.descriptor(obj)` still returns the
 three live primary-field addresses; its zero-argument form still selects current
 DATA. The TypeRef overload allocates no new box, instance shape record, or
 per-query copy. A saved TypeRef remains the same immutable type description;

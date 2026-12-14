@@ -6,7 +6,7 @@ Matrices and linear systems — the cglm library.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\linear`.
+Group: `math.linear`.
 
 Matrix dimensions are explicit. In cglm names, `matCxR` means C columns and R rows; `mat4` is a 4 × 4 matrix. Matrix multiplication respects the inner dimension and factor order; transposition exchanges rows and columns.
 
@@ -32,14 +32,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `col1`, `col2`, `row1`, `row2` | Zero-based indices of the columns or rows to swap. |
 | `r`, `c` | For `rmc`, input row and column vectors: the result is the scalar `r × m × c`. |
 
-- [`math\linear\mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12085)
+- [`math.linear\mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12085)
 
   Copy mat2 (mat) to mat2 (dest).
 
   **Call shape [`glm_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12085):**
 
   ```lm2
-  math\linear\cglm\mat2_copy(input_mat input_dest)
+  math.linear\cglm\mat2_copy(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat2.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-82) · [LMX adapter: math.lm2:12061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12061)
@@ -50,7 +50,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12014)
+- [`math.linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12014)
 
   Returns mat2 determinant.
 
@@ -59,7 +59,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12014):**
 
   ```lm2
-  math\linear\cglm\mat2_det(input_m)
+  math.linear\cglm\mat2_det(input_m)
   ```
 
   <a id="worked-capi_fc312f325503e453"></a>
@@ -68,7 +68,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   Measure how far the result of `mat2_det` lies from `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\mat2_det(m), difference := observed - reference
+  float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -81,7 +81,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12045)
+- [`math.linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12045)
 
   Copy a mat2 identity to mat2 (m), or makes mat2 (m) an identity.
 
@@ -97,7 +97,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12045):**
 
   ```lm2
-  math\linear\cglm\mat2_identity(input_m)
+  math.linear\cglm\mat2_identity(input_m)
   ```
 
   <details>
@@ -117,14 +117,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15969)
+- [`math.linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15969)
 
   Given an array of mat2’s (mats) make each matrix an identity matrix.
 
   **Call shape [`glm_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15969):**
 
   ```lm2
-  math\linear\cglm\mat2_identity_array(input_mats input_count)
+  math.linear\cglm\mat2_identity_array(input_mats input_count)
   ```
 
   **Implementation in header:** [mat2.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-117) · [LMX adapter: math.lm2:15956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15956)
@@ -135,14 +135,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12092)
+- [`math.linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12092)
 
   Inverse mat2 (mat) and store in mat2 (dest).
 
   **Call shape [`glm_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12092):**
 
   ```lm2
-  math\linear\cglm\mat2_inv(input_mat input_dest)
+  math.linear\cglm\mat2_inv(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat2.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-255) · [LMX adapter: math.lm2:12061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12061)
@@ -153,14 +153,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13394)
+- [`math.linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13394)
 
   Create mat2 (dest) from pointer (src).
 
   **Call shape [`glm_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13394):**
 
   ```lm2
-  math\linear\cglm\mat2_make(input_src input_dest)
+  math.linear\cglm\mat2_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat2.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-67) · [LMX adapter: math.lm2:13381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13381)
@@ -171,7 +171,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11993)
+- [`math.linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11993)
 
   Multiply mat2 (m1) by mat2 (m2) and store in mat2 (dest).
 
@@ -185,7 +185,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11993):**
 
   ```lm2
-  math\linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -203,14 +203,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15989)
+- [`math.linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15989)
 
   Multiply mat2 (m) by vec2 (v) and store in vec2 (dest).
 
   **Call shape [`glm_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15989):**
 
   ```lm2
-  math\linear\cglm\mat2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat2.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-183) · [LMX adapter: math.lm2:15974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15974)
@@ -221,12 +221,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15894)
+- [`math.linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15894)
 
   **Call shape [`glm_mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15894):**
 
   ```lm2
-  math\linear\cglm\mat2_print(input_matrix input_ostream)
+  math.linear\cglm\mat2_print(input_matrix input_ostream)
   ```
 
   **Implementation in header:** [io.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-205) · [LMX adapter: math.lm2:15888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15888)
@@ -237,7 +237,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20289)
+- [`math.linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20289)
 
   Helper for R (row vector) * M (matrix) * C (column vector)
 
@@ -246,7 +246,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20289):**
 
   ```lm2
-  math\linear\cglm\mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\mat2_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -267,14 +267,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15912)
+- [`math.linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15912)
 
   Multiply mat2 (m) by scalar constant (s).
 
   **Call shape [`glm_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15912):**
 
   ```lm2
-  math\linear\cglm\mat2_scale(input_m input_s)
+  math.linear\cglm\mat2_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat2.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-231) · [LMX adapter: math.lm2:15899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15899)
@@ -285,14 +285,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15932)
+- [`math.linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15932)
 
   Swap two columns in mat2 (mat) and store in same matrix.
 
   **Call shape [`glm_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15932):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Implementation in header:** [mat2.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-277) · [LMX adapter: math.lm2:15917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15917)
@@ -303,14 +303,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15951)
+- [`math.linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15951)
 
   Swap two rows in mat2 (mat) and store in same matrix.
 
   **Call shape [`glm_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15951):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Implementation in header:** [mat2.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-299) · [LMX adapter: math.lm2:15936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15936)
@@ -321,7 +321,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12021)
+- [`math.linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12021)
 
   Returns trace of matrix. Which is:
 
@@ -330,7 +330,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12021):**
 
   ```lm2
-  math\linear\cglm\mat2_trace(input_m)
+  math.linear\cglm\mat2_trace(input_m)
   ```
 
   <details>
@@ -349,14 +349,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12051)
+- [`math.linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12051)
 
   Transpose mat2 (m) and store result in the same matrix.
 
   **Call shape [`glm_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12051):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose(input_m)
+  math.linear\cglm\mat2_transpose(input_m)
   ```
 
   **Implementation in header:** [mat2.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-216) · [LMX adapter: math.lm2:12025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12025)
@@ -367,14 +367,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12099)
+- [`math.linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12099)
 
   Transpose mat2 (mat) and store in mat2 (dest).
 
   **Call shape [`glm_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12099):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose_to(input_mat input_dest)
+  math.linear\cglm\mat2_transpose_to(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat2.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-196) · [LMX adapter: math.lm2:12061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12061)
@@ -385,14 +385,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12057)
+- [`math.linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12057)
 
   Zero out the mat2 (m).
 
   **Call shape [`glm_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12057):**
 
   ```lm2
-  math\linear\cglm\mat2_zero(input_m)
+  math.linear\cglm\mat2_zero(input_m)
   ```
 
   **Implementation in header:** [mat2.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=en#line-133) · [LMX adapter: math.lm2:12025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12025)
@@ -403,12 +403,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12066)
+- [`math.linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12066)
 
   **Call shape [`glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12066):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_copy(input_mat input_dest)
   ```
 
   **C implementation:** [mat2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-19)
@@ -419,12 +419,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12002)
+- [`math.linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12002)
 
   **Call shape [`glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12002):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_det(input_m)
+  math.linear\cglm\glmc_mat2_det(input_m)
   ```
 
   **C implementation:** [mat2.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-91)
@@ -435,12 +435,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12029)
+- [`math.linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12029)
 
   **Call shape [`glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12029):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity(input_m)
+  math.linear\cglm\glmc_mat2_identity(input_m)
   ```
 
   **C implementation:** [mat2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-25)
@@ -451,12 +451,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15962)
+- [`math.linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15962)
 
   **Call shape [`glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15962):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity_array(input_mats input_count)
+  math.linear\cglm\glmc_mat2_identity_array(input_mats input_count)
   ```
 
   **C implementation:** [mat2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-31)
@@ -467,12 +467,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12072)
+- [`math.linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12072)
 
   **Call shape [`glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12072):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_inv(input_mat input_dest)
   ```
 
   **C implementation:** [mat2.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-73)
@@ -483,12 +483,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13387)
+- [`math.linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13387)
 
   **Call shape [`glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13387):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2_make(input_src input_dest)
   ```
 
   **C implementation:** [mat2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-13)
@@ -499,12 +499,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11985)
+- [`math.linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11985)
 
   **Call shape [`glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11985):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-43)
@@ -515,12 +515,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15981)
+- [`math.linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15981)
 
   **Call shape [`glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15981):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-49)
@@ -531,12 +531,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20280)
+- [`math.linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20280)
 
   **Call shape [`glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20280):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
   ```
 
   **C implementation:** [mat2.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-103)
@@ -547,12 +547,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15905)
+- [`math.linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15905)
 
   **Call shape [`glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15905):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2_scale(input_m input_s)
   ```
 
   **C implementation:** [mat2.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-67)
@@ -563,12 +563,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15924)
+- [`math.linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15924)
 
   **Call shape [`glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15924):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **C implementation:** [mat2.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-79)
@@ -579,12 +579,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15943)
+- [`math.linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15943)
 
   **Call shape [`glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15943):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **C implementation:** [mat2.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-85)
@@ -595,12 +595,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12007)
+- [`math.linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12007)
 
   **Call shape [`glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12007):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_trace(input_m)
+  math.linear\cglm\glmc_mat2_trace(input_m)
   ```
 
   **C implementation:** [mat2.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-97)
@@ -611,12 +611,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12034)
+- [`math.linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12034)
 
   **Call shape [`glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12034):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose(input_m)
+  math.linear\cglm\glmc_mat2_transpose(input_m)
   ```
 
   **C implementation:** [mat2.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-61)
@@ -627,12 +627,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12078)
+- [`math.linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12078)
 
   **Call shape [`glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12078):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
   ```
 
   **C implementation:** [mat2.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-55)
@@ -643,12 +643,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12039)
+- [`math.linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12039)
 
   **Call shape [`glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12039):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_zero(input_m)
+  math.linear\cglm\glmc_mat2_zero(input_m)
   ```
 
   **C implementation:** [mat2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=en#line-37)
@@ -659,7 +659,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11962)
+- [`math.linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11962)
 
   Returns mat2s (r) from pointer (src).
 
@@ -668,7 +668,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11962):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_(input_arg1)
+  math.linear\cglm\glms_mat2_(input_arg1)
   ```
 
   <details>
@@ -697,12 +697,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12145)
+- [`math.linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12145)
 
   **Call shape [`glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12145):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_det(input_m)
+  math.linear\cglm\glms_mat2_det(input_m)
   ```
 
   **Implementation in header:** [mat2.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-234) · [LMX adapter: math.lm2:12140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12140)
@@ -713,12 +713,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L24405)
+- [`math.linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L24405)
 
   **Call shape [`glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L24405):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_identity()
+  math.linear\cglm\glms_mat2_identity()
   ```
 
   **Implementation in header:** [mat2.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-81) · [LMX adapter: math.lm2:24400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24400)
@@ -729,12 +729,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16039)
+- [`math.linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16039)
 
   **Call shape [`glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16039):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_identity_array(input_mats input_count)
+  math.linear\cglm\glms_mat2_identity_array(input_mats input_count)
   ```
 
   **Implementation in header:** [mat2.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-95) · [LMX adapter: math.lm2:16031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16031)
@@ -745,12 +745,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12121)
+- [`math.linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12121)
 
   **Call shape [`glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12121):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_inv(input_m)
+  math.linear\cglm\glms_mat2_inv(input_m)
   ```
 
   **Implementation in header:** [mat2.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-189) · [LMX adapter: math.lm2:12116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12116)
@@ -761,12 +761,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8908)
+- [`math.linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8908)
 
   **Call shape [`glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8908):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_make(input_src)
+  math.linear\cglm\glms_mat2_make(input_src)
   ```
 
   **Implementation in header:** [mat2.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-57) · [LMX adapter: math.lm2:8902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8902)
@@ -777,12 +777,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12136)
+- [`math.linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12136)
 
   **Call shape [`glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12136):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat2.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-133) · [LMX adapter: math.lm2:12130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12130)
@@ -793,12 +793,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16052)
+- [`math.linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16052)
 
   **Call shape [`glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16052):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat2.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-148) · [LMX adapter: math.lm2:16044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16044)
@@ -809,12 +809,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20548)
+- [`math.linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20548)
 
   **Call shape [`glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20548):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat2_rmc(input_r input_m input_c)
   ```
 
   **Implementation in header:** [mat2.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-270) · [LMX adapter: math.lm2:20537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20537)
@@ -825,12 +825,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16001)
+- [`math.linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16001)
 
   **Call shape [`glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16001):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_scale(input_m input_s)
+  math.linear\cglm\glms_mat2_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat2.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-176) · [LMX adapter: math.lm2:15994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15994)
@@ -841,12 +841,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16014)
+- [`math.linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16014)
 
   **Call shape [`glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16014):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Implementation in header:** [mat2.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-205) · [LMX adapter: math.lm2:16006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16006)
@@ -857,12 +857,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16026)
+- [`math.linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16026)
 
   **Call shape [`glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16026):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Implementation in header:** [mat2.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-220) · [LMX adapter: math.lm2:16018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16018)
@@ -873,12 +873,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12150)
+- [`math.linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12150)
 
   **Call shape [`glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12150):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_trace(input_m)
+  math.linear\cglm\glms_mat2_trace(input_m)
   ```
 
   **Implementation in header:** [mat2.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-250) · [LMX adapter: math.lm2:12140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12140)
@@ -889,12 +889,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12126)
+- [`math.linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12126)
 
   **Call shape [`glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12126):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_transpose(input_m)
+  math.linear\cglm\glms_mat2_transpose(input_m)
   ```
 
   **Implementation in header:** [mat2.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-162) · [LMX adapter: math.lm2:12116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12116)
@@ -905,12 +905,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L24410)
+- [`math.linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L24410)
 
   **Call shape [`glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L24410):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_zero()
+  math.linear\cglm\glms_mat2_zero()
   ```
 
   **Implementation in header:** [mat2.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=en#line-111) · [LMX adapter: math.lm2:24400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24400)
@@ -930,14 +930,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `dest` | Storage of the appropriate result size. `glms_*` returns a matrix structure by value; transposition without a separate destination modifies the input square matrix. |
 | `v`, `s` | `v` is the input vector, `s` the scale; `last` supplies the fourth component when multiplying a vec3 by a mat4. |
 
-- [`math\linear\mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12193)
+- [`math.linear\mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12193)
 
   Copy mat2x3 (src) to mat2x3 (dest).
 
   **Call shape [`glm_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12193):**
 
   ```lm2
-  math\linear\cglm\mat2x3_copy(input_src input_dest)
+  math.linear\cglm\mat2x3_copy(input_src input_dest)
   ```
 
   **Implementation in header:** [mat2x3.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=en#line-41) · [LMX adapter: math.lm2:12181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12181)
@@ -948,14 +948,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13412)
+- [`math.linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13412)
 
   Create mat2x3 (dest) from pointer (src).
 
   **Call shape [`glm_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13412):**
 
   ```lm2
-  math\linear\cglm\mat2x3_make(input_src input_dest)
+  math.linear\cglm\mat2x3_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat2x3.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=en#line-66) · [LMX adapter: math.lm2:13399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13399)
@@ -966,7 +966,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16109)
+- [`math.linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16109)
 
   Multiply mat2x3 (m1) by mat3x2 (m2) and store in mat3 (dest).
 
@@ -979,7 +979,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16109):**
 
   ```lm2
-  math\linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Implementation in header:** [mat2x3.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=en#line-89) · [LMX adapter: math.lm2:16093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16093)
@@ -990,14 +990,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16130)
+- [`math.linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16130)
 
   Multiply mat2x3 (m) by vec2 (v) and store in vec3 (dest).
 
   **Call shape [`glm_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16130):**
 
   ```lm2
-  math\linear\cglm\mat2x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2x3_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat2x3.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=en#line-119) · [LMX adapter: math.lm2:16114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16114)
@@ -1008,14 +1008,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16070)
+- [`math.linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16070)
 
   Multiply mat2x3 (m) by scalar constant (s).
 
   **Call shape [`glm_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16070):**
 
   ```lm2
-  math\linear\cglm\mat2x3_scale(input_m input_s)
+  math.linear\cglm\mat2x3_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat2x3.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=en#line-149) · [LMX adapter: math.lm2:16057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16057)
@@ -1026,14 +1026,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16088)
+- [`math.linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16088)
 
   Transpose mat2x3 (src) and store in mat3x2 (dest).
 
   **Call shape [`glm_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16088):**
 
   ```lm2
-  math\linear\cglm\mat2x3_transpose(input_src input_dest)
+  math.linear\cglm\mat2x3_transpose(input_src input_dest)
   ```
 
   **Implementation in header:** [mat2x3.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=en#line-135) · [LMX adapter: math.lm2:16075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16075)
@@ -1044,14 +1044,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12177)
+- [`math.linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12177)
 
   Zero out the mat2x3 (m).
 
   **Call shape [`glm_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12177):**
 
   ```lm2
-  math\linear\cglm\mat2x3_zero(input_m)
+  math.linear\cglm\mat2x3_zero(input_m)
   ```
 
   **Implementation in header:** [mat2x3.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=en#line-53) · [LMX adapter: math.lm2:12167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12167)
@@ -1062,14 +1062,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12258)
+- [`math.linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12258)
 
   Copy mat2x4 (src) to mat2x4 (dest).
 
   **Call shape [`glm_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12258):**
 
   ```lm2
-  math\linear\cglm\mat2x4_copy(input_src input_dest)
+  math.linear\cglm\mat2x4_copy(input_src input_dest)
   ```
 
   **Implementation in header:** [mat2x4.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=en#line-42) · [LMX adapter: math.lm2:12246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12246)
@@ -1080,14 +1080,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13430)
+- [`math.linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13430)
 
   Create mat2x4 (dest) from pointer (src).
 
   **Call shape [`glm_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13430):**
 
   ```lm2
-  math\linear\cglm\mat2x4_make(input_src input_dest)
+  math.linear\cglm\mat2x4_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat2x4.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=en#line-67) · [LMX adapter: math.lm2:13417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13417)
@@ -1098,7 +1098,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16227)
+- [`math.linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16227)
 
   Multiply mat2x4 (m1) by mat4x2 (m2) and store in mat4 (dest).
 
@@ -1111,7 +1111,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16227):**
 
   ```lm2
-  math\linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Implementation in header:** [mat2x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=en#line-92) · [LMX adapter: math.lm2:16211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16211)
@@ -1122,14 +1122,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16248)
+- [`math.linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16248)
 
   Multiply mat2x4 (m) by vec2 (v) and store in vec4 (dest).
 
   **Call shape [`glm_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16248):**
 
   ```lm2
-  math\linear\cglm\mat2x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2x4_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat2x4.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=en#line-131) · [LMX adapter: math.lm2:16232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16232)
@@ -1140,14 +1140,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16188)
+- [`math.linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16188)
 
   Multiply mat2x4 (m) by scalar constant (s).
 
   **Call shape [`glm_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16188):**
 
   ```lm2
-  math\linear\cglm\mat2x4_scale(input_m input_s)
+  math.linear\cglm\mat2x4_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat2x4.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=en#line-163) · [LMX adapter: math.lm2:16175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16175)
@@ -1158,14 +1158,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16206)
+- [`math.linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16206)
 
   Transpose mat2x4 (src) and store in mat4x2 (dest).
 
   **Call shape [`glm_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16206):**
 
   ```lm2
-  math\linear\cglm\mat2x4_transpose(input_src input_dest)
+  math.linear\cglm\mat2x4_transpose(input_src input_dest)
   ```
 
   **Implementation in header:** [mat2x4.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=en#line-148) · [LMX adapter: math.lm2:16193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16193)
@@ -1176,14 +1176,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12242)
+- [`math.linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12242)
 
   Zero out the mat2x4 (m).
 
   **Call shape [`glm_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12242):**
 
   ```lm2
-  math\linear\cglm\mat2x4_zero(input_m)
+  math.linear\cglm\mat2x4_zero(input_m)
   ```
 
   **Implementation in header:** [mat2x4.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=en#line-54) · [LMX adapter: math.lm2:12232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12232)
@@ -1194,14 +1194,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12555)
+- [`math.linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12555)
 
   Copy mat3x2 (src) to mat3x2 (dest).
 
   **Call shape [`glm_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12555):**
 
   ```lm2
-  math\linear\cglm\mat3x2_copy(input_src input_dest)
+  math.linear\cglm\mat3x2_copy(input_src input_dest)
   ```
 
   **Implementation in header:** [mat3x2.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=en#line-41) · [LMX adapter: math.lm2:12543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12543)
@@ -1212,14 +1212,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13466)
+- [`math.linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13466)
 
   Create mat3x2 (dest) from pointer (src).
 
   **Call shape [`glm_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13466):**
 
   ```lm2
-  math\linear\cglm\mat3x2_make(input_src input_dest)
+  math.linear\cglm\mat3x2_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat3x2.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=en#line-67) · [LMX adapter: math.lm2:13453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13453)
@@ -1230,7 +1230,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16919)
+- [`math.linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16919)
 
   Multiply mat3x2 (m1) by mat2x3 (m2) and store in mat2 (dest).
 
@@ -1243,7 +1243,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16919):**
 
   ```lm2
-  math\linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Implementation in header:** [mat3x2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=en#line-91) · [LMX adapter: math.lm2:16903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16903)
@@ -1254,14 +1254,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16940)
+- [`math.linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16940)
 
   Multiply mat3x2 (m) by vec3 (v) and store in vec2 (dest).
 
   **Call shape [`glm_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16940):**
 
   ```lm2
-  math\linear\cglm\mat3x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3x2_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat3x2.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=en#line-115) · [LMX adapter: math.lm2:16924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16924)
@@ -1272,14 +1272,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16880)
+- [`math.linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16880)
 
   Multiply mat3x2 (m) by scalar constant (s).
 
   **Call shape [`glm_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16880):**
 
   ```lm2
-  math\linear\cglm\mat3x2_scale(input_m input_s)
+  math.linear\cglm\mat3x2_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat3x2.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=en#line-143) · [LMX adapter: math.lm2:16867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16867)
@@ -1290,14 +1290,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16898)
+- [`math.linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16898)
 
   Transpose mat3x2 (src) and store in mat2x3 (dest).
 
   **Call shape [`glm_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16898):**
 
   ```lm2
-  math\linear\cglm\mat3x2_transpose(input_src input_dest)
+  math.linear\cglm\mat3x2_transpose(input_src input_dest)
   ```
 
   **Implementation in header:** [mat3x2.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=en#line-130) · [LMX adapter: math.lm2:16885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16885)
@@ -1308,14 +1308,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12539)
+- [`math.linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12539)
 
   Zero out the mat3x2 (m).
 
   **Call shape [`glm_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12539):**
 
   ```lm2
-  math\linear\cglm\mat3x2_zero(input_m)
+  math.linear\cglm\mat3x2_zero(input_m)
   ```
 
   **Implementation in header:** [mat3x2.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=en#line-54) · [LMX adapter: math.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12529)
@@ -1326,14 +1326,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12620)
+- [`math.linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12620)
 
   Copy mat3x4 (src) to mat3x4 (dest).
 
   **Call shape [`glm_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12620):**
 
   ```lm2
-  math\linear\cglm\mat3x4_copy(input_src input_dest)
+  math.linear\cglm\mat3x4_copy(input_src input_dest)
   ```
 
   **Implementation in header:** [mat3x4.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=en#line-43) · [LMX adapter: math.lm2:12608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12608)
@@ -1344,14 +1344,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13484)
+- [`math.linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13484)
 
   Create mat3x4 (dest) from pointer (src).
 
   **Call shape [`glm_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13484):**
 
   ```lm2
-  math\linear\cglm\mat3x4_make(input_src input_dest)
+  math.linear\cglm\mat3x4_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat3x4.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=en#line-69) · [LMX adapter: math.lm2:13471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13471)
@@ -1362,7 +1362,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17037)
+- [`math.linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17037)
 
   Multiply mat3x4 (m1) by mat4x3 (m2) and store in mat4 (dest).
 
@@ -1375,7 +1375,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17037):**
 
   ```lm2
-  math\linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Implementation in header:** [mat3x4.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=en#line-99) · [LMX adapter: math.lm2:17021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17021)
@@ -1386,14 +1386,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17058)
+- [`math.linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17058)
 
   Multiply mat3x4 (m) by vec3 (v) and store in vec4 (dest).
 
   **Call shape [`glm_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17058):**
 
   ```lm2
-  math\linear\cglm\mat3x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3x4_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat3x4.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=en#line-139) · [LMX adapter: math.lm2:17042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17042)
@@ -1404,14 +1404,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16998)
+- [`math.linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16998)
 
   Multiply mat3x4 (m) by scalar constant (s).
 
   **Call shape [`glm_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16998):**
 
   ```lm2
-  math\linear\cglm\mat3x4_scale(input_m input_s)
+  math.linear\cglm\mat3x4_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat3x4.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=en#line-171) · [LMX adapter: math.lm2:16985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16985)
@@ -1422,14 +1422,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17016)
+- [`math.linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17016)
 
   Transpose mat3x4 (src) and store in mat4x3 (dest).
 
   **Call shape [`glm_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17016):**
 
   ```lm2
-  math\linear\cglm\mat3x4_transpose(input_src input_dest)
+  math.linear\cglm\mat3x4_transpose(input_src input_dest)
   ```
 
   **Implementation in header:** [mat3x4.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=en#line-156) · [LMX adapter: math.lm2:17003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17003)
@@ -1440,14 +1440,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12604)
+- [`math.linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12604)
 
   Zero out the mat3x4 (m).
 
   **Call shape [`glm_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12604):**
 
   ```lm2
-  math\linear\cglm\mat3x4_zero(input_m)
+  math.linear\cglm\mat3x4_zero(input_m)
   ```
 
   **Implementation in header:** [mat3x4.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=en#line-56) · [LMX adapter: math.lm2:12594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12594)
@@ -1458,14 +1458,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13289)
+- [`math.linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13289)
 
   Copy mat4x2 (src) to mat4x2 (dest).
 
   **Call shape [`glm_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13289):**
 
   ```lm2
-  math\linear\cglm\mat4x2_copy(input_src input_dest)
+  math.linear\cglm\mat4x2_copy(input_src input_dest)
   ```
 
   **Implementation in header:** [mat4x2.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=en#line-41) · [LMX adapter: math.lm2:13277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13277)
@@ -1476,14 +1476,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13520)
+- [`math.linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13520)
 
   Create mat4x2 (dest) from pointer (src).
 
   **Call shape [`glm_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13520):**
 
   ```lm2
-  math\linear\cglm\mat4x2_make(input_src input_dest)
+  math.linear\cglm\mat4x2_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat4x2.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=en#line-68) · [LMX adapter: math.lm2:13507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13507)
@@ -1494,7 +1494,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19701)
+- [`math.linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19701)
 
   Multiply mat4x2 (m1) by mat2x4 (m2) and store in mat2 (dest).
 
@@ -1507,7 +1507,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19701):**
 
   ```lm2
-  math\linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Implementation in header:** [mat4x2.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=en#line-95) · [LMX adapter: math.lm2:19685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19685)
@@ -1518,14 +1518,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19722)
+- [`math.linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19722)
 
   Multiply mat4x2 (m) by vec4 (v) and store in vec2 (dest).
 
   **Call shape [`glm_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19722):**
 
   ```lm2
-  math\linear\cglm\mat4x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4x2_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat4x2.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=en#line-120) · [LMX adapter: math.lm2:19706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19706)
@@ -1536,14 +1536,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19658)
+- [`math.linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19658)
 
   Multiply mat4x2 (m) by scalar constant (s).
 
   **Call shape [`glm_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19658):**
 
   ```lm2
-  math\linear\cglm\mat4x2_scale(input_m input_s)
+  math.linear\cglm\mat4x2_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat4x2.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=en#line-148) · [LMX adapter: math.lm2:19645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19645)
@@ -1554,14 +1554,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19670)
+- [`math.linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19670)
 
   Transpose mat4x2 (src) and store in mat2x4 (dest).
 
   **Call shape [`glm_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19670):**
 
   ```lm2
-  math\linear\cglm\mat4x2_transpose(input_m input_dest)
+  math.linear\cglm\mat4x2_transpose(input_m input_dest)
   ```
 
   **Implementation in header:** [mat4x2.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=en#line-135) · [LMX adapter: math.lm2:19663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19663)
@@ -1572,14 +1572,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13273)
+- [`math.linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13273)
 
   Zero out the mat4x2 (m).
 
   **Call shape [`glm_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13273):**
 
   ```lm2
-  math\linear\cglm\mat4x2_zero(input_m)
+  math.linear\cglm\mat4x2_zero(input_m)
   ```
 
   **Implementation in header:** [mat4x2.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=en#line-55) · [LMX adapter: math.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13263)
@@ -1590,14 +1590,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13354)
+- [`math.linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13354)
 
   Copy mat4x3 (src) to mat4x3 (dest).
 
   **Call shape [`glm_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13354):**
 
   ```lm2
-  math\linear\cglm\mat4x3_copy(input_src input_dest)
+  math.linear\cglm\mat4x3_copy(input_src input_dest)
   ```
 
   **Implementation in header:** [mat4x3.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=en#line-42) · [LMX adapter: math.lm2:13342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13342)
@@ -1608,14 +1608,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13538)
+- [`math.linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13538)
 
   Create mat4x3 (dest) from pointer (src).
 
   **Call shape [`glm_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13538):**
 
   ```lm2
-  math\linear\cglm\mat4x3_make(input_src input_dest)
+  math.linear\cglm\mat4x3_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat4x3.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=en#line-69) · [LMX adapter: math.lm2:13525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13525)
@@ -1626,7 +1626,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19819)
+- [`math.linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19819)
 
   Multiply mat4x3 (m1) by mat3x4 (m2) and store in mat3 (dest).
 
@@ -1639,7 +1639,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19819):**
 
   ```lm2
-  math\linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Implementation in header:** [mat4x3.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=en#line-100) · [LMX adapter: math.lm2:19803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19803)
@@ -1650,14 +1650,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19840)
+- [`math.linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19840)
 
   Multiply mat4x3 (m) by vec4 (v) and store in vec3 (dest).
 
   **Call shape [`glm_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19840):**
 
   ```lm2
-  math\linear\cglm\mat4x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4x3_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat4x3.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=en#line-132) · [LMX adapter: math.lm2:19824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19824)
@@ -1668,14 +1668,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19780)
+- [`math.linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19780)
 
   Multiply mat4x3 (m) by scalar constant (s).
 
   **Call shape [`glm_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19780):**
 
   ```lm2
-  math\linear\cglm\mat4x3_scale(input_m input_s)
+  math.linear\cglm\mat4x3_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat4x3.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=en#line-162) · [LMX adapter: math.lm2:19767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19767)
@@ -1686,14 +1686,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19798)
+- [`math.linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19798)
 
   Transpose mat4x3 (src) and store in mat3x4 (dest).
 
   **Call shape [`glm_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19798):**
 
   ```lm2
-  math\linear\cglm\mat4x3_transpose(input_src input_dest)
+  math.linear\cglm\mat4x3_transpose(input_src input_dest)
   ```
 
   **Implementation in header:** [mat4x3.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=en#line-148) · [LMX adapter: math.lm2:19785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19785)
@@ -1704,14 +1704,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13338)
+- [`math.linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13338)
 
   Zero out the mat4x3 (m).
 
   **Call shape [`glm_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13338):**
 
   ```lm2
-  math\linear\cglm\mat4x3_zero(input_m)
+  math.linear\cglm\mat4x3_zero(input_m)
   ```
 
   **Implementation in header:** [mat4x3.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=en#line-56) · [LMX adapter: math.lm2:13328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13328)
@@ -1722,12 +1722,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12186)
+- [`math.linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12186)
 
   **Call shape [`glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12186):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_copy(input_src input_dest)
   ```
 
   **C implementation:** [mat2x3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=en#line-13)
@@ -1738,12 +1738,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13405)
+- [`math.linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13405)
 
   **Call shape [`glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13405):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_make(input_src input_dest)
   ```
 
   **C implementation:** [mat2x3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=en#line-25)
@@ -1754,12 +1754,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16101)
+- [`math.linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16101)
 
   **Call shape [`glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16101):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat2x3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=en#line-31)
@@ -1770,12 +1770,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16122)
+- [`math.linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16122)
 
   **Call shape [`glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16122):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat2x3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=en#line-37)
@@ -1786,12 +1786,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16063)
+- [`math.linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16063)
 
   **Call shape [`glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16063):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2x3_scale(input_m input_s)
   ```
 
   **C implementation:** [mat2x3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=en#line-49)
@@ -1802,12 +1802,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16081)
+- [`math.linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16081)
 
   **Call shape [`glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16081):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
   ```
 
   **C implementation:** [mat2x3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=en#line-43)
@@ -1818,12 +1818,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12171)
+- [`math.linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12171)
 
   **Call shape [`glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12171):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_zero(input_m)
+  math.linear\cglm\glmc_mat2x3_zero(input_m)
   ```
 
   **C implementation:** [mat2x3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=en#line-19)
@@ -1834,12 +1834,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12251)
+- [`math.linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12251)
 
   **Call shape [`glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12251):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_copy(input_src input_dest)
   ```
 
   **C implementation:** [mat2x4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=en#line-13)
@@ -1850,12 +1850,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13423)
+- [`math.linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13423)
 
   **Call shape [`glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13423):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_make(input_src input_dest)
   ```
 
   **C implementation:** [mat2x4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=en#line-25)
@@ -1866,12 +1866,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16219)
+- [`math.linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16219)
 
   **Call shape [`glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16219):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat2x4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=en#line-31)
@@ -1882,12 +1882,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16240)
+- [`math.linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16240)
 
   **Call shape [`glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16240):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat2x4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=en#line-37)
@@ -1898,12 +1898,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16181)
+- [`math.linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16181)
 
   **Call shape [`glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16181):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2x4_scale(input_m input_s)
   ```
 
   **C implementation:** [mat2x4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=en#line-49)
@@ -1914,12 +1914,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16199)
+- [`math.linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16199)
 
   **Call shape [`glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16199):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
   ```
 
   **C implementation:** [mat2x4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=en#line-43)
@@ -1930,12 +1930,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12236)
+- [`math.linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12236)
 
   **Call shape [`glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12236):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_zero(input_m)
+  math.linear\cglm\glmc_mat2x4_zero(input_m)
   ```
 
   **C implementation:** [mat2x4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=en#line-19)
@@ -1946,12 +1946,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12548)
+- [`math.linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12548)
 
   **Call shape [`glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12548):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_copy(input_src input_dest)
   ```
 
   **C implementation:** [mat3x2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=en#line-13)
@@ -1962,12 +1962,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13459)
+- [`math.linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13459)
 
   **Call shape [`glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13459):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_make(input_src input_dest)
   ```
 
   **C implementation:** [mat3x2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=en#line-25)
@@ -1978,12 +1978,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16911)
+- [`math.linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16911)
 
   **Call shape [`glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16911):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat3x2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=en#line-31)
@@ -1994,12 +1994,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16932)
+- [`math.linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16932)
 
   **Call shape [`glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16932):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat3x2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=en#line-37)
@@ -2010,12 +2010,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16873)
+- [`math.linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16873)
 
   **Call shape [`glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16873):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3x2_scale(input_m input_s)
   ```
 
   **C implementation:** [mat3x2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=en#line-49)
@@ -2026,12 +2026,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16891)
+- [`math.linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16891)
 
   **Call shape [`glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16891):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
   ```
 
   **C implementation:** [mat3x2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=en#line-43)
@@ -2042,12 +2042,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12533)
+- [`math.linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12533)
 
   **Call shape [`glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12533):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_zero(input_m)
+  math.linear\cglm\glmc_mat3x2_zero(input_m)
   ```
 
   **C implementation:** [mat3x2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=en#line-19)
@@ -2058,12 +2058,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12613)
+- [`math.linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12613)
 
   **Call shape [`glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12613):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_copy(input_src input_dest)
   ```
 
   **C implementation:** [mat3x4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=en#line-13)
@@ -2074,12 +2074,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13477)
+- [`math.linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13477)
 
   **Call shape [`glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13477):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_make(input_src input_dest)
   ```
 
   **C implementation:** [mat3x4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=en#line-25)
@@ -2090,12 +2090,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17029)
+- [`math.linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17029)
 
   **Call shape [`glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17029):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat3x4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=en#line-31)
@@ -2106,12 +2106,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17050)
+- [`math.linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17050)
 
   **Call shape [`glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17050):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat3x4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=en#line-37)
@@ -2122,12 +2122,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16991)
+- [`math.linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16991)
 
   **Call shape [`glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16991):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3x4_scale(input_m input_s)
   ```
 
   **C implementation:** [mat3x4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=en#line-49)
@@ -2138,12 +2138,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17009)
+- [`math.linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17009)
 
   **Call shape [`glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17009):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
   ```
 
   **C implementation:** [mat3x4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=en#line-43)
@@ -2154,12 +2154,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12598)
+- [`math.linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12598)
 
   **Call shape [`glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12598):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_zero(input_m)
+  math.linear\cglm\glmc_mat3x4_zero(input_m)
   ```
 
   **C implementation:** [mat3x4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=en#line-19)
@@ -2170,12 +2170,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13282)
+- [`math.linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13282)
 
   **Call shape [`glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13282):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_copy(input_src input_dest)
   ```
 
   **C implementation:** [mat4x2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=en#line-13)
@@ -2186,12 +2186,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13513)
+- [`math.linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13513)
 
   **Call shape [`glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13513):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_make(input_src input_dest)
   ```
 
   **C implementation:** [mat4x2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=en#line-25)
@@ -2202,12 +2202,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19693)
+- [`math.linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19693)
 
   **Call shape [`glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19693):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat4x2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=en#line-31)
@@ -2218,12 +2218,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19714)
+- [`math.linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19714)
 
   **Call shape [`glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19714):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat4x2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=en#line-37)
@@ -2234,12 +2234,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19651)
+- [`math.linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19651)
 
   **Call shape [`glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19651):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4x2_scale(input_m input_s)
   ```
 
   **C implementation:** [mat4x2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=en#line-49)
@@ -2250,12 +2250,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19680)
+- [`math.linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19680)
 
   **Call shape [`glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19680):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
   ```
 
   **C implementation:** [mat4x2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=en#line-43)
@@ -2266,12 +2266,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13267)
+- [`math.linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13267)
 
   **Call shape [`glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13267):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_zero(input_m)
+  math.linear\cglm\glmc_mat4x2_zero(input_m)
   ```
 
   **C implementation:** [mat4x2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=en#line-19)
@@ -2282,12 +2282,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13347)
+- [`math.linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13347)
 
   **Call shape [`glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13347):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_copy(input_src input_dest)
   ```
 
   **C implementation:** [mat4x3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=en#line-13)
@@ -2298,12 +2298,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13531)
+- [`math.linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13531)
 
   **Call shape [`glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13531):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_make(input_src input_dest)
   ```
 
   **C implementation:** [mat4x3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=en#line-25)
@@ -2314,12 +2314,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19811)
+- [`math.linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19811)
 
   **Call shape [`glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19811):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat4x3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=en#line-31)
@@ -2330,12 +2330,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19832)
+- [`math.linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19832)
 
   **Call shape [`glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19832):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat4x3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=en#line-37)
@@ -2346,12 +2346,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19773)
+- [`math.linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19773)
 
   **Call shape [`glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19773):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4x3_scale(input_m input_s)
   ```
 
   **C implementation:** [mat4x3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=en#line-49)
@@ -2362,12 +2362,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19791)
+- [`math.linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19791)
 
   **Call shape [`glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19791):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
   ```
 
   **C implementation:** [mat4x3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=en#line-43)
@@ -2378,12 +2378,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13332)
+- [`math.linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13332)
 
   **Call shape [`glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13332):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_zero(input_m)
+  math.linear\cglm\glmc_mat4x3_zero(input_m)
   ```
 
   **C implementation:** [mat4x3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=en#line-19)
@@ -2394,7 +2394,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L29521)
+- [`math.linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L29521)
 
   Zero out the mat2x3s (dest).
 
@@ -2403,7 +2403,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L29521):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_(input_arg1)
+  math.linear\cglm\glms_mat2x3_(input_arg1)
   ```
 
   <a id="worked-capi_2fba5cb08feb3572"></a>
@@ -2413,10 +2413,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   ```lm2
   ReadGlmsMat2x3:
-      math\linear\cglm\zero: inputZero1
-      return: math\linear\cglm\mat2x3s
+      math.linear\cglm\zero: inputZero1
+      return: math.linear\cglm\mat2x3s
       run:
-          return: math\linear\cglm\glms_mat2x3_(inputZero1)
+          return: math.linear\cglm\glms_mat2x3_(inputZero1)
   ```
 
   Calling `run` yields a `mat2x3s` value that another method of the same input type can receive.
@@ -2439,12 +2439,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8918)
+- [`math.linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8918)
 
   **Call shape [`glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8918):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_make(input_src)
+  math.linear\cglm\glms_mat2x3_make(input_src)
   ```
 
   **Implementation in header:** [mat2x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=en#line-58) · [LMX adapter: math.lm2:8912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8912)
@@ -2455,12 +2455,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16156)
+- [`math.linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16156)
 
   **Call shape [`glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16156):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat2x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=en#line-77) · [LMX adapter: math.lm2:16148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16148)
@@ -2471,12 +2471,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16170)
+- [`math.linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16170)
 
   **Call shape [`glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16170):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2x3_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat2x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=en#line-92) · [LMX adapter: math.lm2:16161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16161)
@@ -2487,12 +2487,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16143)
+- [`math.linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16143)
 
   **Call shape [`glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16143):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_scale(input_m input_s)
+  math.linear\cglm\glms_mat2x3_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat2x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=en#line-120) · [LMX adapter: math.lm2:16135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16135)
@@ -2503,12 +2503,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12215)
+- [`math.linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12215)
 
   **Call shape [`glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12215):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_transpose(input_m)
+  math.linear\cglm\glms_mat2x3_transpose(input_m)
   ```
 
   **Implementation in header:** [mat2x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=en#line-106) · [LMX adapter: math.lm2:12210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12210)
@@ -2519,12 +2519,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24418)
+- [`math.linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24418)
 
   **Call shape [`glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24418):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_zero()
+  math.linear\cglm\glms_mat2x3_zero()
   ```
 
   **Implementation in header:** [mat2x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=en#line-44) · [LMX adapter: math.lm2:24413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24413)
@@ -2535,7 +2535,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L29533)
+- [`math.linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L29533)
 
   Zero out the mat2x4s (dest).
 
@@ -2544,7 +2544,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L29533):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_(input_arg1)
+  math.linear\cglm\glms_mat2x4_(input_arg1)
   ```
 
   <details>
@@ -2565,12 +2565,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8928)
+- [`math.linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8928)
 
   **Call shape [`glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8928):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_make(input_src)
+  math.linear\cglm\glms_mat2x4_make(input_src)
   ```
 
   **Implementation in header:** [mat2x4.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=en#line-58) · [LMX adapter: math.lm2:8922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8922)
@@ -2581,12 +2581,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16274)
+- [`math.linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16274)
 
   **Call shape [`glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16274):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat2x4.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=en#line-77) · [LMX adapter: math.lm2:16266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16266)
@@ -2597,12 +2597,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16288)
+- [`math.linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16288)
 
   **Call shape [`glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16288):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2x4_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat2x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=en#line-92) · [LMX adapter: math.lm2:16279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16279)
@@ -2613,12 +2613,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16261)
+- [`math.linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16261)
 
   **Call shape [`glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16261):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_scale(input_m input_s)
+  math.linear\cglm\glms_mat2x4_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat2x4.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=en#line-120) · [LMX adapter: math.lm2:16253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16253)
@@ -2629,12 +2629,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12280)
+- [`math.linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12280)
 
   **Call shape [`glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12280):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_transpose(input_m)
+  math.linear\cglm\glms_mat2x4_transpose(input_m)
   ```
 
   **Implementation in header:** [mat2x4.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=en#line-106) · [LMX adapter: math.lm2:12275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12275)
@@ -2645,12 +2645,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24426)
+- [`math.linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24426)
 
   **Call shape [`glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24426):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_zero()
+  math.linear\cglm\glms_mat2x4_zero()
   ```
 
   **Implementation in header:** [mat2x4.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=en#line-44) · [LMX adapter: math.lm2:24421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24421)
@@ -2661,7 +2661,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L29545)
+- [`math.linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L29545)
 
   Zero out the mat3x2s (dest).
 
@@ -2670,7 +2670,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L29545):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_(input_arg1)
+  math.linear\cglm\glms_mat3x2_(input_arg1)
   ```
 
   <details>
@@ -2691,12 +2691,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8948)
+- [`math.linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8948)
 
   **Call shape [`glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8948):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_make(input_src)
+  math.linear\cglm\glms_mat3x2_make(input_src)
   ```
 
   **Implementation in header:** [mat3x2.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=en#line-58) · [LMX adapter: math.lm2:8942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8942)
@@ -2707,12 +2707,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16966)
+- [`math.linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16966)
 
   **Call shape [`glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16966):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat3x2.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=en#line-77) · [LMX adapter: math.lm2:16958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16958)
@@ -2723,12 +2723,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16980)
+- [`math.linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16980)
 
   **Call shape [`glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16980):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3x2_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat3x2.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=en#line-92) · [LMX adapter: math.lm2:16971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16971)
@@ -2739,12 +2739,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16953)
+- [`math.linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16953)
 
   **Call shape [`glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16953):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_scale(input_m input_s)
+  math.linear\cglm\glms_mat3x2_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat3x2.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=en#line-120) · [LMX adapter: math.lm2:16945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16945)
@@ -2755,12 +2755,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12577)
+- [`math.linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12577)
 
   **Call shape [`glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12577):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_transpose(input_m)
+  math.linear\cglm\glms_mat3x2_transpose(input_m)
   ```
 
   **Implementation in header:** [mat3x2.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=en#line-106) · [LMX adapter: math.lm2:12572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12572)
@@ -2771,12 +2771,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24447)
+- [`math.linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24447)
 
   **Call shape [`glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24447):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_zero()
+  math.linear\cglm\glms_mat3x2_zero()
   ```
 
   **Implementation in header:** [mat3x2.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=en#line-44) · [LMX adapter: math.lm2:24442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24442)
@@ -2787,7 +2787,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L29557)
+- [`math.linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L29557)
 
   Zero out the mat3x4s (dest).
 
@@ -2796,7 +2796,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L29557):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_(input_arg1)
+  math.linear\cglm\glms_mat3x4_(input_arg1)
   ```
 
   <details>
@@ -2817,12 +2817,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8958)
+- [`math.linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8958)
 
   **Call shape [`glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8958):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_make(input_src)
+  math.linear\cglm\glms_mat3x4_make(input_src)
   ```
 
   **Implementation in header:** [mat3x4.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=en#line-58) · [LMX adapter: math.lm2:8952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8952)
@@ -2833,12 +2833,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17084)
+- [`math.linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17084)
 
   **Call shape [`glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17084):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat3x4.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=en#line-77) · [LMX adapter: math.lm2:17076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17076)
@@ -2849,12 +2849,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17098)
+- [`math.linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17098)
 
   **Call shape [`glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17098):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3x4_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat3x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=en#line-92) · [LMX adapter: math.lm2:17089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17089)
@@ -2865,12 +2865,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17071)
+- [`math.linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17071)
 
   **Call shape [`glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17071):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_scale(input_m input_s)
+  math.linear\cglm\glms_mat3x4_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat3x4.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=en#line-120) · [LMX adapter: math.lm2:17063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17063)
@@ -2881,12 +2881,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12642)
+- [`math.linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12642)
 
   **Call shape [`glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12642):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_transpose(input_m)
+  math.linear\cglm\glms_mat3x4_transpose(input_m)
   ```
 
   **Implementation in header:** [mat3x4.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=en#line-106) · [LMX adapter: math.lm2:12637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12637)
@@ -2897,12 +2897,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24455)
+- [`math.linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24455)
 
   **Call shape [`glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24455):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_zero()
+  math.linear\cglm\glms_mat3x4_zero()
   ```
 
   **Implementation in header:** [mat3x4.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=en#line-44) · [LMX adapter: math.lm2:24450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24450)
@@ -2925,7 +2925,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `col1`, `col2`, `row1`, `row2` | Zero-based indices of the columns or rows to swap. |
 | `r`, `c` | For `rmc`, input row and column vectors: the result is the scalar `r × m × c`. |
 
-- [`math\linear\mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12353)
+- [`math.linear\mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12353)
 
   converts mat3 to Apple's simd type simd_float3x3
 
@@ -2934,7 +2934,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12353):**
 
   ```lm2
-  math\linear\cglm\mat3_applesimd(input_m)
+  math.linear\cglm\mat3_applesimd(input_m)
   ```
 
   **Implementation in header:** [applesimd.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=en#line-57) · [LMX adapter: math.lm2:12346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12346)
@@ -2945,14 +2945,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12390)
+- [`math.linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12390)
 
   copy all members of [mat] to [dest]
 
   **Call shape [`glm_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12390):**
 
   ```lm2
-  math\linear\cglm\mat3_copy(input_mat input_dest)
+  math.linear\cglm\mat3_copy(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat3.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-74) · [LMX adapter: math.lm2:12371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12371)
@@ -2963,7 +2963,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12413)
+- [`math.linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12413)
 
   mat3 determinant
 
@@ -2972,7 +2972,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12413):**
 
   ```lm2
-  math\linear\cglm\mat3_det(input_mat)
+  math.linear\cglm\mat3_det(input_mat)
   ```
 
   <a id="worked-capi_d3d43c982222d916"></a>
@@ -2981,7 +2981,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   Measure how far the result of `mat3_det` lies from `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\mat3_det(mat), difference := observed - reference
+  float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2994,7 +2994,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12433)
+- [`math.linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12433)
 
   make given matrix identity. It is identical with below, but it is more easy to do that with this func especially for members e.g. glm_mat3_identity(aStruct->aMatrix);
 
@@ -3010,7 +3010,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12433):**
 
   ```lm2
-  math\linear\cglm\mat3_identity(input_mat)
+  math.linear\cglm\mat3_identity(input_mat)
   ```
 
   **Implementation in header:** [mat3.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-104) · [LMX adapter: math.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12417)
@@ -3021,14 +3021,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16528)
+- [`math.linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16528)
 
   make given matrix array's each element identity matrix
 
   **Call shape [`glm_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16528):**
 
   ```lm2
-  math\linear\cglm\mat3_identity_array(input_mat input_count)
+  math.linear\cglm\mat3_identity_array(input_mat input_count)
   ```
 
   **Implementation in header:** [mat3.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-119) · [LMX adapter: math.lm2:16515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16515)
@@ -3039,14 +3039,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12397)
+- [`math.linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12397)
 
   inverse mat3 and store in dest
 
   **Call shape [`glm_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12397):**
 
   ```lm2
-  math\linear\cglm\mat3_inv(input_mat input_dest)
+  math.linear\cglm\mat3_inv(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat3.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-349) · [LMX adapter: math.lm2:12371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12371)
@@ -3057,14 +3057,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13448)
+- [`math.linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13448)
 
   Create mat3 matrix from pointer
 
   **Call shape [`glm_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13448):**
 
   ```lm2
-  math\linear\cglm\mat3_make(input_src input_dest)
+  math.linear\cglm\mat3_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat3.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-438) · [LMX adapter: math.lm2:13435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13435)
@@ -3075,7 +3075,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12311)
+- [`math.linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12311)
 
   multiply m1 and m2 to dest
 
@@ -3089,7 +3089,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12311):**
 
   ```lm2
-  math\linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -3107,14 +3107,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16662)
+- [`math.linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16662)
 
   multiply mat3 with vec3 (column vector) and store in dest vector
 
   **Call shape [`glm_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16662):**
 
   ```lm2
-  math\linear\cglm\mat3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat3.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-238) · [LMX adapter: math.lm2:16640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16640)
@@ -3125,12 +3125,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16305)
+- [`math.linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16305)
 
   **Call shape [`glm_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16305):**
 
   ```lm2
-  math\linear\cglm\mat3_print(input_matrix input_ostream)
+  math.linear\cglm\mat3_print(input_matrix input_ostream)
   ```
 
   **Implementation in header:** [io.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-163) · [LMX adapter: math.lm2:16293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16293)
@@ -3141,7 +3141,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21326)
+- [`math.linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21326)
 
   helper for R (row vector) * M (matrix) * C (column vector)
 
@@ -3150,7 +3150,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21326):**
 
   ```lm2
-  math\linear\cglm\mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\mat3_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -3171,14 +3171,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16382)
+- [`math.linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16382)
 
   scale (multiply with scalar) matrix
 
   **Call shape [`glm_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16382):**
 
   ```lm2
-  math\linear\cglm\mat3_scale(input_m input_s)
+  math.linear\cglm\mat3_scale(input_m input_s)
   ```
 
   <details>
@@ -3196,14 +3196,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16473)
+- [`math.linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16473)
 
   swap two matrix columns
 
   **Call shape [`glm_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16473):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Implementation in header:** [mat3.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-377) · [LMX adapter: math.lm2:16458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16458)
@@ -3214,14 +3214,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16492)
+- [`math.linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16492)
 
   swap two matrix rows
 
   **Call shape [`glm_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16492):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Implementation in header:** [mat3.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-393) · [LMX adapter: math.lm2:16477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16477)
@@ -3232,14 +3232,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13871)
+- [`math.linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13871)
 
   Create mat3 matrix from texture transform parameters
 
   **Call shape [`glm_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13871):**
 
   ```lm2
-  math\linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Implementation in header:** [mat3.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-464) · [LMX adapter: math.lm2:13850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13850)
@@ -3250,14 +3250,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12342)
+- [`math.linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12342)
 
   trace of matrix
 
   **Call shape [`glm_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12342):**
 
   ```lm2
-  math\linear\cglm\mat3_trace(input_m)
+  math.linear\cglm\mat3_trace(input_m)
   ```
 
   <details>
@@ -3275,14 +3275,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12367)
+- [`math.linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12367)
 
   transpose mat3 and store result in same matrix
 
   **Call shape [`glm_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12367):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose(input_m)
+  math.linear\cglm\mat3_transpose(input_m)
   ```
 
   **Implementation in header:** [mat3.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-211) · [LMX adapter: math.lm2:12357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12357)
@@ -3293,14 +3293,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12327)
+- [`math.linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12327)
 
   transpose mat3 and store in dest
 
   **Call shape [`glm_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12327):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose_to(input_m input_dest)
+  math.linear\cglm\mat3_transpose_to(input_m input_dest)
   ```
 
   <details>
@@ -3318,14 +3318,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12439)
+- [`math.linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12439)
 
   make given matrix zero.
 
   **Call shape [`glm_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12439):**
 
   ```lm2
-  math\linear\cglm\mat3_zero(input_mat)
+  math.linear\cglm\mat3_zero(input_mat)
   ```
 
   **Implementation in header:** [mat3.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-135) · [LMX adapter: math.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12417)
@@ -3336,14 +3336,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12377)
+- [`math.linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12377)
 
   DEPRECATED! use _copy, _ucopy versions
 
   **Call shape [`glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12377):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat3_copy(input_mat input_dest)
   ```
 
   **C implementation:** [mat3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-13)
@@ -3354,12 +3354,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12406)
+- [`math.linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12406)
 
   **Call shape [`glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12406):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_det(input_mat)
+  math.linear\cglm\glmc_mat3_det(input_mat)
   ```
 
   **C implementation:** [mat3.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-79)
@@ -3370,12 +3370,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12421)
+- [`math.linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12421)
 
   **Call shape [`glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12421):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity(input_mat)
+  math.linear\cglm\glmc_mat3_identity(input_mat)
   ```
 
   **C implementation:** [mat3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-19)
@@ -3386,12 +3386,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16521)
+- [`math.linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16521)
 
   **Call shape [`glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16521):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity_array(input_mat input_count)
+  math.linear\cglm\glmc_mat3_identity_array(input_mat input_count)
   ```
 
   **C implementation:** [mat3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-31)
@@ -3402,12 +3402,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12383)
+- [`math.linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12383)
 
   **Call shape [`glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12383):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat3_inv(input_mat input_dest)
   ```
 
   **C implementation:** [mat3.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-85)
@@ -3418,12 +3418,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13441)
+- [`math.linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13441)
 
   **Call shape [`glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13441):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3_make(input_src input_dest)
   ```
 
   **C implementation:** [mat3.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-109)
@@ -3434,12 +3434,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12303)
+- [`math.linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12303)
 
   **Call shape [`glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12303):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-37)
@@ -3450,12 +3450,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16647)
+- [`math.linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16647)
 
   **Call shape [`glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16647):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat3.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-55)
@@ -3466,12 +3466,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16299)
+- [`math.linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16299)
 
   **Call shape [`glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16299):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_print(input_matrix input_ostream)
+  math.linear\cglm\glmc_mat3_print(input_matrix input_ostream)
   ```
 
   **C implementation:** [io.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=en#line-22)
@@ -3482,12 +3482,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21317)
+- [`math.linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21317)
 
   **Call shape [`glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21317):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
   ```
 
   **C implementation:** [mat3.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-103)
@@ -3498,12 +3498,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16369)
+- [`math.linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16369)
 
   **Call shape [`glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16369):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3_scale(input_m input_s)
   ```
 
   **C implementation:** [mat3.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-73)
@@ -3514,12 +3514,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16465)
+- [`math.linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16465)
 
   **Call shape [`glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16465):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **C implementation:** [mat3.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-91)
@@ -3530,12 +3530,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16484)
+- [`math.linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16484)
 
   **Call shape [`glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16484):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **C implementation:** [mat3.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-97)
@@ -3546,12 +3546,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13860)
+- [`math.linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13860)
 
   **Call shape [`glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13860):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **C implementation:** [mat3.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-115)
@@ -3562,12 +3562,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12336)
+- [`math.linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12336)
 
   **Call shape [`glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12336):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_trace(input_m)
+  math.linear\cglm\glmc_mat3_trace(input_m)
   ```
 
   **C implementation:** [mat3.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-61)
@@ -3578,12 +3578,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12361)
+- [`math.linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12361)
 
   **Call shape [`glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12361):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose(input_m)
+  math.linear\cglm\glmc_mat3_transpose(input_m)
   ```
 
   **C implementation:** [mat3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-49)
@@ -3594,12 +3594,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12320)
+- [`math.linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12320)
 
   **Call shape [`glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12320):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
+  math.linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
   ```
 
   **C implementation:** [mat3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-43)
@@ -3610,12 +3610,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12426)
+- [`math.linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12426)
 
   **Call shape [`glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12426):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_zero(input_mat)
+  math.linear\cglm\glmc_mat3_zero(input_mat)
   ```
 
   **C implementation:** [mat3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-25)
@@ -3626,12 +3626,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8875)
+- [`math.linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8875)
 
   **Call shape [`glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8875):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_(input_arg1)
+  math.linear\cglm\glms_mat3_(input_arg1)
   ```
 
   <details>
@@ -3664,12 +3664,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12498)
+- [`math.linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12498)
 
   **Call shape [`glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12498):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_copy(input_mat)
+  math.linear\cglm\glms_mat3_copy(input_mat)
   ```
 
   **Implementation in header:** [mat3.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-61) · [LMX adapter: math.lm2:12493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12493)
@@ -3680,12 +3680,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12512)
+- [`math.linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12512)
 
   **Call shape [`glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12512):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_det(input_mat)
+  math.linear\cglm\glms_mat3_det(input_mat)
   ```
 
   **Implementation in header:** [mat3.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-222) · [LMX adapter: math.lm2:12507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12507)
@@ -3696,12 +3696,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L24434)
+- [`math.linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L24434)
 
   **Call shape [`glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L24434):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_identity()
+  math.linear\cglm\glms_mat3_identity()
   ```
 
   **Implementation in header:** [mat3.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-83) · [LMX adapter: math.lm2:24429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24429)
@@ -3712,12 +3712,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16821)
+- [`math.linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16821)
 
   **Call shape [`glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16821):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_identity_array(input_mat input_count)
+  math.linear\cglm\glms_mat3_identity_array(input_mat input_count)
   ```
 
   **Implementation in header:** [mat3.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-99) · [LMX adapter: math.lm2:16814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16814)
@@ -3728,12 +3728,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12503)
+- [`math.linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12503)
 
   **Call shape [`glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12503):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_inv(input_mat)
+  math.linear\cglm\glms_mat3_inv(input_mat)
   ```
 
   **Implementation in header:** [mat3.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-234) · [LMX adapter: math.lm2:12493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12493)
@@ -3744,12 +3744,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8938)
+- [`math.linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8938)
 
   **Call shape [`glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8938):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_make(input_src)
+  math.linear\cglm\glms_mat3_make(input_src)
   ```
 
   **Implementation in header:** [mat3.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-298) · [LMX adapter: math.lm2:8932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8932)
@@ -3760,12 +3760,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12471)
+- [`math.linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12471)
 
   **Call shape [`glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12471):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat3.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-137) · [LMX adapter: math.lm2:12465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12465)
@@ -3776,12 +3776,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16856)
+- [`math.linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16856)
 
   **Call shape [`glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16856):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat3.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-164) · [LMX adapter: math.lm2:16848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16848)
@@ -3792,12 +3792,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16699)
+- [`math.linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16699)
 
   **Call shape [`glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16699):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_print(input_matrix input_ostream)
+  math.linear\cglm\glms_mat3_print(input_matrix input_ostream)
   ```
 
   **Implementation in header:** [io.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=en#line-42) · [LMX adapter: math.lm2:16693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16693)
@@ -3808,12 +3808,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22790)
+- [`math.linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22790)
 
   **Call shape [`glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22790):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat3_rmc(input_r input_m input_c)
   ```
 
   **Implementation in header:** [mat3.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-286) · [LMX adapter: math.lm2:22781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22781)
@@ -3824,12 +3824,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16732)
+- [`math.linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16732)
 
   **Call shape [`glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16732):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_scale(input_m input_s)
+  math.linear\cglm\glms_mat3_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat3.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-208) · [LMX adapter: math.lm2:16725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16725)
@@ -3840,12 +3840,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16781)
+- [`math.linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16781)
 
   **Call shape [`glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16781):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Implementation in header:** [mat3.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-250) · [LMX adapter: math.lm2:16771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16771)
@@ -3856,12 +3856,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16795)
+- [`math.linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16795)
 
   **Call shape [`glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16795):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Implementation in header:** [mat3.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-265) · [LMX adapter: math.lm2:16785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16785)
@@ -3872,12 +3872,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9612)
+- [`math.linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9612)
 
   **Call shape [`glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9612):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
+  math.linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   **Implementation in header:** [mat3.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-316) · [LMX adapter: math.lm2:9598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9598)
@@ -3888,12 +3888,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12480)
+- [`math.linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12480)
 
   **Call shape [`glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12480):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_trace(input_m)
+  math.linear\cglm\glms_mat3_trace(input_m)
   ```
 
   **Implementation in header:** [mat3.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-179) · [LMX adapter: math.lm2:12475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12475)
@@ -3904,12 +3904,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12461)
+- [`math.linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12461)
 
   **Call shape [`glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12461):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_transpose(input_m)
+  math.linear\cglm\glms_mat3_transpose(input_m)
   ```
 
   **Implementation in header:** [mat3.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-150) · [LMX adapter: math.lm2:12456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12456)
@@ -3920,12 +3920,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L24439)
+- [`math.linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L24439)
 
   **Call shape [`glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L24439):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_zero()
+  math.linear\cglm\glms_mat3_zero()
   ```
 
   **Implementation in header:** [mat3.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-115) · [LMX adapter: math.lm2:24429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24429)
@@ -3948,7 +3948,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `col1`, `col2`, `row1`, `row2` | Zero-based indices of the columns or rows to swap. |
 | `r`, `c` | For `rmc`, input row and column vectors: the result is the scalar `r × m × c`. |
 
-- [`math\linear\mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12777)
+- [`math.linear\mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12777)
 
   converts mat4 to Apple's simd type simd_float4x4
 
@@ -3957,7 +3957,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12777):**
 
   ```lm2
-  math\linear\cglm\mat4_applesimd(input_m)
+  math.linear\cglm\mat4_applesimd(input_m)
   ```
 
   **Implementation in header:** [applesimd.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=en#line-25) · [LMX adapter: math.lm2:12770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12770)
@@ -3968,14 +3968,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12832)
+- [`math.linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12832)
 
   copy all members of [mat] to [dest]
 
   **Call shape [`glm_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12832):**
 
   ```lm2
-  math\linear\cglm\mat4_copy(input_mat input_dest)
+  math.linear\cglm\mat4_copy(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat4.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-129) · [LMX adapter: math.lm2:12795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12795)
@@ -3986,7 +3986,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12869)
+- [`math.linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12869)
 
   mat4 determinant
 
@@ -3995,7 +3995,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12869):**
 
   ```lm2
-  math\linear\cglm\mat4_det(input_mat)
+  math.linear\cglm\mat4_det(input_mat)
   ```
 
   <a id="worked-capi_a2860b7bf5633658"></a>
@@ -4004,7 +4004,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   Check whether transform can be inverted after flattening points onto a plane.
 
   ```lm2
-  float: determinant := math\linear\cglm\mat4_det(transform)
+  float: determinant := math.linear\cglm\mat4_det(transform)
   int: singular := determinant = 0.0
   ```
 
@@ -4018,7 +4018,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12900)
+- [`math.linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12900)
 
   make given matrix identity. It is identical with below, but it is more easy to do that with this func especially for members e.g. glm_mat4_identity(aStruct->aMatrix);
 
@@ -4034,7 +4034,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12900):**
 
   ```lm2
-  math\linear\cglm\mat4_identity(input_mat)
+  math.linear\cglm\mat4_identity(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-169) · [LMX adapter: math.lm2:12873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12873)
@@ -4045,14 +4045,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18311)
+- [`math.linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18311)
 
   make given matrix array's each element identity matrix
 
   **Call shape [`glm_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18311):**
 
   ```lm2
-  math\linear\cglm\mat4_identity_array(input_mat input_count)
+  math.linear\cglm\mat4_identity_array(input_mat input_count)
   ```
 
   **Implementation in header:** [mat4.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-184) · [LMX adapter: math.lm2:18298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18298)
@@ -4063,14 +4063,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16510)
+- [`math.linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16510)
 
   copy mat3 to mat4's upper-left
 
   **Call shape [`glm_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16510):**
 
   ```lm2
-  math\linear\cglm\mat4_ins3(input_mat input_dest)
+  math.linear\cglm\mat4_ins3(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat4.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-287) · [LMX adapter: math.lm2:16497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16497)
@@ -4081,14 +4081,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12839)
+- [`math.linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12839)
 
   inverse mat4 and store in dest
 
   **Call shape [`glm_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12839):**
 
   ```lm2
-  math\linear\cglm\mat4_inv(input_mat input_dest)
+  math.linear\cglm\mat4_inv(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat4.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-652) · [LMX adapter: math.lm2:12795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12795)
@@ -4099,14 +4099,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12846)
+- [`math.linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12846)
 
   inverse mat4 and store in dest
 
   **Call shape [`glm_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12846):**
 
   ```lm2
-  math\linear\cglm\mat4_inv_fast(input_mat input_dest)
+  math.linear\cglm\mat4_inv_fast(input_mat input_dest)
   ```
 
   <details>
@@ -4128,14 +4128,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13502)
+- [`math.linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13502)
 
   Create mat4 matrix from pointer
 
   **Call shape [`glm_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13502):**
 
   ```lm2
-  math\linear\cglm\mat4_make(input_src input_dest)
+  math.linear\cglm\mat4_make(input_src input_dest)
   ```
 
   **Implementation in header:** [mat4.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-791) · [LMX adapter: math.lm2:13489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13489)
@@ -4146,7 +4146,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12688)
+- [`math.linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12688)
 
   multiply m1 and m2 to dest
 
@@ -4160,7 +4160,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12688):**
 
   ```lm2
-  math\linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -4178,7 +4178,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18293)
+- [`math.linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18293)
 
   mupliply N mat4 matrices and store result in dest
 
@@ -4193,7 +4193,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18293):**
 
   ```lm2
-  math\linear\cglm\mat4_mulN(input_matrices input_len input_dest)
+  math.linear\cglm\mat4_mulN(input_matrices input_len input_dest)
   ```
 
   <details>
@@ -4216,14 +4216,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18648)
+- [`math.linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18648)
 
   multiply mat4 with vec4 (column vector) and store in dest vector
 
   **Call shape [`glm_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18648):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4_mulv(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [mat4.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-399) · [LMX adapter: math.lm2:18633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18633)
@@ -4234,14 +4234,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18497)
+- [`math.linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18497)
 
   multiply vector with mat4
 
   **Call shape [`glm_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18497):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
+  math.linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   <details>
@@ -4260,14 +4260,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18245)
+- [`math.linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18245)
 
   copy upper-left of mat4 to mat3
 
   **Call shape [`glm_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18245):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3(input_mat input_dest)
+  math.linear\cglm\mat4_pick3(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat4.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-241) · [LMX adapter: math.lm2:18226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18226)
@@ -4278,14 +4278,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18252)
+- [`math.linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18252)
 
   copy upper-left of mat4 to mat3 (transposed)
 
   **Call shape [`glm_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18252):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3t(input_mat input_dest)
+  math.linear\cglm\mat4_pick3t(input_mat input_dest)
   ```
 
   <details>
@@ -4303,12 +4303,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17115)
+- [`math.linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17115)
 
   **Call shape [`glm_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17115):**
 
   ```lm2
-  math\linear\cglm\mat4_print(input_matrix input_ostream)
+  math.linear\cglm\mat4_print(input_matrix input_ostream)
   ```
 
   **Implementation in header:** [io.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-120) · [LMX adapter: math.lm2:17103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17103)
@@ -4319,7 +4319,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23404)
+- [`math.linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23404)
 
   helper for R (row vector) * M (matrix) * C (column vector)
 
@@ -4328,7 +4328,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glm_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23404):**
 
   ```lm2
-  math\linear\cglm\mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\mat4_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -4349,14 +4349,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17167)
+- [`math.linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17167)
 
   scale (multiply with scalar) matrix
 
   **Call shape [`glm_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17167):**
 
   ```lm2
-  math\linear\cglm\mat4_scale(input_m input_s)
+  math.linear\cglm\mat4_scale(input_m input_s)
   ```
 
   <details>
@@ -4374,14 +4374,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17174)
+- [`math.linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17174)
 
   scale (multiply with scalar) matrix without simd optimization
 
   **Call shape [`glm_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17174):**
 
   ```lm2
-  math\linear\cglm\mat4_scale_p(input_m input_s)
+  math.linear\cglm\mat4_scale_p(input_m input_s)
   ```
 
   <details>
@@ -4399,14 +4399,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18202)
+- [`math.linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18202)
 
   swap two matrix columns
 
   **Call shape [`glm_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18202):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Implementation in header:** [mat4.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-727) · [LMX adapter: math.lm2:18187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18187)
@@ -4417,14 +4417,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18221)
+- [`math.linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18221)
 
   swap two matrix rows
 
   **Call shape [`glm_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18221):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Implementation in header:** [mat4.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-743) · [LMX adapter: math.lm2:18206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18206)
@@ -4435,14 +4435,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13897)
+- [`math.linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13897)
 
   Create mat4 matrix from texture transform parameters
 
   **Call shape [`glm_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13897):**
 
   ```lm2
-  math\linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Implementation in header:** [mat4.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-815) · [LMX adapter: math.lm2:13876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13876)
@@ -4453,14 +4453,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12751)
+- [`math.linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12751)
 
   trace of matrix
 
   **Call shape [`glm_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12751):**
 
   ```lm2
-  math\linear\cglm\mat4_trace(input_m)
+  math.linear\cglm\mat4_trace(input_m)
   ```
 
   <details>
@@ -4478,14 +4478,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12757)
+- [`math.linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12757)
 
   trace of matrix (rotation part)
 
   **Call shape [`glm_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12757):**
 
   ```lm2
-  math\linear\cglm\mat4_trace3(input_m)
+  math.linear\cglm\mat4_trace3(input_m)
   ```
 
   <details>
@@ -4503,14 +4503,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12791)
+- [`math.linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12791)
 
   transpose mat4 and store result in same matrix
 
   **Call shape [`glm_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12791):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose(input_m)
+  math.linear\cglm\mat4_transpose(input_m)
   ```
 
   **Implementation in header:** [mat4.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-549) · [LMX adapter: math.lm2:12781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12781)
@@ -4521,14 +4521,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12720)
+- [`math.linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12720)
 
   transpose mat4 and store in dest
 
   **Call shape [`glm_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12720):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose_to(input_m input_dest)
+  math.linear\cglm\mat4_transpose_to(input_m input_dest)
   ```
 
   <details>
@@ -4546,14 +4546,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12853)
+- [`math.linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12853)
 
   copy all members of [mat] to [dest]
 
   **Call shape [`glm_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12853):**
 
   ```lm2
-  math\linear\cglm\mat4_ucopy(input_mat input_dest)
+  math.linear\cglm\mat4_ucopy(input_mat input_dest)
   ```
 
   <details>
@@ -4572,14 +4572,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12906)
+- [`math.linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12906)
 
   make given matrix zero.
 
   **Call shape [`glm_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12906):**
 
   ```lm2
-  math\linear\cglm\mat4_zero(input_mat)
+  math.linear\cglm\mat4_zero(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-200) · [LMX adapter: math.lm2:12873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12873)
@@ -4590,14 +4590,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20365)
+- [`math.linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20365)
 
   define a picking region
 
   **Call shape [`glm_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20365):**
 
   ```lm2
-  math\linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
+  math.linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   **Implementation in header:** [project.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fproject.h&lang=en#line-149) · [LMX adapter: math.lm2:20347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20347)
@@ -4608,12 +4608,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12800)
+- [`math.linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12800)
 
   **Call shape [`glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12800):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_copy(input_mat input_dest)
   ```
 
   **C implementation:** [mat4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-19)
@@ -4624,12 +4624,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12862)
+- [`math.linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12862)
 
   **Call shape [`glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12862):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_det(input_mat)
+  math.linear\cglm\glmc_mat4_det(input_mat)
   ```
 
   **C implementation:** [mat4.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-127)
@@ -4640,12 +4640,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12882)
+- [`math.linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12882)
 
   **Call shape [`glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12882):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity(input_mat)
+  math.linear\cglm\glmc_mat4_identity(input_mat)
   ```
 
   **C implementation:** [mat4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-25)
@@ -4656,12 +4656,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18304)
+- [`math.linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18304)
 
   **Call shape [`glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18304):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity_array(input_mat input_count)
+  math.linear\cglm\glmc_mat4_identity_array(input_mat input_count)
   ```
 
   **C implementation:** [mat4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-31)
@@ -4672,12 +4672,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16503)
+- [`math.linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16503)
 
   **Call shape [`glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16503):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ins3(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_ins3(input_mat input_dest)
   ```
 
   **C implementation:** [mat4.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-55)
@@ -4688,12 +4688,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12806)
+- [`math.linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12806)
 
   **Call shape [`glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12806):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv(input_mat input_dest)
   ```
 
   **C implementation:** [mat4.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-133)
@@ -4704,12 +4704,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12812)
+- [`math.linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12812)
 
   **Call shape [`glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12812):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
   ```
 
   **C implementation:** [mat4.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-145)
@@ -4720,12 +4720,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12818)
+- [`math.linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12818)
 
   **Call shape [`glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12818):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
   ```
 
   **C implementation:** [mat4.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-139)
@@ -4736,12 +4736,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13495)
+- [`math.linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13495)
 
   **Call shape [`glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13495):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4_make(input_src input_dest)
   ```
 
   **C implementation:** [mat4.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-169)
@@ -4752,12 +4752,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12665)
+- [`math.linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12665)
 
   **Call shape [`glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12665):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [mat4.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-61)
@@ -4768,12 +4768,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18285)
+- [`math.linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18285)
 
   **Call shape [`glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18285):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
+  math.linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
   ```
 
   **C implementation:** [mat4.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-67)
@@ -4784,12 +4784,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18640)
+- [`math.linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18640)
 
   **Call shape [`glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18640):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
   ```
 
   **C implementation:** [mat4.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-73)
@@ -4800,12 +4800,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18488)
+- [`math.linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18488)
 
   **Call shape [`glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18488):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
+  math.linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   **C implementation:** [mat4.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-79)
@@ -4816,12 +4816,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18232)
+- [`math.linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18232)
 
   **Call shape [`glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18232):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_pick3(input_mat input_dest)
   ```
 
   **C implementation:** [mat4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-43)
@@ -4832,12 +4832,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18238)
+- [`math.linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18238)
 
   **Call shape [`glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18238):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
   ```
 
   **C implementation:** [mat4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-49)
@@ -4848,12 +4848,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17109)
+- [`math.linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17109)
 
   **Call shape [`glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17109):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_print(input_matrix input_ostream)
+  math.linear\cglm\glmc_mat4_print(input_matrix input_ostream)
   ```
 
   **C implementation:** [io.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=en#line-15)
@@ -4864,12 +4864,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23395)
+- [`math.linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23395)
 
   **Call shape [`glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23395):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
   ```
 
   **C implementation:** [mat4.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-163)
@@ -4880,12 +4880,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17148)
+- [`math.linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17148)
 
   **Call shape [`glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17148):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4_scale(input_m input_s)
   ```
 
   **C implementation:** [mat4.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-121)
@@ -4896,12 +4896,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17154)
+- [`math.linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17154)
 
   **Call shape [`glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17154):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale_p(input_m input_s)
+  math.linear\cglm\glmc_mat4_scale_p(input_m input_s)
   ```
 
   **C implementation:** [mat4.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-115)
@@ -4912,12 +4912,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18194)
+- [`math.linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18194)
 
   **Call shape [`glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18194):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **C implementation:** [mat4.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-151)
@@ -4928,12 +4928,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18213)
+- [`math.linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18213)
 
   **Call shape [`glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18213):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **C implementation:** [mat4.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-157)
@@ -4944,12 +4944,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13886)
+- [`math.linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13886)
 
   **Call shape [`glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13886):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **C implementation:** [mat4.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-175)
@@ -4960,12 +4960,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12740)
+- [`math.linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12740)
 
   **Call shape [`glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12740):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace(input_m)
+  math.linear\cglm\glmc_mat4_trace(input_m)
   ```
 
   **C implementation:** [mat4.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-85)
@@ -4976,12 +4976,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12745)
+- [`math.linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12745)
 
   **Call shape [`glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12745):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace3(input_m)
+  math.linear\cglm\glmc_mat4_trace3(input_m)
   ```
 
   **C implementation:** [mat4.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-91)
@@ -4992,12 +4992,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12785)
+- [`math.linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12785)
 
   **Call shape [`glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12785):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose(input_m)
+  math.linear\cglm\glmc_mat4_transpose(input_m)
   ```
 
   **C implementation:** [mat4.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-109)
@@ -5008,12 +5008,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12713)
+- [`math.linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12713)
 
   **Call shape [`glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12713):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
+  math.linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
   ```
 
   **C implementation:** [mat4.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-103)
@@ -5024,14 +5024,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12825)
+- [`math.linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12825)
 
   DEPRECATED! use _copy, _ucopy versions
 
   **Call shape [`glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12825):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
   ```
 
   **C implementation:** [mat4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-13)
@@ -5042,12 +5042,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12887)
+- [`math.linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12887)
 
   **Call shape [`glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12887):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_zero(input_mat)
+  math.linear\cglm\glmc_mat4_zero(input_mat)
   ```
 
   **C implementation:** [mat4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-37)
@@ -5058,12 +5058,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20356)
+- [`math.linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20356)
 
   **Call shape [`glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20356):**
 
   ```lm2
-  math\linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
+  math.linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   **C implementation:** [project.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fproject.c&lang=en#line-37)
@@ -5074,12 +5074,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8897)
+- [`math.linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8897)
 
   **Call shape [`glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8897):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_(input_arg1)
+  math.linear\cglm\glms_mat4_(input_arg1)
   ```
 
   <details>
@@ -5121,12 +5121,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13140)
+- [`math.linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13140)
 
   **Call shape [`glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13140):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_copy(input_mat)
+  math.linear\cglm\glms_mat4_copy(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-93) · [LMX adapter: math.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13135)
@@ -5137,12 +5137,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13164)
+- [`math.linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13164)
 
   **Call shape [`glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13164):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_det(input_mat)
+  math.linear\cglm\glms_mat4_det(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-376) · [LMX adapter: math.lm2:13159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13159)
@@ -5153,12 +5153,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L24463)
+- [`math.linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L24463)
 
   **Call shape [`glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L24463):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_identity()
+  math.linear\cglm\glms_mat4_identity()
   ```
 
   **Implementation in header:** [mat4.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-115) · [LMX adapter: math.lm2:24458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24458)
@@ -5169,12 +5169,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19471)
+- [`math.linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19471)
 
   **Call shape [`glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19471):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_identity_array(input_mat input_count)
+  math.linear\cglm\glms_mat4_identity_array(input_mat input_count)
   ```
 
   **Implementation in header:** [mat4.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-131) · [LMX adapter: math.lm2:19464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19464)
@@ -5185,12 +5185,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16809)
+- [`math.linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16809)
 
   **Call shape [`glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16809):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ins3(input_mat input_dest)
+  math.linear\cglm\glms_mat4_ins3(input_mat input_dest)
   ```
 
   **Implementation in header:** [mat4.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-192) · [LMX adapter: math.lm2:16800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16800)
@@ -5201,12 +5201,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13145)
+- [`math.linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13145)
 
   **Call shape [`glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13145):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv(input_mat)
+  math.linear\cglm\glms_mat4_inv(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-388) · [LMX adapter: math.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13135)
@@ -5217,12 +5217,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13150)
+- [`math.linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13150)
 
   **Call shape [`glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13150):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv_fast(input_mat)
+  math.linear\cglm\glms_mat4_inv_fast(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-408) · [LMX adapter: math.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13135)
@@ -5233,12 +5233,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8968)
+- [`math.linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8968)
 
   **Call shape [`glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8968):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_make(input_src)
+  math.linear\cglm\glms_mat4_make(input_src)
   ```
 
   **Implementation in header:** [mat4.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-472) · [LMX adapter: math.lm2:8962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8962)
@@ -5249,12 +5249,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L13063)
+- [`math.linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L13063)
 
   **Call shape [`glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L13063):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat4_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat4.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-213) · [LMX adapter: math.lm2:13057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13057)
@@ -5265,12 +5265,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L19459)
+- [`math.linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L19459)
 
   **Call shape [`glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L19459):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulN(input_matrices input_len)
+  math.linear\cglm\glms_mat4_mulN(input_matrices input_len)
   ```
 
   **Implementation in header:** [mat4.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-240) · [LMX adapter: math.lm2:19451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19451)
@@ -5281,12 +5281,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19570)
+- [`math.linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19570)
 
   **Call shape [`glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19570):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat4_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat4.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-260) · [LMX adapter: math.lm2:19562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19562)
@@ -5297,12 +5297,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L19529)
+- [`math.linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L19529)
 
   **Call shape [`glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L19529):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
+  math.linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
   ```
 
   **Implementation in header:** [mat4.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-316) · [LMX adapter: math.lm2:19517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19517)
@@ -5313,12 +5313,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L13173)
+- [`math.linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L13173)
 
   **Call shape [`glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L13173):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3(input_mat)
+  math.linear\cglm\glms_mat4_pick3(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-161) · [LMX adapter: math.lm2:13168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13168)
@@ -5329,12 +5329,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L13178)
+- [`math.linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L13178)
 
   **Call shape [`glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L13178):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3t(input_mat)
+  math.linear\cglm\glms_mat4_pick3t(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-177) · [LMX adapter: math.lm2:13168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13168)
@@ -5345,14 +5345,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18743)
+- [`math.linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18743)
 
   Functions: CGLM_INLINE void glms_mat4_print(mat4s matrix, FILE *ostream); CGLM_INLINE void glms_mat3_print(mat3s matrix, FILE *ostream); CGLM_INLINE void glms_vec4_print(vec4s vec, FILE *ostream); CGLM_INLINE void glms_ivec4_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec3_print(vec3s vec, FILE *ostream); CGLM_INLINE void glms_ivec3_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec2_print(vec2s vec, FILE *ostream); CGLM_INLINE void glms_ivec2_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_versor_print(versor vec, FILE *ostream); CGLM_INLINE void glms_aabb_print(vec3s bbox[2], const char *tag, FILE *ostream);
 
   **Call shape [`glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18743):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_print(input_matrix input_ostream)
+  math.linear\cglm\glms_mat4_print(input_matrix input_ostream)
   ```
 
   <details>
@@ -5370,12 +5370,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23844)
+- [`math.linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23844)
 
   **Call shape [`glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23844):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat4_rmc(input_r input_m input_c)
   ```
 
   **Implementation in header:** [mat4.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-460) · [LMX adapter: math.lm2:23835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23835)
@@ -5386,12 +5386,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18808)
+- [`math.linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18808)
 
   **Call shape [`glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18808):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale(input_m input_s)
+  math.linear\cglm\glms_mat4_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat4.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-362) · [LMX adapter: math.lm2:18801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18801)
@@ -5402,12 +5402,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18814)
+- [`math.linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18814)
 
   **Call shape [`glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18814):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale_p(input_m input_s)
+  math.linear\cglm\glms_mat4_scale_p(input_m input_s)
   ```
 
   **Implementation in header:** [mat4.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-346) · [LMX adapter: math.lm2:18801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18801)
@@ -5418,12 +5418,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19418)
+- [`math.linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19418)
 
   **Call shape [`glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19418):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Implementation in header:** [mat4.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-424) · [LMX adapter: math.lm2:19408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19408)
@@ -5434,12 +5434,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19432)
+- [`math.linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19432)
 
   **Call shape [`glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19432):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Implementation in header:** [mat4.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-439) · [LMX adapter: math.lm2:19422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19422)
@@ -5450,12 +5450,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9630)
+- [`math.linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9630)
 
   **Call shape [`glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9630):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
+  math.linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   **Implementation in header:** [mat4.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-490) · [LMX adapter: math.lm2:9616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9616)
@@ -5466,12 +5466,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13099)
+- [`math.linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13099)
 
   **Call shape [`glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13099):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace(input_m)
+  math.linear\cglm\glms_mat4_trace(input_m)
   ```
 
   **Implementation in header:** [mat4.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-275) · [LMX adapter: math.lm2:13094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13094)
@@ -5482,12 +5482,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13104)
+- [`math.linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13104)
 
   **Call shape [`glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13104):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace3(input_m)
+  math.linear\cglm\glms_mat4_trace3(input_m)
   ```
 
   **Implementation in header:** [mat4.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-288) · [LMX adapter: math.lm2:13094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13094)
@@ -5498,12 +5498,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13053)
+- [`math.linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13053)
 
   **Call shape [`glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13053):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_transpose(input_m)
+  math.linear\cglm\glms_mat4_transpose(input_m)
   ```
 
   **Implementation in header:** [mat4.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-330) · [LMX adapter: math.lm2:13041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13041)
@@ -5514,12 +5514,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13155)
+- [`math.linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13155)
 
   **Call shape [`glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13155):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ucopy(input_mat)
+  math.linear\cglm\glms_mat4_ucopy(input_mat)
   ```
 
   **Implementation in header:** [mat4.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-79) · [LMX adapter: math.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13135)
@@ -5530,12 +5530,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L24468)
+- [`math.linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L24468)
 
   **Call shape [`glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L24468):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_zero()
+  math.linear\cglm\glms_mat4_zero()
   ```
 
   **Implementation in header:** [mat4.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-147) · [LMX adapter: math.lm2:24458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24458)

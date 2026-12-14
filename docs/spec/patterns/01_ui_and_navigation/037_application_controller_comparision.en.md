@@ -19,15 +19,15 @@ Navigation:
         valid
     return: int
     submit:
-        if: node\int\screen = 1 && valid != 0
-            node\int\screen := 2
-        return: node\int\screen
+        if: up.int\screen = 1 && valid != 0
+            up.int\screen := 2
+        return: up.int\screen
     demo:
-        node\int\screen := 1
+        up.int\screen := 1
         return: submit(valid := 1)
 ```
 
-Call `Navigation\demo()`. node\screen holds the state of a particular navigation owner; in a multi-user service, this is a separate session Message, rather than a global variable.
+Call `Navigation\demo()`. up.screen holds the state of a particular navigation owner; in a multi-user service, this is a separate session Message, rather than a global variable.
 
 [Separate listing](examples/lmx/037_application_controller.lm3)
 

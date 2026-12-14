@@ -10,24 +10,24 @@ See also [slices](TERNARY_AND_SLICES.en.md), the [matrix operator template](TENS
 First locate the closing bracket. Once the whole group is known, its fields can be interpreted.
 
 - The general parser reads the content of `[ ]` as an ordinary Structure `[` with its fields. A colon with no head on its left is an atom, and a number, signed or not, is never a head. The brackets have no grammar of their own (grammar §5.5.1, §5.7).
-- Semantic analysis at compilation or interpretation decides what a square Structure is, from the graph and from its position and content: operation first, then index or slice (§2, §5, §6). A TYPE prefix is analysed by the builder pass `sys\fromLmx` (primitive-type analysis). Square Structures have no other consumer; there is no second parser.
+- Semantic analysis at compilation or interpretation decides what a square Structure is, from the graph and from its position and content: operation first, then index or slice (§2, §5, §6). A TYPE prefix is analysed by the builder pass `sys.fromLmx` (primitive-type analysis). Square Structures have no other consumer; there is no second parser.
 - The general parser owns every boundary: the closing `]`, nested groups and square forms, strings, exact names, comments and Mix marks. The analysing passes receive complete Structures and never scan source text.
 - When a square is selected as ordinary indexing, its opening `[` is immediately adjacent to the complete expression on its left. Thus `a[i]`, `makeArray()[i]` and `a[i][j]` are allowed; `a [i]`, `makeArray() [i]` and `a[i] [j]` in the indexing role diagnose missing glue and are not reinterpreted as Arrays. This is role-specific, not a general rule that joins expressions across spaces. A standalone `[i]` actual, the three-actual form `method(@(@A, @B) @(@A, @B) [@A, @B])` and the operation `A [*] B` keep their roles.
 - Same-name occurrence selection is now written with a round group: `struct\(i)field`. The closing `)` immediately precedes `field`; a space after `\` is not prohibited by itself, for example `struct\ (i)field` (author clarification, 13 December 2026). Earlier square probes remain facts of their source snapshots, not the current target. The graph form is specified in §7; code and native acceptance remain pending.
 
 ## 2. Recognition by position: operation first
 
-Semantic analysis reads a square Structure in this order; a TYPE prefix goes to the builder pass `sys\fromLmx` instead.
+Semantic analysis reads a square Structure in this order; a TYPE prefix goes to the builder pass `sys.fromLmx` instead.
 
 1. **Operation first.** A single atom `op` is the operation without arguments. `A [*] B` has the Structure `[` with the atom `*`, and semantic analysis forms the operation `[*]`. A Frame headed by `op`, as in `[op: args]`, is the operation with arguments when `op` names a matrix operator in the one namespace of names (grammar §5.7; TENSOR §5.0).
-2. **Index or slice.** A square that names no operation receives its role from position and context. In an index or slice role it belongs to the complete item on its left (§5); for ordinary indexing, `[` directly adjoins that expression. Once the context selects indexing, a space is a missing-glue error, not a fallback to an Array literal. In a TYPE position the square gives an extent, analysed by the builder pass `sys\fromLmx`.
+2. **Index or slice.** A square that names no operation receives its role from position and context. In an index or slice role it belongs to the complete item on its left (§5); for ordinary indexing, `[` directly adjoins that expression. Once the context selects indexing, a space is a missing-glue error, not a fallback to an Array literal. In a TYPE position the square gives an extent, analysed by the builder pass `sys.fromLmx`.
 3. **Position selects the remaining roles.** The position is a fact of the parse. Each role is selected without evaluating any argument:
 
 | Position | Square Structure | Pass and role | Examples |
 |---|---|---|---|
-| TYPE, leading | unspecified extent or extent expression | builder pass `sys\fromLmx`: extent of the Array type | `[]int`, `[rows() + 1][cols()]int`, `[](sizes())int` — for a counter that is an expression, see the system-name Structure note below |
+| TYPE, leading | unspecified extent or extent expression | builder pass `sys.fromLmx`: extent of the Array type | `[]int`, `[rows() + 1][cols()]int`, `[](sizes())int` — for a counter that is an expression, see the system-name Structure note below |
 | VALUE, DATA, initializer | element stream | semantic analysis: Array constructor with ordinary group and field boundaries | `[]`, `[arr2]`, `[1 2; 3 4]` |
-| Declaration head | empty pair before the external name | builder pass `sys\fromLmx`: Array declaration with its initializer when present | `[]: pending`, `[](pending)`, `[]: [1 2]` |
+| Declaration head | empty pair before the external name | builder pass `sys.fromLmx`: Array declaration with its initializer when present | `[]: pending`, `[](pending)`, `[]: [1 2]` |
 | Suffix of an item (INDEX, PLACE) | index, slice or occurrence before the external name | semantic analysis: index, slice or occurrence selection | `a[i()]`, `makeArray()[i]`, `a[i][j]`, `v[lo():hi():step()]` |
 | Operation (rule 1 above) | atom or Frame headed by a matrix operator | semantic analysis: matrix operation | `A [*] B`, `A [*: 1:0] B`, `A [**] n`, `A .(d())[op: …] B` |
 

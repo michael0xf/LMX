@@ -17,11 +17,11 @@ Options:
     int: value count price
     return: @
     withCount:
-        node\int\count := value
-        return: @node
+        up.int\count := value
+        return: @up.
     withPrice:
-        node\int\price := value
-        return: @node
+        up.int\price := value
+        return: @up.
 
 Demo:
     return: int
@@ -30,7 +30,7 @@ Demo:
         return: options\int\count * options\int\price
 ```
 
-Параметр `value` стоит первым. Оба метода меняют поля через `node` и возвращают адрес `Options`.
+Параметр `value` стоит первым. Оба метода меняют поля через `up.` и возвращают адрес `Options`.
 
 [Отдельный листинг](examples/lmx/079_fluent_interface.lm3)
 
@@ -75,7 +75,7 @@ def demo():
 
 ## Разбор LMX
 
-Параметр `value` стоит первым. Оба метода меняют поля через `node` и возвращают адрес `Options`.
+Параметр `value` стоит первым. Оба метода меняют поля через `up.` и возвращают адрес `Options`.
 
 ## Сопоставление
 

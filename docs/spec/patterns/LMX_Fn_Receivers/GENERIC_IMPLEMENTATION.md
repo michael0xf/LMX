@@ -34,7 +34,7 @@ The `FxPreparedOperands` fragment supplies the first `lmx` input, two required o
 
 ## Callable construction and call preservation
 
-`FxBuild` parses generated CODE once with the existing `sys\fromLmx` and calls the ordinary graph builder. Actual parent links are real. Explicit state is an ordinary graph structure. No foreign native entry is reused and compilation remains explicit.
+`FxBuild` parses generated CODE once with the existing `sys.fromLmx` and calls the ordinary graph builder. Actual parent links are real. Explicit state is an ordinary graph structure. No foreign native entry is reused and compilation remains explicit.
 
 A type signature is not a substitute for a source declaration's call policy. `FxInputPolicy` keeps the actual source, public-to-source positions, captured ready values and future curry positions. Exact type identity still ignores names/defaults/required/context/throws. Own interfaces without a source use expressly chosen ordinary declarations.
 

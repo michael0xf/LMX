@@ -176,10 +176,10 @@ TwoStageSigmoid:
         [1]float: input := [2]
         const: @float: out := ml\xtpredict(net @input[0])
         double:
-            hidden := 1 / (1 + math\exp(-1.0))
-            expected := 1 / (1 + math\exp(-(2 * hidden - 1)))
-        Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
-        Standard\assert(math\fabs(out[0] - expected) < 1e-6)
+            hidden := 1 / (1 + math.exp(-1.0))
+            expected := 1 / (1 + math.exp(-(2 * hidden - 1)))
+        Standard\assert(math.fabs(net\h[0] - hidden) < 1e-6)
+        Standard\assert(math.fabs(out[0] - expected) < 1e-6)
         ml\xtfree(net)
         Standard\puts("hidden = 0.731059; output = 0.613516")
         return: 0

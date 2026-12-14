@@ -25,17 +25,17 @@ ScopeMessage:
         total := 0
     @: lifecycle result
     stopped:
-        if: node\[]int\seen[childId] = 1
+        if: up.[]int\seen[childId] = 1
             return
-        node\[]int\seen[childId] := 1
+        up.[]int\seen[childId] := 1
         if: ok = 0
-            node\(1)int\failed := 1
+            up.(1)int\failed := 1
             lifecycle\requestStopChildren()
         if: ok = 1
-            node\(1)int\total += value
-        node\(1)int\remaining -= 1
-        if: node\(1)int\remaining = 0
-            result\finish(1 - node\(1)int\failed, node\(1)int\total)
+            up.(1)int\total += value
+        up.(1)int\remaining -= 1
+        if: up.(1)int\remaining = 0
+            result\finish(1 - up.(1)int\failed, up.(1)int\total)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

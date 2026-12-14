@@ -42,7 +42,7 @@ An uninitialized scalar or pointer place contains a TypeRef without value bytes.
 
 When all axis sizes are specified, a declaration immediately allocates storage for their product, including a zero product. Such an Array is **fixed**: its length cannot change and it has no `capacity`. If any size is unspecified, the Array is **dynamic**. Its reserve is proportional to the specified axes; the allocation policy determines the factor for unknown axes. Reserve belongs to the instance, while axis constraints belong to the shared type.
 
-Only dynamic Arrays support `sys\capacity`, `sys\reserve`, and admitted resizing. When capacity equals length, the extra reserve entry may be absent. The Array remains dynamic. [Declaration and storage](ARRAY_STORAGE.en.md#array-declaration).
+Only dynamic Arrays support `sys.capacity`, `sys.reserve`, and admitted resizing. When capacity equals length, the extra reserve entry may be absent. The Array remains dynamic. [Declaration and storage](ARRAY_STORAGE.en.md#array-declaration).
 
 `A := B` copies elements into A's existing storage. Exact shape and element admission are checked before writes; the necessary right-side values are retained so overlapping Arrays cannot change the result. The destination header, parent, TypeRef, length, and storage address remain in place. Resizing is separate. [Element assignment](ARRAY_STORAGE.en.md#mutation).
 
@@ -52,13 +52,13 @@ When the right side is an Array value, its elements are copied into the existing
 
 ### Inspecting values and types
 
-For a Structure or Array, `sys\descriptor(S)` returns a Structure containing the addresses of its three header fields: `Lmx **`, `size_t *`, `void **`. Dereferencing an address accesses the original field; assigning a field of the returned Structure changes only its stored address. The normal restrictions remain: fixed Array length cannot change, and Array assignment does not replace a whole header. [Value descriptor](L2_spec_en.md#get-descriptor).
+For a Structure or Array, `sys.descriptor(S)` returns a Structure containing the addresses of its three header fields: `Lmx **`, `size_t *`, `void **`. Dereferencing an address accesses the original field; assigning a field of the returned Structure changes only its stored address. The normal restrictions remain: fixed Array length cannot change, and Array assignment does not replace a whole header. [Value descriptor](L2_spec_en.md#get-descriptor).
 
 `type(obj)` returns the `lmx` value from the `type` field of `{type value}`. For a frame variable this is its declared type. `type@(p)` with the attached `@` follows the entire pointer chain and returns the final target type. A null pointer at any step gives `nil`. Rebinding a pointer can change the target type while preserving the pointer’s own type.
 
-For an Array, `sys\descriptor(type(obj))` returns the [type description](ARRAY_STORAGE.en.md#type-descriptor) with element requirements, declared axes, layout and compatibility information. The initializer shape and instance reserve are excluded. The description remains available while needed.
+For an Array, `sys.descriptor(type(obj))` returns the [type description](ARRAY_STORAGE.en.md#type-descriptor) with element requirements, declared axes, layout and compatibility information. The initializer shape and instance reserve are excluded. The description remains available while needed.
 
-`parent`, `length`, and `sys\storage` read header fields. `sys\native` reads the call tables; `sys\capacity` reads a dynamic Array's reserve entry or returns its length if that entry is absent. These queries create no auxiliary descriptors. A zero-argument call selects the current execution's DATA, the selected Structure's parent; CODE must be explicit. This also applies to `sys\descriptor`, including inside nested control bodies.
+`parent`, `length`, and `sys.storage` read header fields. `sys.native` reads the call tables; `sys.capacity` reads a dynamic Array's reserve entry or returns its length if that entry is absent. These queries create no auxiliary descriptors. A zero-argument call selects the current execution's DATA, the selected Structure's parent; CODE must be explicit. This also applies to `sys.descriptor`, including inside nested control bodies.
 
 ### Graph references
 
@@ -75,8 +75,8 @@ Lowering preserves the graph for the walker and `sys	oLmx`. A graph field can be
 
 The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
-Lowering `sys\indexof(field parent)` finds the unique reference occurrence and returns its physical
-index; absence or ambiguity is an error. `sys\indexof(field index parent)` selects occurrence index,
+Lowering `sys.indexof(field parent)` finds the unique reference occurrence and returns its physical
+index; absence or ambiguity is an error. `sys.indexof(field index parent)` selects occurrence index,
 counted from zero, and returns its physical position; a missing occurrence is an error.
 Use common Structure/Array<@> addressing without an additional index table.
 [L2 contract](L2_spec_en.md#system-indexof).
@@ -313,13 +313,13 @@ hidden arguments. Arranging this call needs no graph, call-table lookup, univers
 or trampoline. Dynamic calls select variants in call tables; their internal ABI is not mandatory
 packaging for all static calls.
 
-`sys\compile([@S])` supplies one entrypoint address to the receiver's single Array formal and explicitly performs clean-graph construction/checking → L1 → C → the required build/test phase (interpreted) → machine compilation,
-only if the tests passed, and entry registration; `sys\translate([@S])` returns only L1 and diagnostics through the same one-Array formal. Graph writes are not tracked
+`sys.compile([@S])` supplies one entrypoint address to the receiver's single Array formal and explicitly performs clean-graph construction/checking → L1 → C → the required build/test phase (interpreted) → machine compilation,
+only if the tests passed, and entry registration; `sys.translate([@S])` returns only L1 and diagnostics through the same one-Array formal. Graph writes are not tracked
 for native: no automatic reset, reverse invalidation, or rebuild. For a direct A→B chain, updating A
 requires compiling the unit with A and the needed B, not merely replacing B's table record.
 The maintained compiler source remains L2/L3; L1/C are generated artifacts.
 
-sys\endturn() lowers through the common system-exit mechanism with finally to the turn boundary.
+sys.endturn() lowers through the common system-exit mechanism with finally to the turn boundary.
 Ordinary catch does not intercept it; the call does not return or retain a stack continuation.
 The receiver itself changes neither running nor success. After successful explicit compilation and
 endturn, the next entry uses the prepared update; without compilation endturn detects and repairs
@@ -355,7 +355,7 @@ retain their identities and parents. A copied method still uses its original
 parent/DATA. Destination slots are distinct: replacing one via an admitted
 `[]@` view does not replace the source slot, although a write through either
 alias to a shared record is visible through both. Names remain attached to
-slot addresses. The explicit `sys\changeParent` operation changes parent;
+slot addresses. The explicit `sys.changeParent` operation changes parent;
 copying or grouping does not. New independent mutable records require their
 own ordinary construction.
 
@@ -395,8 +395,8 @@ cross-process restoration relocates recorded links. Explicit `independent`
 arena preparation retains its separate relocation contract and is not this
 shallow field-copy operation. [Full composition rules](LMX_semantics.en.md#composition).
 
-sys\toLmx of a selected L3 Thread saves all tables of its arena, including call/native, not merely
-R0's fields. sys\fromLmx restores the clean graph and ready ABI-compatible binary bindings after
+sys.toLmx of a selected L3 Thread saves all tables of its arena, including call/native, not merely
+R0's fields. sys.fromLmx restores the clean graph and ready ABI-compatible binary bindings after
 a same-platform restart by module/entry name, without retranslating.
 External tables are not automatically attached to an arbitrary S.
 

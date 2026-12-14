@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\fit`.
+Группа: `math.fit`.
 
 Для подбора параметров задайте начальное приближение и метод вычисления невязок. `lmdif` и `lmder` решают задачу нелинейных наименьших квадратов; `hybrd` и `hybrj` ищут корень системы. Варианты с Якобианом получают его от приложения.
 
@@ -33,12 +33,12 @@
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Рабочие массивы, их доступная длина и результаты факторизации; вместимость определяется выбранным solver и n/m. |
 | `nfev`, `njev`, `nprint` | Выходные счётчики функций/Jacobian и период диагностического callback. |
 
-- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2471)
+- [`math.fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2471)
 
   **Форма вызова [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2471):**
 
   ```lm2
-  math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
+  math.fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
   Источник: [cminpack.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-294) · [Адаптер LMX: math.lm2:2446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2446)
@@ -47,12 +47,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:294 (cminpack: lmstr1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-294) · [Адаптер LMX: math.lm2:2446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2446)
 
-- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2517)
+- [`math.fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2517)
 
   **Форма вызова [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2517):**
 
   ```lm2
-  math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Источник: [cminpack.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-302) · [Адаптер LMX: math.lm2:2476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2476)
@@ -61,12 +61,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:302 (cminpack: lmstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-302) · [Адаптер LMX: math.lm2:2476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2476)
 
-- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2394)
+- [`math.fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2394)
 
   **Форма вызова [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2394):**
 
   ```lm2
-  math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
+  math.fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
   ```
 
   Источник: [cminpack.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233) · [Адаптер LMX: math.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2372)
@@ -75,12 +75,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:233 (cminpack: hybrj1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233) · [Адаптер LMX: math.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2372)
 
-- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2441)
+- [`math.fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2441)
 
   **Форма вызова [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2441):**
 
   ```lm2
-  math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Источник: [cminpack.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-241) · [Адаптер LMX: math.lm2:2399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2399)
@@ -89,12 +89,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:241 (cminpack: hybrj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-241) · [Адаптер LMX: math.lm2:2399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2399)
 
-- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2291)
+- [`math.fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2291)
 
   **Форма вызова [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2291):**
 
   ```lm2
-  math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
+  math.fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
   ```
 
   <a id="worked-capi_2ba09feffb6cabc4"></a>
@@ -104,7 +104,7 @@
 
   ```lm2
   int:
-      observed := math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
+      observed := math.fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
       matches := observed = expected
   ```
 
@@ -132,10 +132,10 @@
               x := [1]
               residual
           [8]double: work
-          int: status := math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          int: status := math.fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
           Standard\assert(status = 1)
-          Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
-          Standard\assert(math\fabs(residual[0]) < 1e-12)
+          Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
+          Standard\assert(math.fabs(residual[0]) < 1e-12)
           Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
           return: 0
   ```
@@ -144,12 +144,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=ru&ref=main#line-1)
 
-- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2268)
+- [`math.fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2268)
 
   **Форма вызова [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2268):**
 
   ```lm2
-  math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Источник: [cminpack.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223) · [Адаптер LMX: math.lm2:2223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2223)
@@ -158,12 +158,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:223 (cminpack: hybrd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223) · [Адаптер LMX: math.lm2:2223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2223)
 
-- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2367)
+- [`math.fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2367)
 
   **Форма вызова [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2367):**
 
   ```lm2
-  math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Источник: [cminpack.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-282) · [Адаптер LMX: math.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2326)
@@ -172,12 +172,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:282 (cminpack: lmder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-282) · [Адаптер LMX: math.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2326)
 
-- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2321)
+- [`math.fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2321)
 
   **Форма вызова [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2321):**
 
   ```lm2
-  math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
+  math.fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
   Источник: [cminpack.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-273) · [Адаптер LMX: math.lm2:2296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2296)
@@ -186,12 +186,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:273 (cminpack: lmder1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-273) · [Адаптер LMX: math.lm2:2296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2296)
 
-- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2163)
+- [`math.fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2163)
 
   **Форма вызова [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L2163):**
 
   ```lm2
-  math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Источник: [cminpack.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2120)
@@ -200,12 +200,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:261 (cminpack: lmdif)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2120)
 
-- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2189)
+- [`math.fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2189)
 
   **Форма вызова [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2189):**
 
   ```lm2
-  math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
+  math.fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
   ```
 
   Источник: [cminpack.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-252) · [Адаптер LMX: math.lm2:2168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2168)
@@ -214,14 +214,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:252 (cminpack: lmdif1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-252) · [Адаптер LMX: math.lm2:2168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2168)
 
-- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2846)
+- [`math.fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2846)
 
   Объявления прототипов внешних function
 
   **Форма вызова [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2846):**
 
   ```lm2
-  math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
+  math.fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
   ```
 
   <details>
@@ -363,11 +363,11 @@
       return: int
       run:
           [2]double: parameters := [0, 0]
-          math\fit\cmpfit\mp_result: result
+          math.fit\cmpfit\mp_result: result
           Standard\memset(@result 0 sizeof(result))
-          int: status := math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+          int: status := math.fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
           Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
-          Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+          Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
           Standard\assert(result\bestnorm < 1e-18)
           Standard\puts("fitted calibration: y = 1 + 2*x")
           return: 0
@@ -384,16 +384,16 @@
 
 ```lm2
 MissingResidualFunction:
-    math\fit\cmpfit\mp_func: residual
+    math.fit\cmpfit\mp_func: residual
     @double: parameters
-    @math\fit\cmpfit\mp_par: limits
-    @math\fit\cmpfit\mp_config: options
+    @math.fit\cmpfit\mp_par: limits
+    @math.fit\cmpfit\mp_config: options
     @: userData
-    @math\fit\cmpfit\mp_result: report
+    @math.fit\cmpfit\mp_result: report
     return: int
     run:
         int: samples := 1, parameterCount := 1
-        return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
+        return: math.fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 
 Код `MP_ERR_FUNC` (−17) означает, что вычислять отклонение нечем. Это позволяет сообщить о пропущенном аргументе до начала подгонки.
@@ -417,12 +417,12 @@ MissingResidualFunction:
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Рабочие буферы, диагональ/преобразованный правый вектор и перестановка столбцов. |
 | `tol`, `epsfcn`, `p` | Допуск, оценка относительной ошибки функции и данные callback. |
 
-- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2577)
+- [`math.fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2577)
 
   **Форма вызова [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2577):**
 
   ```lm2
-  math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
+  math.fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
   ```
 
   **Реализация C:** [chkder.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fchkder.c&lang=ru#line-11)
@@ -433,12 +433,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:311 (cminpack: chkder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-311) · [Адаптер LMX: math.lm2:2556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2556)
 
-- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2767)
+- [`math.fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2767)
 
   **Форма вызова [`covar`](../../docs/core_catalog/bindings/math.lm2#L2767):**
 
   ```lm2
-  math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
+  math.fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
   ```
 
   **Реализация C:** [covar.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar.c&lang=ru#line-6)
@@ -449,12 +449,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:343 (cminpack: covar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-343) · [Адаптер LMX: math.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2753)
 
-- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2600)
+- [`math.fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2600)
 
   **Форма вызова [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2600):**
 
   ```lm2
-  math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
+  math.fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
   ```
 
   **Реализация C:** [covar1.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar1.c&lang=ru#line-12)
@@ -465,12 +465,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:354 (cminpack: covar1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-354) · [Адаптер LMX: math.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2582)
 
-- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2551)
+- [`math.fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2551)
 
   **Форма вызова [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2551):**
 
   ```lm2
-  math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
+  math.fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
   ```
 
   **Реализация C:** [dogleg.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdogleg.c&lang=ru#line-13)
@@ -481,12 +481,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:359 (cminpack: dogleg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-359) · [Адаптер LMX: math.lm2:2534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2534)
 
-- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2088)
+- [`math.fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2088)
 
   **Форма вызова [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2088):**
 
   ```lm2
-  math\fit\cminpack\dpmpar(input_i)
+  math.fit\cminpack\dpmpar(input_i)
   ```
 
   <a id="worked-capi_aa549ecdc1e6355d"></a>
@@ -496,7 +496,7 @@ MissingResidualFunction:
 
   ```lm2
   int: parameter := 1
-  double: epsilon := math\fit\cminpack\dpmpar(parameter)
+  double: epsilon := math.fit\cminpack\dpmpar(parameter)
   ```
 
   Для стандартной двойной точности получим около 2,22 × 10⁻¹⁶.
@@ -509,12 +509,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:316 (cminpack: dpmpar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-316) · [Адаптер LMX: math.lm2:2082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2082)
 
-- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2529)
+- [`math.fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2529)
 
   **Форма вызова [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2529):**
 
   ```lm2
-  math\fit\cminpack\enorm(input_n input_x)
+  math.fit\cminpack\enorm(input_n input_x)
   ```
 
   **Реализация C:** [enorm.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=ru#line-98)
@@ -525,12 +525,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:319 (cminpack: enorm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:2522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2522)
 
-- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218)
+- [`math.fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218)
 
   **Форма вызова [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218):**
 
   ```lm2
-  math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
+  math.fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
   ```
 
   Источник: [cminpack.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-334) · [Адаптер LMX: math.lm2:2194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2194)
@@ -539,12 +539,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:334 (cminpack: fdjac1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-334) · [Адаптер LMX: math.lm2:2194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2194)
 
-- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2115)
+- [`math.fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2115)
 
   **Форма вызова [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2115):**
 
   ```lm2
-  math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
+  math.fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
   ```
 
   Источник: [cminpack.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-325) · [Адаптер LMX: math.lm2:2093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2093)
@@ -553,12 +553,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:325 (cminpack: fdjac2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-325) · [Адаптер LMX: math.lm2:2093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2093)
 
-- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2725)
+- [`math.fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2725)
 
   **Форма вызова [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2725):**
 
   ```lm2
-  math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
+  math.fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
   ```
 
   **Реализация C:** [lmpar.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Flmpar.c&lang=ru#line-11)
@@ -569,12 +569,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:380 (cminpack: lmpar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-380) · [Адаптер LMX: math.lm2:2702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2702)
 
-- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2677)
+- [`math.fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2677)
 
   **Форма вызова [`qform`](../../docs/core_catalog/bindings/math.lm2#L2677):**
 
   ```lm2
-  math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
+  math.fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
   ```
 
   **Реализация C:** [qform.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqform.c&lang=ru#line-10)
@@ -585,12 +585,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:371 (cminpack: qform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-371) · [Адаптер LMX: math.lm2:2666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2666)
 
-- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2661)
+- [`math.fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2661)
 
   **Форма вызова [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2661):**
 
   ```lm2
-  math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
+  math.fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
   ```
 
   **Реализация C:** [qrfac.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrfac.c&lang=ru#line-12)
@@ -601,12 +601,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:363 (cminpack: qrfac)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-363) · [Адаптер LMX: math.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2643)
 
-- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2748)
+- [`math.fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2748)
 
   **Форма вызова [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2748):**
 
   ```lm2
-  math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
+  math.fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
   ```
 
   **Реализация C:** [qrsolv.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrsolv.c&lang=ru#line-6)
@@ -617,12 +617,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:367 (cminpack: qrsolv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-367) · [Адаптер LMX: math.lm2:2730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2730)
 
-- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2617)
+- [`math.fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2617)
 
   **Форма вызова [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2617):**
 
   ```lm2
-  math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
+  math.fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
   ```
 
   **Реализация C:** [r1mpyq.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1mpyq.c&lang=ru#line-11)
@@ -633,12 +633,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:377 (cminpack: r1mpyq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-377) · [Адаптер LMX: math.lm2:2605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2605)
 
-- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2638)
+- [`math.fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2638)
 
   **Форма вызова [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2638):**
 
   ```lm2
-  math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
+  math.fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
   ```
 
   **Реализация C:** [r1updt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1updt.c&lang=ru#line-11)
@@ -649,12 +649,12 @@ MissingResidualFunction:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходник C: cminpack.h:374 (cminpack: r1updt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-374) · [Адаптер LMX: math.lm2:2622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2622)
 
-- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2697)
+- [`math.fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2697)
 
   **Форма вызова [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2697):**
 
   ```lm2
-  math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
+  math.fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
   ```
 
   **Реализация C:** [rwupdt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Frwupdt.c&lang=ru#line-11)
@@ -676,7 +676,7 @@ ResidualLength:
     return: double
     run:
         int: count := 2
-        return: math\fit\cminpack\enorm(count residuals)
+        return: math.fit\cminpack\enorm(count residuals)
 ```
 
 Квадраты дают в сумме 25. Евклидова норма равна 5.

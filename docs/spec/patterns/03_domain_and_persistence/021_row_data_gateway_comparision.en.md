@@ -20,10 +20,10 @@ Row:
         cents := 150
     return: int
     update:
-        return: node\@\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\int\cents node\int\id)
+        return: up.@\db\execute("UPDATE account SET cents = ? WHERE id = ?" up.int\cents up.int\id)
 ```
 
-node selects the gateway's stored id/cents. External code can change a field through explicit assignment before update.
+`up.` selects the gateway's stored id/cents. External code can change a field through explicit assignment before update.
 
 [Standalone listing](examples/lmx/021_row_data_gateway.lm3)
 

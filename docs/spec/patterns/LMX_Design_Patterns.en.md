@@ -57,12 +57,12 @@ numbers:
     return: int
     next:
         throws: Stop
-        if: node\int\position >= 3
+        if: up.int\position >= 3
             throw: Stop()
-        node\int\position += 1
-        return: node\int\position
+        up.int\position += 1
+        return: up.int\position
     demo:
-        node\int\position := 0
+        up.int\position := 0
         int: total := 0
         cycles\iterate: int: item := numbers\next()
             item *= 2
@@ -71,7 +71,7 @@ numbers:
 ```
 **Call:** `numbers\demo()`. **Expected result: 12.**
 
-`node\int\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
+`up.int\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
 
 The loop receives the declaration `int: item := numbers\next()` and a body that uses `item`. Calling `iteration()` executes that declaration; `body()` then doubles the value and adds it to the total. Each part has one role: `next` defines the sequence, `iterate` controls traversal, and the supplied body processes each item.
 

@@ -1270,9 +1270,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
           q\element\y := 0
           q\element\z := 0.7071067811865475
           sensor\fusion\FusionEuler: angles := sensor\FusionQuaternionToEuler(q)
-          Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
-          Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
-          Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
+          Standard\assert(math.fabsf(angles\angle\roll) < 0.001)
+          Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
+          Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
           Standard\puts("roll = 0 deg; pitch = 0 deg; yaw = 90 deg")
           return: 0
   ```

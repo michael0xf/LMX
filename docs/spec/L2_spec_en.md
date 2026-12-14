@@ -75,14 +75,14 @@ During a call, the selected Structure performs the CODE role, and its actual par
 
 Ordinary explicit operations can modify the graph, replacing primitives, calls, control bodies, or complete executable Structures. Frame modifiers do not restrict writes to graph records. Type and protection checks follow the rules of the selected execution level. Assignment to a frame's local place changes that place; a graph write changes the selected graph record.
 
-Graph mutation neither starts compilation nor updates native code automatically. The builder and explicitly invoked `sys` tools check the clean graph; the walker can execute admissible L3. Updating machine execution requires explicit compilation. `sys\toLmx(@S)` saves the current state of `S`. [Reading and writing source representation](LMX_semantics.en.md#source-codec).
+Graph mutation neither starts compilation nor updates native code automatically. The builder and explicitly invoked `sys.` tools check the clean graph; the walker can execute admissible L3. Updating machine execution requires explicit compilation. `sys.toLmx(@S)` saves the current state of `S`. [Reading and writing source representation](LMX_semantics.en.md#source-codec).
 
 **Text-format detail.** A blank physical line outside escaped lexical content closes the current block to the document root. It creates no graph field and does not replace a paired closing delimiter. Mix has its own root, so its `}` remains mandatory. The parser retains byte coordinates; the serializer puts blank lines only between complete blocks. The [grammar](LMX_grammar.en.md) covers comments and end-of-file behavior.
 
 <a id="get-descriptor"></a>
 ### 2.2. descriptor: value fields and system type descriptions
 
-`sys\descriptor(S)` with an ordinary Structure/Array value returns an ordinary Structure of S's three live primary field addresses. Without an argument it
+`sys.descriptor(S)` with an ordinary Structure/Array value returns an ordinary Structure of S's three live primary field addresses. Without an argument it
 selects the current launch's data (the parent of the executed Structure), including inside nested control bodies. Code is explicit.
 
 ```text
@@ -95,7 +95,7 @@ selects the current launch's data (the parent of the executed Structure), includ
 
 Machine types are Lmx**, size_t*, void**. `\(d\length) := n` changes S.length;
 `d\length := p` changes only the pointer in d. This is neither a copy, proxy, nor write-back.
-Writing length itself allocates no storage; sys\resize coordinates dynamic resizing. The returned address does not authorize changing a fixed Array length.
+Writing length itself allocates no storage; sys.resize coordinates dynamic resizing. The returned address does not authorize changing a fixed Array length.
 Native, capacity, and rank/extents are absent from the result because they are not header fields. Obtaining descriptor
 does not extend S's lifetime. The first field's address may equal S, but typed dereferencing does not
 classify it as another standalone Lmx. Pointer depth is arbitrary and finite.
@@ -103,14 +103,14 @@ classify it as another standalone Lmx. Pointer depth is arbitrary and finite.
 The more specific canonical system-TYPE contract accepts a TypeRef:
 
 ```lmx
-@: description := sys\descriptor(type(obj))
+@: description := sys.descriptor(type(obj))
 ```
 
 The current Structure types an unknown atom. Under `int:`, `x` declares an uninitialized integer and `y := 1` initializes an integer. Under `Struct:`, a new `a := other` declares a `Struct`. A known name retains its binding. Include type and modifier steps in graph paths such as `S\const\int\x`. The namespace walk still exposes `x`.
 
-`type(x)` returns the declared type in the frame record `{type value}` as an `lmx`. Primitive, pointer and Array types use their canonical descriptors. A user Structure is its own type. The adjacent spelling `type@(p)` follows the entire pointer chain and returns `nil` on a null link. In a generic algorithm `lmx: T` supports `T: arg` and `return: T`. A head such as `type(x): arg` computes the type directly. For overloads `math\choose(T)\sqrt(x)` selects the branch by full type in `math`. The step `math\T` is literal. `choose(T)(args)` calls the selected branch.
+`type(x)` returns the declared type in the frame record `{type value}` as an `lmx`. Primitive, pointer and Array types use their canonical descriptors. A user Structure is its own type. The adjacent spelling `type@(p)` follows the entire pointer chain and returns `nil` on a null link. In a generic algorithm `lmx: T` supports `T: arg` and `return: T`. A head such as `type(x): arg` computes the type directly. For overloads `math.choose(T)\sqrt(x)` selects the branch by full type in `math`. The step `math.T` is literal. `choose(T)(args)` calls the selected branch.
 
-For a canonical system TYPE, `sys\descriptor(type(obj))` returns that same immutable description without an integer lookup, copy or per-instance allocation. A similar user Structure remains an ordinary Structure. The object overload returns the three live primary-field addresses. With no argument `sys\descriptor` selects current DATA.
+For a canonical system TYPE, `sys.descriptor(type(obj))` returns that same immutable description without an integer lookup, copy or per-instance allocation. A similar user Structure remains an ordinary Structure. The object overload returns the three live primary-field addresses. With no argument `sys.descriptor` selects current DATA.
 
 The description exposes the complete normalized LEFT requirement, its storage
 contract, declared rank and explicit axis constraints, derivation rules and
@@ -120,7 +120,7 @@ missing extent can be derived from length and 3 when the quotient is integral.
 For `[][]int`, two missing extents stay unknown even if row syntax was used to
 initialize the value. Reading a description does not invent zeros or factors.
 
-`sys\capacity(obj)` applies only to dynamic Arrays: it reads the optional
+`sys.capacity(obj)` applies only to dynamic Arrays: it reads the optional
 reserve association or, if absent, returns length. A dynamic Array with capacity
 equal to length needs no extra entry and remains dynamic. Fixed Arrays have no
 capacity and this query has no fixed-Array fallback.
@@ -132,32 +132,32 @@ Use `type@(p)` to follow the entire pointer chain.
 <a id="header-receivers"></a>
 ### 2.3. Reading the header and service tables
 
-Here `S` is a variable holding a pointer to a Structure or an Array value accepted by the query. For a named Structure `Tree`, write `parent(@Tree)`. parent(S), length(S), sys\storage(S) directly read parent, length, storage.
+Here `S` is a variable holding a pointer to a Structure or an Array value accepted by the query. For a named Structure `Tree`, write `parent(@Tree)`. parent(S), length(S), sys.storage(S) directly read parent, length, storage.
 
-sys\native(S) returns the ordinary native descriptor from call tables, including signature variants, or 0 when absent. For dynamic Arrays only, sys\capacity(S) consults the optional reserve association and returns length when it is absent. Fixed Arrays have no capacity. The query allocates no descriptor or table row and does not select a new type. These queries construct no auxiliary descriptor.
+sys.native(S) returns the ordinary native descriptor from call tables, including signature variants, or 0 when absent. For dynamic Arrays only, sys.capacity(S) consults the optional reserve association and returns length when it is absent. Fixed Arrays have no capacity. The query allocates no descriptor or table row and does not select a new type. These queries construct no auxiliary descriptor.
 
 Every zero-argument form selects current data; code requires an explicit argument. R0 has no artificial DATA for these queries. Resolved system queries retain their contracts in DATA as well.
 
 A path such as `D\for` selects an actually stored field; path lookup does not execute its source or reclassify a receiver application as a declaration. Ordinary paths S\parent, S\length, and S\storage select written fields without pseudo-fields. `S\rank` and `S\shape` likewise gain no service meaning.
 
-sys\changeParent(@Struct, @Parent) stores Parent into the parent header field of Struct and changes nothing else.
+sys.changeParent(@Struct, @Parent) stores Parent into the parent header field of Struct and changes nothing else.
 moveField moves the Structure into the element Parent[index], changes its parent and
 empties the element of the former parent. [Norm](LMX_semantics.en.md#system-change-parent).
 
 The selected Structure performs CODE and its actual parent performs DATA ([§11](#call-receivers));
 `node` is the reserved lexical operation and retains the context needed for that access.
-For dynamic Arrays, sys\resize(S, n) changes length and provides storage;
-sys\reserve(S, n) ensures reserve without changing length. Fixed length cannot change
+For dynamic Arrays, sys.resize(S, n) changes length and provides storage;
+sys.reserve(S, n) ensures reserve without changing length. Fixed length cannot change
 and reserve/capacity do not apply to fixed Arrays. All auxiliary operations belong to sys and reserve no global member names.
 
 <a id="system-indexof"></a>
 ### 2.4. A field's index
 
-`sys\indexof(field parent)` returns the physical index of the unique occurrence of `field` among
+`sys.indexof(field parent)` returns the physical index of the unique occurrence of `field` among
 the immediate elements of Structure `parent`. An absent field or multiple occurrences of the same
 reference produce an error under the ordinary failure rules.
 
-`sys\indexof(field index parent)` selects occurrence `index` of that same reference, counted from zero,
+`sys.indexof(field index parent)` selects occurrence `index` of that same reference, counted from zero,
 and returns its physical index in `parent`. A missing selected occurrence is an error.
 The occurrence number and returned index differ: when a reference occurs at positions 2 and 5,
 `index = 1` returns 5. Both forms receive `parent` explicitly; there is no zero-argument form.
@@ -265,7 +265,7 @@ For example:
 | Write into the clean graph `S\novalue := 5` | Impossible: there is no value place; the translator and the interpreter reject it |
 | Write into the clean graph `S\int\i := 0` with `int: i := -1` | The value is stored into the record `{TypeRef(int) 0}` |
 
-Such a write would break the printing of the clean graph by `sys\toLmx`. Only the physical write
+Such a write would break the printing of the clean graph by `sys.toLmx`. Only the physical write
 `S[n] := v` replaces the reference in `storage`; it does not check this.
 Copying, `type`, serialization and collection use the
 record's actual type and payload size; none may read or copy imaginary T bytes from an `uninit:T` record.
@@ -325,7 +325,7 @@ If all axis lengths are specified, declaration immediately allocates fixed stora
 for their product, including a zero product. This fixed Array has no capacity and
 its length cannot change. If any axis length is unspecified, the Array is dynamic;
 reserve is proportional to the explicitly specified axes without a prescribed
-unknown-axis factor. Only dynamic Arrays have `sys\capacity`/`sys\reserve` and
+unknown-axis factor. Only dynamic Arrays have `sys.capacity`/`sys.reserve` and
 admitted resize. A dynamic instance may omit its extra reserve entry when capacity
 equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capacity
 from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
@@ -709,13 +709,13 @@ An explicit handler call returns to its own call site. Grouping the handlers doe
 <a id="explicit-compilation"></a>
 ### 11.1. Explicit compilation and direct native calls
 
-`sys\compile([@S])` passes one entrypoint address to the receiver's single Array formal and prepares machine execution for the selected graph. If sources are supplied, it first builds a clean graph; an existing graph is used as it is. Checking and L1/C generation are followed by required build tests, then, on success, machine compilation and registration in the call tables.
+`sys.compile([@S])` passes one entrypoint address to the receiver's single Array formal and prepares machine execution for the selected graph. If sources are supplied, it first builds a clean graph; an existing graph is used as it is. Checking and L1/C generation are followed by required build tests, then, on success, machine compilation and registration in the call tables.
 
 Construction and checking execute neither application code, initializers, nor tests. Testing is a separate phase interpreted on the graph being accepted, using ordinary call dispatch. It executes checks reached under the build and receiver contracts. It does not launch S's application entry.
 
 A failed compilation, including a failed test, installs no new native entry. Completed effects remain. A test needing isolation explicitly copies its data; there is no hidden candidate copy or graph rollback. [Acceptance boundary](kernel-implementation.en.md#acceptance-boundary).
 
-`sys\translate` supplies L1 and translation errors without installing machine code. The build chain uses the common builder; the [backend section](kernel-implementation.en.md#runtime-backend) covers compilation during execution.
+`sys.translate` supplies L1 and translation errors without installing machine code. The build chain uses the common builder; the [backend section](kernel-implementation.en.md#runtime-backend) covers compilation during execution.
 
 Known native code calls the known variant directly in C with actual and hidden arguments.
 That call needs no graph packaging, call-table lookup, or universal trampoline.
@@ -735,9 +735,9 @@ all tables of its arena, including call/native. The arena owns them, not R0's fi
 (R0 has no data and no artificial fields, [§8.1](#root-close)); external tables are not automatically attached to arbitrary S.
 
 <a id="endturn-receiver"></a>
-### 11.2. sys\endturn
+### 11.2. sys.endturn
 
-sys\endturn() ends the current turn through the common exit mechanism. Registered finally cleanups of exited scopes run in reverse order; ordinary catch does not intercept this system exit. It neither returns to its call site nor retains a stack continuation.
+sys.endturn() ends the current turn through the common exit mechanism. Registered finally cleanups of exited scopes run in reverse order; ordinary catch does not intercept this system exit. It neither returns to its call site nor retains a stack continuation.
 
 Ordinary turn-boundary processing follows cleanup. The receiver itself changes neither running nor success and does not complete the Message; a subsequent turn starts at its ordinary entry.
 
@@ -777,7 +777,7 @@ retain their identities and parents. A copied method still uses its original
 parent/DATA. Destination slots are distinct: replacing one via an admitted
 `[]@` view does not replace the source slot, although a write through either
 alias to a shared record is visible through both. Names remain attached to
-slot addresses. The explicit `sys\changeParent` operation changes parent;
+slot addresses. The explicit `sys.changeParent` operation changes parent;
 copying or grouping does not. New independent mutable records require their
 own ordinary construction.
 
@@ -1002,7 +1002,7 @@ For C `...`, the adapter receives one ordinary Array argument, `[]lmx: varargs`:
 
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser, which reads the square brackets as ordinary structure together with every expression and `{...}` region. Semantic analysis at compilation or interpretation resolves each square Structure from the graph, by its position and content, operation first ([bracket contract](BRACKET_SUBPARSER.en.md)). After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
-**Numeric power clarification, 2026-11-27:** `sys\priority("**") = 131`, with derived RHS minimum `131`; the common grouper admits equal-level power on the right. This value is `max(110, 130) + 1`, strictly above multiplication and the prefix-sign argument threshold. `2 ** 3 ** 2` is `512`, `2 * 3 ** 2` is `18`, and `2 ** 3 * 4` is `32`; existing unary asymmetry and low assignment priority are retained. [Derivation and implementation status](EXPRESSION_ALGORITHM.md#power-priority).
+**Numeric power clarification, 2026-11-27:** `sys.priority("**") = 131`, with derived RHS minimum `131`; the common grouper admits equal-level power on the right. This value is `max(110, 130) + 1`, strictly above multiplication and the prefix-sign argument threshold. `2 ** 3 ** 2` is `512`, `2 * 3 ** 2` is `18`, and `2 ** 3 * 4` is `32`; existing unary asymmetry and low assignment priority are retained. [Derivation and implementation status](EXPRESSION_ALGORITHM.md#power-priority).
 
 LMX precedence is a superset of C precedence: all corresponding C operations have identical relative precedence and associativity.
 LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`. Additional operations extend the scale;
@@ -1021,7 +1021,7 @@ occupies that current first position. The embedded assignment itself never creat
 
 One dynamic evaluation executes a required operation occurrence once. Later traversal of that
 occurrence reuses its result, not a new read of a mutable destination. A new call, loop iteration,
-condition check, or explicit `sys\eval` starts a new evaluation. Short-circuit `&&` and `||` do
+condition check, or explicit `sys.eval` starts a new evaluation. Short-circuit `&&` and `||` do
 not execute unused groups or assignments; there is no eager pass over all parentheses. Compound
 assignment evaluates its destination once under the common write contract. While-condition
 assignments use the enclosing callable's DATA places and run once per reached condition check.
@@ -1043,11 +1043,11 @@ Known material is analyzed without execution. Computed results retain their occu
 
 The method keeps its declared result type. Addressable scalar results use the
 existing typed storage bridge where required; dense elements/native locals do
-not acquire mandatory per-value wrappers. Explicit `sys\eval(fragment)` runs
+not acquire mandatory per-value wrappers. Explicit `sys.eval(fragment)` runs
 the same evaluator in the source occurrence's original active context. Each
 explicit invocation is a new evaluation; dereferencing is not execution.
-Passing a fragment does not extend its activation's lifetime. `sys\name` and
-`sys\priority` keep their existing name/metadata query contracts.
+Passing a fragment does not extend its activation's lifetime. `sys.name` and
+`sys.priority` keep their existing name/metadata query contracts.
 [Grouping](EXPRESSION_GROUPING.md) · [Depth](OPERATOR_DEPTH.en.md).
 
 <a id="raw-operand-context"></a>
@@ -1056,14 +1056,14 @@ The raw-occurrence role is a receiving contract, not a mode flag.
 <a id="name-priority"></a>
 ### Name strings and priority queries
 
-`sys\name(identificator)` consumes one written identifier, not its value. It uses the existing
+`sys.name(identificator)` consumes one written identifier, not its value. It uses the existing
 canonical name and name table to return an ordinary variable-length Lmx char Array, without a
 trailing NUL or a required per-call allocation. The identifier need not be declared. The result retains every byte of the token, including the enclosing backticks and both bytes of an internal pair. A token made of two backticks gives two bytes.
-`sys\name(ptr)` gives the spelling “ptr”, not a pointee's name. It executes neither a method
+`sys.name(ptr)` gives the spelling “ptr”, not a pointee's name. It executes neither a method
 nor a computed initializer, and does not stringify arbitrary expressions. The resulting string
 remains one Array in a call.
 
-`sys\priority(name)` consumes a character Array's content and returns the selected available operand's ordinary int priority, without executing its body or operand arguments. Its descriptive signature is `PrioritySignature :: ([]char: name; return: int)`.
+`sys.priority(name)` consumes a character Array's content and returns the selected available operand's ordinary int priority, without executing its body or operand arguments. Its descriptive signature is `PrioritySignature :: ([]char: name; return: int)`.
 
 It uses the same visibility and properties as expression analysis, rather than restricting lookup to fields of sys.
 
@@ -1071,7 +1071,7 @@ Equal string contents give equal lookup behavior even at different addresses. Ba
 
 Canonical identifier comparisons remain pointer comparisons after this explicit name-resolution boundary. Unknown or ambiguous operands produce ordinary resolution errors, never an invented priority.
 
-For `"+"`/`"-"` this query describes addition/subtraction, for `"*"` multiplication; contextual unary roles do not silently change that named query. `sys\priority(sys\name(foo))` performs both operations without calling foo.
+For `"+"`/`"-"` this query describes addition/subtraction, for `"*"` multiplication; contextual unary roles do not silently change that named query. `sys.priority(sys.name(foo))` performs both operations without calling foo.
 
 The machine profile retains grouping, arithmetic, comparisons, logic, bitwise operations,
 `++/--`, indexing, and ordinary control flow. `=` compares and `:=` writes an already known place;

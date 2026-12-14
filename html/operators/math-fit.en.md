@@ -6,7 +6,7 @@ Curve fitting — the CMinpack and CMPFIT libraries.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\fit`.
+Group: `math.fit`.
 
 Provide an initial estimate and a residual method for parameter fitting. `lmdif` and `lmder` solve nonlinear least-squares problems; `hybrd` and `hybrj` find a system's root. Jacobian variants receive that matrix from the application.
 
@@ -33,12 +33,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Work arrays, their available length and factorization results; capacity depends on the solver and n/m. |
 | `nfev`, `njev`, `nprint` | Output function/Jacobian counters and diagnostic-callback interval. |
 
-- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2471)
+- [`math.fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2471)
 
   **Call shape [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2471):**
 
   ```lm2
-  math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
+  math.fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
   Source: [cminpack.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2446)
@@ -47,12 +47,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:294 (cminpack: lmstr1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2446)
 
-- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2517)
+- [`math.fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2517)
 
   **Call shape [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2517):**
 
   ```lm2
-  math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Source: [cminpack.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2476)
@@ -61,12 +61,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:302 (cminpack: lmstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2476)
 
-- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2394)
+- [`math.fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2394)
 
   **Call shape [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2394):**
 
   ```lm2
-  math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
+  math.fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
   ```
 
   Source: [cminpack.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2372)
@@ -75,12 +75,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:233 (cminpack: hybrj1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2372)
 
-- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2441)
+- [`math.fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2441)
 
   **Call shape [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2441):**
 
   ```lm2
-  math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Source: [cminpack.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2399)
@@ -89,12 +89,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:241 (cminpack: hybrj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2399)
 
-- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2291)
+- [`math.fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2291)
 
   **Call shape [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2291):**
 
   ```lm2
-  math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
+  math.fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
   ```
 
   <a id="worked-capi_2ba09feffb6cabc4"></a>
@@ -104,7 +104,7 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   ```lm2
   int:
-      observed := math\fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
+      observed := math.fit\cminpack\hybrd1(fcn_nn p n x fvec tol wa lwa)
       matches := observed = expected
   ```
 
@@ -132,10 +132,10 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
               x := [1]
               residual
           [8]double: work
-          int: status := math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          int: status := math.fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
           Standard\assert(status = 1)
-          Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
-          Standard\assert(math\fabs(residual[0]) < 1e-12)
+          Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
+          Standard\assert(math.fabs(residual[0]) < 1e-12)
           Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
           return: 0
   ```
@@ -144,12 +144,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=en&ref=main#line-1)
 
-- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2268)
+- [`math.fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2268)
 
   **Call shape [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2268):**
 
   ```lm2
-  math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Source: [cminpack.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2223)
@@ -158,12 +158,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:223 (cminpack: hybrd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2223)
 
-- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2367)
+- [`math.fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2367)
 
   **Call shape [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2367):**
 
   ```lm2
-  math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Source: [cminpack.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2326)
@@ -172,12 +172,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:282 (cminpack: lmder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2326)
 
-- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2321)
+- [`math.fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2321)
 
   **Call shape [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2321):**
 
   ```lm2
-  math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
+  math.fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
   Source: [cminpack.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2296)
@@ -186,12 +186,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:273 (cminpack: lmder1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2296)
 
-- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2163)
+- [`math.fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2163)
 
   **Call shape [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L2163):**
 
   ```lm2
-  math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
+  math.fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
   Source: [cminpack.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2120)
@@ -200,12 +200,12 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:261 (cminpack: lmdif)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2120)
 
-- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2189)
+- [`math.fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2189)
 
   **Call shape [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2189):**
 
   ```lm2
-  math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
+  math.fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
   ```
 
   Source: [cminpack.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2168)
@@ -214,14 +214,14 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:252 (cminpack: lmdif1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2168)
 
-- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2846)
+- [`math.fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2846)
 
   External function prototype declarations
 
   **Call shape [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2846):**
 
   ```lm2
-  math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
+  math.fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
   ```
 
   <details>
@@ -458,11 +458,11 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
       return: int
       run:
           [2]double: parameters := [0, 0]
-          math\fit\cmpfit\mp_result: result
+          math.fit\cmpfit\mp_result: result
           Standard\memset(@result 0 sizeof(result))
-          int: status := math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+          int: status := math.fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
           Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
-          Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+          Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
           Standard\assert(result\bestnorm < 1e-18)
           Standard\puts("fitted calibration: y = 1 + 2*x")
           return: 0
@@ -479,16 +479,16 @@ Fitting one parameter to one observation requires a function that computes the d
 
 ```lm2
 MissingResidualFunction:
-    math\fit\cmpfit\mp_func: residual
+    math.fit\cmpfit\mp_func: residual
     @double: parameters
-    @math\fit\cmpfit\mp_par: limits
-    @math\fit\cmpfit\mp_config: options
+    @math.fit\cmpfit\mp_par: limits
+    @math.fit\cmpfit\mp_config: options
     @: userData
-    @math\fit\cmpfit\mp_result: report
+    @math.fit\cmpfit\mp_result: report
     return: int
     run:
         int: samples := 1, parameterCount := 1
-        return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
+        return: math.fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 
 The code `MP_ERR_FUNC` (−17) identifies the missing callback before fitting starts.
@@ -512,12 +512,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Work buffers, diagonal/transformed right-hand vector and column permutation. |
 | `tol`, `epsfcn`, `p` | Tolerance, estimated relative function error and callback user data. |
 
-- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2577)
+- [`math.fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2577)
 
   **Call shape [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2577):**
 
   ```lm2
-  math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
+  math.fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
   ```
 
   **C implementation:** [chkder.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fchkder.c&lang=en#line-11)
@@ -528,12 +528,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:311 (cminpack: chkder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-311) · [LMX adapter: math.lm2:2556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2556)
 
-- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2767)
+- [`math.fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2767)
 
   **Call shape [`covar`](../../docs/core_catalog/bindings/math.lm2#L2767):**
 
   ```lm2
-  math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
+  math.fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
   ```
 
   **C implementation:** [covar.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar.c&lang=en#line-6)
@@ -544,12 +544,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:343 (cminpack: covar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-343) · [LMX adapter: math.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2753)
 
-- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2600)
+- [`math.fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2600)
 
   **Call shape [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2600):**
 
   ```lm2
-  math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
+  math.fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
   ```
 
   **C implementation:** [covar1.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar1.c&lang=en#line-12)
@@ -560,12 +560,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:354 (cminpack: covar1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-354) · [LMX adapter: math.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2582)
 
-- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2551)
+- [`math.fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2551)
 
   **Call shape [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2551):**
 
   ```lm2
-  math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
+  math.fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
   ```
 
   **C implementation:** [dogleg.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdogleg.c&lang=en#line-13)
@@ -576,12 +576,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:359 (cminpack: dogleg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-359) · [LMX adapter: math.lm2:2534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2534)
 
-- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2088)
+- [`math.fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2088)
 
   **Call shape [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2088):**
 
   ```lm2
-  math\fit\cminpack\dpmpar(input_i)
+  math.fit\cminpack\dpmpar(input_i)
   ```
 
   <a id="worked-capi_aa549ecdc1e6355d"></a>
@@ -591,7 +591,7 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   ```lm2
   int: parameter := 1
-  double: epsilon := math\fit\cminpack\dpmpar(parameter)
+  double: epsilon := math.fit\cminpack\dpmpar(parameter)
   ```
 
   For standard double precision it is about 2.22 × 10⁻¹⁶.
@@ -604,12 +604,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:316 (cminpack: dpmpar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-316) · [LMX adapter: math.lm2:2082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2082)
 
-- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2529)
+- [`math.fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2529)
 
   **Call shape [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2529):**
 
   ```lm2
-  math\fit\cminpack\enorm(input_n input_x)
+  math.fit\cminpack\enorm(input_n input_x)
   ```
 
   **C implementation:** [enorm.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=en#line-98)
@@ -620,12 +620,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:319 (cminpack: enorm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-319) · [LMX adapter: math.lm2:2522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2522)
 
-- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218)
+- [`math.fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218)
 
   **Call shape [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218):**
 
   ```lm2
-  math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
+  math.fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
   ```
 
   Source: [cminpack.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2194)
@@ -634,12 +634,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:334 (cminpack: fdjac1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2194)
 
-- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2115)
+- [`math.fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2115)
 
   **Call shape [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2115):**
 
   ```lm2
-  math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
+  math.fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
   ```
 
   Source: [cminpack.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:2093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2093)
@@ -648,12 +648,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:325 (cminpack: fdjac2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:2093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2093)
 
-- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2725)
+- [`math.fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2725)
 
   **Call shape [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2725):**
 
   ```lm2
-  math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
+  math.fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
   ```
 
   **C implementation:** [lmpar.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Flmpar.c&lang=en#line-11)
@@ -664,12 +664,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:380 (cminpack: lmpar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-380) · [LMX adapter: math.lm2:2702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2702)
 
-- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2677)
+- [`math.fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2677)
 
   **Call shape [`qform`](../../docs/core_catalog/bindings/math.lm2#L2677):**
 
   ```lm2
-  math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
+  math.fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
   ```
 
   **C implementation:** [qform.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqform.c&lang=en#line-10)
@@ -680,12 +680,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:371 (cminpack: qform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-371) · [LMX adapter: math.lm2:2666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2666)
 
-- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2661)
+- [`math.fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2661)
 
   **Call shape [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2661):**
 
   ```lm2
-  math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
+  math.fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
   ```
 
   **C implementation:** [qrfac.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrfac.c&lang=en#line-12)
@@ -696,12 +696,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:363 (cminpack: qrfac)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-363) · [LMX adapter: math.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2643)
 
-- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2748)
+- [`math.fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2748)
 
   **Call shape [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2748):**
 
   ```lm2
-  math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
+  math.fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
   ```
 
   **C implementation:** [qrsolv.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrsolv.c&lang=en#line-6)
@@ -712,12 +712,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:367 (cminpack: qrsolv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-367) · [LMX adapter: math.lm2:2730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2730)
 
-- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2617)
+- [`math.fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2617)
 
   **Call shape [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2617):**
 
   ```lm2
-  math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
+  math.fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
   ```
 
   **C implementation:** [r1mpyq.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1mpyq.c&lang=en#line-11)
@@ -728,12 +728,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:377 (cminpack: r1mpyq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-377) · [LMX adapter: math.lm2:2605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2605)
 
-- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2638)
+- [`math.fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2638)
 
   **Call shape [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2638):**
 
   ```lm2
-  math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
+  math.fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
   ```
 
   **C implementation:** [r1updt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1updt.c&lang=en#line-11)
@@ -744,12 +744,12 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:374 (cminpack: r1updt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-374) · [LMX adapter: math.lm2:2622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2622)
 
-- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2697)
+- [`math.fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2697)
 
   **Call shape [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2697):**
 
   ```lm2
-  math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
+  math.fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
   ```
 
   **C implementation:** [rwupdt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Frwupdt.c&lang=en#line-11)
@@ -771,7 +771,7 @@ ResidualLength:
     return: double
     run:
         int: count := 2
-        return: math\fit\cminpack\enorm(count residuals)
+        return: math.fit\cminpack\enorm(count residuals)
 ```
 
 The squared residuals sum to 25, giving Euclidean norm 5.

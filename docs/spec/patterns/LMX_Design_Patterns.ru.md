@@ -59,12 +59,12 @@ numbers:
     return: int
     next:
         throws: Stop
-        if: node\int\position >= 3
+        if: up.int\position >= 3
             throw: Stop()
-        node\int\position += 1
-        return: node\int\position
+        up.int\position += 1
+        return: up.int\position
     demo:
-        node\int\position := 0
+        up.int\position := 0
         int: total := 0
         cycles\iterate: int: item := numbers\next()
             item *= 2
@@ -73,7 +73,7 @@ numbers:
 ```
 **Вызов:** `numbers\demo()`. **Ожидаемый результат: 12.**
 
-`node\int\position` выбирает хранимое поле `numbers`, поэтому последовательные вызовы `next` видят новую позицию. В начале `demo` позиция сбрасывается, а локальная сумма `total` создаётся заново. Повторный вызов демонстрации поэтому даёт тот же ответ.
+`up.int\position` выбирает хранимое поле `numbers`, поэтому последовательные вызовы `next` видят новую позицию. В начале `demo` позиция сбрасывается, а локальная сумма `total` создаётся заново. Повторный вызов демонстрации поэтому даёт тот же ответ.
 
 Цикл получает объявление `int: item := numbers\next()` и тело, которое использует `item`. Вызов `iteration()` выполняет переданное объявление, после чего `body()` удваивает очередное значение и прибавляет его к сумме. Так обязанности разделены: `next` определяет последовательность, `iterate` управляет обходом, а переданное тело обрабатывает элементы.
 

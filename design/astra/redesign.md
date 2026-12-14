@@ -73,7 +73,7 @@ L3 использует те же семантические механизмы 
 
 | Прочитанный пример | Вывод для нового ядра |
 | --- | --- |
-| [math.lm2](../../docs/core_catalog/bindings/math.lm2), область `math\sdl\double` | `x` объединяет `sqrt`, `atan` и другие тела. `x_to_int` имеет другой результат; `xy` и `yx` различаются порядком входов. Группировки только по арности или типам недостаточно. |
+| [math.lm2](../../docs/core_catalog/bindings/math.lm2), область `math.sdl\double` | `x` объединяет `sqrt`, `atan` и другие тела. `x_to_int` имеет другой результат; `xy` и `yx` различаются порядком входов. Группировки только по арности или типам недостаточно. |
 | [crypto.lm2](../../docs/core_catalog/bindings/crypto.lm2), ChaCha20 | DJB и X имеют одинаковый полный DATA; IETF отличается шириной счётчика, H — набором аргументов. Общая область не стирает отдельные ABI-условия операции. |
 | [SQLite native](../../docs/core_catalog/sqlite_catalog/src/native.lm2) | Внешний владелец `lower` и вложенные области показывают лексическое использование общего контекста. Повторённые одинаковые заголовки внутри примера ещё можно факторизовать; копировать всю раскладку как идеальную не следует. |
 | [SQLite catalogue](../../docs/core_catalog/sqlite_catalog/src/catalogue.lm2) | Выбранные providers, session и cleanup identity сохраняются в собственных CODE-локалах, когда повторный вход может изменить общий DATA. |
@@ -99,7 +99,7 @@ L3 использует те же семантические механизмы 
 | Дополнительные аргументы части операций | Вложенная DATA-группа под общим владельцем |
 | Промежуточное вычисление, собственный параметр при рекурсии | Кадр соответствующего вызова |
 | Настоящая зависимость от вызывающего контекста | Обычный явный actual либо разрешённое нормой dynamic-связывание |
-| Работа только с Си/ОС | Узкая граница `sys\c` и платформенные методы |
+| Работа только с Си/ОС | Узкая граница `sys.c` и платформенные методы |
 | Координаты, индексы и сведения для генерации/документации | Производные данные с обозначенным сроком жизни и источником |
 
 Совпадение **полного DATA** включает порядок и имена входов, полные требования типов, результат, модификаторы, значения и вычисляемые описания, а также применимые договоры. Объединять два разных владельца состояния только потому, что их поля одинаково записаны, нельзя.
@@ -349,7 +349,7 @@ API операции должно обозначать место, фактич�
 | `kernel/binding/` | Namespace, places, actual parent/map, shared DATA, lexical/dynamic, admission и call exits | Active owner → selected call/place → binding/admission |
 | `kernel/translator/` | Тот же граф → L1; native descriptors, прямые calls, check/translate/compile | Selected compilation → body/place/branch/type |
 | `kernel/l1/` | Generated L1 → C; labels/fixups и C fingerprint | Translation unit → declaration/body → emission |
-| `kernel/cdoor/` | LMX-факты C ABI и печать declarations, объявленная OS/libc-граница | Typed ABI records → `sys\c` receivers |
+| `kernel/cdoor/` | LMX-факты C ABI и печать declarations, объявленная OS/libc-граница | Typed ABI records → `sys.c` receivers |
 | `kernel/interpreter/` | Выполнение достигнутых операций, control/exits, graph operations и sys | Activation → reached operation → effects/exits |
 | `kernel/thread/` | R0/Thread/Message, mail, roots, collection и endturn | Thread/Message → request/turn/lifetime |
 | `tool/`: L3 driver и нужные L2 helpers | Рецепт сборки как LMX-данные, инвентарь входов, checks и запуск CC | Build context → component/source/product |
@@ -392,7 +392,7 @@ Namespace, places и calls внутри binding не дублируются в w
 
 AOT имеет нормативный порядок: чистый граф → L1/C → предусмотренные интерпретируемые принимающие tests → машинная компиляция/регистрация после успеха. Для обновления уже работающей программы подготовленная машинная реализация принимается на endturn. Неуспешный test не превращается в успешную установку и не подразумевает автоматический откат его эффектов. Программист сам задаёт test и необходимое явное копирование данных.
 
-`sys\check`, `sys\checkL3` и `sys\translate` не запускают application entry или build tests ради получения представления. Обязательная build-test phase явной компиляции следует после L1/C; её выбор не является рекурсивным поиском всех test в DATA.
+`sys.check`, `sys.checkL3` и `sys.translate` не запускают application entry или build tests ради получения представления. Обязательная build-test phase явной компиляции следует после L1/C; её выбор не является рекурсивным поиском всех test в DATA.
 
 `endturn` проходит положенные finally, завершает текущий ход и обеспечивает предписанную границу следующего входа. Он не возвращается в место вызова, не перехватывается обычным catch и сам по себе не завершает Message. Сам он не ищет изменения и не компилирует. Время видимости незакомпилированной правки исполняемого тела сверх установленной нормой границы не получает нового обещания.
 

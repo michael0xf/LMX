@@ -1080,6 +1080,8 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 ### 6.1 Path steps
 
+A service path uses a dot for its first step. In `up.struct\field` and `math.cephes\sqrt(81.0)`, the later step still begins with `\`. The names `up`, `sys`, `math`, and `node` are available for ordinary declarations. In `up.(2)int\phase` the occurrence selector immediately follows the dot. The final dot in `up.` and `copy: math.` refers to the service root itself. A name separated by a space remains a separate occurrence. [Lexical scope](LMX_semantics.en.md#node-context).
+
 A path selects successive fields inside a structure. Backslashes separate its steps. For example, `struct\struct2\field` first selects `struct2` within `struct`, then `field` within the selected structure. A step can be a name, a square index region, or a name immediately preceded by an occurrence prefix in parentheses:
 
 ```lmx
@@ -1116,7 +1118,9 @@ Record\(2)int\x
 
 The name `int` occurs three times in `Record`. The step `(0)int` selects the first occurrence and `(2)int` selects the third. The following step `x` selects a field in each. The results are 10 and 30.
 
-The step `T` in `math\T\id()` is a literal name. In `math\choose(T)\id()` the expression `choose(T)` selects a branch by complete type. Writing `choose(T)(args)` adds a call of the selected branch.
+The step `T` in `math.T\id()` is a literal name. In `math.choose(T)\id()` the expression `choose(T)` selects a branch by complete type. Writing `choose(T)(args)` adds a call of the selected branch.
+
+For ordered branch selection, the written expression boundaries remain. `S\choose(type(a) type(b))` has two arguments. In `S\choose(type(a b))` the single argument produces a group of complete types in written order.
 
 The index position determines what is selected. `товар\(i)цена` finds occurrence `i` among the fields named `цена`. If one field holds an array of prices, `товар\цена[i]` reads an element of that array. An expression can replace `i`.
 
@@ -1190,7 +1194,7 @@ Structured:
 
 In `Plain\int\value` the value is known. The field `value` stores the pair `{int 5}`. In `Structured\int\value` we have the name `other` in place of a number. Until that name is resolved, the entire form `int: value := other` is kept. A reader thus finds either a [typed value](LMX_semantics.en.md#type-reference-layout) or a form still to be evaluated.
 
-The tree keeps field order, nesting, heads, comments and Mix marks. Indentation, fences and separators guide its construction. When writing the tree back, `sys\toLmx` applies standard formatting.
+The tree keeps field order, nesting, heads, comments and Mix marks. Indentation, fences and separators guide its construction. When writing the tree back, `sys.toLmx` applies standard formatting.
 
 <a id="foreign"></a>
 ### 7.3 Doors to other languages

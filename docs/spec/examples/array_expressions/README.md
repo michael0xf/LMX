@@ -279,9 +279,9 @@ PlanarComplexVector:
         # access=0 uses the source TYPE and its normal dense access plan.
         @: result := (merge(@BridgeData\ComplexBuffer, ()))
         result\@BridgeData\Tensor\components := view
-        sys\resize(result\[]char\layout 6)
+        sys.resize(result\[]char\layout 6)
         result\[]char\layout := "planar"
-        sys\resize(result\[]char\profile 6)
+        sys.resize(result\[]char\profile 6)
         result\[]char\profile := "double"
         return: result
 
@@ -294,13 +294,13 @@ SparseMatrixData:
         entries\@\array := @values
         entries\size_t\count := 3
         @: result := (merge(@BridgeData\SparseMatrix, ()))
-        sys\resize(result\[]char\format 3)
+        sys.resize(result\[]char\format 3)
         result\[]char\format := "csr"
         result\[2]size_t\shape := ([2]size_t: [2 3])
         result\@\values := entries
-        sys\resize(result\[]size_t\indices 3)
+        sys.resize(result\[]size_t\indices 3)
         result\[]size_t\indices := ([]size_t: [0 2 1])
-        sys\resize(result\[]size_t\pointers 3)
+        sys.resize(result\[]size_t\pointers 3)
         result\[]size_t\pointers := ([]size_t: [0 2 3])
         return: result
 ```

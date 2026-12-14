@@ -9,10 +9,10 @@ A Kalman filter tracks two quantities such as position and velocity. Both estima
 
 ```lm2
 CurrentEstimate:
-    @math\filter\fixkalman\kalman16_t: filter
-    return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
+    @math.filter\fixkalman\kalman16_t: filter
+    return: @math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
     run:
-        return: math\filter\fixkalman\kalman_get_state_vector(filter)
+        return: math.filter\fixkalman\kalman_get_state_vector(filter)
 ```
 
 The result points to a two-element column inside the filter. Keep the filter alive while reading it. Copy the values to preserve an earlier estimate.
@@ -58,7 +58,7 @@ HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm
 **Call shape [`kalman_correct`](../math.lm2#L1748):**
 
 ```lm2
-math\filter\fixkalman\kalman_correct(input_kf input_kfm)
+math.filter\fixkalman\kalman_correct(input_kf input_kfm)
 ```
 
 **C implementation:** [fixkalman.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-680)
@@ -80,19 +80,19 @@ include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
 ScalarMeasurementUpdate:
     return: int
     run:
-        math\filter\fixkalman\kalman16_t: filter
-        math\filter\fixkalman\kalman16_observation_t: observation
-        math\filter\kalman_filter_initialize(@filter 1 0)
-        math\filter\kalman_observation_initialize(@observation 1 1)
+        math.filter\fixkalman\kalman16_t: filter
+        math.filter\fixkalman\kalman16_observation_t: observation
+        math.filter\kalman_filter_initialize(@filter 1 0)
+        math.filter\kalman_observation_initialize(@observation 1 1)
         filter\x\data[0][0] := 10 * LibFixMathNative\one()
         filter\P\data[0][0] := 4 * LibFixMathNative\one()
         observation\z\data[0][0] := 14 * LibFixMathNative\one()
         observation\H\data[0][0] := LibFixMathNative\one()
         observation\R\data[0][0] := 4 * LibFixMathNative\one()
-        math\filter\kalman_correct(@filter @observation)
+        math.filter\kalman_correct(@filter @observation)
         Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
-        Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
-        Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+        Standard\assert(math.fabs(number\fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+        Standard\assert(math.fabs(number\fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
         Standard\puts("Kalman estimate = 12; variance = 2")
         return: 0
 ```
@@ -125,7 +125,7 @@ HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16
 **Call shape [`kalman_correct_uc`](../math.lm2#L1790):**
 
 ```lm2
-math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
+math.filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 ```
 
 **Implementation in header:** [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-550) · [LMX adapter: math.lm2:1781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1781)
@@ -158,7 +158,7 @@ HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , regi
 **Call shape [`kalman_cpredict_P_uc`](../math.lm2#L1686):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
+math.filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 ```
 
 <details>
@@ -201,7 +201,7 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , regi
 **Call shape [`kalman_cpredict_uc`](../math.lm2#L1762):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
+math.filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 ```
 
 <details>
@@ -242,7 +242,7 @@ HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , regi
 **Call shape [`kalman_cpredict_x_uc`](../math.lm2#L1693):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
+math.filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 ```
 
 <details>
@@ -286,7 +286,7 @@ COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_
 **Call shape [`kalman_filter_initialize`](../math.lm2#L1673):**
 
 ```lm2
-math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
+math.filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
 ```
 
 **C implementation:** [fixkalman.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-297)
@@ -319,7 +319,7 @@ COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_
 **Call shape [`kalman_filter_initialize_uc`](../math.lm2#L1719):**
 
 ```lm2
-math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
+math.filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
 ```
 
 <a id="worked-capi_406ef932083b3559"></a>
@@ -329,7 +329,7 @@ Call `kalman_filter_initialize_uc` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    math\filter\fixkalman\kalman_filter_initialize_uc(kf num_states)
+    math.filter\fixkalman\kalman_filter_initialize_uc(kf num_states)
     settingsChanged := 0
 ```
 
@@ -364,7 +364,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 **Call shape [`kalman_get_input_covariance`](../math.lm2#L1842):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_covariance(input_kf)
+math.filter\fixkalman\kalman_get_input_covariance(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-333) · [LMX adapter: math.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1835)
@@ -396,7 +396,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 **Call shape [`kalman_get_input_transition`](../math.lm2#L1849):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_transition(input_kf)
+math.filter\fixkalman\kalman_get_input_transition(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-322) · [LMX adapter: math.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1835)
@@ -428,7 +428,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 **Call shape [`kalman_get_input_vector`](../math.lm2#L1856):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_vector(input_kf)
+math.filter\fixkalman\kalman_get_input_vector(input_kf)
 ```
 
 <a id="worked-capi_dc9d63e9766d5445"></a>
@@ -437,7 +437,7 @@ math\filter\fixkalman\kalman_get_input_vector(input_kf)
 Save the address returned by `kalman_get_input_vector` and check it before accessing the data.
 
 ```lm2
-@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16: address := math\filter\fixkalman\kalman_get_input_vector(kf)
+@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16: address := math.filter\fixkalman\kalman_get_input_vector(kf)
 int: hasAddress := address != 0
 ```
 
@@ -472,7 +472,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 **Call shape [`kalman_get_observation_process_noise`](../math.lm2#L1802):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
+math.filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 ```
 
 **Implementation in header:** [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-382) · [LMX adapter: math.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1795)
@@ -504,7 +504,7 @@ RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observat
 **Call shape [`kalman_get_observation_transformation`](../math.lm2#L1820):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
+math.filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 ```
 
 **Implementation in header:** [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-371) · [LMX adapter: math.lm2:1813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1813)
@@ -536,7 +536,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 **Call shape [`kalman_get_observation_vector`](../math.lm2#L1809):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
+math.filter\fixkalman\kalman_get_observation_vector(input_kfm)
 ```
 
 **Implementation in header:** [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-360) · [LMX adapter: math.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1795)
@@ -568,7 +568,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 **Call shape [`kalman_get_state_transition`](../math.lm2#L1863):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_transition(input_kf)
+math.filter\fixkalman\kalman_get_state_transition(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-289) · [LMX adapter: math.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1835)
@@ -600,7 +600,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 **Call shape [`kalman_get_state_transition_uc`](../math.lm2#L1903):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
+math.filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-573) · [LMX adapter: math.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1896)
@@ -632,7 +632,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 **Call shape [`kalman_get_state_vector`](../math.lm2#L1870):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_vector(input_kf)
+math.filter\fixkalman\kalman_get_state_vector(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-278) · [LMX adapter: math.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1835)
@@ -664,7 +664,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 **Call shape [`kalman_get_state_vector_uc`](../math.lm2#L1910):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
+math.filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-562) · [LMX adapter: math.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1896)
@@ -696,7 +696,7 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 **Call shape [`kalman_get_system_covariance`](../math.lm2#L1881):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_covariance(input_kf)
+math.filter\fixkalman\kalman_get_system_covariance(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-300) · [LMX adapter: math.lm2:1874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1874)
@@ -728,7 +728,7 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 **Call shape [`kalman_get_system_covariance_uc`](../math.lm2#L1921):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
+math.filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-584) · [LMX adapter: math.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1914)
@@ -760,7 +760,7 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 **Call shape [`kalman_get_system_process_noise_uc`](../math.lm2#L1928):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
+math.filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 ```
 
 **Implementation in header:** [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-595) · [LMX adapter: math.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1914)
@@ -794,7 +794,7 @@ COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * 
 **Call shape [`kalman_observation_initialize`](../math.lm2#L1645):**
 
 ```lm2
-math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
+math.filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
 ```
 
 **C implementation:** [fixkalman.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-381)
@@ -826,7 +826,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
 **Call shape [`kalman_predict`](../math.lm2#L1831):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict(input_kf)
+math.filter\fixkalman\kalman_predict(input_kf)
 ```
 
 <details>
@@ -866,7 +866,7 @@ HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
 **Call shape [`kalman_predict_P`](../math.lm2#L1596):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P(input_kf)
+math.filter\fixkalman\kalman_predict_P(input_kf)
 ```
 
 <details>
@@ -907,7 +907,7 @@ HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16
 **Call shape [`kalman_predict_P_tuned`](../math.lm2#L1659):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
+math.filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 ```
 
 <details>
@@ -948,7 +948,7 @@ HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf ,
 **Call shape [`kalman_predict_P_tuned_uc`](../math.lm2#L1706):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
+math.filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 ```
 
 <details>
@@ -988,7 +988,7 @@ HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
 **Call shape [`kalman_predict_P_uc`](../math.lm2#L1625):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_uc(input_kf)
+math.filter\fixkalman\kalman_predict_P_uc(input_kf)
 ```
 
 <details>
@@ -1029,7 +1029,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , f
 **Call shape [`kalman_predict_tuned`](../math.lm2#L1734):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
+math.filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 ```
 
 <details>
@@ -1070,7 +1070,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * 
 **Call shape [`kalman_predict_tuned_uc`](../math.lm2#L1776):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
+math.filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 ```
 
 <details>
@@ -1110,7 +1110,7 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
 **Call shape [`kalman_predict_uc`](../math.lm2#L1892):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_uc(input_kf)
+math.filter\fixkalman\kalman_predict_uc(input_kf)
 ```
 
 <details>
@@ -1150,7 +1150,7 @@ HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
 **Call shape [`kalman_predict_x`](../math.lm2#L1602):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_x(input_kf)
+math.filter\fixkalman\kalman_predict_x(input_kf)
 ```
 
 <a id="worked-capi_1f78aa14d54ea612"></a>
@@ -1160,7 +1160,7 @@ Count calls to `kalman_predict_x` while processing the next item.
 
 ```lm2
 if: hasItem
-    math\filter\fixkalman\kalman_predict_x(kf)
+    math.filter\fixkalman\kalman_predict_x(kf)
     calls += 1
 ```
 
@@ -1203,7 +1203,7 @@ HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
 **Call shape [`kalman_predict_x_uc`](../math.lm2#L1631):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_x_uc(input_kf)
+math.filter\fixkalman\kalman_predict_x_uc(input_kf)
 ```
 
 <details>

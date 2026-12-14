@@ -21,14 +21,14 @@ Account:
     int: amount
     debit:
         throws: Funds
-        if: amount < 0 || amount > node\int\cents
+        if: amount < 0 || amount > up.int\cents
             throw: Funds()
-        node\int\cents -= amount
+        up.int\cents -= amount
     save:
-        node\@\db\upsert(node\int\id node\int\cents)
+        up.@\db\upsert(up.int\id up.int\cents)
 ```
 
-State is updated through node\cents. db is an explicitly specified upsert(id,cents) port. Debit and Save belong to the same actual DATA.
+State is updated through up.cents. db is an explicitly specified upsert(id,cents) port. Debit and Save belong to the same actual DATA.
 
 [Standalone listing](examples/lmx/019_active_record.lm3)
 

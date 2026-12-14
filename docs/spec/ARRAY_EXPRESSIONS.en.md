@@ -50,7 +50,7 @@ Iterated Array shapes/frames match exactly. Scalars contribute no axes and can b
 # [0 0; 1 1]
 ```
 
-`=` is equality, `^` is XOR, and `**` is power. Power has `sys\priority("**") = 131` and derived RHS minimum `131`: `A ** B ** C` groups as `A ** (B ** C)`. The same grouping policy applies to `.(depth)**` and `[**]`, subject to each method's type and shape admission. `**=` retains assignment priority. [Numeric derivation](EXPRESSION_ALGORITHM.md#power-priority). No general `.op`, `..op` or `...op` aliases remain. Quoted receiver names retain their exact spelling; there is no parallel family of dotted callable names.
+`=` is equality, `^` is XOR, and `**` is power. Power has `sys.priority("**") = 131` and derived RHS minimum `131`: `A ** B ** C` groups as `A ** (B ** C)`. The same grouping policy applies to `.(depth)**` and `[**]`, subject to each method's type and shape admission. `**=` retains assignment priority. [Numeric derivation](EXPRESSION_ALGORITHM.md#power-priority). No general `.op`, `..op` or `...op` aliases remain. Quoted receiver names retain their exact spelling; there is no parallel family of dotted callable names.
 
 <a id="inline"></a>
 ### 2.1. Inline Array values
@@ -174,7 +174,7 @@ The numeric contracts preserve separate kernel output, accumulator state and fin
 | `det`, `slogdet`, `trace`, `rank`, `norm`, `cond` | Whole-object characteristics with declared conventions |
 | `lu`, `qr`, `cholesky`, `eig`, `svd`, `schur` | Structured factorizations and spectral results |
 | `pinv`, `nullspace`, `leastSquares`, `kron` | Explicit generalized inverse, kernel basis, least squares and Kronecker product |
-| `math\linear\exp`, `log`, `sqrt`, `sin`, `cos` | Matrix functions in the stated namespace |
+| `math.linear\exp`, `log`, `sqrt`, `sin`, `cos` | Matrix functions in the stated namespace |
 
 No inverse is inferred from scalar `/`, `~` or `!`. Solve is not an indexed reduction of scalar divisions. Real/complex domains, rectangular or singular inputs, tolerance, empty shapes, branches, mutation and failure contracts are specified individually in [the full matrix chapter](TENSOR_EXPRESSIONS.md#matrix-contracts). The complete 529-entry operation catalogue is in the same normative document; catalogued or future-imported capability does not imply a completed implementation.
 

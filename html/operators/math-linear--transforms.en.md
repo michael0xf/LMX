@@ -6,7 +6,7 @@ Translation, rotation and scale — the cglm library.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\linear`.
+Group: `math.linear`.
 
 Translation, rotation and scaling build or modify a transformation matrix. Operations ending in `_to` write to a separate destination. When composing transformations, multiplication order determines the point's final position.
 
@@ -28,14 +28,14 @@ Affine transformations and their translation, rotation and scale components.
 | `m` | Source 4 × 4 transform. |
 | `t`, `r`, `s` | Decomposition outputs: translation, rotation and scale; `s` holds three scale factors. |
 
-- [`math\linear\decompose`](../../docs/core_catalog/bindings/math.lm2#L18620)
+- [`math.linear\decompose`](../../docs/core_catalog/bindings/math.lm2#L18620)
 
   decompose affine transform, TODO: extract shear factors. DON'T pass projected matrix here
 
   **Call shape [`glm_decompose`](../../docs/core_catalog/bindings/math.lm2#L18620):**
 
   ```lm2
-  math\linear\cglm\decompose(input_m input_t input_r input_s)
+  math.linear\cglm\decompose(input_m input_t input_r input_s)
   ```
 
   **Implementation in header:** [affine.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-230) · [LMX adapter: math.lm2:18609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18609)
@@ -46,14 +46,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18265)
+- [`math.linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18265)
 
   decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
 
   **Call shape [`glm_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18265):**
 
   ```lm2
-  math\linear\cglm\decompose_rs(input_m input_r input_s)
+  math.linear\cglm\decompose_rs(input_m input_r input_s)
   ```
 
   **Implementation in header:** [affine.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-190) · [LMX adapter: math.lm2:18257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18257)
@@ -64,14 +64,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18340)
+- [`math.linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18340)
 
   decompose scale vector
 
   **Call shape [`glm_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18340):**
 
   ```lm2
-  math\linear\cglm\decompose_scalev(input_m input_s)
+  math.linear\cglm\decompose_scalev(input_m input_s)
   ```
 
   **Implementation in header:** [affine.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-158) · [LMX adapter: math.lm2:18333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18333)
@@ -82,12 +82,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L18628)
+- [`math.linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L18628)
 
   **Call shape [`glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L18628):**
 
   ```lm2
-  math\linear\cglm\glmc_decompose(input_m input_t input_r input_s)
+  math.linear\cglm\glmc_decompose(input_m input_t input_r input_s)
   ```
 
   **C implementation:** [affine.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-205)
@@ -98,12 +98,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18272)
+- [`math.linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18272)
 
   **Call shape [`glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18272):**
 
   ```lm2
-  math\linear\cglm\glmc_decompose_rs(input_m input_r input_s)
+  math.linear\cglm\glmc_decompose_rs(input_m input_r input_s)
   ```
 
   **C implementation:** [affine.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-133)
@@ -114,12 +114,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18346)
+- [`math.linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18346)
 
   **Call shape [`glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18346):**
 
   ```lm2
-  math\linear\cglm\glmc_decompose_scalev(input_m input_s)
+  math.linear\cglm\glmc_decompose_scalev(input_m input_s)
   ```
 
   **C implementation:** [affine.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-121)
@@ -130,14 +130,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L19610)
+- [`math.linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L19610)
 
   decompose affine transform, TODO: extract shear factors. DON'T pass projected matrix here
 
   **Call shape [`glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L19610):**
 
   ```lm2
-  math\linear\cglm\glms_decompose(input_m input_t input_r input_s)
+  math.linear\cglm\glms_decompose(input_m input_t input_r input_s)
   ```
 
   **Implementation in header:** [affine.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=en#line-194) · [LMX adapter: math.lm2:19599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19599)
@@ -148,14 +148,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L19446)
+- [`math.linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L19446)
 
   decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
 
   **Call shape [`glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L19446):**
 
   ```lm2
-  math\linear\cglm\glms_decompose_rs(input_m input_r input_s)
+  math.linear\cglm\glms_decompose_rs(input_m input_r input_s)
   ```
 
   **Implementation in header:** [affine.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=en#line-179) · [LMX adapter: math.lm2:19437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19437)
@@ -166,7 +166,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L13115)
+- [`math.linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L13115)
 
   decompose scale vector
 
@@ -175,7 +175,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L13115):**
 
   ```lm2
-  math\linear\cglm\glms_decompose_scalev(input_m)
+  math.linear\cglm\glms_decompose_scalev(input_m)
   ```
 
   <a id="worked-capi_b88a7bfc8221aa22"></a>
@@ -185,10 +185,10 @@ Affine transformations and their translation, rotation and scale components.
 
   ```lm2
   ReadGlmsDecomposeScalev:
-      math\linear\cglm\mat4s: m
-      return: math\linear\cglm\vec3s
+      math.linear\cglm\mat4s: m
+      return: math.linear\cglm\vec3s
       run:
-          return: math\linear\cglm\glms_decompose_scalev(m)
+          return: math.linear\cglm\glms_decompose_scalev(m)
   ```
 
   Calling `run` yields a `vec3s` value that another method of the same input type can receive.
@@ -212,14 +212,14 @@ Affine transformations and their translation, rotation and scale components.
 | `ord` | Euler axis order for the operation that accepts an explicit order. |
 | `dest` | Destination matrix; `glms_*` returns it by value. |
 
-- [`math\linear\euler`](../../docs/core_catalog/bindings/math.lm2#L21338)
+- [`math.linear\euler`](../../docs/core_catalog/bindings/math.lm2#L21338)
 
   build rotation matrix from euler angles
 
   **Call shape [`glm_euler`](../../docs/core_catalog/bindings/math.lm2#L21338):**
 
   ```lm2
-  math\linear\cglm\euler(input_angles input_dest)
+  math.linear\cglm\euler(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-176) · [LMX adapter: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21331)
@@ -230,14 +230,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18323)
+- [`math.linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18323)
 
   extract euler angles (in radians) using xyz order
 
   **Call shape [`glm_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18323):**
 
   ```lm2
-  math\linear\cglm\euler_angles(input_m input_dest)
+  math.linear\cglm\euler_angles(input_m input_dest)
   ```
 
   **Implementation in header:** [euler.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-100) · [LMX adapter: math.lm2:18316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18316)
@@ -248,14 +248,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21282)
+- [`math.linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21282)
 
   build rotation matrix from euler angles
 
   **Call shape [`glm_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21282):**
 
   ```lm2
-  math\linear\cglm\euler_by_order(input_angles input_ord input_dest)
+  math.linear\cglm\euler_by_order(input_angles input_ord input_dest)
   ```
 
   **Implementation in header:** [euler.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-382) · [LMX adapter: math.lm2:21273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21273)
@@ -266,14 +266,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L10149)
+- [`math.linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L10149)
 
   Types: enum glm_euler_seq
 
   **Call shape [`glm_euler_order`](../../docs/core_catalog/bindings/math.lm2#L10149):**
 
   ```lm2
-  math\linear\cglm\euler_order(input_ord)
+  math.linear\cglm\euler_order(input_ord)
   ```
 
   <details>
@@ -309,14 +309,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21345)
+- [`math.linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21345)
 
   build rotation matrix from euler angles
 
   **Call shape [`glm_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21345):**
 
   ```lm2
-  math\linear\cglm\euler_xyz(input_angles input_dest)
+  math.linear\cglm\euler_xyz(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-138) · [LMX adapter: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21331)
@@ -327,14 +327,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21352)
+- [`math.linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21352)
 
   build rotation matrix from euler angles
 
   **Call shape [`glm_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21352):**
 
   ```lm2
-  math\linear\cglm\euler_xzy(input_angles input_dest)
+  math.linear\cglm\euler_xzy(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-188) · [LMX adapter: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21331)
@@ -345,14 +345,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21359)
+- [`math.linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21359)
 
   build rotation matrix from euler angles
 
   **Call shape [`glm_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21359):**
 
   ```lm2
-  math\linear\cglm\euler_yxz(input_angles input_dest)
+  math.linear\cglm\euler_yxz(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-227) · [LMX adapter: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21331)
@@ -363,14 +363,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21366)
+- [`math.linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21366)
 
   build rotation matrix from euler angles
 
   **Call shape [`glm_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21366):**
 
   ```lm2
-  math\linear\cglm\euler_yzx(input_angles input_dest)
+  math.linear\cglm\euler_yzx(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-266) · [LMX adapter: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21331)
@@ -381,14 +381,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21373)
+- [`math.linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21373)
 
   build rotation matrix from euler angles
 
   **Call shape [`glm_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21373):**
 
   ```lm2
-  math\linear\cglm\euler_zxy(input_angles input_dest)
+  math.linear\cglm\euler_zxy(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-305) · [LMX adapter: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21331)
@@ -399,14 +399,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21380)
+- [`math.linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21380)
 
   build rotation matrix from euler angles
 
   **Call shape [`glm_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21380):**
 
   ```lm2
-  math\linear\cglm\euler_zyx(input_angles input_dest)
+  math.linear\cglm\euler_zyx(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-343) · [LMX adapter: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21331)
@@ -417,14 +417,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L18065)
+- [`math.linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L18065)
 
   rotate existing transform matrix around given axis by angle at ORIGIN (0,0,0)
 
   **Call shape [`glm_rotate`](../../docs/core_catalog/bindings/math.lm2#L18065):**
 
   ```lm2
-  math\linear\cglm\rotate(input_m input_angle input_axis)
+  math.linear\cglm\rotate(input_m input_angle input_axis)
   ```
 
   <details>
@@ -457,14 +457,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16329)
+- [`math.linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16329)
 
   rotate existing 2d transform matrix around Z axis by angle and store result in same matrix
 
   **Call shape [`glm_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16329):**
 
   ```lm2
-  math\linear\cglm\rotate2d(input_m input_angle)
+  math.linear\cglm\rotate2d(input_m input_angle)
   ```
 
   **Implementation in header:** [affine2d.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-218) · [LMX adapter: math.lm2:16310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16310)
@@ -475,14 +475,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16336)
+- [`math.linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16336)
 
   creates NEW rotation matrix by angle around Z axis
 
   **Call shape [`glm_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16336):**
 
   ```lm2
-  math\linear\cglm\rotate2d_make(input_m input_angle)
+  math.linear\cglm\rotate2d_make(input_m input_angle)
   ```
 
   **Implementation in header:** [affine2d.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-190) · [LMX adapter: math.lm2:16310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16310)
@@ -493,14 +493,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16453)
+- [`math.linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16453)
 
   rotate existing 2d transform matrix around Z axis by angle and store result in dest
 
   **Call shape [`glm_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16453):**
 
   ```lm2
-  math\linear\cglm\rotate2d_to(input_m input_angle input_dest)
+  math.linear\cglm\rotate2d_to(input_m input_angle input_dest)
   ```
 
   **Implementation in header:** [affine2d.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-246) · [LMX adapter: math.lm2:16437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16437)
@@ -511,14 +511,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18456)
+- [`math.linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18456)
 
   rotate existing transform around given axis by angle at given pivot point (rotation center)
 
   **Call shape [`glm_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18456):**
 
   ```lm2
-  math\linear\cglm\rotate_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\rotate_at(input_m input_pivot input_angle input_axis)
   ```
 
   **Implementation in header:** [affine-pre.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-253) · [LMX adapter: math.lm2:18421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18421)
@@ -529,14 +529,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18465)
+- [`math.linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18465)
 
   creates NEW rotation matrix by angle and axis at given point
 
   **Call shape [`glm_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18465):**
 
   ```lm2
-  math\linear\cglm\rotate_atm(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\rotate_atm(input_m input_pivot input_angle input_axis)
   ```
 
   <details>
@@ -557,14 +557,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18073)
+- [`math.linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18073)
 
   creates NEW rotation matrix by angle and axis
 
   **Call shape [`glm_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18073):**
 
   ```lm2
-  math\linear\cglm\rotate_make(input_m input_angle input_axis)
+  math.linear\cglm\rotate_make(input_m input_angle input_axis)
   ```
 
   <details>
@@ -582,14 +582,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17435)
+- [`math.linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17435)
 
   rotate existing transform matrix around X axis by angle and store result in dest
 
   **Call shape [`glm_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17435):**
 
   ```lm2
-  math\linear\cglm\rotate_x(input_m input_angle input_dest)
+  math.linear\cglm\rotate_x(input_m input_angle input_dest)
   ```
 
   **Implementation in header:** [affine-pre.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-144) · [LMX adapter: math.lm2:17405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17405)
@@ -600,14 +600,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17443)
+- [`math.linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17443)
 
   rotate existing transform matrix around Y axis by angle and store result in dest
 
   **Call shape [`glm_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17443):**
 
   ```lm2
-  math\linear\cglm\rotate_y(input_m input_angle input_dest)
+  math.linear\cglm\rotate_y(input_m input_angle input_dest)
   ```
 
   **Implementation in header:** [affine-pre.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-169) · [LMX adapter: math.lm2:17405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17405)
@@ -618,14 +618,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17451)
+- [`math.linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17451)
 
   rotate existing transform matrix around Z axis by angle and store result in dest
 
   **Call shape [`glm_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17451):**
 
   ```lm2
-  math\linear\cglm\rotate_z(input_m input_angle input_dest)
+  math.linear\cglm\rotate_z(input_m input_angle input_dest)
   ```
 
   **Implementation in header:** [affine-pre.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-194) · [LMX adapter: math.lm2:17405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17405)
@@ -636,14 +636,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L18081)
+- [`math.linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L18081)
 
   rotate existing transform matrix around given axis by angle
 
   **Call shape [`glm_rotated`](../../docs/core_catalog/bindings/math.lm2#L18081):**
 
   ```lm2
-  math\linear\cglm\rotated(input_m input_angle input_axis)
+  math.linear\cglm\rotated(input_m input_angle input_axis)
   ```
 
   <details>
@@ -661,14 +661,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L16343)
+- [`math.linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L16343)
 
   rotate existing transform matrix by angle
 
   **Call shape [`glm_rotated2d`](../../docs/core_catalog/bindings/math.lm2#L16343):**
 
   ```lm2
-  math\linear\cglm\rotated2d(input_m input_angle)
+  math.linear\cglm\rotated2d(input_m input_angle)
   ```
 
   <details>
@@ -686,14 +686,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18474)
+- [`math.linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18474)
 
   rotate existing transform around given axis by angle at given pivot point (rotation center)
 
   **Call shape [`glm_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18474):**
 
   ```lm2
-  math\linear\cglm\rotated_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\rotated_at(input_m input_pivot input_angle input_axis)
   ```
 
   <details>
@@ -711,14 +711,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17459)
+- [`math.linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17459)
 
   rotate existing transform matrix around X axis by angle and store result in dest
 
   **Call shape [`glm_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17459):**
 
   ```lm2
-  math\linear\cglm\rotated_x(input_m input_angle input_dest)
+  math.linear\cglm\rotated_x(input_m input_angle input_dest)
   ```
 
   <details>
@@ -736,14 +736,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17467)
+- [`math.linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17467)
 
   rotate existing transform matrix around Y axis by angle and store result in dest
 
   **Call shape [`glm_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17467):**
 
   ```lm2
-  math\linear\cglm\rotated_y(input_m input_angle input_dest)
+  math.linear\cglm\rotated_y(input_m input_angle input_dest)
   ```
 
   <details>
@@ -761,14 +761,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17475)
+- [`math.linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17475)
 
   rotate existing transform matrix around Z axis by angle and store result in dest
 
   **Call shape [`glm_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17475):**
 
   ```lm2
-  math\linear\cglm\rotated_z(input_m input_angle input_dest)
+  math.linear\cglm\rotated_z(input_m input_angle input_dest)
   ```
 
   <details>
@@ -786,14 +786,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\spin`](../../docs/core_catalog/bindings/math.lm2#L18089)
+- [`math.linear\spin`](../../docs/core_catalog/bindings/math.lm2#L18089)
 
   rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
 
   **Call shape [`glm_spin`](../../docs/core_catalog/bindings/math.lm2#L18089):**
 
   ```lm2
-  math\linear\cglm\spin(input_m input_angle input_axis)
+  math.linear\cglm\spin(input_m input_angle input_axis)
   ```
 
   **Implementation in header:** [affine-pre.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-298) · [LMX adapter: math.lm2:18021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18021)
@@ -804,14 +804,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L18097)
+- [`math.linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L18097)
 
   rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
 
   **Call shape [`glm_spinned`](../../docs/core_catalog/bindings/math.lm2#L18097):**
 
   ```lm2
-  math\linear\cglm\spinned(input_m input_angle input_axis)
+  math.linear\cglm\spinned(input_m input_angle input_axis)
   ```
 
   <details>
@@ -829,12 +829,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L21386)
+- [`math.linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L21386)
 
   **Call shape [`glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L21386):**
 
   ```lm2
-  math\linear\cglm\glmc_euler(input_angles input_dest)
+  math.linear\cglm\glmc_euler(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-19)
@@ -845,12 +845,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18329)
+- [`math.linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18329)
 
   **Call shape [`glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18329):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_angles(input_m input_dest)
+  math.linear\cglm\glmc_euler_angles(input_m input_dest)
   ```
 
   **C implementation:** [euler.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-13)
@@ -861,12 +861,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21269)
+- [`math.linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21269)
 
   **Call shape [`glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21269):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_by_order(input_angles input_axis input_dest)
+  math.linear\cglm\glmc_euler_by_order(input_angles input_axis input_dest)
   ```
 
   **C implementation:** [euler.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-61)
@@ -877,12 +877,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21392)
+- [`math.linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21392)
 
   **Call shape [`glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21392):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xyz(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xyz(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-25)
@@ -893,12 +893,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21398)
+- [`math.linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21398)
 
   **Call shape [`glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21398):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xzy(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xzy(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-43)
@@ -909,12 +909,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21404)
+- [`math.linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21404)
 
   **Call shape [`glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21404):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yxz(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yxz(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-55)
@@ -925,12 +925,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21410)
+- [`math.linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21410)
 
   **Call shape [`glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21410):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yzx(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yzx(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-49)
@@ -941,12 +941,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21416)
+- [`math.linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21416)
 
   **Call shape [`glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21416):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zxy(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zxy(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-37)
@@ -957,12 +957,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21422)
+- [`math.linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21422)
 
   **Call shape [`glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21422):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zyx(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zyx(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-31)
@@ -973,12 +973,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L18029)
+- [`math.linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L18029)
 
   **Call shape [`glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L18029):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate(input_m input_angle input_axis)
+  math.linear\cglm\glmc_rotate(input_m input_angle input_axis)
   ```
 
   **C implementation:** [affine.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-97)
@@ -989,12 +989,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16316)
+- [`math.linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16316)
 
   **Call shape [`glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16316):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate2d(input_m input_angle)
+  math.linear\cglm\glmc_rotate2d(input_m input_angle)
   ```
 
   **C implementation:** [affine2d.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-73)
@@ -1005,12 +1005,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16322)
+- [`math.linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16322)
 
   **Call shape [`glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16322):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate2d_make(input_m input_angle)
+  math.linear\cglm\glmc_rotate2d_make(input_m input_angle)
   ```
 
   **C implementation:** [affine2d.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-67)
@@ -1021,12 +1021,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16445)
+- [`math.linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16445)
 
   **Call shape [`glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16445):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate2d_to(input_m input_angle input_dest)
+  math.linear\cglm\glmc_rotate2d_to(input_m input_angle input_dest)
   ```
 
   **C implementation:** [affine2d.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-79)
@@ -1037,12 +1037,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18431)
+- [`math.linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18431)
 
   **Call shape [`glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18431):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glmc_rotate_at(input_m input_pivot input_angle input_axis)
   ```
 
   **C implementation:** [affine.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-103)
@@ -1053,12 +1053,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18439)
+- [`math.linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18439)
 
   **Call shape [`glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18439):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_atm(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glmc_rotate_atm(input_m input_pivot input_angle input_axis)
   ```
 
   **C implementation:** [affine.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-109)
@@ -1069,12 +1069,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18036)
+- [`math.linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18036)
 
   **Call shape [`glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18036):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_make(input_m input_angle input_axis)
+  math.linear\cglm\glmc_rotate_make(input_m input_angle input_axis)
   ```
 
   **C implementation:** [affine.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-91)
@@ -1085,12 +1085,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17487)
+- [`math.linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17487)
 
   **Call shape [`glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17487):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_x(input_m input_rad input_dest)
+  math.linear\cglm\glmc_rotate_x(input_m input_rad input_dest)
   ```
 
   **C implementation:** [affine.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-73)
@@ -1101,12 +1101,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17494)
+- [`math.linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17494)
 
   **Call shape [`glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17494):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_y(input_m input_rad input_dest)
+  math.linear\cglm\glmc_rotate_y(input_m input_rad input_dest)
   ```
 
   **C implementation:** [affine.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-79)
@@ -1117,12 +1117,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17501)
+- [`math.linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17501)
 
   **Call shape [`glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17501):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_z(input_m input_rad input_dest)
+  math.linear\cglm\glmc_rotate_z(input_m input_rad input_dest)
   ```
 
   **C implementation:** [affine.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-85)
@@ -1133,12 +1133,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L18043)
+- [`math.linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L18043)
 
   **Call shape [`glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L18043):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated(input_m input_angle input_axis)
+  math.linear\cglm\glmc_rotated(input_m input_angle input_axis)
   ```
 
   **C implementation:** [affine.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-187)
@@ -1149,12 +1149,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18447)
+- [`math.linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18447)
 
   **Call shape [`glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18447):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glmc_rotated_at(input_m input_pivot input_angle input_axis)
   ```
 
   **C implementation:** [affine.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-193)
@@ -1165,12 +1165,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17413)
+- [`math.linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17413)
 
   **Call shape [`glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17413):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated_x(input_m input_angle input_dest)
+  math.linear\cglm\glmc_rotated_x(input_m input_angle input_dest)
   ```
 
   **C implementation:** [affine.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-169)
@@ -1181,12 +1181,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17420)
+- [`math.linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17420)
 
   **Call shape [`glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17420):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated_y(input_m input_angle input_dest)
+  math.linear\cglm\glmc_rotated_y(input_m input_angle input_dest)
   ```
 
   **C implementation:** [affine.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-175)
@@ -1197,12 +1197,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17427)
+- [`math.linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17427)
 
   **Call shape [`glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17427):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated_z(input_m input_angle input_dest)
+  math.linear\cglm\glmc_rotated_z(input_m input_angle input_dest)
   ```
 
   **C implementation:** [affine.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-181)
@@ -1213,12 +1213,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L18050)
+- [`math.linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L18050)
 
   **Call shape [`glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L18050):**
 
   ```lm2
-  math\linear\cglm\glmc_spin(input_m input_angle input_axis)
+  math.linear\cglm\glmc_spin(input_m input_angle input_axis)
   ```
 
   **C implementation:** [affine.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-115)
@@ -1229,12 +1229,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L18057)
+- [`math.linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L18057)
 
   **Call shape [`glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L18057):**
 
   ```lm2
-  math\linear\cglm\glmc_spinned(input_m input_angle input_axis)
+  math.linear\cglm\glmc_spinned(input_m input_angle input_axis)
   ```
 
   **C implementation:** [affine.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-199)
@@ -1245,7 +1245,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L13122)
+- [`math.linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L13122)
 
   extract euler angles (in radians) using xyz order
 
@@ -1254,7 +1254,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L13122):**
 
   ```lm2
-  math\linear\cglm\glms_euler_angles(input_m)
+  math.linear\cglm\glms_euler_angles(input_m)
   ```
 
   **Implementation in header:** [euler.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-52) · [LMX adapter: math.lm2:13108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13108)
@@ -1265,7 +1265,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L22764)
+- [`math.linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L22764)
 
   build rotation matrix from euler angles
 
@@ -1274,7 +1274,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L22764):**
 
   ```lm2
-  math\linear\cglm\glms_euler_by_order(input_angles input_ord)
+  math.linear\cglm\glms_euler_by_order(input_angles input_ord)
   ```
 
   **Implementation in header:** [euler.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-152) · [LMX adapter: math.lm2:22755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22755)
@@ -1285,7 +1285,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L27230)
+- [`math.linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L27230)
 
   build rotation matrix from euler angles
 
@@ -1294,7 +1294,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L27230):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz(input_angles)
+  math.linear\cglm\glms_euler_xyz(input_angles)
   ```
 
   <a id="worked-capi_8aa101906f5ff035"></a>
@@ -1304,10 +1304,10 @@ Affine transformations and their translation, rotation and scale components.
 
   ```lm2
   ReadGlmsEulerXyz:
-      math\linear\cglm\vec3s: angles
-      return: math\linear\cglm\mat4s
+      math.linear\cglm\vec3s: angles
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_euler_xyz(angles)
+          return: math.linear\cglm\glms_euler_xyz(angles)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -1320,7 +1320,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L27237)
+- [`math.linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L27237)
 
   build rotation matrix from euler angles
 
@@ -1329,7 +1329,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L27237):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy(input_angles)
+  math.linear\cglm\glms_euler_xzy(input_angles)
   ```
 
   **Implementation in header:** [euler.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-80) · [LMX adapter: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27223)
@@ -1340,7 +1340,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L27244)
+- [`math.linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L27244)
 
   build rotation matrix from euler angles
 
@@ -1349,7 +1349,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L27244):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz(input_angles)
+  math.linear\cglm\glms_euler_yxz(input_angles)
   ```
 
   **Implementation in header:** [euler.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-95) · [LMX adapter: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27223)
@@ -1360,7 +1360,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L27251)
+- [`math.linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L27251)
 
   build rotation matrix from euler angles
 
@@ -1369,7 +1369,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L27251):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx(input_angles)
+  math.linear\cglm\glms_euler_yzx(input_angles)
   ```
 
   **Implementation in header:** [euler.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-109) · [LMX adapter: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27223)
@@ -1380,7 +1380,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L27258)
+- [`math.linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L27258)
 
   build rotation matrix from euler angles
 
@@ -1389,7 +1389,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L27258):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy(input_angles)
+  math.linear\cglm\glms_euler_zxy(input_angles)
   ```
 
   **Implementation in header:** [euler.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-123) · [LMX adapter: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27223)
@@ -1400,7 +1400,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L27265)
+- [`math.linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L27265)
 
   build rotation matrix from euler angles
 
@@ -1409,7 +1409,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L27265):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx(input_angles)
+  math.linear\cglm\glms_euler_zyx(input_angles)
   ```
 
   **Implementation in header:** [euler.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-137) · [LMX adapter: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27223)
@@ -1420,7 +1420,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L19376)
+- [`math.linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L19376)
 
   rotate existing transform matrix around given axis by angle
 
@@ -1429,7 +1429,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L19376):**
 
   ```lm2
-  math\linear\cglm\glms_rotate(input_m input_angle input_axis)
+  math.linear\cglm\glms_rotate(input_m input_angle input_axis)
   ```
 
   **Implementation in header:** [affine-pre.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-147) · [LMX adapter: math.lm2:19365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19365)
@@ -1440,7 +1440,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16713)
+- [`math.linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16713)
 
   rotate existing 2d transform matrix around given axis by angle
 
@@ -1449,7 +1449,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16713):**
 
   ```lm2
-  math\linear\cglm\glms_rotate2d(input_m input_angle)
+  math.linear\cglm\glms_rotate2d(input_m input_angle)
   ```
 
   **Implementation in header:** [affine2d.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-158) · [LMX adapter: math.lm2:16704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16704)
@@ -1460,7 +1460,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L9094)
+- [`math.linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L9094)
 
   creates NEW 2d rotation matrix by angle and axis
 
@@ -1469,7 +1469,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L9094):**
 
   ```lm2
-  math\linear\cglm\glms_rotate2d_make(input_angle)
+  math.linear\cglm\glms_rotate2d_make(input_angle)
   ```
 
   <details>
@@ -1487,7 +1487,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16721)
+- [`math.linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16721)
 
   rotate existing 2d transform matrix around given axis by angle
 
@@ -1496,7 +1496,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16721):**
 
   ```lm2
-  math\linear\cglm\glms_rotate2d_to(input_m input_angle)
+  math.linear\cglm\glms_rotate2d_to(input_m input_angle)
   ```
 
   **Implementation in header:** [affine2d.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-172) · [LMX adapter: math.lm2:16704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16704)
@@ -1507,7 +1507,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19547)
+- [`math.linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19547)
 
   rotate existing transform around given axis by angle at given pivot point (rotation center)
 
@@ -1516,7 +1516,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19547):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glms_rotate_at(input_m input_pivot input_angle input_axis)
   ```
 
   **Implementation in header:** [affine-pre.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-164) · [LMX adapter: math.lm2:19534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19534)
@@ -1527,7 +1527,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L22734)
+- [`math.linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L22734)
 
   creates NEW rotation matrix by angle and axis at given point
 
@@ -1536,7 +1536,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L22734):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_atm(input_pivot input_angle input_axis)
+  math.linear\cglm\glms_rotate_atm(input_pivot input_angle input_axis)
   ```
 
   <details>
@@ -1557,7 +1557,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14596)
+- [`math.linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14596)
 
   creates NEW rotation matrix by angle and axis
 
@@ -1566,7 +1566,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14596):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_make(input_angle input_axis)
+  math.linear\cglm\glms_rotate_make(input_angle input_axis)
   ```
 
   <details>
@@ -1584,7 +1584,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L18757)
+- [`math.linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L18757)
 
   rotate existing transform matrix around X axis by angle and store result in dest
 
@@ -1593,7 +1593,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L18757):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_x(input_m input_angle)
+  math.linear\cglm\glms_rotate_x(input_m input_angle)
   ```
 
   **Implementation in header:** [affine-pre.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-99) · [LMX adapter: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18748)
@@ -1604,7 +1604,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L18765)
+- [`math.linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L18765)
 
   rotate existing transform matrix around Y axis by angle and store result in dest
 
@@ -1613,7 +1613,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L18765):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_y(input_m input_angle)
+  math.linear\cglm\glms_rotate_y(input_m input_angle)
   ```
 
   **Implementation in header:** [affine-pre.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-115) · [LMX adapter: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18748)
@@ -1624,7 +1624,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L18773)
+- [`math.linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L18773)
 
   rotate existing transform matrix around Z axis by angle and store result in dest
 
@@ -1633,7 +1633,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L18773):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_z(input_m input_angle)
+  math.linear\cglm\glms_rotate_z(input_m input_angle)
   ```
 
   **Implementation in header:** [affine-pre.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-131) · [LMX adapter: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18748)
@@ -1644,7 +1644,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L19385)
+- [`math.linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L19385)
 
   rotate existing transform matrix around given axis by angle
 
@@ -1653,7 +1653,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L19385):**
 
   ```lm2
-  math\linear\cglm\glms_rotated(input_m input_angle input_axis)
+  math.linear\cglm\glms_rotated(input_m input_angle input_axis)
   ```
 
   **Implementation in header:** [affine-post.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-147) · [LMX adapter: math.lm2:19365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19365)
@@ -1664,7 +1664,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L19557)
+- [`math.linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L19557)
 
   rotate existing transform around given axis by angle at given pivot point (rotation center)
 
@@ -1673,7 +1673,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L19557):**
 
   ```lm2
-  math\linear\cglm\glms_rotated_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glms_rotated_at(input_m input_pivot input_angle input_axis)
   ```
 
   **Implementation in header:** [affine-post.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-164) · [LMX adapter: math.lm2:19534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19534)
@@ -1684,7 +1684,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L18781)
+- [`math.linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L18781)
 
   rotate existing transform matrix around X axis by angle and store result in dest
 
@@ -1693,7 +1693,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L18781):**
 
   ```lm2
-  math\linear\cglm\glms_rotated_x(input_m input_angle)
+  math.linear\cglm\glms_rotated_x(input_m input_angle)
   ```
 
   **Implementation in header:** [affine-post.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-99) · [LMX adapter: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18748)
@@ -1704,7 +1704,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L18789)
+- [`math.linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L18789)
 
   rotate existing transform matrix around Y axis by angle and store result in dest
 
@@ -1713,7 +1713,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L18789):**
 
   ```lm2
-  math\linear\cglm\glms_rotated_y(input_m input_angle)
+  math.linear\cglm\glms_rotated_y(input_m input_angle)
   ```
 
   **Implementation in header:** [affine-post.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-115) · [LMX adapter: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18748)
@@ -1724,7 +1724,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L18797)
+- [`math.linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L18797)
 
   rotate existing transform matrix around Z axis by angle and store result in dest
 
@@ -1733,7 +1733,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L18797):**
 
   ```lm2
-  math\linear\cglm\glms_rotated_z(input_m input_angle)
+  math.linear\cglm\glms_rotated_z(input_m input_angle)
   ```
 
   **Implementation in header:** [affine-post.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-131) · [LMX adapter: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18748)
@@ -1744,7 +1744,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L19394)
+- [`math.linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L19394)
 
   rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
 
@@ -1753,7 +1753,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_spin`](../../docs/core_catalog/bindings/math.lm2#L19394):**
 
   ```lm2
-  math\linear\cglm\glms_spin(input_m input_angle input_axis)
+  math.linear\cglm\glms_spin(input_m input_angle input_axis)
   ```
 
   **Implementation in header:** [affine-pre.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-179) · [LMX adapter: math.lm2:19365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19365)
@@ -1764,7 +1764,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L19403)
+- [`math.linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L19403)
 
   rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
 
@@ -1773,7 +1773,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L19403):**
 
   ```lm2
-  math\linear\cglm\glms_spinned(input_m input_angle input_axis)
+  math.linear\cglm\glms_spinned(input_m input_angle input_axis)
   ```
 
   **Implementation in header:** [affine-post.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-179) · [LMX adapter: math.lm2:19365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19365)
@@ -1793,7 +1793,7 @@ Affine transformations and their translation, rotation and scale components.
 | `dest` | Destination matrix; `glms_*` returns a structure by value. |
 | `mat`, `m` | Matrix to invert in place. Fast rigid-transform forms expect rotation and translation. |
 
-- [`math\linear\inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12893)
+- [`math.linear\inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12893)
 
   inverse orthonormal rotation + translation matrix (ridig-body)
 
@@ -1807,7 +1807,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glm_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12893):**
 
   ```lm2
-  math\linear\cglm\inv_tr(input_mat)
+  math.linear\cglm\inv_tr(input_mat)
   ```
 
   **Implementation in header:** [affine-mat.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-mat.h&lang=en#line-167) · [LMX adapter: math.lm2:12873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12873)
@@ -1818,14 +1818,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mul`](../../docs/core_catalog/bindings/math.lm2#L12696)
+- [`math.linear\mul`](../../docs/core_catalog/bindings/math.lm2#L12696)
 
   this is similar to glm_mat4_mul but specialized to affine transform
 
   **Call shape [`glm_mul`](../../docs/core_catalog/bindings/math.lm2#L12696):**
 
   ```lm2
-  math\linear\cglm\mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -1850,14 +1850,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12704)
+- [`math.linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12704)
 
   this is similar to glm_mat4_mul but specialized to affine transform
 
   **Call shape [`glm_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12704):**
 
   ```lm2
-  math\linear\cglm\mul_rot(input_m1 input_m2 input_dest)
+  math.linear\cglm\mul_rot(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -1882,12 +1882,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12877)
+- [`math.linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12877)
 
   **Call shape [`glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12877):**
 
   ```lm2
-  math\linear\cglm\glmc_inv_tr(input_mat)
+  math.linear\cglm\glmc_inv_tr(input_mat)
   ```
 
   **C implementation:** [affine.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-223)
@@ -1898,14 +1898,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12673)
+- [`math.linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12673)
 
   affine-mat
 
   **Call shape [`glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12673):**
 
   ```lm2
-  math\linear\cglm\glmc_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mul(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [affine.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-211)
@@ -1916,12 +1916,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12680)
+- [`math.linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12680)
 
   **Call shape [`glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12680):**
 
   ```lm2
-  math\linear\cglm\glmc_mul_rot(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mul_rot(input_m1 input_m2 input_dest)
   ```
 
   **C implementation:** [affine.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-217)
@@ -1932,7 +1932,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13048)
+- [`math.linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13048)
 
   inverse orthonormal rotation + translation matrix (ridig-body)
 
@@ -1948,7 +1948,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13048):**
 
   ```lm2
-  math\linear\cglm\glms_inv_tr(input_m)
+  math.linear\cglm\glms_inv_tr(input_m)
   ```
 
   <a id="worked-capi_4d67d01b3093a633"></a>
@@ -1958,10 +1958,10 @@ Affine transformations and their translation, rotation and scale components.
 
   ```lm2
   ReadGlmsInvTr:
-      math\linear\cglm\mat4s: m
-      return: math\linear\cglm\mat4s
+      math.linear\cglm\mat4s: m
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_inv_tr(m)
+          return: math.linear\cglm\glms_inv_tr(m)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -1974,7 +1974,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L13071)
+- [`math.linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L13071)
 
   this is similar to glms_mat4_mul but specialized to affine transform
 
@@ -1983,7 +1983,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_mul`](../../docs/core_catalog/bindings/math.lm2#L13071):**
 
   ```lm2
-  math\linear\cglm\glms_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mul(input_m1 input_m2)
   ```
 
   <details>
@@ -2008,7 +2008,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13079)
+- [`math.linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13079)
 
   this is similar to glm_mat4_mul but specialized to affine transform
 
@@ -2017,7 +2017,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13079):**
 
   ```lm2
-  math\linear\cglm\glms_mul_rot(input_m1 input_m2)
+  math.linear\cglm\glms_mul_rot(input_m1 input_m2)
   ```
 
   <details>
@@ -2051,14 +2051,14 @@ Affine transformations and their translation, rotation and scale components.
 | `v`, `s` | `v` specifies per-axis scaling (two or three components); `s` applies one scale to all axes. |
 | `dest` | Separate destination in `_to` forms; `glms_*` returns the matrix by value. |
 
-- [`math\linear\scale`](../../docs/core_catalog/bindings/math.lm2#L18388)
+- [`math.linear\scale`](../../docs/core_catalog/bindings/math.lm2#L18388)
 
   scales existing transform matrix by v vector and stores result in same matrix
 
   **Call shape [`glm_scale`](../../docs/core_catalog/bindings/math.lm2#L18388):**
 
   ```lm2
-  math\linear\cglm\scale(input_m input_v)
+  math.linear\cglm\scale(input_m input_v)
   ```
 
   **Implementation in header:** [affine.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-99) · [LMX adapter: math.lm2:18350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18350)
@@ -2069,14 +2069,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L16564)
+- [`math.linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L16564)
 
   scales existing 2d transform matrix by v vector and stores result in same matrix
 
   **Call shape [`glm_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16564):**
 
   ```lm2
-  math\linear\cglm\scale2d(input_m input_v)
+  math.linear\cglm\scale2d(input_m input_v)
   ```
 
   **Implementation in header:** [affine2d.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-153) · [LMX adapter: math.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16533)
@@ -2087,14 +2087,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16571)
+- [`math.linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16571)
 
   creates NEW 2d scale matrix by v vector
 
   **Call shape [`glm_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16571):**
 
   ```lm2
-  math\linear\cglm\scale2d_make(input_m input_v)
+  math.linear\cglm\scale2d_make(input_m input_v)
   ```
 
   **Implementation in header:** [affine2d.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-138) · [LMX adapter: math.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16533)
@@ -2105,14 +2105,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16627)
+- [`math.linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16627)
 
   scale existing 2d transform matrix by v vector and store result in dest
 
   **Call shape [`glm_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16627):**
 
   ```lm2
-  math\linear\cglm\scale2d_to(input_m input_v input_dest)
+  math.linear\cglm\scale2d_to(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [affine2d.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-116) · [LMX adapter: math.lm2:16604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16604)
@@ -2123,14 +2123,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16389)
+- [`math.linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16389)
 
   applies uniform scale to existing 2d transform matrix v = [s, s] and stores result in same matrix
 
   **Call shape [`glm_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16389):**
 
   ```lm2
-  math\linear\cglm\scale2d_uni(input_m input_s)
+  math.linear\cglm\scale2d_uni(input_m input_s)
   ```
 
   **Implementation in header:** [affine2d.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-172) · [LMX adapter: math.lm2:16363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16363)
@@ -2141,14 +2141,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L18395)
+- [`math.linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L18395)
 
   creates NEW scale matrix by v vector
 
   **Call shape [`glm_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18395):**
 
   ```lm2
-  math\linear\cglm\scale_make(input_m input_v)
+  math.linear\cglm\scale_make(input_m input_v)
   ```
 
   **Implementation in header:** [affine.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-83) · [LMX adapter: math.lm2:18350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18350)
@@ -2159,14 +2159,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L18532)
+- [`math.linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L18532)
 
   scale existing transform matrix by v vector and store result in dest
 
   **Call shape [`glm_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18532):**
 
   ```lm2
-  math\linear\cglm\scale_to(input_m input_v input_dest)
+  math.linear\cglm\scale_to(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [affine.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-67) · [LMX adapter: math.lm2:18502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18502)
@@ -2177,14 +2177,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17181)
+- [`math.linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17181)
 
   applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
 
   **Call shape [`glm_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17181):**
 
   ```lm2
-  math\linear\cglm\scale_uni(input_m input_s)
+  math.linear\cglm\scale_uni(input_m input_s)
   ```
 
   **Implementation in header:** [affine.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-112) · [LMX adapter: math.lm2:17142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17142)
@@ -2195,14 +2195,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16578)
+- [`math.linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16578)
 
   scale existing 2d transform matrix by v vector
 
   **Call shape [`glm_scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16578):**
 
   ```lm2
-  math\linear\cglm\scaled2d(input_m input_v)
+  math.linear\cglm\scaled2d(input_m input_v)
   ```
 
   <details>
@@ -2220,14 +2220,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16396)
+- [`math.linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16396)
 
   applies uniform scale to existing 2d transform matrix v = [s, s]
 
   **Call shape [`glm_scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16396):**
 
   ```lm2
-  math\linear\cglm\scaled2d_uni(input_m input_s)
+  math.linear\cglm\scaled2d_uni(input_m input_s)
   ```
 
   <details>
@@ -2245,7 +2245,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12731)
+- [`math.linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12731)
 
   returns true if matrix is uniform scaled. This is helpful for creating normal matrix.
 
@@ -2254,7 +2254,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glm_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12731):**
 
   ```lm2
-  math\linear\cglm\uniscaled(input_m)
+  math.linear\cglm\uniscaled(input_m)
   ```
 
   **Implementation in header:** [affine.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-174) · [LMX adapter: math.lm2:12724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12724)
@@ -2265,12 +2265,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18356)
+- [`math.linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18356)
 
   **Call shape [`glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18356):**
 
   ```lm2
-  math\linear\cglm\glmc_scale(input_m input_v)
+  math.linear\cglm\glmc_scale(input_m input_v)
   ```
 
   **C implementation:** [affine.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-61)
@@ -2281,12 +2281,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16539)
+- [`math.linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16539)
 
   **Call shape [`glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16539):**
 
   ```lm2
-  math\linear\cglm\glmc_scale2d(input_m input_v)
+  math.linear\cglm\glmc_scale2d(input_m input_v)
   ```
 
   **C implementation:** [affine2d.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-55)
@@ -2297,12 +2297,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16545)
+- [`math.linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16545)
 
   **Call shape [`glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16545):**
 
   ```lm2
-  math\linear\cglm\glmc_scale2d_make(input_m input_v)
+  math.linear\cglm\glmc_scale2d_make(input_m input_v)
   ```
 
   **C implementation:** [affine2d.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-49)
@@ -2313,12 +2313,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16612)
+- [`math.linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16612)
 
   **Call shape [`glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16612):**
 
   ```lm2
-  math\linear\cglm\glmc_scale2d_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_scale2d_to(input_m input_v input_dest)
   ```
 
   **C implementation:** [affine2d.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-43)
@@ -2329,12 +2329,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16375)
+- [`math.linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16375)
 
   **Call shape [`glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16375):**
 
   ```lm2
-  math\linear\cglm\glmc_scale2d_uni(input_m input_s)
+  math.linear\cglm\glmc_scale2d_uni(input_m input_s)
   ```
 
   **C implementation:** [affine2d.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-61)
@@ -2345,12 +2345,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18362)
+- [`math.linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18362)
 
   **Call shape [`glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18362):**
 
   ```lm2
-  math\linear\cglm\glmc_scale_make(input_m input_v)
+  math.linear\cglm\glmc_scale_make(input_m input_v)
   ```
 
   **C implementation:** [affine.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-49)
@@ -2361,12 +2361,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18510)
+- [`math.linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18510)
 
   **Call shape [`glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18510):**
 
   ```lm2
-  math\linear\cglm\glmc_scale_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_scale_to(input_m input_v input_dest)
   ```
 
   **C implementation:** [affine.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-55)
@@ -2377,12 +2377,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17160)
+- [`math.linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17160)
 
   **Call shape [`glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17160):**
 
   ```lm2
-  math\linear\cglm\glmc_scale_uni(input_m input_s)
+  math.linear\cglm\glmc_scale_uni(input_m input_s)
   ```
 
   **C implementation:** [affine.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-67)
@@ -2393,12 +2393,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12766)
+- [`math.linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12766)
 
   **Call shape [`glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12766):**
 
   ```lm2
-  math\linear\cglm\glmc_uniscaled(input_m)
+  math.linear\cglm\glmc_uniscaled(input_m)
   ```
 
   <a id="worked-capi_195f22cde9da583d"></a>
@@ -2408,7 +2408,7 @@ Affine transformations and their translation, rotation and scale components.
 
   ```lm2
   int: matches := 0
-  native_bool: flag := math\linear\cglm\glmc_uniscaled(m)
+  native_bool: flag := math.linear\cglm\glmc_uniscaled(m)
   if: flag
       matches += 1
   ```
@@ -2423,7 +2423,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L19485)
+- [`math.linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L19485)
 
   scales existing transform matrix by v vector and stores result in same matrix
 
@@ -2432,7 +2432,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_scale`](../../docs/core_catalog/bindings/math.lm2#L19485):**
 
   ```lm2
-  math\linear\cglm\glms_scale(input_m input_v)
+  math.linear\cglm\glms_scale(input_m input_v)
   ```
 
   **Implementation in header:** [affine.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=en#line-82) · [LMX adapter: math.lm2:19476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19476)
@@ -2443,7 +2443,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16835)
+- [`math.linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16835)
 
   scales existing 2d transform matrix by v vector and stores result in same matrix
 
@@ -2452,7 +2452,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16835):**
 
   ```lm2
-  math\linear\cglm\glms_scale2d(input_m input_v)
+  math.linear\cglm\glms_scale2d(input_m input_v)
   ```
 
   **Implementation in header:** [affine2d.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-112) · [LMX adapter: math.lm2:16826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16826)
@@ -2463,7 +2463,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L25917)
+- [`math.linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L25917)
 
   creates NEW 2d scale matrix by v vector
 
@@ -2472,7 +2472,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L25917):**
 
   ```lm2
-  math\linear\cglm\glms_scale2d_make(input_v)
+  math.linear\cglm\glms_scale2d_make(input_v)
   ```
 
   **Implementation in header:** [affine2d.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-96) · [LMX adapter: math.lm2:25910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25910)
@@ -2483,7 +2483,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16740)
+- [`math.linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16740)
 
   applies uniform scale to existing 2d transform matrix v = [s, s, s] and stores result in same matrix
 
@@ -2492,7 +2492,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16740):**
 
   ```lm2
-  math\linear\cglm\glms_scale2d_uni(input_m input_s)
+  math.linear\cglm\glms_scale2d_uni(input_m input_s)
   ```
 
   **Implementation in header:** [affine2d.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-128) · [LMX adapter: math.lm2:16725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16725)
@@ -2503,7 +2503,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L27759)
+- [`math.linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L27759)
 
   creates NEW scale matrix by v vector
 
@@ -2512,7 +2512,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L27759):**
 
   ```lm2
-  math\linear\cglm\glms_scale_make(input_v)
+  math.linear\cglm\glms_scale_make(input_v)
   ```
 
   **Implementation in header:** [affine.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=en#line-66) · [LMX adapter: math.lm2:27752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27752)
@@ -2523,7 +2523,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L18822)
+- [`math.linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L18822)
 
   applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
 
@@ -2532,7 +2532,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L18822):**
 
   ```lm2
-  math\linear\cglm\glms_scale_uni(input_m input_s)
+  math.linear\cglm\glms_scale_uni(input_m input_s)
   ```
 
   **Implementation in header:** [affine.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=en#line-98) · [LMX adapter: math.lm2:18801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18801)
@@ -2543,7 +2543,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13090)
+- [`math.linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13090)
 
   returns true if matrix is uniform scaled. This is helpful for creating normal matrix.
 
@@ -2552,7 +2552,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13090):**
 
   ```lm2
-  math\linear\cglm\glms_uniscaled(input_m)
+  math.linear\cglm\glms_uniscaled(input_m)
   ```
 
   **Implementation in header:** [affine.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=en#line-165) · [LMX adapter: math.lm2:13083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13083)
@@ -2572,14 +2572,14 @@ Affine transformations and their translation, rotation and scale components.
 | `v`, `x`, `y`, `z` | Translation vector or its component along the selected axis. |
 | `dest`, `to` | Separate destination. Forms without one modify `m`; `glms_*` returns a matrix by value. |
 
-- [`math\linear\translate`](../../docs/core_catalog/bindings/math.lm2#L18402)
+- [`math.linear\translate`](../../docs/core_catalog/bindings/math.lm2#L18402)
 
   translate existing transform matrix by v vector and stores result in same matrix
 
   **Call shape [`glm_translate`](../../docs/core_catalog/bindings/math.lm2#L18402):**
 
   ```lm2
-  math\linear\cglm\translate(input_m input_v)
+  math.linear\cglm\translate(input_m input_v)
   ```
 
   **Implementation in header:** [affine-pre.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-43) · [LMX adapter: math.lm2:18350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18350)
@@ -2590,14 +2590,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L16585)
+- [`math.linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L16585)
 
   translate existing 2d transform matrix by v vector and stores result in same matrix
 
   **Call shape [`glm_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16585):**
 
   ```lm2
-  math\linear\cglm\translate2d(input_m input_v)
+  math.linear\cglm\translate2d(input_m input_v)
   ```
 
   **Implementation in header:** [affine2d.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-41) · [LMX adapter: math.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16533)
@@ -2608,14 +2608,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16592)
+- [`math.linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16592)
 
   creates NEW translate 2d transform matrix by v vector
 
   **Call shape [`glm_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16592):**
 
   ```lm2
-  math\linear\cglm\translate2d_make(input_m input_v)
+  math.linear\cglm\translate2d_make(input_m input_v)
   ```
 
   **Implementation in header:** [affine2d.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-100) · [LMX adapter: math.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16533)
@@ -2626,14 +2626,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16635)
+- [`math.linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16635)
 
   translate existing 2d transform matrix by v vector and store result in dest
 
   **Call shape [`glm_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16635):**
 
   ```lm2
-  math\linear\cglm\translate2d_to(input_m input_v input_dest)
+  math.linear\cglm\translate2d_to(input_m input_v input_dest)
   ```
 
   <details>
@@ -2651,14 +2651,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16407)
+- [`math.linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16407)
 
   translate existing 2d transform matrix by x factor
 
   **Call shape [`glm_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16407):**
 
   ```lm2
-  math\linear\cglm\translate2d_x(input_m input_x)
+  math.linear\cglm\translate2d_x(input_m input_x)
   ```
 
   **Implementation in header:** [affine2d.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-72) · [LMX adapter: math.lm2:16400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16400)
@@ -2669,14 +2669,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16425)
+- [`math.linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16425)
 
   translate existing 2d transform matrix by y factor
 
   **Call shape [`glm_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16425):**
 
   ```lm2
-  math\linear\cglm\translate2d_y(input_m input_y)
+  math.linear\cglm\translate2d_y(input_m input_y)
   ```
 
   **Implementation in header:** [affine2d.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-86) · [LMX adapter: math.lm2:16418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16418)
@@ -2687,14 +2687,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L18409)
+- [`math.linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L18409)
 
   creates NEW translate transform matrix by v vector
 
   **Call shape [`glm_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18409):**
 
   ```lm2
-  math\linear\cglm\translate_make(input_m input_v)
+  math.linear\cglm\translate_make(input_m input_v)
   ```
 
   **Implementation in header:** [affine.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-52) · [LMX adapter: math.lm2:18350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18350)
@@ -2705,14 +2705,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L18540)
+- [`math.linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L18540)
 
   translate existing transform matrix by v vector and store result in dest
 
   **Call shape [`glm_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18540):**
 
   ```lm2
-  math\linear\cglm\translate_to(input_m input_v input_dest)
+  math.linear\cglm\translate_to(input_m input_v input_dest)
   ```
 
   <details>
@@ -2730,14 +2730,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L17198)
+- [`math.linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L17198)
 
   translate existing transform matrix by x factor
 
   **Call shape [`glm_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17198):**
 
   ```lm2
-  math\linear\cglm\translate_x(input_m input_x)
+  math.linear\cglm\translate_x(input_m input_x)
   ```
 
   **Implementation in header:** [affine-pre.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-88) · [LMX adapter: math.lm2:17185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17185)
@@ -2748,14 +2748,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L17222)
+- [`math.linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L17222)
 
   translate existing transform matrix by y factor
 
   **Call shape [`glm_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17222):**
 
   ```lm2
-  math\linear\cglm\translate_y(input_m input_y)
+  math.linear\cglm\translate_y(input_m input_y)
   ```
 
   **Implementation in header:** [affine-pre.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-106) · [LMX adapter: math.lm2:17209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17209)
@@ -2766,14 +2766,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L17246)
+- [`math.linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L17246)
 
   translate existing transform matrix by z factor
 
   **Call shape [`glm_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17246):**
 
   ```lm2
-  math\linear\cglm\translate_z(input_m input_z)
+  math.linear\cglm\translate_z(input_m input_z)
   ```
 
   **Implementation in header:** [affine-pre.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-124) · [LMX adapter: math.lm2:17233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-17233)
@@ -2784,14 +2784,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated`](../../docs/core_catalog/bindings/math.lm2#L18416)
+- [`math.linear\translated`](../../docs/core_catalog/bindings/math.lm2#L18416)
 
   translate existing transform matrix by v vector and stores result in same matrix
 
   **Call shape [`glm_translated`](../../docs/core_catalog/bindings/math.lm2#L18416):**
 
   ```lm2
-  math\linear\cglm\translated(input_m input_v)
+  math.linear\cglm\translated(input_m input_v)
   ```
 
   <details>
@@ -2809,14 +2809,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L16599)
+- [`math.linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L16599)
 
   translate existing transform matrix by v vector and store result in same matrix
 
   **Call shape [`glm_translated2d`](../../docs/core_catalog/bindings/math.lm2#L16599):**
 
   ```lm2
-  math\linear\cglm\translated2d(input_m input_v)
+  math.linear\cglm\translated2d(input_m input_v)
   ```
 
   <details>
@@ -2834,14 +2834,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L16414)
+- [`math.linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L16414)
 
   translate existing transform matrix by x factor
 
   **Call shape [`glm_translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L16414):**
 
   ```lm2
-  math\linear\cglm\translated2d_x(input_m input_x)
+  math.linear\cglm\translated2d_x(input_m input_x)
   ```
 
   <details>
@@ -2859,14 +2859,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L16432)
+- [`math.linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L16432)
 
   translate existing transform matrix by y factor
 
   **Call shape [`glm_translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L16432):**
 
   ```lm2
-  math\linear\cglm\translated2d_y(input_m input_y)
+  math.linear\cglm\translated2d_y(input_m input_y)
   ```
 
   <details>
@@ -2884,14 +2884,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L18548)
+- [`math.linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L18548)
 
   translate existing transform matrix by v vector and store result in dest
 
   **Call shape [`glm_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18548):**
 
   ```lm2
-  math\linear\cglm\translated_to(input_m input_v input_dest)
+  math.linear\cglm\translated_to(input_m input_v input_dest)
   ```
 
   <details>
@@ -2911,14 +2911,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L17205)
+- [`math.linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L17205)
 
   translate existing transform matrix by x factor
 
   **Call shape [`glm_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17205):**
 
   ```lm2
-  math\linear\cglm\translated_x(input_m input_x)
+  math.linear\cglm\translated_x(input_m input_x)
   ```
 
   <details>
@@ -2936,14 +2936,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L17229)
+- [`math.linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L17229)
 
   translate existing transform matrix by y factor
 
   **Call shape [`glm_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17229):**
 
   ```lm2
-  math\linear\cglm\translated_y(input_m input_y)
+  math.linear\cglm\translated_y(input_m input_y)
   ```
 
   <details>
@@ -2961,14 +2961,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L17253)
+- [`math.linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L17253)
 
   translate existing transform matrix by z factor
 
   **Call shape [`glm_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17253):**
 
   ```lm2
-  math\linear\cglm\translated_z(input_m input_z)
+  math.linear\cglm\translated_z(input_m input_z)
   ```
 
   <details>
@@ -2986,12 +2986,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18368)
+- [`math.linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18368)
 
   **Call shape [`glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18368):**
 
   ```lm2
-  math\linear\cglm\glmc_translate(input_m input_v)
+  math.linear\cglm\glmc_translate(input_m input_v)
   ```
 
   **C implementation:** [affine.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-25)
@@ -3002,12 +3002,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16551)
+- [`math.linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16551)
 
   **Call shape [`glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16551):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d(input_m input_v)
+  math.linear\cglm\glmc_translate2d(input_m input_v)
   ```
 
   **C implementation:** [affine2d.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-25)
@@ -3018,12 +3018,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16557)
+- [`math.linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16557)
 
   **Call shape [`glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16557):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d_make(input_m input_v)
+  math.linear\cglm\glmc_translate2d_make(input_m input_v)
   ```
 
   **C implementation:** [affine2d.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-13)
@@ -3034,12 +3034,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16619)
+- [`math.linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16619)
 
   **Call shape [`glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16619):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_translate2d_to(input_m input_v input_dest)
   ```
 
   **C implementation:** [affine2d.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-19)
@@ -3050,12 +3050,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16353)
+- [`math.linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16353)
 
   **Call shape [`glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16353):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d_x(input_m input_to)
+  math.linear\cglm\glmc_translate2d_x(input_m input_to)
   ```
 
   **C implementation:** [affine2d.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-31)
@@ -3066,12 +3066,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16359)
+- [`math.linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16359)
 
   **Call shape [`glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16359):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d_y(input_m input_to)
+  math.linear\cglm\glmc_translate2d_y(input_m input_to)
   ```
 
   **C implementation:** [affine2d.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=en#line-37)
@@ -3082,12 +3082,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18374)
+- [`math.linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18374)
 
   **Call shape [`glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18374):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_make(input_m input_v)
+  math.linear\cglm\glmc_translate_make(input_m input_v)
   ```
 
   **C implementation:** [affine.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-13)
@@ -3098,12 +3098,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18517)
+- [`math.linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18517)
 
   **Call shape [`glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18517):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_translate_to(input_m input_v input_dest)
   ```
 
   **C implementation:** [affine.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-19)
@@ -3114,12 +3114,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17126)
+- [`math.linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17126)
 
   **Call shape [`glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17126):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_x(input_m input_to)
+  math.linear\cglm\glmc_translate_x(input_m input_to)
   ```
 
   **C implementation:** [affine.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-31)
@@ -3130,12 +3130,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17132)
+- [`math.linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17132)
 
   **Call shape [`glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17132):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_y(input_m input_to)
+  math.linear\cglm\glmc_translate_y(input_m input_to)
   ```
 
   **C implementation:** [affine.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-37)
@@ -3146,12 +3146,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17138)
+- [`math.linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17138)
 
   **Call shape [`glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17138):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_z(input_m input_to)
+  math.linear\cglm\glmc_translate_z(input_m input_to)
   ```
 
   **C implementation:** [affine.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-43)
@@ -3162,14 +3162,14 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18381)
+- [`math.linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18381)
 
   affine-post
 
   **Call shape [`glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18381):**
 
   ```lm2
-  math\linear\cglm\glmc_translated(input_m input_v)
+  math.linear\cglm\glmc_translated(input_m input_v)
   ```
 
   **C implementation:** [affine.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-139)
@@ -3180,12 +3180,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18524)
+- [`math.linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18524)
 
   **Call shape [`glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18524):**
 
   ```lm2
-  math\linear\cglm\glmc_translated_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_translated_to(input_m input_v input_dest)
   ```
 
   **C implementation:** [affine.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-145)
@@ -3196,12 +3196,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17191)
+- [`math.linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17191)
 
   **Call shape [`glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17191):**
 
   ```lm2
-  math\linear\cglm\glmc_translated_x(input_m input_x)
+  math.linear\cglm\glmc_translated_x(input_m input_x)
   ```
 
   **C implementation:** [affine.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-151)
@@ -3212,12 +3212,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17215)
+- [`math.linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17215)
 
   **Call shape [`glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17215):**
 
   ```lm2
-  math\linear\cglm\glmc_translated_y(input_m input_y)
+  math.linear\cglm\glmc_translated_y(input_m input_y)
   ```
 
   **C implementation:** [affine.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-157)
@@ -3228,12 +3228,12 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17239)
+- [`math.linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17239)
 
   **Call shape [`glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17239):**
 
   ```lm2
-  math\linear\cglm\glmc_translated_z(input_m input_z)
+  math.linear\cglm\glmc_translated_z(input_m input_z)
   ```
 
   **C implementation:** [affine.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=en#line-163)
@@ -3244,7 +3244,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L19493)
+- [`math.linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L19493)
 
   translate existing transform matrix by v vector and stores result in same matrix
 
@@ -3253,7 +3253,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate`](../../docs/core_catalog/bindings/math.lm2#L19493):**
 
   ```lm2
-  math\linear\cglm\glms_translate(input_m input_v)
+  math.linear\cglm\glms_translate(input_m input_v)
   ```
 
   **Implementation in header:** [affine-pre.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-42) · [LMX adapter: math.lm2:19476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19476)
@@ -3264,7 +3264,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16843)
+- [`math.linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16843)
 
   translate existing 2d transform matrix by v vector and stores result in same matrix
 
@@ -3273,7 +3273,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16843):**
 
   ```lm2
-  math\linear\cglm\glms_translate2d(input_m input_v)
+  math.linear\cglm\glms_translate2d(input_m input_v)
   ```
 
   **Implementation in header:** [affine2d.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-41) · [LMX adapter: math.lm2:16826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16826)
@@ -3284,7 +3284,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L25924)
+- [`math.linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L25924)
 
   creates NEW translate 2d transform matrix by v vector
 
@@ -3293,7 +3293,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L25924):**
 
   ```lm2
-  math\linear\cglm\glms_translate2d_make(input_v)
+  math.linear\cglm\glms_translate2d_make(input_v)
   ```
 
   **Implementation in header:** [affine2d.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-82) · [LMX adapter: math.lm2:25910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25910)
@@ -3304,7 +3304,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16753)
+- [`math.linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16753)
 
   translate existing 2d transform matrix by x factor
 
@@ -3313,7 +3313,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16753):**
 
   ```lm2
-  math\linear\cglm\glms_translate2d_x(input_m input_x)
+  math.linear\cglm\glms_translate2d_x(input_m input_x)
   ```
 
   **Implementation in header:** [affine2d.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-55) · [LMX adapter: math.lm2:16744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16744)
@@ -3324,7 +3324,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16766)
+- [`math.linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16766)
 
   translate existing 2d transform matrix by y factor
 
@@ -3333,7 +3333,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16766):**
 
   ```lm2
-  math\linear\cglm\glms_translate2d_y(input_m input_y)
+  math.linear\cglm\glms_translate2d_y(input_m input_y)
   ```
 
   **Implementation in header:** [affine2d.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-69) · [LMX adapter: math.lm2:16757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16757)
@@ -3344,7 +3344,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L27766)
+- [`math.linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L27766)
 
   creates NEW translate transform matrix by v vector
 
@@ -3353,7 +3353,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L27766):**
 
   ```lm2
-  math\linear\cglm\glms_translate_make(input_v)
+  math.linear\cglm\glms_translate_make(input_v)
   ```
 
   <a id="worked-capi_e49c93bffbd907de"></a>
@@ -3363,10 +3363,10 @@ Affine transformations and their translation, rotation and scale components.
 
   ```lm2
   ReadGlmsTranslateMake:
-      math\linear\cglm\vec3s: v
-      return: math\linear\cglm\mat4s
+      math.linear\cglm\vec3s: v
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_translate_make(v)
+          return: math.linear\cglm\glms_translate_make(v)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -3379,7 +3379,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L18835)
+- [`math.linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L18835)
 
   translate existing transform matrix by x factor
 
@@ -3388,7 +3388,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L18835):**
 
   ```lm2
-  math\linear\cglm\glms_translate_x(input_m input_x)
+  math.linear\cglm\glms_translate_x(input_m input_x)
   ```
 
   **Implementation in header:** [affine-pre.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-56) · [LMX adapter: math.lm2:18826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18826)
@@ -3399,7 +3399,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L18856)
+- [`math.linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L18856)
 
   translate existing transform matrix by y factor
 
@@ -3408,7 +3408,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L18856):**
 
   ```lm2
-  math\linear\cglm\glms_translate_y(input_m input_y)
+  math.linear\cglm\glms_translate_y(input_m input_y)
   ```
 
   **Implementation in header:** [affine-pre.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-70) · [LMX adapter: math.lm2:18847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18847)
@@ -3419,7 +3419,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L18877)
+- [`math.linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L18877)
 
   translate existing transform matrix by z factor
 
@@ -3428,7 +3428,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L18877):**
 
   ```lm2
-  math\linear\cglm\glms_translate_z(input_m input_z)
+  math.linear\cglm\glms_translate_z(input_m input_z)
   ```
 
   **Implementation in header:** [affine-pre.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=en#line-84) · [LMX adapter: math.lm2:18868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18868)
@@ -3439,7 +3439,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L19501)
+- [`math.linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L19501)
 
   translate existing transform matrix by v vector and stores result in same matrix
 
@@ -3448,7 +3448,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translated`](../../docs/core_catalog/bindings/math.lm2#L19501):**
 
   ```lm2
-  math\linear\cglm\glms_translated(input_m input_v)
+  math.linear\cglm\glms_translated(input_m input_v)
   ```
 
   **Implementation in header:** [affine-post.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-42) · [LMX adapter: math.lm2:19476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19476)
@@ -3459,7 +3459,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L18843)
+- [`math.linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L18843)
 
   translate existing transform matrix by x factor
 
@@ -3468,7 +3468,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L18843):**
 
   ```lm2
-  math\linear\cglm\glms_translated_x(input_m input_x)
+  math.linear\cglm\glms_translated_x(input_m input_x)
   ```
 
   **Implementation in header:** [affine-post.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-56) · [LMX adapter: math.lm2:18826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18826)
@@ -3479,7 +3479,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L18864)
+- [`math.linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L18864)
 
   translate existing transform matrix by y factor
 
@@ -3488,7 +3488,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L18864):**
 
   ```lm2
-  math\linear\cglm\glms_translated_y(input_m input_y)
+  math.linear\cglm\glms_translated_y(input_m input_y)
   ```
 
   **Implementation in header:** [affine-post.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-70) · [LMX adapter: math.lm2:18847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18847)
@@ -3499,7 +3499,7 @@ Affine transformations and their translation, rotation and scale components.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L18885)
+- [`math.linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L18885)
 
   translate existing transform matrix by z factor
 
@@ -3508,7 +3508,7 @@ Affine transformations and their translation, rotation and scale components.
   **Call shape [`glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L18885):**
 
   ```lm2
-  math\linear\cglm\glms_translated_z(input_m input_z)
+  math.linear\cglm\glms_translated_z(input_m input_z)
   ```
 
   **Implementation in header:** [affine-post.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=en#line-84) · [LMX adapter: math.lm2:18868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18868)

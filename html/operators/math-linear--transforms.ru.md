@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\linear`.
+Группа: `math.linear`.
 
 Перенос, поворот и масштаб строят или изменяют матрицу преобразования. Операции с суффиксом `_to` записывают результат в отдельное назначение. При составлении преобразований порядок умножения определяет конечное положение точки.
 
@@ -28,14 +28,14 @@
 | `m` | Исходная матрица преобразования 4 × 4. |
 | `t`, `r`, `s` | Выходные компоненты разложения: перенос, поворот и масштаб; `s` содержит три коэффициента масштаба. |
 
-- [`math\linear\decompose`](../../docs/core_catalog/bindings/math.lm2#L18620)
+- [`math.linear\decompose`](../../docs/core_catalog/bindings/math.lm2#L18620)
 
   разложить аффинное преобразование, TODO: извлечь коэффициенты сдвига. DON'T передает проецируемую матрицу здесь
 
   **Форма вызова [`glm_decompose`](../../docs/core_catalog/bindings/math.lm2#L18620):**
 
   ```lm2
-  math\linear\cglm\decompose(input_m input_t input_r input_s)
+  math.linear\cglm\decompose(input_m input_t input_r input_s)
   ```
 
   **Реализация в заголовке:** [affine.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-230) · [Адаптер LMX: math.lm2:18609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18609)
@@ -46,14 +46,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18265)
+- [`math.linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18265)
 
   разложить матрицу вращения (mat4) и масштабный вектор [Sx, Sy, Sz] DON'T передать здесь проецируемую матрицу
 
   **Форма вызова [`glm_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18265):**
 
   ```lm2
-  math\linear\cglm\decompose_rs(input_m input_r input_s)
+  math.linear\cglm\decompose_rs(input_m input_r input_s)
   ```
 
   **Реализация в заголовке:** [affine.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-190) · [Адаптер LMX: math.lm2:18257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18257)
@@ -64,14 +64,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18340)
+- [`math.linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18340)
 
   разложить масштабный вектор
 
   **Форма вызова [`glm_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18340):**
 
   ```lm2
-  math\linear\cglm\decompose_scalev(input_m input_s)
+  math.linear\cglm\decompose_scalev(input_m input_s)
   ```
 
   **Реализация в заголовке:** [affine.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-158) · [Адаптер LMX: math.lm2:18333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18333)
@@ -82,12 +82,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L18628)
+- [`math.linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L18628)
 
   **Форма вызова [`glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L18628):**
 
   ```lm2
-  math\linear\cglm\glmc_decompose(input_m input_t input_r input_s)
+  math.linear\cglm\glmc_decompose(input_m input_t input_r input_s)
   ```
 
   **Реализация C:** [affine.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-205)
@@ -98,12 +98,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18272)
+- [`math.linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18272)
 
   **Форма вызова [`glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18272):**
 
   ```lm2
-  math\linear\cglm\glmc_decompose_rs(input_m input_r input_s)
+  math.linear\cglm\glmc_decompose_rs(input_m input_r input_s)
   ```
 
   **Реализация C:** [affine.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-133)
@@ -114,12 +114,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18346)
+- [`math.linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18346)
 
   **Форма вызова [`glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18346):**
 
   ```lm2
-  math\linear\cglm\glmc_decompose_scalev(input_m input_s)
+  math.linear\cglm\glmc_decompose_scalev(input_m input_s)
   ```
 
   **Реализация C:** [affine.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-121)
@@ -130,14 +130,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L19610)
+- [`math.linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L19610)
 
   разложить аффинное преобразование, TODO: извлечь коэффициенты сдвига. DON'T передает проецируемую матрицу здесь
 
   **Форма вызова [`glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L19610):**
 
   ```lm2
-  math\linear\cglm\glms_decompose(input_m input_t input_r input_s)
+  math.linear\cglm\glms_decompose(input_m input_t input_r input_s)
   ```
 
   **Реализация в заголовке:** [affine.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=ru#line-194) · [Адаптер LMX: math.lm2:19599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19599)
@@ -148,14 +148,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L19446)
+- [`math.linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L19446)
 
   разложить матрицу вращения (mat4) и масштабный вектор [Sx, Sy, Sz] DON'T передать здесь проецируемую матрицу
 
   **Форма вызова [`glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L19446):**
 
   ```lm2
-  math\linear\cglm\glms_decompose_rs(input_m input_r input_s)
+  math.linear\cglm\glms_decompose_rs(input_m input_r input_s)
   ```
 
   **Реализация в заголовке:** [affine.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=ru#line-179) · [Адаптер LMX: math.lm2:19437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19437)
@@ -166,7 +166,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L13115)
+- [`math.linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L13115)
 
   разложить масштабный вектор
 
@@ -175,7 +175,7 @@
   **Форма вызова [`glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L13115):**
 
   ```lm2
-  math\linear\cglm\glms_decompose_scalev(input_m)
+  math.linear\cglm\glms_decompose_scalev(input_m)
   ```
 
   <a id="worked-capi_b88a7bfc8221aa22"></a>
@@ -185,10 +185,10 @@
 
   ```lm2
   ReadGlmsDecomposeScalev:
-      math\linear\cglm\mat4s: m
-      return: math\linear\cglm\vec3s
+      math.linear\cglm\mat4s: m
+      return: math.linear\cglm\vec3s
       run:
-          return: math\linear\cglm\glms_decompose_scalev(m)
+          return: math.linear\cglm\glms_decompose_scalev(m)
   ```
 
   При вызове `run` получим значение типа `vec3s`. Его можно передать следующему методу с таким же типом входа.
@@ -212,14 +212,14 @@
 | `ord` | Порядок осей Euler для операции с явным выбором порядка. |
 | `dest` | Место для результирующей матрицы; `glms_*` возвращает её значением. |
 
-- [`math\linear\euler`](../../docs/core_catalog/bindings/math.lm2#L21338)
+- [`math.linear\euler`](../../docs/core_catalog/bindings/math.lm2#L21338)
 
   построить матрицу вращения по углам Эйлера
 
   **Форма вызова [`glm_euler`](../../docs/core_catalog/bindings/math.lm2#L21338):**
 
   ```lm2
-  math\linear\cglm\euler(input_angles input_dest)
+  math.linear\cglm\euler(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21331)
@@ -230,14 +230,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18323)
+- [`math.linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18323)
 
   извлечь углы Эйлера (в радианах), используя порядок xyz
 
   **Форма вызова [`glm_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18323):**
 
   ```lm2
-  math\linear\cglm\euler_angles(input_m input_dest)
+  math.linear\cglm\euler_angles(input_m input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:18316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18316)
@@ -248,14 +248,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21282)
+- [`math.linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21282)
 
   построить матрицу вращения по углам Эйлера
 
   **Форма вызова [`glm_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21282):**
 
   ```lm2
-  math\linear\cglm\euler_by_order(input_angles input_ord input_dest)
+  math.linear\cglm\euler_by_order(input_angles input_ord input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-382) · [Адаптер LMX: math.lm2:21273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21273)
@@ -266,14 +266,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L10149)
+- [`math.linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L10149)
 
   type: перечисление glm_euler_seq
 
   **Форма вызова [`glm_euler_order`](../../docs/core_catalog/bindings/math.lm2#L10149):**
 
   ```lm2
-  math\linear\cglm\euler_order(input_ord)
+  math.linear\cglm\euler_order(input_ord)
   ```
 
   <details>
@@ -293,14 +293,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21345)
+- [`math.linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21345)
 
   построить матрицу вращения по углам Эйлера
 
   **Форма вызова [`glm_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21345):**
 
   ```lm2
-  math\linear\cglm\euler_xyz(input_angles input_dest)
+  math.linear\cglm\euler_xyz(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-138) · [Адаптер LMX: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21331)
@@ -311,14 +311,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21352)
+- [`math.linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21352)
 
   построить матрицу вращения по углам Эйлера
 
   **Форма вызова [`glm_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21352):**
 
   ```lm2
-  math\linear\cglm\euler_xzy(input_angles input_dest)
+  math.linear\cglm\euler_xzy(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-188) · [Адаптер LMX: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21331)
@@ -329,14 +329,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21359)
+- [`math.linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21359)
 
   построить матрицу вращения по углам Эйлера
 
   **Форма вызова [`glm_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21359):**
 
   ```lm2
-  math\linear\cglm\euler_yxz(input_angles input_dest)
+  math.linear\cglm\euler_yxz(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-227) · [Адаптер LMX: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21331)
@@ -347,14 +347,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21366)
+- [`math.linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21366)
 
   построить матрицу вращения по углам Эйлера
 
   **Форма вызова [`glm_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21366):**
 
   ```lm2
-  math\linear\cglm\euler_yzx(input_angles input_dest)
+  math.linear\cglm\euler_yzx(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-266) · [Адаптер LMX: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21331)
@@ -365,14 +365,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21373)
+- [`math.linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21373)
 
   построить матрицу вращения по углам Эйлера
 
   **Форма вызова [`glm_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21373):**
 
   ```lm2
-  math\linear\cglm\euler_zxy(input_angles input_dest)
+  math.linear\cglm\euler_zxy(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-305) · [Адаптер LMX: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21331)
@@ -383,14 +383,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21380)
+- [`math.linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21380)
 
   построить матрицу вращения по углам Эйлера
 
   **Форма вызова [`glm_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21380):**
 
   ```lm2
-  math\linear\cglm\euler_zyx(input_angles input_dest)
+  math.linear\cglm\euler_zyx(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-343) · [Адаптер LMX: math.lm2:21331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21331)
@@ -401,14 +401,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L18065)
+- [`math.linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L18065)
 
   повернуть существующую матрицу преобразования вокруг заданной оси на угол ORIGIN (0,0,0)
 
   **Форма вызова [`glm_rotate`](../../docs/core_catalog/bindings/math.lm2#L18065):**
 
   ```lm2
-  math\linear\cglm\rotate(input_m input_angle input_axis)
+  math.linear\cglm\rotate(input_m input_angle input_axis)
   ```
 
   <details>
@@ -434,14 +434,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16329)
+- [`math.linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16329)
 
   повернуть существующую матрицу 2D-преобразования вокруг оси Z на угол и сохранить результат в той же матрице
 
   **Форма вызова [`glm_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16329):**
 
   ```lm2
-  math\linear\cglm\rotate2d(input_m input_angle)
+  math.linear\cglm\rotate2d(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine2d.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-218) · [Адаптер LMX: math.lm2:16310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16310)
@@ -452,14 +452,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16336)
+- [`math.linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16336)
 
   создает матрицу вращения NEW на угол вокруг оси Z
 
   **Форма вызова [`glm_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16336):**
 
   ```lm2
-  math\linear\cglm\rotate2d_make(input_m input_angle)
+  math.linear\cglm\rotate2d_make(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine2d.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-190) · [Адаптер LMX: math.lm2:16310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16310)
@@ -470,14 +470,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16453)
+- [`math.linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16453)
 
   повернуть существующую матрицу 2D-преобразования вокруг оси Z на угол и сохранить результат в dest
 
   **Форма вызова [`glm_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16453):**
 
   ```lm2
-  math\linear\cglm\rotate2d_to(input_m input_angle input_dest)
+  math.linear\cglm\rotate2d_to(input_m input_angle input_dest)
   ```
 
   **Реализация в заголовке:** [affine2d.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-246) · [Адаптер LMX: math.lm2:16437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16437)
@@ -488,14 +488,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18456)
+- [`math.linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18456)
 
   повернуть существующее преобразование вокруг заданной оси на угол в заданной точке поворота (центре вращения)
 
   **Форма вызова [`glm_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18456):**
 
   ```lm2
-  math\linear\cglm\rotate_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\rotate_at(input_m input_pivot input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:18421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18421)
@@ -506,14 +506,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18465)
+- [`math.linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18465)
 
   создает матрицу вращения NEW по углу и оси в заданной точке
 
   **Форма вызова [`glm_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18465):**
 
   ```lm2
-  math\linear\cglm\rotate_atm(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\rotate_atm(input_m input_pivot input_angle input_axis)
   ```
 
   <details>
@@ -533,14 +533,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18073)
+- [`math.linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18073)
 
   создает матрицу вращения NEW по углу и оси
 
   **Форма вызова [`glm_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18073):**
 
   ```lm2
-  math\linear\cglm\rotate_make(input_m input_angle input_axis)
+  math.linear\cglm\rotate_make(input_m input_angle input_axis)
   ```
 
   <details>
@@ -558,14 +558,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17435)
+- [`math.linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17435)
 
   повернуть существующую матрицу преобразования вокруг оси X на угол и сохранить результат в dest
 
   **Форма вызова [`glm_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17435):**
 
   ```lm2
-  math\linear\cglm\rotate_x(input_m input_angle input_dest)
+  math.linear\cglm\rotate_x(input_m input_angle input_dest)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-144) · [Адаптер LMX: math.lm2:17405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17405)
@@ -576,14 +576,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17443)
+- [`math.linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17443)
 
   повернуть существующую матрицу преобразования вокруг оси Y на угол и сохранить результат в dest
 
   **Форма вызова [`glm_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17443):**
 
   ```lm2
-  math\linear\cglm\rotate_y(input_m input_angle input_dest)
+  math.linear\cglm\rotate_y(input_m input_angle input_dest)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:17405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17405)
@@ -594,14 +594,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17451)
+- [`math.linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17451)
 
   повернуть существующую матрицу преобразования вокруг оси Z на угол и сохранить результат в dest
 
   **Форма вызова [`glm_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17451):**
 
   ```lm2
-  math\linear\cglm\rotate_z(input_m input_angle input_dest)
+  math.linear\cglm\rotate_z(input_m input_angle input_dest)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-194) · [Адаптер LMX: math.lm2:17405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17405)
@@ -612,14 +612,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L18081)
+- [`math.linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L18081)
 
   повернуть существующую матрицу преобразования вокруг заданной оси на угол
 
   **Форма вызова [`glm_rotated`](../../docs/core_catalog/bindings/math.lm2#L18081):**
 
   ```lm2
-  math\linear\cglm\rotated(input_m input_angle input_axis)
+  math.linear\cglm\rotated(input_m input_angle input_axis)
   ```
 
   <details>
@@ -637,14 +637,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L16343)
+- [`math.linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L16343)
 
   повернуть существующую матрицу преобразования на угол
 
   **Форма вызова [`glm_rotated2d`](../../docs/core_catalog/bindings/math.lm2#L16343):**
 
   ```lm2
-  math\linear\cglm\rotated2d(input_m input_angle)
+  math.linear\cglm\rotated2d(input_m input_angle)
   ```
 
   <details>
@@ -662,14 +662,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18474)
+- [`math.linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18474)
 
   повернуть существующее преобразование вокруг заданной оси на угол в заданной точке поворота (центре вращения)
 
   **Форма вызова [`glm_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18474):**
 
   ```lm2
-  math\linear\cglm\rotated_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\rotated_at(input_m input_pivot input_angle input_axis)
   ```
 
   <details>
@@ -687,14 +687,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17459)
+- [`math.linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17459)
 
   повернуть существующую матрицу преобразования вокруг оси X на угол и сохранить результат в dest
 
   **Форма вызова [`glm_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17459):**
 
   ```lm2
-  math\linear\cglm\rotated_x(input_m input_angle input_dest)
+  math.linear\cglm\rotated_x(input_m input_angle input_dest)
   ```
 
   <details>
@@ -712,14 +712,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17467)
+- [`math.linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17467)
 
   повернуть существующую матрицу преобразования вокруг оси Y на угол и сохранить результат в dest
 
   **Форма вызова [`glm_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17467):**
 
   ```lm2
-  math\linear\cglm\rotated_y(input_m input_angle input_dest)
+  math.linear\cglm\rotated_y(input_m input_angle input_dest)
   ```
 
   <details>
@@ -737,14 +737,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17475)
+- [`math.linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17475)
 
   повернуть существующую матрицу преобразования вокруг оси Z на угол и сохранить результат в dest
 
   **Форма вызова [`glm_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17475):**
 
   ```lm2
-  math\linear\cglm\rotated_z(input_m input_angle input_dest)
+  math.linear\cglm\rotated_z(input_m input_angle input_dest)
   ```
 
   <details>
@@ -762,14 +762,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\spin`](../../docs/core_catalog/bindings/math.lm2#L18089)
+- [`math.linear\spin`](../../docs/core_catalog/bindings/math.lm2#L18089)
 
   повернуть существующую матрицу преобразования вокруг заданной оси на угол вокруг себя (не зависит от положения)
 
   **Форма вызова [`glm_spin`](../../docs/core_catalog/bindings/math.lm2#L18089):**
 
   ```lm2
-  math\linear\cglm\spin(input_m input_angle input_axis)
+  math.linear\cglm\spin(input_m input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-298) · [Адаптер LMX: math.lm2:18021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18021)
@@ -780,14 +780,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L18097)
+- [`math.linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L18097)
 
   повернуть существующую матрицу преобразования вокруг заданной оси на угол вокруг себя (не зависит от положения)
 
   **Форма вызова [`glm_spinned`](../../docs/core_catalog/bindings/math.lm2#L18097):**
 
   ```lm2
-  math\linear\cglm\spinned(input_m input_angle input_axis)
+  math.linear\cglm\spinned(input_m input_angle input_axis)
   ```
 
   <details>
@@ -805,12 +805,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L21386)
+- [`math.linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L21386)
 
   **Форма вызова [`glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L21386):**
 
   ```lm2
-  math\linear\cglm\glmc_euler(input_angles input_dest)
+  math.linear\cglm\glmc_euler(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-19)
@@ -821,12 +821,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18329)
+- [`math.linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18329)
 
   **Форма вызова [`glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18329):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_angles(input_m input_dest)
+  math.linear\cglm\glmc_euler_angles(input_m input_dest)
   ```
 
   **Реализация C:** [euler.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-13)
@@ -837,12 +837,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21269)
+- [`math.linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21269)
 
   **Форма вызова [`glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21269):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_by_order(input_angles input_axis input_dest)
+  math.linear\cglm\glmc_euler_by_order(input_angles input_axis input_dest)
   ```
 
   **Реализация C:** [euler.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-61)
@@ -853,12 +853,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21392)
+- [`math.linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21392)
 
   **Форма вызова [`glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21392):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xyz(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xyz(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-25)
@@ -869,12 +869,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21398)
+- [`math.linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21398)
 
   **Форма вызова [`glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21398):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xzy(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xzy(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-43)
@@ -885,12 +885,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21404)
+- [`math.linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21404)
 
   **Форма вызова [`glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21404):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yxz(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yxz(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-55)
@@ -901,12 +901,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21410)
+- [`math.linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21410)
 
   **Форма вызова [`glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21410):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yzx(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yzx(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-49)
@@ -917,12 +917,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21416)
+- [`math.linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21416)
 
   **Форма вызова [`glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21416):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zxy(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zxy(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-37)
@@ -933,12 +933,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21422)
+- [`math.linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21422)
 
   **Форма вызова [`glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21422):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zyx(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zyx(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-31)
@@ -949,12 +949,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L18029)
+- [`math.linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L18029)
 
   **Форма вызова [`glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L18029):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate(input_m input_angle input_axis)
+  math.linear\cglm\glmc_rotate(input_m input_angle input_axis)
   ```
 
   **Реализация C:** [affine.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-97)
@@ -965,12 +965,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16316)
+- [`math.linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16316)
 
   **Форма вызова [`glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16316):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate2d(input_m input_angle)
+  math.linear\cglm\glmc_rotate2d(input_m input_angle)
   ```
 
   **Реализация C:** [affine2d.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-73)
@@ -981,12 +981,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16322)
+- [`math.linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16322)
 
   **Форма вызова [`glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16322):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate2d_make(input_m input_angle)
+  math.linear\cglm\glmc_rotate2d_make(input_m input_angle)
   ```
 
   **Реализация C:** [affine2d.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-67)
@@ -997,12 +997,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16445)
+- [`math.linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16445)
 
   **Форма вызова [`glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16445):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate2d_to(input_m input_angle input_dest)
+  math.linear\cglm\glmc_rotate2d_to(input_m input_angle input_dest)
   ```
 
   **Реализация C:** [affine2d.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-79)
@@ -1013,12 +1013,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18431)
+- [`math.linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18431)
 
   **Форма вызова [`glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18431):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glmc_rotate_at(input_m input_pivot input_angle input_axis)
   ```
 
   **Реализация C:** [affine.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-103)
@@ -1029,12 +1029,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18439)
+- [`math.linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18439)
 
   **Форма вызова [`glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18439):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_atm(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glmc_rotate_atm(input_m input_pivot input_angle input_axis)
   ```
 
   **Реализация C:** [affine.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-109)
@@ -1045,12 +1045,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18036)
+- [`math.linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18036)
 
   **Форма вызова [`glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18036):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_make(input_m input_angle input_axis)
+  math.linear\cglm\glmc_rotate_make(input_m input_angle input_axis)
   ```
 
   **Реализация C:** [affine.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-91)
@@ -1061,12 +1061,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17487)
+- [`math.linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17487)
 
   **Форма вызова [`glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17487):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_x(input_m input_rad input_dest)
+  math.linear\cglm\glmc_rotate_x(input_m input_rad input_dest)
   ```
 
   **Реализация C:** [affine.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-73)
@@ -1077,12 +1077,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17494)
+- [`math.linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17494)
 
   **Форма вызова [`glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17494):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_y(input_m input_rad input_dest)
+  math.linear\cglm\glmc_rotate_y(input_m input_rad input_dest)
   ```
 
   **Реализация C:** [affine.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-79)
@@ -1093,12 +1093,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17501)
+- [`math.linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17501)
 
   **Форма вызова [`glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17501):**
 
   ```lm2
-  math\linear\cglm\glmc_rotate_z(input_m input_rad input_dest)
+  math.linear\cglm\glmc_rotate_z(input_m input_rad input_dest)
   ```
 
   **Реализация C:** [affine.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-85)
@@ -1109,12 +1109,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L18043)
+- [`math.linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L18043)
 
   **Форма вызова [`glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L18043):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated(input_m input_angle input_axis)
+  math.linear\cglm\glmc_rotated(input_m input_angle input_axis)
   ```
 
   **Реализация C:** [affine.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-187)
@@ -1125,12 +1125,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18447)
+- [`math.linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18447)
 
   **Форма вызова [`glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18447):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glmc_rotated_at(input_m input_pivot input_angle input_axis)
   ```
 
   **Реализация C:** [affine.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-193)
@@ -1141,12 +1141,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17413)
+- [`math.linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17413)
 
   **Форма вызова [`glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17413):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated_x(input_m input_angle input_dest)
+  math.linear\cglm\glmc_rotated_x(input_m input_angle input_dest)
   ```
 
   **Реализация C:** [affine.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-169)
@@ -1157,12 +1157,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17420)
+- [`math.linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17420)
 
   **Форма вызова [`glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17420):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated_y(input_m input_angle input_dest)
+  math.linear\cglm\glmc_rotated_y(input_m input_angle input_dest)
   ```
 
   **Реализация C:** [affine.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-175)
@@ -1173,12 +1173,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17427)
+- [`math.linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17427)
 
   **Форма вызова [`glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17427):**
 
   ```lm2
-  math\linear\cglm\glmc_rotated_z(input_m input_angle input_dest)
+  math.linear\cglm\glmc_rotated_z(input_m input_angle input_dest)
   ```
 
   **Реализация C:** [affine.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-181)
@@ -1189,12 +1189,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L18050)
+- [`math.linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L18050)
 
   **Форма вызова [`glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L18050):**
 
   ```lm2
-  math\linear\cglm\glmc_spin(input_m input_angle input_axis)
+  math.linear\cglm\glmc_spin(input_m input_angle input_axis)
   ```
 
   **Реализация C:** [affine.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-115)
@@ -1205,12 +1205,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L18057)
+- [`math.linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L18057)
 
   **Форма вызова [`glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L18057):**
 
   ```lm2
-  math\linear\cglm\glmc_spinned(input_m input_angle input_axis)
+  math.linear\cglm\glmc_spinned(input_m input_angle input_axis)
   ```
 
   **Реализация C:** [affine.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-199)
@@ -1221,7 +1221,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L13122)
+- [`math.linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L13122)
 
   извлечь углы Эйлера (в радианах), используя порядок xyz
 
@@ -1230,7 +1230,7 @@
   **Форма вызова [`glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L13122):**
 
   ```lm2
-  math\linear\cglm\glms_euler_angles(input_m)
+  math.linear\cglm\glms_euler_angles(input_m)
   ```
 
   **Реализация в заголовке:** [euler.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-52) · [Адаптер LMX: math.lm2:13108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13108)
@@ -1241,7 +1241,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L22764)
+- [`math.linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L22764)
 
   построить матрицу вращения по углам Эйлера
 
@@ -1250,7 +1250,7 @@
   **Форма вызова [`glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L22764):**
 
   ```lm2
-  math\linear\cglm\glms_euler_by_order(input_angles input_ord)
+  math.linear\cglm\glms_euler_by_order(input_angles input_ord)
   ```
 
   **Реализация в заголовке:** [euler.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-152) · [Адаптер LMX: math.lm2:22755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22755)
@@ -1261,7 +1261,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L27230)
+- [`math.linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L27230)
 
   построить матрицу вращения по углам Эйлера
 
@@ -1270,7 +1270,7 @@
   **Форма вызова [`glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L27230):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz(input_angles)
+  math.linear\cglm\glms_euler_xyz(input_angles)
   ```
 
   <a id="worked-capi_8aa101906f5ff035"></a>
@@ -1280,10 +1280,10 @@
 
   ```lm2
   ReadGlmsEulerXyz:
-      math\linear\cglm\vec3s: angles
-      return: math\linear\cglm\mat4s
+      math.linear\cglm\vec3s: angles
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_euler_xyz(angles)
+          return: math.linear\cglm\glms_euler_xyz(angles)
   ```
 
   При вызове `run` получим значение типа `mat4s`. Его можно передать следующему методу с таким же типом входа.
@@ -1296,7 +1296,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L27237)
+- [`math.linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L27237)
 
   построить матрицу вращения по углам Эйлера
 
@@ -1305,7 +1305,7 @@
   **Форма вызова [`glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L27237):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy(input_angles)
+  math.linear\cglm\glms_euler_xzy(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-80) · [Адаптер LMX: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27223)
@@ -1316,7 +1316,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L27244)
+- [`math.linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L27244)
 
   построить матрицу вращения по углам Эйлера
 
@@ -1325,7 +1325,7 @@
   **Форма вызова [`glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L27244):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz(input_angles)
+  math.linear\cglm\glms_euler_yxz(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-95) · [Адаптер LMX: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27223)
@@ -1336,7 +1336,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L27251)
+- [`math.linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L27251)
 
   построить матрицу вращения по углам Эйлера
 
@@ -1345,7 +1345,7 @@
   **Форма вызова [`glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L27251):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx(input_angles)
+  math.linear\cglm\glms_euler_yzx(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-109) · [Адаптер LMX: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27223)
@@ -1356,7 +1356,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L27258)
+- [`math.linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L27258)
 
   построить матрицу вращения по углам Эйлера
 
@@ -1365,7 +1365,7 @@
   **Форма вызова [`glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L27258):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy(input_angles)
+  math.linear\cglm\glms_euler_zxy(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-123) · [Адаптер LMX: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27223)
@@ -1376,7 +1376,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L27265)
+- [`math.linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L27265)
 
   построить матрицу вращения по углам Эйлера
 
@@ -1385,7 +1385,7 @@
   **Форма вызова [`glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L27265):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx(input_angles)
+  math.linear\cglm\glms_euler_zyx(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-137) · [Адаптер LMX: math.lm2:27223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27223)
@@ -1396,7 +1396,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L19376)
+- [`math.linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L19376)
 
   повернуть существующую матрицу преобразования вокруг заданной оси на угол
 
@@ -1405,7 +1405,7 @@
   **Форма вызова [`glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L19376):**
 
   ```lm2
-  math\linear\cglm\glms_rotate(input_m input_angle input_axis)
+  math.linear\cglm\glms_rotate(input_m input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:19365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19365)
@@ -1416,7 +1416,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16713)
+- [`math.linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16713)
 
   повернуть существующую матрицу 2D-преобразования вокруг заданной оси на угол
 
@@ -1425,7 +1425,7 @@
   **Форма вызова [`glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16713):**
 
   ```lm2
-  math\linear\cglm\glms_rotate2d(input_m input_angle)
+  math.linear\cglm\glms_rotate2d(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine2d.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-158) · [Адаптер LMX: math.lm2:16704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16704)
@@ -1436,7 +1436,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L9094)
+- [`math.linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L9094)
 
   создает NEW 2d матрицу вращения по углу и оси
 
@@ -1445,7 +1445,7 @@
   **Форма вызова [`glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L9094):**
 
   ```lm2
-  math\linear\cglm\glms_rotate2d_make(input_angle)
+  math.linear\cglm\glms_rotate2d_make(input_angle)
   ```
 
   <details>
@@ -1463,7 +1463,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16721)
+- [`math.linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16721)
 
   повернуть существующую матрицу 2D-преобразования вокруг заданной оси на угол
 
@@ -1472,7 +1472,7 @@
   **Форма вызова [`glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16721):**
 
   ```lm2
-  math\linear\cglm\glms_rotate2d_to(input_m input_angle)
+  math.linear\cglm\glms_rotate2d_to(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine2d.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-172) · [Адаптер LMX: math.lm2:16704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16704)
@@ -1483,7 +1483,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19547)
+- [`math.linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19547)
 
   повернуть существующее преобразование вокруг заданной оси на угол в заданной точке поворота (центре вращения)
 
@@ -1492,7 +1492,7 @@
   **Форма вызова [`glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19547):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glms_rotate_at(input_m input_pivot input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-164) · [Адаптер LMX: math.lm2:19534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19534)
@@ -1503,7 +1503,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L22734)
+- [`math.linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L22734)
 
   создает матрицу вращения NEW по углу и оси в заданной точке
 
@@ -1512,7 +1512,7 @@
   **Форма вызова [`glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L22734):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_atm(input_pivot input_angle input_axis)
+  math.linear\cglm\glms_rotate_atm(input_pivot input_angle input_axis)
   ```
 
   <details>
@@ -1532,7 +1532,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14596)
+- [`math.linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14596)
 
   создает матрицу вращения NEW по углу и оси
 
@@ -1541,7 +1541,7 @@
   **Форма вызова [`glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14596):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_make(input_angle input_axis)
+  math.linear\cglm\glms_rotate_make(input_angle input_axis)
   ```
 
   <details>
@@ -1559,7 +1559,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L18757)
+- [`math.linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L18757)
 
   повернуть существующую матрицу преобразования вокруг оси X на угол и сохранить результат в dest
 
@@ -1568,7 +1568,7 @@
   **Форма вызова [`glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L18757):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_x(input_m input_angle)
+  math.linear\cglm\glms_rotate_x(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-99) · [Адаптер LMX: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18748)
@@ -1579,7 +1579,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L18765)
+- [`math.linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L18765)
 
   повернуть существующую матрицу преобразования вокруг оси Y на угол и сохранить результат в dest
 
@@ -1588,7 +1588,7 @@
   **Форма вызова [`glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L18765):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_y(input_m input_angle)
+  math.linear\cglm\glms_rotate_y(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-115) · [Адаптер LMX: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18748)
@@ -1599,7 +1599,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L18773)
+- [`math.linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L18773)
 
   повернуть существующую матрицу преобразования вокруг оси Z на угол и сохранить результат в dest
 
@@ -1608,7 +1608,7 @@
   **Форма вызова [`glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L18773):**
 
   ```lm2
-  math\linear\cglm\glms_rotate_z(input_m input_angle)
+  math.linear\cglm\glms_rotate_z(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18748)
@@ -1619,7 +1619,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L19385)
+- [`math.linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L19385)
 
   повернуть существующую матрицу преобразования вокруг заданной оси на угол
 
@@ -1628,7 +1628,7 @@
   **Форма вызова [`glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L19385):**
 
   ```lm2
-  math\linear\cglm\glms_rotated(input_m input_angle input_axis)
+  math.linear\cglm\glms_rotated(input_m input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [affine-post.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:19365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19365)
@@ -1639,7 +1639,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L19557)
+- [`math.linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L19557)
 
   повернуть существующее преобразование вокруг заданной оси на угол в заданной точке поворота (центре вращения)
 
@@ -1648,7 +1648,7 @@
   **Форма вызова [`glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L19557):**
 
   ```lm2
-  math\linear\cglm\glms_rotated_at(input_m input_pivot input_angle input_axis)
+  math.linear\cglm\glms_rotated_at(input_m input_pivot input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [affine-post.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-164) · [Адаптер LMX: math.lm2:19534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19534)
@@ -1659,7 +1659,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L18781)
+- [`math.linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L18781)
 
   повернуть существующую матрицу преобразования вокруг оси X на угол и сохранить результат в dest
 
@@ -1668,7 +1668,7 @@
   **Форма вызова [`glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L18781):**
 
   ```lm2
-  math\linear\cglm\glms_rotated_x(input_m input_angle)
+  math.linear\cglm\glms_rotated_x(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine-post.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-99) · [Адаптер LMX: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18748)
@@ -1679,7 +1679,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L18789)
+- [`math.linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L18789)
 
   повернуть существующую матрицу преобразования вокруг оси Y на угол и сохранить результат в dest
 
@@ -1688,7 +1688,7 @@
   **Форма вызова [`glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L18789):**
 
   ```lm2
-  math\linear\cglm\glms_rotated_y(input_m input_angle)
+  math.linear\cglm\glms_rotated_y(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine-post.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-115) · [Адаптер LMX: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18748)
@@ -1699,7 +1699,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L18797)
+- [`math.linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L18797)
 
   повернуть существующую матрицу преобразования вокруг оси Z на угол и сохранить результат в dest
 
@@ -1708,7 +1708,7 @@
   **Форма вызова [`glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L18797):**
 
   ```lm2
-  math\linear\cglm\glms_rotated_z(input_m input_angle)
+  math.linear\cglm\glms_rotated_z(input_m input_angle)
   ```
 
   **Реализация в заголовке:** [affine-post.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:18748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18748)
@@ -1719,7 +1719,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L19394)
+- [`math.linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L19394)
 
   повернуть существующую матрицу преобразования вокруг заданной оси на угол вокруг себя (не зависит от положения)
 
@@ -1728,7 +1728,7 @@
   **Форма вызова [`glms_spin`](../../docs/core_catalog/bindings/math.lm2#L19394):**
 
   ```lm2
-  math\linear\cglm\glms_spin(input_m input_angle input_axis)
+  math.linear\cglm\glms_spin(input_m input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-179) · [Адаптер LMX: math.lm2:19365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19365)
@@ -1739,7 +1739,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L19403)
+- [`math.linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L19403)
 
   повернуть существующую матрицу преобразования вокруг заданной оси на угол вокруг себя (не зависит от положения)
 
@@ -1748,7 +1748,7 @@
   **Форма вызова [`glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L19403):**
 
   ```lm2
-  math\linear\cglm\glms_spinned(input_m input_angle input_axis)
+  math.linear\cglm\glms_spinned(input_m input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [affine-post.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-179) · [Адаптер LMX: math.lm2:19365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19365)
@@ -1768,7 +1768,7 @@
 | `dest` | Матрица результата; `glms_*` возвращает структуру значением. |
 | `mat`, `m` | Матрица для обращения на месте. Быстрые формы для жёсткого преобразования рассчитаны на поворот и перенос. |
 
-- [`math\linear\inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12893)
+- [`math.linear\inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12893)
 
   обратное ортонормированное вращение + матрица перевода (ridig-body)
 
@@ -1782,7 +1782,7 @@
   **Форма вызова [`glm_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12893):**
 
   ```lm2
-  math\linear\cglm\inv_tr(input_mat)
+  math.linear\cglm\inv_tr(input_mat)
   ```
 
   **Реализация в заголовке:** [affine-mat.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-mat.h&lang=ru#line-167) · [Адаптер LMX: math.lm2:12873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12873)
@@ -1793,14 +1793,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mul`](../../docs/core_catalog/bindings/math.lm2#L12696)
+- [`math.linear\mul`](../../docs/core_catalog/bindings/math.lm2#L12696)
 
   это похоже на glm_mat4_mul, но специализировано для аффинного преобразования.
 
   **Форма вызова [`glm_mul`](../../docs/core_catalog/bindings/math.lm2#L12696):**
 
   ```lm2
-  math\linear\cglm\mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -1822,14 +1822,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12704)
+- [`math.linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12704)
 
   это похоже на glm_mat4_mul, но специализировано для аффинного преобразования.
 
   **Форма вызова [`glm_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12704):**
 
   ```lm2
-  math\linear\cglm\mul_rot(input_m1 input_m2 input_dest)
+  math.linear\cglm\mul_rot(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -1852,12 +1852,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12877)
+- [`math.linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12877)
 
   **Форма вызова [`glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12877):**
 
   ```lm2
-  math\linear\cglm\glmc_inv_tr(input_mat)
+  math.linear\cglm\glmc_inv_tr(input_mat)
   ```
 
   **Реализация C:** [affine.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-223)
@@ -1868,14 +1868,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12673)
+- [`math.linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12673)
 
   аффинный мат
 
   **Форма вызова [`glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12673):**
 
   ```lm2
-  math\linear\cglm\glmc_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [affine.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-211)
@@ -1886,12 +1886,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12680)
+- [`math.linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12680)
 
   **Форма вызова [`glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12680):**
 
   ```lm2
-  math\linear\cglm\glmc_mul_rot(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mul_rot(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [affine.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-217)
@@ -1902,7 +1902,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13048)
+- [`math.linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13048)
 
   обратное ортонормированное вращение + матрица перевода (ridig-body)
 
@@ -1918,7 +1918,7 @@
   **Форма вызова [`glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13048):**
 
   ```lm2
-  math\linear\cglm\glms_inv_tr(input_m)
+  math.linear\cglm\glms_inv_tr(input_m)
   ```
 
   <a id="worked-capi_4d67d01b3093a633"></a>
@@ -1928,10 +1928,10 @@
 
   ```lm2
   ReadGlmsInvTr:
-      math\linear\cglm\mat4s: m
-      return: math\linear\cglm\mat4s
+      math.linear\cglm\mat4s: m
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_inv_tr(m)
+          return: math.linear\cglm\glms_inv_tr(m)
   ```
 
   При вызове `run` получим значение типа `mat4s`. Его можно передать следующему методу с таким же типом входа.
@@ -1944,7 +1944,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L13071)
+- [`math.linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L13071)
 
   это похоже на glms_mat4_mul, но специализировано для аффинного преобразования.
 
@@ -1953,7 +1953,7 @@
   **Форма вызова [`glms_mul`](../../docs/core_catalog/bindings/math.lm2#L13071):**
 
   ```lm2
-  math\linear\cglm\glms_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mul(input_m1 input_m2)
   ```
 
   <details>
@@ -1975,7 +1975,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13079)
+- [`math.linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13079)
 
   это похоже на glm_mat4_mul, но специализировано для аффинного преобразования.
 
@@ -1984,7 +1984,7 @@
   **Форма вызова [`glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13079):**
 
   ```lm2
-  math\linear\cglm\glms_mul_rot(input_m1 input_m2)
+  math.linear\cglm\glms_mul_rot(input_m1 input_m2)
   ```
 
   <details>
@@ -2016,14 +2016,14 @@
 | `v`, `s` | `v` задаёт масштаб по осям (два или три компонента), `s` — одинаковый масштаб по всем осям. |
 | `dest` | Отдельная матрица результата в формах `_to`; `glms_*` возвращает матрицу значением. |
 
-- [`math\linear\scale`](../../docs/core_catalog/bindings/math.lm2#L18388)
+- [`math.linear\scale`](../../docs/core_catalog/bindings/math.lm2#L18388)
 
   масштабирует существующую матрицу преобразования по вектору v и сохраняет результат в той же матрице
 
   **Форма вызова [`glm_scale`](../../docs/core_catalog/bindings/math.lm2#L18388):**
 
   ```lm2
-  math\linear\cglm\scale(input_m input_v)
+  math.linear\cglm\scale(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-99) · [Адаптер LMX: math.lm2:18350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18350)
@@ -2034,14 +2034,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L16564)
+- [`math.linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L16564)
 
   масштабирует существующую матрицу двумерного преобразования по вектору v и сохраняет результат в той же матрице
 
   **Форма вызова [`glm_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16564):**
 
   ```lm2
-  math\linear\cglm\scale2d(input_m input_v)
+  math.linear\cglm\scale2d(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine2d.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-153) · [Адаптер LMX: math.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16533)
@@ -2052,14 +2052,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16571)
+- [`math.linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16571)
 
   создает матрицу двумерного масштаба NEW по вектору v
 
   **Форма вызова [`glm_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16571):**
 
   ```lm2
-  math\linear\cglm\scale2d_make(input_m input_v)
+  math.linear\cglm\scale2d_make(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine2d.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-138) · [Адаптер LMX: math.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16533)
@@ -2070,14 +2070,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16627)
+- [`math.linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16627)
 
   масштабировать существующую матрицу 2D-преобразования с помощью вектора v и сохранять результат в dest
 
   **Форма вызова [`glm_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16627):**
 
   ```lm2
-  math\linear\cglm\scale2d_to(input_m input_v input_dest)
+  math.linear\cglm\scale2d_to(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [affine2d.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-116) · [Адаптер LMX: math.lm2:16604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16604)
@@ -2088,14 +2088,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16389)
+- [`math.linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16389)
 
   применяет единый масштаб к существующей матрице двумерного преобразования v = [s, s] и сохраняет результат в той же матрице
 
   **Форма вызова [`glm_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16389):**
 
   ```lm2
-  math\linear\cglm\scale2d_uni(input_m input_s)
+  math.linear\cglm\scale2d_uni(input_m input_s)
   ```
 
   **Реализация в заголовке:** [affine2d.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-172) · [Адаптер LMX: math.lm2:16363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16363)
@@ -2106,14 +2106,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L18395)
+- [`math.linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L18395)
 
   создает матрицу масштаба NEW по вектору v
 
   **Форма вызова [`glm_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18395):**
 
   ```lm2
-  math\linear\cglm\scale_make(input_m input_v)
+  math.linear\cglm\scale_make(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-83) · [Адаптер LMX: math.lm2:18350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18350)
@@ -2124,14 +2124,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L18532)
+- [`math.linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L18532)
 
   масштабировать существующую матрицу преобразования вектором v и сохранять результат в dest
 
   **Форма вызова [`glm_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18532):**
 
   ```lm2
-  math\linear\cglm\scale_to(input_m input_v input_dest)
+  math.linear\cglm\scale_to(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [affine.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-67) · [Адаптер LMX: math.lm2:18502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18502)
@@ -2142,14 +2142,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17181)
+- [`math.linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17181)
 
   применяет единый масштаб к существующей матрице преобразования v = [s, s, s] и сохраняет результат в той же матрице
 
   **Форма вызова [`glm_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17181):**
 
   ```lm2
-  math\linear\cglm\scale_uni(input_m input_s)
+  math.linear\cglm\scale_uni(input_m input_s)
   ```
 
   **Реализация в заголовке:** [affine.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-112) · [Адаптер LMX: math.lm2:17142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17142)
@@ -2160,14 +2160,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16578)
+- [`math.linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16578)
 
   масштабировать существующую матрицу двумерного преобразования с помощью вектора v
 
   **Форма вызова [`glm_scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16578):**
 
   ```lm2
-  math\linear\cglm\scaled2d(input_m input_v)
+  math.linear\cglm\scaled2d(input_m input_v)
   ```
 
   <details>
@@ -2185,14 +2185,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16396)
+- [`math.linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16396)
 
   применяет единый масштаб к существующей матрице двумерного преобразования v = [s, s]
 
   **Форма вызова [`glm_scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16396):**
 
   ```lm2
-  math\linear\cglm\scaled2d_uni(input_m input_s)
+  math.linear\cglm\scaled2d_uni(input_m input_s)
   ```
 
   <details>
@@ -2210,7 +2210,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12731)
+- [`math.linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12731)
 
   возвращает true, если матрица имеет равномерный масштаб. Это полезно для создания нормальной матрицы.
 
@@ -2219,7 +2219,7 @@
   **Форма вызова [`glm_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12731):**
 
   ```lm2
-  math\linear\cglm\uniscaled(input_m)
+  math.linear\cglm\uniscaled(input_m)
   ```
 
   **Реализация в заголовке:** [affine.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-174) · [Адаптер LMX: math.lm2:12724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12724)
@@ -2230,12 +2230,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18356)
+- [`math.linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18356)
 
   **Форма вызова [`glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18356):**
 
   ```lm2
-  math\linear\cglm\glmc_scale(input_m input_v)
+  math.linear\cglm\glmc_scale(input_m input_v)
   ```
 
   **Реализация C:** [affine.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-61)
@@ -2246,12 +2246,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16539)
+- [`math.linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16539)
 
   **Форма вызова [`glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16539):**
 
   ```lm2
-  math\linear\cglm\glmc_scale2d(input_m input_v)
+  math.linear\cglm\glmc_scale2d(input_m input_v)
   ```
 
   **Реализация C:** [affine2d.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-55)
@@ -2262,12 +2262,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16545)
+- [`math.linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16545)
 
   **Форма вызова [`glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16545):**
 
   ```lm2
-  math\linear\cglm\glmc_scale2d_make(input_m input_v)
+  math.linear\cglm\glmc_scale2d_make(input_m input_v)
   ```
 
   **Реализация C:** [affine2d.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-49)
@@ -2278,12 +2278,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16612)
+- [`math.linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16612)
 
   **Форма вызова [`glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16612):**
 
   ```lm2
-  math\linear\cglm\glmc_scale2d_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_scale2d_to(input_m input_v input_dest)
   ```
 
   **Реализация C:** [affine2d.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-43)
@@ -2294,12 +2294,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16375)
+- [`math.linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16375)
 
   **Форма вызова [`glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16375):**
 
   ```lm2
-  math\linear\cglm\glmc_scale2d_uni(input_m input_s)
+  math.linear\cglm\glmc_scale2d_uni(input_m input_s)
   ```
 
   **Реализация C:** [affine2d.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-61)
@@ -2310,12 +2310,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18362)
+- [`math.linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18362)
 
   **Форма вызова [`glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18362):**
 
   ```lm2
-  math\linear\cglm\glmc_scale_make(input_m input_v)
+  math.linear\cglm\glmc_scale_make(input_m input_v)
   ```
 
   **Реализация C:** [affine.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-49)
@@ -2326,12 +2326,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18510)
+- [`math.linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18510)
 
   **Форма вызова [`glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18510):**
 
   ```lm2
-  math\linear\cglm\glmc_scale_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_scale_to(input_m input_v input_dest)
   ```
 
   **Реализация C:** [affine.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-55)
@@ -2342,12 +2342,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17160)
+- [`math.linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17160)
 
   **Форма вызова [`glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17160):**
 
   ```lm2
-  math\linear\cglm\glmc_scale_uni(input_m input_s)
+  math.linear\cglm\glmc_scale_uni(input_m input_s)
   ```
 
   **Реализация C:** [affine.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-67)
@@ -2358,12 +2358,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12766)
+- [`math.linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12766)
 
   **Форма вызова [`glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12766):**
 
   ```lm2
-  math\linear\cglm\glmc_uniscaled(input_m)
+  math.linear\cglm\glmc_uniscaled(input_m)
   ```
 
   <a id="worked-capi_195f22cde9da583d"></a>
@@ -2373,7 +2373,7 @@
 
   ```lm2
   int: matches := 0
-  native_bool: flag := math\linear\cglm\glmc_uniscaled(m)
+  native_bool: flag := math.linear\cglm\glmc_uniscaled(m)
   if: flag
       matches += 1
   ```
@@ -2388,7 +2388,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L19485)
+- [`math.linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L19485)
 
   масштабирует существующую матрицу преобразования по вектору v и сохраняет результат в той же матрице
 
@@ -2397,7 +2397,7 @@
   **Форма вызова [`glms_scale`](../../docs/core_catalog/bindings/math.lm2#L19485):**
 
   ```lm2
-  math\linear\cglm\glms_scale(input_m input_v)
+  math.linear\cglm\glms_scale(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=ru#line-82) · [Адаптер LMX: math.lm2:19476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19476)
@@ -2408,7 +2408,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16835)
+- [`math.linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16835)
 
   масштабирует существующую матрицу двумерного преобразования по вектору v и сохраняет результат в той же матрице
 
@@ -2417,7 +2417,7 @@
   **Форма вызова [`glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16835):**
 
   ```lm2
-  math\linear\cglm\glms_scale2d(input_m input_v)
+  math.linear\cglm\glms_scale2d(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine2d.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-112) · [Адаптер LMX: math.lm2:16826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16826)
@@ -2428,7 +2428,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L25917)
+- [`math.linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L25917)
 
   создает матрицу двумерного масштаба NEW по вектору v
 
@@ -2437,7 +2437,7 @@
   **Форма вызова [`glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L25917):**
 
   ```lm2
-  math\linear\cglm\glms_scale2d_make(input_v)
+  math.linear\cglm\glms_scale2d_make(input_v)
   ```
 
   **Реализация в заголовке:** [affine2d.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-96) · [Адаптер LMX: math.lm2:25910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25910)
@@ -2448,7 +2448,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16740)
+- [`math.linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16740)
 
   применяет единый масштаб к существующей матрице двумерного преобразования v = [s, s, s] и сохраняет результат в той же матрице
 
@@ -2457,7 +2457,7 @@
   **Форма вызова [`glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16740):**
 
   ```lm2
-  math\linear\cglm\glms_scale2d_uni(input_m input_s)
+  math.linear\cglm\glms_scale2d_uni(input_m input_s)
   ```
 
   **Реализация в заголовке:** [affine2d.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-128) · [Адаптер LMX: math.lm2:16725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16725)
@@ -2468,7 +2468,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L27759)
+- [`math.linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L27759)
 
   создает матрицу масштаба NEW по вектору v
 
@@ -2477,7 +2477,7 @@
   **Форма вызова [`glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L27759):**
 
   ```lm2
-  math\linear\cglm\glms_scale_make(input_v)
+  math.linear\cglm\glms_scale_make(input_v)
   ```
 
   **Реализация в заголовке:** [affine.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=ru#line-66) · [Адаптер LMX: math.lm2:27752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27752)
@@ -2488,7 +2488,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L18822)
+- [`math.linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L18822)
 
   применяет единый масштаб к существующей матрице преобразования v = [s, s, s] и сохраняет результат в той же матрице
 
@@ -2497,7 +2497,7 @@
   **Форма вызова [`glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L18822):**
 
   ```lm2
-  math\linear\cglm\glms_scale_uni(input_m input_s)
+  math.linear\cglm\glms_scale_uni(input_m input_s)
   ```
 
   **Реализация в заголовке:** [affine.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=ru#line-98) · [Адаптер LMX: math.lm2:18801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18801)
@@ -2508,7 +2508,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13090)
+- [`math.linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13090)
 
   возвращает true, если матрица имеет равномерный масштаб. Это полезно для создания нормальной матрицы.
 
@@ -2517,7 +2517,7 @@
   **Форма вызова [`glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13090):**
 
   ```lm2
-  math\linear\cglm\glms_uniscaled(input_m)
+  math.linear\cglm\glms_uniscaled(input_m)
   ```
 
   **Реализация в заголовке:** [affine.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=ru#line-165) · [Адаптер LMX: math.lm2:13083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13083)
@@ -2537,14 +2537,14 @@
 | `v`, `x`, `y`, `z` | Вектор смещения либо его компонент по указанной оси. |
 | `dest`, `to` | Отдельная матрица результата. У форм без назначения меняется `m`; `glms_*` возвращает матрицу значением. |
 
-- [`math\linear\translate`](../../docs/core_catalog/bindings/math.lm2#L18402)
+- [`math.linear\translate`](../../docs/core_catalog/bindings/math.lm2#L18402)
 
   перевести существующую матрицу преобразования с помощью вектора v и сохранить результат в той же матрице
 
   **Форма вызова [`glm_translate`](../../docs/core_catalog/bindings/math.lm2#L18402):**
 
   ```lm2
-  math\linear\cglm\translate(input_m input_v)
+  math.linear\cglm\translate(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:18350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18350)
@@ -2555,14 +2555,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L16585)
+- [`math.linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L16585)
 
   перевести существующую матрицу 2D-преобразования с помощью вектора v и сохранить результат в той же матрице
 
   **Форма вызова [`glm_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16585):**
 
   ```lm2
-  math\linear\cglm\translate2d(input_m input_v)
+  math.linear\cglm\translate2d(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine2d.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-41) · [Адаптер LMX: math.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16533)
@@ -2573,14 +2573,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16592)
+- [`math.linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16592)
 
   создает NEW, переводит матрицу двумерного преобразования с помощью вектора v
 
   **Форма вызова [`glm_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16592):**
 
   ```lm2
-  math\linear\cglm\translate2d_make(input_m input_v)
+  math.linear\cglm\translate2d_make(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine2d.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16533)
@@ -2591,14 +2591,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16635)
+- [`math.linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16635)
 
   перевести существующую матрицу двумерного преобразования с помощью вектора v и сохранить результат в dest
 
   **Форма вызова [`glm_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16635):**
 
   ```lm2
-  math\linear\cglm\translate2d_to(input_m input_v input_dest)
+  math.linear\cglm\translate2d_to(input_m input_v input_dest)
   ```
 
   <details>
@@ -2616,14 +2616,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16407)
+- [`math.linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16407)
 
   перевести существующую матрицу 2D-преобразования на коэффициент x
 
   **Форма вызова [`glm_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16407):**
 
   ```lm2
-  math\linear\cglm\translate2d_x(input_m input_x)
+  math.linear\cglm\translate2d_x(input_m input_x)
   ```
 
   **Реализация в заголовке:** [affine2d.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:16400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16400)
@@ -2634,14 +2634,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16425)
+- [`math.linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16425)
 
   перевести существующую матрицу 2D-преобразования на коэффициент y
 
   **Форма вызова [`glm_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16425):**
 
   ```lm2
-  math\linear\cglm\translate2d_y(input_m input_y)
+  math.linear\cglm\translate2d_y(input_m input_y)
   ```
 
   **Реализация в заголовке:** [affine2d.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-86) · [Адаптер LMX: math.lm2:16418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16418)
@@ -2652,14 +2652,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L18409)
+- [`math.linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L18409)
 
   создает матрицу преобразования NEW с помощью вектора v
 
   **Форма вызова [`glm_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18409):**
 
   ```lm2
-  math\linear\cglm\translate_make(input_m input_v)
+  math.linear\cglm\translate_make(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-52) · [Адаптер LMX: math.lm2:18350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18350)
@@ -2670,14 +2670,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L18540)
+- [`math.linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L18540)
 
   перевести существующую матрицу преобразования с помощью вектора v и сохранить результат в dest
 
   **Форма вызова [`glm_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18540):**
 
   ```lm2
-  math\linear\cglm\translate_to(input_m input_v input_dest)
+  math.linear\cglm\translate_to(input_m input_v input_dest)
   ```
 
   <details>
@@ -2695,14 +2695,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L17198)
+- [`math.linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L17198)
 
   перевести существующую матрицу преобразования на коэффициент x
 
   **Форма вызова [`glm_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17198):**
 
   ```lm2
-  math\linear\cglm\translate_x(input_m input_x)
+  math.linear\cglm\translate_x(input_m input_x)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-88) · [Адаптер LMX: math.lm2:17185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17185)
@@ -2713,14 +2713,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L17222)
+- [`math.linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L17222)
 
   перевести существующую матрицу преобразования на коэффициент y
 
   **Форма вызова [`glm_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17222):**
 
   ```lm2
-  math\linear\cglm\translate_y(input_m input_y)
+  math.linear\cglm\translate_y(input_m input_y)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-106) · [Адаптер LMX: math.lm2:17209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17209)
@@ -2731,14 +2731,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L17246)
+- [`math.linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L17246)
 
   перевести существующую матрицу преобразования на коэффициент z
 
   **Форма вызова [`glm_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17246):**
 
   ```lm2
-  math\linear\cglm\translate_z(input_m input_z)
+  math.linear\cglm\translate_z(input_m input_z)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-124) · [Адаптер LMX: math.lm2:17233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17233)
@@ -2749,14 +2749,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated`](../../docs/core_catalog/bindings/math.lm2#L18416)
+- [`math.linear\translated`](../../docs/core_catalog/bindings/math.lm2#L18416)
 
   перевести существующую матрицу преобразования с помощью вектора v и сохранить результат в той же матрице
 
   **Форма вызова [`glm_translated`](../../docs/core_catalog/bindings/math.lm2#L18416):**
 
   ```lm2
-  math\linear\cglm\translated(input_m input_v)
+  math.linear\cglm\translated(input_m input_v)
   ```
 
   <details>
@@ -2774,14 +2774,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L16599)
+- [`math.linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L16599)
 
   перевести существующую матрицу преобразования с помощью вектора v и сохранить результат в той же матрице
 
   **Форма вызова [`glm_translated2d`](../../docs/core_catalog/bindings/math.lm2#L16599):**
 
   ```lm2
-  math\linear\cglm\translated2d(input_m input_v)
+  math.linear\cglm\translated2d(input_m input_v)
   ```
 
   <details>
@@ -2799,14 +2799,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L16414)
+- [`math.linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L16414)
 
   перевести существующую матрицу преобразования на коэффициент x
 
   **Форма вызова [`glm_translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L16414):**
 
   ```lm2
-  math\linear\cglm\translated2d_x(input_m input_x)
+  math.linear\cglm\translated2d_x(input_m input_x)
   ```
 
   <details>
@@ -2824,14 +2824,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L16432)
+- [`math.linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L16432)
 
   перевести существующую матрицу преобразования на коэффициент y
 
   **Форма вызова [`glm_translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L16432):**
 
   ```lm2
-  math\linear\cglm\translated2d_y(input_m input_y)
+  math.linear\cglm\translated2d_y(input_m input_y)
   ```
 
   <details>
@@ -2849,14 +2849,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L18548)
+- [`math.linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L18548)
 
   перевести существующую матрицу преобразования с помощью вектора v и сохранить результат в dest
 
   **Форма вызова [`glm_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18548):**
 
   ```lm2
-  math\linear\cglm\translated_to(input_m input_v input_dest)
+  math.linear\cglm\translated_to(input_m input_v input_dest)
   ```
 
   <details>
@@ -2876,14 +2876,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L17205)
+- [`math.linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L17205)
 
   перевести существующую матрицу преобразования на коэффициент x
 
   **Форма вызова [`glm_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17205):**
 
   ```lm2
-  math\linear\cglm\translated_x(input_m input_x)
+  math.linear\cglm\translated_x(input_m input_x)
   ```
 
   <details>
@@ -2901,14 +2901,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L17229)
+- [`math.linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L17229)
 
   перевести существующую матрицу преобразования на коэффициент y
 
   **Форма вызова [`glm_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17229):**
 
   ```lm2
-  math\linear\cglm\translated_y(input_m input_y)
+  math.linear\cglm\translated_y(input_m input_y)
   ```
 
   <details>
@@ -2926,14 +2926,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L17253)
+- [`math.linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L17253)
 
   перевести существующую матрицу преобразования на коэффициент z
 
   **Форма вызова [`glm_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17253):**
 
   ```lm2
-  math\linear\cglm\translated_z(input_m input_z)
+  math.linear\cglm\translated_z(input_m input_z)
   ```
 
   <details>
@@ -2951,12 +2951,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18368)
+- [`math.linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18368)
 
   **Форма вызова [`glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18368):**
 
   ```lm2
-  math\linear\cglm\glmc_translate(input_m input_v)
+  math.linear\cglm\glmc_translate(input_m input_v)
   ```
 
   **Реализация C:** [affine.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-25)
@@ -2967,12 +2967,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16551)
+- [`math.linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16551)
 
   **Форма вызова [`glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16551):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d(input_m input_v)
+  math.linear\cglm\glmc_translate2d(input_m input_v)
   ```
 
   **Реализация C:** [affine2d.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-25)
@@ -2983,12 +2983,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16557)
+- [`math.linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16557)
 
   **Форма вызова [`glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16557):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d_make(input_m input_v)
+  math.linear\cglm\glmc_translate2d_make(input_m input_v)
   ```
 
   **Реализация C:** [affine2d.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-13)
@@ -2999,12 +2999,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16619)
+- [`math.linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16619)
 
   **Форма вызова [`glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16619):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_translate2d_to(input_m input_v input_dest)
   ```
 
   **Реализация C:** [affine2d.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-19)
@@ -3015,12 +3015,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16353)
+- [`math.linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16353)
 
   **Форма вызова [`glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16353):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d_x(input_m input_to)
+  math.linear\cglm\glmc_translate2d_x(input_m input_to)
   ```
 
   **Реализация C:** [affine2d.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-31)
@@ -3031,12 +3031,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16359)
+- [`math.linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16359)
 
   **Форма вызова [`glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16359):**
 
   ```lm2
-  math\linear\cglm\glmc_translate2d_y(input_m input_to)
+  math.linear\cglm\glmc_translate2d_y(input_m input_to)
   ```
 
   **Реализация C:** [affine2d.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine2d.c&lang=ru#line-37)
@@ -3047,12 +3047,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18374)
+- [`math.linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18374)
 
   **Форма вызова [`glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18374):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_make(input_m input_v)
+  math.linear\cglm\glmc_translate_make(input_m input_v)
   ```
 
   **Реализация C:** [affine.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-13)
@@ -3063,12 +3063,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18517)
+- [`math.linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18517)
 
   **Форма вызова [`glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18517):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_translate_to(input_m input_v input_dest)
   ```
 
   **Реализация C:** [affine.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-19)
@@ -3079,12 +3079,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17126)
+- [`math.linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17126)
 
   **Форма вызова [`glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17126):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_x(input_m input_to)
+  math.linear\cglm\glmc_translate_x(input_m input_to)
   ```
 
   **Реализация C:** [affine.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-31)
@@ -3095,12 +3095,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17132)
+- [`math.linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17132)
 
   **Форма вызова [`glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17132):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_y(input_m input_to)
+  math.linear\cglm\glmc_translate_y(input_m input_to)
   ```
 
   **Реализация C:** [affine.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-37)
@@ -3111,12 +3111,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17138)
+- [`math.linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17138)
 
   **Форма вызова [`glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17138):**
 
   ```lm2
-  math\linear\cglm\glmc_translate_z(input_m input_to)
+  math.linear\cglm\glmc_translate_z(input_m input_to)
   ```
 
   **Реализация C:** [affine.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-43)
@@ -3127,14 +3127,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18381)
+- [`math.linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18381)
 
   аффинная почта
 
   **Форма вызова [`glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18381):**
 
   ```lm2
-  math\linear\cglm\glmc_translated(input_m input_v)
+  math.linear\cglm\glmc_translated(input_m input_v)
   ```
 
   **Реализация C:** [affine.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-139)
@@ -3145,12 +3145,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18524)
+- [`math.linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18524)
 
   **Форма вызова [`glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18524):**
 
   ```lm2
-  math\linear\cglm\glmc_translated_to(input_m input_v input_dest)
+  math.linear\cglm\glmc_translated_to(input_m input_v input_dest)
   ```
 
   **Реализация C:** [affine.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-145)
@@ -3161,12 +3161,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17191)
+- [`math.linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17191)
 
   **Форма вызова [`glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17191):**
 
   ```lm2
-  math\linear\cglm\glmc_translated_x(input_m input_x)
+  math.linear\cglm\glmc_translated_x(input_m input_x)
   ```
 
   **Реализация C:** [affine.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-151)
@@ -3177,12 +3177,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17215)
+- [`math.linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17215)
 
   **Форма вызова [`glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17215):**
 
   ```lm2
-  math\linear\cglm\glmc_translated_y(input_m input_y)
+  math.linear\cglm\glmc_translated_y(input_m input_y)
   ```
 
   **Реализация C:** [affine.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-157)
@@ -3193,12 +3193,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17239)
+- [`math.linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17239)
 
   **Форма вызова [`glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17239):**
 
   ```lm2
-  math\linear\cglm\glmc_translated_z(input_m input_z)
+  math.linear\cglm\glmc_translated_z(input_m input_z)
   ```
 
   **Реализация C:** [affine.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faffine.c&lang=ru#line-163)
@@ -3209,7 +3209,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L19493)
+- [`math.linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L19493)
 
   перевести существующую матрицу преобразования с помощью вектора v и сохранить результат в той же матрице
 
@@ -3218,7 +3218,7 @@
   **Форма вызова [`glms_translate`](../../docs/core_catalog/bindings/math.lm2#L19493):**
 
   ```lm2
-  math\linear\cglm\glms_translate(input_m input_v)
+  math.linear\cglm\glms_translate(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:19476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19476)
@@ -3229,7 +3229,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16843)
+- [`math.linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16843)
 
   перевести существующую матрицу 2D-преобразования с помощью вектора v и сохранить результат в той же матрице
 
@@ -3238,7 +3238,7 @@
   **Форма вызова [`glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16843):**
 
   ```lm2
-  math\linear\cglm\glms_translate2d(input_m input_v)
+  math.linear\cglm\glms_translate2d(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine2d.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-41) · [Адаптер LMX: math.lm2:16826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16826)
@@ -3249,7 +3249,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L25924)
+- [`math.linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L25924)
 
   создает NEW, переводит матрицу двумерного преобразования с помощью вектора v
 
@@ -3258,7 +3258,7 @@
   **Форма вызова [`glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L25924):**
 
   ```lm2
-  math\linear\cglm\glms_translate2d_make(input_v)
+  math.linear\cglm\glms_translate2d_make(input_v)
   ```
 
   **Реализация в заголовке:** [affine2d.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-82) · [Адаптер LMX: math.lm2:25910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25910)
@@ -3269,7 +3269,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16753)
+- [`math.linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16753)
 
   перевести существующую матрицу 2D-преобразования на коэффициент x
 
@@ -3278,7 +3278,7 @@
   **Форма вызова [`glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16753):**
 
   ```lm2
-  math\linear\cglm\glms_translate2d_x(input_m input_x)
+  math.linear\cglm\glms_translate2d_x(input_m input_x)
   ```
 
   **Реализация в заголовке:** [affine2d.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-55) · [Адаптер LMX: math.lm2:16744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16744)
@@ -3289,7 +3289,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16766)
+- [`math.linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16766)
 
   перевести существующую матрицу 2D-преобразования на коэффициент y
 
@@ -3298,7 +3298,7 @@
   **Форма вызова [`glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16766):**
 
   ```lm2
-  math\linear\cglm\glms_translate2d_y(input_m input_y)
+  math.linear\cglm\glms_translate2d_y(input_m input_y)
   ```
 
   **Реализация в заголовке:** [affine2d.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-69) · [Адаптер LMX: math.lm2:16757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16757)
@@ -3309,7 +3309,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L27766)
+- [`math.linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L27766)
 
   создает матрицу преобразования NEW с помощью вектора v
 
@@ -3318,7 +3318,7 @@
   **Форма вызова [`glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L27766):**
 
   ```lm2
-  math\linear\cglm\glms_translate_make(input_v)
+  math.linear\cglm\glms_translate_make(input_v)
   ```
 
   <a id="worked-capi_e49c93bffbd907de"></a>
@@ -3328,10 +3328,10 @@
 
   ```lm2
   ReadGlmsTranslateMake:
-      math\linear\cglm\vec3s: v
-      return: math\linear\cglm\mat4s
+      math.linear\cglm\vec3s: v
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_translate_make(v)
+          return: math.linear\cglm\glms_translate_make(v)
   ```
 
   При вызове `run` получим значение типа `mat4s`. Его можно передать следующему методу с таким же типом входа.
@@ -3344,7 +3344,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L18835)
+- [`math.linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L18835)
 
   перевести существующую матрицу преобразования на коэффициент x
 
@@ -3353,7 +3353,7 @@
   **Форма вызова [`glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L18835):**
 
   ```lm2
-  math\linear\cglm\glms_translate_x(input_m input_x)
+  math.linear\cglm\glms_translate_x(input_m input_x)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:18826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18826)
@@ -3364,7 +3364,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L18856)
+- [`math.linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L18856)
 
   перевести существующую матрицу преобразования на коэффициент y
 
@@ -3373,7 +3373,7 @@
   **Форма вызова [`glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L18856):**
 
   ```lm2
-  math\linear\cglm\glms_translate_y(input_m input_y)
+  math.linear\cglm\glms_translate_y(input_m input_y)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:18847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18847)
@@ -3384,7 +3384,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L18877)
+- [`math.linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L18877)
 
   перевести существующую матрицу преобразования на коэффициент z
 
@@ -3393,7 +3393,7 @@
   **Форма вызова [`glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L18877):**
 
   ```lm2
-  math\linear\cglm\glms_translate_z(input_m input_z)
+  math.linear\cglm\glms_translate_z(input_m input_z)
   ```
 
   **Реализация в заголовке:** [affine-pre.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-pre.h&lang=ru#line-84) · [Адаптер LMX: math.lm2:18868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18868)
@@ -3404,7 +3404,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L19501)
+- [`math.linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L19501)
 
   перевести существующую матрицу преобразования с помощью вектора v и сохранить результат в той же матрице
 
@@ -3413,7 +3413,7 @@
   **Форма вызова [`glms_translated`](../../docs/core_catalog/bindings/math.lm2#L19501):**
 
   ```lm2
-  math\linear\cglm\glms_translated(input_m input_v)
+  math.linear\cglm\glms_translated(input_m input_v)
   ```
 
   **Реализация в заголовке:** [affine-post.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:19476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19476)
@@ -3424,7 +3424,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L18843)
+- [`math.linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L18843)
 
   перевести существующую матрицу преобразования на коэффициент x
 
@@ -3433,7 +3433,7 @@
   **Форма вызова [`glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L18843):**
 
   ```lm2
-  math\linear\cglm\glms_translated_x(input_m input_x)
+  math.linear\cglm\glms_translated_x(input_m input_x)
   ```
 
   **Реализация в заголовке:** [affine-post.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:18826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18826)
@@ -3444,7 +3444,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L18864)
+- [`math.linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L18864)
 
   перевести существующую матрицу преобразования на коэффициент y
 
@@ -3453,7 +3453,7 @@
   **Форма вызова [`glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L18864):**
 
   ```lm2
-  math\linear\cglm\glms_translated_y(input_m input_y)
+  math.linear\cglm\glms_translated_y(input_m input_y)
   ```
 
   **Реализация в заголовке:** [affine-post.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:18847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18847)
@@ -3464,7 +3464,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L18885)
+- [`math.linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L18885)
 
   перевести существующую матрицу преобразования на коэффициент z
 
@@ -3473,7 +3473,7 @@
   **Форма вызова [`glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L18885):**
 
   ```lm2
-  math\linear\cglm\glms_translated_z(input_m input_z)
+  math.linear\cglm\glms_translated_z(input_m input_z)
   ```
 
   **Реализация в заголовке:** [affine-post.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-post.h&lang=ru#line-84) · [Адаптер LMX: math.lm2:18868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18868)

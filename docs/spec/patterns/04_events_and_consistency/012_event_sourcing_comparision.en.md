@@ -18,7 +18,7 @@ EventMessage:
     int: expected delta
     return: int
     balance:
-        @: events := node\@\store\read()
+        @: events := up.@\store\read()
         int: result := 0, i := 0
         while: i < length(events)
             result += events[i]
@@ -26,7 +26,7 @@ EventMessage:
         return: result
     append:
         throws: Conflict
-        if: !node\@\store\append(expected delta)
+        if: !up.@\store\append(expected delta)
             throw: Conflict()
         return: balance()
 ```

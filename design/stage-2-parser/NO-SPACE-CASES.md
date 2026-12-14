@@ -3,6 +3,13 @@
 Status: catalogue for the author's review. Nothing in the parser or in the grammar is changed by this file. Every
 case below is marked **today's parse kept until the author's review**.
 
+**Service bases, 13 Dec.** The author subsequently specified `up.`, `sys.` and `math.` as service bases;
+bare `up`, `sys`, `math` and `node` remain ordinary names. `up.` and `math.` may stand alone, and
+`sys.` may do so where admissible. In `f(math. other)` the space starts another field; `copy: math.`
+uses the standalone base. `up.(1)int\field` is a service selection, whereas `up\var` is an ordinary
+path. There is no general dotted-path rule. The cases below retain their original P0 evidence, including
+`c.*`, `py.*`, quoted forms, decimals, `.:` and `1.(2)`; they are not a run of this later rule.
+
 Scope: the spacing families and cases of the parser corpus (`tests/parser/current`, records added on 8 December 2026
 under «spacing families») and the grammar sections they cite. Work plan: stage 2, commit c87cc1681.
 
@@ -167,7 +174,7 @@ built parser matches that code is not checked here.
 - A: `x: 1.` — tree: derived, atom `1.` (html/LMX_grammar.en.md#numbers, "1.3 Numbers" lists `1.` among the decimal forms).
 - B: `x: 1 .` — tree: derived, atoms `1` and `.`. Nearest recorded shape: `depth_kept_dot_with_spaces` (`x: a . b`
   gives the atom `.`).
-- Rule: html/LMX_grammar.en.md#numbers, "1.3 Numbers" (decimal forms) and html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier" (`.(` is the only dot form that binds to what follows).
+- Rule: html/LMX_grammar.en.md#numbers, "1.3 Numbers" (decimal forms) and html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier". The author also defines the service bases `up.`, `sys.` and `math.`; they are not a general dotted path.
 - Meaning: **language** (number spelling).
 - Status: **today's parse kept until the author's review.**
 

@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_tinyspline.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\spline](../bindings/math.lm2#L38187).
+Адаптеры: [math.spline](../bindings/math.lm2#L38187).
 
 Версия: `0.6.0`.
 Записей: **106**; кандидатов вызова: **89**; scalar prototypes: **0**.
 
-Пакеты: `math\spline`.
+Пакеты: `math.spline`.
 CMake: `LMX::tinyspline`.
 
 | Категория | Записи |

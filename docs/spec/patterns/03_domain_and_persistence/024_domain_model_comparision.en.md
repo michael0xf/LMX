@@ -20,13 +20,13 @@ Account:
     return: int
     debit:
         throws: Funds
-        if: amount < 0 || amount > node\int\balance
+        if: amount < 0 || amount > up.int\balance
             throw: Funds()
-        node\int\balance -= amount
-        return: node\int\balance
+        up.int\balance -= amount
+        return: up.int\balance
 ```
 
-node\balance is the explicit domain state of the selected instance. An ordinary balance := ... would change the local call location.
+up.balance is the explicit domain state of the selected instance. An ordinary balance := ... would change the local call location.
 
 [Standalone listing](examples/lmx/024_domain_model.lm3)
 

@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\linear`.
+Группа: `math.linear`.
 
 Векторные операции сгруппированы по числу компонентов. `dot` возвращает скаляр; трёхмерный `cross` — векторное произведение, а двумерный — величину `a₀b₁ − a₁b₀`. Варианты `glm_`, `glmc_` и `glms_` предоставляют разные формы одного семейства интерфейсов.
 
@@ -34,12 +34,12 @@
 | `n`, `eta`, `angle`, `axis` | В отражении `n` — нормаль, в преломлении `eta` — отношение показателей преломления. `angle` измеряется в радианах; `axis` задаёт ось поворота. |
 | `dst`, `len`, `mask` | `pack`/`unpack` преобразуют `len` векторов между массивами и структурами, записывая `dst`; `mask` выбирает компоненты для `swizzle`. |
 
-- [`math\linear\glms_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L27089)
+- [`math.linear\glms_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L27089)
 
   **Форма вызова [`glms_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L27089):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_add(input_a input_b)
+  math.linear\cglm\glms_vec3_add(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-279) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -50,12 +50,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L26999)
+- [`math.linear\glms_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L26999)
 
   **Форма вызова [`glms_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L26999):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_addadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_addadd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-416) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -66,12 +66,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_addadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L22591)
+- [`math.linear\glms_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L22591)
 
   **Форма вызова [`glms_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L22591):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_adds(input_a input_s)
+  math.linear\cglm\glms_vec3_adds(input_a input_s)
   ```
 
   **Реализация в заголовке:** [vec3.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-294) · [Адаптер LMX: math.lm2:22583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22583)
@@ -82,12 +82,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_adds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22583)
 
-- [`math\linear\glms_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L27007)
+- [`math.linear\glms_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L27007)
 
   **Форма вызова [`glms_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L27007):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_addsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_addsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-528) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -98,12 +98,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_addsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L27183)
+- [`math.linear\glms_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L27183)
 
   **Форма вызова [`glms_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L27183):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_angle(input_a input_b)
+  math.linear\cglm\glms_vec3_angle(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-676) · [Адаптер LMX: math.lm2:27169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27169)
@@ -114,12 +114,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_angle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27169)
 
-- [`math\linear\glms_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L9996)
+- [`math.linear\glms_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L9996)
 
   **Форма вызова [`glms_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L9996):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_broadcast(input_val)
+  math.linear\cglm\glms_vec3_broadcast(input_val)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:9991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9991)
@@ -130,12 +130,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L27095)
+- [`math.linear\glms_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L27095)
 
   **Форма вызова [`glms_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L27095):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_center(input_a input_b)
+  math.linear\cglm\glms_vec3_center(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-755) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -146,12 +146,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_center)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L22694)
+- [`math.linear\glms_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L22694)
 
   **Форма вызова [`glms_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L22694):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\glms_vec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Реализация в заголовке:** [vec3.h:841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-841) · [Адаптер LMX: math.lm2:22683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22683)
@@ -162,12 +162,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_clamp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22683)
 
-- [`math\linear\glms_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L27101)
+- [`math.linear\glms_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L27101)
 
   **Форма вызова [`glms_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L27101):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_cross(input_a input_b)
+  math.linear\cglm\glms_vec3_cross(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-645) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -178,12 +178,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное произведение](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_cross)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L27109)
+- [`math.linear\glms_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L27109)
 
   **Форма вызова [`glms_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L27109):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_crossn(input_a input_b)
+  math.linear\cglm\glms_vec3_crossn(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-660) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -194,12 +194,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное произведение](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_crossn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L27191)
+- [`math.linear\glms_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L27191)
 
   **Форма вызова [`glms_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L27191):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_distance(input_a input_b)
+  math.linear\cglm\glms_vec3_distance(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-770) · [Адаптер LMX: math.lm2:27169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27169)
@@ -210,12 +210,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Евклидова метрика](https://ru.wikipedia.org/wiki/%D0%95%D0%B2%D0%BA%D0%BB%D0%B8%D0%B4%D0%BE%D0%B2%D0%B0_%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B0) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_distance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27169)
 
-- [`math\linear\glms_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L27199)
+- [`math.linear\glms_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L27199)
 
   **Форма вызова [`glms_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L27199):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_distance2(input_a input_b)
+  math.linear\cglm\glms_vec3_distance2(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-783) · [Адаптер LMX: math.lm2:27169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27169)
@@ -226,12 +226,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Евклидова метрика](https://ru.wikipedia.org/wiki/%D0%95%D0%B2%D0%BA%D0%BB%D0%B8%D0%B4%D0%BE%D0%B2%D0%B0_%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B0) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_distance2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27169)
 
-- [`math\linear\glms_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L27115)
+- [`math.linear\glms_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L27115)
 
   **Форма вызова [`glms_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L27115):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_div(input_a input_b)
+  math.linear\cglm\glms_vec3_div(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-384) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -242,12 +242,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L22598)
+- [`math.linear\glms_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L22598)
 
   **Форма вызова [`glms_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L22598):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_divs(input_a input_s)
+  math.linear\cglm\glms_vec3_divs(input_a input_s)
   ```
 
   **Реализация в заголовке:** [vec3.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-399) · [Адаптер LMX: math.lm2:22583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22583)
@@ -258,12 +258,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_divs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22583)
 
-- [`math\linear\glms_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L27207)
+- [`math.linear\glms_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L27207)
 
   **Форма вызова [`glms_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L27207):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_dot(input_a input_b)
+  math.linear\cglm\glms_vec3_dot(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-197) · [Адаптер LMX: math.lm2:27169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27169)
@@ -274,12 +274,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Скалярное произведение](https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%B0%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_dot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27169)
 
-- [`math\linear\glms_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L22643)
+- [`math.linear\glms_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L22643)
 
   **Форма вызова [`glms_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L22643):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eq(input_v input_val)
+  math.linear\cglm\glms_vec3_eq(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-84) · [Адаптер LMX: math.lm2:22635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22635)
@@ -290,12 +290,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27690)
+- [`math.linear\glms_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27690)
 
   **Форма вызова [`glms_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27690):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eq_all(input_v)
+  math.linear\cglm\glms_vec3_eq_all(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-107) · [Адаптер LMX: math.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27684)
@@ -306,12 +306,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22651)
+- [`math.linear\glms_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22651)
 
   **Форма вызова [`glms_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22651):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eq_eps(input_v input_val)
+  math.linear\cglm\glms_vec3_eq_eps(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-96) · [Адаптер LMX: math.lm2:22635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22635)
@@ -322,12 +322,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L27157)
+- [`math.linear\glms_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L27157)
 
   **Форма вызова [`glms_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L27157):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eqv(input_a input_b)
+  math.linear\cglm\glms_vec3_eqv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27149)
@@ -338,12 +338,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L27165)
+- [`math.linear\glms_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L27165)
 
   **Форма вызова [`glms_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L27165):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_eqv_eps(input_a input_b)
+  math.linear\cglm\glms_vec3_eqv_eps(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27149)
@@ -354,12 +354,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L27590)
+- [`math.linear\glms_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L27590)
 
   **Форма вызова [`glms_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L27590):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_faceforward(input_n input_v input_nref)
+  math.linear\cglm\glms_vec3_faceforward(input_n input_v input_nref)
   ```
 
   **Реализация в заголовке:** [vec3.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-1091) · [Адаптер LMX: math.lm2:27580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27580)
@@ -370,12 +370,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_faceforward)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27580)
 
-- [`math\linear\glms_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L10001)
+- [`math.linear\glms_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L10001)
 
   **Форма вызова [`glms_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L10001):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_fill(input_val)
+  math.linear\cglm\glms_vec3_fill(input_val)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:9991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9991)
@@ -386,12 +386,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_flipsign`](../../docs/core_catalog/bindings/math.lm2#L27632)
+- [`math.linear\glms_vec3_flipsign`](../../docs/core_catalog/bindings/math.lm2#L27632)
 
   **Форма вызова [`glms_vec3_flipsign`](../../docs/core_catalog/bindings/math.lm2#L27632):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_flipsign(input_v)
+  math.linear\cglm\glms_vec3_flipsign(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-605) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
@@ -402,12 +402,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_flipsign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
 
-- [`math\linear\glms_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L27638)
+- [`math.linear\glms_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L27638)
 
   **Форма вызова [`glms_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L27638):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_floor(input_v)
+  math.linear\cglm\glms_vec3_floor(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-245) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
@@ -418,12 +418,12 @@
 
   **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L27643)
+- [`math.linear\glms_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L27643)
 
   **Форма вызова [`glms_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L27643):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_fract(input_v)
+  math.linear\cglm\glms_vec3_fract(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-231) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
@@ -434,12 +434,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L27715)
+- [`math.linear\glms_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L27715)
 
   **Форма вызова [`glms_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L27715):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_hadd(input_v)
+  math.linear\cglm\glms_vec3_hadd(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
@@ -450,12 +450,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L27695)
+- [`math.linear\glms_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L27695)
 
   **Форма вызова [`glms_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L27695):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_isinf(input_v)
+  math.linear\cglm\glms_vec3_isinf(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-177) · [Адаптер LMX: math.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27684)
@@ -466,12 +466,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L27700)
+- [`math.linear\glms_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L27700)
 
   **Форма вызова [`glms_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L27700):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_isnan(input_v)
+  math.linear\cglm\glms_vec3_isnan(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-165) · [Адаптер LMX: math.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27684)
@@ -482,12 +482,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27706)
+- [`math.linear\glms_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27706)
 
   **Форма вызова [`glms_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27706):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_isvalid(input_v)
+  math.linear\cglm\glms_vec3_isvalid(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-189) · [Адаптер LMX: math.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27684)
@@ -498,12 +498,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L22909)
+- [`math.linear\glms_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L22909)
 
   **Форма вызова [`glms_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L22909):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_lerp(input_from input_to input_t)
+  math.linear\cglm\glms_vec3_lerp(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec3.h:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-858) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
@@ -514,12 +514,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_lerp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
 
-- [`math\linear\glms_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L22919)
+- [`math.linear\glms_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L22919)
 
   **Форма вызова [`glms_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L22919):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_lerpc(input_from input_to input_t)
+  math.linear\cglm\glms_vec3_lerpc(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec3.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-876) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
@@ -530,12 +530,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_lerpc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
 
-- [`math\linear\glms_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L9008)
+- [`math.linear\glms_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L9008)
 
   **Форма вызова [`glms_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L9008):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_make(input_src)
+  math.linear\cglm\glms_vec3_make(input_src)
   ```
 
   **Реализация в заголовке:** [vec3.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-1073) · [Адаптер LMX: math.lm2:9002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9002)
@@ -546,12 +546,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_make)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:9002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9002)
 
-- [`math\linear\glms_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L27720)
+- [`math.linear\glms_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L27720)
 
   **Форма вызова [`glms_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L27720):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_max(input_v)
+  math.linear\cglm\glms_vec3_max(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-142) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
@@ -562,12 +562,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L27015)
+- [`math.linear\glms_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L27015)
 
   **Форма вызова [`glms_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L27015):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_maxadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_maxadd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-480) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -578,12 +578,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_maxadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L27023)
+- [`math.linear\glms_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L27023)
 
   **Форма вызова [`glms_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L27023):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_maxsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_maxsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-576) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -594,12 +594,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_maxsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L27121)
+- [`math.linear\glms_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L27121)
 
   **Форма вызова [`glms_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L27121):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_maxv(input_a input_b)
+  math.linear\cglm\glms_vec3_maxv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-796) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -610,12 +610,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_maxv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L27725)
+- [`math.linear\glms_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L27725)
 
   **Форма вызова [`glms_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L27725):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_min(input_v)
+  math.linear\cglm\glms_vec3_min(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-153) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
@@ -626,12 +626,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L27031)
+- [`math.linear\glms_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L27031)
 
   **Форма вызова [`glms_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L27031):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_minadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_minadd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-496) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -642,12 +642,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_minadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L27039)
+- [`math.linear\glms_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L27039)
 
   **Форма вызова [`glms_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L27039):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_minsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_minsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-592) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -658,12 +658,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_minsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L27127)
+- [`math.linear\glms_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L27127)
 
   **Форма вызова [`glms_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L27127):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_minv(input_a input_b)
+  math.linear\cglm\glms_vec3_minv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-811) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -674,12 +674,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_minv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L22926)
+- [`math.linear\glms_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L22926)
 
   **Форма вызова [`glms_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L22926):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mix(input_from input_to input_t)
+  math.linear\cglm\glms_vec3_mix(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec3.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-894) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
@@ -690,12 +690,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_mix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
 
-- [`math\linear\glms_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L22936)
+- [`math.linear\glms_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L22936)
 
   **Форма вызова [`glms_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L22936):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mixc(input_from input_to input_t)
+  math.linear\cglm\glms_vec3_mixc(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec3.h:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-912) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
@@ -706,12 +706,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_mixc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
 
-- [`math\linear\glms_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L22663)
+- [`math.linear\glms_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L22663)
 
   **Форма вызова [`glms_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L22663):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mods(input_v input_s)
+  math.linear\cglm\glms_vec3_mods(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-260) · [Адаптер LMX: math.lm2:22655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22655)
@@ -722,12 +722,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L27133)
+- [`math.linear\glms_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L27133)
 
   **Форма вызова [`glms_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L27133):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mul(input_a input_b)
+  math.linear\cglm\glms_vec3_mul(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-339) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -738,12 +738,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L27047)
+- [`math.linear\glms_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L27047)
 
   **Форма вызова [`glms_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L27047):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_muladd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_muladd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-448) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -754,12 +754,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_muladd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L22710)
+- [`math.linear\glms_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L22710)
 
   **Форма вызова [`glms_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L22710):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_muladds(input_a input_s input_dest)
+  math.linear\cglm\glms_vec3_muladds(input_a input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-464) · [Адаптер LMX: math.lm2:22699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22699)
@@ -770,12 +770,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_muladds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22699)
 
-- [`math\linear\glms_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L27055)
+- [`math.linear\glms_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L27055)
 
   **Форма вызова [`glms_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L27055):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mulsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_mulsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-544) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -786,12 +786,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_mulsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L22719)
+- [`math.linear\glms_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L22719)
 
   **Форма вызова [`glms_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L22719):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_vec3_mulsubs(input_a input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-560) · [Адаптер LMX: math.lm2:22699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22699)
@@ -802,12 +802,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_mulsubs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22699)
 
-- [`math\linear\glms_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L27648)
+- [`math.linear\glms_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L27648)
 
   **Форма вызова [`glms_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L27648):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_negate(input_v)
+  math.linear\cglm\glms_vec3_negate(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-618) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
@@ -818,12 +818,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_negate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
 
-- [`math\linear\glms_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L27730)
+- [`math.linear\glms_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L27730)
 
   **Форма вызова [`glms_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L27730):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_norm(input_v)
+  math.linear\cglm\glms_vec3_norm(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-227) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
@@ -834,12 +834,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_norm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
 
-- [`math\linear\glms_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L27736)
+- [`math.linear\glms_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L27736)
 
   **Форма вызова [`glms_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L27736):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_norm2(input_v)
+  math.linear\cglm\glms_vec3_norm2(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-214) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
@@ -850,12 +850,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_norm2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
 
-- [`math\linear\glms_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L27742)
+- [`math.linear\glms_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L27742)
 
   **Форма вызова [`glms_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L27742):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_norm_inf(input_v)
+  math.linear\cglm\glms_vec3_norm_inf(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-266) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
@@ -866,12 +866,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_norm_inf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
 
-- [`math\linear\glms_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L27748)
+- [`math.linear\glms_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L27748)
 
   **Форма вызова [`glms_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L27748):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_norm_one(input_v)
+  math.linear\cglm\glms_vec3_norm_one(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-247) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
@@ -882,12 +882,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_norm_one)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27710)
 
-- [`math\linear\glms_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L27653)
+- [`math.linear\glms_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L27653)
 
   **Форма вызова [`glms_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L27653):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_normalize(input_v)
+  math.linear\cglm\glms_vec3_normalize(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-631) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
@@ -898,12 +898,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Единичный вектор](https://ru.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
 
-- [`math\linear\glms_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L24505)
+- [`math.linear\glms_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L24505)
 
   **Форма вызова [`glms_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L24505):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_one()
+  math.linear\cglm\glms_vec3_one()
   ```
 
   **Реализация в заголовке:** [vec3.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-181) · [Адаптер LMX: math.lm2:24500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24500)
@@ -914,12 +914,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L27659)
+- [`math.linear\glms_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L27659)
 
   **Форма вызова [`glms_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L27659):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_ortho(input_v)
+  math.linear\cglm\glms_vec3_ortho(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-825) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
@@ -930,12 +930,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: 3D projection (англ.)](https://en.wikipedia.org/wiki/3D_projection) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Википедия: Компьютерная графика](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_ortho)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
 
-- [`math\linear\glms_vec3_pack`](../../docs/core_catalog/bindings/math.lm2#L22578)
+- [`math.linear\glms_vec3_pack`](../../docs/core_catalog/bindings/math.lm2#L22578)
 
   **Форма вызова [`glms_vec3_pack`](../../docs/core_catalog/bindings/math.lm2#L22578):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_pack(input_dst input_src input_len)
+  math.linear\cglm\glms_vec3_pack(input_dst input_src input_len)
   ```
 
   **Реализация в заголовке:** [vec3.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:22567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22567)
@@ -946,12 +946,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_pack)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22567)
 
-- [`math\linear\glms_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L22403)
+- [`math.linear\glms_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L22403)
 
   **Форма вызова [`glms_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L22403):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_print(input_vec input_ostream)
+  math.linear\cglm\glms_vec3_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=ru#line-63) · [Адаптер LMX: math.lm2:22397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22397)
@@ -962,12 +962,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L27139)
+- [`math.linear\glms_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L27139)
 
   **Форма вызова [`glms_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L27139):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_proj(input_a input_b)
+  math.linear\cglm\glms_vec3_proj(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-740) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -978,12 +978,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_proj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L27776)
+- [`math.linear\glms_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L27776)
 
   **Форма вызова [`glms_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L27776):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_reflect(input_v input_n)
+  math.linear\cglm\glms_vec3_reflect(input_v input_n)
   ```
 
   **Реализация в заголовке:** [vec3.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-1106) · [Адаптер LMX: math.lm2:27770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27770)
@@ -994,12 +994,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L22984)
+- [`math.linear\glms_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L22984)
 
   **Форма вызова [`glms_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L22984):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_refract(input_v input_n input_eta input_dest)
+  math.linear\cglm\glms_vec3_refract(input_v input_n input_eta input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-1128) · [Адаптер LMX: math.lm2:22970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22970)
@@ -1010,12 +1010,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_refract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22970)
 
-- [`math\linear\glms_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L22750)
+- [`math.linear\glms_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L22750)
 
   **Форма вызова [`glms_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L22750):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_rotate(input_v input_angle input_axis)
+  math.linear\cglm\glms_vec3_rotate(input_v input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [vec3.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-690) · [Адаптер LMX: math.lm2:22738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22738)
@@ -1026,12 +1026,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_rotate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22738)
 
-- [`math\linear\glms_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16862)
+- [`math.linear\glms_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16862)
 
   **Форма вызова [`glms_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16862):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_rotate_m3(input_m input_v)
+  math.linear\cglm\glms_vec3_rotate_m3(input_m input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-725) · [Адаптер LMX: math.lm2:16848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16848)
@@ -1042,12 +1042,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_rotate_m3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:16848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16848)
 
-- [`math\linear\glms_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L19512)
+- [`math.linear\glms_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L19512)
 
   **Форма вызова [`glms_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L19512):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_rotate_m4(input_m input_v)
+  math.linear\cglm\glms_vec3_rotate_m4(input_m input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-710) · [Адаптер LMX: math.lm2:19505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19505)
@@ -1058,12 +1058,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_rotate_m4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:19505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19505)
 
-- [`math\linear\glms_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L22670)
+- [`math.linear\glms_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L22670)
 
   **Форма вызова [`glms_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L22670):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_scale(input_v input_s)
+  math.linear\cglm\glms_vec3_scale(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec3.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-354) · [Адаптер LMX: math.lm2:22655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22655)
@@ -1074,12 +1074,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22655)
 
-- [`math\linear\glms_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L22678)
+- [`math.linear\glms_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L22678)
 
   **Форма вызова [`glms_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L22678):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_scale_as(input_v input_s)
+  math.linear\cglm\glms_vec3_scale_as(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec3.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-369) · [Адаптер LMX: math.lm2:22655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22655)
@@ -1090,12 +1090,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_scale_as)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22655)
 
-- [`math\linear\glms_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L27664)
+- [`math.linear\glms_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L27664)
 
   **Форма вызова [`glms_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L27664):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_sign(input_v)
+  math.linear\cglm\glms_vec3_sign(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-203) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
@@ -1106,12 +1106,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L22943)
+- [`math.linear\glms_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L22943)
 
   **Форма вызова [`glms_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L22943):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_smoothinterp(input_from input_to input_t)
+  math.linear\cglm\glms_vec3_smoothinterp(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec3.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-977) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
@@ -1122,12 +1122,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_smoothinterp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
 
-- [`math\linear\glms_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L22953)
+- [`math.linear\glms_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L22953)
 
   **Форма вызова [`glms_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L22953):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_smoothinterpc(input_from input_to input_t)
+  math.linear\cglm\glms_vec3_smoothinterpc(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec3.h:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-995) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
@@ -1138,12 +1138,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_smoothinterpc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22901)
 
-- [`math\linear\glms_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L27409)
+- [`math.linear\glms_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L27409)
 
   **Форма вызова [`glms_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L27409):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_smoothstep(input_edge0 input_edge1 input_x)
+  math.linear\cglm\glms_vec3_smoothstep(input_edge0 input_edge1 input_x)
   ```
 
   **Реализация в заголовке:** [vec3.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-959) · [Адаптер LMX: math.lm2:27399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27399)
@@ -1154,12 +1154,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_smoothstep)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27399)
 
-- [`math\linear\glms_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14181)
+- [`math.linear\glms_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14181)
 
   **Форма вызова [`glms_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14181):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_smoothstep_uni(input_edge0 input_edge1 input_x)
+  math.linear\cglm\glms_vec3_smoothstep_uni(input_edge0 input_edge1 input_x)
   ```
 
   **Реализация в заголовке:** [vec3.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-943) · [Адаптер LMX: math.lm2:14170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14170)
@@ -1170,12 +1170,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_smoothstep_uni)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:14170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14170)
 
-- [`math\linear\glms_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L27669)
+- [`math.linear\glms_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L27669)
 
   **Форма вызова [`glms_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L27669):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_sqrt(input_v)
+  math.linear\cglm\glms_vec3_sqrt(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27615)
@@ -1186,12 +1186,12 @@
 
   **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L27420)
+- [`math.linear\glms_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L27420)
 
   **Форма вызова [`glms_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L27420):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_step(input_edge input_x)
+  math.linear\cglm\glms_vec3_step(input_edge input_x)
   ```
 
   **Реализация в заголовке:** [vec3.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-927) · [Адаптер LMX: math.lm2:27413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27413)
@@ -1202,12 +1202,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27413)
 
-- [`math\linear\glms_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L22618)
+- [`math.linear\glms_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L22618)
 
   **Форма вызова [`glms_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L22618):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_stepr(input_edge input_x)
+  math.linear\cglm\glms_vec3_stepr(input_edge input_x)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:22609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22609)
@@ -1218,12 +1218,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14622)
+- [`math.linear\glms_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14622)
 
   **Форма вызова [`glms_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14622):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_steps(input_edge input_x)
+  math.linear\cglm\glms_vec3_steps(input_edge input_x)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=ru#line-276) · [Адаптер LMX: math.lm2:14613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14613)
@@ -1234,12 +1234,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L27145)
+- [`math.linear\glms_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L27145)
 
   **Форма вызова [`glms_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L27145):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_sub(input_a input_b)
+  math.linear\cglm\glms_vec3_sub(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-309) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
@@ -1250,12 +1250,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:27075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27075)
 
-- [`math\linear\glms_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L27063)
+- [`math.linear\glms_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L27063)
 
   **Форма вызова [`glms_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L27063):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_subadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_subadd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-432) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -1266,12 +1266,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_subadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L22605)
+- [`math.linear\glms_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L22605)
 
   **Форма вызова [`glms_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L22605):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_subs(input_a input_s)
+  math.linear\cglm\glms_vec3_subs(input_a input_s)
   ```
 
   **Реализация в заголовке:** [vec3.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-324) · [Адаптер LMX: math.lm2:22583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22583)
@@ -1282,12 +1282,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_subs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22583)
 
-- [`math\linear\glms_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L27071)
+- [`math.linear\glms_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L27071)
 
   **Форма вызова [`glms_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L27071):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_subsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec3_subsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-512) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
@@ -1298,12 +1298,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_subsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:26991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26991)
 
-- [`math\linear\glms_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L22776)
+- [`math.linear\glms_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L22776)
 
   **Форма вызова [`glms_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L22776):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_swizzle(input_v input_mask)
+  math.linear\cglm\glms_vec3_swizzle(input_v input_mask)
   ```
 
   **Реализация в заголовке:** [vec3.h:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-1059) · [Адаптер LMX: math.lm2:22769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22769)
@@ -1314,12 +1314,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_swizzle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:22769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22769)
 
-- [`math\linear\glms_vec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L20972)
+- [`math.linear\glms_vec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L20972)
 
   **Форма вызова [`glms_vec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L20972):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_unpack(input_dst input_src input_len)
+  math.linear\cglm\glms_vec3_unpack(input_dst input_src input_len)
   ```
 
   **Реализация в заголовке:** [vec3.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-153) · [Адаптер LMX: math.lm2:20961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20961)
@@ -1330,12 +1330,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1 (cglm: glms_vec3_unpack)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1) · [Адаптер LMX: math.lm2:20961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20961)
 
-- [`math\linear\glms_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L24510)
+- [`math.linear\glms_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L24510)
 
   **Форма вызова [`glms_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L24510):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_zero()
+  math.linear\cglm\glms_vec3_zero()
   ```
 
   **Реализация в заголовке:** [vec3.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3.h&lang=ru#line-168) · [Адаптер LMX: math.lm2:24500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24500)
@@ -1346,12 +1346,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\linmath\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L34185)
+- [`math.linear\linmath\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L34185)
 
   **Форма вызова [`vec3_add`](../../docs/core_catalog/bindings/math.lm2#L34185):**
 
   ```lm2
-  math\linear\linmath\vec3_add(input_r input_a input_b)
+  math.linear\linmath\vec3_add(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178)
@@ -1362,12 +1362,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:71 (linmath: vec3_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178)
 
-- [`math\linear\vec3_dup`](../../docs/core_catalog/bindings/math.lm2#L34150)
+- [`math.linear\vec3_dup`](../../docs/core_catalog/bindings/math.lm2#L34150)
 
   **Форма вызова [`vec3_dup`](../../docs/core_catalog/bindings/math.lm2#L34150):**
 
   ```lm2
-  math\linear\linmath\vec3_dup(input_r input_src)
+  math.linear\linmath\vec3_dup(input_r input_src)
   ```
 
   **Реализация в заголовке:** [linmath.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34144) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34144)
@@ -1378,12 +1378,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:71 (linmath: vec3_dup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34144)
 
-- [`math\linear\vec3_len`](../../docs/core_catalog/bindings/math.lm2#L34427)
+- [`math.linear\vec3_len`](../../docs/core_catalog/bindings/math.lm2#L34427)
 
   **Форма вызова [`vec3_len`](../../docs/core_catalog/bindings/math.lm2#L34427):**
 
   ```lm2
-  math\linear\linmath\vec3_len(input_v)
+  math.linear\linmath\vec3_len(input_v)
   ```
 
   <a id="worked-capi_42d5cad74d4b3777"></a>
@@ -1392,7 +1392,7 @@
   За две секунды объект сместился по трём осям на 2, 3 и 6 метров. Вектор shift хранит эти три числа.
 
   ```lm2
-  float: metres := math\linear\linmath\vec3_len(shift), speed := metres / 2.0
+  float: metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0
   ```
 
   Длина перемещения равна 7 м. При прямолинейном движении средняя скорость равна 3,5 м/с.
@@ -1405,12 +1405,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:71 (linmath: vec3_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34422)
 
-- [`math\linear\linmath\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L34192)
+- [`math.linear\linmath\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L34192)
 
   **Форма вызова [`vec3_max`](../../docs/core_catalog/bindings/math.lm2#L34192):**
 
   ```lm2
-  math\linear\linmath\vec3_max(input_r input_a input_b)
+  math.linear\linmath\vec3_max(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178)
@@ -1421,12 +1421,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:71 (linmath: vec3_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178)
 
-- [`math\linear\linmath\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L34199)
+- [`math.linear\linmath\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L34199)
 
   **Форма вызова [`vec3_min`](../../docs/core_catalog/bindings/math.lm2#L34199):**
 
   ```lm2
-  math\linear\linmath\vec3_min(input_r input_a input_b)
+  math.linear\linmath\vec3_min(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178)
@@ -1437,12 +1437,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:71 (linmath: vec3_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178)
 
-- [`math\linear\vec3_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L34206)
+- [`math.linear\vec3_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L34206)
 
   **Форма вызова [`vec3_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L34206):**
 
   ```lm2
-  math\linear\linmath\vec3_mul_cross(input_r input_a input_b)
+  math.linear\linmath\vec3_mul_cross(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-74) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178)
@@ -1465,7 +1465,7 @@
   LinmathTriangleNormal:
       return: int
       run:
-          math\linear\linmath\vec3:
+          math.linear\linmath\vec3:
               a := [0.0, 0.0, 0.0]
               b := [3.0, 0.0, 0.0]
               c := [0.0, 4.0, 0.0]
@@ -1473,12 +1473,12 @@
               ac := [0.0, 0.0, 0.0]
               cross := [0.0, 0.0, 0.0]
               normal := [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3_sub(ab b a)
-          math\linear\linmath\vec3_sub(ac c a)
-          math\linear\vec3_mul_cross(cross ab ac)
-          float: area := 0.5 * math\linear\vec3_len(cross)
+          math.linear\linmath\vec3_sub(ab b a)
+          math.linear\linmath\vec3_sub(ac c a)
+          math.linear\vec3_mul_cross(cross ab ac)
+          float: area := 0.5 * math.linear\vec3_len(cross)
           Standard\assert(area > 0.0)
-          math\linear\linmath\vec3_norm(normal cross)
+          math.linear\linmath\vec3_norm(normal cross)
           Standard\assert(area = 6.0)
           Standard\assert(normal[0] = 0.0)
           Standard\assert(normal[1] = 0.0)
@@ -1491,12 +1491,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.lm3&lang=ru&ref=main#line-1)
 
-- [`math\linear\vec3_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34418)
+- [`math.linear\vec3_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34418)
 
   **Форма вызова [`vec3_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34418):**
 
   ```lm2
-  math\linear\linmath\vec3_mul_inner(input_a input_b)
+  math.linear\linmath\vec3_mul_inner(input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34412) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34412)
@@ -1507,12 +1507,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:71 (linmath: vec3_mul_inner)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34412)
 
-- [`math\linear\linmath\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L34160)
+- [`math.linear\linmath\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L34160)
 
   **Форма вызова [`vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L34160):**
 
   ```lm2
-  math\linear\linmath\vec3_norm(input_r input_v)
+  math.linear\linmath\vec3_norm(input_r input_v)
   ```
 
   **Реализация в заголовке:** [linmath.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34154) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34154)
@@ -1535,21 +1535,21 @@
   LinmathUnitDirection:
       return: int
       run:
-          math\linear\linmath\vec3:
+          math.linear\linmath\vec3:
               start := [1.0, 2.0, 3.0]
               target := [4.0, 6.0, 3.0]
               difference := [0.0, 0.0, 0.0]
               direction := [0.0, 0.0, 0.0]
               step := [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3_sub(difference target start)
-          float: distance := math\linear\vec3_len(difference)
+          math.linear\linmath\vec3_sub(difference target start)
+          float: distance := math.linear\vec3_len(difference)
           Standard\assert(distance > 0.0)
-          math\linear\linmath\vec3_norm(direction difference)
-          math\linear\linmath\vec3_scale(step direction 2.0)
-          Standard\assert(math\fabs(distance - 5.0) < 1e-6)
-          Standard\assert(math\fabs(math\linear\vec3_len(direction) - 1.0) < 1e-6)
-          Standard\assert(math\fabs(step[0] - 1.2) < 1e-6)
-          Standard\assert(math\fabs(step[1] - 1.6) < 1e-6)
+          math.linear\linmath\vec3_norm(direction difference)
+          math.linear\linmath\vec3_scale(step direction 2.0)
+          Standard\assert(math.fabs(distance - 5.0) < 1e-6)
+          Standard\assert(math.fabs(math.linear\vec3_len(direction) - 1.0) < 1e-6)
+          Standard\assert(math.fabs(step[0] - 1.2) < 1e-6)
+          Standard\assert(math.fabs(step[1] - 1.6) < 1e-6)
           Standard\puts("distance = 5; step = (1.2, 1.6, 0)")
           return: 0
   ```
@@ -1558,12 +1558,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=ru&ref=main#line-1)
 
-- [`math\linear\linmath\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L34224)
+- [`math.linear\linmath\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L34224)
 
   **Форма вызова [`vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L34224):**
 
   ```lm2
-  math\linear\linmath\vec3_reflect(input_r input_v input_n)
+  math.linear\linmath\vec3_reflect(input_r input_v input_n)
   ```
 
   **Реализация в заголовке:** [linmath.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-81) · [Адаптер LMX: math.lm2:34217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34217)
@@ -1586,15 +1586,15 @@
   LinmathReflection:
       return: int
       run:
-          math\linear\linmath\vec3:
+          math.linear\linmath\vec3:
               incoming := [3.0, -4.0, 0.0]
               normal := [0.0, 1.0, 0.0]
               reflected := [0.0, 0.0, 0.0]
-          math\linear\linmath\vec3_reflect(reflected incoming normal)
+          math.linear\linmath\vec3_reflect(reflected incoming normal)
           Standard\assert(reflected[0] = 3.0)
           Standard\assert(reflected[1] = 4.0)
           Standard\assert(reflected[2] = 0.0)
-          Standard\assert(math\linear\vec3_len(reflected) = math\linear\vec3_len(incoming))
+          Standard\assert(math.linear\vec3_len(reflected) = math.linear\vec3_len(incoming))
           Standard\puts("reflected velocity = (3, 4, 0); speed = 5")
           return: 0
   ```
@@ -1603,12 +1603,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.lm3&lang=ru&ref=main#line-1)
 
-- [`math\linear\linmath\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L34173)
+- [`math.linear\linmath\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L34173)
 
   **Форма вызова [`vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L34173):**
 
   ```lm2
-  math\linear\linmath\vec3_scale(input_r input_v input_s)
+  math.linear\linmath\vec3_scale(input_r input_v input_s)
   ```
 
   **Реализация в заголовке:** [linmath.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34165) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34165)
@@ -1619,12 +1619,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:71 (linmath: vec3_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34165)
 
-- [`math\linear\linmath\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L34213)
+- [`math.linear\linmath\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L34213)
 
   **Форма вызова [`vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L34213):**
 
   ```lm2
-  math\linear\linmath\vec3_sub(input_r input_a input_b)
+  math.linear\linmath\vec3_sub(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:71 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34178)
@@ -1647,7 +1647,7 @@
 | `n`, `eta` | В отражении `n` — нормаль, в преломлении `eta` — отношение показателей преломления. `angle` измеряется в радианах; `axis` задаёт ось поворота. |
 | `dst`, `len`, `mask` | `pack`/`unpack` преобразуют `len` векторов между массивами и структурами, записывая `dst`; `mask` выбирает компоненты для `swizzle`. |
 
-- [`math\linear\glms_vec4`](../../docs/core_catalog/bindings/math.lm2#L22631)
+- [`math.linear\glms_vec4`](../../docs/core_catalog/bindings/math.lm2#L22631)
 
   инициализировать vec4 с помощью vec3
 
@@ -1656,7 +1656,7 @@
   **Форма вызова [`glms_vec4`](../../docs/core_catalog/bindings/math.lm2#L22631):**
 
   ```lm2
-  math\linear\cglm\glms_vec4(input_v3 input_last)
+  math.linear\cglm\glms_vec4(input_v3 input_last)
   ```
 
   **Реализация в заголовке:** [vec4.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-105) · [Адаптер LMX: math.lm2:22622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22622)
@@ -1667,12 +1667,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_`](../../docs/core_catalog/bindings/math.lm2#L8886)
+- [`math.linear\glms_vec4_`](../../docs/core_catalog/bindings/math.lm2#L8886)
 
   **Форма вызова [`glms_vec4_`](../../docs/core_catalog/bindings/math.lm2#L8886):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_(input_arg1)
+  math.linear\cglm\glms_vec4_(input_arg1)
   ```
 
   <details>
@@ -1763,12 +1763,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L29011)
+- [`math.linear\glms_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L29011)
 
   **Форма вызова [`glms_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L29011):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_abs(input_v)
+  math.linear\cglm\glms_vec4_abs(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-217) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -1779,12 +1779,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L28844)
+- [`math.linear\glms_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L28844)
 
   **Форма вызова [`glms_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L28844):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_add(input_a input_b)
+  math.linear\cglm\glms_vec4_add(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:28838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28838)
@@ -1795,12 +1795,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L28762)
+- [`math.linear\glms_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L28762)
 
   **Форма вызова [`glms_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L28762):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_addadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_addadd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-444) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -1811,12 +1811,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23727)
+- [`math.linear\glms_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23727)
 
   **Форма вызова [`glms_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23727):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_adds(input_v input_s)
+  math.linear\cglm\glms_vec4_adds(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec4.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-322) · [Адаптер LMX: math.lm2:23719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23719)
@@ -1827,12 +1827,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L28770)
+- [`math.linear\glms_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L28770)
 
   **Форма вызова [`glms_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L28770):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_addsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_addsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-556) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -1843,12 +1843,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L10010)
+- [`math.linear\glms_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L10010)
 
   **Форма вызова [`glms_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L10010):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_broadcast(input_val)
+  math.linear\cglm\glms_vec4_broadcast(input_val)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:10005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10005)
@@ -1859,12 +1859,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23779)
+- [`math.linear\glms_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23779)
 
   **Форма вызова [`glms_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23779):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\glms_vec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Реализация в заголовке:** [vec4.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-717) · [Адаптер LMX: math.lm2:23768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23768)
@@ -1875,12 +1875,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L29016)
+- [`math.linear\glms_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L29016)
 
   **Форма вызова [`glms_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L29016):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_copy(input_v)
+  math.linear\cglm\glms_vec4_copy(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-133) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -1891,12 +1891,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L29139)
+- [`math.linear\glms_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L29139)
 
   **Форма вызова [`glms_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L29139):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_copy3(input_v)
+  math.linear\cglm\glms_vec4_copy3(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:29134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29134)
@@ -1907,12 +1907,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L9594)
+- [`math.linear\glms_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L9594)
 
   **Форма вызова [`glms_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L9594):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_cubic(input_s)
+  math.linear\cglm\glms_vec4_cubic(input_s)
   ```
 
   **Реализация в заголовке:** [vec4.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-885) · [Адаптер LMX: math.lm2:9588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9588)
@@ -1923,12 +1923,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28906)
+- [`math.linear\glms_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28906)
 
   **Форма вызова [`glms_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28906):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_distance(input_a input_b)
+  math.linear\cglm\glms_vec4_distance(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-660) · [Адаптер LMX: math.lm2:28898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28898)
@@ -1939,12 +1939,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Евклидова метрика](https://ru.wikipedia.org/wiki/%D0%95%D0%B2%D0%BA%D0%BB%D0%B8%D0%B4%D0%BE%D0%B2%D0%B0_%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B0) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28914)
+- [`math.linear\glms_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28914)
 
   **Форма вызова [`glms_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28914):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_distance2(input_a input_b)
+  math.linear\cglm\glms_vec4_distance2(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-673) · [Адаптер LMX: math.lm2:28898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28898)
@@ -1955,12 +1955,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Евклидова метрика](https://ru.wikipedia.org/wiki/%D0%95%D0%B2%D0%BA%D0%BB%D0%B8%D0%B4%D0%BE%D0%B2%D0%B0_%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%B0) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L28850)
+- [`math.linear\glms_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L28850)
 
   **Форма вызова [`glms_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L28850):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_div(input_a input_b)
+  math.linear\cglm\glms_vec4_div(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-412) · [Адаптер LMX: math.lm2:28838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28838)
@@ -1971,12 +1971,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23734)
+- [`math.linear\glms_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23734)
 
   **Форма вызова [`glms_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23734):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_divs(input_v input_s)
+  math.linear\cglm\glms_vec4_divs(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec4.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-427) · [Адаптер LMX: math.lm2:23719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23719)
@@ -1987,12 +1987,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28922)
+- [`math.linear\glms_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28922)
 
   **Форма вызова [`glms_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28922):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_dot(input_a input_b)
+  math.linear\cglm\glms_vec4_dot(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-225) · [Адаптер LMX: math.lm2:28898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28898)
@@ -2003,12 +2003,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Скалярное произведение](https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%B0%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23707)
+- [`math.linear\glms_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23707)
 
   **Форма вызова [`glms_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23707):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eq(input_v input_val)
+  math.linear\cglm\glms_vec4_eq(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-84) · [Адаптер LMX: math.lm2:23699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23699)
@@ -2019,12 +2019,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L29073)
+- [`math.linear\glms_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L29073)
 
   **Форма вызова [`glms_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L29073):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eq_all(input_v)
+  math.linear\cglm\glms_vec4_eq_all(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-107) · [Адаптер LMX: math.lm2:29067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29067)
@@ -2035,12 +2035,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23715)
+- [`math.linear\glms_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23715)
 
   **Форма вызова [`glms_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23715):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eq_eps(input_v input_val)
+  math.linear\cglm\glms_vec4_eq_eps(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-96) · [Адаптер LMX: math.lm2:23699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23699)
@@ -2051,12 +2051,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28886)
+- [`math.linear\glms_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28886)
 
   **Форма вызова [`glms_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28886):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eqv(input_a input_b)
+  math.linear\cglm\glms_vec4_eqv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:28878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28878)
@@ -2067,12 +2067,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28894)
+- [`math.linear\glms_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28894)
 
   **Форма вызова [`glms_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28894):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_eqv_eps(input_a input_b)
+  math.linear\cglm\glms_vec4_eqv_eps(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:28878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28878)
@@ -2083,12 +2083,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L10015)
+- [`math.linear\glms_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L10015)
 
   **Форма вызова [`glms_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L10015):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_fill(input_val)
+  math.linear\cglm\glms_vec4_fill(input_val)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:10005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10005)
@@ -2099,12 +2099,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L29022)
+- [`math.linear\glms_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L29022)
 
   **Форма вызова [`glms_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L29022):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_floor(input_v)
+  math.linear\cglm\glms_vec4_floor(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-245) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -2115,12 +2115,12 @@
 
   **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L29027)
+- [`math.linear\glms_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L29027)
 
   **Форма вызова [`glms_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L29027):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_fract(input_v)
+  math.linear\cglm\glms_vec4_fract(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-231) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -2131,12 +2131,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L29098)
+- [`math.linear\glms_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L29098)
 
   **Форма вызова [`glms_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L29098):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_hadd(input_v)
+  math.linear\cglm\glms_vec4_hadd(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:29093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29093)
@@ -2147,12 +2147,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L29078)
+- [`math.linear\glms_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L29078)
 
   **Форма вызова [`glms_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L29078):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_isinf(input_v)
+  math.linear\cglm\glms_vec4_isinf(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-177) · [Адаптер LMX: math.lm2:29067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29067)
@@ -2163,12 +2163,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L29083)
+- [`math.linear\glms_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L29083)
 
   **Форма вызова [`glms_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L29083):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_isnan(input_v)
+  math.linear\cglm\glms_vec4_isnan(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-165) · [Адаптер LMX: math.lm2:29067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29067)
@@ -2179,12 +2179,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L29089)
+- [`math.linear\glms_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L29089)
 
   **Форма вызова [`glms_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L29089):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_isvalid(input_v)
+  math.linear\cglm\glms_vec4_isvalid(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-189) · [Адаптер LMX: math.lm2:29067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29067)
@@ -2195,12 +2195,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L23870)
+- [`math.linear\glms_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L23870)
 
   **Форма вызова [`glms_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L23870):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_lerp(input_from input_to input_t)
+  math.linear\cglm\glms_vec4_lerp(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec4.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-734) · [Адаптер LMX: math.lm2:23862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23862)
@@ -2211,12 +2211,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23880)
+- [`math.linear\glms_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23880)
 
   **Форма вызова [`glms_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23880):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_lerpc(input_from input_to input_t)
+  math.linear\cglm\glms_vec4_lerpc(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec4.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-752) · [Адаптер LMX: math.lm2:23862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23862)
@@ -2227,12 +2227,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L9018)
+- [`math.linear\glms_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L9018)
 
   **Форма вызова [`glms_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L9018):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_make(input_src)
+  math.linear\cglm\glms_vec4_make(input_src)
   ```
 
   **Реализация в заголовке:** [vec4.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-916) · [Адаптер LMX: math.lm2:9012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9012)
@@ -2243,12 +2243,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L29103)
+- [`math.linear\glms_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L29103)
 
   **Форма вызова [`glms_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L29103):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_max(input_v)
+  math.linear\cglm\glms_vec4_max(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-142) · [Адаптер LMX: math.lm2:29093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29093)
@@ -2259,12 +2259,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L28778)
+- [`math.linear\glms_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L28778)
 
   **Форма вызова [`glms_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L28778):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_maxadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_maxadd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-508) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -2275,12 +2275,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L28786)
+- [`math.linear\glms_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L28786)
 
   **Форма вызова [`glms_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L28786):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_maxsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_maxsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-604) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -2291,12 +2291,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L28856)
+- [`math.linear\glms_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L28856)
 
   **Форма вызова [`glms_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L28856):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_maxv(input_a input_b)
+  math.linear\cglm\glms_vec4_maxv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-686) · [Адаптер LMX: math.lm2:28838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28838)
@@ -2307,12 +2307,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L29108)
+- [`math.linear\glms_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L29108)
 
   **Форма вызова [`glms_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L29108):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_min(input_v)
+  math.linear\cglm\glms_vec4_min(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-153) · [Адаптер LMX: math.lm2:29093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29093)
@@ -2323,12 +2323,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L28794)
+- [`math.linear\glms_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L28794)
 
   **Форма вызова [`glms_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L28794):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_minadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_minadd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-524) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -2339,12 +2339,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L28802)
+- [`math.linear\glms_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L28802)
 
   **Форма вызова [`glms_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L28802):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_minsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_minsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-620) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -2355,12 +2355,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28862)
+- [`math.linear\glms_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28862)
 
   **Форма вызова [`glms_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28862):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_minv(input_a input_b)
+  math.linear\cglm\glms_vec4_minv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-701) · [Адаптер LMX: math.lm2:28838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28838)
@@ -2371,12 +2371,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L23887)
+- [`math.linear\glms_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L23887)
 
   **Форма вызова [`glms_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L23887):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mix(input_from input_to input_t)
+  math.linear\cglm\glms_vec4_mix(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec4.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-770) · [Адаптер LMX: math.lm2:23862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23862)
@@ -2387,12 +2387,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L23897)
+- [`math.linear\glms_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L23897)
 
   **Форма вызова [`glms_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L23897):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mixc(input_from input_to input_t)
+  math.linear\cglm\glms_vec4_mixc(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec4.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-788) · [Адаптер LMX: math.lm2:23862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23862)
@@ -2403,12 +2403,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23741)
+- [`math.linear\glms_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23741)
 
   **Форма вызова [`glms_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23741):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mods(input_v input_s)
+  math.linear\cglm\glms_vec4_mods(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-260) · [Адаптер LMX: math.lm2:23719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23719)
@@ -2419,12 +2419,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28868)
+- [`math.linear\glms_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28868)
 
   **Форма вызова [`glms_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28868):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mul(input_a input_b)
+  math.linear\cglm\glms_vec4_mul(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-367) · [Адаптер LMX: math.lm2:28838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28838)
@@ -2435,12 +2435,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28810)
+- [`math.linear\glms_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28810)
 
   **Форма вызова [`glms_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28810):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_muladd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_muladd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-476) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -2451,12 +2451,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23795)
+- [`math.linear\glms_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23795)
 
   **Форма вызова [`glms_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23795):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_muladds(input_a input_s input_dest)
+  math.linear\cglm\glms_vec4_muladds(input_a input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-492) · [Адаптер LMX: math.lm2:23784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23784)
@@ -2467,12 +2467,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28818)
+- [`math.linear\glms_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28818)
 
   **Форма вызова [`glms_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28818):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mulsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_mulsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-572) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -2483,12 +2483,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23804)
+- [`math.linear\glms_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23804)
 
   **Форма вызова [`glms_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23804):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_vec4_mulsubs(input_a input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-588) · [Адаптер LMX: math.lm2:23784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23784)
@@ -2499,12 +2499,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L29032)
+- [`math.linear\glms_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L29032)
 
   **Форма вызова [`glms_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L29032):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_negate(input_v)
+  math.linear\cglm\glms_vec4_negate(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-633) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -2515,12 +2515,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L29113)
+- [`math.linear\glms_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L29113)
 
   **Форма вызова [`glms_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L29113):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_norm(input_v)
+  math.linear\cglm\glms_vec4_norm(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:29093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29093)
@@ -2531,12 +2531,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L29118)
+- [`math.linear\glms_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L29118)
 
   **Форма вызова [`glms_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L29118):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_norm2(input_v)
+  math.linear\cglm\glms_vec4_norm2(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-242) · [Адаптер LMX: math.lm2:29093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29093)
@@ -2547,12 +2547,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L29124)
+- [`math.linear\glms_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L29124)
 
   **Форма вызова [`glms_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L29124):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_norm_inf(input_v)
+  math.linear\cglm\glms_vec4_norm_inf(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-294) · [Адаптер LMX: math.lm2:29093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29093)
@@ -2563,12 +2563,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L29130)
+- [`math.linear\glms_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L29130)
 
   **Форма вызова [`glms_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L29130):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_norm_one(input_v)
+  math.linear\cglm\glms_vec4_norm_one(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:29093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29093)
@@ -2579,12 +2579,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L29037)
+- [`math.linear\glms_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L29037)
 
   **Форма вызова [`glms_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L29037):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_normalize(input_v)
+  math.linear\cglm\glms_vec4_normalize(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-646) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -2595,12 +2595,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Единичный вектор](https://ru.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L24518)
+- [`math.linear\glms_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L24518)
 
   **Форма вызова [`glms_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L24518):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_one()
+  math.linear\cglm\glms_vec4_one()
   ```
 
   **Реализация в заголовке:** [vec4.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-209) · [Адаптер LMX: math.lm2:24513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24513)
@@ -2611,12 +2611,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_pack`](../../docs/core_catalog/bindings/math.lm2#L23681)
+- [`math.linear\glms_vec4_pack`](../../docs/core_catalog/bindings/math.lm2#L23681)
 
   **Форма вызова [`glms_vec4_pack`](../../docs/core_catalog/bindings/math.lm2#L23681):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_pack(input_dst input_src input_len)
+  math.linear\cglm\glms_vec4_pack(input_dst input_src input_len)
   ```
 
   **Реализация в заголовке:** [vec4.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-164) · [Адаптер LMX: math.lm2:23670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23670)
@@ -2627,12 +2627,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23636)
+- [`math.linear\glms_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23636)
 
   **Форма вызова [`glms_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23636):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_print(input_vec input_ostream)
+  math.linear\cglm\glms_vec4_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=ru#line-49) · [Адаптер LMX: math.lm2:23630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23630)
@@ -2643,12 +2643,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L29151)
+- [`math.linear\glms_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L29151)
 
   **Форма вызова [`glms_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L29151):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_reflect(input_v input_n)
+  math.linear\cglm\glms_vec4_reflect(input_v input_n)
   ```
 
   **Реализация в заголовке:** [vec4.h:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-931) · [Адаптер LMX: math.lm2:29143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29143)
@@ -2659,12 +2659,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L23933)
+- [`math.linear\glms_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L23933)
 
   **Форма вызова [`glms_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L23933):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_refract(input_v input_n input_eta input_dest)
+  math.linear\cglm\glms_vec4_refract(input_v input_n input_eta input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-957) · [Адаптер LMX: math.lm2:23919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23919)
@@ -2675,12 +2675,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23748)
+- [`math.linear\glms_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23748)
 
   **Форма вызова [`glms_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23748):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_scale(input_v input_s)
+  math.linear\cglm\glms_vec4_scale(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec4.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-382) · [Адаптер LMX: math.lm2:23719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23719)
@@ -2691,12 +2691,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23756)
+- [`math.linear\glms_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23756)
 
   **Форма вызова [`glms_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23756):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_scale_as(input_v input_s)
+  math.linear\cglm\glms_vec4_scale_as(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec4.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-397) · [Адаптер LMX: math.lm2:23719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23719)
@@ -2707,12 +2707,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L29042)
+- [`math.linear\glms_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L29042)
 
   **Форма вызова [`glms_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L29042):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_sign(input_v)
+  math.linear\cglm\glms_vec4_sign(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-203) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -2723,12 +2723,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L23904)
+- [`math.linear\glms_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L23904)
 
   **Форма вызова [`glms_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L23904):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_smoothinterp(input_from input_to input_t)
+  math.linear\cglm\glms_vec4_smoothinterp(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec4.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-853) · [Адаптер LMX: math.lm2:23862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23862)
@@ -2739,12 +2739,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L23914)
+- [`math.linear\glms_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L23914)
 
   **Форма вызова [`glms_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L23914):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_smoothinterpc(input_from input_to input_t)
+  math.linear\cglm\glms_vec4_smoothinterpc(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [vec4.h:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-871) · [Адаптер LMX: math.lm2:23862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23862)
@@ -2755,12 +2755,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28936)
+- [`math.linear\glms_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28936)
 
   **Форма вызова [`glms_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28936):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_smoothstep(input_edge0 input_edge1 input_x)
+  math.linear\cglm\glms_vec4_smoothstep(input_edge0 input_edge1 input_x)
   ```
 
   **Реализация в заголовке:** [vec4.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-835) · [Адаптер LMX: math.lm2:28926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28926)
@@ -2771,12 +2771,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14219)
+- [`math.linear\glms_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14219)
 
   **Форма вызова [`glms_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14219):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_smoothstep_uni(input_edge0 input_edge1 input_x)
+  math.linear\cglm\glms_vec4_smoothstep_uni(input_edge0 input_edge1 input_x)
   ```
 
   **Реализация в заголовке:** [vec4.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-819) · [Адаптер LMX: math.lm2:14208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14208)
@@ -2787,12 +2787,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L29047)
+- [`math.linear\glms_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L29047)
 
   **Форма вызова [`glms_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L29047):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_sqrt(input_v)
+  math.linear\cglm\glms_vec4_sqrt(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -2803,12 +2803,12 @@
 
   **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28947)
+- [`math.linear\glms_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28947)
 
   **Форма вызова [`glms_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28947):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_step(input_edge input_x)
+  math.linear\cglm\glms_vec4_step(input_edge input_x)
   ```
 
   **Реализация в заголовке:** [vec4.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-803) · [Адаптер LMX: math.lm2:28940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28940)
@@ -2819,12 +2819,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23695)
+- [`math.linear\glms_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23695)
 
   **Форма вызова [`glms_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23695):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_stepr(input_edge input_x)
+  math.linear\cglm\glms_vec4_stepr(input_edge input_x)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:23686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23686)
@@ -2835,12 +2835,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L14691)
+- [`math.linear\glms_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L14691)
 
   **Форма вызова [`glms_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L14691):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_steps(input_edge input_x)
+  math.linear\cglm\glms_vec4_steps(input_edge input_x)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4-ext.h&lang=ru#line-276) · [Адаптер LMX: math.lm2:14682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14682)
@@ -2851,12 +2851,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28874)
+- [`math.linear\glms_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28874)
 
   **Форма вызова [`glms_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28874):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_sub(input_a input_b)
+  math.linear\cglm\glms_vec4_sub(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-337) · [Адаптер LMX: math.lm2:28838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28838)
@@ -2867,12 +2867,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28826)
+- [`math.linear\glms_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28826)
 
   **Форма вызова [`glms_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28826):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_subadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_subadd(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-460) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -2883,12 +2883,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23763)
+- [`math.linear\glms_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23763)
 
   **Форма вызова [`glms_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23763):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_subs(input_v input_s)
+  math.linear\cglm\glms_vec4_subs(input_v input_s)
   ```
 
   **Реализация в заголовке:** [vec4.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-352) · [Адаптер LMX: math.lm2:23719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23719)
@@ -2899,12 +2899,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28834)
+- [`math.linear\glms_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28834)
 
   **Форма вызова [`glms_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28834):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_subsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec4_subsub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-540) · [Адаптер LMX: math.lm2:28754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28754)
@@ -2915,12 +2915,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23816)
+- [`math.linear\glms_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23816)
 
   **Форма вызова [`glms_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23816):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_swizzle(input_v input_mask)
+  math.linear\cglm\glms_vec4_swizzle(input_v input_mask)
   ```
 
   **Реализация в заголовке:** [vec4.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-902) · [Адаптер LMX: math.lm2:23809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23809)
@@ -2931,12 +2931,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L29052)
+- [`math.linear\glms_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L29052)
 
   **Форма вызова [`glms_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L29052):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_ucopy(input_v)
+  math.linear\cglm\glms_vec4_ucopy(input_v)
   ```
 
   **Реализация в заголовке:** [vec4.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-149) · [Адаптер LMX: math.lm2:29006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29006)
@@ -2947,12 +2947,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L23118)
+- [`math.linear\glms_vec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L23118)
 
   **Форма вызова [`glms_vec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L23118):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_unpack(input_dst input_src input_len)
+  math.linear\cglm\glms_vec4_unpack(input_dst input_src input_len)
   ```
 
   **Реализация в заголовке:** [vec4.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-181) · [Адаптер LMX: math.lm2:23107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23107)
@@ -2963,12 +2963,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L24523)
+- [`math.linear\glms_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L24523)
 
   **Форма вызова [`glms_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L24523):**
 
   ```lm2
-  math\linear\cglm\glms_vec4_zero()
+  math.linear\cglm\glms_vec4_zero()
   ```
 
   **Реализация в заголовке:** [vec4.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec4.h&lang=ru#line-196) · [Адаптер LMX: math.lm2:24513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24513)
@@ -2979,12 +2979,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\linmath\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L34303)
+- [`math.linear\linmath\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L34303)
 
   **Форма вызова [`vec4_add`](../../docs/core_catalog/bindings/math.lm2#L34303):**
 
   ```lm2
-  math\linear\linmath\vec4_add(input_r input_a input_b)
+  math.linear\linmath\vec4_add(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:72 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
@@ -2995,12 +2995,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:72 (linmath: vec4_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
 
-- [`math\linear\vec4_dup`](../../docs/core_catalog/bindings/math.lm2#L34268)
+- [`math.linear\vec4_dup`](../../docs/core_catalog/bindings/math.lm2#L34268)
 
   **Форма вызова [`vec4_dup`](../../docs/core_catalog/bindings/math.lm2#L34268):**
 
   ```lm2
-  math\linear\linmath\vec4_dup(input_r input_src)
+  math.linear\linmath\vec4_dup(input_r input_src)
   ```
 
   **Реализация в заголовке:** [linmath.h:72 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34262) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34262)
@@ -3011,12 +3011,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:72 (linmath: vec4_dup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34262)
 
-- [`math\linear\vec4_len`](../../docs/core_catalog/bindings/math.lm2#L34459)
+- [`math.linear\vec4_len`](../../docs/core_catalog/bindings/math.lm2#L34459)
 
   **Форма вызова [`vec4_len`](../../docs/core_catalog/bindings/math.lm2#L34459):**
 
   ```lm2
-  math\linear\linmath\vec4_len(input_v)
+  math.linear\linmath\vec4_len(input_v)
   ```
 
   <a id="worked-capi_fb32102f2f826c46"></a>
@@ -3025,7 +3025,7 @@
   Измерим отклонение результата `vec4_len` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\linmath\vec4_len(v), difference := observed - reference
+  float: observed := math.linear\linmath\vec4_len(v), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -3038,12 +3038,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:72 (linmath: vec4_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34454)
 
-- [`math\linear\linmath\vec4_max`](../../docs/core_catalog/bindings/math.lm2#L34310)
+- [`math.linear\linmath\vec4_max`](../../docs/core_catalog/bindings/math.lm2#L34310)
 
   **Форма вызова [`vec4_max`](../../docs/core_catalog/bindings/math.lm2#L34310):**
 
   ```lm2
-  math\linear\linmath\vec4_max(input_r input_a input_b)
+  math.linear\linmath\vec4_max(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:72 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
@@ -3054,12 +3054,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:72 (linmath: vec4_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
 
-- [`math\linear\linmath\vec4_min`](../../docs/core_catalog/bindings/math.lm2#L34317)
+- [`math.linear\linmath\vec4_min`](../../docs/core_catalog/bindings/math.lm2#L34317)
 
   **Форма вызова [`vec4_min`](../../docs/core_catalog/bindings/math.lm2#L34317):**
 
   ```lm2
-  math\linear\linmath\vec4_min(input_r input_a input_b)
+  math.linear\linmath\vec4_min(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:72 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
@@ -3070,12 +3070,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:72 (linmath: vec4_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
 
-- [`math\linear\vec4_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L34324)
+- [`math.linear\vec4_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L34324)
 
   **Форма вызова [`vec4_mul_cross`](../../docs/core_catalog/bindings/math.lm2#L34324):**
 
   ```lm2
-  math\linear\linmath\vec4_mul_cross(input_r input_a input_b)
+  math.linear\linmath\vec4_mul_cross(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-89) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
@@ -3086,12 +3086,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное произведение](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:89 (linmath: vec4_mul_cross)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-89) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
 
-- [`math\linear\vec4_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34450)
+- [`math.linear\vec4_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34450)
 
   **Форма вызова [`vec4_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34450):**
 
   ```lm2
-  math\linear\linmath\vec4_mul_inner(input_a input_b)
+  math.linear\linmath\vec4_mul_inner(input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:72 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34444) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34444)
@@ -3102,12 +3102,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:72 (linmath: vec4_mul_inner)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34444)
 
-- [`math\linear\linmath\vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L34278)
+- [`math.linear\linmath\vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L34278)
 
   **Форма вызова [`vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L34278):**
 
   ```lm2
-  math\linear\linmath\vec4_norm(input_r input_v)
+  math.linear\linmath\vec4_norm(input_r input_v)
   ```
 
   **Реализация в заголовке:** [linmath.h:72 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34272) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34272)
@@ -3118,12 +3118,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:72 (linmath: vec4_norm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34272)
 
-- [`math\linear\linmath\vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L34342)
+- [`math.linear\linmath\vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L34342)
 
   **Форма вызова [`vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L34342):**
 
   ```lm2
-  math\linear\linmath\vec4_reflect(input_r input_v input_n)
+  math.linear\linmath\vec4_reflect(input_r input_v input_n)
   ```
 
   **Реализация в заголовке:** [linmath.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-97) · [Адаптер LMX: math.lm2:34335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34335)
@@ -3134,12 +3134,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:97 (linmath: vec4_reflect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-97) · [Адаптер LMX: math.lm2:34335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34335)
 
-- [`math\linear\linmath\vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L34291)
+- [`math.linear\linmath\vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L34291)
 
   **Форма вызова [`vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L34291):**
 
   ```lm2
-  math\linear\linmath\vec4_scale(input_r input_v input_s)
+  math.linear\linmath\vec4_scale(input_r input_v input_s)
   ```
 
   **Реализация в заголовке:** [linmath.h:72 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34283) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34283)
@@ -3150,12 +3150,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:72 (linmath: vec4_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34283)
 
-- [`math\linear\linmath\vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L34331)
+- [`math.linear\linmath\vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L34331)
 
   **Форма вызова [`vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L34331):**
 
   ```lm2
-  math\linear\linmath\vec4_sub(input_r input_a input_b)
+  math.linear\linmath\vec4_sub(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:72 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34296)
@@ -3175,14 +3175,14 @@
 | `dest` | Место для вектора результата. |
 | `angle` | Угол поворота в радианах, также в Q16.16. |
 
-- [`math\linear\v2d_add`](../../docs/core_catalog/bindings/math.lm2#L33436)
+- [`math.linear\v2d_add`](../../docs/core_catalog/bindings/math.lm2#L33436)
 
   Основная арифметика
 
   **Форма вызова [`v2d_add`](../../docs/core_catalog/bindings/math.lm2#L33436):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_add(input_dest input_a input_b)
+  math.linear\libfixmatrix\v2d_add(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector2d.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-5)
@@ -3193,12 +3193,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\v2d_div_s`](../../docs/core_catalog/bindings/math.lm2#L33416)
+- [`math.linear\v2d_div_s`](../../docs/core_catalog/bindings/math.lm2#L33416)
 
   **Форма вызова [`v2d_div_s`](../../docs/core_catalog/bindings/math.lm2#L33416):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
+  math.linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector2d.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-23)
@@ -3209,14 +3209,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\v2d_dot`](../../docs/core_catalog/bindings/math.lm2#L33585)
+- [`math.linear\v2d_dot`](../../docs/core_catalog/bindings/math.lm2#L33585)
 
   Скалярное произведение
 
   **Форма вызова [`v2d_dot`](../../docs/core_catalog/bindings/math.lm2#L33585):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_dot(input_a input_b)
+  math.linear\libfixmatrix\v2d_dot(input_a input_b)
   ```
 
   **Реализация C:** [fixvector2d.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-41)
@@ -3227,12 +3227,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Скалярное произведение](https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%B0%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\v2d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33423)
+- [`math.linear\v2d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33423)
 
   **Форма вызова [`v2d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33423):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
+  math.linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector2d.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-17)
@@ -3243,14 +3243,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\v2d_norm`](../../docs/core_catalog/bindings/math.lm2#L33574)
+- [`math.linear\v2d_norm`](../../docs/core_catalog/bindings/math.lm2#L33574)
 
   Норма
 
   **Форма вызова [`v2d_norm`](../../docs/core_catalog/bindings/math.lm2#L33574):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_norm(input_a)
+  math.linear\libfixmatrix\v2d_norm(input_a)
   ```
 
   <a id="worked-capi_116d8407d7e2e312"></a>
@@ -3260,10 +3260,10 @@
 
   ```lm2
   ReadV2dNorm:
-      const: @math\linear\libfixmatrix\v2d: a
-      return: math\linear\libfixmatrix\fix16_t
+      const: @math.linear\libfixmatrix\v2d: a
+      return: math.linear\libfixmatrix\fix16_t
       run:
-          return: math\linear\libfixmatrix\v2d_norm(a)
+          return: math.linear\libfixmatrix\v2d_norm(a)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -3276,12 +3276,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\v2d_normalize`](../../docs/core_catalog/bindings/math.lm2#L33390)
+- [`math.linear\v2d_normalize`](../../docs/core_catalog/bindings/math.lm2#L33390)
 
   **Форма вызова [`v2d_normalize`](../../docs/core_catalog/bindings/math.lm2#L33390):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
+  math.linear\libfixmatrix\v2d_normalize(input_dest input_a)
   ```
 
   **Реализация C:** [fixvector2d.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-35)
@@ -3292,14 +3292,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Единичный вектор](https://ru.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\v2d_rotate`](../../docs/core_catalog/bindings/math.lm2#L33404)
+- [`math.linear\v2d_rotate`](../../docs/core_catalog/bindings/math.lm2#L33404)
 
   Вращение (положительное направление = против часовой стрелки, угол в радианах)
 
   **Форма вызова [`v2d_rotate`](../../docs/core_catalog/bindings/math.lm2#L33404):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
+  math.linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
   ```
 
   **Реализация C:** [fixvector2d.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-47)
@@ -3310,12 +3310,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\v2d_sub`](../../docs/core_catalog/bindings/math.lm2#L33443)
+- [`math.linear\v2d_sub`](../../docs/core_catalog/bindings/math.lm2#L33443)
 
   **Форма вызова [`v2d_sub`](../../docs/core_catalog/bindings/math.lm2#L33443):**
 
   ```lm2
-  math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
+  math.linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector2d.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-11)
@@ -3326,14 +3326,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\v3d_add`](../../docs/core_catalog/bindings/math.lm2#L33512)
+- [`math.linear\v3d_add`](../../docs/core_catalog/bindings/math.lm2#L33512)
 
   Основная арифметика
 
   **Форма вызова [`v3d_add`](../../docs/core_catalog/bindings/math.lm2#L33512):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
+  math.linear\libfixmatrix\v3d_add(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector3d.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-4)
@@ -3344,14 +3344,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixvector3d.h:15 (libfixmatrix: v3d_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-15) · [Адаптер LMX: math.lm2:33504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33504)
 
-- [`math\linear\v3d_cross`](../../docs/core_catalog/bindings/math.lm2#L33520)
+- [`math.linear\v3d_cross`](../../docs/core_catalog/bindings/math.lm2#L33520)
 
   Перекрестное произведение
 
   **Форма вызова [`v3d_cross`](../../docs/core_catalog/bindings/math.lm2#L33520):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
+  math.linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector3d.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-50)
@@ -3362,12 +3362,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное произведение](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixvector3d.h:28 (libfixmatrix: v3d_cross)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-28) · [Адаптер LMX: math.lm2:33504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33504)
 
-- [`math\linear\v3d_div_s`](../../docs/core_catalog/bindings/math.lm2#L33492)
+- [`math.linear\v3d_div_s`](../../docs/core_catalog/bindings/math.lm2#L33492)
 
   **Форма вызова [`v3d_div_s`](../../docs/core_catalog/bindings/math.lm2#L33492):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
+  math.linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector3d.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-25)
@@ -3378,14 +3378,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixvector3d.h:18 (libfixmatrix: v3d_div_s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-18) · [Адаптер LMX: math.lm2:33484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33484)
 
-- [`math\linear\v3d_dot`](../../docs/core_catalog/bindings/math.lm2#L33607)
+- [`math.linear\v3d_dot`](../../docs/core_catalog/bindings/math.lm2#L33607)
 
   Скалярное произведение
 
   **Форма вызова [`v3d_dot`](../../docs/core_catalog/bindings/math.lm2#L33607):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_dot(input_a input_b)
+  math.linear\libfixmatrix\v3d_dot(input_a input_b)
   ```
 
   **Реализация C:** [fixvector3d.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-44)
@@ -3396,12 +3396,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Скалярное произведение](https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%B0%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixvector3d.h:25 (libfixmatrix: v3d_dot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-25) · [Адаптер LMX: math.lm2:33600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33600)
 
-- [`math\linear\v3d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33499)
+- [`math.linear\v3d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33499)
 
   **Форма вызова [`v3d_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33499):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
+  math.linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector3d.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-18)
@@ -3412,14 +3412,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixvector3d.h:17 (libfixmatrix: v3d_mul_s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-17) · [Адаптер LMX: math.lm2:33484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33484)
 
-- [`math\linear\v3d_norm`](../../docs/core_catalog/bindings/math.lm2#L33596)
+- [`math.linear\v3d_norm`](../../docs/core_catalog/bindings/math.lm2#L33596)
 
   Норма
 
   **Форма вызова [`v3d_norm`](../../docs/core_catalog/bindings/math.lm2#L33596):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_norm(input_a)
+  math.linear\libfixmatrix\v3d_norm(input_a)
   ```
 
   **Реализация C:** [fixvector3d.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-33)
@@ -3430,12 +3430,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixvector3d.h:21 (libfixmatrix: v3d_norm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-21) · [Адаптер LMX: math.lm2:33590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33590)
 
-- [`math\linear\v3d_normalize`](../../docs/core_catalog/bindings/math.lm2#L33479)
+- [`math.linear\v3d_normalize`](../../docs/core_catalog/bindings/math.lm2#L33479)
 
   **Форма вызова [`v3d_normalize`](../../docs/core_catalog/bindings/math.lm2#L33479):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_normalize(input_dest input_a)
+  math.linear\libfixmatrix\v3d_normalize(input_dest input_a)
   ```
 
   **Реализация C:** [fixvector3d.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-38)
@@ -3446,12 +3446,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Единичный вектор](https://ru.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixvector3d.h:22 (libfixmatrix: v3d_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-22) · [Адаптер LMX: math.lm2:33473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33473)
 
-- [`math\linear\v3d_sub`](../../docs/core_catalog/bindings/math.lm2#L33527)
+- [`math.linear\v3d_sub`](../../docs/core_catalog/bindings/math.lm2#L33527)
 
   **Форма вызова [`v3d_sub`](../../docs/core_catalog/bindings/math.lm2#L33527):**
 
   ```lm2
-  math\linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
+  math.linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
   ```
 
   **Реализация C:** [fixvector3d.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-11)
@@ -3469,11 +3469,11 @@
 
 ```lm2
 DotProduct:
-    const: @math\linear\libfixmatrix\v2d: first
-    const: @math\linear\libfixmatrix\v2d: second
-    return: math\linear\libfixmatrix\fix16_t
+    const: @math.linear\libfixmatrix\v2d: first
+    const: @math.linear\libfixmatrix\v2d: second
+    return: math.linear\libfixmatrix\fix16_t
     run:
-        return: math\linear\libfixmatrix\v2d_dot(first second)
+        return: math.linear\libfixmatrix\v2d_dot(first second)
 ```
 
 Скалярное произведение равно 1 × 3 + 2 × 4, то есть 11. В том же формате результат записывается как 720896.
@@ -3494,12 +3494,12 @@ DotProduct:
 | `s` | Скалярный множитель для масштабирования. |
 | `src` | Исходные два компонента при копировании. |
 
-- [`math\linear\linmath\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L34105)
+- [`math.linear\linmath\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L34105)
 
   **Форма вызова [`vec2_add`](../../docs/core_catalog/bindings/math.lm2#L34105):**
 
   ```lm2
-  math\linear\linmath\vec2_add(input_r input_a input_b)
+  math.linear\linmath\vec2_add(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098)
@@ -3510,12 +3510,12 @@ DotProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:70 (linmath: vec2_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098)
 
-- [`math\linear\vec2_dup`](../../docs/core_catalog/bindings/math.lm2#L34070)
+- [`math.linear\vec2_dup`](../../docs/core_catalog/bindings/math.lm2#L34070)
 
   **Форма вызова [`vec2_dup`](../../docs/core_catalog/bindings/math.lm2#L34070):**
 
   ```lm2
-  math\linear\linmath\vec2_dup(input_r input_src)
+  math.linear\linmath\vec2_dup(input_r input_src)
   ```
 
   **Реализация в заголовке:** [linmath.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34064) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34064)
@@ -3526,12 +3526,12 @@ DotProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:70 (linmath: vec2_dup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34064)
 
-- [`math\linear\vec2_len`](../../docs/core_catalog/bindings/math.lm2#L34395)
+- [`math.linear\vec2_len`](../../docs/core_catalog/bindings/math.lm2#L34395)
 
   **Форма вызова [`vec2_len`](../../docs/core_catalog/bindings/math.lm2#L34395):**
 
   ```lm2
-  math\linear\linmath\vec2_len(input_v)
+  math.linear\linmath\vec2_len(input_v)
   ```
 
   **Реализация в заголовке:** [linmath.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34390) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34390)
@@ -3542,12 +3542,12 @@ DotProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:70 (linmath: vec2_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34390)
 
-- [`math\linear\linmath\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L34112)
+- [`math.linear\linmath\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L34112)
 
   **Форма вызова [`vec2_max`](../../docs/core_catalog/bindings/math.lm2#L34112):**
 
   ```lm2
-  math\linear\linmath\vec2_max(input_r input_a input_b)
+  math.linear\linmath\vec2_max(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098)
@@ -3558,12 +3558,12 @@ DotProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:70 (linmath: vec2_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098)
 
-- [`math\linear\linmath\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L34119)
+- [`math.linear\linmath\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L34119)
 
   **Форма вызова [`vec2_min`](../../docs/core_catalog/bindings/math.lm2#L34119):**
 
   ```lm2
-  math\linear\linmath\vec2_min(input_r input_a input_b)
+  math.linear\linmath\vec2_min(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098)
@@ -3574,12 +3574,12 @@ DotProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:70 (linmath: vec2_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098)
 
-- [`math\linear\vec2_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34386)
+- [`math.linear\vec2_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34386)
 
   **Форма вызова [`vec2_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34386):**
 
   ```lm2
-  math\linear\linmath\vec2_mul_inner(input_a input_b)
+  math.linear\linmath\vec2_mul_inner(input_a input_b)
   ```
 
   <a id="worked-capi_bef171615258660d"></a>
@@ -3588,7 +3588,7 @@ DotProduct:
   Вектор движения step равен (−3, 2), единичное направление east равно (1, 0). Найдём составляющую движения на восток.
 
   ```lm2
-  float: along := math\linear\linmath\vec2_mul_inner(step east)
+  float: along := math.linear\linmath\vec2_mul_inner(step east)
   int: westward := along < 0.0
   ```
 
@@ -3602,12 +3602,12 @@ DotProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:70 (linmath: vec2_mul_inner)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34380)
 
-- [`math\linear\linmath\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L34080)
+- [`math.linear\linmath\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L34080)
 
   **Форма вызова [`vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L34080):**
 
   ```lm2
-  math\linear\linmath\vec2_norm(input_r input_v)
+  math.linear\linmath\vec2_norm(input_r input_v)
   ```
 
   **Реализация в заголовке:** [linmath.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34074) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34074)
@@ -3618,12 +3618,12 @@ DotProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:70 (linmath: vec2_norm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34074)
 
-- [`math\linear\linmath\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L34093)
+- [`math.linear\linmath\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L34093)
 
   **Форма вызова [`vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L34093):**
 
   ```lm2
-  math\linear\linmath\vec2_scale(input_r input_v input_s)
+  math.linear\linmath\vec2_scale(input_r input_v input_s)
   ```
 
   **Реализация в заголовке:** [linmath.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34085) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34085)
@@ -3634,12 +3634,12 @@ DotProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:70 (linmath: vec2_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34085)
 
-- [`math\linear\linmath\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L34126)
+- [`math.linear\linmath\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L34126)
 
   **Форма вызова [`vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L34126):**
 
   ```lm2
-  math\linear\linmath\vec2_sub(input_r input_a input_b)
+  math.linear\linmath\vec2_sub(input_r input_a input_b)
   ```
 
   **Реализация в заголовке:** [linmath.h:70 (макрос)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098) · [тело макроса: linmath.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34098)
@@ -3657,10 +3657,10 @@ DotProduct:
 
 ```lm2
 RoundTrip:
-    const: math\linear\linmath\vec2: displacement
+    const: math.linear\linmath\vec2: displacement
     return: float
     run:
-        float: distance := math\linear\linmath\vec2_len(displacement)
+        float: distance := math.linear\linmath\vec2_len(displacement)
         return: distance * 2.0
 ```
 

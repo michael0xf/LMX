@@ -11,7 +11,7 @@ A square has area 81. Take the square root to get the side length and then calcu
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math\sdl\sqrt(area)
+        double: area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -35312,7 +35312,7 @@ SDL_FORCE_INLINE bool SDL_HasExactlyOneBitSet32 ( Uint32 x )
 **Call shape [`SDL_HasExactlyOneBitSet32`](../math.lm2#L37637):**
 
 ```lm2
-math\sdl\HasExactlyOneBitSet32(input_x)
+math.sdl\HasExactlyOneBitSet32(input_x)
 ```
 
 <a id="worked-capi_26e10e247ede6e87"></a>
@@ -35322,7 +35322,7 @@ Record the answer from `HasExactlyOneBitSet32` and count true results.
 
 ```lm2
 int: matches := 0
-native_bool: flag := math\sdl\HasExactlyOneBitSet32(x)
+native_bool: flag := math.sdl\HasExactlyOneBitSet32(x)
 if: flag
     matches += 1
 ```
@@ -40360,7 +40360,7 @@ SDL_FORCE_INLINE int SDL_MostSignificantBitIndex32 ( Uint32 x )
 **Call shape [`SDL_MostSignificantBitIndex32`](../math.lm2#L37626):**
 
 ```lm2
-math\sdl\MostSignificantBitIndex32(input_x)
+math.sdl\MostSignificantBitIndex32(input_x)
 ```
 
 <details>
@@ -62161,7 +62161,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_abs ( int x )
 **Call shape [`SDL_abs`](../math.lm2#L38009):**
 
 ```lm2
-math\sdl\abs(input_x)
+math.sdl\abs(input_x)
 ```
 
 <a id="worked-capi_5fb4d4a0b7cbe300"></a>
@@ -62174,7 +62174,7 @@ FloorDistance:
     return: int
     run:
         int: difference := -7
-        return: math\sdl\abs(difference)
+        return: math.sdl\abs(difference)
 ```
 
 The distance is seven floors.
@@ -62217,7 +62217,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_acos ( double x )
 **Call shape [`SDL_acos`](../math.lm2#L37649):**
 
 ```lm2
-math\sdl\acos(input_x)
+math.sdl\acos(input_x)
 ```
 
 <a id="worked-capi_ee6b6391b1d342b7"></a>
@@ -62230,7 +62230,7 @@ RightAngle:
     return: double
     run:
         double: cosine := 0.0
-        return: math\sdl\acos(cosine)
+        return: math.sdl\acos(cosine)
 ```
 
 The result is π/2 radians. The directions are perpendicular.
@@ -62291,7 +62291,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_acosf ( float x )
 **Call shape [`SDL_acosf`](../math.lm2#L37829):**
 
 ```lm2
-math\sdl\acosf(input_x)
+math.sdl\acosf(input_x)
 ```
 
 <details>
@@ -62461,7 +62461,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_asin ( double x )
 **Call shape [`SDL_asin`](../math.lm2#L37656):**
 
 ```lm2
-math\sdl\asin(input_x)
+math.sdl\asin(input_x)
 ```
 
 <a id="worked-capi_ff02207003697789"></a>
@@ -62474,7 +62474,7 @@ ElevationAngle:
     return: double
     run:
         double: ratio := 0.5
-        return: math\sdl\asin(ratio)
+        return: math.sdl\asin(ratio)
 ```
 
 The angle is π/6 radians, or 30°.
@@ -62535,7 +62535,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_asinf ( float x )
 **Call shape [`SDL_asinf`](../math.lm2#L37836):**
 
 ```lm2
-math\sdl\asinf(input_x)
+math.sdl\asinf(input_x)
 ```
 
 <details>
@@ -62651,7 +62651,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_atan ( double x )
 **Call shape [`SDL_atan`](../math.lm2#L37663):**
 
 ```lm2
-math\sdl\atan(input_x)
+math.sdl\atan(input_x)
 ```
 
 <a id="worked-capi_8373998da5266bba"></a>
@@ -62664,7 +62664,7 @@ Incline:
     return: double
     run:
         double: gradient := 1.0
-        return: math\sdl\atan(gradient)
+        return: math.sdl\atan(gradient)
 ```
 
 The incline is π/4 radians, or 45°.
@@ -62731,7 +62731,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_atan2 ( double y , double x )
 **Call shape [`SDL_atan2`](../math.lm2#L37817):**
 
 ```lm2
-math\sdl\atan2(input_y input_x)
+math.sdl\atan2(input_y input_x)
 ```
 
 <a id="worked-capi_7c1b6e066586510d"></a>
@@ -62744,7 +62744,7 @@ DirectionAngle:
     return: double
     run:
         double: vertical := 1.0, horizontal := 1.0
-        return: math\sdl\atan2(vertical horizontal)
+        return: math.sdl\atan2(vertical horizontal)
 ```
 
 Its angle above the horizontal is π/4, about 0.7854 radians.
@@ -62810,7 +62810,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_atan2f ( float y , float x )
 **Call shape [`SDL_atan2f`](../math.lm2#L37997):**
 
 ```lm2
-math\sdl\atan2f(input_y input_x)
+math.sdl\atan2f(input_y input_x)
 ```
 
 <details>
@@ -62872,7 +62872,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_atanf ( float x )
 **Call shape [`SDL_atanf`](../math.lm2#L37843):**
 
 ```lm2
-math\sdl\atanf(input_x)
+math.sdl\atanf(input_x)
 ```
 
 <details>
@@ -63264,7 +63264,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_ceil ( double x )
 **Call shape [`SDL_ceil`](../math.lm2#L37670):**
 
 ```lm2
-math\sdl\ceil(input_x)
+math.sdl\ceil(input_x)
 ```
 
 <a id="worked-capi_917272fa6c63ad0c"></a>
@@ -63277,7 +63277,7 @@ ParcelBoxes:
     return: double
     run:
         double: boxes := 4.2
-        return: math\sdl\ceil(boxes)
+        return: math.sdl\ceil(boxes)
 ```
 
 Five boxes hold the entire order.
@@ -63336,7 +63336,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_ceilf ( float x )
 **Call shape [`SDL_ceilf`](../math.lm2#L37850):**
 
 ```lm2
-math\sdl\ceilf(input_x)
+math.sdl\ceilf(input_x)
 ```
 
 <details>
@@ -63395,7 +63395,7 @@ x.
 **Call shape [`SDL_copysign`](../math.lm2#L37788):**
 
 ```lm2
-math\sdl\copysign(input_x input_y)
+math.sdl\copysign(input_x input_y)
 ```
 
 <a id="worked-capi_ed9461aaa7f3b238"></a>
@@ -63408,7 +63408,7 @@ DirectedSpeed:
     return: double
     run:
         double: speed := 4.5, direction := -1.0
-        return: math\sdl\copysign(speed direction)
+        return: math.sdl\copysign(speed direction)
 ```
 
 The velocity along this axis is −4.5 m/s.
@@ -63465,7 +63465,7 @@ x.
 **Call shape [`SDL_copysignf`](../math.lm2#L37968):**
 
 ```lm2
-math\sdl\copysignf(input_x input_y)
+math.sdl\copysignf(input_x input_y)
 ```
 
 <details>
@@ -63518,7 +63518,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_cos ( double x )
 **Call shape [`SDL_cos`](../math.lm2#L37677):**
 
 ```lm2
-math\sdl\cos(input_x)
+math.sdl\cos(input_x)
 ```
 
 <a id="worked-capi_05ceb9666eb3abe4"></a>
@@ -63527,7 +63527,7 @@ math\sdl\cos(input_x)
 Project an eight-metre ray inclined at 60° onto the horizontal axis. Supply the angle in radians.
 
 ```lm2
-double: angle := 1.0471975512, metres := 8.0 * math\sdl\cos(angle)
+double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
 ```
 
 The cosine is 0.5, so the projection is four metres.
@@ -63586,7 +63586,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_cosf ( float x )
 **Call shape [`SDL_cosf`](../math.lm2#L37857):**
 
 ```lm2
-math\sdl\cosf(input_x)
+math.sdl\cosf(input_x)
 ```
 
 <details>
@@ -63743,7 +63743,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_exp ( double x )
 **Call shape [`SDL_exp`](../math.lm2#L37684):**
 
 ```lm2
-math\sdl\exp(input_x)
+math.sdl\exp(input_x)
 ```
 
 <a id="worked-capi_1a35528d0998d0fe"></a>
@@ -63756,7 +63756,7 @@ RemainingShare:
     return: double
     run:
         double: exponent := -1.0
-        return: math\sdl\exp(exponent)
+        return: math.sdl\exp(exponent)
 ```
 
 About 0.3679 of the initial value remains.
@@ -63819,7 +63819,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_expf ( float x )
 **Call shape [`SDL_expf`](../math.lm2#L37864):**
 
 ```lm2
-math\sdl\expf(input_x)
+math.sdl\expf(input_x)
 ```
 
 <details>
@@ -63880,7 +63880,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_fabs ( double x )
 **Call shape [`SDL_fabs`](../math.lm2#L37691):**
 
 ```lm2
-math\sdl\fabs(input_x)
+math.sdl\fabs(input_x)
 ```
 
 <a id="worked-capi_e6199f465e4bc162"></a>
@@ -63893,7 +63893,7 @@ DistanceFromZero:
     return: double
     run:
         double: coordinate := -2.75
-        return: math\sdl\fabs(coordinate)
+        return: math.sdl\fabs(coordinate)
 ```
 
 Its distance from the origin is 2.75 m.
@@ -63945,7 +63945,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_fabsf ( float x )
 **Call shape [`SDL_fabsf`](../math.lm2#L37871):**
 
 ```lm2
-math\sdl\fabsf(input_x)
+math.sdl\fabsf(input_x)
 ```
 
 <details>
@@ -63995,7 +63995,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_floor ( double x )
 **Call shape [`SDL_floor`](../math.lm2#L37698):**
 
 ```lm2
-math\sdl\floor(input_x)
+math.sdl\floor(input_x)
 ```
 
 <a id="worked-capi_b9f89a07fda81d6d"></a>
@@ -64008,7 +64008,7 @@ FullHours:
     return: double
     run:
         double: hours := 3.75
-        return: math\sdl\floor(hours)
+        return: math.sdl\floor(hours)
 ```
 
 Three full hours elapsed.
@@ -64067,7 +64067,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_floorf ( float x )
 **Call shape [`SDL_floorf`](../math.lm2#L37878):**
 
 ```lm2
-math\sdl\floorf(input_x)
+math.sdl\floorf(input_x)
 ```
 
 <details>
@@ -64125,7 +64125,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_fmod ( double x , double y )
 **Call shape [`SDL_fmod`](../math.lm2#L37796):**
 
 ```lm2
-math\sdl\fmod(input_x input_y)
+math.sdl\fmod(input_x input_y)
 ```
 
 <a id="worked-capi_611bc1b2246ea11b"></a>
@@ -64138,7 +64138,7 @@ ClockHours:
     return: double
     run:
         double: elapsed := 53.5, period := 24.0
-        return: math\sdl\fmod(elapsed period)
+        return: math.sdl\fmod(elapsed period)
 ```
 
 Two full days leave 5.5 hours, or half past five in the morning.
@@ -64199,7 +64199,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_fmodf ( float x , float y )
 **Call shape [`SDL_fmodf`](../math.lm2#L37976):**
 
 ```lm2
-math\sdl\fmodf(input_x input_y)
+math.sdl\fmodf(input_x input_y)
 ```
 
 <details>
@@ -66039,7 +66039,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_isinf ( double x )
 **Call shape [`SDL_isinf`](../math.lm2#L37758):**
 
 ```lm2
-math\sdl\isinf(input_x)
+math.sdl\isinf(input_x)
 ```
 
 <details>
@@ -66082,7 +66082,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_isinff ( float x )
 **Call shape [`SDL_isinff`](../math.lm2#L37938):**
 
 ```lm2
-math\sdl\isinff(input_x)
+math.sdl\isinff(input_x)
 ```
 
 <details>
@@ -66169,7 +66169,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_isnan ( double x )
 **Call shape [`SDL_isnan`](../math.lm2#L37765):**
 
 ```lm2
-math\sdl\isnan(input_x)
+math.sdl\isnan(input_x)
 ```
 
 <a id="worked-capi_44585ec9065a82ba"></a>
@@ -66182,7 +66182,7 @@ MissingSample:
     return: int
     run:
         double: sample := 0.0
-        return: math\sdl\isnan(sample)
+        return: math.sdl\isnan(sample)
 ```
 
 The function returns 0. The sample can be included in the calculation.
@@ -66227,7 +66227,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_isnanf ( float x )
 **Call shape [`SDL_isnanf`](../math.lm2#L37945):**
 
 ```lm2
-math\sdl\isnanf(input_x)
+math.sdl\isnanf(input_x)
 ```
 
 <details>
@@ -66648,7 +66648,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_log ( double x )
 **Call shape [`SDL_log`](../math.lm2#L37705):**
 
 ```lm2
-math\sdl\log(input_x)
+math.sdl\log(input_x)
 ```
 
 <a id="worked-capi_825ccdf3542c4810"></a>
@@ -66661,7 +66661,7 @@ DoublingInterval:
     return: double
     run:
         double: ratio := 2.0
-        return: math\sdl\log(ratio)
+        return: math.sdl\log(ratio)
 ```
 
 Doubling takes about 0.6931 time units.
@@ -66722,7 +66722,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_log10 ( double x )
 **Call shape [`SDL_log10`](../math.lm2#L37712):**
 
 ```lm2
-math\sdl\log10(input_x)
+math.sdl\log10(input_x)
 ```
 
 <details>
@@ -66781,7 +66781,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_log10f ( float x )
 **Call shape [`SDL_log10f`](../math.lm2#L37885):**
 
 ```lm2
-math\sdl\log10f(input_x)
+math.sdl\log10f(input_x)
 ```
 
 <details>
@@ -66840,7 +66840,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_logf ( float x )
 **Call shape [`SDL_logf`](../math.lm2#L37892):**
 
 ```lm2
-math\sdl\logf(input_x)
+math.sdl\logf(input_x)
 ```
 
 <details>
@@ -66898,7 +66898,7 @@ extern SDL_DECLSPEC long SDLCALL SDL_lround ( double x )
 **Call shape [`SDL_lround`](../math.lm2#L37776):**
 
 ```lm2
-math\sdl\lround(input_x)
+math.sdl\lround(input_x)
 ```
 
 <details>
@@ -66956,7 +66956,7 @@ extern SDL_DECLSPEC long SDLCALL SDL_lroundf ( float x )
 **Call shape [`SDL_lroundf`](../math.lm2#L37956):**
 
 ```lm2
-math\sdl\lroundf(input_x)
+math.sdl\lroundf(input_x)
 ```
 
 <details>
@@ -67427,7 +67427,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_modf ( double x , double * y )
 **Call shape [`SDL_modf`](../math.lm2#L38037):**
 
 ```lm2
-math\sdl\modf(input_x input_y)
+math.sdl\modf(input_x input_y)
 ```
 
 <details>
@@ -67476,7 +67476,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_modff ( float x , float * y )
 **Call shape [`SDL_modff`](../math.lm2#L38065):**
 
 ```lm2
-math\sdl\modff(input_x input_y)
+math.sdl\modff(input_x input_y)
 ```
 
 <details>
@@ -67580,7 +67580,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_pow ( double x , double y )
 **Call shape [`SDL_pow`](../math.lm2#L37804):**
 
 ```lm2
-math\sdl\pow(input_x input_y)
+math.sdl\pow(input_x input_y)
 ```
 
 <a id="worked-capi_5c9cb8ccd0e102ae"></a>
@@ -67593,7 +67593,7 @@ CompoundGrowth:
     return: double
     run:
         double: factor := 1.5, periods := 2.0
-        return: math\sdl\pow(factor periods)
+        return: math.sdl\pow(factor periods)
 ```
 
 It ends up at 2.25 times its original value.
@@ -67656,7 +67656,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_powf ( float x , float y )
 **Call shape [`SDL_powf`](../math.lm2#L37984):**
 
 ```lm2
-math\sdl\powf(input_x input_y)
+math.sdl\powf(input_x input_y)
 ```
 
 <details>
@@ -68281,7 +68281,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_round ( double x )
 **Call shape [`SDL_round`](../math.lm2#L37719):**
 
 ```lm2
-math\sdl\round(input_x)
+math.sdl\round(input_x)
 ```
 
 <a id="worked-capi_b0647afa0df71da8"></a>
@@ -68294,7 +68294,7 @@ NearestGrid:
     return: double
     run:
         double: coordinate := 12.7
-        return: math\sdl\round(coordinate)
+        return: math.sdl\round(coordinate)
 ```
 
 The nearest grid point is 13.
@@ -68354,7 +68354,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_roundf ( float x )
 **Call shape [`SDL_roundf`](../math.lm2#L37899):**
 
 ```lm2
-math\sdl\roundf(input_x)
+math.sdl\roundf(input_x)
 ```
 
 <details>
@@ -68413,7 +68413,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_scalbn ( double x , int n )
 **Call shape [`SDL_scalbn`](../math.lm2#L38023):**
 
 ```lm2
-math\sdl\scalbn(input_x input_n)
+math.sdl\scalbn(input_x input_n)
 ```
 
 <a id="worked-capi_93f288959ec9b25e"></a>
@@ -68427,7 +68427,7 @@ SmallerImage:
     run:
         double: width := 640.0
         int: exponent := -2
-        return: math\sdl\scalbn(width exponent)
+        return: math.sdl\scalbn(width exponent)
 ```
 
 The new width is 160 pixels.
@@ -68483,7 +68483,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_scalbnf ( float x , int n )
 **Call shape [`SDL_scalbnf`](../math.lm2#L38051):**
 
 ```lm2
-math\sdl\scalbnf(input_x input_n)
+math.sdl\scalbnf(input_x input_n)
 ```
 
 <details>
@@ -68582,7 +68582,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_sin ( double x )
 **Call shape [`SDL_sin`](../math.lm2#L37726):**
 
 ```lm2
-math\sdl\sin(input_x)
+math.sdl\sin(input_x)
 ```
 
 <details>
@@ -68639,7 +68639,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_sinf ( float x )
 **Call shape [`SDL_sinf`](../math.lm2#L37906):**
 
 ```lm2
-math\sdl\sinf(input_x)
+math.sdl\sinf(input_x)
 ```
 
 <details>
@@ -68698,7 +68698,7 @@ SDL_FORCE_INLINE bool SDL_size_add_check_overflow ( size_t a , size_t b , size_t
 **Call shape [`SDL_size_add_check_overflow`](../math.lm2#L38080):**
 
 ```lm2
-math\sdl\size_add_check_overflow(input_a input_b input_ret)
+math.sdl\size_add_check_overflow(input_a input_b input_ret)
 ```
 
 <details>
@@ -68745,7 +68745,7 @@ SDL_FORCE_INLINE bool SDL_size_add_check_overflow_builtin ( size_t a , size_t b 
 **Call shape [`SDL_size_add_check_overflow_builtin`](../math.lm2#L38089):**
 
 ```lm2
-math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
+math.sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
 ```
 
 **Implementation in header:** [SDL_stdinc.h:6147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6147) · [LMX adapter: math.lm2:38070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38070)
@@ -68779,7 +68779,7 @@ SDL_FORCE_INLINE bool SDL_size_mul_check_overflow ( size_t a , size_t b , size_t
 **Call shape [`SDL_size_mul_check_overflow`](../math.lm2#L38098):**
 
 ```lm2
-math\sdl\size_mul_check_overflow(input_a input_b input_ret)
+math.sdl\size_mul_check_overflow(input_a input_b input_ret)
 ```
 
 <details>
@@ -68826,7 +68826,7 @@ SDL_FORCE_INLINE bool SDL_size_mul_check_overflow_builtin ( size_t a , size_t b 
 **Call shape [`SDL_size_mul_check_overflow_builtin`](../math.lm2#L38107):**
 
 ```lm2
-math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
+math.sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
 ```
 
 **Implementation in header:** [SDL_stdinc.h:6109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6109) · [LMX adapter: math.lm2:38070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38070)
@@ -68919,7 +68919,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_sqrt ( double x )
 **LMX example:**
 
 ```lm2
-math\sdl\sqrt(81.0)
+math.sdl\sqrt(81.0)
 ```
 
 Expected result — `9.0`.
@@ -68927,7 +68927,7 @@ Expected result — `9.0`.
 **Call shape [`SDL_sqrt`](../math.lm2#L37733):**
 
 ```lm2
-math\sdl\sqrt(input_x)
+math.sdl\sqrt(input_x)
 ```
 
 <details>
@@ -68982,7 +68982,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_sqrtf ( float x )
 **Call shape [`SDL_sqrtf`](../math.lm2#L37913):**
 
 ```lm2
-math\sdl\sqrtf(input_x)
+math.sdl\sqrtf(input_x)
 ```
 
 <details>
@@ -70545,7 +70545,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_tan ( double x )
 **Call shape [`SDL_tan`](../math.lm2#L37740):**
 
 ```lm2
-math\sdl\tan(input_x)
+math.sdl\tan(input_x)
 ```
 
 <details>
@@ -70604,7 +70604,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_tanf ( float x )
 **Call shape [`SDL_tanf`](../math.lm2#L37920):**
 
 ```lm2
-math\sdl\tanf(input_x)
+math.sdl\tanf(input_x)
 ```
 
 <details>
@@ -70787,7 +70787,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_trunc ( double x )
 **Call shape [`SDL_trunc`](../math.lm2#L37747):**
 
 ```lm2
-math\sdl\trunc(input_x)
+math.sdl\trunc(input_x)
 ```
 
 <a id="worked-capi_eddaa15f2df2010e"></a>
@@ -70800,7 +70800,7 @@ WholeDisplacement:
     return: double
     run:
         double: displacement := -3.8
-        return: math\sdl\trunc(displacement)
+        return: math.sdl\trunc(displacement)
 ```
 
 Discarding the fractional part gives −3.
@@ -70860,7 +70860,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_truncf ( float x )
 **Call shape [`SDL_truncf`](../math.lm2#L37927):**
 
 ```lm2
-math\sdl\truncf(input_x)
+math.sdl\truncf(input_x)
 ```
 
 <details>

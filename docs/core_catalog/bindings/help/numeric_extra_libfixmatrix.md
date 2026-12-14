@@ -9,11 +9,11 @@ Store vectors (1, 2) and (3, 4) in Q16.16, scaling each coordinate by 65536.
 
 ```lm2
 DotProduct:
-    const: @math\linear\libfixmatrix\v2d: first
-    const: @math\linear\libfixmatrix\v2d: second
-    return: math\linear\libfixmatrix\fix16_t
+    const: @math.linear\libfixmatrix\v2d: first
+    const: @math.linear\libfixmatrix\v2d: second
+    return: math.linear\libfixmatrix\fix16_t
     run:
-        return: math\linear\libfixmatrix\v2d_dot(first second)
+        return: math.linear\libfixmatrix\v2d_dot(first second)
 ```
 
 The dot product is 1 × 3 + 2 × 4, or 11. In the same fixed-point format this is encoded as 720896.
@@ -62,7 +62,7 @@ fix16_t fa16_dot ( const fix16_t * a , uint_fast8_t a_stride , const fix16_t * b
 **Call shape [`fa16_dot`](../math.lm2#L33073):**
 
 ```lm2
-math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
+math.linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
 ```
 
 **C implementation — source variants:** [fixarray.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=en#line-8) · [fixarray.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=en#line-40)
@@ -96,7 +96,7 @@ fix16_t fa16_norm ( const fix16_t * a , uint_fast8_t a_stride , uint_fast8_t n )
 **Call shape [`fa16_norm`](../math.lm2#L33088):**
 
 ```lm2
-math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
+math.linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
 ```
 
 <a id="worked-capi_c894517d45a4f507"></a>
@@ -106,11 +106,11 @@ Collect the inputs of `fa16_norm` in one method description.
 
 ```lm2
 ReadFa16Norm:
-    const: @math\linear\libfixmatrix\fix16_t: a
+    const: @math.linear\libfixmatrix\fix16_t: a
     uint_fast8_t: a_stride n
-    return: math\linear\libfixmatrix\fix16_t
+    return: math.linear\libfixmatrix\fix16_t
     run:
-        return: math\linear\libfixmatrix\fa16_norm(a a_stride n)
+        return: math.linear\libfixmatrix\fa16_norm(a a_stride n)
 ```
 
 Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -153,7 +153,7 @@ void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigne
 **Call shape [`fa16_unalias`](../math.lm2#L33053):**
 
 ```lm2
-math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
+math.linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
 ```
 
 **C implementation:** [fixarray.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=en#line-199)
@@ -185,7 +185,7 @@ void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
 **Call shape [`mf16_add`](../math.lm2#L33174):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
+math.linear\libfixmatrix\mf16_add(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixmatrix.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-162)
@@ -216,7 +216,7 @@ void mf16_cholesky ( mf16 * dest , const mf16 * matrix )
 **Call shape [`mf16_cholesky`](../math.lm2#L33124):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
+math.linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
 ```
 
 <details>
@@ -268,7 +268,7 @@ void mf16_div_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 **Call shape [`mf16_div_s`](../math.lm2#L33153):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
+math.linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
 ```
 
 **C implementation:** [fixmatrix.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-247)
@@ -299,7 +299,7 @@ void mf16_fill ( mf16 * dest , fix16_t value )
 **Call shape [`mf16_fill`](../math.lm2#L33102):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_fill(input_dest input_value)
+math.linear\libfixmatrix\mf16_fill(input_dest input_value)
 ```
 
 <a id="worked-capi_d47daf5b099cb261"></a>
@@ -309,7 +309,7 @@ Count calls to `mf16_fill` while processing the next item.
 
 ```lm2
 if: hasItem
-    math\linear\libfixmatrix\mf16_fill(dest givenValue)
+    math.linear\libfixmatrix\mf16_fill(dest givenValue)
     calls += 1
 ```
 
@@ -354,7 +354,7 @@ void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
 **Call shape [`mf16_fill_diagonal`](../math.lm2#L33110):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
+math.linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
 ```
 
 **C implementation:** [fixmatrix.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-22)
@@ -385,7 +385,7 @@ void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )
 **Call shape [`mf16_invert_lt`](../math.lm2#L33133):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
+math.linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
 ```
 
 <details>
@@ -436,7 +436,7 @@ void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
 **Call shape [`mf16_mul`](../math.lm2#L33182):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
+math.linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 ```
 
 <details>
@@ -467,7 +467,7 @@ include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
 FixedMatrixScale:
     return: int
     run:
-        math\linear\libfixmatrix\mf16: a b out
+        math.linear\libfixmatrix\mf16: a b out
         Standard\memset(@a 0 sizeof(a))
         Standard\memset(@b 0 sizeof(b))
         Standard\memset(@out 0 sizeof(out))
@@ -479,7 +479,7 @@ FixedMatrixScale:
         a\data[1][1] := 3 * LibFixMathNative\one()
         b\data[0][0] := 4 * LibFixMathNative\one()
         b\data[1][0] := 5 * LibFixMathNative\one()
-        math\linear\mf16_mul(@out @a @b)
+        math.linear\mf16_mul(@out @a @b)
         Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
         Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
         Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
@@ -513,7 +513,7 @@ void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
 **Call shape [`mf16_mul_at`](../math.lm2#L33213):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
+math.linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
 ```
 
 **C implementation:** [fixmatrix.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-71)
@@ -545,7 +545,7 @@ void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
 **Call shape [`mf16_mul_bt`](../math.lm2#L33201):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
+math.linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
 ```
 
 **C implementation:** [fixmatrix.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-102)
@@ -577,7 +577,7 @@ void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 **Call shape [`mf16_mul_s`](../math.lm2#L33161):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
+math.linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
 ```
 
 **C implementation:** [fixmatrix.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-242)
@@ -610,7 +610,7 @@ void mf16_qr_decomposition ( mf16 * q , mf16 * r , const mf16 * matrix , int reo
 **Call shape [`mf16_qr_decomposition`](../math.lm2#L33257):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
+math.linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
 ```
 
 <details>
@@ -666,7 +666,7 @@ void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * m
 **Call shape [`mf16_solve`](../math.lm2#L33230):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
+math.linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
 ```
 
 **C implementation:** [fixmatrix.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-352)
@@ -696,7 +696,7 @@ void mf16_sub ( mf16 * dest , const mf16 * a , const mf16 * b )
 **Call shape [`mf16_sub`](../math.lm2#L33189):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
+math.linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixmatrix.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-167)
@@ -727,7 +727,7 @@ void mf16_transpose ( mf16 * dest , const mf16 * matrix )
 **Call shape [`mf16_transpose`](../math.lm2#L33140):**
 
 ```lm2
-math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
+math.linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 ```
 
 <details>
@@ -769,7 +769,7 @@ void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_f
 **Call shape [`print_fix16_t`](../math.lm2#L32991):**
 
 ```lm2
-math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
+math.linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
 ```
 
 **C implementation:** [fixstring.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-4)
@@ -798,7 +798,7 @@ void print_mf16 ( FILE * stream , const mf16 * matrix )
 **Call shape [`print_mf16`](../math.lm2#L33002):**
 
 ```lm2
-math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
+math.linear\libfixmatrix\print_mf16(input_stream input_matrix)
 ```
 
 **C implementation:** [fixstring.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-20)
@@ -827,7 +827,7 @@ void print_qf16 ( FILE * stream , const qf16 * quat )
 **Call shape [`print_qf16`](../math.lm2#L33013):**
 
 ```lm2
-math\linear\libfixmatrix\print_qf16(input_stream input_quat)
+math.linear\libfixmatrix\print_qf16(input_stream input_quat)
 ```
 
 **C implementation:** [fixstring.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-40)
@@ -856,7 +856,7 @@ void print_v2d ( FILE * stream , const v2d * vector )
 **Call shape [`print_v2d`](../math.lm2#L33024):**
 
 ```lm2
-math\linear\libfixmatrix\print_v2d(input_stream input_vector)
+math.linear\libfixmatrix\print_v2d(input_stream input_vector)
 ```
 
 **C implementation:** [fixstring.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-63)
@@ -885,7 +885,7 @@ void print_v3d ( FILE * stream , const v3d * vector )
 **Call shape [`print_v3d`](../math.lm2#L33035):**
 
 ```lm2
-math\linear\libfixmatrix\print_v3d(input_stream input_vector)
+math.linear\libfixmatrix\print_v3d(input_stream input_vector)
 ```
 
 **C implementation:** [fixstring.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=en#line-52)
@@ -917,7 +917,7 @@ void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
 **Call shape [`qf16_add`](../math.lm2#L33326):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
+math.linear\libfixmatrix\qf16_add(input_dest input_q input_r)
 ```
 
 **C implementation:** [fixquat.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-25)
@@ -950,7 +950,7 @@ void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight
 **Call shape [`qf16_avg`](../math.lm2#L33352):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
+math.linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 ```
 
 <details>
@@ -989,7 +989,7 @@ void qf16_conj ( qf16 * dest , const qf16 * q )
 **Call shape [`qf16_conj`](../math.lm2#L33269):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_conj(input_dest input_q)
+math.linear\libfixmatrix\qf16_conj(input_dest input_q)
 ```
 
 **C implementation:** [fixquat.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-5)
@@ -1021,7 +1021,7 @@ void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
 **Call shape [`qf16_div_s`](../math.lm2#L33303):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
+math.linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
 ```
 
 **C implementation:** [fixquat.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-43)
@@ -1054,7 +1054,7 @@ fix16_t qf16_dot ( const qf16 * q , const qf16 * r )
 **Call shape [`qf16_dot`](../math.lm2#L33563):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_dot(input_q input_r)
+math.linear\libfixmatrix\qf16_dot(input_q input_r)
 ```
 
 **C implementation:** [fixquat.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-51)
@@ -1086,7 +1086,7 @@ void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
 **Call shape [`qf16_from_axis_angle`](../math.lm2#L33367):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
+math.linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
 ```
 
 **C implementation:** [fixquat.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-112)
@@ -1116,7 +1116,7 @@ static inline void qf16_from_v3d ( qf16 * q , const v3d * v , fix16_t a )
 **Call shape [`qf16_from_v3d`](../math.lm2#L33379):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
+math.linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
 ```
 
 **Implementation in header:** [fixquat.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-58) · [LMX adapter: math.lm2:33371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33371)
@@ -1148,7 +1148,7 @@ void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
 **Call shape [`qf16_mul`](../math.lm2#L33336):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
+math.linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 ```
 
 <details>
@@ -1187,7 +1187,7 @@ void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
 **Call shape [`qf16_mul_s`](../math.lm2#L33311):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
+math.linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
 ```
 
 **C implementation:** [fixquat.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-34)
@@ -1219,7 +1219,7 @@ fix16_t qf16_norm ( const qf16 * q )
 **Call shape [`qf16_norm`](../math.lm2#L33550):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_norm(input_q)
+math.linear\libfixmatrix\qf16_norm(input_q)
 ```
 
 **C implementation:** [fixquat.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-57)
@@ -1250,7 +1250,7 @@ void qf16_normalize ( qf16 * dest , const qf16 * q )
 **Call shape [`qf16_normalize`](../math.lm2#L33276):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
+math.linear\libfixmatrix\qf16_normalize(input_dest input_q)
 ```
 
 **C implementation:** [fixquat.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-63)
@@ -1282,7 +1282,7 @@ void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
 **Call shape [`qf16_pow`](../math.lm2#L33290):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
+math.linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 ```
 
 <details>
@@ -1321,7 +1321,7 @@ void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
 **Call shape [`qf16_rotate`](../math.lm2#L33468):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
+math.linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
 ```
 
 **C implementation:** [fixquat.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-142)
@@ -1352,7 +1352,7 @@ void qf16_to_matrix ( mf16 * dest , const qf16 * q )
 **Call shape [`qf16_to_matrix`](../math.lm2#L33242):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
+math.linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
 ```
 
 **C implementation:** [fixquat.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-124)
@@ -1381,7 +1381,7 @@ static inline void qf16_to_v3d ( v3d * v , const qf16 * q )
 **Call shape [`qf16_to_v3d`](../math.lm2#L33454):**
 
 ```lm2
-math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
+math.linear\libfixmatrix\qf16_to_v3d(input_v input_q)
 ```
 
 **Implementation in header:** [fixquat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-66) · [LMX adapter: math.lm2:33448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33448)
@@ -1413,7 +1413,7 @@ void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
 **Call shape [`v2d_add`](../math.lm2#L33436):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_add(input_dest input_a input_b)
+math.linear\libfixmatrix\v2d_add(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector2d.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-5)
@@ -1443,7 +1443,7 @@ void v2d_div_s ( v2d * dest , const v2d * a , fix16_t b )
 **Call shape [`v2d_div_s`](../math.lm2#L33416):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
+math.linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector2d.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-23)
@@ -1476,7 +1476,7 @@ fix16_t v2d_dot ( const v2d * a , const v2d * b )
 **Call shape [`v2d_dot`](../math.lm2#L33585):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_dot(input_a input_b)
+math.linear\libfixmatrix\v2d_dot(input_a input_b)
 ```
 
 **C implementation:** [fixvector2d.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-41)
@@ -1506,7 +1506,7 @@ void v2d_mul_s ( v2d * dest , const v2d * a , fix16_t b )
 **Call shape [`v2d_mul_s`](../math.lm2#L33423):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
+math.linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector2d.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-17)
@@ -1538,7 +1538,7 @@ fix16_t v2d_norm ( const v2d * a )
 **Call shape [`v2d_norm`](../math.lm2#L33574):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_norm(input_a)
+math.linear\libfixmatrix\v2d_norm(input_a)
 ```
 
 <a id="worked-capi_116d8407d7e2e312"></a>
@@ -1548,10 +1548,10 @@ Collect the inputs of `v2d_norm` in one method description.
 
 ```lm2
 ReadV2dNorm:
-    const: @math\linear\libfixmatrix\v2d: a
-    return: math\linear\libfixmatrix\fix16_t
+    const: @math.linear\libfixmatrix\v2d: a
+    return: math.linear\libfixmatrix\fix16_t
     run:
-        return: math\linear\libfixmatrix\v2d_norm(a)
+        return: math.linear\libfixmatrix\v2d_norm(a)
 ```
 
 Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -1582,7 +1582,7 @@ void v2d_normalize ( v2d * dest , const v2d * a )
 **Call shape [`v2d_normalize`](../math.lm2#L33390):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
+math.linear\libfixmatrix\v2d_normalize(input_dest input_a)
 ```
 
 **C implementation:** [fixvector2d.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-35)
@@ -1614,7 +1614,7 @@ void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
 **Call shape [`v2d_rotate`](../math.lm2#L33404):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
+math.linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
 ```
 
 **C implementation:** [fixvector2d.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-47)
@@ -1644,7 +1644,7 @@ void v2d_sub ( v2d * dest , const v2d * a , const v2d * b )
 **Call shape [`v2d_sub`](../math.lm2#L33443):**
 
 ```lm2
-math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
+math.linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector2d.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-11)
@@ -1676,7 +1676,7 @@ void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
 **Call shape [`v3d_add`](../math.lm2#L33512):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
+math.linear\libfixmatrix\v3d_add(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector3d.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=en#line-4)
@@ -1708,7 +1708,7 @@ void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
 **Call shape [`v3d_cross`](../math.lm2#L33520):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
+math.linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector3d.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=en#line-50)
@@ -1738,7 +1738,7 @@ void v3d_div_s ( v3d * dest , const v3d * a , fix16_t b )
 **Call shape [`v3d_div_s`](../math.lm2#L33492):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
+math.linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector3d.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=en#line-25)
@@ -1771,7 +1771,7 @@ fix16_t v3d_dot ( const v3d * a , const v3d * b )
 **Call shape [`v3d_dot`](../math.lm2#L33607):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_dot(input_a input_b)
+math.linear\libfixmatrix\v3d_dot(input_a input_b)
 ```
 
 **C implementation:** [fixvector3d.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=en#line-44)
@@ -1801,7 +1801,7 @@ void v3d_mul_s ( v3d * dest , const v3d * a , fix16_t b )
 **Call shape [`v3d_mul_s`](../math.lm2#L33499):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
+math.linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector3d.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=en#line-18)
@@ -1833,7 +1833,7 @@ fix16_t v3d_norm ( const v3d * a )
 **Call shape [`v3d_norm`](../math.lm2#L33596):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_norm(input_a)
+math.linear\libfixmatrix\v3d_norm(input_a)
 ```
 
 **C implementation:** [fixvector3d.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=en#line-33)
@@ -1862,7 +1862,7 @@ void v3d_normalize ( v3d * dest , const v3d * a )
 **Call shape [`v3d_normalize`](../math.lm2#L33479):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_normalize(input_dest input_a)
+math.linear\libfixmatrix\v3d_normalize(input_dest input_a)
 ```
 
 **C implementation:** [fixvector3d.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=en#line-38)
@@ -1892,7 +1892,7 @@ void v3d_sub ( v3d * dest , const v3d * a , const v3d * b )
 **Call shape [`v3d_sub`](../math.lm2#L33527):**
 
 ```lm2
-math\linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
+math.linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
 ```
 
 **C implementation:** [fixvector3d.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=en#line-11)

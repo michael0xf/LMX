@@ -30,10 +30,10 @@ ReducerMessage:
     int: count := 0
     return: int
     add:
-        node\int\count += 1
+        up.int\count += 1
         return: read()
     read:
-        return: node\int\count
+        return: up.int\count
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

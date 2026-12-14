@@ -54,7 +54,8 @@ Type-declaring receivers remain included in the complete audit.
 
 `OPERANDS_TEMPLATE` denotes the language's ordinary structural requirement,
 described in [operand discovery](../../LMX_semantics.en.md#operand-receiver).
-It does not establish a system object named `sys\OPERANDS_TEMPLATE`.
+It does not establish a system object named `sys.OPERANDS_TEMPLATE`; that
+spelling is a hypothetical service path, not an existing key or object.
 The library uses the ordinary shared DATA fragment
 `FxPreparedOperands` in [generic_functions.lmx](src/generic_functions.lmx):
 
@@ -71,13 +72,13 @@ FxPreparedOperands:
 
 | Prepared representation | Explicit priority |
 | --- | --- |
-| `FxRecordOperands`, `FxSignatureOperand`, `FxToOperand`, `FxValueType` | `sys\priority("+")` |
-| Built-in named signature operand `::` | `sys\priority(":=")`; weaker than `->` |
-| Finite comparison profiles `PipeLibrary`, `FindLibrary`, `SpecificationLibrary\Operators`, `MoneyLibrary\Equality`, `RetryLibrary` | `sys\priority("+")` |
-| `FxBetween` | `sys\priority("<=")` |
-| `bind` and Pattern `then` | `sys\priority("+")` |
-| Pattern `times`, `atLeast`, `atMost`, `optional` | `sys\priority("*")` |
-| `asOperand(operation priority)` | Its explicit ready `priority` argument; the standard VALUE publication passes `sys\priority("+")` |
+| `FxRecordOperands`, `FxSignatureOperand`, `FxToOperand`, `FxValueType` | `sys.priority("+")` |
+| Built-in named signature operand `::` | `sys.priority(":=")`; weaker than `->` |
+| Finite comparison profiles `PipeLibrary`, `FindLibrary`, `SpecificationLibrary\Operators`, `MoneyLibrary\Equality`, `RetryLibrary` | `sys.priority("+")` |
+| `FxBetween` | `sys.priority("<=")` |
+| `bind` and Pattern `then` | `sys.priority("+")` |
+| Pattern `times`, `atLeast`, `atMost`, `optional` | `sys.priority("*")` |
+| `asOperand(operation priority)` | Its explicit ready `priority` argument; the standard VALUE publication passes `sys.priority("+")` |
 
 The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`.
 

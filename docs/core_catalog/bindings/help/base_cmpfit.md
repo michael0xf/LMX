@@ -9,16 +9,16 @@ Fitting one parameter to one observation requires a function that computes the d
 
 ```lm2
 MissingResidualFunction:
-    math\fit\cmpfit\mp_func: residual
+    math.fit\cmpfit\mp_func: residual
     @double: parameters
-    @math\fit\cmpfit\mp_par: limits
-    @math\fit\cmpfit\mp_config: options
+    @math.fit\cmpfit\mp_par: limits
+    @math.fit\cmpfit\mp_config: options
     @: userData
-    @math\fit\cmpfit\mp_result: report
+    @math.fit\cmpfit\mp_result: report
     return: int
     run:
         int: samples := 1, parameterCount := 1
-        return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
+        return: math.fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 
 The code `MP_ERR_FUNC` (−17) identifies the missing callback before fitting starts.
@@ -66,7 +66,7 @@ extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * p
 **Call shape [`mpfit`](../math.lm2#L2846):**
 
 ```lm2
-math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
+math.fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
 ```
 
 <details>
@@ -301,11 +301,11 @@ FitCalibrationLine:
     return: int
     run:
         [2]double: parameters := [0, 0]
-        math\fit\cmpfit\mp_result: result
+        math.fit\cmpfit\mp_result: result
         Standard\memset(@result 0 sizeof(result))
-        int: status := math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+        int: status := math.fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
         Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
-        Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+        Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
         Standard\assert(result\bestnorm < 1e-18)
         Standard\puts("fitted calibration: y = 1 + 2*x")
         return: 0

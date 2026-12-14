@@ -6,7 +6,7 @@ Signal transforms — the KISS FFT, PFFFT and wavelib libraries.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\transform`.
+Group: `math.transform`.
 
 Choose length, direction and real or complex format before transforming data. Repeated transforms of the same size use a prepared plan. Wavelet transforms additionally select a wavelet and decomposition levels.
 
@@ -36,14 +36,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 | `dft_a`, `dft_b`, `dft_ab`, `scaling` | Two input spectra, destination for their convolution spectrum and scaling factor. |
 | `mem`, `lenmem` | Preallocated plan storage and its byte size; a size query allows advance allocation. |
 
-- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L41178)
+- [`math.transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L41178)
 
   hsfft.c
 
   **Call shape [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L41178):**
 
   ```lm2
-  math\transform\wavelib\fft_init(input_N input_sgn)
+  math.transform\wavelib\fft_init(input_N input_sgn)
   ```
 
   <details>
@@ -62,14 +62,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:52 (wavelib: fft_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-52) · [LMX adapter: math.lm2:41171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41171)
 
-- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41189)
+- [`math.transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41189)
 
   real.c
 
   **Call shape [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41189):**
 
   ```lm2
-  math\transform\wavelib\fft_real_init(input_N input_sgn)
+  math.transform\wavelib\fft_real_init(input_N input_sgn)
   ```
 
   <details>
@@ -88,14 +88,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:65 (wavelib: fft_real_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-65) · [LMX adapter: math.lm2:41182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41182)
 
-- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40161)
+- [`math.transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40161)
 
   forward complex FFT
 
   **Call shape [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40161):**
 
   ```lm2
-  math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
+  math.transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
   ```
 
   **C implementation:** [kfc.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-75)
@@ -106,14 +106,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40169)
+- [`math.transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40169)
 
   reverse complex FFT
 
   **Call shape [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40169):**
 
   ```lm2
-  math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
+  math.transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
   ```
 
   **C implementation:** [kfc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-80)
@@ -124,14 +124,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40184)
+- [`math.transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40184)
 
   kiss_fft(cfg,in_out_buf)
 
   **Call shape [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40184):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
+  math.transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
   ```
 
   <details>
@@ -170,7 +170,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
               values := [1.0, 2.0, 3.0, 0.0]
               taps := [1.0, -1.0, 0.0, 0.0]
               expected := [1.0, 1.0, 1.0, -3.0]
-          [4]math\transform\kissfft\kiss_fft_cpx: input filter a b product output
+          [4]math.transform\kissfft\kiss_fft_cpx: input filter a b product output
           int: i := 0
           while: i < 4
               input[i]\r := values[i]
@@ -178,23 +178,23 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
               filter[i]\r := taps[i]
               filter[i]\i := 0.0
               i := i + 1
-          math\transform\kissfft\kiss_fft_cfg:
-              forward := math\transform\kiss_fft_alloc(4 0 0 0)
-              inverse := math\transform\kiss_fft_alloc(4 1 0 0)
+          math.transform\kissfft\kiss_fft_cfg:
+              forward := math.transform\kiss_fft_alloc(4 0 0 0)
+              inverse := math.transform\kiss_fft_alloc(4 1 0 0)
           Standard\assert(forward != 0)
           Standard\assert(inverse != 0)
-          math\transform\kiss_fft(forward @input[0] @a[0])
-          math\transform\kiss_fft(forward @filter[0] @b[0])
+          math.transform\kiss_fft(forward @input[0] @a[0])
+          math.transform\kiss_fft(forward @filter[0] @b[0])
           i := 0
           while: i < 4
               product[i]\r := a[i]\r * b[i]\r - a[i]\i * b[i]\i
               product[i]\i := a[i]\r * b[i]\i + a[i]\i * b[i]\r
               i := i + 1
-          math\transform\kiss_fft(inverse @product[0] @output[0])
+          math.transform\kiss_fft(inverse @product[0] @output[0])
           i := 0
           while: i < 4
-              Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-              Standard\assert(math\fabs(output[i]\i) < 1e-5)
+              Standard\assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+              Standard\assert(math.fabs(output[i]\i) < 1e-5)
               i := i + 1
           Standard\free(inverse)
           Standard\free(forward)
@@ -206,14 +206,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm3&lang=en&ref=main#line-1)
 
-- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40132)
+- [`math.transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40132)
 
   kiss_fft_alloc
 
   **Call shape [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40132):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+  math.transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
   ```
 
   <details>
@@ -253,14 +253,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40293)
+- [`math.transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40293)
 
   Cleans up some memory that gets managed internally. Not necessary to call, but it might clean up your compiler output to call this before you exit.
 
   **Call shape [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40293):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_cleanup()
+  math.transform\kissfft\kiss_fft_cleanup()
   ```
 
   **C implementation:** [kiss_fft.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-403)
@@ -271,14 +271,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40008)
+- [`math.transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40008)
 
   Returns the smallest integer k, such that k>=n and k has only "fast" factors (2,3,5)
 
   **LMX example:**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_next_fast_size(17)
+  math.transform\kissfft\kiss_fft_next_fast_size(17)
   ```
 
   Expected result — `18`.
@@ -286,7 +286,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   **Call shape [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40008):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_next_fast_size(input_n)
+  math.transform\kissfft\kiss_fft_next_fast_size(input_n)
   ```
 
   **C implementation:** [kiss_fft.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-408)
@@ -297,14 +297,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40201)
+- [`math.transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40201)
 
   A more generic version of the above function. It reads its input from every Nth sample.
 
   **Call shape [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40201):**
 
   ```lm2
-  math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
+  math.transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
   ```
 
   **C implementation:** [kiss_fft.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-371)
@@ -328,24 +328,24 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
       return: int
       run:
           [8]float: values := [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
-          [8]math\transform\kissfft\kiss_fft_cpx: interleaved
-          [4]math\transform\kissfft\kiss_fft_cpx: left right
+          [8]math.transform\kissfft\kiss_fft_cpx: interleaved
+          [4]math.transform\kissfft\kiss_fft_cpx: left right
           int: i := 0
           while: i < 8
               interleaved[i]\r := values[i]
               interleaved[i]\i := 0.0
               i := i + 1
-          math\transform\kissfft\kiss_fft_cfg: plan := math\transform\kiss_fft_alloc(4 0 0 0)
+          math.transform\kissfft\kiss_fft_cfg: plan := math.transform\kiss_fft_alloc(4 0 0 0)
           Standard\assert(plan != 0)
-          math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
-          math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-          Standard\assert(math\fabs(left[0]\r) < 1e-5)
-          Standard\assert(math\fabs(left[1]\r - 2.0) < 1e-5)
-          Standard\assert(math\fabs(right[0]\r - 8.0) < 1e-5)
+          math.transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
+          math.transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
+          Standard\assert(math.fabs(left[0]\r) < 1e-5)
+          Standard\assert(math.fabs(left[1]\r - 2.0) < 1e-5)
+          Standard\assert(math.fabs(right[0]\r - 8.0) < 1e-5)
           i := 1
           while: i < 4
-              Standard\assert(math\fabs(right[i]\r) < 1e-5)
-              Standard\assert(math\fabs(right[i]\i) < 1e-5)
+              Standard\assert(math.fabs(right[i]\r) < 1e-5)
+              Standard\assert(math.fabs(right[i]\i) < 1e-5)
               i := i + 1
           Standard\free(plan)
           Standard\puts("left bin 1 = 2; right DC = 8")
@@ -356,14 +356,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm3&lang=en&ref=main#line-1)
 
-- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40216)
+- [`math.transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40216)
 
   This works by tackling one dimension at a time.
 
   **Call shape [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40216):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
+  math.transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
   ```
 
   <details>
@@ -437,12 +437,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40098)
+- [`math.transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40098)
 
   **Call shape [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40098):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
+  math.transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
   ```
 
   **C implementation:** [kiss_fftnd.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=en#line-20)
@@ -453,14 +453,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40247)
+- [`math.transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40247)
 
   dims[0] must be even
 
   **Call shape [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40247):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
+  math.transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
   ```
 
   <details>
@@ -478,12 +478,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40115)
+- [`math.transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40115)
 
   **Call shape [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40115):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
+  math.transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
   ```
 
   **C implementation:** [kiss_fftndr.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-30)
@@ -494,14 +494,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40232)
+- [`math.transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40232)
 
   input timedata has dims[0] X dims[1] X ... X dims[ndims-1] scalar points output freqdata has dims[0] X dims[1] X ... X dims[ndims-1]/2+1 complex points
 
   **Call shape [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40232):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
+  math.transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
   ```
 
   **C implementation:** [kiss_fftndr.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-100)
@@ -512,14 +512,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40277)
+- [`math.transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40277)
 
   nfft must be even
 
   **Call shape [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40277):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
+  math.transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
   ```
 
   <details>
@@ -549,28 +549,28 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   KissfftRealTone:
       return: int
       run:
-          [8]math\transform\kissfft\kiss_fft_scalar:
+          [8]math.transform\kissfft\kiss_fft_scalar:
               input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
               restored
-          [5]math\transform\kissfft\kiss_fft_cpx: spectrum
-          math\transform\kissfft\kiss_fftr_cfg:
-              forward := math\transform\kiss_fftr_alloc(8 0 0 0)
-              inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
+          [5]math.transform\kissfft\kiss_fft_cpx: spectrum
+          math.transform\kissfft\kiss_fftr_cfg:
+              forward := math.transform\kiss_fftr_alloc(8 0 0 0)
+              inverse := math.transform\kiss_fftr_alloc(8 1 0 0)
           Standard\assert(forward != 0)
           Standard\assert(inverse != 0)
-          math\transform\kiss_fftr(forward @input[0] @spectrum[0])
+          math.transform\kiss_fftr(forward @input[0] @spectrum[0])
           int: k := 0
           while: k < 5
               float: expected := 0.0
               if: k = 2
                   expected := 4.0
-              Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
-              Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
+              Standard\assert(math.fabs(spectrum[k]\r - expected) < 1e-5)
+              Standard\assert(math.fabs(spectrum[k]\i) < 1e-5)
               k := k + 1
-          math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
+          math.transform\kiss_fftri(inverse @spectrum[0] @restored[0])
           int: i := 0
           while: i < 8
-              Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+              Standard\assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
               i := i + 1
           Standard\free(inverse)
           Standard\free(forward)
@@ -582,12 +582,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=en&ref=main#line-1)
 
-- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40147)
+- [`math.transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40147)
 
   **Call shape [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40147):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+  math.transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
   ```
 
   **C implementation:** [kiss_fftr.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-21)
@@ -598,14 +598,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40262)
+- [`math.transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40262)
 
   input timedata has nfft scalar points output freqdata has nfft/2+1 complex points
 
   **Call shape [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40262):**
 
   ```lm2
-  math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
+  math.transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
   ```
 
   **C implementation:** [kiss_fftr.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-119)
@@ -616,14 +616,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40503)
+- [`math.transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40503)
 
   Perform the fast convolution.
 
   **Call shape [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40503):**
 
   ```lm2
-  math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
+  math.transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
   ```
 
   <details>
@@ -660,12 +660,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffastconv.h:174 (pffft: pffastconv_apply)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-174) · [LMX adapter: math.lm2:40488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40488)
 
-- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40928)
+- [`math.transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40928)
 
   **Call shape [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40928):**
 
   ```lm2
-  math\transform\pffft\pffastconv_destroy_setup(input_arg1)
+  math.transform\pffft\pffastconv_destroy_setup(input_arg1)
   ```
 
   **C implementation:** [pffastconv.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-128)
@@ -676,12 +676,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffastconv.h:147 (pffft: pffastconv_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-147) · [LMX adapter: math.lm2:40923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40923)
 
-- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L40908)
+- [`math.transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L40908)
 
   **Call shape [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L40908):**
 
   ```lm2
-  math\transform\pffft\pffastconv_free(input_arg1)
+  math.transform\pffft\pffastconv_free(input_arg1)
   ```
 
   **C implementation:** [pffastconv.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-32)
@@ -692,14 +692,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffastconv.h:177 (pffft: pffastconv_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-177) · [LMX adapter: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40904)
 
-- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L40957)
+- [`math.transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L40957)
 
   detect compiler flavour
 
   **Call shape [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L40957):**
 
   ```lm2
-  math\transform\pffft\pffastconv_malloc(input_nb_bytes)
+  math.transform\pffft\pffastconv_malloc(input_nb_bytes)
   ```
 
   **C implementation:** [pffastconv.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-27)
@@ -710,14 +710,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffastconv.h:176 (pffft: pffastconv_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-176) · [LMX adapter: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40951)
 
-- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40411)
+- [`math.transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40411)
 
   prepare for performing fast convolution(s) of 'filterLen' with input 'blockLen'. The output 'blockLen' might be bigger to allow the fast convolution.
 
   **Call shape [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40411):**
 
   ```lm2
-  math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
+  math.transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
   ```
 
   <details>
@@ -738,7 +738,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffastconv.h:145 (pffft: pffastconv_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-145) · [LMX adapter: math.lm2:40395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40395)
 
-- [`math\transform\pffastconv_simd_size`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9c5dbab43042a659)
+- [`math.transform\pffastconv_simd_size`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9c5dbab43042a659)
 
   return 4 or 1 wether support SSE/Altivec instructions was enabled when building pffft.c
 
@@ -752,12 +752,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffastconv.h:180 (pffft: pffastconv_simd_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-180) · [LMX description: numeric_extra_pffft.lmx:49](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_pffft.lmx&lang=en#line-49)
 
-- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40913)
+- [`math.transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40913)
 
   **Call shape [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40913):**
 
   ```lm2
-  math\transform\pffft\pffft_aligned_free(input_arg1)
+  math.transform\pffft\pffft_aligned_free(input_arg1)
   ```
 
   **C implementation:** [pffft_common.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-48)
@@ -768,14 +768,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:320 (pffft: pffft_aligned_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-320) · [LMX adapter: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40904)
 
-- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40964)
+- [`math.transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40964)
 
   the float buffers must have the correct alignment (16-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
 
   **Call shape [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40964):**
 
   ```lm2
-  math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
+  math.transform\pffft\pffft_aligned_malloc(input_nb_bytes)
   ```
 
   **C implementation:** [pffft_common.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-47)
@@ -786,12 +786,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:319 (pffft: pffft_aligned_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-319) · [LMX adapter: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40951)
 
-- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40946)
+- [`math.transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40946)
 
   **Call shape [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40946):**
 
   ```lm2
-  math\transform\pffft\pffft_destroy_setup(input_arg1)
+  math.transform\pffft\pffft_destroy_setup(input_arg1)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2200) · [LMX adapter: math.lm2:40942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40942)
@@ -802,14 +802,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:135 (pffft: pffft_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-135) · [LMX adapter: math.lm2:40942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40942)
 
-- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40372)
+- [`math.transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40372)
 
   simple helper to determine if power of 2 - returns bool
 
   **Call shape [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40372):**
 
   ```lm2
-  math\transform\pffft\pffft_is_power_of_two(input_N)
+  math.transform\pffft\pffft_is_power_of_two(input_N)
   ```
 
   <a id="worked-capi_188a6ab40bb54de2"></a>
@@ -822,7 +822,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
       return: int
       run:
           int: samples := 768
-          return: math\transform\pffft\pffft_is_power_of_two(samples)
+          return: math.transform\pffft\pffft_is_power_of_two(samples)
   ```
 
   The result is 0. The length falls between 512 and 1,024.
@@ -835,14 +835,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:300 (pffft: pffft_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-300) · [LMX adapter: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40366)
 
-- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40425)
+- [`math.transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40425)
 
   simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5 returns bool
 
   **Call shape [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40425):**
 
   ```lm2
-  math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
+  math.transform\pffft\pffft_is_valid_size(input_N input_cplx)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-91) · [LMX adapter: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40416)
@@ -853,14 +853,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:306 (pffft: pffft_is_valid_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-306) · [LMX adapter: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40416)
 
-- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40893)
+- [`math.transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40893)
 
   simple helper to get minimum possible fft size
 
   **Call shape [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40893):**
 
   ```lm2
-  math\transform\pffft\pffft_min_fft_size(input_transform)
+  math.transform\pffft\pffft_min_fft_size(input_transform)
   ```
 
   <a id="worked-capi_9e60a93b1dd3493c"></a>
@@ -870,7 +870,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   ```lm2
   int:
-      measured := math\transform\pffft\pffft_min_fft_size(transform)
+      measured := math.transform\pffft\pffft_min_fft_size(transform)
       atLeast16 := measured >= 16
   ```
 
@@ -884,14 +884,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:292 (pffft: pffft_min_fft_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-292) · [LMX adapter: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40887)
 
-- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40474)
+- [`math.transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40474)
 
   determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
 
   **Call shape [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40474):**
 
   ```lm2
-  math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
+  math.transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-100) · [LMX adapter: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40463)
@@ -902,14 +902,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:312 (pffft: pffft_nearest_transform_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-312) · [LMX adapter: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40463)
 
-- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40458)
+- [`math.transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40458)
 
   prepare for performing transforms of size N -- the returned PFFFT_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
 
   **Call shape [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40458):**
 
   ```lm2
-  math\transform\pffft\pffft_new_setup(input_N input_transform)
+  math.transform\pffft\pffft_new_setup(input_N input_transform)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2147) · [LMX adapter: math.lm2:40449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40449)
@@ -920,14 +920,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:134 (pffft: pffft_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-134) · [LMX adapter: math.lm2:40449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40449)
 
-- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40378)
+- [`math.transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40378)
 
   simple helper to determine next power of 2 - without inexact/rounding floating point operations
 
   **Call shape [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40378):**
 
   ```lm2
-  math\transform\pffft\pffft_next_power_of_two(input_N)
+  math.transform\pffft\pffft_next_power_of_two(input_N)
   ```
 
   **C implementation:** [pffft_common.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-49)
@@ -938,14 +938,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:297 (pffft: pffft_next_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-297) · [LMX adapter: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40366)
 
-- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L40849)
+- [`math.transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L40849)
 
   return string identifier of used architecture (SSE/NEON/Altivec/..)
 
   **Call shape [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L40849):**
 
   ```lm2
-  math\transform\pffft\pffft_simd_arch()
+  math.transform\pffft\pffft_simd_arch()
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-116) · [LMX adapter: math.lm2:40843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40843)
@@ -956,14 +956,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:286 (pffft: pffft_simd_arch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-286) · [LMX adapter: math.lm2:40843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40843)
 
-- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L40858)
+- [`math.transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L40858)
 
   return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when building pffft.c
 
   **Call shape [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L40858):**
 
   ```lm2
-  math\transform\pffft\pffft_simd_size()
+  math.transform\pffft\pffft_simd_size()
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-76) · [LMX adapter: math.lm2:40852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40852)
@@ -974,14 +974,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:283 (pffft: pffft_simd_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-283) · [LMX adapter: math.lm2:40852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40852)
 
-- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L40826)
+- [`math.transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L40826)
 
   Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
 
   **Call shape [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L40826):**
 
   ```lm2
-  math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
+  math.transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
   ```
 
   <details>
@@ -1022,14 +1022,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:169 (pffft: pffft_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-169) · [LMX adapter: math.lm2:40809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40809)
 
-- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40839)
+- [`math.transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40839)
 
   Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
 
   **Call shape [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40839):**
 
   ```lm2
-  math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
+  math.transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
 
   <details>
@@ -1059,31 +1059,31 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   RealFftRoundtrip:
       return: int
       run:
-          @math\transform\pffft\PFFFT_Setup: plan := math\transform\pffft_new_setup(32 PffftNative\realTransform())
+          @math.transform\pffft\PFFFT_Setup: plan := math.transform\pffft_new_setup(32 PffftNative\realTransform())
           @float:
-              input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-              spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-              output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+              input := math.transform\pffft_aligned_malloc(32 * sizeof(float))
+              spectrum := math.transform\pffft_aligned_malloc(32 * sizeof(float))
+              output := math.transform\pffft_aligned_malloc(32 * sizeof(float))
           Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
           int: i := 0
           while: i < 32
               input[i] := 1
               i := i + 1
-          math\transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
-          Standard\assert(math\fabsf(spectrum[0] - 32) < 1e-5)
+          math.transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
+          Standard\assert(math.fabsf(spectrum[0] - 32) < 1e-5)
           i := 1
           while: i < 32
-              Standard\assert(math\fabsf(spectrum[i]) < 1e-5)
+              Standard\assert(math.fabsf(spectrum[i]) < 1e-5)
               i := i + 1
-          math\transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
+          math.transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
           i := 0
           while: i < 32
-              Standard\assert(math\fabsf(output[i] / 32 - 1) < 1e-5)
+              Standard\assert(math.fabsf(output[i] / 32 - 1) < 1e-5)
               i := i + 1
-          math\transform\pffft_aligned_free(output)
-          math\transform\pffft_aligned_free(spectrum)
-          math\transform\pffft_aligned_free(input)
-          math\transform\pffft_destroy_setup(plan)
+          math.transform\pffft_aligned_free(output)
+          math.transform\pffft_aligned_free(spectrum)
+          math.transform\pffft_aligned_free(input)
+          math.transform\pffft_destroy_setup(plan)
           Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
           return: 0
   ```
@@ -1092,14 +1092,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_real_fft_roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40785)
+- [`math.transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40785)
 
   Convert an unordered PFFFT_REAL forward-transform result (as produced by pffft_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
 
   **Call shape [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40785):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
+  math.transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
   <details>
@@ -1131,14 +1131,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:261 (pffft: pffft_zconvert_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-261) · [LMX adapter: math.lm2:40768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40768)
 
-- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40690)
+- [`math.transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40690)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
   **Call shape [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40690):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
+  math.transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
 
   <details>
@@ -1158,14 +1158,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:234 (pffft: pffft_zconvolve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-234) · [LMX adapter: math.lm2:40676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40676)
 
-- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40731)
+- [`math.transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40731)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
   **Call shape [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40731):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1185,14 +1185,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:206 (pffft: pffft_zconvolve_accumulate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-206) · [LMX adapter: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40715)
 
-- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40763)
+- [`math.transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40763)
 
   deprecated synonym for pffft_zconvolve_scale()
 
   **Call shape [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40763):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1210,14 +1210,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:280 (pffft: pffft_zconvolve_no_accu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-280) · [LMX adapter: math.lm2:40749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40749)
 
-- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40745)
+- [`math.transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40745)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
   **Call shape [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40745):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1237,14 +1237,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:220 (pffft: pffft_zconvolve_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-220) · [LMX adapter: math.lm2:40715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40715)
 
-- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40710)
+- [`math.transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40710)
 
   Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
 
   **Call shape [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40710):**
 
   ```lm2
-  math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
+  math.transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
   <details>
@@ -1263,14 +1263,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:275 (pffft: pffft_zconvolve_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-275) · [LMX adapter: math.lm2:40694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40694)
 
-- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40804)
+- [`math.transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40804)
 
   call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
 
   **Call shape [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40804):**
 
   ```lm2
-  math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
+  math.transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
   ```
 
   <details>
@@ -1293,12 +1293,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft.h:192 (pffft: pffft_zreorder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-192) · [LMX adapter: math.lm2:40790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40790)
 
-- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40918)
+- [`math.transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40918)
 
   **Call shape [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L40918):**
 
   ```lm2
-  math\transform\pffft\pffftd_aligned_free(input_arg1)
+  math.transform\pffft\pffftd_aligned_free(input_arg1)
   ```
 
   **C implementation:** [pffft_common.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-53)
@@ -1309,14 +1309,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:314 (pffft: pffftd_aligned_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-314) · [LMX adapter: math.lm2:40904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40904)
 
-- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40971)
+- [`math.transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40971)
 
   the double buffers must have the correct alignment (32-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
 
   **Call shape [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L40971):**
 
   ```lm2
-  math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
+  math.transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
   ```
 
   **C implementation:** [pffft_common.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-52)
@@ -1327,12 +1327,12 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:312 (pffft: pffftd_aligned_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-312) · [LMX adapter: math.lm2:40951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40951)
 
-- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40937)
+- [`math.transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40937)
 
   **Call shape [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L40937):**
 
   ```lm2
-  math\transform\pffft\pffftd_destroy_setup(input_arg1)
+  math.transform\pffft\pffftd_destroy_setup(input_arg1)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2200) · [LMX adapter: math.lm2:40933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40933)
@@ -1343,14 +1343,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:140 (pffft: pffftd_destroy_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-140) · [LMX adapter: math.lm2:40933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40933)
 
-- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40384)
+- [`math.transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40384)
 
   simple helper to determine if power of 2 - returns bool
 
   **Call shape [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40384):**
 
   ```lm2
-  math\transform\pffft\pffftd_is_power_of_two(input_N)
+  math.transform\pffft\pffftd_is_power_of_two(input_N)
   ```
 
   **C implementation:** [pffft_common.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-55)
@@ -1361,14 +1361,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:304 (pffft: pffftd_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-304) · [LMX adapter: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40366)
 
-- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40432)
+- [`math.transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40432)
 
   simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5
 
   **Call shape [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40432):**
 
   ```lm2
-  math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
+  math.transform\pffft\pffftd_is_valid_size(input_N input_cplx)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-91) · [LMX adapter: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40416)
@@ -1379,14 +1379,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:286 (pffft: pffftd_is_valid_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-286) · [LMX adapter: math.lm2:40416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40416)
 
-- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40899)
+- [`math.transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40899)
 
   simple helper to get minimum possible fft size
 
   **Call shape [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L40899):**
 
   ```lm2
-  math\transform\pffft\pffftd_min_fft_size(input_transform)
+  math.transform\pffft\pffftd_min_fft_size(input_transform)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-78) · [LMX adapter: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40887)
@@ -1397,14 +1397,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:281 (pffft: pffftd_min_fft_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-281) · [LMX adapter: math.lm2:40887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40887)
 
-- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40483)
+- [`math.transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40483)
 
   determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
 
   **Call shape [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40483):**
 
   ```lm2
-  math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
+  math.transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-100) · [LMX adapter: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40463)
@@ -1415,14 +1415,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:292 (pffft: pffftd_nearest_transform_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-292) · [LMX adapter: math.lm2:40463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40463)
 
-- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40445)
+- [`math.transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40445)
 
   prepare for performing transforms of size N -- the returned PFFFTD_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
 
   **Call shape [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40445):**
 
   ```lm2
-  math\transform\pffft\pffftd_new_setup(input_N input_transform)
+  math.transform\pffft\pffftd_new_setup(input_N input_transform)
   ```
 
   **Implementation in header:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2147) · [LMX adapter: math.lm2:40436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40436)
@@ -1433,14 +1433,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:139 (pffft: pffftd_new_setup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-139) · [LMX adapter: math.lm2:40436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40436)
 
-- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40390)
+- [`math.transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40390)
 
   simple helper to determine next power of 2 - without inexact/rounding floating point operations
 
   **Call shape [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40390):**
 
   ```lm2
-  math\transform\pffft\pffftd_next_power_of_two(input_N)
+  math.transform\pffft\pffftd_next_power_of_two(input_N)
   ```
 
   <a id="worked-capi_7485ae620a95019d"></a>
@@ -1453,7 +1453,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
       return: int
       run:
           int: samples := 1000
-          return: math\transform\pffft\pffftd_next_power_of_two(samples)
+          return: math.transform\pffft\pffftd_next_power_of_two(samples)
   ```
 
   The result is 1,024. Padding the block takes 24 zeros.
@@ -1466,7 +1466,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:300 (pffft: pffftd_next_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-300) · [LMX adapter: math.lm2:40366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40366)
 
-- [`math\transform\pffftd_simd_arch`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_781b5fb639d7cc5f)
+- [`math.transform\pffftd_simd_arch`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_781b5fb639d7cc5f)
 
   return string identifier of used architecture (AVX/..)
 
@@ -1480,7 +1480,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:278 (pffft: pffftd_simd_arch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-278) · [LMX description: numeric_extra_pffft.lmx:79](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_pffft.lmx&lang=en#line-79)
 
-- [`math\transform\pffftd_simd_size`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_08308df63450de47)
+- [`math.transform\pffftd_simd_size`](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_08308df63450de47)
 
   return 4 or 1 wether support AVX instructions was enabled when building pffft-double.c
 
@@ -1494,14 +1494,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:275 (pffft: pffftd_simd_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-275) · [LMX description: numeric_extra_pffft.lmx:80](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_pffft.lmx&lang=en#line-80)
 
-- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40658)
+- [`math.transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40658)
 
   Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
 
   **Call shape [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40658):**
 
   ```lm2
-  math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
+  math.transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
   ```
 
   <details>
@@ -1529,14 +1529,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:161 (pffft: pffftd_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-161) · [LMX adapter: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40641)
 
-- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40671)
+- [`math.transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40671)
 
   Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
 
   **Call shape [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40671):**
 
   ```lm2
-  math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
+  math.transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
 
   <details>
@@ -1554,14 +1554,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:170 (pffft: pffftd_transform_ordered)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-170) · [LMX adapter: math.lm2:40641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40641)
 
-- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40617)
+- [`math.transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40617)
 
   Convert an unordered PFFFT_REAL forward-transform result (as produced by pffftd_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
 
   **Call shape [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40617):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
+  math.transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
   <details>
@@ -1593,14 +1593,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:253 (pffft: pffftd_zconvert_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-253) · [LMX adapter: math.lm2:40600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40600)
 
-- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40522)
+- [`math.transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40522)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
   **Call shape [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40522):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
+  math.transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
 
   <details>
@@ -1620,14 +1620,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:226 (pffft: pffftd_zconvolve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-226) · [LMX adapter: math.lm2:40508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40508)
 
-- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40563)
+- [`math.transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40563)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
   **Call shape [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40563):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1647,14 +1647,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:198 (pffft: pffftd_zconvolve_accumulate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-198) · [LMX adapter: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40547)
 
-- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40595)
+- [`math.transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40595)
 
   deprecated synonym for pffftd_zconvolve_scale()
 
   **Call shape [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40595):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1672,14 +1672,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:272 (pffft: pffftd_zconvolve_no_accu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-272) · [LMX adapter: math.lm2:40581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40581)
 
-- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40577)
+- [`math.transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40577)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
   **Call shape [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40577):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+  math.transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
   <details>
@@ -1699,14 +1699,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:212 (pffft: pffftd_zconvolve_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-212) · [LMX adapter: math.lm2:40547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40547)
 
-- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40542)
+- [`math.transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40542)
 
   Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
 
   **Call shape [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40542):**
 
   ```lm2
-  math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
+  math.transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
   <details>
@@ -1725,14 +1725,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [C source: pffft_double.h:267 (pffft: pffftd_zconvolve_zp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-267) · [LMX adapter: math.lm2:40526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40526)
 
-- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40636)
+- [`math.transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40636)
 
   call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
 
   **Call shape [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40636):**
 
   ```lm2
-  math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
+  math.transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
   ```
 
   <details>
@@ -1766,7 +1766,7 @@ PaddingForTransform:
     run:
         int:
             samples := 17
-            length := math\transform\kissfft\kiss_fft_next_fast_size(samples)
+            length := math.transform\kissfft\kiss_fft_next_fast_size(samples)
         return: length - samples
 ```
 
@@ -1791,7 +1791,7 @@ PaddingToPowerOfTwo:
     run:
         int:
             samples := 17
-            length := math\transform\pffft\pffft_next_power_of_two(samples)
+            length := math.transform\pffft\pffft_next_power_of_two(samples)
         return: length - samples
 ```
 
@@ -1814,12 +1814,12 @@ The next length is 32, so append 15 zeros.
 | `ext`, `extension`, `dwtop` | Boundary extension and DWT computation variant. |
 | `dt`, `s0`, `dj` | Input-signal spacing, initial scale and CWT scale increment. |
 
-- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L41220)
+- [`math.transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L41220)
 
   **Call shape [`cwt`](../../docs/core_catalog/bindings/math.lm2#L41220):**
 
   ```lm2
-  math\transform\wavelib\cwt(input_wt input_inp)
+  math.transform\wavelib\cwt(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1569)
@@ -1830,12 +1830,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:265 (wavelib: cwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-265) · [LMX adapter: math.lm2:41213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41213)
 
-- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41102)
+- [`math.transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41102)
 
   **Call shape [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41102):**
 
   ```lm2
-  math\transform\wavelib\cwt_free(input_object)
+  math.transform\wavelib\cwt_free(input_object)
   ```
 
   <a id="worked-capi_bc0457d07f3f13ac"></a>
@@ -1845,7 +1845,7 @@ The next length is 32, so append 15 zeros.
 
   ```lm2
   if: releasePending
-      math\transform\wavelib\cwt_free(object)
+      math.transform\wavelib\cwt_free(object)
       releasePending := 0
   ```
 
@@ -1859,12 +1859,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:307 (wavelib: cwt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-307) · [LMX adapter: math.lm2:41097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41097)
 
-- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41208)
+- [`math.transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41208)
 
   **Call shape [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41208):**
 
   ```lm2
-  math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
+  math.transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
   ```
 
   **C implementation:** [wavelib.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-274)
@@ -1875,12 +1875,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:169 (wavelib: cwt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-169) · [LMX adapter: math.lm2:41194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41194)
 
-- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41111)
+- [`math.transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41111)
 
   **Call shape [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41111):**
 
   ```lm2
-  math\transform\wavelib\cwt_summary(input_wt)
+  math.transform\wavelib\cwt_summary(input_wt)
   ```
 
   **C implementation:** [wavelib.c:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4199)
@@ -1891,12 +1891,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:295 (wavelib: cwt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-295) · [LMX adapter: math.lm2:41106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41106)
 
-- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L41558)
+- [`math.transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L41558)
 
   **Call shape [`dwt`](../../docs/core_catalog/bindings/math.lm2#L41558):**
 
   ```lm2
-  math\transform\wavelib\dwt(input_wt input_inp)
+  math.transform\wavelib\dwt(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-728)
@@ -1922,18 +1922,18 @@ The next length is 32, so append 15 zeros.
           [8]double:
               input := [1, 2, 3, 4, 5, 6, 7, 8]
               output
-          math\transform\wavelib\wave_object: wave := math\transform\wave_init("haar")
+          math.transform\wavelib\wave_object: wave := math.transform\wave_init("haar")
           Standard\assert(wave != 0)
-          math\transform\wavelib\wt_object: transform := math\transform\wt_init(wave "dwt" 8 1)
+          math.transform\wavelib\wt_object: transform := math.transform\wt_init(wave "dwt" 8 1)
           Standard\assert(transform != 0)
-          math\transform\dwt(transform @input[0])
-          math\transform\idwt(transform @output[0])
+          math.transform\dwt(transform @input[0])
+          math.transform\idwt(transform @output[0])
           int: i := 0
           while: i < 8
-              Standard\assert(math\fabs(output[i] - input[i]) < 1e-12)
+              Standard\assert(math.fabs(output[i] - input[i]) < 1e-12)
               i := i + 1
-          math\transform\wt_free(transform)
-          math\transform\wave_free(wave)
+          math.transform\wt_free(transform)
+          math.transform\wave_free(wave)
           Standard\puts("Haar reconstruction = [1, 2, 3, 4, 5, 6, 7, 8]")
           return: 0
   ```
@@ -1942,12 +1942,12 @@ The next length is 32, so append 15 zeros.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.lm3&lang=en&ref=main#line-1)
 
-- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L41456)
+- [`math.transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L41456)
 
   **Call shape [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L41456):**
 
   ```lm2
-  math\transform\wavelib\dwt2(input_wt input_inp)
+  math.transform\wavelib\dwt2(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:3362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3362)
@@ -1958,12 +1958,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:271 (wavelib: dwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-271) · [LMX adapter: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41448)
 
-- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41157)
+- [`math.transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41157)
 
   **LMX example:**
 
   ```lm2
-  math\transform\wavelib\getCWTScaleLength(8)
+  math.transform\wavelib\getCWTScaleLength(8)
   ```
 
   Expected result — `4`.
@@ -1971,7 +1971,7 @@ The next length is 32, so append 15 zeros.
   **Call shape [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41157):**
 
   ```lm2
-  math\transform\wavelib\getCWTScaleLength(input_N)
+  math.transform\wavelib\getCWTScaleLength(input_N)
   ```
 
   **C implementation:** [wavelib.c:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1506)
@@ -1982,7 +1982,7 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:269 (wavelib: getCWTScaleLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-269) · [LMX adapter: math.lm2:41152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41152)
 
-- [`math\transform\getDWTRecCoeff`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_0c1d0e18a62c03e8)
+- [`math.transform\getDWTRecCoeff`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_0c1d0e18a62c03e8)
 
   **Call form `getDWTRecCoeff`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -1992,12 +1992,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L41278)
+- [`math.transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L41278)
 
   **Call shape [`icwt`](../../docs/core_catalog/bindings/math.lm2#L41278):**
 
   ```lm2
-  math\transform\wavelib\icwt(input_wt input_cwtop)
+  math.transform\wavelib\icwt(input_wt input_cwtop)
   ```
 
   **C implementation:** [wavelib.c:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1601)
@@ -2008,12 +2008,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:267 (wavelib: icwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-267) · [LMX adapter: math.lm2:41271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41271)
 
-- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L41584)
+- [`math.transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L41584)
 
   **Call shape [`idwt`](../../docs/core_catalog/bindings/math.lm2#L41584):**
 
   ```lm2
-  math\transform\wavelib\idwt(input_wt input_dwtop)
+  math.transform\wavelib\idwt(input_wt input_dwtop)
   ```
 
   **C implementation:** [wavelib.c:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1677)
@@ -2024,12 +2024,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:217 (wavelib: idwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-217) · [LMX adapter: math.lm2:41577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41577)
 
-- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L41503)
+- [`math.transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L41503)
 
   **Call shape [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L41503):**
 
   ```lm2
-  math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
+  math.transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
   ```
 
   **C implementation:** [wavelib.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3509)
@@ -2040,12 +2040,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:273 (wavelib: idwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-273) · [LMX adapter: math.lm2:41495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41495)
 
-- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L41591)
+- [`math.transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L41591)
 
   **Call shape [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L41591):**
 
   ```lm2
-  math\transform\wavelib\imodwt(input_wt input_dwtop)
+  math.transform\wavelib\imodwt(input_wt input_dwtop)
   ```
 
   **C implementation:** [wavelib.c:3250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3250)
@@ -2056,12 +2056,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:235 (wavelib: imodwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-235) · [LMX adapter: math.lm2:41577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41577)
 
-- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41511)
+- [`math.transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41511)
 
   **Call shape [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41511):**
 
   ```lm2
-  math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
+  math.transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
   ```
 
   **C implementation:** [wavelib.c:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3940)
@@ -2072,12 +2072,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:281 (wavelib: imodwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-281) · [LMX adapter: math.lm2:41495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41495)
 
-- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L41565)
+- [`math.transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L41565)
 
   **Call shape [`modwt`](../../docs/core_catalog/bindings/math.lm2#L41565):**
 
   ```lm2
-  math\transform\wavelib\modwt(input_wt input_inp)
+  math.transform\wavelib\modwt(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:2852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2852)
@@ -2088,12 +2088,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:233 (wavelib: modwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-233) · [LMX adapter: math.lm2:41551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41551)
 
-- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L41463)
+- [`math.transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L41463)
 
   **Call shape [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L41463):**
 
   ```lm2
-  math\transform\wavelib\modwt2(input_wt input_inp)
+  math.transform\wavelib\modwt2(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:3852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3852)
@@ -2104,7 +2104,7 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:279 (wavelib: modwt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-279) · [LMX adapter: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41448)
 
-- [`math\transform\modwtshrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b0e045fa22c4dbad)
+- [`math.transform\modwtshrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b0e045fa22c4dbad)
 
   **Call form `modwtshrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2114,12 +2114,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41266)
+- [`math.transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41266)
 
   **Call shape [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41266):**
 
   ```lm2
-  math\transform\wavelib\setCWTPadding(input_wt input_pad)
+  math.transform\wavelib\setCWTPadding(input_wt input_pad)
   ```
 
   **C implementation:** [wavelib.c:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1560)
@@ -2130,12 +2130,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:263 (wavelib: setCWTPadding)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-263) · [LMX adapter: math.lm2:41259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41259)
 
-- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41237)
+- [`math.transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41237)
 
   **Call shape [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41237):**
 
   ```lm2
-  math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
+  math.transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
   ```
 
   **C implementation:** [wavelib.c:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1544)
@@ -2146,12 +2146,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:261 (wavelib: setCWTScaleVector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-261) · [LMX adapter: math.lm2:41225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41225)
 
-- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41254)
+- [`math.transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41254)
 
   **Call shape [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41254):**
 
   ```lm2
-  math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
+  math.transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
   ```
 
   **C implementation:** [wavelib.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1518)
@@ -2162,12 +2162,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:259 (wavelib: setCWTScales)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-259) · [LMX adapter: math.lm2:41242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41242)
 
-- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41443)
+- [`math.transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41443)
 
   **Call shape [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41443):**
 
   ```lm2
-  math\transform\wavelib\setDWT2Extension(input_wt input_extension)
+  math.transform\wavelib\setDWT2Extension(input_wt input_extension)
   ```
 
   **C implementation:** [wavelib.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3303)
@@ -2178,12 +2178,12 @@ The next length is 32, so append 15 zeros.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:245 (wavelib: setDWT2Extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-245) · [LMX adapter: math.lm2:41436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41436)
 
-- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41546)
+- [`math.transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41546)
 
   **Call shape [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41546):**
 
   ```lm2
-  math\transform\wavelib\setDWTExtension(input_wt input_extension)
+  math.transform\wavelib\setDWTExtension(input_wt input_extension)
   ```
 
   **C implementation:** [wavelib.c:3264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3264)
@@ -2203,7 +2203,7 @@ Estimate the grid size for a continuous wavelet transform of eight samples. Each
 ScalePositions:
     return: int
     run:
-        int: samples := 8, scales := math\transform\wavelib\getCWTScaleLength(samples)
+        int: samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)
         return: scales * samples
 ```
 
@@ -2227,12 +2227,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 | `inp`, `signal`, `X`, `Y`, `wavecoeffs`, `coeffs`, `rows` | Input signal/matrix and coefficients; `rows` specifies the row count for 2D processing. |
 | `denoised`, `thresh`, `level` | Denoised output signal, threshold method and selected level. |
 
-- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L41167)
+- [`math.transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L41167)
 
   **Call shape [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L41167):**
 
   ```lm2
-  math\transform\wavelib\conv_init(input_N input_L)
+  math.transform\wavelib\conv_init(input_N input_L)
   ```
 
   **C implementation:** [conv.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fconv.c&lang=en#line-55)
@@ -2243,7 +2243,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:74 (wavelib: conv_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-74) · [LMX adapter: math.lm2:41161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41161)
 
-- [`math\transform\denoise`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d610d69a996555e0)
+- [`math.transform\denoise`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d610d69a996555e0)
 
   **Call form `denoise`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2253,7 +2253,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\denoise_free`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_9642732f986c3705)
+- [`math.transform\denoise_free`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_9642732f986c3705)
 
   **Call form `denoise_free`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2263,7 +2263,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\denoise_init`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_db1209f59b05c66c)
+- [`math.transform\denoise_init`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_db1209f59b05c66c)
 
   **Call form `denoise_init`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2273,12 +2273,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41290)
+- [`math.transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41290)
 
   **Call shape [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41290):**
 
   ```lm2
-  math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
+  math.transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
   ```
 
   **C implementation:** [wavelib.c:4047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4047)
@@ -2289,12 +2289,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:285 (wavelib: dispWT2Coeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-285) · [LMX adapter: math.lm2:41283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41283)
 
-- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L41389)
+- [`math.transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L41389)
 
   **Call shape [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L41389):**
 
   ```lm2
-  math\transform\wavelib\dwpt(input_wt input_inp)
+  math.transform\wavelib\dwpt(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1150)
@@ -2305,12 +2305,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:223 (wavelib: dwpt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-223) · [LMX adapter: math.lm2:41382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41382)
 
-- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41419)
+- [`math.transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41419)
 
   **Call shape [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41419):**
 
   ```lm2
-  math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
+  math.transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
   ```
 
   **C implementation:** [wavelib.c:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1455)
@@ -2321,12 +2321,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:257 (wavelib: getDWPTCoeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-257) · [LMX adapter: math.lm2:41407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41407)
 
-- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41402)
+- [`math.transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41402)
 
   **Call shape [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41402):**
 
   ```lm2
-  math\transform\wavelib\getDWPTNodelength(input_wt input_X)
+  math.transform\wavelib\getDWPTNodelength(input_wt input_X)
   ```
 
   <a id="worked-capi_4a1f3d25be4691a1"></a>
@@ -2336,7 +2336,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   ```lm2
   int:
-      measured := math\transform\wavelib\getDWPTNodelength(wt X)
+      measured := math.transform\wavelib\getDWPTNodelength(wt X)
       atLeast16 := measured >= 16
   ```
 
@@ -2350,12 +2350,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:255 (wavelib: getDWPTNodelength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-255) · [LMX adapter: math.lm2:41394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41394)
 
-- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41615)
+- [`math.transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41615)
 
   **Call shape [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41615):**
 
   ```lm2
-  math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
+  math.transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
   ```
 
   **C implementation:** [wavelib.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-986)
@@ -2366,12 +2366,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:219 (wavelib: getDWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-219) · [LMX adapter: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41606)
 
-- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41623)
+- [`math.transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41623)
 
   **Call shape [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41623):**
 
   ```lm2
-  math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
+  math.transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
   ```
 
   **C implementation:** [wavelib.c:2943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2943)
@@ -2382,12 +2382,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:237 (wavelib: getMODWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-237) · [LMX adapter: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41606)
 
-- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41631)
+- [`math.transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41631)
 
   **Call shape [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41631):**
 
   ```lm2
-  math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
+  math.transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
   ```
 
   **C implementation:** [wavelib.c:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2468)
@@ -2398,12 +2398,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:231 (wavelib: getSWTmra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-231) · [LMX adapter: math.lm2:41606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41606)
 
-- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41490)
+- [`math.transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41490)
 
   **Call shape [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41490):**
 
   ```lm2
-  math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
+  math.transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
   ```
 
   **C implementation:** [wavelib.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4001)
@@ -2414,12 +2414,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:283 (wavelib: getWT2Coeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-283) · [LMX adapter: math.lm2:41475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41475)
 
-- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41685)
+- [`math.transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41685)
 
   **Call shape [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41685):**
 
   ```lm2
-  math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
+  math.transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
   ```
 
   **C implementation:** [wavelib.c:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1416)
@@ -2430,12 +2430,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:253 (wavelib: getWTREECoeffs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-253) · [LMX adapter: math.lm2:41673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41673)
 
-- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41668)
+- [`math.transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41668)
 
   **Call shape [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41668):**
 
   ```lm2
-  math\transform\wavelib\getWTREENodelength(input_wt input_X)
+  math.transform\wavelib\getWTREENodelength(input_wt input_X)
   ```
 
   **C implementation:** [wavelib.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1384)
@@ -2446,12 +2446,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:251 (wavelib: getWTREENodelength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-251) · [LMX adapter: math.lm2:41660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41660)
 
-- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L41431)
+- [`math.transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L41431)
 
   **Call shape [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L41431):**
 
   ```lm2
-  math\transform\wavelib\idwpt(input_wt input_dwtop)
+  math.transform\wavelib\idwpt(input_wt input_dwtop)
   ```
 
   **C implementation:** [wavelib.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1894)
@@ -2462,12 +2462,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:225 (wavelib: idwpt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-225) · [LMX adapter: math.lm2:41424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41424)
 
-- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L41602)
+- [`math.transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L41602)
 
   **Call shape [`iswt`](../../docs/core_catalog/bindings/math.lm2#L41602):**
 
   ```lm2
-  math\transform\wavelib\iswt(input_wt input_swtop)
+  math.transform\wavelib\iswt(input_wt input_swtop)
   ```
 
   **C implementation:** [wavelib.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2490)
@@ -2478,12 +2478,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:229 (wavelib: iswt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-229) · [LMX adapter: math.lm2:41595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41595)
 
-- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L41523)
+- [`math.transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L41523)
 
   **Call shape [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L41523):**
 
   ```lm2
-  math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
+  math.transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
   ```
 
   **C implementation:** [wavelib.c:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3764)
@@ -2494,14 +2494,14 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:277 (wavelib: iswt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-277) · [LMX adapter: math.lm2:41515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41515)
 
-- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40286)
+- [`math.transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40286)
 
   free all cached objects
 
   **Call shape [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40286):**
 
   ```lm2
-  math\transform\kissfft\kfc_cleanup()
+  math.transform\kissfft\kfc_cleanup()
   ```
 
   **C implementation:** [kfc.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-63)
@@ -2512,7 +2512,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
-- [`math\transform\mad`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_953e0b2b1aed8f89)
+- [`math.transform\mad`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_953e0b2b1aed8f89)
 
   **Call form `mad`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2522,12 +2522,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41377)
+- [`math.transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41377)
 
   **Call shape [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41377):**
 
   ```lm2
-  math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
+  math.transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
   ```
 
   **C implementation:** [wavelib.c:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3328)
@@ -2538,12 +2538,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:247 (wavelib: setDWPTEntropy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-247) · [LMX adapter: math.lm2:41367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41367)
 
-- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41362)
+- [`math.transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41362)
 
   **Call shape [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41362):**
 
   ```lm2
-  math\transform\wavelib\setDWPTExtension(input_wt input_extension)
+  math.transform\wavelib\setDWPTExtension(input_wt input_extension)
   ```
 
   **C implementation:** [wavelib.c:3290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3290)
@@ -2554,7 +2554,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:243 (wavelib: setDWPTExtension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-243) · [LMX adapter: math.lm2:41355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41355)
 
-- [`math\transform\setDenoiseMethod`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_48c76368f5cc260a)
+- [`math.transform\setDenoiseMethod`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_48c76368f5cc260a)
 
   **Call form `setDenoiseMethod`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2564,7 +2564,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setDenoiseParameters`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_91b5dfa30ee38f07)
+- [`math.transform\setDenoiseParameters`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_91b5dfa30ee38f07)
 
   **Call form `setDenoiseParameters`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2574,7 +2574,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setDenoiseWTExtension`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4c3dca67b4a11b16)
+- [`math.transform\setDenoiseWTExtension`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4c3dca67b4a11b16)
 
   **Call form `setDenoiseWTExtension`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2584,7 +2584,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setDenoiseWTMethod`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4590f3bda001078f)
+- [`math.transform\setDenoiseWTMethod`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4590f3bda001078f)
 
   **Call form `setDenoiseWTMethod`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2594,12 +2594,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41535)
+- [`math.transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41535)
 
   **Call shape [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41535):**
 
   ```lm2
-  math\transform\wavelib\setWTConv(input_wt input_cmethod)
+  math.transform\wavelib\setWTConv(input_wt input_cmethod)
   ```
 
   **C implementation:** [wavelib.c:3349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3349)
@@ -2610,12 +2610,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:249 (wavelib: setWTConv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-249) · [LMX adapter: math.lm2:41528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41528)
 
-- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41643)
+- [`math.transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41643)
 
   **Call shape [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41643):**
 
   ```lm2
-  math\transform\wavelib\setWTREEExtension(input_wt input_extension)
+  math.transform\wavelib\setWTREEExtension(input_wt input_extension)
   ```
 
   **C implementation:** [wavelib.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3277)
@@ -2626,7 +2626,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:241 (wavelib: setWTREEExtension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-241) · [LMX adapter: math.lm2:41636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41636)
 
-- [`math\transform\sureshrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b628ba5f93808aad)
+- [`math.transform\sureshrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b628ba5f93808aad)
 
   **Call form `sureshrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2636,12 +2636,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L41572)
+- [`math.transform\swt`](../../docs/core_catalog/bindings/math.lm2#L41572)
 
   **Call shape [`swt`](../../docs/core_catalog/bindings/math.lm2#L41572):**
 
   ```lm2
-  math\transform\wavelib\swt(input_wt input_inp)
+  math.transform\wavelib\swt(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-2311)
@@ -2652,12 +2652,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:227 (wavelib: swt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-227) · [LMX adapter: math.lm2:41551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41551)
 
-- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L41470)
+- [`math.transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L41470)
 
   **Call shape [`swt2`](../../docs/core_catalog/bindings/math.lm2#L41470):**
 
   ```lm2
-  math\transform\wavelib\swt2(input_wt input_inp)
+  math.transform\wavelib\swt2(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:3684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-3684)
@@ -2668,7 +2668,7 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:275 (wavelib: swt2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-275) · [LMX adapter: math.lm2:41448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41448)
 
-- [`math\transform\visushrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_70adcb569b4fe9bf)
+- [`math.transform\visushrink`](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_70adcb569b4fe9bf)
 
   **Call form `visushrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -2678,12 +2678,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [Repository: wavelib](https://github.com/rafat/wavelib)
 
-- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L41716)
+- [`math.transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L41716)
 
   **Call shape [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L41716):**
 
   ```lm2
-  math\transform\wavelib\wave_free(input_object)
+  math.transform\wavelib\wave_free(input_object)
   ```
 
   **C implementation:** [wavelib.c:4264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4264)
@@ -2694,12 +2694,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:299 (wavelib: wave_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-299) · [LMX adapter: math.lm2:41711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41711)
 
-- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L41068)
+- [`math.transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L41068)
 
   **Call shape [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L41068):**
 
   ```lm2
-  math\transform\wavelib\wave_init(input_wname)
+  math.transform\wavelib\wave_init(input_wname)
   ```
 
   **C implementation:** [wavelib.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-14)
@@ -2710,12 +2710,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:29 (wavelib: wave_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-29) · [LMX adapter: math.lm2:41063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41063)
 
-- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41707)
+- [`math.transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41707)
 
   **Call shape [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41707):**
 
   ```lm2
-  math\transform\wavelib\wave_summary(input_obj)
+  math.transform\wavelib\wave_summary(input_obj)
   ```
 
   **C implementation:** [wavelib.c:4060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4060)
@@ -2726,12 +2726,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:287 (wavelib: wave_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-287) · [LMX adapter: math.lm2:41702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41702)
 
-- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41738)
+- [`math.transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41738)
 
   **Call shape [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41738):**
 
   ```lm2
-  math\transform\wavelib\wpt_free(input_object)
+  math.transform\wavelib\wpt_free(input_object)
   ```
 
   **C implementation:** [wavelib.c:4276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4276)
@@ -2742,12 +2742,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:305 (wavelib: wpt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-305) · [LMX adapter: math.lm2:41733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41733)
 
-- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41337)
+- [`math.transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41337)
 
   **Call shape [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41337):**
 
   ```lm2
-  math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
+  math.transform\wavelib\wpt_init(input_wave input_siglength input_J)
   ```
 
   **C implementation:** [wavelib.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-198)
@@ -2758,12 +2758,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:139 (wavelib: wpt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-139) · [LMX adapter: math.lm2:41328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41328)
 
-- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41747)
+- [`math.transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41747)
 
   **Call shape [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41747):**
 
   ```lm2
-  math\transform\wavelib\wpt_summary(input_wt)
+  math.transform\wavelib\wpt_summary(input_wt)
   ```
 
   **C implementation:** [wavelib.c:4158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4158)
@@ -2774,12 +2774,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:293 (wavelib: wpt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-293) · [LMX adapter: math.lm2:41742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41742)
 
-- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41769)
+- [`math.transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41769)
 
   **Call shape [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41769):**
 
   ```lm2
-  math\transform\wavelib\wt2_free(input_wt)
+  math.transform\wavelib\wt2_free(input_wt)
   ```
 
   **C implementation:** [wavelib.c:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4284)
@@ -2790,12 +2790,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:309 (wavelib: wt2_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-309) · [LMX adapter: math.lm2:41764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41764)
 
-- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41323)
+- [`math.transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41323)
 
   **Call shape [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41323):**
 
   ```lm2
-  math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
+  math.transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
   ```
 
   **C implementation:** [wavelib.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-369)
@@ -2806,12 +2806,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:196 (wavelib: wt2_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-196) · [LMX adapter: math.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41311)
 
-- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41775)
+- [`math.transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41775)
 
   **Call shape [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41775):**
 
   ```lm2
-  math\transform\wavelib\wt2_summary(input_wt)
+  math.transform\wavelib\wt2_summary(input_wt)
   ```
 
   **C implementation:** [wavelib.c:4223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4223)
@@ -2822,12 +2822,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:297 (wavelib: wt2_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-297) · [LMX adapter: math.lm2:41764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41764)
 
-- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L41797)
+- [`math.transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L41797)
 
   **Call shape [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L41797):**
 
   ```lm2
-  math\transform\wavelib\wt_free(input_object)
+  math.transform\wavelib\wt_free(input_object)
   ```
 
   **C implementation:** [wavelib.c:4268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4268)
@@ -2838,12 +2838,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:301 (wavelib: wt_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-301) · [LMX adapter: math.lm2:41792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41792)
 
-- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L41306)
+- [`math.transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L41306)
 
   **Call shape [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L41306):**
 
   ```lm2
-  math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
+  math.transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
   ```
 
   **C implementation:** [wavelib.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-40)
@@ -2854,12 +2854,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:86 (wavelib: wt_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-86) · [LMX adapter: math.lm2:41295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41295)
 
-- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41806)
+- [`math.transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41806)
 
   **Call shape [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41806):**
 
   ```lm2
-  math\transform\wavelib\wt_summary(input_wt)
+  math.transform\wavelib\wt_summary(input_wt)
   ```
 
   **C implementation:** [wavelib.c:4093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4093)
@@ -2870,12 +2870,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:289 (wavelib: wt_summary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-289) · [LMX adapter: math.lm2:41801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41801)
 
-- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L41655)
+- [`math.transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L41655)
 
   **Call shape [`wtree`](../../docs/core_catalog/bindings/math.lm2#L41655):**
 
   ```lm2
-  math\transform\wavelib\wtree(input_wt input_inp)
+  math.transform\wavelib\wtree(input_wt input_inp)
   ```
 
   **C implementation:** [wavelib.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1008)
@@ -2886,12 +2886,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:221 (wavelib: wtree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-221) · [LMX adapter: math.lm2:41648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41648)
 
-- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L41828)
+- [`math.transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L41828)
 
   **Call shape [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L41828):**
 
   ```lm2
-  math\transform\wavelib\wtree_free(input_object)
+  math.transform\wavelib\wtree_free(input_object)
   ```
 
   **C implementation:** [wavelib.c:4272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4272)
@@ -2902,12 +2902,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:303 (wavelib: wtree_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-303) · [LMX adapter: math.lm2:41823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41823)
 
-- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41350)
+- [`math.transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41350)
 
   **Call shape [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41350):**
 
   ```lm2
-  math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
+  math.transform\wavelib\wtree_init(input_wave input_siglength input_J)
   ```
 
   **C implementation:** [wavelib.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-136)
@@ -2918,12 +2918,12 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Wavelet transform](https://en.wikipedia.org/wiki/Wavelet_transform) · [C source: wavelib.h:112 (wavelib: wtree_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fheader%2Fwavelib.h&lang=en#line-112) · [LMX adapter: math.lm2:41341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-41341)
 
-- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L41837)
+- [`math.transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L41837)
 
   **Call shape [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L41837):**
 
   ```lm2
-  math\transform\wavelib\wtree_summary(input_wt)
+  math.transform\wavelib\wtree_summary(input_wt)
   ```
 
   **C implementation:** [wavelib.c:4126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-4126)

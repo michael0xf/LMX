@@ -187,11 +187,11 @@ addresses are not portable. A dynamic reserve may restore as length without chan
 Known written dimensions, values and ordinary alias/copy rules are preserved.
 [Complete representation](ARRAY_STORAGE.en.md#array-profiles).
 
-For primitives, pointers and arrays `sys\descriptor(type(obj))` returns the same shared type description. For an ordinary object `sys\descriptor(obj)` retains its three live field addresses.
+For primitives, pointers and arrays `sys.descriptor(type(obj))` returns the same shared type description. For an ordinary object `sys.descriptor(obj)` retains its three live field addresses.
 
 The ordinary object overload still returns its three live primary-field addresses; the no-argument form keeps current DATA. There is no integer lookup, copied type object or secondary allocation.
 
-Descriptions expose full LEFT, storage rules, explicit dimensions and compatibility. `sys\capacity(obj)` applies to a dynamic Array and reads its optional reserve entry, falling back to length only for such a dynamic instance. A fixed Array has no capacity to query.
+Descriptions expose full LEFT, storage rules, explicit dimensions and compatibility. `sys.capacity(obj)` applies to a dynamic Array and reads its optional reserve entry, falling back to length only for such a dynamic instance. A fixed Array has no capacity to query.
 
 Type descriptions have a finite bootstrapped meta-description, with ordinary graph cycles where needed. [TYPE descriptor](ARRAY_STORAGE.en.md#type-descriptor).
 
@@ -718,7 +718,7 @@ A builder stores numeric parameters by value, and references to patterns, texts,
 
 `PatternArgument`, `PatternEncoding` and `PatternPosition` are ordinary declared failures; no new exception channel is needed. Suppressing errors inside `notAhead` and `notBehind` is forbidden.
 
-The main interface consumes ready Pattern values under its own VALUE contracts. A separate RAW Expression consumer may retain source and context and choose when to evaluate, without a template-wide mode flag. It does not change the Pattern contracts. No general linear-time guarantee is made for arbitrary extensions. Recursive rules, effectful predicates and custom transformations require their own exact callable contracts; the existence of sys\eval does not define those contracts automatically.
+The main interface consumes ready Pattern values under its own VALUE contracts. A separate RAW Expression consumer may retain source and context and choose when to evaluate, without a template-wide mode flag. It does not change the Pattern contracts. No general linear-time guarantee is made for arbitrary extensions. Recursive rules, effectful predicates and custom transformations require their own exact callable contracts; the existence of sys.eval does not define those contracts automatically.
 
 <a id="adapters"></a>
 ## 5. Callable adapters and exact signatures

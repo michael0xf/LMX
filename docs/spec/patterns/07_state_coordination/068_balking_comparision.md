@@ -17,12 +17,12 @@ SaveMessage:
     int: busy := 0
     return: int
     start:
-        if: node\int\busy = 1
+        if: up.int\busy = 1
             return: 0
-        node\int\busy := 1
+        up.int\busy := 1
         return: 1
     finish:
-        node\int\busy := 0
+        up.int\busy := 0
         return: 1
 ```
 

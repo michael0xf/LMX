@@ -978,7 +978,7 @@ extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunar
 **Call shape [`stb_perlin_fbm_noise3`](../math.lm2#L39900):**
 
 ```lm2
-math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+math.stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 **Implementation in header:** [stb_perlin.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-445) · [LMX adapter: math.lm2:39889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39889)
@@ -1013,7 +1013,7 @@ extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int 
 **Call shape [`stb_perlin_noise3`](../math.lm2#L39926):**
 
 ```lm2
-math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
+math.stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
 ```
 
 **Implementation in header:** [stb_perlin.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-410) · [LMX adapter: math.lm2:39915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39915)
@@ -1052,7 +1052,7 @@ extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x
 **Call shape [`stb_perlin_noise3_derivatives`](../math.lm2#L39964):**
 
 ```lm2
-math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
+math.stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
 ```
 
 **Implementation in header:** [stb_perlin.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-367) · [LMX adapter: math.lm2:39948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39948)
@@ -1088,7 +1088,7 @@ extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap ,
 **Call shape [`stb_perlin_noise3_seed`](../math.lm2#L39943):**
 
 ```lm2
-math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+math.stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 **Implementation in header:** [stb_perlin.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-415) · [LMX adapter: math.lm2:39931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39931)
@@ -1124,7 +1124,7 @@ extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int 
 **Call shape [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L39982):**
 
 ```lm2
-math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+math.stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 **Implementation in header:** [stb_perlin.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-420) · [LMX adapter: math.lm2:39969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39969)
@@ -1160,7 +1160,7 @@ extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacun
 **Call shape [`stb_perlin_ridge_noise3`](../math.lm2#L39884):**
 
 ```lm2
-math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
+math.stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
 ```
 
 **Implementation in header:** [stb_perlin.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=en#line-425) · [LMX adapter: math.lm2:39872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39872)
@@ -1195,7 +1195,7 @@ extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float 
 **Call shape [`stb_perlin_turbulence_noise3`](../math.lm2#L39910):**
 
 ```lm2
-math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+math.stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 <a id="worked-capi_8740dbae905613df"></a>
@@ -1205,7 +1205,7 @@ Measure how far the result of `stb_perlin_turbulence_noise3` lies from `referenc
 
 ```lm2
 float:
-    observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+    observed := math.stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
     difference := observed - reference
 ```
 

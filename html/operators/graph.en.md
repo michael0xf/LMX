@@ -92,11 +92,13 @@ A graph consists of structures, fields and links. These methods locate and compa
 | `type(var)` | Read the declared type of a frame variable as an `lmx` reference. |
 | `type@(p)` | Follow the entire pointer chain and return the final target type. A null pointer gives `nil`. |
 | `choose(T)` | Select the owner’s branch by the exact full type of its head. `choose(T)(args)` invokes it. |
+| `type(a b)` | Return one group of complete types in argument order. |
+| `choose(type(a) type(b))`, `choose(type(a b))` | Follow nested branches by the same ordered keys. The first call to `choose` has two arguments and the second has one. |
 | `moveField` | Move an existing field, updating placement and parent while retaining its name. |
 
 Without an argument, `parent()` and `length()` use the current call’s DATA. The path `S\int\length` selects the field `length` inside `int`.
 
-Primitives, Arrays and pointers have shared descriptors. A user Structure is its own type. `type(@double)` gives `@double` while `type@(@double)` gives `double`. `math\T` names the literal field `T`. `math\choose(T)` selects a branch by the value of `T`. Write `math\choose(type(x))\sqrt(x)` to call a method.
+Primitives, Arrays and pointers have shared descriptors. A user Structure is its own type. `type(@double)` gives `@double` while `type@(@double)` gives `double`. `math.T` names the literal field `T`. `math.choose(T)` selects a branch by the value of `T`. Write `math.choose(type(x))\sqrt(x)` to call a method.
 
 ```lmx
 Original:

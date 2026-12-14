@@ -109,7 +109,7 @@ FxUnique:
                 FxSeqStore\write(result used item)
                 used += 1
             i += 1
-        sys\resize(result used)
+        sys.resize(result used)
         return: result
 ```
 

@@ -9,12 +9,12 @@
 
 ```lm2
 ExponentialDecay:
-    @math\ode\liblsoda\struct_lsoda_context_t: solver
+    @math.ode\liblsoda\struct_lsoda_context_t: solver
     @double: value time
     return: int
     run:
         double: finish := 1.0
-        return: math\ode\liblsoda\lsoda(solver value time finish)
+        return: math.ode\liblsoda\lsoda(solver value time finish)
 ```
 
 Код 2 означает, что расчёт дошёл до времени 1. В `value` теперь около 0,367879, что соответствует экспоненциальному убыванию.
@@ -62,7 +62,7 @@ int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout
 **Форма вызова [`lsoda`](../math.lm2#L37377):**
 
 ```lm2
-math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
+math.ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 ```
 
 <a id="worked-capi_beaed5e4b0c57a46"></a>
@@ -72,7 +72,7 @@ math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 
 ```lm2
 double: nextTime := 2.0
-int: status := math\ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
+int: status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
 ```
 
 Проверяем код до чтения обновлённого значения. При коде 2 можно использовать следующий отсчёт.
@@ -95,8 +95,8 @@ include: "../bindings/extensions/science_extra_liblsoda.lm2"
 ExponentialDecay:
     return: int
     run:
-        math\ode\liblsoda\struct_lsoda_context_t: context
-        math\ode\liblsoda\struct_lsoda_opt_t: options
+        math.ode\liblsoda\struct_lsoda_context_t: context
+        math.ode\liblsoda\struct_lsoda_opt_t: options
         Standard\memset(@context 0 sizeof(context))
         Standard\memset(@options 0 sizeof(options))
         [1]double:
@@ -110,11 +110,11 @@ ExponentialDecay:
         options\itask := 1
         options\rtol := @rtol[0]
         options\atol := @atol[0]
-        Standard\assert(math\ode\lsoda_prepare(@context @options))
-        Standard\assert(math\ode\lsoda(@context @state[0] @time 2) = 2)
+        Standard\assert(math.ode\lsoda_prepare(@context @options))
+        Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
         Standard\assert(context\state = 2 && time = 2)
-        Standard\assert(math\fabs(state[0] - math\exp(-2.0)) < 2e-9)
-        math\ode\lsoda_free(@context)
+        Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
+        math.ode\lsoda_free(@context)
         Standard\puts("y(2) = exp(-2) within 2e-9")
         return: 0
 ```
@@ -192,7 +192,7 @@ void lsoda_free ( struct lsoda_context_t * ctx )
 **Форма вызова [`lsoda_free`](../math.lm2#L37404):**
 
 ```lm2
-math\ode\liblsoda\lsoda_free(input_ctx)
+math.ode\liblsoda\lsoda_free(input_ctx)
 ```
 
 <a id="worked-capi_fce998da4c5b1e9d"></a>
@@ -202,7 +202,7 @@ math\ode\liblsoda\lsoda_free(input_ctx)
 
 ```lm2
 if: releasePending
-    math\ode\liblsoda\lsoda_free(ctx)
+    math.ode\liblsoda\lsoda_free(ctx)
     releasePending := 0
 ```
 
@@ -233,7 +233,7 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 **Форма вызова [`lsoda_free_opt`](../math.lm2#L37421):**
 
 ```lm2
-math\ode\liblsoda\lsoda_free_opt(input_opt)
+math.ode\liblsoda\lsoda_free_opt(input_opt)
 ```
 
 **Реализация C:** [lsoda.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-895)
@@ -266,7 +266,7 @@ int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 **Форма вызова [`lsoda_prepare`](../math.lm2#L37392):**
 
 ```lm2
-math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
+math.ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 ```
 
 <a id="worked-capi_a540549d3eed5b8a"></a>
@@ -275,7 +275,7 @@ math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 Сверим ответ `lsoda_prepare` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := math\ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
+int: observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -314,7 +314,7 @@ void lsoda_reset ( struct lsoda_context_t * ctx )
 **Форма вызова [`lsoda_reset`](../math.lm2#L37411):**
 
 ```lm2
-math\ode\liblsoda\lsoda_reset(input_ctx)
+math.ode\liblsoda\lsoda_reset(input_ctx)
 ```
 
 <details>

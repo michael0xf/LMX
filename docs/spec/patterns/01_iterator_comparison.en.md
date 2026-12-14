@@ -27,12 +27,12 @@ numbers:
     return: int
     next:
         throws: Stop
-        if: node\int\position >= 3
+        if: up.int\position >= 3
             throw: Stop()
-        node\int\position += 1
-        return: node\int\position
+        up.int\position += 1
+        return: up.int\position
     demo:
-        node\int\position := 0
+        up.int\position := 0
         int: total := 0
         cycles\iterate: int: item := numbers\next()
             item *= 2
@@ -40,7 +40,7 @@ numbers:
         return: total
 ```
 
-`node\int\position` names the field retained between calls to `next`. Before starting the loop, `demo` resets the position. The `Stop` handler also ends the loop if the body signals `Stop`.
+`up.int\position` names the field retained between calls to `next`. Before starting the loop, `demo` resets the position. The `Stop` handler also ends the loop if the body signals `Stop`.
 
 ## 2. Python
 

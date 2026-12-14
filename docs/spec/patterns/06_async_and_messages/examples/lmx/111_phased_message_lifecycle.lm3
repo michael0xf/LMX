@@ -15,38 +15,38 @@ PhasedParentMessage:
         drainedSeen := [0 0]
         stoppedSeen := [0 0]
     beginStop:
-        if: node\(2)int\phase != 0
+        if: up.(2)int\phase != 0
             return
-        node\(2)int\phase := 1
+        up.(2)int\phase := 1
         post:
             ask:
-                first\drain(epoch := node\(1)i64\generation)
-                second\drain(epoch := node\(1)i64\generation)
+                first\drain(epoch := up.(1)i64\generation)
+                second\drain(epoch := up.(1)i64\generation)
     drained:
-        if: node\(2)int\phase != 1 || epoch != node\(1)i64\generation || childId < 0 || childId > 1
+        if: up.(2)int\phase != 1 || epoch != up.(1)i64\generation || childId < 0 || childId > 1
             return
-        if: node\[]int\drainedSeen[childId] = 1
+        if: up.[]int\drainedSeen[childId] = 1
             return
-        node\[]int\drainedSeen[childId] := 1
+        up.[]int\drainedSeen[childId] := 1
         if: ok != 1
-            node\(2)int\failed := 1
-        node\(2)int\pendingDrain -= 1
-        if: node\(2)int\pendingDrain = 0
-            node\(2)int\phase := 2
-            lifecycle\requestChildrenClose(node\(1)i64\generation)
+            up.(2)int\failed := 1
+        up.(2)int\pendingDrain -= 1
+        if: up.(2)int\pendingDrain = 0
+            up.(2)int\phase := 2
+            lifecycle\requestChildrenClose(up.(1)i64\generation)
     stopped:
-        if: node\(2)int\phase != 2 || epoch != node\(1)i64\generation || childId < 0 || childId > 1
+        if: up.(2)int\phase != 2 || epoch != up.(1)i64\generation || childId < 0 || childId > 1
             return
-        if: node\[]int\stoppedSeen[childId] = 1
+        if: up.[]int\stoppedSeen[childId] = 1
             return
-        node\[]int\stoppedSeen[childId] := 1
-        node\(2)int\pendingStop -= 1
-        if: node\(2)int\pendingStop = 0
-            node\(2)int\phase := 3
-            events\finished(1 - node\(2)int\failed)
+        up.[]int\stoppedSeen[childId] := 1
+        up.(2)int\pendingStop -= 1
+        if: up.(2)int\pendingStop = 0
+            up.(2)int\phase := 3
+            events\finished(1 - up.(2)int\failed)
             lifecycle\requestOwnerClose()
     query:
-        events\status(node\(2)int\phase node\(2)int\pendingDrain node\(2)int\pendingStop)
+        events\status(up.(2)int\phase up.(2)int\pendingDrain up.(2)int\pendingStop)
 
 PhasedChildMessage:
     i64: epoch
@@ -56,22 +56,22 @@ PhasedChildMessage:
     i64: generation := 1
     int: phase := 0
     work:
-        if: node\(2)int\phase != 0
+        if: up.(2)int\phase != 0
             events\rejected()
             return
         events\value(value * 2)
     drain:
-        if: node\(2)int\phase != 0 || epoch != node\(1)i64\generation
+        if: up.(2)int\phase != 0 || epoch != up.(1)i64\generation
             return
-        node\(2)int\phase := 1
-        native\beginFlush(node\(1)i64\generation selfAddress)
+        up.(2)int\phase := 1
+        native\beginFlush(up.(1)i64\generation selfAddress)
     flushed:
-        if: node\(2)int\phase != 1 || epoch != node\(1)i64\generation
+        if: up.(2)int\phase != 1 || epoch != up.(1)i64\generation
             return
         native\releaseCompleted()
-        node\(2)int\phase := 2
+        up.(2)int\phase := 2
         post:
             ask:
-                parentAddress\drained(childId := node\(1)int\childId, epoch := node\(1)i64\generation, ok := ok)
+                parentAddress\drained(childId := up.(1)int\childId, epoch := up.(1)i64\generation, ok := ok)
     query:
-        events\childStatus(node\(1)int\childId node\(2)int\phase)
+        events\childStatus(up.(1)int\childId up.(2)int\phase)

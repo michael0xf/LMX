@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/control_extra_fixkalman.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\filter](../bindings/math.lm2#L1443).
+Адаптеры: [math.filter](../bindings/math.lm2#L1443).
 
 Версия: `snapshot fda184f12e42`.
 Записей: **31**; кандидатов вызова: **31**; scalar prototypes: **0**.
 
-Пакеты: `math\filter`.
+Пакеты: `math.filter`.
 CMake: `LMX::fixkalman`.
 
 | Категория | Записи |

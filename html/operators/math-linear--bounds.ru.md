@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\linear`.
+Группа: `math.linear`.
 
 Ограничивающие объёмы упрощают отбор объектов: AABB задаёт интервалы по осям, сфера — центр и радиус, frustum — область видимости камеры. Выберите проверку пересечения или полного включения в зависимости от задачи.
 
@@ -28,14 +28,14 @@
 | `a_stride`, `b_stride` | Шаг между элементами в единицах `fix16_t`. |
 | `dest`, `tmp`, `size` | Для `fa16_unalias`: назначение, временный буфер и размер копируемого участка в байтах. |
 
-- [`math\linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L33073)
+- [`math.linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L33073)
 
   Вычисляет скалярное произведение двух векторов размера n. Если происходит переполнение, возвращается fix16_overflow.
 
   **Форма вызова [`fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L33073):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
+  math.linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
   ```
 
   **Реализация C — варианты исходников:** [fixarray.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-8) · [fixarray.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-40)
@@ -46,14 +46,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Скалярное произведение](https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%B0%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L33088)
+- [`math.linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L33088)
 
   Вычисляет норму вектора размера n.
 
   **Форма вызова [`fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L33088):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
+  math.linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
   ```
 
   <a id="worked-capi_c894517d45a4f507"></a>
@@ -63,11 +63,11 @@
 
   ```lm2
   ReadFa16Norm:
-      const: @math\linear\libfixmatrix\fix16_t: a
+      const: @math.linear\libfixmatrix\fix16_t: a
       uint_fast8_t: a_stride n
-      return: math\linear\libfixmatrix\fix16_t
+      return: math.linear\libfixmatrix\fix16_t
       run:
-          return: math\linear\libfixmatrix\fa16_norm(a a_stride n)
+          return: math.linear\libfixmatrix\fa16_norm(a a_stride n)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -87,14 +87,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
-- [`math\linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L33053)
+- [`math.linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L33053)
 
   argument function Unalias используют временное storage, если это необходимо (на самом деле это не связано с array, но является общим для fixquat/fixvector/fixmatrix)
 
   **Форма вызова [`fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L33053):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
+  math.linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
   ```
 
   **Реализация C:** [fixarray.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-199)
@@ -115,14 +115,14 @@
 | `point`, `m` | Проверяемая точка либо матрица преобразования границ. |
 | `dest` | Место для полученных двух углов; `glms_*` возвращает структуру значением. |
 
-- [`math\linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24777)
+- [`math.linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24777)
 
   проверьте, пересекаются ли два AABB
 
   **Форма вызова [`glm_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24777):**
 
   ```lm2
-  math\linear\cglm\aabb2d_aabb(input_aabb input_other)
+  math.linear\cglm\aabb2d_aabb(input_aabb input_other)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-216) · [Адаптер LMX: math.lm2:24770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24770)
@@ -133,14 +133,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19913)
+- [`math.linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19913)
 
   вычисляет центральную точку AABB
 
   **Форма вызова [`glm_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19913):**
 
   ```lm2
-  math\linear\cglm\aabb2d_center(input_aabb input_dest)
+  math.linear\cglm\aabb2d_center(input_aabb input_dest)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-204) · [Адаптер LMX: math.lm2:19906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19906)
@@ -151,14 +151,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19968)
+- [`math.linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19968)
 
   проверьте, пересекается ли AABB с окружностью
 
   **Форма вызова [`glm_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19968):**
 
   ```lm2
-  math\linear\cglm\aabb2d_circle(input_aabb input_c)
+  math.linear\cglm\aabb2d_circle(input_aabb input_c)
   ```
 
   <details>
@@ -176,14 +176,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24784)
+- [`math.linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24784)
 
   проверьте, содержит ли AABB другой AABB
 
   **Форма вызова [`glm_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24784):**
 
   ```lm2
-  math\linear\cglm\aabb2d_contains(input_aabb input_other)
+  math.linear\cglm\aabb2d_contains(input_aabb input_other)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-265) · [Адаптер LMX: math.lm2:24770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24770)
@@ -194,14 +194,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24760)
+- [`math.linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24760)
 
   скопировать все member [aabb] в [dest]
 
   **Форма вызова [`glm_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24760):**
 
   ```lm2
-  math\linear\cglm\aabb2d_copy(input_aabb input_dest)
+  math.linear\cglm\aabb2d_copy(input_aabb input_dest)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-38) · [Адаптер LMX: math.lm2:24754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24754)
@@ -212,14 +212,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24743)
+- [`math.linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24743)
 
   обрезает ограничивающий aabb другим.
 
   **Форма вызова [`glm_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24743):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
+  math.linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   <details>
@@ -237,14 +237,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24724)
+- [`math.linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24724)
 
   обрезает ограничивающий aabb другим.
 
   **Форма вызова [`glm_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24724):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
+  math.linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   <details>
@@ -262,14 +262,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24820)
+- [`math.linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24820)
 
   расстояние между мин и макс
 
   **Форма вызова [`glm_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24820):**
 
   ```lm2
-  math\linear\cglm\aabb2d_diag(input_aabb)
+  math.linear\cglm\aabb2d_diag(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:24814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24814)
@@ -280,14 +280,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24854)
+- [`math.linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24854)
 
   сделать недействительными минимальное и максимальное значения AABB
 
   **Форма вызова [`glm_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24854):**
 
   ```lm2
-  math\linear\cglm\aabb2d_invalidate(input_aabb)
+  math.linear\cglm\aabb2d_invalidate(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-145) · [Адаптер LMX: math.lm2:24849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24849)
@@ -298,14 +298,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24810)
+- [`math.linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24810)
 
   проверьте, действителен ли AABB или нет
 
   **Форма вызова [`glm_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24810):**
 
   ```lm2
-  math\linear\cglm\aabb2d_isvalid(input_aabb)
+  math.linear\cglm\aabb2d_isvalid(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-157) · [Адаптер LMX: math.lm2:24804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24804)
@@ -316,14 +316,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24705)
+- [`math.linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24705)
 
   объединяет два AABB, ограничивающие aabb, и создает новый
 
   **Форма вызова [`glm_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24705):**
 
   ```lm2
-  math\linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
+  math.linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   <details>
@@ -341,14 +341,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19944)
+- [`math.linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19944)
 
   проверьте, находится ли точка внутри AABB
 
   **Форма вызова [`glm_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19944):**
 
   ```lm2
-  math\linear\cglm\aabb2d_point(input_aabb input_point)
+  math.linear\cglm\aabb2d_point(input_aabb input_point)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-252) · [Адаптер LMX: math.lm2:19936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19936)
@@ -359,14 +359,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24826)
+- [`math.linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24826)
 
   радиус сферы, окружающей AABB
 
   **Форма вызова [`glm_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24826):**
 
   ```lm2
-  math\linear\cglm\aabb2d_radius(input_aabb)
+  math.linear\cglm\aabb2d_radius(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:24814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24814)
@@ -377,14 +377,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19920)
+- [`math.linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19920)
 
   размер аабба
 
   **Форма вызова [`glm_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19920):**
 
   ```lm2
-  math\linear\cglm\aabb2d_sizev(input_aabb input_dest)
+  math.linear\cglm\aabb2d_sizev(input_aabb input_dest)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-181) · [Адаптер LMX: math.lm2:19906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19906)
@@ -395,14 +395,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19894)
+- [`math.linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19894)
 
   применить преобразование к границе по оси aabb
 
   **Форма вызова [`glm_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19894):**
 
   ```lm2
-  math\linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
+  math.linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-52) · [Адаптер LMX: math.lm2:19885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19885)
@@ -413,14 +413,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24860)
+- [`math.linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24860)
 
   сделать [aabb] нулевым
 
   **Форма вызова [`glm_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24860):**
 
   ```lm2
-  math\linear\cglm\aabb2d_zero(input_aabb)
+  math.linear\cglm\aabb2d_zero(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-25) · [Адаптер LMX: math.lm2:24849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24849)
@@ -431,14 +431,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26002)
+- [`math.linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26002)
 
   проверьте, пересекаются ли два AABB
 
   **Форма вызова [`glm_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26002):**
 
   ```lm2
-  math\linear\cglm\aabb_aabb(input_box input_other)
+  math.linear\cglm\aabb_aabb(input_box input_other)
   ```
 
   **Реализация в заголовке:** [box.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-219) · [Адаптер LMX: math.lm2:25995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25995)
@@ -449,14 +449,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20879)
+- [`math.linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20879)
 
   вычисляет центральную точку AABB
 
   **Форма вызова [`glm_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20879):**
 
   ```lm2
-  math\linear\cglm\aabb_center(input_box input_dest)
+  math.linear\cglm\aabb_center(input_box input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-207) · [Адаптер LMX: math.lm2:20872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20872)
@@ -467,14 +467,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26009)
+- [`math.linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26009)
 
   проверьте, содержит ли AABB другой AABB
 
   **Форма вызова [`glm_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26009):**
 
   ```lm2
-  math\linear\cglm\aabb_contains(input_box input_other)
+  math.linear\cglm\aabb_contains(input_box input_other)
   ```
 
   **Реализация в заголовке:** [box.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:25995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25995)
@@ -485,14 +485,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25984)
+- [`math.linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25984)
 
   обрезает ограничивающую рамку другой.
 
   **Форма вызова [`glm_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25984):**
 
   ```lm2
-  math\linear\cglm\aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\aabb_crop(input_box input_cropBox input_dest)
   ```
 
   <details>
@@ -510,14 +510,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25965)
+- [`math.linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25965)
 
   обрезает ограничивающую рамку другой.
 
   **Форма вызова [`glm_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25965):**
 
   ```lm2
-  math\linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   <details>
@@ -535,14 +535,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26079)
+- [`math.linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26079)
 
   сделать недействительными минимальное и максимальное значения AABB
 
   **Форма вызова [`glm_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26079):**
 
   ```lm2
-  math\linear\cglm\aabb_invalidate(input_box)
+  math.linear\cglm\aabb_invalidate(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-160) · [Адаптер LMX: math.lm2:26074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26074)
@@ -553,14 +553,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26035)
+- [`math.linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26035)
 
   проверьте, действителен ли AABB или нет
 
   **Форма вызова [`glm_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26035):**
 
   ```lm2
-  math\linear\cglm\aabb_isvalid(input_box)
+  math.linear\cglm\aabb_isvalid(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-172) · [Адаптер LMX: math.lm2:26029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26029)
@@ -571,14 +571,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25946)
+- [`math.linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25946)
 
   объединяет две ограничивающие рамки AABB и создает новую
 
   **Форма вызова [`glm_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25946):**
 
   ```lm2
-  math\linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   <details>
@@ -596,14 +596,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20897)
+- [`math.linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20897)
 
   проверьте, находится ли точка внутри AABB
 
   **Форма вызова [`glm_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20897):**
 
   ```lm2
-  math\linear\cglm\aabb_point(input_box input_point)
+  math.linear\cglm\aabb_point(input_box input_point)
   ```
 
   **Реализация в заголовке:** [box.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:20889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20889)
@@ -614,12 +614,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20608)
+- [`math.linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20608)
 
   **Форма вызова [`glm_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20608):**
 
   ```lm2
-  math\linear\cglm\aabb_print(input_bbox input_tag input_ostream)
+  math.linear\cglm\aabb_print(input_bbox input_tag input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-390) · [Адаптер LMX: math.lm2:20600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20600)
@@ -630,14 +630,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26045)
+- [`math.linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26045)
 
   радиус сферы, окружающей AABB
 
   **Форма вызова [`glm_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26045):**
 
   ```lm2
-  math\linear\cglm\aabb_radius(input_box)
+  math.linear\cglm\aabb_radius(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-195) · [Адаптер LMX: math.lm2:26039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26039)
@@ -648,14 +648,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26051)
+- [`math.linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26051)
 
   расстояние между мин и макс
 
   **Форма вызова [`glm_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26051):**
 
   ```lm2
-  math\linear\cglm\aabb_size(input_box)
+  math.linear\cglm\aabb_size(input_box)
   ```
 
   <a id="worked-capi_2991a9ea85b46c5e"></a>
@@ -664,7 +664,7 @@
   Коробка box имеет размеры 3 × 4 × 12. Найдём радиус сферы с центром в середине коробки, проходящей через её вершины.
 
   ```lm2
-  float: diagonal := math\linear\cglm\aabb_size(box), radius := diagonal / 2.0
+  float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
   ```
 
   Диагональ равна 13, радиус равен 6,5.
@@ -677,14 +677,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20945)
+- [`math.linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20945)
 
   проверьте, пересекается ли AABB со сферой
 
   **Форма вызова [`glm_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20945):**
 
   ```lm2
-  math\linear\cglm\aabb_sphere(input_box input_s)
+  math.linear\cglm\aabb_sphere(input_box input_s)
   ```
 
   <details>
@@ -704,14 +704,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20860)
+- [`math.linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20860)
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
   **Форма вызова [`glm_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20860):**
 
   ```lm2
-  math\linear\cglm\aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\aabb_transform(input_box input_m input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-25) · [Адаптер LMX: math.lm2:20851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20851)
@@ -722,12 +722,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24794)
+- [`math.linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24794)
 
   **Форма вызова [`glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24794):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
+  math.linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
   ```
 
   **Реализация C:** [aabb2d.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-88)
@@ -738,12 +738,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19926)
+- [`math.linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19926)
 
   **Форма вызова [`glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19926):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-82)
@@ -754,12 +754,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19979)
+- [`math.linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19979)
 
   **Форма вызова [`glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19979):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
+  math.linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
   ```
 
   **Реализация C:** [aabb2d.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-106)
@@ -770,12 +770,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24800)
+- [`math.linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24800)
 
   **Форма вызова [`glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24800):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
+  math.linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
   ```
 
   **Реализация C:** [aabb2d.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-100)
@@ -786,12 +786,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24766)
+- [`math.linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24766)
 
   **Форма вызова [`glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24766):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-19)
@@ -802,12 +802,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24750)
+- [`math.linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24750)
 
   **Форма вызова [`glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24750):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
+  math.linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-37)
@@ -818,12 +818,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24732)
+- [`math.linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24732)
 
   **Форма вызова [`glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24732):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
+  math.linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-43)
@@ -834,12 +834,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24831)
+- [`math.linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24831)
 
   **Форма вызова [`glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24831):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_diag(input_aabb)
+  math.linear\cglm\glmc_aabb2d_diag(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-64)
@@ -850,12 +850,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24865)
+- [`math.linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24865)
 
   **Форма вызова [`glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24865):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_invalidate(input_aabb)
+  math.linear\cglm\glmc_aabb2d_invalidate(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-52)
@@ -866,12 +866,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24845)
+- [`math.linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24845)
 
   **Форма вызова [`glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24845):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_isvalid(input_aabb)
+  math.linear\cglm\glmc_aabb2d_isvalid(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-58)
@@ -882,12 +882,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24712)
+- [`math.linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24712)
 
   **Форма вызова [`glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24712):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
+  math.linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-31)
@@ -898,12 +898,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19955)
+- [`math.linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19955)
 
   **Форма вызова [`glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19955):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_point(input_aabb input_point)
+  math.linear\cglm\glmc_aabb2d_point(input_aabb input_point)
   ```
 
   **Реализация C:** [aabb2d.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-94)
@@ -914,12 +914,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24836)
+- [`math.linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24836)
 
   **Форма вызова [`glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24836):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_radius(input_aabb)
+  math.linear\cglm\glmc_aabb2d_radius(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-76)
@@ -930,12 +930,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19932)
+- [`math.linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19932)
 
   **Форма вызова [`glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19932):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-70)
@@ -946,12 +946,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19901)
+- [`math.linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19901)
 
   **Форма вызова [`glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19901):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
+  math.linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-25)
@@ -962,14 +962,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24871)
+- [`math.linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24871)
 
   устарел! используйте _diag
 
   **Форма вызова [`glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24871):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_zero(input_aabb)
+  math.linear\cglm\glmc_aabb2d_zero(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-13)
@@ -980,12 +980,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26019)
+- [`math.linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26019)
 
   **Форма вызова [`glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L26019):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_aabb(input_box input_other)
+  math.linear\cglm\glmc_aabb_aabb(input_box input_other)
   ```
 
   **Реализация C:** [box.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-76)
@@ -996,12 +996,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20885)
+- [`math.linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20885)
 
   **Форма вызова [`glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20885):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_center(input_box input_dest)
+  math.linear\cglm\glmc_aabb_center(input_box input_dest)
   ```
 
   **Реализация C:** [box.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-70)
@@ -1012,12 +1012,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26025)
+- [`math.linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26025)
 
   **Форма вызова [`glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L26025):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_contains(input_box input_other)
+  math.linear\cglm\glmc_aabb_contains(input_box input_other)
   ```
 
   **Реализация C:** [box.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-88)
@@ -1028,12 +1028,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25991)
+- [`math.linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25991)
 
   **Форма вызова [`glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25991):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   **Реализация C:** [box.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-25)
@@ -1044,12 +1044,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25973)
+- [`math.linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25973)
 
   **Форма вызова [`glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25973):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   **Реализация C:** [box.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-31)
@@ -1060,12 +1060,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26084)
+- [`math.linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26084)
 
   **Форма вызова [`glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L26084):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_invalidate(input_box)
+  math.linear\cglm\glmc_aabb_invalidate(input_box)
   ```
 
   **Реализация C:** [box.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-46)
@@ -1076,12 +1076,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26070)
+- [`math.linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26070)
 
   **Форма вызова [`glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26070):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_isvalid(input_box)
+  math.linear\cglm\glmc_aabb_isvalid(input_box)
   ```
 
   **Реализация C:** [box.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-52)
@@ -1092,12 +1092,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25953)
+- [`math.linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25953)
 
   **Форма вызова [`glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25953):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   **Реализация C:** [box.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-19)
@@ -1108,12 +1108,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20908)
+- [`math.linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20908)
 
   **Форма вызова [`glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20908):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_point(input_box input_point)
+  math.linear\cglm\glmc_aabb_point(input_box input_point)
   ```
 
   **Реализация C:** [box.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-82)
@@ -1124,12 +1124,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26056)
+- [`math.linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26056)
 
   **Форма вызова [`glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L26056):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_radius(input_box)
+  math.linear\cglm\glmc_aabb_radius(input_box)
   ```
 
   **Реализация C:** [box.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-64)
@@ -1140,12 +1140,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26061)
+- [`math.linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26061)
 
   **Форма вызова [`glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L26061):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_size(input_box)
+  math.linear\cglm\glmc_aabb_size(input_box)
   ```
 
   **Реализация C:** [box.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-58)
@@ -1156,12 +1156,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20956)
+- [`math.linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20956)
 
   **Форма вызова [`glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20956):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_sphere(input_box input_s)
+  math.linear\cglm\glmc_aabb_sphere(input_box input_s)
   ```
 
   **Реализация C:** [box.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-94)
@@ -1172,12 +1172,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20867)
+- [`math.linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20867)
 
   **Форма вызова [`glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20867):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
   ```
 
   **Реализация C:** [box.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-13)
@@ -1188,14 +1188,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24659)
+- [`math.linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24659)
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
   **Форма вызова [`glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24659):**
 
   ```lm2
-  math\linear\cglm\glms_aabb2d_(input_arg1)
+  math.linear\cglm\glms_aabb2d_(input_arg1)
   ```
 
   <details>
@@ -1224,14 +1224,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24667)
+- [`math.linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24667)
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
   **Форма вызова [`glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24667):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_(input_arg1)
+  math.linear\cglm\glms_aabb_(input_arg1)
   ```
 
   <details>
@@ -1260,12 +1260,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27820)
+- [`math.linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27820)
 
   **Форма вызова [`glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27820):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_aabb(input_box input_other)
+  math.linear\cglm\glms_aabb_aabb(input_box input_other)
   ```
 
   **Реализация в заголовке:** [box.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-200) · [Адаптер LMX: math.lm2:27814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27814)
@@ -1276,12 +1276,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27905)
+- [`math.linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27905)
 
   **Форма вызова [`glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27905):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_center(input_box)
+  math.linear\cglm\glms_aabb_center(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-188) · [Адаптер LMX: math.lm2:27899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27899)
@@ -1292,12 +1292,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27827)
+- [`math.linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27827)
 
   **Форма вызова [`glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27827):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_contains(input_box input_other)
+  math.linear\cglm\glms_aabb_contains(input_box input_other)
   ```
 
   **Реализация в заголовке:** [box.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-250) · [Адаптер LMX: math.lm2:27814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27814)
@@ -1308,12 +1308,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27810)
+- [`math.linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27810)
 
   **Форма вызова [`glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27810):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-75) · [Адаптер LMX: math.lm2:27803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27803)
@@ -1324,12 +1324,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27799)
+- [`math.linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27799)
 
   **Форма вызова [`glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27799):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:27791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27791)
@@ -1340,12 +1340,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27914)
+- [`math.linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27914)
 
   **Форма вызова [`glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27914):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_invalidate(input_box)
+  math.linear\cglm\glms_aabb_invalidate(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:27909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27909)
@@ -1356,12 +1356,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27836)
+- [`math.linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27836)
 
   **Форма вызова [`glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27836):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_isvalid(input_box)
+  math.linear\cglm\glms_aabb_isvalid(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-152) · [Адаптер LMX: math.lm2:27831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27831)
@@ -1372,12 +1372,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27787)
+- [`math.linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27787)
 
   **Форма вызова [`glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27787):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-51) · [Адаптер LMX: math.lm2:27781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27781)
@@ -1388,12 +1388,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L22538)
+- [`math.linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L22538)
 
   **Форма вызова [`glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L22538):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_point(input_box input_point)
+  math.linear\cglm\glms_aabb_point(input_box input_point)
   ```
 
   **Реализация в заголовке:** [box.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-235) · [Адаптер LMX: math.lm2:22531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22531)
@@ -1404,12 +1404,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L22416)
+- [`math.linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L22416)
 
   **Форма вызова [`glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L22416):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
+  math.linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=ru#line-98) · [Адаптер LMX: math.lm2:22408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22408)
@@ -1420,12 +1420,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27846)
+- [`math.linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27846)
 
   **Форма вызова [`glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27846):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_radius(input_box)
+  math.linear\cglm\glms_aabb_radius(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:27840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27840)
@@ -1436,12 +1436,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27852)
+- [`math.linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27852)
 
   **Форма вызова [`glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27852):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_size(input_box)
+  math.linear\cglm\glms_aabb_size(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-165) · [Адаптер LMX: math.lm2:27840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27840)
@@ -1452,12 +1452,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L22550)
+- [`math.linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L22550)
 
   **Форма вызова [`glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L22550):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_sphere(input_box input_s)
+  math.linear\cglm\glms_aabb_sphere(input_box input_s)
   ```
 
   **Реализация в заголовке:** [box.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-220) · [Адаптер LMX: math.lm2:22543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22543)
@@ -1468,12 +1468,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L22526)
+- [`math.linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L22526)
 
   **Форма вызова [`glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L22526):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\glms_aabb_transform(input_box input_m input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:22515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22515)
@@ -1494,14 +1494,14 @@
 | `t`, `point` | `ray_at` вычисляет `point = orig + t × dir`; `t` — параметр вдоль луча. |
 | `d` | Выходной параметр пересечения луча с треугольником. При единичном направлении он равен расстоянию. |
 
-- [`math\linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L21736)
+- [`math.linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L21736)
 
   укажите точку с помощью t на 𝐏(𝑡)=𝐀+𝑡𝐛
 
   **Форма вызова [`glm_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21736):**
 
   ```lm2
-  math\linear\cglm\ray_at(input_orig input_dir input_t input_point)
+  math.linear\cglm\ray_at(input_orig input_dir input_t input_point)
   ```
 
   **Реализация в заголовке:** [ray.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fray.h&lang=ru#line-168) · [Адаптер LMX: math.lm2:21718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21718)
@@ -1512,7 +1512,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22095)
+- [`math.linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22095)
 
   Алгоритм пересечения луч-треугольника Мёллера – Трамбора
 
@@ -1521,7 +1521,7 @@
   **Форма вызова [`glm_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22095):**
 
   ```lm2
-  math\linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **Реализация в заголовке:** [ray.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fray.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:22082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22082)
@@ -1532,12 +1532,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21727)
+- [`math.linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21727)
 
   **Форма вызова [`glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21727):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
+  math.linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
   ```
 
   **Реализация C:** [ray.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=ru#line-27)
@@ -1548,12 +1548,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22110)
+- [`math.linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22110)
 
   **Форма вызова [`glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22110):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **Реализация C:** [ray.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=ru#line-6)
@@ -1564,7 +1564,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24693)
+- [`math.linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24693)
 
   Алгоритм пересечения луч-треугольника Мёллера – Трамбора
 
@@ -1573,7 +1573,7 @@
   **Форма вызова [`glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24693):**
 
   ```lm2
-  math\linear\cglm\glms_ray_(input_arg1)
+  math.linear\cglm\glms_ray_(input_arg1)
   ```
 
   <a id="worked-capi_a7e6b3d48f352a9b"></a>
@@ -1583,7 +1583,7 @@
 
   ```lm2
   int: matches := 0
-  native_bool: flag := math\linear\cglm\glms_ray_(inputTriangle1)
+  native_bool: flag := math.linear\cglm\glms_ray_(inputTriangle1)
   if: flag
       matches += 1
   ```
@@ -1598,12 +1598,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22965)
+- [`math.linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22965)
 
   **Форма вызова [`glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22965):**
 
   ```lm2
-  math\linear\cglm\glms_ray_at(input_orig input_dir input_t)
+  math.linear\cglm\glms_ray_at(input_orig input_dir input_t)
   ```
 
   **Реализация в заголовке:** [ray.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=ru#line-80) · [Адаптер LMX: math.lm2:22957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22957)
@@ -1614,12 +1614,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L23006)
+- [`math.linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L23006)
 
   **Форма вызова [`glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L23006):**
 
   ```lm2
-  math\linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **Реализация в заголовке:** [ray.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=ru#line-31) · [Адаптер LMX: math.lm2:22989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22989)
@@ -1640,7 +1640,7 @@
 | `t1`, `t2` | Выходные параметры ближнего и дальнего пересечения луча со сферой. |
 | `m`, `dest` | Матрица преобразования и назначение для результирующей сферы. |
 
-- [`math\linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22150)
+- [`math.linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22150)
 
   пересечение лучевой сферы
 
@@ -1649,7 +1649,7 @@
   **Форма вызова [`glm_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22150):**
 
   ```lm2
-  math\linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   <details>
@@ -1672,14 +1672,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28363)
+- [`math.linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28363)
 
   объединяет две сферы и создает новую
 
   **Форма вызова [`glm_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28363):**
 
   ```lm2
-  math\linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
+  math.linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   <details>
@@ -1697,14 +1697,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23448)
+- [`math.linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23448)
 
   проверить, пересекается ли сфера с точкой
 
   **Форма вызова [`glm_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23448):**
 
   ```lm2
-  math\linear\cglm\sphere_point(input_s input_point)
+  math.linear\cglm\sphere_point(input_s input_point)
   ```
 
   **Реализация в заголовке:** [sphere.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=ru#line-93) · [Адаптер LMX: math.lm2:23440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23440)
@@ -1715,7 +1715,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28400)
+- [`math.linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28400)
 
   помощник для получения радиуса сферы
 
@@ -1724,7 +1724,7 @@
   **Форма вызова [`glm_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28400):**
 
   ```lm2
-  math\linear\cglm\sphere_radii(input_s)
+  math.linear\cglm\sphere_radii(input_s)
   ```
 
   **Реализация в заголовке:** [sphere.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:28388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28388)
@@ -1735,14 +1735,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28374)
+- [`math.linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28374)
 
   проверить, пересекаются ли две сферы
 
   **Форма вызова [`glm_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28374):**
 
   ```lm2
-  math\linear\cglm\sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\sphere_sphere(input_s1 input_s2)
   ```
 
   **Реализация в заголовке:** [sphere.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=ru#line-81) · [Адаптер LMX: math.lm2:28367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28367)
@@ -1753,14 +1753,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23424)
+- [`math.linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23424)
 
   применить преобразование к сфере, это просто оболочка для glm_mat4_mulv3
 
   **Форма вызова [`glm_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23424):**
 
   ```lm2
-  math\linear\cglm\sphere_transform(input_s input_m input_dest)
+  math.linear\cglm\sphere_transform(input_s input_m input_dest)
   ```
 
   **Реализация в заголовке:** [sphere.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23408)
@@ -1771,12 +1771,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22165)
+- [`math.linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22165)
 
   **Форма вызова [`glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22165):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   **Реализация C:** [ray.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=ru#line-17)
@@ -1787,12 +1787,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28355)
+- [`math.linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28355)
 
   **Форма вызова [`glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28355):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
+  math.linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   **Реализация C:** [sphere.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=ru#line-25)
@@ -1803,12 +1803,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23459)
+- [`math.linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23459)
 
   **Форма вызова [`glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23459):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_point(input_s input_point)
+  math.linear\cglm\glmc_sphere_point(input_s input_point)
   ```
 
   <a id="worked-capi_5be135cb6187089f"></a>
@@ -1818,7 +1818,7 @@
 
   ```lm2
   int: matches := 0
-  native_bool: flag := math\linear\cglm\glmc_sphere_point(s point)
+  native_bool: flag := math.linear\cglm\glmc_sphere_point(s point)
   if: flag
       matches += 1
   ```
@@ -1833,12 +1833,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28393)
+- [`math.linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28393)
 
   **Форма вызова [`glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28393):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_radii(input_s)
+  math.linear\cglm\glmc_sphere_radii(input_s)
   ```
 
   **Реализация C:** [sphere.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=ru#line-13)
@@ -1849,12 +1849,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28384)
+- [`math.linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28384)
 
   **Форма вызова [`glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28384):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
   ```
 
   **Реализация C:** [sphere.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=ru#line-31)
@@ -1865,12 +1865,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23416)
+- [`math.linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23416)
 
   **Форма вызова [`glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23416):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
+  math.linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
   ```
 
   **Реализация C:** [sphere.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=ru#line-19)
@@ -1881,12 +1881,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L23027)
+- [`math.linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L23027)
 
   **Форма вызова [`glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L23027):**
 
   ```lm2
-  math\linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   **Реализация в заголовке:** [ray.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=ru#line-62) · [Адаптер LMX: math.lm2:23011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23011)
@@ -1897,14 +1897,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28980)
+- [`math.linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28980)
 
   объединяет две сферы и создает новую
 
   **Форма вызова [`glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28980):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_merge(input_s1 input_s2)
+  math.linear\cglm\glms_sphere_merge(input_s1 input_s2)
   ```
 
   <details>
@@ -1922,14 +1922,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23857)
+- [`math.linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23857)
 
   проверить, пересекается ли сфера с точкой
 
   **Форма вызова [`glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23857):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_point(input_s input_point)
+  math.linear\cglm\glms_sphere_point(input_s input_point)
   ```
 
   **Реализация в заголовке:** [sphere.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=ru#line-89) · [Адаптер LMX: math.lm2:23849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23849)
@@ -1940,7 +1940,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29002)
+- [`math.linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29002)
 
   помощник для получения радиуса сферы
 
@@ -1949,7 +1949,7 @@
   **Форма вызова [`glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L29002):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_radii(input_s)
+  math.linear\cglm\glms_sphere_radii(input_s)
   ```
 
   **Реализация в заголовке:** [sphere.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=ru#line-32) · [Адаптер LMX: math.lm2:28995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28995)
@@ -1960,14 +1960,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28991)
+- [`math.linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28991)
 
   проверить, пересекаются ли две сферы
 
   **Форма вызова [`glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28991):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\glms_sphere_sphere(input_s1 input_s2)
   ```
 
   **Реализация в заголовке:** [sphere.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=ru#line-77) · [Адаптер LMX: math.lm2:28984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28984)
@@ -1978,7 +1978,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23830)
+- [`math.linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23830)
 
   применить преобразование к сфере, это просто оболочка для glm_mat4_mulv3
 
@@ -1987,7 +1987,7 @@
   **Форма вызова [`glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23830):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_transform(input_s input_m)
+  math.linear\cglm\glms_sphere_transform(input_s input_m)
   ```
 
   **Реализация в заголовке:** [sphere.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=ru#line-45) · [Адаптер LMX: math.lm2:23821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23821)

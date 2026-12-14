@@ -159,9 +159,9 @@ MeanTokenVector:
         table\dimensions := 2
         [2]float: out
         Standard\assert(ml\embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
-        Standard\assert(math\fabsf(out[0] - 0.7071067811865475) < 1e-6)
-        Standard\assert(math\fabsf(out[1] - out[0]) < 1e-6)
-        Standard\assert(math\fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+        Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
+        Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
+        Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
         Standard\puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
         return: 0
 ```

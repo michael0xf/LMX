@@ -12,7 +12,7 @@ DistanceFromOrigin:
     return: int
     run:
         int: coordinate := -17
-        return: math\ea_libc\lmx_ea_abs(coordinate)
+        return: math.ea_libc\lmx_ea_abs(coordinate)
 ```
 
 Модуль числа равен 17. Точка в позиции 17 находится на том же расстоянии.
@@ -55,7 +55,7 @@ int lmx_ea_abs ( int value )
 **Пример LMX:**
 
 ```lm2
-math\ea_libc\lmx_ea_abs(-17)
+math.ea_libc\lmx_ea_abs(-17)
 ```
 
 Ожидаемый результат — `17`.
@@ -63,7 +63,7 @@ math\ea_libc\lmx_ea_abs(-17)
 **Форма вызова [`lmx_ea_abs`](../math.lm2#L1331):**
 
 ```lm2
-math\ea_libc\lmx_ea_abs(input_value)
+math.ea_libc\lmx_ea_abs(input_value)
 ```
 
 **Реализация C:** [abs.c:32 (abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32)
@@ -159,7 +159,7 @@ div_t lmx_ea_div ( int a , int b )
 **Форма вызова [`lmx_ea_div`](../math.lm2#L1322):**
 
 ```lm2
-math\ea_libc\lmx_ea_div(input_a input_b)
+math.ea_libc\lmx_ea_div(input_a input_b)
 ```
 
 **Реализация C:** [div.c:35 (div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=ru#line-35)
@@ -189,7 +189,7 @@ double lmx_ea_fabs ( double value )
 **Форма вызова [`lmx_ea_fabs`](../math.lm2#L1289):**
 
 ```lm2
-math\ea_libc\lmx_ea_fabs(input_value)
+math.ea_libc\lmx_ea_fabs(input_value)
 ```
 
 **Реализация C:** [fabs.c:4 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=ru#line-4)
@@ -219,7 +219,7 @@ float lmx_ea_fabsf ( float value )
 **Форма вызова [`lmx_ea_fabsf`](../math.lm2#L1299):**
 
 ```lm2
-math\ea_libc\lmx_ea_fabsf(input_value)
+math.ea_libc\lmx_ea_fabsf(input_value)
 ```
 
 **Реализация C:** [fabsf.c:4 (fabsf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=ru#line-4)
@@ -249,7 +249,7 @@ int lmx_ea_fls ( int value )
 **Форма вызова [`lmx_ea_fls`](../math.lm2#L1336):**
 
 ```lm2
-math\ea_libc\lmx_ea_fls(input_value)
+math.ea_libc\lmx_ea_fls(input_value)
 ```
 
 **Реализация C — варианты исходников:** [fls.c:36 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-36) · [fls.c:66 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-66)
@@ -279,7 +279,7 @@ int lmx_ea_flsl ( long value )
 **Форма вызова [`lmx_ea_flsl`](../math.lm2#L1385):**
 
 ```lm2
-math\ea_libc\lmx_ea_flsl(input_value)
+math.ea_libc\lmx_ea_flsl(input_value)
 ```
 
 **Реализация C — варианты исходников:** [flsl.c:36 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-36) · [flsl.c:66 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-66)
@@ -309,7 +309,7 @@ int lmx_ea_flsll ( long long value )
 **Форма вызова [`lmx_ea_flsll`](../math.lm2#L1414):**
 
 ```lm2
-math\ea_libc\lmx_ea_flsll(input_value)
+math.ea_libc\lmx_ea_flsll(input_value)
 ```
 
 **Реализация C — варианты исходников:** [flsll.c:36 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-36) · [flsll.c:66 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-66)
@@ -406,7 +406,7 @@ intmax_t lmx_ea_imaxabs ( intmax_t value )
 **Форма вызова [`lmx_ea_imaxabs`](../math.lm2#L1356):**
 
 ```lm2
-math\ea_libc\lmx_ea_imaxabs(input_value)
+math.ea_libc\lmx_ea_imaxabs(input_value)
 ```
 
 **Реализация C:** [imaxabs.c:29 (imaxabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=ru#line-29)
@@ -437,7 +437,7 @@ imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 **Форма вызова [`lmx_ea_imaxdiv`](../math.lm2#L1347):**
 
 ```lm2
-math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
+math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
 ```
 
 **Реализация C:** [imaxdiv.c:30 (imaxdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=ru#line-30)
@@ -1231,7 +1231,7 @@ long lmx_ea_labs ( long value )
 **Форма вызова [`lmx_ea_labs`](../math.lm2#L1376):**
 
 ```lm2
-math\ea_libc\lmx_ea_labs(input_value)
+math.ea_libc\lmx_ea_labs(input_value)
 ```
 
 **Реализация C:** [labs.c:32 (labs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=ru#line-32)
@@ -1262,7 +1262,7 @@ ldiv_t lmx_ea_ldiv ( long a , long b )
 **Форма вызова [`lmx_ea_ldiv`](../math.lm2#L1367):**
 
 ```lm2
-math\ea_libc\lmx_ea_ldiv(input_a input_b)
+math.ea_libc\lmx_ea_ldiv(input_a input_b)
 ```
 
 **Реализация C:** [ldiv.c:35 (ldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=ru#line-35)
@@ -1292,7 +1292,7 @@ long long lmx_ea_llabs ( long long value )
 **Форма вызова [`lmx_ea_llabs`](../math.lm2#L1405):**
 
 ```lm2
-math\ea_libc\lmx_ea_llabs(input_value)
+math.ea_libc\lmx_ea_llabs(input_value)
 ```
 
 **Реализация C:** [llabs.c:29 (llabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=ru#line-29)
@@ -1323,7 +1323,7 @@ lldiv_t lmx_ea_lldiv ( long long a , long long b )
 **Форма вызова [`lmx_ea_lldiv`](../math.lm2#L1396):**
 
 ```lm2
-math\ea_libc\lmx_ea_lldiv(input_a input_b)
+math.ea_libc\lmx_ea_lldiv(input_a input_b)
 ```
 
 **Реализация C:** [lldiv.c:30 (lldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=ru#line-30)

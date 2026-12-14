@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\spline`.
+Группа: `math.spline`.
 
 Сплайн задаётся степенью, размерностью, узлами и контрольными точками. Сначала создайте или интерполируйте сплайн, затем вычисляйте значения и производные; объект результата вычисления освобождается отдельно от самого сплайна.
 
@@ -34,7 +34,7 @@
 | `index`, `value`, `epsilon`, `persnickety`, `ascending`, `max_iter` | Координата и целевое значение поиска, допуск, направление монотонности и условия остановки поиска. |
 | `status` | Место для кода и сообщения об ошибке. |
 
-- [`math\spline\ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L38747)
+- [`math.spline\ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L38747)
 
   Пытается найти точку P на `spline` такую, что:
 
@@ -47,7 +47,7 @@
   **Форма вызова [`ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L38747):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
+  math.spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
   ```
 
   <details>
@@ -75,7 +75,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L38690)
+- [`math.spline\ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L38690)
 
   Оценивает `spline` как `knot` и сохраняет результат (см.::tsDeBoorNet) в net.
 
@@ -87,7 +87,7 @@
   **Форма вызова [`ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L38690):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
+  math.spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
   ```
 
   <a id="worked-capi_37afc99e7f92c7fc"></a>
@@ -97,13 +97,13 @@
 
   ```lm2
   ReadTsBsplineEval:
-      const: @math\spline\tinyspline\tsBSpline: spline
-      math\spline\tinyspline\tsReal: knot
-      @math\spline\tinyspline\tsDeBoorNet: net
-      @math\spline\tinyspline\tsStatus: status
-      return: math\spline\tinyspline\tsError
+      const: @math.spline\tinyspline\tsBSpline: spline
+      math.spline\tinyspline\tsReal: knot
+      @math.spline\tinyspline\tsDeBoorNet: net
+      @math.spline\tinyspline\tsStatus: status
+      return: math.spline\tinyspline\tsError
       run:
-          return: math\spline\tinyspline\ts_bspline_eval(spline knot net status)
+          return: math.spline\tinyspline\ts_bspline_eval(spline knot net status)
   ```
 
   При вызове `run` получим значение типа `tsError`. Его можно передать следующему методу с таким же типом входа.
@@ -128,16 +128,16 @@
   LinearSplinePoint:
       return: int
       run:
-          math\spline\tinyspline\tsBSpline: spline := math\spline\ts_bspline_init()
-          math\spline\tinyspline\tsDeBoorNet: net := math\spline\ts_deboornet_init()
+          math.spline\tinyspline\tsBSpline: spline := math.spline\ts_bspline_init()
+          math.spline\tinyspline\tsDeBoorNet: net := math.spline\ts_deboornet_init()
           [4]double: control := [0, 0, 4, 8]
-          Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
-          Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
-          Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
-          const: @double: point := math\spline\ts_deboornet_result_ptr(@net)
-          Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
-          math\spline\ts_deboornet_free(@net)
-          math\spline\ts_bspline_free(@spline)
+          Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+          Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+          Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+          const: @double: point := math.spline\ts_deboornet_result_ptr(@net)
+          Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
+          math.spline\ts_deboornet_free(@net)
+          math.spline\ts_bspline_free(@spline)
           Standard\puts("spline(0.25) = (1, 2)")
           return: 0
   ```
@@ -146,7 +146,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=ru&ref=main#line-1)
 
-- [`math\spline\ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L38344)
+- [`math.spline\ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L38344)
 
   Оценивает `spline` в каждом узле в `knots` и сохраняет вычисленные точки (см. ::ts_deboornet_result) в `points.`. Если `knots` содержит один или несколько узлов, в которых `spline` является разрывным, берется только первая точка соответствующего результата оценки. После вызова этой function \p Points содержит ровно \code num * ts_bspline_dimension(spline) \endcode значения.
 
@@ -158,7 +158,7 @@
   **Форма вызова [`ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L38344):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
+  math.spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
   ```
 
   <details>
@@ -176,7 +176,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38539)
+- [`math.spline\ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38539)
 
   Возвращает узел `spline` по адресу `index.`.
 
@@ -186,7 +186,7 @@
   **Форма вызова [`ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38539):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
+  math.spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
   ```
 
   **Реализация C:** [tinyspline.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-294)
@@ -197,7 +197,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L38506)
+- [`math.spline\ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L38506)
 
   Генерирует последовательность различных узлов `num`, передает эту последовательность в ::ts_bspline_eval_all и сохраняет результирующие точки в `points.`. Последовательность узлов генерируется с использованием ::ts_bspline_uniform_knot_seq. Если \p num равен 0, в качестве резервного используется значение по умолчанию `100`.
 
@@ -207,7 +207,7 @@
   **Форма вызова [`ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L38506):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
+  math.spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
   ```
 
   <details>
@@ -236,7 +236,7 @@
 | `epsilon` | Допуск при проверке совпадающих точек/узлов. |
 | `deriv`, `status` | Выходной сплайн производной и подробный статус. |
 
-- [`math\spline\ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L38609)
+- [`math.spline\ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L38609)
 
   Возвращает производную порядка `n` от `spline` как instance ::tsBSpline. Производная spline `s` степени `d` (`d` > 0) с `m` control points и `n` knots — другой spline `s`' степени `d`-1 с `m`-1 control points и `n`-2 knots, определённый на `s` следующим образом:
 
@@ -248,7 +248,7 @@
   **Форма вызова [`ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L38609):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
+  math.spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
   ```
 
   <a id="worked-capi_cc7b674cff9a5f6d"></a>
@@ -258,14 +258,14 @@
 
   ```lm2
   ReadTsBsplineDerive:
-      const: @math\spline\tinyspline\tsBSpline: spline
+      const: @math.spline\tinyspline\tsBSpline: spline
       size_t: n
-      math\spline\tinyspline\tsReal: epsilon
-      @math\spline\tinyspline\tsBSpline: deriv
-      @math\spline\tinyspline\tsStatus: status
-      return: math\spline\tinyspline\tsError
+      math.spline\tinyspline\tsReal: epsilon
+      @math.spline\tinyspline\tsBSpline: deriv
+      @math.spline\tinyspline\tsStatus: status
+      return: math.spline\tinyspline\tsError
       run:
-          return: math\spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
+          return: math.spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
   ```
 
   При вызове `run` получим значение типа `tsError`. Его можно передать следующему методу с таким же типом входа.
@@ -312,7 +312,7 @@
 | `result`, `split`, `beziers` | Место для нового сплайна/результата выбранного преобразования. |
 | `status` | Файл/JSON-представление и подробный статус операции. |
 
-- [`math\spline\ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L39140)
+- [`math.spline\ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L39140)
 
   Устанавливает узел `spline` на `index.`.
 
@@ -324,7 +324,7 @@
   **Форма вызова [`ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L39140):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
+  math.spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
   ```
 
   <details>
@@ -342,7 +342,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L39120)
+- [`math.spline\ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L39120)
 
   Устанавливает контрольную точку `spline` на `index.`. Создает глубокую копию ctrlp.
 
@@ -352,7 +352,7 @@
   **Форма вызова [`ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L39120):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
+  math.spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
   ```
 
   <details>
@@ -372,7 +372,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L38484)
+- [`math.spline\ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L38484)
 
   Возвращает pointer на контрольную точку `spline` по адресу `index.`. Обратите внимание, что type выходного parameter `ctrlp` не зря равен `const`. Клиенты должны только читать возвращенный array. При подавлении константности \p ctrlp и записи в array для получения более подробной информации клиент остается сам по себе в отношении согласованности внутреннего состояния \p сплайна. Если одну из контрольных точек сплайна необходимо изменить, используйте ::ts_bspline_set_control_points, чтобы скопировать новую контрольную точку в сплайн.
 
@@ -382,7 +382,7 @@
   **Форма вызова [`ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L38484):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
+  math.spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
   ```
 
   **Реализация C:** [tinyspline.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-220)
@@ -393,7 +393,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L38402)
+- [`math.spline\ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L38402)
 
   Возвращает глубокую копию контрольных точек `spline.`.
 
@@ -403,7 +403,7 @@
   **Форма вызова [`ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L38402):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
+  math.spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
   ```
 
   **Реализация C:** [tinyspline.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-208)
@@ -414,7 +414,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39290)
+- [`math.spline\ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39290)
 
   Возвращает pointer на array контрольных точек `spline.`. Обратите внимание, что type возвращаемого значения этой function не зря — `const`. Клиенты должны только читать возвращенный array. При подавлении константности и записи в array для получения более подробной информации клиент самостоятельно обеспечивает согласованность внутреннего состояния `spline.`. Если необходимо изменить контрольные точки сплайна, используйте ::ts_bspline_control_points для получения копии array контрольных точек и ::ts_bspline_set_control_points для копирования измененных значений обратно в сплайн.
 
@@ -423,7 +423,7 @@
   **Форма вызова [`ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39290):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
+  math.spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-202)
@@ -434,7 +434,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38561)
+- [`math.spline\ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38561)
 
   function быстрого доступа для ::ts_chord_lengths_equidistant_knot_seq. Порядок parameter (в частности, `num_samples` после `knots`) приведен в соответствие с ::ts_bspline_uniform_knot_seq, чтобы пользователям было проще заменить один вызов другим.
 
@@ -444,7 +444,7 @@
   **Форма вызова [`ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38561):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
+  math.spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
   ```
 
   <details>
@@ -462,7 +462,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L38716)
+- [`math.spline\ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L38716)
 
   Вставляет `knot` `num` times в вектор узла `spline.`. Операция завершится неудачно, если `result` будет иметь недопустимый вектор узла (т. е. кратность(узел) > порядок(результат)). Если `spline` != `result`, внутреннее состояние `spline` не изменяется, то есть `result` является новым, независимым instance ::tsBSpline.
 
@@ -476,7 +476,7 @@
   **Форма вызова [`ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L38716):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
+  math.spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
   ```
 
   **Реализация C:** [tinyspline.c:2211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2211)
@@ -487,7 +487,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L38418)
+- [`math.spline\ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L38418)
 
   Возвращает глубокую копию узлов `spline.`.
 
@@ -497,7 +497,7 @@
   **Форма вызова [`ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L38418):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
+  math.spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
   ```
 
   **Реализация C:** [tinyspline.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-282)
@@ -508,7 +508,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L39299)
+- [`math.spline\ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L39299)
 
   Возвращает pointer на вектор узла `spline.`. Обратите внимание, что type возвращаемого значения этой function не зря — `const`. Клиенты должны только читать возвращенный array. При подавлении константности и записи в array для получения более полной информации клиент сам обеспечивает согласованность внутреннего состояния `spline.`. Если необходимо изменить вектор узла сплайна, используйте ::ts_bspline_knots для получения копии вектора узла и ::ts_bspline_set_knots для копирования измененных значений обратно в сплайн.
 
@@ -517,7 +517,7 @@
   **Форма вызова [`ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L39299):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
+  math.spline\tinyspline\ts_bspline_knots_ptr(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-276)
@@ -528,7 +528,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L39325)
+- [`math.spline\ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L39325)
 
   Возвращает длину array контрольных точек `spline.`.
 
@@ -537,7 +537,7 @@
   **Форма вызова [`ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L39325):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
+  math.spline\tinyspline\ts_bspline_len_control_points(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-183)
@@ -548,7 +548,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_new_with_control_points`](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_24c2519de7526684)
+- [`math.spline\ts_bspline_new_with_control_points`](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_24c2519de7526684)
 
   Создаёт новый сплайн с заданными контрольными точками, переданными как varargs, и сохраняет результат в `spline.` У любого сплайна есть хотя бы одна контрольная точка размерности не менее одного, поэтому первая компонента первой контрольной точки передаётся именованным parameter. Из-за устройства varargs в C последний именованный parameter не может иметь type float. Поэтому `first` имеет type double, а не ::tsReal.
 
@@ -579,7 +579,7 @@
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L39332)
+- [`math.spline\ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L39332)
 
   Возвращает количество контрольных точек `spline.`.
 
@@ -588,7 +588,7 @@
   **Форма вызова [`ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L39332):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
+  math.spline\tinyspline\ts_bspline_num_control_points(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-190)
@@ -599,7 +599,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L39339)
+- [`math.spline\ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L39339)
 
   Возвращает количество узлов `spline.`.
 
@@ -608,7 +608,7 @@
   **Форма вызова [`ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L39339):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_num_knots(input_spline)
+  math.spline\tinyspline\ts_bspline_num_knots(input_spline)
   ```
 
   <a id="worked-capi_0e7bd610b395c7f5"></a>
@@ -617,7 +617,7 @@
   Сравним результат `ts_bspline_num_knots` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured := math\spline\tinyspline\ts_bspline_num_knots(spline)
+  size_t: measured := math.spline\tinyspline\ts_bspline_num_knots(spline)
   int: atLeast16 := measured >= 16
   ```
 
@@ -631,7 +631,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L39086)
+- [`math.spline\ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L39086)
 
   Устанавливает контрольные точки `spline.`. Создает глубокую копию `ctrlp.`.
 
@@ -640,7 +640,7 @@
   **Форма вызова [`ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L39086):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
+  math.spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
   ```
 
   <details>
@@ -660,7 +660,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L39102)
+- [`math.spline\ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L39102)
 
   Устанавливает узлы `spline.`. Создает глубокую копию `knots.`.
 
@@ -671,7 +671,7 @@
   **Форма вызова [`ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L39102):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
+  math.spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
   ```
 
   <details>
@@ -691,7 +691,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_set_knots_varargs`](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d76819be90614b1f)
+- [`math.spline\ts_bspline_set_knots_varargs`](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d76819be90614b1f)
 
   Устанавливает узлы `spline`, поставляемые как переменные аргументы. Поскольку все сплайны имеют как минимум два узла, первые два узла имеют именованный parameter. Обратите внимание, что по замыслу varargs в C последний именованный parameter не должен быть float. Таким образом, knot1 имеет type double вместо ::tsReal.
 
@@ -721,7 +721,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L39354)
+- [`math.spline\ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L39354)
 
   Возвращает размер array контрольных точек `spline.`. Эта function может быть полезна при копировании контрольных точек с помощью `memcpy` или `memmove.`.
 
@@ -730,7 +730,7 @@
   **Форма вызова [`ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L39354):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
+  math.spline\tinyspline\ts_bspline_sof_control_points(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-196)
@@ -741,7 +741,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L39362)
+- [`math.spline\ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L39362)
 
   Возвращает размер array узлов `spline.`. Эта function может быть полезна при копировании узлов с использованием `memcpy` или `memmove.`.
 
@@ -750,7 +750,7 @@
   **Форма вызова [`ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L39362):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
+  math.spline\tinyspline\ts_bspline_sof_knots(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-270)
@@ -761,7 +761,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L38651)
+- [`math.spline\ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L38651)
 
   Разбивает `spline` на `knot.`. То есть `knot` вставляется в `spline` \c n раз так, что кратность `knot` равна порядку сплайна. Если `spline` != `split`, внутреннее состояние `spline` не изменяется, то есть `split` является новым, независимым instance ::tsBSpline.
 
@@ -773,7 +773,7 @@
   **Форма вызова [`ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L38651):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
+  math.spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
   ```
 
   **Реализация C:** [tinyspline.c:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2239)
@@ -784,7 +784,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L38436)
+- [`math.spline\ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L38436)
 
   Разлагает `spline` на последовательность кривых Безье, разделяя ее на каждом внутреннем узле. Если `spline` != `beziers`, внутреннее состояние сплайна \p не изменяется, то есть `beziers` является новым, независимым instance ::tsBSpline.
 
@@ -794,7 +794,7 @@
   **Форма вызова [`ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L38436):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
+  math.spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
   ```
 
   **Реализация C:** [tinyspline.c:2306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2306)
@@ -805,14 +805,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38521)
+- [`math.spline\ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38521)
 
   Генерирует последовательность узлов `num` с равномерным распределением. `Uniform` означает, что последовательные узлы в `knots` имеют одинаковое расстояние.
 
   **Форма вызова [`ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38521):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
+  math.spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
   ```
 
   **Реализация C:** [tinyspline.c:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1876)
@@ -832,7 +832,7 @@
 | `knot`, `len`, `t`, `knot_seq`, `num_knot_seq` | Искомый параметр/длина или нормированная доля длины; массив выходных параметров и его размер. |
 | `x`, `y`, `status` | Входные значения сравнения и место для подробного статуса. |
 
-- [`math\spline\ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38923)
+- [`math.spline\ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38923)
 
   Генерирует последовательность узлов `num_knot_seq` с равноотстоящим распределением. Эквидистантность означает, что точки, рассчитанные по последовательным узлам в \p knot_seq, имеют одинаковое расстояние вдоль сплайна. Это также известно как «репараметризация по длине дуги».
 
@@ -842,7 +842,7 @@
   **Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38923):**
 
   ```lm2
-  math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
+  math.spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
   ```
 
   <details>
@@ -862,7 +862,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L38947)
+- [`math.spline\ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L38947)
 
   Сопоставляет `len` с узлом `k` так, что <tt>ts_bspline_eval(..., k ...)</tt> дает точку, длина которой по отношению к <tt>knots[0]</tt>,  близка к len. Обратите внимание, что `len` привязан к домену `lengths.`. Домен результата `knot` — <tt>[knots[0], nodes[num-1]]</tt>.
 
@@ -875,7 +875,7 @@
   **Форма вызова [`ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L38947):**
 
   ```lm2
-  math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
+  math.spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
   ```
 
   <details>
@@ -897,7 +897,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L38971)
+- [`math.spline\ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L38971)
 
   То же, что ::ts_chord_lengths_length_to_knot, за исключением того, что эта function принимает parameter длины хорды `t` с доменом [0, 1] (clamped), который указывает подлежащую оценке относительную долю общей длины (<tt>lengths[num-1]</tt>).
 
@@ -907,7 +907,7 @@
   **Форма вызова [`ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L38971):**
 
   ```lm2
-  math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
+  math.spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
   ```
 
   <details>
@@ -927,7 +927,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L39605)
+- [`math.spline\ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L39605)
 
   Возвращает информацию о том, равны ли узлы `x` и `y` относительно эпсилон-среды ::TS_KNOT_EPSILON (т. е. их расстояние равно <u>less</u>, чем ::TS_KNOT_EPSILON).
 
@@ -937,7 +937,7 @@
   **Форма вызова [`ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L39605):**
 
   ```lm2
-  math\spline\tinyspline\ts_knots_equal(input_x input_y)
+  math.spline\tinyspline\ts_knots_equal(input_x input_y)
   ```
 
   <a id="worked-capi_469ec2746db6e862"></a>
@@ -947,7 +947,7 @@
 
   ```lm2
   int:
-      observed := math\spline\tinyspline\ts_knots_equal(x y)
+      observed := math.spline\tinyspline\ts_knots_equal(x y)
       matches := observed = expected
   ```
 
@@ -970,7 +970,7 @@
 | `points` | Назначение копирования или массив результата. Формы `_ptr` возвращают внутренний массив; копирующие getters выделяют отдельный массив. |
 | `status` | Место для кода и сообщения об ошибке. |
 
-- [`math\spline\ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L39475)
+- [`math.spline\ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L39475)
 
   Возвращает узел (иногда также называемый `u` или `t`) `net.`.
 
@@ -979,7 +979,7 @@
   **Форма вызова [`ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L39475):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_knot(input_net)
+  math.spline\tinyspline\ts_deboornet_knot(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-582)
@@ -990,7 +990,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L39413)
+- [`math.spline\ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L39413)
 
   Возвращает длину array точек `net.`.
 
@@ -999,7 +999,7 @@
   **Форма вызова [`ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L39413):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_len_points(input_net)
+  math.spline\tinyspline\ts_deboornet_len_points(input_net)
   ```
 
   <a id="worked-capi_bd316808e8f29b56"></a>
@@ -1008,7 +1008,7 @@
   Сравним результат `ts_deboornet_len_points` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured := math\spline\tinyspline\ts_deboornet_len_points(net)
+  size_t: measured := math.spline\tinyspline\ts_deboornet_len_points(net)
   int: atLeast16 := measured >= 16
   ```
 
@@ -1022,7 +1022,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L39434)
+- [`math.spline\ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L39434)
 
   Возвращает количество вставок, необходимых для оценки узла сети.
 
@@ -1031,7 +1031,7 @@
   **Форма вызова [`ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L39434):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
+  math.spline\tinyspline\ts_deboornet_num_insertions(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-600)
@@ -1042,7 +1042,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L39441)
+- [`math.spline\ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L39441)
 
   Возвращает количество баллов `net.`.
 
@@ -1051,7 +1051,7 @@
   **Форма вызова [`ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L39441):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_num_points(input_net)
+  math.spline\tinyspline\ts_deboornet_num_points(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-619)
@@ -1062,7 +1062,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L38788)
+- [`math.spline\ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L38788)
 
   Возвращает глубокую копию точек `net.`.
 
@@ -1072,7 +1072,7 @@
   **Форма вызова [`ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L38788):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
+  math.spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
   ```
 
   **Реализация C:** [tinyspline.c:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-637)
@@ -1083,7 +1083,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39377)
+- [`math.spline\ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39377)
 
   Возвращает pointer на array точек `net.`. Обратите внимание, что type возвращаемого значения этой function — `const` не просто так. Клиенты должны только читать возвращенный array. При подавлении константности и записи в array для получения более подробной информации клиент самостоятельно следит за согласованностью внутреннего состояния `net.`. Чтобы получить копию точек `net`, используйте ::ts_deboornet_points.
 
@@ -1092,7 +1092,7 @@
   **Форма вызова [`ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39377):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
+  math.spline\tinyspline\ts_deboornet_points_ptr(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-631)
@@ -1103,7 +1103,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L39456)
+- [`math.spline\ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L39456)
 
   Возвращает размер array точек `net.`. Эта function может быть полезна при копировании точек с использованием `memcpy` или `memmove.`.
 
@@ -1112,7 +1112,7 @@
   **Форма вызова [`ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L39456):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_sof_points(input_net)
+  math.spline\tinyspline\ts_deboornet_sof_points(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-625)
@@ -1139,7 +1139,7 @@
 | `epsilon`, `alpha`, `amount` | Допуск, параметр интерполяции или величина изменения согласно операции. |
 | `path`, `json`, `status` | Файл/JSON-представление и подробный статус операции. |
 
-- [`math\spline\ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L39019)
+- [`math.spline\ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L39019)
 
   Интерполирует кубический сплайн с естественными конечными условиями. Более подробную информацию см.:
 
@@ -1153,7 +1153,7 @@
   **Форма вызова [`ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L39019):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
+  math.spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
   ```
 
   <details>
@@ -1181,7 +1181,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L39054)
+- [`math.spline\ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L39054)
 
   Интерполирует кусочно-кубический сплайн путем перевода заданных контрольных точек катмулл-рома в последовательность кривых Безье. Чтобы избежать деления на ноль, отфильтровываются последовательные контрольные точки с расстоянием, меньшим или равным \p эпсилон. Если результирующая последовательность содержит только одну точку, создается кубическая точка (т. е. сплайн с четырьмя одинаковыми контрольными точками). При желании можно указать первую и последнюю контрольную точку (см. `first` и `last`).
 
@@ -1195,7 +1195,7 @@
   **Форма вызова [`ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L39054):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
+  math.spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
   ```
 
   <details>
@@ -1215,7 +1215,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L38586)
+- [`math.spline\ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L38586)
 
   Повышает степень `spline` на `amount` и сохраняет результат в повышенном. Если `spline` != `elevated`, внутреннее состояние `spline` не изменяется, то есть `elevated` является новым, независимым instance ::tsBSpline.
 
@@ -1225,7 +1225,7 @@
   **Форма вызова [`ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L38586):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
+  math.spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
   ```
 
   **Реализация C:** [tinyspline.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2377)
@@ -1236,7 +1236,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L38269)
+- [`math.spline\ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L38269)
 
   Изменяет сплайны `s1` и `s2` так, чтобы они имели одинаковую степень и количество контрольных точек/узлов (без изменения формы `s1` и s2). Полученные сплайны сохраняются в `s1_out` и `s2_out.`. Если s1 != `s1_out`, внутреннее состояние `s1` не изменяется, то есть s1_out является новым независимым instance ::tsBSpline. То же самое справедливо для s2 и `s2_out.`.
 
@@ -1246,7 +1246,7 @@
   **Форма вызова [`ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L38269):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
+  math.spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
   ```
 
   **Реализация C:** [tinyspline.c:2630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2630)
@@ -1257,7 +1257,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L38369)
+- [`math.spline\ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L38369)
 
   Вычисляет совокупные длины хорд точек заданных узлов. Обратите внимание, что первая длина (т. е. <tt>lengths[0]</tt>) ) всегда равна `0`, даже если минимум домена `spline` меньше первого узла (т. е. <tt>knots[0]</tt>). ). Кроме того, возвращаемые длины могут быть неточно, если `spline` является разрывным (т. е. кратность одного из внутренних узлов равна порядку сплайна) с неравными точками оценки - в таком случае в расчет включается только первый результат оценки.
 
@@ -1270,7 +1270,7 @@
   **Форма вызова [`ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L38369):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
+  math.spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
   ```
 
   <details>
@@ -1288,7 +1288,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L38321)
+- [`math.spline\ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L38321)
 
   Вычисляет последовательность трехмерных frame (см. ::tsFrame) для сплайна `spline.`. Положение frame соответствует узлам в \p узлах. Реализация основана на:
 
@@ -1298,7 +1298,7 @@
   **Форма вызова [`ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L38321):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
+  math.spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
   ```
 
   <details>
@@ -1326,7 +1326,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L38451)
+- [`math.spline\ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L38451)
 
   Создает глубокую копию `src` и сохраняет скопированные данные в `dest.` `src` , причем `dest` может быть одним и тем же instance.
 
@@ -1336,7 +1336,7 @@
   **Форма вызова [`ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L38451):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
+  math.spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
   ```
 
   <details>
@@ -1354,7 +1354,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L39310)
+- [`math.spline\ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L39310)
 
   Возвращает степень `spline.`.
 
@@ -1363,7 +1363,7 @@
   **Форма вызова [`ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L39310):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_degree(input_spline)
+  math.spline\tinyspline\ts_bspline_degree(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-165)
@@ -1374,7 +1374,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L39318)
+- [`math.spline\ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L39318)
 
   Возвращает размерность `spline`, то есть количество компонентов его контрольных точек (::ts_bspline_control_points). Одномерные сплайны возможны, хотя их польза может быть сомнительной.
 
@@ -1383,7 +1383,7 @@
   **Форма вызова [`ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L39318):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_dimension(input_spline)
+  math.spline\tinyspline\ts_bspline_dimension(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-177)
@@ -1394,14 +1394,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L38464)
+- [`math.spline\ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L38464)
 
   Возвращает домен `spline.`.
 
   **Форма вызова [`ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L38464):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
+  math.spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
   ```
 
   **Реализация C:** [tinyspline.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1482)
@@ -1412,14 +1412,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L39485)
+- [`math.spline\ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L39485)
 
   Освобождает данные `spline.`. После вызова этой function данные сплайна \p указывают на NULL.
 
   **Форма вызова [`ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L39485):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_free(input_spline)
+  math.spline\tinyspline\ts_bspline_free(input_spline)
   ```
 
   **Реализация C:** [tinyspline.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-568)
@@ -1430,7 +1430,7 @@
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L39265)
+- [`math.spline\ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L39265)
 
   Создает новый сплайн, данные которого указывают на NULL.
 
@@ -1439,7 +1439,7 @@
   **Форма вызова [`ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L39265):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_init()
+  math.spline\tinyspline\ts_bspline_init()
   ```
 
   **Реализация C:** [tinyspline.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-401)
@@ -1450,7 +1450,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L38628)
+- [`math.spline\ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L38628)
 
   Проверяет, меньше ли расстояние между конечными точками `spline` или равно `epsilon` для первых производных 'ts_bspline_degree - 1' (начиная с нулевой производной).
 
@@ -1460,7 +1460,7 @@
   **Форма вызова [`ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L38628):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
+  math.spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
   ```
 
   **Реализация C:** [tinyspline.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1493)
@@ -1471,7 +1471,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L38226)
+- [`math.spline\ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L38226)
 
   Загружает `spline` из файла JSON ASCII .
 
@@ -1492,7 +1492,7 @@
   **Форма вызова [`ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L38226):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
+  math.spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
   ```
 
   **Реализация C:** [tinyspline.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3112)
@@ -1503,7 +1503,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L38295)
+- [`math.spline\ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L38295)
 
   Интерполирует между `origin` и `target` относительно parameter времени `t` (домен: [0, 1]; , при необходимости фиксируется).
 
@@ -1514,7 +1514,7 @@
   **Форма вызова [`ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L38295):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
+  math.spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
   ```
 
   <details>
@@ -1541,14 +1541,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L39497)
+- [`math.spline\ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L39497)
 
   Переносит право собственности на данные `src` на `dest.`. После вызова этой function данные `src` указывают на NULL. Не освобождает данные \p dest. `src` и `dest` могут быть одним и тем же instance (в этом случае данные src остаются).
 
   **Форма вызова [`ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L39497):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_move(input_src input_dest)
+  math.spline\tinyspline\ts_bspline_move(input_src input_dest)
   ```
 
   **Реализация C:** [tinyspline.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-559)
@@ -1559,7 +1559,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L39254)
+- [`math.spline\ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L39254)
 
   Создает новый сплайн и сохраняет результат в `spline.`.
 
@@ -1575,7 +1575,7 @@
   **Форма вызова [`ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L39254):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
+  math.spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
   ```
 
   **Реализация C:** [tinyspline.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-459)
@@ -1586,7 +1586,7 @@
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L39346)
+- [`math.spline\ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L39346)
 
   Возвращает порядок (градус + 1) `spline.`.
 
@@ -1595,7 +1595,7 @@
   **Форма вызова [`ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L39346):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_order(input_spline)
+  math.spline\tinyspline\ts_bspline_order(input_spline)
   ```
 
   <a id="worked-capi_69578d70d1f9f4d1"></a>
@@ -1604,7 +1604,7 @@
   Сверим ответ `ts_bspline_order` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed := math\spline\tinyspline\ts_bspline_order(spline)
+  size_t: observed := math.spline\tinyspline\ts_bspline_order(spline)
   int: matches := observed = expected
   ```
 
@@ -1618,7 +1618,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L38206)
+- [`math.spline\ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L38206)
 
   Анализирует `json` и сохраняет результат в `spline.`.
 
@@ -1638,7 +1638,7 @@
   **Форма вызова [`ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L38206):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
+  math.spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
   ```
 
   **Реализация C:** [tinyspline.c:3074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3074)
@@ -1649,7 +1649,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L38243)
+- [`math.spline\ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L38243)
 
   Сохраняет `spline` как файл JSON ASCII .
 
@@ -1661,7 +1661,7 @@
   **Форма вызова [`ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L38243):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
+  math.spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
   ```
 
   **Реализация C:** [tinyspline.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3096)
@@ -1672,7 +1672,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L38771)
+- [`math.spline\ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L38771)
 
   Извлекает подсплайн из `spline` относительно заданного домена <tt>[knot0, knot1]</tt>. Узлы `knot0` и `knot1` должны находиться в пределах домена `spline` и не должны быть равными согласно ::ts_knots_equal. Однако `knot0` может быть больше, чем `knot1.`. В этом случае контрольные точки субсплайна меняются местами.
 
@@ -1686,7 +1686,7 @@
   **Форма вызова [`ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L38771):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
+  math.spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
   ```
 
   **Реализация C:** [tinyspline.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1743)
@@ -1697,7 +1697,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L38671)
+- [`math.spline\ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L38671)
 
   Выпрямляет контрольные точки `spline` в соответствии с `beta` (0 . Получает линию, соединяющую первую и последнюю контрольные точки; 1 сохраняет первоначальную форму). Значение `beta` фиксируется как [0, 1]. . Если `spline` != `out`, внутреннее состояние `spline` не изменяется, то есть `out` является новым независимым instance ::tsBSpline.
 
@@ -1707,7 +1707,7 @@
   **Форма вызова [`ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L38671):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
+  math.spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
   ```
 
   <details>
@@ -1736,7 +1736,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L38385)
+- [`math.spline\ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L38385)
 
   Сериализует `spline` в string JSON с нулевым завершением и сохраняет результат в `json.`.
 
@@ -1746,7 +1746,7 @@
   **Форма вызова [`ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L38385):**
 
   ```lm2
-  math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
+  math.spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
   ```
 
   **Реализация C:** [tinyspline.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3058)
@@ -1764,10 +1764,10 @@
 
 ```lm2
 SplineOrder:
-    const: @math\spline\tinyspline\tsBSpline: spline
+    const: @math.spline\tinyspline\tsBSpline: spline
     return: size_t
     run:
-        size_t: degree := math\spline\tinyspline\ts_bspline_degree(spline)
+        size_t: degree := math.spline\tinyspline\ts_bspline_degree(spline)
         return: degree + 1
 ```
 
@@ -1789,14 +1789,14 @@ SplineOrder:
 | `val`, `w` | Скалярный множитель или вес выбранной векторной операции. |
 | `arr`, `num`, `buf` | Массив чисел, его длина и выходной буфер вспомогательной операции. |
 
-- [`math\spline\ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L39190)
+- [`math.spline\ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L39190)
 
   Заполняет заданный array `arr` `val.`.
 
   **Форма вызова [`ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L39190):**
 
   ```lm2
-  math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
+  math.spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
   ```
 
   **Реализация C:** [tinyspline.c:3457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3457)
@@ -1807,7 +1807,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_distance`](../../docs/core_catalog/bindings/math.lm2#L38868)
+- [`math.spline\ts_distance`](../../docs/core_catalog/bindings/math.lm2#L38868)
 
   Возвращает евклидово расстояние между точками `x` и `y.`.
 
@@ -1816,7 +1816,7 @@ SplineOrder:
   **Форма вызова [`ts_distance`](../../docs/core_catalog/bindings/math.lm2#L38868):**
 
   ```lm2
-  math\spline\tinyspline\ts_distance(input_x input_y input_dim)
+  math.spline\tinyspline\ts_distance(input_x input_y input_dim)
   ```
 
   **Реализация C:** [tinyspline.c:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3466)
@@ -1827,14 +1827,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L39203)
+- [`math.spline\ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L39203)
 
   Инициализирует вектор `out` с помощью `x` и `y.`.
 
   **Форма вызова [`ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L39203):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
+  math.spline\tinyspline\ts_vec2_init(input_out input_x input_y)
   ```
 
   <details>
@@ -1854,14 +1854,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L39156)
+- [`math.spline\ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L39156)
 
   Копирует значения вектора `x` (вектор с размерностью `dim`) в вектор `out` (вектор с размерностью `2`). Если `dim` меньше \c 2, остальные значения `out` устанавливаются в `0.`. Лишние значения в `x` (т. е. `dim` больше, чем `2`) игнорируются.
 
   **Форма вызова [`ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L39156):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
+  math.spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
   ```
 
   <details>
@@ -1881,14 +1881,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L38833)
+- [`math.spline\ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L38833)
 
   Вычисляет векторное произведение (также известное как векторное произведение или произведение направленной площади) векторов `x` и `y.`.
 
   **Форма вызова [`ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L38833):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
+  math.spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
   ```
 
   <details>
@@ -1906,14 +1906,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L39217)
+- [`math.spline\ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L39217)
 
   Инициализирует вектор `out` с помощью `x`, `y`,  и `z.`.
 
   **Форма вызова [`ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L39217):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
+  math.spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
   ```
 
   <details>
@@ -1933,14 +1933,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L39166)
+- [`math.spline\ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L39166)
 
   Копирует значения вектора `x` (вектор с размерностью `dim`) в вектор `out` (вектор с размерностью `3`). Если `dim` меньше \c 3, остальные значения `out` устанавливаются в `0.`. Лишние значения в `x` (т. е. `dim` больше, чем `3`) игнорируются.
 
   **Форма вызова [`ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L39166):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
+  math.spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
   ```
 
   <details>
@@ -1960,14 +1960,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L39232)
+- [`math.spline\ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L39232)
 
   Инициализирует вектор `out` с помощью `x`, `y`, `z`,  и `w.`.
 
   **Форма вызова [`ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L39232):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
+  math.spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
   ```
 
   <details>
@@ -1987,14 +1987,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L39176)
+- [`math.spline\ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L39176)
 
   Копирует значения вектора `x` (вектор с размерностью `dim`) в вектор `out` (вектор с размерностью `4`). Если `dim` меньше \c 4, остальные значения `out` устанавливаются в `0.`. Лишние значения в `x` (т. е. `dim` больше, чем `4`) игнорируются.
 
   **Форма вызова [`ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L39176):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
+  math.spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
   ```
 
   <details>
@@ -2014,14 +2014,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L38892)
+- [`math.spline\ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L38892)
 
   Добавляет вектор `y` к вектору `x` и сохраняет результат в векторе `out.`.
 
   **Форма вызова [`ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L38892):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
+  math.spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
   ```
 
   **Реализация C:** [tinyspline.c:3214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3214)
@@ -2032,7 +2032,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L38853)
+- [`math.spline\ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L38853)
 
   Вычисляет угол в градусах между векторами `x` и `y.` Угол возвращается без знака: выбирается меньший из двух возможных углов. parameter `buf`, который допускает NULL, задаёт buffer на случай, если `x`, y или оба вектора не нормализованы. Если `buf` равен `NULL`, предполагается, что x и `y` уже нормализованы. Если `buf` не равен `NULL`, он должен указывать на storage размером вдвое больше `dim`; туда записываются нормализованные векторы `x` и `y`.
 
@@ -2041,7 +2041,7 @@ SplineOrder:
   **Форма вызова [`ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L38853):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
+  math.spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
   ```
 
   <details>
@@ -2062,7 +2062,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L38877)
+- [`math.spline\ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L38877)
 
   Вычисляет скалярное произведение (также известное как скалярное произведение) векторов `x` и `y.`.
 
@@ -2071,7 +2071,7 @@ SplineOrder:
   **Форма вызова [`ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L38877):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
+  math.spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
   ```
 
   <a id="worked-capi_ad6807bb3254aaed"></a>
@@ -2081,12 +2081,12 @@ SplineOrder:
 
   ```lm2
   ReadTsVecDot:
-      const: @math\spline\tinyspline\tsReal: x
-      const: @math\spline\tinyspline\tsReal: y
+      const: @math.spline\tinyspline\tsReal: x
+      const: @math.spline\tinyspline\tsReal: y
       size_t: dim
-      return: math\spline\tinyspline\tsReal
+      return: math.spline\tinyspline\tsReal
       run:
-          return: math\spline\tinyspline\ts_vec_dot(x y dim)
+          return: math.spline\tinyspline\ts_vec_dot(x y dim)
   ```
 
   При вызове `run` получим значение типа `tsReal`. Его можно передать следующему методу с таким же типом входа.
@@ -2108,14 +2108,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L38984)
+- [`math.spline\ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L38984)
 
   Определяет длину вектора `x.`.
 
   **Форма вызова [`ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L38984):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec_mag(input_x input_dim)
+  math.spline\tinyspline\ts_vec_mag(input_x input_dim)
   ```
 
   <details>
@@ -2135,14 +2135,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L39070)
+- [`math.spline\ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L39070)
 
   Умножает вектор `x` на скаляр `val` и сохраняет результат в векторе \p out.
 
   **Форма вызова [`ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L39070):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
+  math.spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
   ```
 
   **Реализация C:** [tinyspline.c:3318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3318)
@@ -2153,14 +2153,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L38998)
+- [`math.spline\ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L38998)
 
   Нормализует вектор `x.`
 
   **Форма вызова [`ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L38998):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
+  math.spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
   ```
 
   <details>
@@ -2180,14 +2180,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L38901)
+- [`math.spline\ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L38901)
 
   Вычитает вектор `y` из вектора `x` и сохраняет результат в векторе \p out.
 
   **Форма вызова [`ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L38901):**
 
   ```lm2
-  math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
+  math.spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
   ```
 
   **Реализация C:** [tinyspline.c:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3225)
@@ -2207,7 +2207,7 @@ SplineOrder:
 | `dest`, `result` | Назначение копирования или массив результата. Формы `_ptr` возвращают внутренний массив; копирующие getters выделяют отдельный массив. |
 | `status` | Место для кода и сообщения об ошибке. |
 
-- [`math\spline\ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L38820)
+- [`math.spline\ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L38820)
 
   Создает глубокую копию `src` и сохраняет скопированные данные в `dest.` `src` , причем `dest` может быть одним и тем же instance.
 
@@ -2217,7 +2217,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L38820):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
+  math.spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
   ```
 
   <details>
@@ -2235,7 +2235,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L39399)
+- [`math.spline\ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L39399)
 
   Возвращает размерность `net`, то есть количество составляющих его точек (::ts_deboornet_points) и результата (::ts_deboornet_result). Одномерные сети возможны, хотя их польза может быть сомнительной.
 
@@ -2244,7 +2244,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L39399):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_dimension(input_net)
+  math.spline\tinyspline\ts_deboornet_dimension(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-606)
@@ -2255,14 +2255,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L39507)
+- [`math.spline\ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L39507)
 
   Освобождает данные `net.`. После вызова этой function данные `net` указывают на NULL.
 
   **Форма вызова [`ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L39507):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_free(input_net)
+  math.spline\tinyspline\ts_deboornet_free(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-730)
@@ -2273,7 +2273,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L39406)
+- [`math.spline\ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L39406)
 
   Возвращает index узла `net.`.
 
@@ -2282,7 +2282,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L39406):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_index(input_net)
+  math.spline\tinyspline\ts_deboornet_index(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-588)
@@ -2293,7 +2293,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L39275)
+- [`math.spline\ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L39275)
 
   Создает новую сеть, данные которой указывают на NULL.
 
@@ -2302,7 +2302,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L39275):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_init()
+  math.spline\tinyspline\ts_deboornet_init()
   ```
 
   **Реализация C:** [tinyspline.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-693)
@@ -2313,7 +2313,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L39420)
+- [`math.spline\ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L39420)
 
   Возвращает длину результирующего array `net.`.
 
@@ -2322,7 +2322,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L39420):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_len_result(input_net)
+  math.spline\tinyspline\ts_deboornet_len_result(input_net)
   ```
 
   <a id="worked-capi_82f91564951781e9"></a>
@@ -2331,7 +2331,7 @@ SplineOrder:
   Сравним результат `ts_deboornet_len_result` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured := math\spline\tinyspline\ts_deboornet_len_result(net)
+  size_t: measured := math.spline\tinyspline\ts_deboornet_len_result(net)
   int: atLeast16 := measured >= 16
   ```
 
@@ -2345,14 +2345,14 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L39519)
+- [`math.spline\ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L39519)
 
   Переносит право собственности на данные `src` на `dest.`. После вызова этой function данные `src` указывают на NULL. Не освобождает данные \p dest. `src` и `dest` могут быть одним и тем же instance (в этом случае данные src остаются).
 
   **Форма вызова [`ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L39519):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
+  math.spline\tinyspline\ts_deboornet_move(input_src input_dest)
   ```
 
   **Реализация C:** [tinyspline.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-752)
@@ -2363,7 +2363,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L39427)
+- [`math.spline\ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L39427)
 
   Возвращает кратность узла `net.`.
 
@@ -2372,7 +2372,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L39427):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
+  math.spline\tinyspline\ts_deboornet_multiplicity(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-594)
@@ -2383,7 +2383,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L39448)
+- [`math.spline\ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L39448)
 
   Возвращает количество точек в array результатов `net` (1 <= num_result <= 2)..
 
@@ -2392,7 +2392,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L39448):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_num_result(input_net)
+  math.spline\tinyspline\ts_deboornet_num_result(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-656)
@@ -2403,7 +2403,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L38804)
+- [`math.spline\ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L38804)
 
   Возвращает глубокую копию результата `net.`.
 
@@ -2413,7 +2413,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L38804):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
+  math.spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
   ```
 
   **Реализация C:** [tinyspline.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-674)
@@ -2424,7 +2424,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L39387)
+- [`math.spline\ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L39387)
 
   Возвращает pointer на array результатов `net.`. Обратите внимание, что type возвращаемого значения этой function не зря — `const`. Клиенты должны только читать возвращенный array. При подавлении константности и записи в array для получения более подробной информации клиент самостоятельно следит за согласованностью внутреннего состояния `net.`. Чтобы получить копию результата `net`, используйте ::ts_deboornet_result.
 
@@ -2433,7 +2433,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L39387):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
+  math.spline\tinyspline\ts_deboornet_result_ptr(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-668)
@@ -2444,7 +2444,7 @@ SplineOrder:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
 
-- [`math\spline\ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L39464)
+- [`math.spline\ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L39464)
 
   Возвращает размер результирующего array `net.`. Эта function может быть полезна при копировании результатов с использованием `memcpy` или `memmove.`.
 
@@ -2453,7 +2453,7 @@ SplineOrder:
   **Форма вызова [`ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L39464):**
 
   ```lm2
-  math\spline\tinyspline\ts_deboornet_sof_result(input_net)
+  math.spline\tinyspline\ts_deboornet_sof_result(input_net)
   ```
 
   **Реализация C:** [tinyspline.c:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-662)

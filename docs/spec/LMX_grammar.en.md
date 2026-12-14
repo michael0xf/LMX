@@ -210,7 +210,7 @@ Such an **exact identifier** retains its entire spelling, including the outer ba
 
 A backslash inside the name is an ordinary character; it does not introduce escaping. A doubled inner backtick retains both characters. The closing backtick is required. Two backticks with no content form a two-character name.
 
-Names are compared exactly, preserving case and the original Unicode form. Bare `node` has a [contextual meaning](LMX_semantics.en.md#fields); exact `` `node` `` is a separate name resolved by the ordinary rules.
+Names are compared exactly, preserving case and the original Unicode form. The service roots `up.`, `math.` and `sys.` are recognized by their dotted path forms; bare `up`, `math`, `sys` and `node` are ordinary user names. Exact quoted names, including `` `node` ``, are resolved by the ordinary rules.
 
 ### Passing a name as a string
 
@@ -444,7 +444,7 @@ Struct:
 
 Expression grouping, named argument selection and declarations passed as data are explained in the [argument contract](LMX_semantics.en.md#whole-arguments) and [declaration argument examples](LMX_semantics_guide.en.md#declaration-arguments). These rules describe what a method receives from the structure already built.
 
-An ordinary call `C(args)`, an explicit `call(@A @C)` and `sys\compile([@S])` all use the same P0 body parser. Here `[@S]` is one Array actual containing entrypoint address `S`. The example illustrates only the parsed call form; the receiver's formal argument and its meaning come from its contract, not the grammar. The `context` modifier encloses a typed declaration. In `context: int: x` the type is fixed. In `context: T: x` it comes from an earlier `lmx: T`. See [binding](LMX_semantics.en.md#context-binding).
+An ordinary call `C(args)`, an explicit `call(@A @C)` and `sys.compile([@S])` all use the same P0 body parser. Here `[@S]` is one Array actual containing entrypoint address `S`. The example illustrates only the parsed call form; the receiver's formal argument and its meaning come from its contract, not the grammar. The `context` modifier encloses a typed declaration. In `context: int: x` the type is fixed. In `context: T: x` it comes from an earlier `lmx: T`. See [binding](LMX_semantics.en.md#context-binding).
 
 Source: §§4.0–4.3.
 
@@ -1069,7 +1069,7 @@ Grouping itself executes nothing. The selected operation requests a value, so `0
 
 `::` and `->` use the same atom and group rules. In `Name :: DATA`, the right side is one data description. In `int -> (int int)`, the final type describes the result and parentheses collect the right-hand types into one argument. The priority of `->` equals that of `+`, while `::` equals `:=`. The [signature section](LMX_semantics.en.md#fn-signature) describes inputs, results and compatibility.
 
-`sys\name` receives a written name, and `sys\priority` obtains the priority of an available operator. These queries do not execute its implementation or fill absent template fields. The [operator contract](LMX_semantics.en.md#operand-receiver) describes the template's purpose and the ways arguments are obtained.
+`sys.name` receives a written name, and `sys.priority` obtains the priority of an available operator. These queries do not execute its implementation or fill absent template fields. The [operator contract](LMX_semantics.en.md#operand-receiver) describes the template's purpose and the ways arguments are obtained.
 
 <a id="expression-notation"></a>
 ### Evaluation from left to right: `linear`
@@ -1094,6 +1094,10 @@ The head in `(Model): p` retains its entire group. A type expression heads `type
 
 A path selects successive fields with backslashes. For example, `товар\цена` selects field `цена` of `товар`; the next step starts from the selected value. If the field holds an Array, `товар\цена[i]` selects its element.
 
+The service roots `up`, `math` and `sys` use a dot as their first separator: `up.var`, `sys.descriptor(up.var)`, `math.cephes\sqrt(81.0)` and `sys.c\layout`. Later path steps still use `\`. Where a value is admitted, the root itself is written with a final dot: `up.`, `math.`, `sys.`; pass the entire standard math group as `copy: math.`. In `f(math. other)`, `other` remains a separate next actual. Without the dot, `up`, `math` and `sys` are ordinary user names; this does not introduce general dotted field access for an arbitrary Structure.
+
+Path calls preserve their written actual boundaries: `struct\choose(type(a))\choose(type(b))\field` has two successive `choose` calls with one actual each; `struct\choose(type(a) type(b))\field` has one call with two actuals; `struct\choose(type(a b))\field` has one call with one actual, `type(a b)`. The call to `type` has two written arguments `a` and `b`. Its result is the group `(t1 t2)`. These are distinct written forms, not a general rule for spreading groups into actuals.
+
 A same-name occurrence number is written as a round group before the name: `товар\(i)цена`. Expression `i` returns `size_t`, and the closing `)` must immediately precede the name. A space after `\` is not prohibited by itself, for example `товар\ (i)цена`. If the considered declarations contain more than one item of that name, selection requires an explicit number in a path, Frame, call or named actual; the number is not inferred from type or arity.
 
 An ordinary Array element index follows its expression with no intervening space: `a[i]`, `makeArray()[i]` and `a[i][j]`. In the indexing role, `a [i]`, `makeArray() [i]` and `a[i] [j]` diagnose missing glue rather than being reinterpreted as an Array. The unnamed square path step `a\[i]` keeps its separate contract. The opening bracket of TYPE forms — `[n]@(N)T`, `[]@int`, `[n]@[m]T` — and `@` stay adjacent to their operands. A square in another role keeps its notation: operation `A [*] B`, standalone Array actual `f(a, [i])`, literal `[@A, @B]`, and the three-argument form `method(@(@A, @B) @(@A, @B) [@A, @B])`.
@@ -1108,7 +1112,7 @@ For same-name occurrence selection `S\(i)name`, P0 retains the whole NAME templa
 
 The empty forms `[]char` and `[]@char` retain their exact system names without counter fields; the `[]@char` axis is `absent_size`, and `v` is not a counter. `[0]@char` is a separate zero-axis form. In `[n]@A\B: v`, the first system name `[n0]@A` has field `n`; the next separate `\` sign leads to a Frame with head `B` and body `v`, without a second `B` atom. The TYPE consumer applies the prefix to the full base `A\B`, so different qualified bases are not merged by their first head. In `S\(n)A\B`, `\B` remains the next path step. The internal qualified TypeRef representation remains open; the existing limits for user-defined bases and S3b remain. Forms without a computed part, such as `@Calls\Host`, are unchanged.
 
-The former square spelling for occurrence selection, such as `S\(5)name`, remains a fact of older sources and probes, not the current target. Do not confuse it with the current unnamed square index `S\[i]` or square TYPE forms `[n]T`, `@(n)T`, `[](n)T`. The chain `struct[ii] \ [i] \ [j] \ [k]` remains a written sequence of path elements; by itself it does not set actual boundaries in `f(struct[ii] \ [i] \ [j] \ [k] field)`.
+The former square spelling for occurrence selection, such as `S\[5]name`, remains a fact of older sources and probes, not the current target. Do not confuse it with the current unnamed square index `S\[i]` or square TYPE forms `[n]T`, `@(n)T`, `[](n)T`. The chain `struct[ii] \ [i] \ [j] \ [k]` remains a written sequence of path elements; by itself it does not set actual boundaries in `f(struct[ii] \ [i] \ [j] \ [k] field)`.
 
 ### A square operation or a slice
 
@@ -1574,7 +1578,7 @@ A fixed-size array has no separate `capacity`. A dynamic array may have reserve:
 
 Admission as another type does not change the value's own type or remove its constraints. Resizing operations respect specified bounds and check the current size. [Canonical types](ARRAY_STORAGE.en.md#array-profiles) and [array representation](ARRAY_STORAGE.en.md#side-metadata) explain these storage rules.
 
-`sys\descriptor(type(obj))` remains two ordinary nested method Frames.
+`sys.descriptor(type(obj))` remains two ordinary nested method Frames.
 The TypeRef returned by `type` already points to a canonical system TYPE
 Structure, so the more specific descriptor contract returns that same Structure.
 An ordinary Array/Structure argument keeps the existing three-field-address

@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_wavelib.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\transform](../bindings/math.lm2#L41060).
+Адаптеры: [math.transform](../bindings/math.lm2#L41060).
 
 Версия: `snapshot 2025-12-12`.
 Записей: **69**; кандидатов вызова: **69**; scalar prototypes: **1**.
 
-Пакеты: `math\transform`.
+Пакеты: `math.transform`.
 CMake: `LMX::wavelib`.
 
 | Категория | Записи |

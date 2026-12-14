@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_linmath.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\linear](../bindings/math.lm2#L33728).
+Адаптеры: [math.linear](../bindings/math.lm2#L33728).
 
 Версия: `snapshot 2022-06-19`.
 Записей: **65**; кандидатов вызова: **64**; scalar prototypes: **0**.
 
-Пакеты: `math\linear`.
+Пакеты: `math.linear`.
 CMake: `LMX::linmath`.
 
 | Категория | Записи |

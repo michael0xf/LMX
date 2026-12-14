@@ -26,7 +26,7 @@ Repository:
         last := 0
         order
     save:
-        node\@\last := order
+        up.@\last := order
 
 Application:
     @: order save

@@ -17,21 +17,21 @@ Work:
     @: dirty db
     int: id cents
     mark:
-        node\@\dirty\set(id cents)
+        up.@\dirty\set(id cents)
     writeAll:
-        @: rows := node\@\dirty\entries()
+        @: rows := up.@\dirty\entries()
         int: i := 0
         while: i < length(rows)
             @: row := rows[i]
-            node\@\db\upsert(row\int\id row\int\cents)
+            up.@\db\upsert(row\int\id row\int\cents)
             i += 1
     ---
     flush:
-        node\@\db\atomic(body := writeAll)
-        node\@\dirty\clear()
+        up.@\db\atomic(body := writeAll)
+        up.@\dirty\clear()
 ```
 
-dirty is an explicitly supplied ordinary map with set/entries/clear; db is a port with upsert/atomic. atomic calls the callback once within a transaction; the adapter implements commit/rollback. node selects the state of this Unit of Work. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
+dirty is an explicitly supplied ordinary map with set/entries/clear; db is a port with upsert/atomic. atomic calls the callback once within a transaction; the adapter implements commit/rollback. `up.` selects the state of this Unit of Work. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 [Standalone listing](examples/lmx/017_unit_of_work.lm3)
 

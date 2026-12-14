@@ -22,8 +22,8 @@ WriteMessage:
         throws: Amount
         if: amount < 0
             throw: Amount()
-        node\int\balance += amount
-        node\@\transport\publish(node\int\balance)
+        up.int\balance += amount
+        up.@\transport\publish(up.int\balance)
 
 ReadMessage:
     int:
@@ -31,10 +31,10 @@ ReadMessage:
         snapshot
     return: int
     apply:
-        node\int\visible := snapshot
+        up.int\visible := snapshot
         return: query()
     query:
-        return: node\int\visible
+        return: up.int\visible
 ```
 
 WriteMessage and ReadMessage are templates of two separate executable Messages. transport.publish(snapshot) is an explicit adapter to post/Message with a single projection recipient. It can use HTTP §32 with application/lmx and correlation; this is not a capability missing from LMX.

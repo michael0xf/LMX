@@ -20,13 +20,13 @@ Account:
     return: int
     debit:
         throws: Funds
-        if: amount < 0 || amount > node\int\balance
+        if: amount < 0 || amount > up.int\balance
             throw: Funds()
-        node\int\balance -= amount
-        return: node\int\balance
+        up.int\balance -= amount
+        return: up.int\balance
 ```
 
-node\balance — явное доменное состояние выбранного экземпляра. Обычное balance := ... изменяло бы локальное место вызова.
+up.balance — явное доменное состояние выбранного экземпляра. Обычное balance := ... изменяло бы локальное место вызова.
 
 [Отдельный листинг](examples/lmx/024_domain_model.lm3)
 

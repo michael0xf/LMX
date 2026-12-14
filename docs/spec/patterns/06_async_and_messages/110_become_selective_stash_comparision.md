@@ -28,56 +28,56 @@ SelectiveMessage:
         ids := [0 0]
         values := [0 0]
     work:
-        if: node\(1)int\phase = 2
+        if: up.(1)int\phase = 2
             events\rejected(requestId 2)
             return
-        if: node\(1)int\phase = 1 && node\(1)int\count = 0
+        if: up.(1)int\phase = 1 && up.(1)int\count = 0
             events\finished(requestId, value * 2)
             return
-        if: node\(1)int\count = 2
+        if: up.(1)int\count = 2
             events\rejected(requestId 1)
             return
-        int: index := (node\(1)int\head + node\(1)int\count) % 2
-        node\[]int\ids[index] := requestId
-        node\[]int\values[index] := value
-        node\(1)int\count += 1
-        if: node\(1)int\phase = 1
+        int: index := (up.(1)int\head + up.(1)int\count) % 2
+        up.[]int\ids[index] := requestId
+        up.[]int\values[index] := value
+        up.(1)int\count += 1
+        if: up.(1)int\phase = 1
             post:
                 ask:
                     selfAddress\pump()
     become:
-        if: node\(1)int\phase = 2 || mode < 0 || mode > 1
+        if: up.(1)int\phase = 2 || mode < 0 || mode > 1
             return
-        node\(1)int\phase := mode
-        if: node\(1)int\phase = 1 && node\(1)int\count > 0
+        up.(1)int\phase := mode
+        if: up.(1)int\phase = 1 && up.(1)int\count > 0
             post:
                 ask:
                     selfAddress\pump()
     pump:
-        if: node\(1)int\phase != 1 || node\(1)int\count = 0
+        if: up.(1)int\phase != 1 || up.(1)int\count = 0
             return
         int:
-            id := node\[]int\ids[node\(1)int\head]
-            nextValue := node\[]int\values[node\(1)int\head]
-        node\(1)int\head := (node\(1)int\head + 1) % 2
-        node\(1)int\count -= 1
+            id := up.[]int\ids[up.(1)int\head]
+            nextValue := up.[]int\values[up.(1)int\head]
+        up.(1)int\head := (up.(1)int\head + 1) % 2
+        up.(1)int\count -= 1
         events\finished(id, nextValue * 2)
-        if: node\(1)int\count > 0
+        if: up.(1)int\count > 0
             post:
                 ask:
                     selfAddress\pump()
     reply:
         events\replySeen(requestId value)
     query:
-        events\status(node\(1)int\phase node\(1)int\count)
+        events\status(up.(1)int\phase up.(1)int\count)
     stop:
-        if: node\(1)int\phase = 2
+        if: up.(1)int\phase = 2
             return
-        node\(1)int\phase := 2
-        while: node\(1)int\count > 0
-            int: id := node\[]int\ids[node\(1)int\head]
-            node\(1)int\head := (node\(1)int\head + 1) % 2
-            node\(1)int\count -= 1
+        up.(1)int\phase := 2
+        while: up.(1)int\count > 0
+            int: id := up.[]int\ids[up.(1)int\head]
+            up.(1)int\head := (up.(1)int\head + 1) % 2
+            up.(1)int\count -= 1
             events\rejected(id 2)
         events\stopped()
 ```

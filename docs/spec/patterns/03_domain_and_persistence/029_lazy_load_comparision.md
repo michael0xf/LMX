@@ -20,13 +20,13 @@ Holder:
     @: load
     return: int
     get:
-        if: !node\int\loaded
-            node\int\value := node\@\load()
-            node\int\loaded := 1
-        return: node\int\value
+        if: !up.int\loaded
+            up.int\value := up.@\load()
+            up.int\loaded := 1
+        return: up.int\value
 ```
 
-loaded отделён от value: ноль является корректным значением, а не отсутствием. Изменения хранимого holder проходят через node.
+loaded отделён от value: ноль является корректным значением, а не отсутствием. Изменения хранимого holder проходят через `up.`.
 
 [Отдельный листинг](examples/lmx/029_lazy_load.lm3)
 

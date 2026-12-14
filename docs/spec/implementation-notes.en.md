@@ -156,7 +156,7 @@ If all axis lengths are specified, declaration immediately allocates fixed stora
 for their product, including a zero product. This fixed Array has no capacity and
 its length cannot change. If any axis length is unspecified, the Array is dynamic;
 reserve is proportional to the explicitly specified axes without a prescribed
-unknown-axis factor. Only dynamic Arrays have `sys\capacity`/`sys\reserve` and
+unknown-axis factor. Only dynamic Arrays have `sys.capacity`/`sys.reserve` and
 admitted resize. A dynamic instance may omit its extra reserve entry when capacity
 equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capacity
 from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
@@ -253,9 +253,9 @@ Candidate selection does not speculatively run assignments/defaults/converters/t
 variant. A known interface does not waive a required receiving check or an actual-value range check.
 
 The separate build/test phase runs after clean-graph construction and L1/C generation and before machine compilation, in interpretation mode on the graph being accepted.
-`sys\compile` includes this phase: it may execute checkers and candidate calls required by the
+`sys.compile` includes this phase: it may execute checkers and candidate calls required by the
 ordinary build/test contracts, without launching the selected graph's application entry.
-`sys\check`, `sys\checkL3`, and `sys\translate` do not execute application code or `test`.
+`sys.check`, `sys.checkL3`, and `sys.translate` do not execute application code or `test`.
 No phase means that every later primitive write or graph edit reruns all checks.
 
 For an ordinary structural model, used fields are checked at every nesting level explicitly accessed by Consumer. A signature requirement selects the accepted positional-signature rule inside the common satisfies
@@ -332,7 +332,7 @@ retain their identities and parents. A copied method still uses its original
 parent/DATA. Destination slots are distinct: replacing one via an admitted
 `[]@` view does not replace the source slot, although a write through either
 alias to a shared record is visible through both. Names remain attached to
-slot addresses. The explicit `sys\changeParent` operation changes parent;
+slot addresses. The explicit `sys.changeParent` operation changes parent;
 copying or grouping does not. New independent mutable records require their
 own ordinary construction.
 
@@ -399,11 +399,11 @@ TYPE, DATA, WHOLE and source contracts are retained.
 
 The method keeps its declared result type. Addressable scalar results use the
 existing typed storage bridge where required; dense elements/native locals do
-not acquire mandatory per-value wrappers. Explicit `sys\eval(fragment)` runs
+not acquire mandatory per-value wrappers. Explicit `sys.eval(fragment)` runs
 the same evaluator in the source occurrence's original active context. Each
 explicit invocation is a new evaluation; dereferencing is not execution.
-Passing a fragment does not extend its activation's lifetime. `sys\name` and
-`sys\priority` keep their existing name/metadata query contracts.
+Passing a fragment does not extend its activation's lifetime. `sys.name` and
+`sys.priority` keep their existing name/metadata query contracts.
 [Grouping](EXPRESSION_GROUPING.md) · [Depth](OPERATOR_DEPTH.en.md).
 
 <a id="open-design"></a>
@@ -459,7 +459,7 @@ can replace any of them. Required executable recompilation uses the existing
 compile/endturn restart boundary. A write into the clean graph stores the value into the `{type value}` record of
 the selected field. `struct\int\novalue := 5` is impossible: the uninit leaf has no value place, and the translator and
 the interpreter reject the write (the author's clarification of 2026-11-30); it would break the printing of the
-graph by `sys\toLmx`. With `int: i := -1` the write `struct\int\i := 0` is possible.
+graph by `sys.toLmx`. With `int: i := -1` the write `struct\int\i := 0` is possible.
 
 Absence, nil checks and the distinction from numeric zero remain. `required` separately checks explicit actual supply in the current call, not initialization. Stable descriptor
 addresses, Array-element descriptor/index references, and execution-place binding keep their
@@ -694,10 +694,10 @@ ordinary Structure retains reference storage. Native descriptors remain in call
 tables. Allocation/resizing remains common, including Thread.children.
 
 Native L2 adds no automatic bounds check; interpreted L2 and L3 keep the existing
-reached final-element rule. For ordinary Array/Structure, sys\descriptor returns
+reached final-element rule. For ordinary Array/Structure, sys.descriptor returns
 three actual header addresses. For the canonical system TYPE object, the more
 specific contract returns that same type description, so
-`sys\descriptor(type(obj))` performs no integer-code lookup. sys\capacity
+`sys.descriptor(type(obj))` performs no integer-code lookup. sys.capacity
 checks a dynamic Array's optional association, otherwise returns its length,
 allocating nothing. It does not manufacture capacity for a fixed Array.
 The [TypeRef revision](TYPE_REFERENCES.md#type-reference) is the current normative

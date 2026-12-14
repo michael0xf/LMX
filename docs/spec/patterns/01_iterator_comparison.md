@@ -27,12 +27,12 @@ numbers:
     return: int
     next:
         throws: Stop
-        if: node\int\position >= 3
+        if: up.int\position >= 3
             throw: Stop()
-        node\int\position += 1
-        return: node\int\position
+        up.int\position += 1
+        return: up.int\position
     demo:
-        node\int\position := 0
+        up.int\position := 0
         int: total := 0
         cycles\iterate: int: item := numbers\next()
             item *= 2
@@ -40,7 +40,7 @@ numbers:
         return: total
 ```
 
-`node\int\position` обозначает поле, которое сохраняется между вызовами `next`. Перед обходом `demo` обнуляет позицию. Обработчик `Stop` завершит цикл и в том случае, если об окончании сообщит тело цикла.
+`up.int\position` обозначает поле, которое сохраняется между вызовами `next`. Перед обходом `demo` обнуляет позицию. Обработчик `Stop` завершит цикл и в том случае, если об окончании сообщит тело цикла.
 
 ## 2. Python
 

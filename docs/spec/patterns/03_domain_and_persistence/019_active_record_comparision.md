@@ -21,14 +21,14 @@ Account:
     int: amount
     debit:
         throws: Funds
-        if: amount < 0 || amount > node\int\cents
+        if: amount < 0 || amount > up.int\cents
             throw: Funds()
-        node\int\cents -= amount
+        up.int\cents -= amount
     save:
-        node\@\db\upsert(node\int\id node\int\cents)
+        up.@\db\upsert(up.int\id up.int\cents)
 ```
 
-Состояние обновляется через node\cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.
+Состояние обновляется через up.cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.
 
 [Отдельный листинг](examples/lmx/019_active_record.lm3)
 

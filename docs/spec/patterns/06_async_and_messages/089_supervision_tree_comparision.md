@@ -19,11 +19,11 @@ SupervisorMessage:
     stopped:
         if: failed = 0
             return
-        if: node\int\restarts >= 1
+        if: up.int\restarts >= 1
             lifecycle\reportExhausted()
             return
-        node\int\restarts += 1
-        node\@\child := lifecycle\startChild(template)
+        up.int\restarts += 1
+        up.@\child := lifecycle\startChild(template)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

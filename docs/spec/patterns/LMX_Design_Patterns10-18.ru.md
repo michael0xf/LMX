@@ -48,10 +48,10 @@
 machine:
     return: int
     closed:
-        node\lmx\state := @opened
+        up.lmx\state := @opened
         return: 0
     opened:
-        node\lmx\state := @closed
+        up.lmx\state := @closed
         return: 1
     lmx: state := @closed
     demo:
@@ -63,7 +63,7 @@ machine:
 ```
 **Вызов:** `machine\demo()`. **Ожидаемый результат: 1.**
 
-`merge` копирует граф автомата вместе со связями `parent`. Поэтому запись `node\lmx\state` меняет поле того же экземпляра, из которого следующий вызов `m\lmx\state()` снова читает ссылку. Пустые скобки вызывают выбранный метод без аргументов. После третьего вызова у `m` выбран `opened`, а у образца `machine` по-прежнему `closed`.
+`merge` копирует граф автомата вместе со связями `parent`. Поэтому запись `up.lmx\state` меняет поле того же экземпляра, из которого следующий вызов `m\lmx\state()` снова читает ссылку. Пустые скобки вызывают выбранный метод без аргументов. После третьего вызова у `m` выбран `opened`, а у образца `machine` по-прежнему `closed`.
 
 `import` сохраняет исходные объявления. `copy` переносит адреса из слотов источника. Оба сохраняют исходный `parent` метода. Здесь каждому запуску нужен независимый экземпляр.
 
@@ -377,9 +377,9 @@ Editor:
         state := 0
     return: int
     set:
-        node\int\state := value
+        up.int\state := value
     read:
-        return: node\int\state
+        return: up.int\state
     history:
         @: snapshot
         return: Editor

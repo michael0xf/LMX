@@ -113,19 +113,19 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Filters](operators/math-filter.en.md)
 
-`math\filter` · Named operations: 31.
+`math.filter` · Named operations: 31.
 
 ### [Curve fitting](operators/math-fit.en.md)
 
-`math\fit` · Named operations: 26.
+`math.fit` · Named operations: 26.
 
 ### [Numerical integration](operators/math-integrate.en.md)
 
-`math\integrate` · Named operations: 367.
+`math.integrate` · Named operations: 367.
 
 ### [Linear algebra](operators/math-linear.en.md)
 
-`math\linear` · Named operations: 2474.
+`math.linear` · Named operations: 2474.
 
 | Section | Operations |
 | --- | ---: |
@@ -144,19 +144,19 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Differential equations](operators/math-ode.en.md)
 
-`math\ode` · Named operations: 7.
+`math.ode` · Named operations: 7.
 
 ### [Optimization](operators/math-optimize.en.md)
 
-`math\optimize` · Named operations: 5.
+`math.optimize` · Named operations: 5.
 
 ### [Splines](operators/math-spline.en.md)
 
-`math\spline` · Named operations: 89.
+`math.spline` · Named operations: 89.
 
 ### [Signal transforms](operators/math-transform.en.md)
 
-`math\transform` · Named operations: 131.
+`math.transform` · Named operations: 131.
 
 ### [Machine learning](operators/ml.en.md)
 
@@ -689,13 +689,13 @@ The basic forms define the structure of a program. The remaining sections group 
 <a id="adapter-use"></a>
 ## Calling through adapters
 
-An **adapter** is an LMX method that calls a library function. For example, `math\sqrt` computes the square root using the default implementation. To choose a specific library, include it in the path, as in `math\sdl\sqrt` or `math\cephes\sqrt`.
+An **adapter** is an LMX method that calls a library function. For example, `math.sqrt` computes the square root using the default implementation. To choose a specific library, include it in the path, as in `math.sdl\sqrt` or `math.cephes\sqrt`.
 
 A method entry matches C parameters to LMX declarations. Find the inputs first, then check where to read the result. A function can return it directly or write it to an address you supply.
 
 When a function writes to a buffer, allocate space first and check the units. An element count equals a byte count only for one-byte elements. Each function specifies how to recognise errors and who releases memory.
 
-A call needs the definitions from `bindings/` and the library itself. Methods with matching inputs and results can share a DATA description. This is why the short path `math\sdl\sqrt` leads to `math\sdl\double\x\sqrt`.
+A call needs the definitions from `bindings/` and the library itself. Methods with matching inputs and results can share a DATA description. This is why the short path `math.sdl\sqrt` leads to `math.sdl\double\x\sqrt`.
 
 The examples below put these rules together. A numeric function may need only a value. Compression also needs a destination for the result.
 

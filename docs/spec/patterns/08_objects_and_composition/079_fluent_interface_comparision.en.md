@@ -17,11 +17,11 @@ Options:
     int: value count price
     return: @
     withCount:
-        node\int\count := value
-        return: @node
+        up.int\count := value
+        return: @up.
     withPrice:
-        node\int\price := value
-        return: @node
+        up.int\price := value
+        return: @up.
 
 Demo:
     return: int
@@ -30,7 +30,7 @@ Demo:
         return: options\int\count * options\int\price
 ```
 
-The first input is `value`. Both methods update fields through `node` and return the address of `Options`.
+The first input is `value`. Both methods update fields through `up.` and return the address of `Options`.
 
 [Standalone listing](examples/lmx/079_fluent_interface.lm3)
 
@@ -75,7 +75,7 @@ External call: demo(); all classes and functions shown are included in the measu
 
 ## LMX analysis
 
-The first input is `value`. Both methods update fields through `node` and return the address of `Options`.
+The first input is `value`. Both methods update fields through `up.` and return the address of `Options`.
 
 ## Comparison
 

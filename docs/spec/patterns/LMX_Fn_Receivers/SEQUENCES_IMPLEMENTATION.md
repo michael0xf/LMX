@@ -204,7 +204,7 @@ range-replacement engine or an unchecked reinterpretation API.
 
 `FxSeqAllocate\make(arrayType count)` resolves the complete linear TypeRef
 as a declaration head, constructs its empty value with `(arrayType: [])`,
-checks `maxLength`, and uses existing `sys\resize`. This existing helper is
+checks `maxLength`, and uses existing `sys.resize`. This existing helper is
 restricted to a linear requirement without a fixed length. A nonempty fixed
 requirement such as `[2][3]int` cannot first construct an empty value and resize
 it, nor can a completed generic `[]int` be secretly retagged. Such results must

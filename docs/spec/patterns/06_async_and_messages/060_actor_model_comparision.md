@@ -17,10 +17,10 @@ CounterMessage:
     int: delta total := 0
     return: int
     add:
-        node\int\total += delta
+        up.int\total += delta
         return: read()
     read:
-        return: node\int\total
+        return: up.int\total
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

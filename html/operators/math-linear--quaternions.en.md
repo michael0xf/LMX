@@ -6,7 +6,7 @@ Quaternions — the cglm, libfixmatrix and linmath.h libraries.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\linear`.
+Group: `math.linear`.
 
 A quaternion represents a rotation, and multiplication composes rotations. Factor order determines transformation order. cglm stores `versor` components as `(x, y, z, w)`; interpolation operations have their own normalization requirements.
 
@@ -32,14 +32,14 @@ Rotation representation, quaternion composition and interpolation.
 | `m`, `M` | Rotation matrix; `m` is input to the cglm conversion; in linmath, `M` is output for `mat4x4_from_quat` or input for `quat_from_mat4x4`. |
 | `dest`, `R` | Destination; `glms_*` returns the corresponding structure by value. |
 
-- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22216)
+- [`math.linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22216)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order (roll pitch yaw)
 
   **Call shape [`glm_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22216):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-488) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -50,14 +50,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22223)
+- [`math.linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22223)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order in left hand (roll pitch yaw)
 
   **Call shape [`glm_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22223):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-38) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -68,14 +68,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22230)
+- [`math.linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22230)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order in right hand (roll pitch yaw)
 
   **Call shape [`glm_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22230):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-37) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -86,14 +86,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22237)
+- [`math.linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22237)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order (roll yaw pitch)
 
   **Call shape [`glm_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22237):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-505) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -104,14 +104,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22244)
+- [`math.linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22244)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order in left hand (roll yaw pitch)
 
   **Call shape [`glm_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22244):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-61) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -122,14 +122,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22251)
+- [`math.linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22251)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order in right hand (roll yaw pitch)
 
   **Call shape [`glm_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22251):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-61) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -140,14 +140,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22258)
+- [`math.linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22258)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order (pitch roll yaw)
 
   **Call shape [`glm_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22258):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-522) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -158,14 +158,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22265)
+- [`math.linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22265)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order in left hand (pitch roll yaw)
 
   **Call shape [`glm_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22265):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-84) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -176,14 +176,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22272)
+- [`math.linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22272)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order in right hand (pitch roll yaw)
 
   **Call shape [`glm_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22272):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-85) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -194,14 +194,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22279)
+- [`math.linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22279)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order (pitch yaw roll)
 
   **Call shape [`glm_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22279):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-539) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -212,14 +212,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22286)
+- [`math.linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22286)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order in left hand (pitch yaw roll)
 
   **Call shape [`glm_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22286):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-107) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -230,14 +230,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22293)
+- [`math.linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22293)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order in right hand (pitch yaw roll)
 
   **Call shape [`glm_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22293):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-108) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -248,14 +248,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22300)
+- [`math.linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22300)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order (yaw roll pitch)
 
   **Call shape [`glm_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22300):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-556) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -266,14 +266,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22307)
+- [`math.linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22307)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order in left hand (yaw roll pitch)
 
   **Call shape [`glm_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22307):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-130) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -284,14 +284,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22314)
+- [`math.linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22314)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order in right hand (yaw roll pitch)
 
   **Call shape [`glm_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22314):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-132) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -302,14 +302,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22321)
+- [`math.linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22321)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order (yaw pitch roll)
 
   **Call shape [`glm_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22321):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-573) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -320,14 +320,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22328)
+- [`math.linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22328)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order in left hand (yaw pitch roll)
 
   **Call shape [`glm_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22328):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-153) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -338,14 +338,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22335)
+- [`math.linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22335)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order in right hand (yaw pitch roll)
 
   **Call shape [`glm_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22335):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-155) · [LMX adapter: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22209)
@@ -356,14 +356,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16688)
+- [`math.linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16688)
 
   convert mat3 to quaternion
 
   **Call shape [`glm_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16688):**
 
   ```lm2
-  math\linear\cglm\mat3_quat(input_m input_dest)
+  math.linear\cglm\mat3_quat(input_m input_dest)
   ```
 
   **Implementation in header:** [mat3.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=en#line-267) · [LMX adapter: math.lm2:16675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16675)
@@ -374,14 +374,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18666)
+- [`math.linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18666)
 
   convert mat4's rotation part to quaternion
 
   **Call shape [`glm_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18666):**
 
   ```lm2
-  math\linear\cglm\mat4_quat(input_m input_dest)
+  math.linear\cglm\mat4_quat(input_m input_dest)
   ```
 
   **Implementation in header:** [mat4.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=en#line-450) · [LMX adapter: math.lm2:18653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18653)
@@ -392,14 +392,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24042)
+- [`math.linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24042)
 
   convert quaternion to mat3
 
   **Call shape [`glm_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24042):**
 
   ```lm2
-  math\linear\cglm\quat_mat3(input_q input_dest)
+  math.linear\cglm\quat_mat3(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-578) · [LMX adapter: math.lm2:24023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24023)
@@ -410,14 +410,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24049)
+- [`math.linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24049)
 
   convert quaternion to mat3 (transposed)
 
   **Call shape [`glm_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24049):**
 
   ```lm2
-  math\linear\cglm\quat_mat3t(input_q input_dest)
+  math.linear\cglm\quat_mat3t(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-617) · [LMX adapter: math.lm2:24023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24023)
@@ -428,14 +428,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24073)
+- [`math.linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24073)
 
   convert quaternion to mat4
 
   **Call shape [`glm_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24073):**
 
   ```lm2
-  math\linear\cglm\quat_mat4(input_q input_dest)
+  math.linear\cglm\quat_mat4(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-484) · [LMX adapter: math.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24054)
@@ -446,14 +446,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24080)
+- [`math.linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24080)
 
   convert quaternion to mat4 (transposed)
 
   **Call shape [`glm_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24080):**
 
   ```lm2
-  math\linear\cglm\quat_mat4t(input_q input_dest)
+  math.linear\cglm\quat_mat4t(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-531) · [LMX adapter: math.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24054)
@@ -464,12 +464,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22341)
+- [`math.linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22341)
 
   **Call shape [`glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22341):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-67)
@@ -480,12 +480,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22347)
+- [`math.linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22347)
 
   **Call shape [`glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22347):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-73)
@@ -496,12 +496,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22353)
+- [`math.linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22353)
 
   **Call shape [`glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22353):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-79)
@@ -512,12 +512,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22359)
+- [`math.linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22359)
 
   **Call shape [`glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22359):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-85)
@@ -528,12 +528,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22365)
+- [`math.linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22365)
 
   **Call shape [`glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22365):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-91)
@@ -544,12 +544,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22371)
+- [`math.linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22371)
 
   **Call shape [`glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22371):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
   ```
 
   **C implementation:** [euler.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=en#line-97)
@@ -560,12 +560,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16681)
+- [`math.linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16681)
 
   **Call shape [`glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16681):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_quat(input_m input_dest)
+  math.linear\cglm\glmc_mat3_quat(input_m input_dest)
   ```
 
   **C implementation:** [mat3.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=en#line-67)
@@ -576,12 +576,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18659)
+- [`math.linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18659)
 
   **Call shape [`glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18659):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_quat(input_m input_dest)
+  math.linear\cglm\glmc_mat4_quat(input_m input_dest)
   ```
 
   **C implementation:** [mat4.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=en#line-97)
@@ -592,12 +592,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24029)
+- [`math.linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24029)
 
   **Call shape [`glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24029):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat3(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat3(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-157)
@@ -608,12 +608,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24035)
+- [`math.linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24035)
 
   **Call shape [`glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24035):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat3t(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat3t(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-163)
@@ -624,12 +624,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24060)
+- [`math.linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24060)
 
   **Call shape [`glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24060):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat4(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat4(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-145)
@@ -640,12 +640,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24066)
+- [`math.linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24066)
 
   **Call shape [`glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24066):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat4t(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat4t(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-151)
@@ -656,7 +656,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L27276)
+- [`math.linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L27276)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order (roll pitch yaw)
 
@@ -665,7 +665,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L27276):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat(input_angles)
   ```
 
   <a id="worked-capi_ca6d7ea73e0264c2"></a>
@@ -675,10 +675,10 @@ Rotation representation, quaternion composition and interpolation.
 
   ```lm2
   ReadGlmsEulerXyzQuat:
-      math\linear\cglm\vec3s: angles
-      return: math\linear\cglm\versors
+      math.linear\cglm\vec3s: angles
+      return: math.linear\cglm\versors
       run:
-          return: math\linear\cglm\glms_euler_xyz_quat(angles)
+          return: math.linear\cglm\glms_euler_xyz_quat(angles)
   ```
 
   Calling `run` yields a `versors` value that another method of the same input type can receive.
@@ -691,14 +691,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27282)
+- [`math.linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27282)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order in left hand (roll pitch yaw)
 
   **Call shape [`glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27282):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-33) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -709,14 +709,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27288)
+- [`math.linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27288)
 
   creates NEW quaternion using rotation angles and does rotations in x y z order in right hand (roll pitch yaw)
 
   **Call shape [`glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27288):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-33) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -727,7 +727,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L27295)
+- [`math.linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L27295)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order (roll yaw pitch)
 
@@ -736,7 +736,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L27295):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-182) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -747,14 +747,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27301)
+- [`math.linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27301)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order in left hand (roll yaw pitch)
 
   **Call shape [`glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27301):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-48) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -765,14 +765,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27307)
+- [`math.linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27307)
 
   creates NEW quaternion using rotation angles and does rotations in x z y order in right hand (roll yaw pitch)
 
   **Call shape [`glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27307):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-48) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -783,7 +783,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L27314)
+- [`math.linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L27314)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order (pitch roll yaw)
 
@@ -792,7 +792,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L27314):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-197) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -803,14 +803,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27320)
+- [`math.linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27320)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order in left hand (pitch roll yaw)
 
   **Call shape [`glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27320):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-63) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -821,14 +821,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27326)
+- [`math.linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27326)
 
   creates NEW quaternion using rotation angles and does rotations in y x z order in right hand (pitch roll yaw)
 
   **Call shape [`glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27326):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-63) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -839,7 +839,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L27333)
+- [`math.linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L27333)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order (pitch yaw roll)
 
@@ -848,7 +848,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L27333):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-212) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -859,14 +859,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27339)
+- [`math.linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27339)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order in left hand (pitch yaw roll)
 
   **Call shape [`glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27339):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-78) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -877,14 +877,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27345)
+- [`math.linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27345)
 
   creates NEW quaternion using rotation angles and does rotations in y z x order in right hand (pitch yaw roll)
 
   **Call shape [`glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27345):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-78) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -895,7 +895,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L27352)
+- [`math.linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L27352)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order (yaw roll pitch)
 
@@ -904,7 +904,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L27352):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-227) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -915,14 +915,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27358)
+- [`math.linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27358)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order in left hand (yaw roll pitch)
 
   **Call shape [`glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27358):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-93) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -933,14 +933,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27364)
+- [`math.linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27364)
 
   creates NEW quaternion using rotation angles and does rotations in z x y order in right hand (yaw roll pitch)
 
   **Call shape [`glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27364):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-93) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -951,7 +951,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L27371)
+- [`math.linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L27371)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order (yaw pitch roll)
 
@@ -960,7 +960,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L27371):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat(input_angles)
   ```
 
   **Implementation in header:** [euler.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=en#line-242) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -971,14 +971,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27377)
+- [`math.linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27377)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order in left hand (yaw pitch roll)
 
   **Call shape [`glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27377):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat_lh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_lh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=en#line-108) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -989,14 +989,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27383)
+- [`math.linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27383)
 
   creates NEW quaternion using rotation angles and does rotations in z y x order in right hand (yaw pitch roll)
 
   **Call shape [`glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27383):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat_rh(input_angles)
   ```
 
   **Implementation in header:** [euler_to_quat_rh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=en#line-108) · [LMX adapter: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27269)
@@ -1007,12 +1007,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12489)
+- [`math.linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12489)
 
   **Call shape [`glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12489):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_quat(input_m)
+  math.linear\cglm\glms_mat3_quat(input_m)
   ```
 
   **Implementation in header:** [mat3.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=en#line-191) · [LMX adapter: math.lm2:12484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12484)
@@ -1023,12 +1023,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L13131)
+- [`math.linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L13131)
 
   **Call shape [`glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L13131):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_quat(input_m)
+  math.linear\cglm\glms_mat4_quat(input_m)
   ```
 
   **Implementation in header:** [mat4.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=en#line-300) · [LMX adapter: math.lm2:13126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13126)
@@ -1039,12 +1039,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L29461)
+- [`math.linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L29461)
 
   **Call shape [`glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L29461):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat3(input_q)
+  math.linear\cglm\glms_quat_mat3(input_q)
   ```
 
   **Implementation in header:** [quat.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-372) · [LMX adapter: math.lm2:29456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29456)
@@ -1055,12 +1055,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L29467)
+- [`math.linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L29467)
 
   **Call shape [`glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L29467):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat3t(input_q)
+  math.linear\cglm\glms_quat_mat3t(input_q)
   ```
 
   **Implementation in header:** [quat.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-386) · [LMX adapter: math.lm2:29456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29456)
@@ -1071,12 +1071,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L29476)
+- [`math.linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L29476)
 
   **Call shape [`glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L29476):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat4(input_q)
+  math.linear\cglm\glms_quat_mat4(input_q)
   ```
 
   **Implementation in header:** [quat.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-344) · [LMX adapter: math.lm2:29471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29471)
@@ -1087,12 +1087,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L29482)
+- [`math.linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L29482)
 
   **Call shape [`glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L29482):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat4t(input_q)
+  math.linear\cglm\glms_quat_mat4t(input_q)
   ```
 
   **Implementation in header:** [quat.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-358) · [LMX adapter: math.lm2:29471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29471)
@@ -1103,12 +1103,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33987)
+- [`math.linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33987)
 
   **Call shape [`mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33987):**
 
   ```lm2
-  math\linear\linmath\mat4x4_from_quat(input_M input_q)
+  math.linear\linmath\mat4x4_from_quat(input_M input_q)
   ```
 
   **Implementation in header:** [linmath.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-502) · [LMX adapter: math.lm2:33981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33981)
@@ -1119,12 +1119,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:502 (linmath: mat4x4_from_quat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-502) · [LMX adapter: math.lm2:33981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33981)
 
-- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33960)
+- [`math.linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33960)
 
   **Call shape [`mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33960):**
 
   ```lm2
-  math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
+  math.linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
   ```
 
   **Implementation in header:** [linmath.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-532) · [LMX adapter: math.lm2:33952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33952)
@@ -1135,14 +1135,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:532 (linmath: mat4x4o_mul_quat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-532) · [LMX adapter: math.lm2:33952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33952)
 
-- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L33242)
+- [`math.linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L33242)
 
   Unit quaternion to rotation matrix
 
   **Call shape [`qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L33242):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
+  math.linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
   ```
 
   **C implementation:** [fixquat.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-124)
@@ -1153,12 +1153,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:53 (libfixmatrix: qf16_to_matrix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-53) · [LMX adapter: math.lm2:33235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33235)
 
-- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L34036)
+- [`math.linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L34036)
 
   **Call shape [`quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L34036):**
 
   ```lm2
-  math\linear\linmath\quat_from_mat4x4(input_q input_M)
+  math.linear\linmath\quat_from_mat4x4(input_q input_M)
   ```
 
   **Implementation in header:** [linmath.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-546) · [LMX adapter: math.lm2:34030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34030)
@@ -1179,14 +1179,14 @@ Rotation representation, quaternion composition and interpolation.
 | `angle`, `axis`, `x`, `y`, `z` | The axis is a vector or three components; the rotation angle is in radians. |
 | `s`, `power`, `weight` | Scale, exponent or averaging weight; in `qf16_*` these values are also Q16.16. |
 
-- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L23974)
+- [`math.linear\quat`](../../docs/core_catalog/bindings/math.lm2#L23974)
 
   creates NEW quaternion with individual axis components
 
   **Call shape [`glm_quat`](../../docs/core_catalog/bindings/math.lm2#L23974):**
 
   ```lm2
-  math\linear\cglm\quat(input_q input_angle input_x input_y input_z)
+  math.linear\cglm\quat(input_q input_angle input_x input_y input_z)
   ```
 
   **Implementation in header:** [quat.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-179) · [LMX adapter: math.lm2:23955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23955)
@@ -1197,14 +1197,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L29208)
+- [`math.linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L29208)
 
   add (componentwise) two quaternions and store result in dest
 
   **Call shape [`glm_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29208):**
 
   ```lm2
-  math\linear\cglm\quat_add(input_p input_q input_dest)
+  math.linear\cglm\quat_add(input_p input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-349) · [LMX adapter: math.lm2:29180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29180)
@@ -1215,14 +1215,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29275)
+- [`math.linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29275)
 
   conjugate of quaternion
 
   **Call shape [`glm_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29275):**
 
   ```lm2
-  math\linear\cglm\quat_conjugate(input_q input_dest)
+  math.linear\cglm\quat_conjugate(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-321) · [LMX adapter: math.lm2:29245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29245)
@@ -1233,14 +1233,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29241)
+- [`math.linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29241)
 
   dot product of two quaternion
 
   **Call shape [`glm_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29241):**
 
   ```lm2
-  math\linear\cglm\quat_dot(input_p input_q)
+  math.linear\cglm\quat_dot(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-309) · [LMX adapter: math.lm2:29228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29228)
@@ -1251,14 +1251,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24135)
+- [`math.linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24135)
 
   returns imaginary part of quaternion
 
   **Call shape [`glm_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24135):**
 
   ```lm2
-  math\linear\cglm\quat_imag(input_q input_dest)
+  math.linear\cglm\quat_imag(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-385) · [LMX adapter: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24103)
@@ -1269,14 +1269,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29332)
+- [`math.linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29332)
 
   returns length of imaginary part of quaternion
 
   **Call shape [`glm_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29332):**
 
   ```lm2
-  math\linear\cglm\quat_imaglen(input_q)
+  math.linear\cglm\quat_imaglen(input_q)
   ```
 
   <a id="worked-capi_d746cf5d218f0b88"></a>
@@ -1285,7 +1285,7 @@ Rotation representation, quaternion composition and interpolation.
   Measure how far the result of `quat_imaglen` lies from `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\quat_imaglen(q), difference := observed - reference
+  float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1298,14 +1298,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24142)
+- [`math.linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24142)
 
   returns normalized imaginary part of quaternion
 
   **Call shape [`glm_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24142):**
 
   ```lm2
-  math\linear\cglm\quat_imagn(input_q input_dest)
+  math.linear\cglm\quat_imagn(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-398) · [LMX adapter: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24103)
@@ -1316,14 +1316,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:1167 (cglm: glm_quat_imagn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-1167) · [LMX adapter: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24103)
 
-- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29289)
+- [`math.linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29289)
 
   inverse of non-zero quaternion
 
   **Call shape [`glm_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29289):**
 
   ```lm2
-  math\linear\cglm\quat_inv(input_q input_dest)
+  math.linear\cglm\quat_inv(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-334) · [LMX adapter: math.lm2:29245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29245)
@@ -1334,14 +1334,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29216)
+- [`math.linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29216)
 
   multiplies two quaternion and stores result in dest this is also called Hamilton Product
 
   **Call shape [`glm_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29216):**
 
   ```lm2
-  math\linear\cglm\quat_mul(input_p input_q input_dest)
+  math.linear\cglm\quat_mul(input_p input_q input_dest)
   ```
 
   <details>
@@ -1361,14 +1361,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29338)
+- [`math.linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29338)
 
   returns norm (magnitude) of quaternion
 
   **Call shape [`glm_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29338):**
 
   ```lm2
-  math\linear\cglm\quat_norm(input_q)
+  math.linear\cglm\quat_norm(input_q)
   ```
 
   **Implementation in header:** [quat.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-234) · [LMX adapter: math.lm2:29300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29300)
@@ -1379,14 +1379,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29369)
+- [`math.linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29369)
 
   Macros: GLM_QUAT_IDENTITY_INIT GLM_QUAT_IDENTITY
 
   **Call shape [`glm_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29369):**
 
   ```lm2
-  math\linear\cglm\quat_normalize(input_q)
+  math.linear\cglm\quat_normalize(input_q)
   ```
 
   <details>
@@ -1444,14 +1444,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29296)
+- [`math.linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29296)
 
   normalize quaternion and store result in dest
 
   **Call shape [`glm_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29296):**
 
   ```lm2
-  math\linear\cglm\quat_normalize_to(input_q input_dest)
+  math.linear\cglm\quat_normalize_to(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-246) · [LMX adapter: math.lm2:29245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29245)
@@ -1462,14 +1462,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L29344)
+- [`math.linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L29344)
 
   returns real part of quaternion
 
   **Call shape [`glm_quat_real`](../../docs/core_catalog/bindings/math.lm2#L29344):**
 
   ```lm2
-  math\linear\cglm\quat_real(input_q)
+  math.linear\cglm\quat_real(input_q)
   ```
 
   **Implementation in header:** [quat.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-373) · [LMX adapter: math.lm2:29300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29300)
@@ -1480,14 +1480,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29224)
+- [`math.linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29224)
 
   subtract (componentwise) two quaternions and store result in dest
 
   **Call shape [`glm_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29224):**
 
   ```lm2
-  math\linear\cglm\quat_sub(input_p input_q input_dest)
+  math.linear\cglm\quat_sub(input_p input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-362) · [LMX adapter: math.lm2:29180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29180)
@@ -1498,14 +1498,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L24018)
+- [`math.linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L24018)
 
   creates NEW quaternion with axis vector
 
   **Call shape [`glm_quatv`](../../docs/core_catalog/bindings/math.lm2#L24018):**
 
   ```lm2
-  math\linear\cglm\quatv(input_q input_angle input_axis)
+  math.linear\cglm\quatv(input_q input_angle input_axis)
   ```
 
   **Implementation in header:** [quat.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-152) · [LMX adapter: math.lm2:24002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24002)
@@ -1516,12 +1516,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L23950)
+- [`math.linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L23950)
 
   **Call shape [`glm_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23950):**
 
   ```lm2
-  math\linear\cglm\versor_print(input_vec input_ostream)
+  math.linear\cglm\versor_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-367) · [LMX adapter: math.lm2:23938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23938)
@@ -1532,12 +1532,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23964)
+- [`math.linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23964)
 
   **Call shape [`glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23964):**
 
   ```lm2
-  math\linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
+  math.linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
   ```
 
   **C implementation:** [quat.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-31)
@@ -1548,12 +1548,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29186)
+- [`math.linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29186)
 
   **Call shape [`glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29186):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_add(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_add(input_p input_q input_dest)
   ```
 
   **C implementation:** [quat.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-91)
@@ -1564,12 +1564,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29250)
+- [`math.linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29250)
 
   **Call shape [`glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29250):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_conjugate(input_q input_dest)
+  math.linear\cglm\glmc_quat_conjugate(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-79)
@@ -1580,12 +1580,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29234)
+- [`math.linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29234)
 
   **Call shape [`glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29234):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_dot(input_p input_q)
+  math.linear\cglm\glmc_quat_dot(input_p input_q)
   ```
 
   **C implementation:** [quat.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-73)
@@ -1596,12 +1596,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24115)
+- [`math.linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24115)
 
   **Call shape [`glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24115):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imag(input_q input_dest)
+  math.linear\cglm\glmc_quat_imag(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-109)
@@ -1612,12 +1612,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29310)
+- [`math.linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29310)
 
   **Call shape [`glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29310):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imaglen(input_q)
+  math.linear\cglm\glmc_quat_imaglen(input_q)
   ```
 
   **C implementation:** [quat.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-121)
@@ -1628,12 +1628,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24121)
+- [`math.linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24121)
 
   **Call shape [`glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24121):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imagn(input_q input_dest)
+  math.linear\cglm\glmc_quat_imagn(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-115)
@@ -1644,12 +1644,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:1167 (cglm: glmc_quat_imagn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-1167) · [LMX adapter: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24103)
 
-- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29262)
+- [`math.linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29262)
 
   **Call shape [`glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29262):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_inv(input_q input_dest)
+  math.linear\cglm\glmc_quat_inv(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-85)
@@ -1660,12 +1660,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29193)
+- [`math.linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29193)
 
   **Call shape [`glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29193):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mul(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_mul(input_p input_q input_dest)
   ```
 
   **C implementation:** [quat.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-139)
@@ -1676,12 +1676,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29315)
+- [`math.linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29315)
 
   **Call shape [`glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29315):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_norm(input_q)
+  math.linear\cglm\glmc_quat_norm(input_q)
   ```
 
   **C implementation:** [quat.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-55)
@@ -1692,12 +1692,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29357)
+- [`math.linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29357)
 
   **Call shape [`glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29357):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_normalize(input_q)
+  math.linear\cglm\glmc_quat_normalize(input_q)
   ```
 
   **C implementation:** [quat.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-67)
@@ -1708,12 +1708,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29268)
+- [`math.linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29268)
 
   **Call shape [`glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29268):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_normalize_to(input_q input_dest)
+  math.linear\cglm\glmc_quat_normalize_to(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-61)
@@ -1724,12 +1724,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L29320)
+- [`math.linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L29320)
 
   **Call shape [`glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L29320):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_real(input_q)
+  math.linear\cglm\glmc_quat_real(input_q)
   ```
 
   **C implementation:** [quat.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-103)
@@ -1740,12 +1740,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29200)
+- [`math.linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29200)
 
   **Call shape [`glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29200):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_sub(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_sub(input_p input_q input_dest)
   ```
 
   **C implementation:** [quat.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-97)
@@ -1756,12 +1756,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L24010)
+- [`math.linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L24010)
 
   **Call shape [`glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L24010):**
 
   ```lm2
-  math\linear\cglm\glmc_quatv(input_q input_angle input_axis)
+  math.linear\cglm\glmc_quatv(input_q input_angle input_axis)
   ```
 
   **C implementation:** [quat.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-37)
@@ -1772,12 +1772,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23944)
+- [`math.linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23944)
 
   **Call shape [`glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23944):**
 
   ```lm2
-  math\linear\cglm\glmc_versor_print(input_vec input_ostream)
+  math.linear\cglm\glmc_versor_print(input_vec input_ostream)
   ```
 
   **C implementation:** [io.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=en#line-43)
@@ -1788,7 +1788,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L9108)
+- [`math.linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L9108)
 
   creates NEW quaternion with individual axis components
 
@@ -1797,7 +1797,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_quat`](../../docs/core_catalog/bindings/math.lm2#L9108):**
 
   ```lm2
-  math\linear\cglm\glms_quat(input_angle input_x input_y input_z)
+  math.linear\cglm\glms_quat(input_angle input_x input_y input_z)
   ```
 
   **Implementation in header:** [quat.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-150) · [LMX adapter: math.lm2:9098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9098)
@@ -1808,7 +1808,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L10089)
+- [`math.linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L10089)
 
   makes given quat to identity
 
@@ -1817,7 +1817,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L10089):**
 
   ```lm2
-  math\linear\cglm\glms_quat_(input_arg1)
+  math.linear\cglm\glms_quat_(input_arg1)
   ```
 
   <details>
@@ -1865,12 +1865,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29392)
+- [`math.linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29392)
 
   **Call shape [`glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29392):**
 
   ```lm2
-  math\linear\cglm\glms_quat_add(input_p input_q)
+  math.linear\cglm\glms_quat_add(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-246) · [LMX adapter: math.lm2:29386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29386)
@@ -1881,12 +1881,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29423)
+- [`math.linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29423)
 
   **Call shape [`glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29423):**
 
   ```lm2
-  math\linear\cglm\glms_quat_conjugate(input_q)
+  math.linear\cglm\glms_quat_conjugate(input_q)
   ```
 
   **Implementation in header:** [quat.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-217) · [LMX adapter: math.lm2:29418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29418)
@@ -1897,12 +1897,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29414)
+- [`math.linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29414)
 
   **Call shape [`glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29414):**
 
   ```lm2
-  math\linear\cglm\glms_quat_dot(input_p input_q)
+  math.linear\cglm\glms_quat_dot(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-205) · [LMX adapter: math.lm2:29408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29408)
@@ -1913,12 +1913,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29447)
+- [`math.linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29447)
 
   **Call shape [`glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29447):**
 
   ```lm2
-  math\linear\cglm\glms_quat_imaglen(input_q)
+  math.linear\cglm\glms_quat_imaglen(input_q)
   ```
 
   **Implementation in header:** [quat.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-287) · [LMX adapter: math.lm2:29437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29437)
@@ -1929,12 +1929,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L29496)
+- [`math.linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L29496)
 
   **Call shape [`glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L29496):**
 
   ```lm2
-  math\linear\cglm\glms_quat_imagn(input_q)
+  math.linear\cglm\glms_quat_imagn(input_q)
   ```
 
   **Implementation in header:** [quat.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-274) · [LMX adapter: math.lm2:29486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29486)
@@ -1945,12 +1945,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29428)
+- [`math.linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29428)
 
   **Call shape [`glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29428):**
 
   ```lm2
-  math\linear\cglm\glms_quat_inv(input_q)
+  math.linear\cglm\glms_quat_inv(input_q)
   ```
 
   **Implementation in header:** [quat.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-231) · [LMX adapter: math.lm2:29418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29418)
@@ -1961,12 +1961,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29398)
+- [`math.linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29398)
 
   **Call shape [`glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29398):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mul(input_p input_q)
+  math.linear\cglm\glms_quat_mul(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-330) · [LMX adapter: math.lm2:29386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29386)
@@ -1977,12 +1977,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29452)
+- [`math.linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29452)
 
   **Call shape [`glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29452):**
 
   ```lm2
-  math\linear\cglm\glms_quat_norm(input_q)
+  math.linear\cglm\glms_quat_norm(input_q)
   ```
 
   **Implementation in header:** [quat.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-178) · [LMX adapter: math.lm2:29437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29437)
@@ -1993,12 +1993,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29433)
+- [`math.linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29433)
 
   **Call shape [`glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29433):**
 
   ```lm2
-  math\linear\cglm\glms_quat_normalize(input_q)
+  math.linear\cglm\glms_quat_normalize(input_q)
   ```
 
   **Implementation in header:** [quat.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-190) · [LMX adapter: math.lm2:29418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29418)
@@ -2009,12 +2009,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29404)
+- [`math.linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29404)
 
   **Call shape [`glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29404):**
 
   ```lm2
-  math\linear\cglm\glms_quat_sub(input_p input_q)
+  math.linear\cglm\glms_quat_sub(input_p input_q)
   ```
 
   **Implementation in header:** [quat.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-261) · [LMX adapter: math.lm2:29386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29386)
@@ -2025,7 +2025,7 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14609)
+- [`math.linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14609)
 
   creates NEW quaternion with axis vector
 
@@ -2034,7 +2034,7 @@ Rotation representation, quaternion composition and interpolation.
   **Call shape [`glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14609):**
 
   ```lm2
-  math\linear\cglm\glms_quatv(input_angle input_axis)
+  math.linear\cglm\glms_quatv(input_angle input_axis)
   ```
 
   **Implementation in header:** [quat.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-133) · [LMX adapter: math.lm2:14600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14600)
@@ -2045,12 +2045,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24274)
+- [`math.linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24274)
 
   **Call shape [`glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24274):**
 
   ```lm2
-  math\linear\cglm\glms_versor_print(input_vec input_ostream)
+  math.linear\cglm\glms_versor_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=en#line-91) · [LMX adapter: math.lm2:24268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24268)
@@ -2061,14 +2061,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L33326)
+- [`math.linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L33326)
 
   Add two quaternions, dest = q + r
 
   **Call shape [`qf16_add`](../../docs/core_catalog/bindings/math.lm2#L33326):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
+  math.linear\libfixmatrix\qf16_add(input_dest input_q input_r)
   ```
 
   **C implementation:** [fixquat.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-25)
@@ -2079,14 +2079,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:24 (libfixmatrix: qf16_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-24) · [LMX adapter: math.lm2:33316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33316)
 
-- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L33352)
+- [`math.linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L33352)
 
   Weighted average of two quaternions Think of it as q = w * q1 + (1 - w) * q2, but the internal algorithm considers attitudes.
 
   **Call shape [`qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L33352):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
+  math.linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
   ```
 
   <details>
@@ -2105,14 +2105,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:46 (libfixmatrix: qf16_avg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-46) · [LMX adapter: math.lm2:33341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33341)
 
-- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L33269)
+- [`math.linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L33269)
 
   Conjugate of quaternion
 
   **Call shape [`qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L33269):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_conj(input_dest input_q)
+  math.linear\libfixmatrix\qf16_conj(input_dest input_q)
   ```
 
   **C implementation:** [fixquat.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-5)
@@ -2123,14 +2123,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:18 (libfixmatrix: qf16_conj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-18) · [LMX adapter: math.lm2:33262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33262)
 
-- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33303)
+- [`math.linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33303)
 
   Divide quaternion by scalar
 
   **Call shape [`qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33303):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
+  math.linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
   ```
 
   **C implementation:** [fixquat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-43)
@@ -2141,14 +2141,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:30 (libfixmatrix: qf16_div_s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-30) · [LMX adapter: math.lm2:33294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33294)
 
-- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L33563)
+- [`math.linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L33563)
 
   Dot product of two quaternions
 
   **Call shape [`qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L33563):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_dot(input_q input_r)
+  math.linear\libfixmatrix\qf16_dot(input_q input_r)
   ```
 
   **C implementation:** [fixquat.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-51)
@@ -2159,12 +2159,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Dot product](https://en.wikipedia.org/wiki/Dot_product) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:33 (libfixmatrix: qf16_dot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-33) · [LMX adapter: math.lm2:33554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33554)
 
-- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L33379)
+- [`math.linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L33379)
 
   **Call shape [`qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L33379):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
+  math.linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
   ```
 
   **Implementation in header:** [fixquat.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-58) · [LMX adapter: math.lm2:33371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33371)
@@ -2175,14 +2175,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:58 (libfixmatrix: qf16_from_v3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-58) · [LMX adapter: math.lm2:33371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33371)
 
-- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33336)
+- [`math.linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33336)
 
   Multiply two quaternions, dest = q * r.
 
   **Call shape [`qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33336):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
+  math.linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
   ```
 
   <details>
@@ -2200,14 +2200,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:21 (libfixmatrix: qf16_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-21) · [LMX adapter: math.lm2:33316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33316)
 
-- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33311)
+- [`math.linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33311)
 
   Multiply quaternion by scalar
 
   **Call shape [`qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33311):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
+  math.linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
   ```
 
   **C implementation:** [fixquat.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-34)
@@ -2218,14 +2218,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:27 (libfixmatrix: qf16_mul_s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-27) · [LMX adapter: math.lm2:33294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33294)
 
-- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L33550)
+- [`math.linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L33550)
 
   Quaternion norm
 
   **Call shape [`qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L33550):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_norm(input_q)
+  math.linear\libfixmatrix\qf16_norm(input_q)
   ```
 
   **C implementation:** [fixquat.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-57)
@@ -2236,14 +2236,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:36 (libfixmatrix: qf16_norm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-36) · [LMX adapter: math.lm2:33544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33544)
 
-- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L33276)
+- [`math.linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L33276)
 
   Normalize quaternion
 
   **Call shape [`qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L33276):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
+  math.linear\libfixmatrix\qf16_normalize(input_dest input_q)
   ```
 
   **C implementation:** [fixquat.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-63)
@@ -2254,14 +2254,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Unit vector](https://en.wikipedia.org/wiki/Unit_vector) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:39 (libfixmatrix: qf16_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-39) · [LMX adapter: math.lm2:33262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33262)
 
-- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L33290)
+- [`math.linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L33290)
 
   Quaternion power (exponentation)
 
   **Call shape [`qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L33290):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
+  math.linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
   ```
 
   <details>
@@ -2279,12 +2279,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:42 (libfixmatrix: qf16_pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-42) · [LMX adapter: math.lm2:33281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33281)
 
-- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L33454)
+- [`math.linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L33454)
 
   **Call shape [`qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L33454):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
+  math.linear\libfixmatrix\qf16_to_v3d(input_v input_q)
   ```
 
   **Implementation in header:** [fixquat.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-66) · [LMX adapter: math.lm2:33448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33448)
@@ -2295,12 +2295,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:66 (libfixmatrix: qf16_to_v3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-66) · [LMX adapter: math.lm2:33448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33448)
 
-- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L34047)
+- [`math.linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L34047)
 
   **Call shape [`quat_conj`](../../docs/core_catalog/bindings/math.lm2#L34047):**
 
   ```lm2
-  math\linear\linmath\quat_conj(input_r input_q)
+  math.linear\linmath\quat_conj(input_r input_q)
   ```
 
   **Implementation in header:** [linmath.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-467) · [LMX adapter: math.lm2:34041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34041)
@@ -2311,12 +2311,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:467 (linmath: quat_conj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-467) · [LMX adapter: math.lm2:34041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34041)
 
-- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L34059)
+- [`math.linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L34059)
 
   **Call shape [`quat_mul`](../../docs/core_catalog/bindings/math.lm2#L34059):**
 
   ```lm2
-  math\linear\linmath\quat_mul(input_r input_p input_q)
+  math.linear\linmath\quat_mul(input_r input_p input_q)
   ```
 
   **Implementation in header:** [linmath.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-454) · [LMX adapter: math.lm2:34052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34052)
@@ -2327,12 +2327,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:454 (linmath: quat_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-454) · [LMX adapter: math.lm2:34052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34052)
 
-- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L34139)
+- [`math.linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L34139)
 
   **Call shape [`quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L34139):**
 
   ```lm2
-  math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
+  math.linear\linmath\quat_mul_vec3(input_r input_q input_v)
   ```
 
   **Implementation in header:** [linmath.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-482) · [LMX adapter: math.lm2:34131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34131)
@@ -2354,14 +2354,14 @@ Rotation representation, quaternion composition and interpolation.
 | `angle` | Rotation angle in radians. |
 | `dest`, `r` | Resulting vector, quaternion or matrix of the appropriate type. |
 
-- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29326)
+- [`math.linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29326)
 
   returns angle of quaternion
 
   **Call shape [`glm_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29326):**
 
   ```lm2
-  math\linear\cglm\quat_angle(input_q)
+  math.linear\cglm\quat_angle(input_q)
   ```
 
   <a id="worked-capi_10e69ae1930261cc"></a>
@@ -2370,7 +2370,7 @@ Rotation representation, quaternion composition and interpolation.
   The quaternion q turns a camera by a quarter turn. Express the angle in degrees.
 
   ```lm2
-  float: radians := math\linear\cglm\quat_angle(q), degrees := radians * 57.29578
+  float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
   ```
 
   About 1.57 radians converts to 90°.
@@ -2383,14 +2383,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24128)
+- [`math.linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24128)
 
   axis of quaternion
 
   **Call shape [`glm_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24128):**
 
   ```lm2
-  math\linear\cglm\quat_axis(input_q input_dest)
+  math.linear\cglm\quat_axis(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-437) · [LMX adapter: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24103)
@@ -2401,14 +2401,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L22204)
+- [`math.linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L22204)
 
   creates look rotation quaternion
 
   **Call shape [`glm_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22204):**
 
   ```lm2
-  math\linear\cglm\quat_for(input_dir input_up input_dest)
+  math.linear\cglm\quat_for(input_dir input_up input_dest)
   ```
 
   **Implementation in header:** [quat.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-819) · [LMX adapter: math.lm2:22189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22189)
@@ -2419,14 +2419,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22132)
+- [`math.linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22132)
 
   creates look rotation quaternion using source and destination positions p suffix stands for position
 
   **Call shape [`glm_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22132):**
 
   ```lm2
-  math\linear\cglm\quat_forp(input_from input_to input_up input_dest)
+  math.linear\cglm\quat_forp(input_from input_to input_up input_dest)
   ```
 
   **Implementation in header:** [quat.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-844) · [LMX adapter: math.lm2:22115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22115)
@@ -2437,14 +2437,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22185)
+- [`math.linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22185)
 
   compute quaternion rotating vector A to vector B
 
   **Call shape [`glm_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22185):**
 
   ```lm2
-  math\linear\cglm\quat_from_vecs(input_a input_b input_dest)
+  math.linear\cglm\quat_from_vecs(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [quat.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-205) · [LMX adapter: math.lm2:22170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22170)
@@ -2455,14 +2455,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L22392)
+- [`math.linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L22392)
 
   creates view matrix using quaternion as camera orientation
 
   **Call shape [`glm_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22392):**
 
   ```lm2
-  math\linear\cglm\quat_look(input_eye input_ori input_dest)
+  math.linear\cglm\quat_look(input_eye input_ori input_dest)
   ```
 
   **Implementation in header:** [quat.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-801) · [LMX adapter: math.lm2:22376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22376)
@@ -2473,14 +2473,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18687)
+- [`math.linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18687)
 
   rotate existing transform matrix using quaternion
 
   **Call shape [`glm_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18687):**
 
   ```lm2
-  math\linear\cglm\quat_rotate(input_m input_q input_dest)
+  math.linear\cglm\quat_rotate(input_m input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-887) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18671)
@@ -2491,14 +2491,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18708)
+- [`math.linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18708)
 
   rotate existing transform matrix using quaternion at pivot point
 
   **Call shape [`glm_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18708):**
 
   ```lm2
-  math\linear\cglm\quat_rotate_at(input_m input_q input_pivot)
+  math.linear\cglm\quat_rotate_at(input_m input_q input_pivot)
   ```
 
   **Implementation in header:** [quat.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-902) · [LMX adapter: math.lm2:18692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18692)
@@ -2509,14 +2509,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18716)
+- [`math.linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18716)
 
   rotate NEW transform matrix using quaternion at pivot point
 
   **Call shape [`glm_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18716):**
 
   ```lm2
-  math\linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
+  math.linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
   ```
 
   <details>
@@ -2537,14 +2537,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24166)
+- [`math.linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24166)
 
   rotate vector using using quaternion
 
   **Call shape [`glm_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24166):**
 
   ```lm2
-  math\linear\cglm\quat_rotatev(input_q input_v input_dest)
+  math.linear\cglm\quat_rotatev(input_q input_v input_dest)
   ```
 
   **Implementation in header:** [quat.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-859) · [LMX adapter: math.lm2:24158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24158)
@@ -2555,12 +2555,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29305)
+- [`math.linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29305)
 
   **Call shape [`glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29305):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_angle(input_q)
+  math.linear\cglm\glmc_quat_angle(input_q)
   ```
 
   **C implementation:** [quat.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-127)
@@ -2571,12 +2571,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24109)
+- [`math.linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24109)
 
   **Call shape [`glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24109):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_axis(input_q input_dest)
+  math.linear\cglm\glmc_quat_axis(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-133)
@@ -2587,12 +2587,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22196)
+- [`math.linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22196)
 
   **Call shape [`glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22196):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_for(input_dir input_up input_dest)
+  math.linear\cglm\glmc_quat_for(input_dir input_up input_dest)
   ```
 
   **C implementation:** [quat.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-205)
@@ -2603,12 +2603,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22123)
+- [`math.linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22123)
 
   **Call shape [`glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22123):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
+  math.linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
   ```
 
   **C implementation:** [quat.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-211)
@@ -2619,12 +2619,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22177)
+- [`math.linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22177)
 
   **Call shape [`glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22177):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
+  math.linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
   ```
 
   **C implementation:** [quat.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-49)
@@ -2635,12 +2635,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22384)
+- [`math.linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22384)
 
   **Call shape [`glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22384):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
+  math.linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
   ```
 
   **C implementation:** [quat.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-199)
@@ -2651,12 +2651,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18679)
+- [`math.linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18679)
 
   **Call shape [`glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18679):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
+  math.linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
   ```
 
   **C implementation:** [quat.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-223)
@@ -2667,12 +2667,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18728)
+- [`math.linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18728)
 
   **Call shape [`glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18728):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
+  math.linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
   ```
 
   **C implementation:** [quat.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-229)
@@ -2683,12 +2683,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18700)
+- [`math.linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18700)
 
   **Call shape [`glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18700):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
+  math.linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
   ```
 
   **C implementation:** [quat.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-235)
@@ -2699,12 +2699,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24154)
+- [`math.linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24154)
 
   **Call shape [`glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24154):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
+  math.linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
   ```
 
   **C implementation:** [quat.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-217)
@@ -2715,12 +2715,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29442)
+- [`math.linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29442)
 
   **Call shape [`glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29442):**
 
   ```lm2
-  math\linear\cglm\glms_quat_angle(input_q)
+  math.linear\cglm\glms_quat_angle(input_q)
   ```
 
   **Implementation in header:** [quat.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-298) · [LMX adapter: math.lm2:29437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29437)
@@ -2731,12 +2731,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L29491)
+- [`math.linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L29491)
 
   **Call shape [`glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L29491):**
 
   ```lm2
-  math\linear\cglm\glms_quat_axis(input_q)
+  math.linear\cglm\glms_quat_axis(input_q)
   ```
 
   **Implementation in header:** [quat.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-310) · [LMX adapter: math.lm2:29486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29486)
@@ -2747,12 +2747,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L27395)
+- [`math.linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L27395)
 
   **Call shape [`glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L27395):**
 
   ```lm2
-  math\linear\cglm\glms_quat_for(input_dir input_up)
+  math.linear\cglm\glms_quat_for(input_dir input_up)
   ```
 
   **Implementation in header:** [quat.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-502) · [LMX adapter: math.lm2:27387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27387)
@@ -2763,12 +2763,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L27576)
+- [`math.linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L27576)
 
   **Call shape [`glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L27576):**
 
   ```lm2
-  math\linear\cglm\glms_quat_forp(input_from input_to input_up)
+  math.linear\cglm\glms_quat_forp(input_from input_to input_up)
   ```
 
   **Implementation in header:** [quat.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-519) · [LMX adapter: math.lm2:27566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27566)
@@ -2779,12 +2779,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L27219)
+- [`math.linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L27219)
 
   **Call shape [`glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L27219):**
 
   ```lm2
-  math\linear\cglm\glms_quat_from_vecs(input_a input_b)
+  math.linear\cglm\glms_quat_from_vecs(input_a input_b)
   ```
 
   **Implementation in header:** [quat.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-165) · [LMX adapter: math.lm2:27211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27211)
@@ -2795,12 +2795,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L23040)
+- [`math.linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L23040)
 
   **Call shape [`glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L23040):**
 
   ```lm2
-  math\linear\cglm\glms_quat_look(input_eye input_ori)
+  math.linear\cglm\glms_quat_look(input_eye input_ori)
   ```
 
   **Implementation in header:** [quat.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-487) · [LMX adapter: math.lm2:23032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23032)
@@ -2811,12 +2811,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19624)
+- [`math.linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19624)
 
   **Call shape [`glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19624):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate(input_m input_q)
+  math.linear\cglm\glms_quat_rotate(input_m input_q)
   ```
 
   **Implementation in header:** [quat.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-549) · [LMX adapter: math.lm2:19615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19615)
@@ -2827,12 +2827,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19640)
+- [`math.linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19640)
 
   **Call shape [`glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19640):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
+  math.linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
   ```
 
   **Implementation in header:** [quat.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-563) · [LMX adapter: math.lm2:19629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19629)
@@ -2843,12 +2843,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L24299)
+- [`math.linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L24299)
 
   **Call shape [`glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L24299):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
+  math.linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
   ```
 
   **Implementation in header:** [quat.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-581) · [LMX adapter: math.lm2:24292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24292)
@@ -2859,12 +2859,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24310)
+- [`math.linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24310)
 
   **Call shape [`glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24310):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotatev(input_q input_v)
+  math.linear\cglm\glms_quat_rotatev(input_q input_v)
   ```
 
   **Implementation in header:** [quat.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-534) · [LMX adapter: math.lm2:24303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24303)
@@ -2875,14 +2875,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L33367)
+- [`math.linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L33367)
 
   Unit quaternion from axis and angle. Axis should have unit length and angle in radians.
 
   **Call shape [`qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L33367):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
+  math.linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
   ```
 
   **C implementation:** [fixquat.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-112)
@@ -2893,14 +2893,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:50 (libfixmatrix: qf16_from_axis_angle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-50) · [LMX adapter: math.lm2:33357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33357)
 
-- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L33468)
+- [`math.linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L33468)
 
   Rotate vector using quaternion
 
   **Call shape [`qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L33468):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
+  math.linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
   ```
 
   **C implementation:** [fixquat.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-142)
@@ -2911,12 +2911,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixquat.h:56 (libfixmatrix: qf16_rotate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=en#line-56) · [LMX adapter: math.lm2:33459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33459)
 
-- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L34025)
+- [`math.linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L34025)
 
   **Call shape [`quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L34025):**
 
   ```lm2
-  math\linear\linmath\quat_rotate(input_r input_angle input_axis)
+  math.linear\linmath\quat_rotate(input_r input_angle input_axis)
   ```
 
   **Implementation in header:** [linmath.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-474) · [LMX adapter: math.lm2:34017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34017)
@@ -2939,16 +2939,16 @@ Rotation representation, quaternion composition and interpolation.
   LinmathQuaternionTurn:
       return: int
       run:
-          math\linear\linmath\vec3:
+          math.linear\linmath\vec3:
               axis := [0.0, 0.0, 1.0]
               direction := [1.0, 0.0, 0.0]
               turned := [0.0, 0.0, 0.0]
-          math\linear\linmath\quat: rotation := [0.0, 0.0, 0.0, 1.0]
-          math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
-          math\linear\quat_mul_vec3(turned rotation direction)
-          Standard\assert(math\fabs(turned[0]) < 1e-6)
-          Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
-          Standard\assert(math\fabs(turned[2]) < 1e-6)
+          math.linear\linmath\quat: rotation := [0.0, 0.0, 0.0, 1.0]
+          math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+          math.linear\quat_mul_vec3(turned rotation direction)
+          Standard\assert(math.fabs(turned[0]) < 1e-6)
+          Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
+          Standard\assert(math.fabs(turned[2]) < 1e-6)
           Standard\puts("turned direction = (0, 1, 0)")
           return: 0
   ```
@@ -2966,14 +2966,14 @@ Rotation representation, quaternion composition and interpolation.
 | `q`, `src`, `dest` | Source quaternion and copy destination; `identity` writes the identity quaternion. |
 | `count` | Number of quaternions in the array for `identity_array`. |
 
-- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29282)
+- [`math.linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29282)
 
   copy quaternion to another one
 
   **Call shape [`glm_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29282):**
 
   ```lm2
-  math\linear\cglm\quat_copy(input_q input_dest)
+  math.linear\cglm\quat_copy(input_q input_dest)
   ```
 
   **Implementation in header:** [quat.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-192) · [LMX adapter: math.lm2:29245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-29245)
@@ -2984,14 +2984,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29363)
+- [`math.linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29363)
 
   makes given quat to identity
 
   **Call shape [`glm_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29363):**
 
   ```lm2
-  math\linear\cglm\quat_identity(input_q)
+  math.linear\cglm\quat_identity(input_q)
   ```
 
   <a id="worked-capi_17358ef8cfa21d14"></a>
@@ -3001,7 +3001,7 @@ Rotation representation, quaternion composition and interpolation.
 
   ```lm2
   if: hasItem
-      math\linear\cglm\quat_identity(q)
+      math.linear\cglm\quat_identity(q)
       calls += 1
   ```
 
@@ -3015,14 +3015,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24098)
+- [`math.linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24098)
 
   make given quaternion array's each element identity quaternion
 
   **Call shape [`glm_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24098):**
 
   ```lm2
-  math\linear\cglm\quat_identity_array(input_q input_count)
+  math.linear\cglm\quat_identity_array(input_q input_count)
   ```
 
   **Implementation in header:** [quat.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-116) · [LMX adapter: math.lm2:24085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24085)
@@ -3033,14 +3033,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L23997)
+- [`math.linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L23997)
 
   inits quaternion with raw values
 
   **Call shape [`glm_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23997):**
 
   ```lm2
-  math\linear\cglm\quat_init(input_q input_x input_y input_z input_w)
+  math.linear\cglm\quat_init(input_q input_x input_y input_z input_w)
   ```
 
   **Implementation in header:** [quat.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-136) · [LMX adapter: math.lm2:23978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23978)
@@ -3051,14 +3051,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13610)
+- [`math.linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13610)
 
   Create quaternion from pointer
 
   **Call shape [`glm_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13610):**
 
   ```lm2
-  math\linear\cglm\quat_make(input_src input_dest)
+  math.linear\cglm\quat_make(input_src input_dest)
   ```
 
   **Implementation in header:** [quat.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-944) · [LMX adapter: math.lm2:13597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13597)
@@ -3069,12 +3069,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29256)
+- [`math.linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29256)
 
   **Call shape [`glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29256):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_copy(input_q input_dest)
+  math.linear\cglm\glmc_quat_copy(input_q input_dest)
   ```
 
   **C implementation:** [quat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-43)
@@ -3085,12 +3085,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29352)
+- [`math.linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29352)
 
   **Call shape [`glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29352):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_identity(input_q)
+  math.linear\cglm\glmc_quat_identity(input_q)
   ```
 
   **C implementation:** [quat.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-13)
@@ -3101,12 +3101,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24091)
+- [`math.linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24091)
 
   **Call shape [`glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24091):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_identity_array(input_q input_count)
+  math.linear\cglm\glmc_quat_identity_array(input_q input_count)
   ```
 
   **C implementation:** [quat.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-19)
@@ -3117,12 +3117,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23987)
+- [`math.linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23987)
 
   **Call shape [`glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23987):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
+  math.linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
   ```
 
   **C implementation:** [quat.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-25)
@@ -3133,12 +3133,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13603)
+- [`math.linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13603)
 
   **Call shape [`glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13603):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_make(input_src input_dest)
+  math.linear\cglm\glmc_quat_make(input_src input_dest)
   ```
 
   **C implementation:** [quat.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-241)
@@ -3149,12 +3149,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L24531)
+- [`math.linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L24531)
 
   **Call shape [`glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L24531):**
 
   ```lm2
-  math\linear\cglm\glms_quat_identity()
+  math.linear\cglm\glms_quat_identity()
   ```
 
   **Implementation in header:** [quat.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-82) · [LMX adapter: math.lm2:24526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24526)
@@ -3165,12 +3165,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24287)
+- [`math.linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24287)
 
   **Call shape [`glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24287):**
 
   ```lm2
-  math\linear\cglm\glms_quat_identity_array(input_q input_count)
+  math.linear\cglm\glms_quat_identity_array(input_q input_count)
   ```
 
   **Implementation in header:** [quat.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-98) · [LMX adapter: math.lm2:24279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24279)
@@ -3181,12 +3181,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10041)
+- [`math.linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10041)
 
   **Call shape [`glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10041):**
 
   ```lm2
-  math\linear\cglm\glms_quat_init(input_x input_y input_z input_w)
+  math.linear\cglm\glms_quat_init(input_x input_y input_z input_w)
   ```
 
   **Implementation in header:** [quat.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-118) · [LMX adapter: math.lm2:10029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10029)
@@ -3197,12 +3197,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9028)
+- [`math.linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9028)
 
   **Call shape [`glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9028):**
 
   ```lm2
-  math\linear\cglm\glms_quat_make(input_src)
+  math.linear\cglm\glms_quat_make(input_src)
   ```
 
   **Implementation in header:** [quat.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-595) · [LMX adapter: math.lm2:9022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9022)
@@ -3213,12 +3213,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L34363)
+- [`math.linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L34363)
 
   **Call shape [`quat_identity`](../../docs/core_catalog/bindings/math.lm2#L34363):**
 
   ```lm2
-  math\linear\linmath\quat_identity(input_q)
+  math.linear\linmath\quat_identity(input_q)
   ```
 
   **Implementation in header:** [linmath.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-449) · [LMX adapter: math.lm2:34359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34359)
@@ -3238,14 +3238,14 @@ Rotation representation, quaternion composition and interpolation.
 | `t` | Interpolation parameter: 0 selects the first quaternion, 1 the second. |
 | `dest` | Interpolation destination; `glms_*` returns it by value. |
 
-- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24197)
+- [`math.linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24197)
 
   interpolates between two quaternions using linear interpolation (LERP)
 
   **Call shape [`glm_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24197):**
 
   ```lm2
-  math\linear\cglm\quat_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_lerp(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-659) · [LMX adapter: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24171)
@@ -3256,14 +3256,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24206)
+- [`math.linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24206)
 
   interpolates between two quaternions using linear interpolation (LERP)
 
   **Call shape [`glm_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24206):**
 
   ```lm2
-  math\linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-674) · [LMX adapter: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24171)
@@ -3274,14 +3274,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24216)
+- [`math.linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24216)
 
   interpolates between two quaternions taking the shortest rotation path using normalized linear interpolation (NLERP)
 
   **Call shape [`glm_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24216):**
 
   ```lm2
-  math\linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-690) · [LMX adapter: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24171)
@@ -3292,14 +3292,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24225)
+- [`math.linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24225)
 
   interpolates between two quaternions using spherical linear interpolation (SLERP)
 
   **Call shape [`glm_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24225):**
 
   ```lm2
-  math\linear\cglm\quat_slerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_slerp(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-712) · [LMX adapter: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24171)
@@ -3310,14 +3310,14 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24234)
+- [`math.linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24234)
 
   interpolates between two quaternions using spherical linear interpolation (SLERP) and always takes the long path
 
   **Call shape [`glm_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24234):**
 
   ```lm2
-  math\linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [quat.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=en#line-757) · [LMX adapter: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24171)
@@ -3328,12 +3328,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24180)
+- [`math.linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24180)
 
   **Call shape [`glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24180):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [quat.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-169)
@@ -3344,12 +3344,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24188)
+- [`math.linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24188)
 
   **Call shape [`glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24188):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [quat.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-175)
@@ -3360,12 +3360,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24247)
+- [`math.linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24247)
 
   **Call shape [`glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24247):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
   ```
 
   **C implementation:** [quat.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-181)
@@ -3376,12 +3376,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24255)
+- [`math.linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24255)
 
   **Call shape [`glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24255):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
   ```
 
   **C implementation:** [quat.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-187)
@@ -3392,12 +3392,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24263)
+- [`math.linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24263)
 
   **Call shape [`glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24263):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
   ```
 
   **C implementation:** [quat.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=en#line-193)
@@ -3408,12 +3408,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24323)
+- [`math.linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24323)
 
   **Call shape [`glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24323):**
 
   ```lm2
-  math\linear\cglm\glms_quat_lerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_lerp(input_from input_to input_t)
   ```
 
   <a id="worked-capi_71b3229d8e8a0452"></a>
@@ -3423,12 +3423,12 @@ Rotation representation, quaternion composition and interpolation.
 
   ```lm2
   ReadGlmsQuatLerp:
-      math\linear\cglm\versors: from
-      math\linear\cglm\versors: to
+      math.linear\cglm\versors: from
+      math.linear\cglm\versors: to
       float: t
-      return: math\linear\cglm\versors
+      return: math.linear\cglm\versors
       run:
-          return: math\linear\cglm\glms_quat_lerp(from to t)
+          return: math.linear\cglm\glms_quat_lerp(from to t)
   ```
 
   Calling `run` yields a `versors` value that another method of the same input type can receive.
@@ -3441,12 +3441,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24331)
+- [`math.linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24331)
 
   **Call shape [`glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24331):**
 
   ```lm2
-  math\linear\cglm\glms_quat_lerpc(input_from input_to input_t)
+  math.linear\cglm\glms_quat_lerpc(input_from input_to input_t)
   ```
 
   **Implementation in header:** [quat.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-420) · [LMX adapter: math.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24315)
@@ -3457,12 +3457,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24341)
+- [`math.linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24341)
 
   **Call shape [`glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24341):**
 
   ```lm2
-  math\linear\cglm\glms_quat_nlerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_nlerp(input_from input_to input_t)
   ```
 
   **Implementation in header:** [quat.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-438) · [LMX adapter: math.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24315)
@@ -3473,12 +3473,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24349)
+- [`math.linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24349)
 
   **Call shape [`glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24349):**
 
   ```lm2
-  math\linear\cglm\glms_quat_slerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_slerp(input_from input_to input_t)
   ```
 
   **Implementation in header:** [quat.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-455) · [LMX adapter: math.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24315)
@@ -3489,12 +3489,12 @@ Rotation representation, quaternion composition and interpolation.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Quaternion](https://en.wikipedia.org/wiki/Quaternion) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24357)
+- [`math.linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24357)
 
   **Call shape [`glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24357):**
 
   ```lm2
-  math\linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
+  math.linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
   ```
 
   **Implementation in header:** [quat.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=en#line-472) · [LMX adapter: math.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24315)

@@ -258,13 +258,13 @@ Room:
     control:
         int: enabled := 0
         toggle:
-            node\int\enabled := 1 - node\int\enabled
+            up.int\enabled := 1 - up.int\enabled
             notify(event := 1)
     ---
     fan:
         int: running := 0
         stop:
-            node\int\running := 0
+            up.int\running := 0
             notify(event := 2)
     ---
     int: event

@@ -33,7 +33,7 @@ BufferMake:
     int: steps
     return: @
     make:
-        throws: InvalidSteps InvalidCell copy(@sys\resize\throws)
+        throws: InvalidSteps InvalidCell copy(@sys.resize\throws)
         if: steps < 0
             throw: InvalidSteps()
         int: i := 0
@@ -42,7 +42,7 @@ BufferMake:
                 throw: InvalidCell()
             i += 1
         []int: current := [copy(cells)], next := []
-        sys\resize(next, length(cells))
+        sys.resize(next, length(cells))
         @: state := (merge(@Buffers, ()))
         state\@\current := @current
         state\@\next := @next

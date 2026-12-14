@@ -22,15 +22,15 @@ ProjectionMessage:
     return: int
     apply:
         throws: Gap
-        if: seq <= node\int\last
+        if: seq <= up.int\last
             return: query()
-        if: seq != node\int\last + 1
+        if: seq != up.int\last + 1
             throw: Gap()
-        node\int\total += delta
-        node\int\last := seq
+        up.int\total += delta
+        up.int\last := seq
         return: query()
     query:
-        return: node\int\total
+        return: up.int\total
 ```
 
 One Message owns total/last. The seq/delta parameters arrive through Message or HTTP intake; apply modifies only its own graph. Returning query does not scan the source log.

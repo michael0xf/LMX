@@ -155,7 +155,7 @@
       "id": "006_inactive_intermediate",
       "source": "006_inactive_intermediate.lm3",
       "title_ru": "Пропуск неактивного промежуточного DATA",
-      "note_ru": "Вызов Middle\\Deep\\read пропускает неактивное DATA Middle. Если бы сработал инициализатор unused, метод Probe\\initialize увеличил бы счётчик через node\\int\\evaluations.",
+      "note_ru": "Вызов Middle\\Deep\\read пропускает неактивное DATA Middle. Если бы сработал инициализатор unused, метод Probe\\initialize увеличил бы счётчик через up.int\\evaluations.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {

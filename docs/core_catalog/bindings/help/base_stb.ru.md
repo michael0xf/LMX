@@ -980,7 +980,7 @@ extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunar
 **Форма вызова [`stb_perlin_fbm_noise3`](../math.lm2#L39900):**
 
 ```lm2
-math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+math.stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 **Реализация в заголовке:** [stb_perlin.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-445) · [Адаптер LMX: math.lm2:39889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39889)
@@ -1015,7 +1015,7 @@ extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int 
 **Форма вызова [`stb_perlin_noise3`](../math.lm2#L39926):**
 
 ```lm2
-math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
+math.stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
 ```
 
 **Реализация в заголовке:** [stb_perlin.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-410) · [Адаптер LMX: math.lm2:39915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39915)
@@ -1054,7 +1054,7 @@ extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x
 **Форма вызова [`stb_perlin_noise3_derivatives`](../math.lm2#L39964):**
 
 ```lm2
-math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
+math.stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
 ```
 
 **Реализация в заголовке:** [stb_perlin.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-367) · [Адаптер LMX: math.lm2:39948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39948)
@@ -1090,7 +1090,7 @@ extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap ,
 **Форма вызова [`stb_perlin_noise3_seed`](../math.lm2#L39943):**
 
 ```lm2
-math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+math.stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 **Реализация в заголовке:** [stb_perlin.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-415) · [Адаптер LMX: math.lm2:39931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39931)
@@ -1126,7 +1126,7 @@ extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int 
 **Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L39982):**
 
 ```lm2
-math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+math.stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 **Реализация в заголовке:** [stb_perlin.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-420) · [Адаптер LMX: math.lm2:39969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39969)
@@ -1162,7 +1162,7 @@ extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacun
 **Форма вызова [`stb_perlin_ridge_noise3`](../math.lm2#L39884):**
 
 ```lm2
-math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
+math.stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
 ```
 
 **Реализация в заголовке:** [stb_perlin.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-425) · [Адаптер LMX: math.lm2:39872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39872)
@@ -1197,7 +1197,7 @@ extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float 
 **Форма вызова [`stb_perlin_turbulence_noise3`](../math.lm2#L39910):**
 
 ```lm2
-math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+math.stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 <a id="worked-capi_8740dbae905613df"></a>
@@ -1207,7 +1207,7 @@ math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity i
 
 ```lm2
 float:
-    observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+    observed := math.stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
     difference := observed - reference
 ```
 

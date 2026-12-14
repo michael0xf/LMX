@@ -6,7 +6,7 @@ Optimization — the libLBFGS library.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\optimize`.
+Group: `math.optimize`.
 
 L-BFGS minimizes a multivariable function using its value and gradient. Supply an initial vector, parameters and a synchronous value-and-gradient method, then inspect the resulting vector and completion code.
 
@@ -25,7 +25,7 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 | `param`, `ptr_fx` | Stopping/line-search parameters and final objective-value destination. |
 | `err` | Completion code to obtain its textual description. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L37566)
+- [`math.optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L37566)
 
   Start a L-BFGS optimization.
 
@@ -36,7 +36,7 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   **Call shape [`lbfgs`](../../docs/core_catalog/bindings/math.lm2#L37566):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
+  math.optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
   ```
 
   **C implementation:** [lbfgs.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-249)
@@ -59,18 +59,18 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   QuadraticMinimum:
       return: int
       run:
-          @math\optimize\liblbfgs\lbfgsfloatval_t: x := math\optimize\lbfgs_malloc(2)
-          math\optimize\liblbfgs\lbfgsfloatval_t: value
+          @math.optimize\liblbfgs\lbfgsfloatval_t: x := math.optimize\lbfgs_malloc(2)
+          math.optimize\liblbfgs\lbfgsfloatval_t: value
           Standard\assert(x != 0)
           x[0] := 0
           x[1] := 0
-          math\optimize\liblbfgs\lbfgs_parameter_t: parameters
-          math\optimize\lbfgs_parameter_init(@parameters)
-          int: status := math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+          math.optimize\liblbfgs\lbfgs_parameter_t: parameters
+          math.optimize\lbfgs_parameter_init(@parameters)
+          int: status := math.optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
           Standard\assert(status = LbfgsNative\success())
-          Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
+          Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
           Standard\assert(value < 1e-12)
-          math\optimize\lbfgs_free(x)
+          math.optimize\lbfgs_free(x)
           Standard\puts("minimum = (3, -2); objective < 1e-12")
           return: 0
   ```
@@ -79,14 +79,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=en&ref=main#line-1)
 
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37586)
+- [`math.optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37586)
 
   Free an array of variables.
 
   **Call shape [`lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37586):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_free(input_x)
+  math.optimize\liblbfgs\lbfgs_free(input_x)
   ```
 
   **C implementation:** [lbfgs.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-239)
@@ -97,14 +97,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [C source: lbfgs.h:516 (liblbfgs: lbfgs_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-516) · [LMX adapter: math.lm2:37581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37581)
 
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37482)
+- [`math.optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37482)
 
   Allocate an array for variables.
 
   **Call shape [`lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37482):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_malloc(input_n)
+  math.optimize\liblbfgs\lbfgs_malloc(input_n)
   ```
 
   <a id="worked-capi_8e3faacc08ad183c"></a>
@@ -113,7 +113,7 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   Save the address returned by `lbfgs_malloc` and check it before accessing the data.
 
   ```lm2
-  @math\optimize\liblbfgs\lbfgsfloatval_t: address := math\optimize\liblbfgs\lbfgs_malloc(n)
+  @math.optimize\liblbfgs\lbfgsfloatval_t: address := math.optimize\liblbfgs\lbfgs_malloc(n)
   int: hasAddress := address != 0
   ```
 
@@ -138,14 +138,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [C source: lbfgs.h:508 (liblbfgs: lbfgs_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-508) · [LMX adapter: math.lm2:37476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37476)
 
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37576)
+- [`math.optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37576)
 
   Initialize L-BFGS parameters to the default values.
 
   **Call shape [`lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37576):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
+  math.optimize\liblbfgs\lbfgs_parameter_init(input_param)
   ```
 
   <details>
@@ -164,14 +164,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [C source: lbfgs.h:495 (liblbfgs: lbfgs_parameter_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-495) · [LMX adapter: math.lm2:37571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37571)
 
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37472)
+- [`math.optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37472)
 
   Get string description of an lbfgs() return code.
 
   **Call shape [`lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37472):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_strerror(input_err)
+  math.optimize\liblbfgs\lbfgs_strerror(input_err)
   ```
 
   **C implementation:** [lbfgs.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-647)
@@ -189,16 +189,16 @@ Minimize the sum of 16 squares. Start at a zero vector from `lbfgs_malloc`. The 
 
 ```lm2
 AtMinimum:
-    @math\optimize\liblbfgs\lbfgsfloatval_t: point
-    @math\optimize\liblbfgs\lbfgsfloatval_t: value
-    math\optimize\liblbfgs\lbfgs_evaluate_t: evaluate
-    math\optimize\liblbfgs\lbfgs_progress_t: progress
+    @math.optimize\liblbfgs\lbfgsfloatval_t: point
+    @math.optimize\liblbfgs\lbfgsfloatval_t: value
+    math.optimize\liblbfgs\lbfgs_evaluate_t: evaluate
+    math.optimize\liblbfgs\lbfgs_progress_t: progress
     @: context
-    @math\optimize\liblbfgs\lbfgs_parameter_t: options
+    @math.optimize\liblbfgs\lbfgs_parameter_t: options
     return: int
     run:
         int: count := 16
-        return: math\optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
+        return: math.optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
 ```
 
 Code 2 means the initial point is already a minimum. The sum is zero. Release the vector with `lbfgs_free`.

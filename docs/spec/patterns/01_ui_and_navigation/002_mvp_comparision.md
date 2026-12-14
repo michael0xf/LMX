@@ -21,7 +21,7 @@ Screen:
         shown := 0
         value
     show:
-        node\int\shown := value
+        up.int\shown := value
 
 Presenter:
     @: model := @Model, view := @Screen

@@ -9,16 +9,16 @@
 
 ```lm2
 AtMinimum:
-    @math\optimize\liblbfgs\lbfgsfloatval_t: point
-    @math\optimize\liblbfgs\lbfgsfloatval_t: value
-    math\optimize\liblbfgs\lbfgs_evaluate_t: evaluate
-    math\optimize\liblbfgs\lbfgs_progress_t: progress
+    @math.optimize\liblbfgs\lbfgsfloatval_t: point
+    @math.optimize\liblbfgs\lbfgsfloatval_t: value
+    math.optimize\liblbfgs\lbfgs_evaluate_t: evaluate
+    math.optimize\liblbfgs\lbfgs_progress_t: progress
     @: context
-    @math\optimize\liblbfgs\lbfgs_parameter_t: options
+    @math.optimize\liblbfgs\lbfgs_parameter_t: options
     return: int
     run:
         int: count := 16
-        return: math\optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
+        return: math.optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
 ```
 
 Код 2 означает, что минимум достигнут уже в начальной точке. Сумма равна нулю. Освободите точку через `lbfgs_free`.
@@ -67,7 +67,7 @@ int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evalu
 **Форма вызова [`lbfgs`](../math.lm2#L37566):**
 
 ```lm2
-math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
+math.optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
 ```
 
 **Реализация C:** [lbfgs.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-249)
@@ -88,18 +88,18 @@ include: "../bindings/extensions/knowledge_extra_liblbfgs.lm2"
 QuadraticMinimum:
     return: int
     run:
-        @math\optimize\liblbfgs\lbfgsfloatval_t: x := math\optimize\lbfgs_malloc(2)
-        math\optimize\liblbfgs\lbfgsfloatval_t: value
+        @math.optimize\liblbfgs\lbfgsfloatval_t: x := math.optimize\lbfgs_malloc(2)
+        math.optimize\liblbfgs\lbfgsfloatval_t: value
         Standard\assert(x != 0)
         x[0] := 0
         x[1] := 0
-        math\optimize\liblbfgs\lbfgs_parameter_t: parameters
-        math\optimize\lbfgs_parameter_init(@parameters)
-        int: status := math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+        math.optimize\liblbfgs\lbfgs_parameter_t: parameters
+        math.optimize\lbfgs_parameter_init(@parameters)
+        int: status := math.optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
         Standard\assert(status = LbfgsNative\success())
-        Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
+        Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
         Standard\assert(value < 1e-12)
-        math\optimize\lbfgs_free(x)
+        math.optimize\lbfgs_free(x)
         Standard\puts("minimum = (3, -2); objective < 1e-12")
         return: 0
 ```
@@ -129,7 +129,7 @@ void lbfgs_free ( lbfgsfloatval_t * x )
 **Форма вызова [`lbfgs_free`](../math.lm2#L37586):**
 
 ```lm2
-math\optimize\liblbfgs\lbfgs_free(input_x)
+math.optimize\liblbfgs\lbfgs_free(input_x)
 ```
 
 **Реализация C:** [lbfgs.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-239)
@@ -161,7 +161,7 @@ lbfgsfloatval_t * lbfgs_malloc ( int n )
 **Форма вызова [`lbfgs_malloc`](../math.lm2#L37482):**
 
 ```lm2
-math\optimize\liblbfgs\lbfgs_malloc(input_n)
+math.optimize\liblbfgs\lbfgs_malloc(input_n)
 ```
 
 <a id="worked-capi_8e3faacc08ad183c"></a>
@@ -170,7 +170,7 @@ math\optimize\liblbfgs\lbfgs_malloc(input_n)
 Сохраним адрес, возвращённый `lbfgs_malloc`, и проверим его перед обращением к данным.
 
 ```lm2
-@math\optimize\liblbfgs\lbfgsfloatval_t: address := math\optimize\liblbfgs\lbfgs_malloc(n)
+@math.optimize\liblbfgs\lbfgsfloatval_t: address := math.optimize\liblbfgs\lbfgs_malloc(n)
 int: hasAddress := address != 0
 ```
 
@@ -211,7 +211,7 @@ void lbfgs_parameter_init ( lbfgs_parameter_t * param )
 **Форма вызова [`lbfgs_parameter_init`](../math.lm2#L37576):**
 
 ```lm2
-math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
+math.optimize\liblbfgs\lbfgs_parameter_init(input_param)
 ```
 
 <details>
@@ -250,7 +250,7 @@ const char * lbfgs_strerror ( int err )
 **Форма вызова [`lbfgs_strerror`](../math.lm2#L37472):**
 
 ```lm2
-math\optimize\liblbfgs\lbfgs_strerror(input_err)
+math.optimize\liblbfgs\lbfgs_strerror(input_err)
 ```
 
 **Реализация C:** [lbfgs.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-647)

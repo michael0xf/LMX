@@ -16,7 +16,7 @@ It demonstrates separation of roles and reading on demand. Observer subscription
 Model:
     int: count := 5
     increment:
-        node\int\count += 1
+        up.int\count += 1
 
 View:
     @: model := @Model
@@ -37,7 +37,7 @@ Demo:
         return: View\render()
 ```
 
-Call `Demo\run()`. The model state changes through explicit node\count. Model, View, and Controller belong to one sequential Message.
+Call `Demo\run()`. The model state changes through explicit up.count. Model, View, and Controller belong to one sequential Message.
 
 [Separate listing](examples/lmx/001_mvc.lm3)
 

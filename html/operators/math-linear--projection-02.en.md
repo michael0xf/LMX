@@ -6,7 +6,7 @@ Cameras and projections — the cglm library.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\linear`.
+Group: `math.linear`.
 
 A view matrix defines the camera placement; a projection matrix maps camera space to clip space. The `lh` and `rh` suffixes select left- and right-handed coordinates; `zo` and `no` select depth ranges `[0, 1]` and `[-1, 1]`.
 
@@ -28,7 +28,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `eye`, `center` | Camera position and target point: two three-component vectors. |
 | `dir`, `up` | Viewing direction instead of a target point, and the up direction. |
 
-- [`math\linear\glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27497)
+- [`math.linear\glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27497)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -37,7 +37,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27497):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_lh_zo(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_lh_zo(input_eye input_dir)
   ```
 
   <a id="worked-capi_09740d3b64c3e7a9"></a>
@@ -47,11 +47,11 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   ReadGlmsLookAnyupLhZo:
-      math\linear\cglm\vec3s: eye
-      math\linear\cglm\vec3s: dir
-      return: math\linear\cglm\mat4s
+      math.linear\cglm\vec3s: eye
+      math.linear\cglm\vec3s: dir
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_look_anyup_lh_zo(eye dir)
+          return: math.linear\cglm\glms_look_anyup_lh_zo(eye dir)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -72,7 +72,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27505)
+- [`math.linear\glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27505)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -81,7 +81,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27505):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
   ```
 
   <details>
@@ -100,7 +100,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27513)
+- [`math.linear\glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27513)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -109,7 +109,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27513):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
   ```
 
   <details>
@@ -128,7 +128,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27535)
+- [`math.linear\glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27535)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -137,7 +137,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27535):**
 
   ```lm2
-  math\linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
   ```
 
   <details>
@@ -159,7 +159,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27544)
+- [`math.linear\glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27544)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -168,7 +168,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27544):**
 
   ```lm2
-  math\linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
   ```
 
   <details>
@@ -190,7 +190,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27553)
+- [`math.linear\glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27553)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -199,7 +199,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27553):**
 
   ```lm2
-  math\linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
   ```
 
   <details>
@@ -221,7 +221,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27562)
+- [`math.linear\glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27562)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -230,7 +230,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27562):**
 
   ```lm2
-  math\linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
   ```
 
   <details>
@@ -252,7 +252,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L27433)
+- [`math.linear\glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L27433)
 
   set up view matrix
 
@@ -261,7 +261,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L27433):**
 
   ```lm2
-  math\linear\cglm\glms_lookat(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat(input_eye input_center input_up)
   ```
 
   <details>
@@ -280,7 +280,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27442)
+- [`math.linear\glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27442)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -289,7 +289,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27442):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
   ```
 
   <details>
@@ -308,7 +308,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27451)
+- [`math.linear\glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27451)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -317,7 +317,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27451):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
   ```
 
   <details>
@@ -336,7 +336,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27460)
+- [`math.linear\glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27460)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -345,7 +345,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27460):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
   ```
 
   <details>
@@ -364,7 +364,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27469)
+- [`math.linear\glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27469)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -373,7 +373,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27469):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
   ```
 
   <details>
@@ -401,7 +401,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `aspect` | Vertical field of view in radians and width-to-height ratio. |
 | `box`, `padding`, `size` | `box` contains the minimum and maximum AABB corners; `padding` expands its bounds. `size` sets volume size in `_default_s` forms. |
 
-- [`math\linear\glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9454)
+- [`math.linear\glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9454)
 
   set up orthographic projection matrix
 
@@ -410,7 +410,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9454):**
 
   ```lm2
-  math\linear\cglm\glms_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [cam.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-127) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -421,7 +421,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27863)
+- [`math.linear\glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27863)
 
   set up orthographic projection matrix using bounding box
 
@@ -430,7 +430,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27863):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb(input_box)
+  math.linear\cglm\glms_ortho_aabb(input_box)
   ```
 
   <a id="worked-capi_cb08f8681bfadbe0"></a>
@@ -440,10 +440,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   ReadGlmsOrthoAabb:
-      @[]math\linear\cglm\vec3s: box
-      return: math\linear\cglm\mat4s
+      @[]math.linear\cglm\vec3s: box
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_ortho_aabb(box)
+          return: math.linear\cglm\glms_ortho_aabb(box)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -463,7 +463,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27871)
+- [`math.linear\glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27871)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -472,7 +472,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27871):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_lh_no(input_box)
+  math.linear\cglm\glms_ortho_aabb_lh_no(input_box)
   ```
 
   <details>
@@ -490,7 +490,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27879)
+- [`math.linear\glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27879)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -499,7 +499,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27879):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_lh_zo(input_box)
+  math.linear\cglm\glms_ortho_aabb_lh_zo(input_box)
   ```
 
   <details>
@@ -517,7 +517,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L22430)
+- [`math.linear\glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L22430)
 
   set up orthographic projection matrix using bounding box
 
@@ -526,7 +526,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L22430):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p(input_box input_padding)
   ```
 
   <details>
@@ -544,7 +544,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22439)
+- [`math.linear\glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22439)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -553,7 +553,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22439):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
   ```
 
   <details>
@@ -571,7 +571,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22448)
+- [`math.linear\glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22448)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -580,7 +580,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22448):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
   ```
 
   <details>
@@ -598,7 +598,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22457)
+- [`math.linear\glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22457)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -607,7 +607,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22457):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
   ```
 
   <details>
@@ -625,7 +625,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22466)
+- [`math.linear\glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22466)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -634,7 +634,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22466):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
   ```
 
   <details>
@@ -652,7 +652,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L22474)
+- [`math.linear\glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L22474)
 
   set up orthographic projection matrix using bounding box
 
@@ -661,7 +661,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L22474):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
   ```
 
   <details>
@@ -679,7 +679,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22483)
+- [`math.linear\glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22483)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -688,7 +688,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L22483):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
   ```
 
   <details>
@@ -706,7 +706,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22492)
+- [`math.linear\glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22492)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -715,7 +715,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L22492):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
   ```
 
   <details>
@@ -733,7 +733,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22501)
+- [`math.linear\glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22501)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -742,7 +742,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L22501):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
   ```
 
   <details>
@@ -760,7 +760,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22510)
+- [`math.linear\glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22510)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -769,7 +769,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L22510):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
   ```
 
   <details>
@@ -787,7 +787,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27887)
+- [`math.linear\glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27887)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -796,7 +796,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27887):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_rh_no(input_box)
+  math.linear\cglm\glms_ortho_aabb_rh_no(input_box)
   ```
 
   <details>
@@ -814,7 +814,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27895)
+- [`math.linear\glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27895)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -823,7 +823,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27895):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_rh_zo(input_box)
+  math.linear\cglm\glms_ortho_aabb_rh_zo(input_box)
   ```
 
   <details>
@@ -841,7 +841,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L9167)
+- [`math.linear\glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L9167)
 
   set up unit orthographic projection matrix
 
@@ -850,7 +850,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L9167):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default(input_aspect)
+  math.linear\cglm\glms_ortho_default(input_aspect)
   ```
 
   **Implementation in header:** [cam.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-217) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -861,7 +861,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9174)
+- [`math.linear\glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9174)
 
   set up unit orthographic projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -870,7 +870,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9174):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_lh_no(input_aspect)
+  math.linear\cglm\glms_ortho_default_lh_no(input_aspect)
   ```
 
   **Implementation in header:** [ortho_lh_no.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-131) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -881,7 +881,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9181)
+- [`math.linear\glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9181)
 
   set up unit orthographic projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -890,7 +890,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9181):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_lh_zo(input_aspect)
+  math.linear\cglm\glms_ortho_default_lh_zo(input_aspect)
   ```
 
   **Implementation in header:** [ortho_lh_zo.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-131) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -901,7 +901,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9188)
+- [`math.linear\glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9188)
 
   set up unit orthographic projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -910,7 +910,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9188):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_rh_no(input_aspect)
+  math.linear\cglm\glms_ortho_default_rh_no(input_aspect)
   ```
 
   **Implementation in header:** [ortho_rh_no.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-131) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -921,7 +921,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9195)
+- [`math.linear\glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9195)
 
   set up unit orthographic projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -930,7 +930,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9195):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_rh_zo(input_aspect)
+  math.linear\cglm\glms_ortho_default_rh_zo(input_aspect)
   ```
 
   **Implementation in header:** [ortho_rh_zo.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-131) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -941,7 +941,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L9120)
+- [`math.linear\glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L9120)
 
   set up orthographic projection matrix with given CUBE size
 
@@ -950,7 +950,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L9120):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s(input_aspect input_size)
   ```
 
   **Implementation in header:** [cam.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-238) · [LMX adapter: math.lm2:9112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9112)
@@ -961,7 +961,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9129)
+- [`math.linear\glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9129)
 
   set up orthographic projection matrix with given CUBE size with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -970,7 +970,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9129):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_lh_no(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_lh_no(input_aspect input_size)
   ```
 
   **Implementation in header:** [ortho_lh_no.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-148) · [LMX adapter: math.lm2:9112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9112)
@@ -981,7 +981,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9138)
+- [`math.linear\glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9138)
 
   set up orthographic projection matrix with given CUBE size with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -990,7 +990,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9138):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_lh_zo(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_lh_zo(input_aspect input_size)
   ```
 
   **Implementation in header:** [ortho_lh_zo.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-148) · [LMX adapter: math.lm2:9112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9112)
@@ -1001,7 +1001,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9147)
+- [`math.linear\glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9147)
 
   set up orthographic projection matrix with given CUBE size with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -1010,7 +1010,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9147):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_rh_no(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_rh_no(input_aspect input_size)
   ```
 
   **Implementation in header:** [ortho_rh_no.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-148) · [LMX adapter: math.lm2:9112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9112)
@@ -1021,7 +1021,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9156)
+- [`math.linear\glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9156)
 
   set up orthographic projection matrix with given CUBE size with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -1030,7 +1030,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9156):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_rh_zo(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_rh_zo(input_aspect input_size)
   ```
 
   **Implementation in header:** [ortho_rh_zo.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-148) · [LMX adapter: math.lm2:9112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9112)
@@ -1041,7 +1041,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9466)
+- [`math.linear\glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9466)
 
   set up orthographic projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -1050,7 +1050,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9466):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [ortho_lh_no.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-45) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -1061,7 +1061,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9478)
+- [`math.linear\glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9478)
 
   set up orthographic projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -1070,7 +1070,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9478):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [ortho_lh_zo.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-45) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -1081,7 +1081,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9490)
+- [`math.linear\glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9490)
 
   set up orthographic projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -1090,7 +1090,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9490):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [ortho_rh_no.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-45) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -1101,7 +1101,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9502)
+- [`math.linear\glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9502)
 
   set up orthographic projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -1110,7 +1110,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9502):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [ortho_rh_zo.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-45) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -1130,14 +1130,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `nearZ`, `farZ`, `top`, `bottom`, `left`, `right`, `dest` | Output locations for plane distances or the decomposed parameter array. |
 | `fovy` | Vertical field of view in radians when computing plane sizes. |
 
-- [`math\linear\glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L13188)
+- [`math.linear\glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L13188)
 
   returns aspect ratio of perspective projection
 
   **Call shape [`glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L13188):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect(input_proj)
+  math.linear\cglm\glms_persp_aspect(input_proj)
   ```
 
   **Implementation in header:** [cam.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-613) · [LMX adapter: math.lm2:13182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13182)
@@ -1148,14 +1148,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13194)
+- [`math.linear\glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13194)
 
   returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13194):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_lh_no(input_proj)
+  math.linear\cglm\glms_persp_aspect_lh_no(input_proj)
   ```
 
   **Implementation in header:** [persp_lh_no.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-291) · [LMX adapter: math.lm2:13182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13182)
@@ -1166,14 +1166,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13200)
+- [`math.linear\glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13200)
 
   returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13200):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_lh_zo(input_proj)
+  math.linear\cglm\glms_persp_aspect_lh_zo(input_proj)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-291) · [LMX adapter: math.lm2:13182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13182)
@@ -1184,14 +1184,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13206)
+- [`math.linear\glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13206)
 
   returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13206):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_rh_no(input_proj)
+  math.linear\cglm\glms_persp_aspect_rh_no(input_proj)
   ```
 
   **Implementation in header:** [persp_rh_no.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-291) · [LMX adapter: math.lm2:13182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13182)
@@ -1202,14 +1202,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13212)
+- [`math.linear\glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13212)
 
   returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13212):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_rh_zo(input_proj)
+  math.linear\cglm\glms_persp_aspect_rh_zo(input_proj)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-291) · [LMX adapter: math.lm2:13182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13182)
@@ -1220,14 +1220,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L19308)
+- [`math.linear\glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L19308)
 
   decomposes frustum values of perspective projection.
 
   **Call shape [`glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L19308):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [cam.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-436) · [LMX adapter: math.lm2:19296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19296)
@@ -1238,14 +1238,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L19079)
+- [`math.linear\glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L19079)
 
   decomposes far value of perspective projection.
 
   **Call shape [`glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L19079):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far(input_proj input_farZ)
   ```
 
   **Implementation in header:** [cam.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-552) · [LMX adapter: math.lm2:19072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19072)
@@ -1256,14 +1256,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19086)
+- [`math.linear\glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19086)
 
   decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19086):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_lh_no(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_lh_no(input_proj input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_no.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-248) · [LMX adapter: math.lm2:19072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19072)
@@ -1274,14 +1274,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19093)
+- [`math.linear\glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19093)
 
   decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19093):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_lh_zo(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_lh_zo(input_proj input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-248) · [LMX adapter: math.lm2:19072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19072)
@@ -1292,14 +1292,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19100)
+- [`math.linear\glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19100)
 
   decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19100):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_rh_no(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_rh_no(input_proj input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_no.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-248) · [LMX adapter: math.lm2:19072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19072)
@@ -1310,14 +1310,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19107)
+- [`math.linear\glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19107)
 
   decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19107):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_rh_zo(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_rh_zo(input_proj input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-248) · [LMX adapter: math.lm2:19072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19072)
@@ -1328,14 +1328,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19321)
+- [`math.linear\glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19321)
 
   decomposes frustum values of perspective projection. with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19321):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [persp_lh_no.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-162) · [LMX adapter: math.lm2:19296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19296)
@@ -1346,14 +1346,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19334)
+- [`math.linear\glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19334)
 
   decomposes frustum values of perspective projection. with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19334):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-162) · [LMX adapter: math.lm2:19296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19296)
@@ -1364,14 +1364,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L19118)
+- [`math.linear\glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L19118)
 
   decomposes near value of perspective projection.
 
   **Call shape [`glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L19118):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [cam.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-572) · [LMX adapter: math.lm2:19111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19111)
@@ -1382,14 +1382,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19125)
+- [`math.linear\glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19125)
 
   decomposes near value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19125):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_lh_no(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_lh_no(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [persp_lh_no.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-262) · [LMX adapter: math.lm2:19111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19111)
@@ -1400,14 +1400,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19132)
+- [`math.linear\glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19132)
 
   decomposes near value of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19132):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_lh_zo(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_lh_zo(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-262) · [LMX adapter: math.lm2:19111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19111)
@@ -1418,14 +1418,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19139)
+- [`math.linear\glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19139)
 
   decomposes near value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19139):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_rh_no(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_rh_no(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [persp_rh_no.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-262) · [LMX adapter: math.lm2:19111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19111)
@@ -1436,14 +1436,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19146)
+- [`math.linear\glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19146)
 
   decomposes near value of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19146):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_rh_zo(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_rh_zo(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-262) · [LMX adapter: math.lm2:19111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19111)
@@ -1454,14 +1454,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19347)
+- [`math.linear\glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19347)
 
   decomposes frustum values of perspective projection. with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19347):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [persp_rh_no.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-162) · [LMX adapter: math.lm2:19296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19296)
@@ -1472,14 +1472,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19360)
+- [`math.linear\glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19360)
 
   decomposes frustum values of perspective projection. with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19360):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-162) · [LMX adapter: math.lm2:19296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19296)
@@ -1490,14 +1490,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L19159)
+- [`math.linear\glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L19159)
 
   decomposes left and right values of perspective projection. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L19159):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [cam.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-482) · [LMX adapter: math.lm2:19151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19151)
@@ -1508,14 +1508,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19168)
+- [`math.linear\glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19168)
 
   decomposes left and right values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19168):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_lh_no(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_lh_no(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [persp_lh_no.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-196) · [LMX adapter: math.lm2:19151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19151)
@@ -1526,14 +1526,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19177)
+- [`math.linear\glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19177)
 
   decomposes left and right values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19177):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_lh_zo(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_lh_zo(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-196) · [LMX adapter: math.lm2:19151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19151)
@@ -1544,14 +1544,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19186)
+- [`math.linear\glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19186)
 
   decomposes left and right values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19186):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_rh_no(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_rh_no(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [persp_rh_no.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-196) · [LMX adapter: math.lm2:19151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19151)
@@ -1562,14 +1562,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19195)
+- [`math.linear\glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19195)
 
   decomposes left and right values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19195):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_rh_zo(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_rh_zo(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-196) · [LMX adapter: math.lm2:19151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19151)
@@ -1580,14 +1580,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L19255)
+- [`math.linear\glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L19255)
 
   decomposes top and bottom values of perspective projection. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L19255):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [cam.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-506) · [LMX adapter: math.lm2:19247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19247)
@@ -1598,14 +1598,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19264)
+- [`math.linear\glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19264)
 
   decomposes top and bottom values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19264):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_lh_no(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_lh_no(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [persp_lh_no.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-214) · [LMX adapter: math.lm2:19247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19247)
@@ -1616,14 +1616,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19273)
+- [`math.linear\glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19273)
 
   decomposes top and bottom values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19273):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-214) · [LMX adapter: math.lm2:19247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19247)
@@ -1634,14 +1634,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19282)
+- [`math.linear\glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19282)
 
   decomposes top and bottom values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19282):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_rh_no(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_rh_no(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [persp_rh_no.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-214) · [LMX adapter: math.lm2:19247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19247)
@@ -1652,14 +1652,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19291)
+- [`math.linear\glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19291)
 
   decomposes top and bottom values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19291):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-214) · [LMX adapter: math.lm2:19247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19247)
@@ -1670,14 +1670,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L19207)
+- [`math.linear\glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L19207)
 
   decomposes near and far values of perspective projection. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L19207):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [cam.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-530) · [LMX adapter: math.lm2:19199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19199)
@@ -1688,14 +1688,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19216)
+- [`math.linear\glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19216)
 
   decomposes near and far values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19216):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_no.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-232) · [LMX adapter: math.lm2:19199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19199)
@@ -1706,14 +1706,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19225)
+- [`math.linear\glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19225)
 
   decomposes near and far values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19225):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-232) · [LMX adapter: math.lm2:19199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19199)
@@ -1724,14 +1724,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19234)
+- [`math.linear\glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19234)
 
   decomposes near and far values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19234):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_no.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-232) · [LMX adapter: math.lm2:19199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19199)
@@ -1742,14 +1742,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19243)
+- [`math.linear\glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19243)
 
   decomposes near and far values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19243):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-232) · [LMX adapter: math.lm2:19199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19199)
@@ -1760,14 +1760,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L19035)
+- [`math.linear\glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L19035)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once
 
   **Call shape [`glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L19035):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv(input_proj input_dest)
   ```
 
   **Implementation in header:** [cam.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-460) · [LMX adapter: math.lm2:19028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19028)
@@ -1778,14 +1778,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19043)
+- [`math.linear\glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19043)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L19043):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_lh_no(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_lh_no(input_proj input_dest)
   ```
 
   **Implementation in header:** [persp_lh_no.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-180) · [LMX adapter: math.lm2:19028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19028)
@@ -1796,14 +1796,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19051)
+- [`math.linear\glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19051)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19051):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_lh_zo(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_lh_zo(input_proj input_dest)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-180) · [LMX adapter: math.lm2:19028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19028)
@@ -1814,14 +1814,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19059)
+- [`math.linear\glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19059)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19059):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_rh_no(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_rh_no(input_proj input_dest)
   ```
 
   **Implementation in header:** [persp_rh_no.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-180) · [LMX adapter: math.lm2:19028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19028)
@@ -1832,14 +1832,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19067)
+- [`math.linear\glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19067)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19067):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_rh_zo(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_rh_zo(input_proj input_dest)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-180) · [LMX adapter: math.lm2:19028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19028)
@@ -1850,14 +1850,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L13218)
+- [`math.linear\glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L13218)
 
   returns field of view angle along the Y-axis (in radians)
 
   **Call shape [`glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L13218):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy(input_proj)
+  math.linear\cglm\glms_persp_fovy(input_proj)
   ```
 
   <details>
@@ -1876,14 +1876,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13225)
+- [`math.linear\glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13225)
 
   returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13225):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_lh_no(input_proj)
+  math.linear\cglm\glms_persp_fovy_lh_no(input_proj)
   ```
 
   <details>
@@ -1902,14 +1902,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13232)
+- [`math.linear\glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13232)
 
   returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13232):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_lh_zo(input_proj)
+  math.linear\cglm\glms_persp_fovy_lh_zo(input_proj)
   ```
 
   <details>
@@ -1928,14 +1928,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13239)
+- [`math.linear\glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13239)
 
   returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13239):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_rh_no(input_proj)
+  math.linear\cglm\glms_persp_fovy_rh_no(input_proj)
   ```
 
   <details>
@@ -1954,14 +1954,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13246)
+- [`math.linear\glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13246)
 
   returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13246):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_rh_zo(input_proj)
+  math.linear\cglm\glms_persp_fovy_rh_zo(input_proj)
   ```
 
   <details>
@@ -1980,7 +1980,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18987)
+- [`math.linear\glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18987)
 
   returns sizes of near and far planes of perspective projection
 
@@ -1989,7 +1989,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18987):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes(input_proj input_fovy)
   ```
 
   <a id="worked-capi_dbf22ce736f6e7ae"></a>
@@ -1999,11 +1999,11 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   ReadGlmsPerspSizes:
-      math\linear\cglm\mat4s: proj
+      math.linear\cglm\mat4s: proj
       float: fovy
-      return: math\linear\cglm\vec4s
+      return: math.linear\cglm\vec4s
       run:
-          return: math\linear\cglm\glms_persp_sizes(proj fovy)
+          return: math.linear\cglm\glms_persp_sizes(proj fovy)
   ```
 
   Calling `run` yields a `vec4s` value that another method of the same input type can receive.
@@ -2016,7 +2016,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18996)
+- [`math.linear\glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18996)
 
   returns sizes of near and far planes of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2025,7 +2025,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18996):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_lh_no(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_lh_no(input_proj input_fovy)
   ```
 
   **Implementation in header:** [persp_lh_no.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-306) · [LMX adapter: math.lm2:18978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18978)
@@ -2036,7 +2036,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19005)
+- [`math.linear\glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19005)
 
   returns sizes of near and far planes of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -2045,7 +2045,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L19005):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_lh_zo(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_lh_zo(input_proj input_fovy)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-306) · [LMX adapter: math.lm2:18978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18978)
@@ -2056,7 +2056,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19014)
+- [`math.linear\glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19014)
 
   returns sizes of near and far planes of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2065,7 +2065,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L19014):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_rh_no(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_rh_no(input_proj input_fovy)
   ```
 
   **Implementation in header:** [persp_rh_no.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-306) · [LMX adapter: math.lm2:18978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18978)
@@ -2076,7 +2076,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19023)
+- [`math.linear\glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19023)
 
   returns sizes of near and far planes of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -2085,7 +2085,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L19023):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_rh_zo(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_rh_zo(input_proj input_fovy)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-306) · [LMX adapter: math.lm2:18978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18978)
@@ -2105,14 +2105,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `fovy`, `aspect` | Vertical field of view in radians and width-to-height ratio. |
 | `proj`, `deltaFar` | Existing projection matrix and the change to the far-plane distance in `persp_move_far`. |
 
-- [`math\linear\glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18942)
+- [`math.linear\glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18942)
 
   extend perspective projection matrix's far distance
 
   **Call shape [`glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18942):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2134,14 +2134,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18950)
+- [`math.linear\glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18950)
 
   extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18950):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2163,14 +2163,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18958)
+- [`math.linear\glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18958)
 
   extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18958):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2192,14 +2192,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18966)
+- [`math.linear\glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18966)
 
   extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18966):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2221,14 +2221,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18974)
+- [`math.linear\glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18974)
 
   extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18974):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2250,7 +2250,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9282)
+- [`math.linear\glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9282)
 
   set up perspective projection matrix
 
@@ -2259,7 +2259,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9282):**
 
   ```lm2
-  math\linear\cglm\glms_perspective(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [cam.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-261) · [LMX adapter: math.lm2:9272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9272)
@@ -2270,7 +2270,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L9202)
+- [`math.linear\glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L9202)
 
   set up perspective projection matrix with default near/far and angle values
 
@@ -2279,7 +2279,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L9202):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default(input_aspect)
+  math.linear\cglm\glms_perspective_default(input_aspect)
   ```
 
   **Implementation in header:** [cam.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-308) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -2290,7 +2290,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9210)
+- [`math.linear\glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9210)
 
   set up perspective projection matrix with default near/far and angle values with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2299,7 +2299,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9210):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_lh_no(input_aspect)
+  math.linear\cglm\glms_perspective_default_lh_no(input_aspect)
   ```
 
   **Implementation in header:** [persp_lh_no.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-119) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -2310,7 +2310,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9218)
+- [`math.linear\glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9218)
 
   set up perspective projection matrix with default near/far and angle values with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -2319,7 +2319,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9218):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_lh_zo(input_aspect)
+  math.linear\cglm\glms_perspective_default_lh_zo(input_aspect)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-119) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -2330,7 +2330,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9226)
+- [`math.linear\glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9226)
 
   set up perspective projection matrix with default near/far and angle values with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2339,7 +2339,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9226):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_rh_no(input_aspect)
+  math.linear\cglm\glms_perspective_default_rh_no(input_aspect)
   ```
 
   **Implementation in header:** [persp_rh_no.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-119) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -2350,7 +2350,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9234)
+- [`math.linear\glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9234)
 
   set up perspective projection matrix with default near/far and angle values with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -2359,7 +2359,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9234):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_rh_zo(input_aspect)
+  math.linear\cglm\glms_perspective_default_rh_zo(input_aspect)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-119) · [LMX adapter: math.lm2:9160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9160)
@@ -2370,7 +2370,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9292)
+- [`math.linear\glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9292)
 
   set up perspective projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2379,7 +2379,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9292):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_no.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-80) · [LMX adapter: math.lm2:9272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9272)
@@ -2390,7 +2390,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9302)
+- [`math.linear\glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9302)
 
   set up perspective projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -2399,7 +2399,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9302):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-80) · [LMX adapter: math.lm2:9272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9272)
@@ -2410,14 +2410,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18898)
+- [`math.linear\glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18898)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized
 
   **Call shape [`glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18898):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize(input_proj input_aspect)
   ```
 
   <a id="worked-capi_b527f48e4bbd3e13"></a>
@@ -2427,11 +2427,11 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   ReadGlmsPerspectiveResize:
-      math\linear\cglm\mat4s: proj
+      math.linear\cglm\mat4s: proj
       float: aspect
-      return: math\linear\cglm\mat4s
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_perspective_resize(proj aspect)
+          return: math.linear\cglm\glms_perspective_resize(proj aspect)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -2453,14 +2453,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18906)
+- [`math.linear\glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18906)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18906):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
   ```
 
   <details>
@@ -2480,14 +2480,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18914)
+- [`math.linear\glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18914)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18914):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
   ```
 
   <details>
@@ -2507,14 +2507,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18922)
+- [`math.linear\glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18922)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18922):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
   ```
 
   <details>
@@ -2534,14 +2534,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18930)
+- [`math.linear\glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18930)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18930):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
   ```
 
   <details>
@@ -2561,7 +2561,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9312)
+- [`math.linear\glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9312)
 
   set up perspective projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2570,7 +2570,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9312):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_no.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-80) · [LMX adapter: math.lm2:9272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9272)
@@ -2581,7 +2581,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9322)
+- [`math.linear\glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9322)
 
   set up perspective projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -2590,7 +2590,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9322):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-80) · [LMX adapter: math.lm2:9272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9272)
@@ -2610,7 +2610,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `m`, `invMat` | 4 × 4 transform; `invMat` is already inverted. |
 | `vp` | Viewport `[x, y, width, height]`. |
 
-- [`math\linear\glms_project`](../../docs/core_catalog/bindings/math.lm2#L22869)
+- [`math.linear\glms_project`](../../docs/core_catalog/bindings/math.lm2#L22869)
 
   map object coordinates to window coordinates
 
@@ -2619,7 +2619,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project`](../../docs/core_catalog/bindings/math.lm2#L22869):**
 
   ```lm2
-  math\linear\cglm\glms_project(input_pos input_m input_vp)
+  math.linear\cglm\glms_project(input_pos input_m input_vp)
   ```
 
   <details>
@@ -2642,7 +2642,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22878)
+- [`math.linear\glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22878)
 
   map object coordinates to window coordinates
 
@@ -2651,7 +2651,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22878):**
 
   ```lm2
-  math\linear\cglm\glms_project_no(input_pos input_m input_vp)
+  math.linear\cglm\glms_project_no(input_pos input_m input_vp)
   ```
 
   <details>
@@ -2671,7 +2671,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22804)
+- [`math.linear\glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22804)
 
   map object's z coordinate to window coordinates
 
@@ -2680,7 +2680,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22804):**
 
   ```lm2
-  math\linear\cglm\glms_project_z(input_v input_m)
+  math.linear\cglm\glms_project_z(input_v input_m)
   ```
 
   <a id="worked-capi_2626947d4b191f63"></a>
@@ -2690,7 +2690,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   float:
-      observed := math\linear\cglm\glms_project_z(v m)
+      observed := math.linear\cglm\glms_project_z(v m)
       difference := observed - reference
   ```
 
@@ -2716,7 +2716,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22812)
+- [`math.linear\glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22812)
 
   map object's z coordinate to window coordinates
 
@@ -2725,7 +2725,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22812):**
 
   ```lm2
-  math\linear\cglm\glms_project_z_no(input_v input_m)
+  math.linear\cglm\glms_project_z_no(input_v input_m)
   ```
 
   <details>
@@ -2745,7 +2745,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22820)
+- [`math.linear\glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22820)
 
   map object's z coordinate to window coordinates
 
@@ -2754,7 +2754,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22820):**
 
   ```lm2
-  math\linear\cglm\glms_project_z_zo(input_v input_m)
+  math.linear\cglm\glms_project_z_zo(input_v input_m)
   ```
 
   <details>
@@ -2774,7 +2774,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22887)
+- [`math.linear\glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22887)
 
   map object coordinates to window coordinates
 
@@ -2783,7 +2783,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22887):**
 
   ```lm2
-  math\linear\cglm\glms_project_zo(input_pos input_m input_vp)
+  math.linear\cglm\glms_project_zo(input_pos input_m input_vp)
   ```
 
   <details>
@@ -2803,7 +2803,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22896)
+- [`math.linear\glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22896)
 
   maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
 
@@ -2812,7 +2812,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22896):**
 
   ```lm2
-  math\linear\cglm\glms_unproject(input_pos input_m input_vp)
+  math.linear\cglm\glms_unproject(input_pos input_m input_vp)
   ```
 
   <details>
@@ -2846,7 +2846,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22836)
+- [`math.linear\glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22836)
 
   maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
 
@@ -2855,7 +2855,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22836):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
   ```
 
   <details>
@@ -2888,7 +2888,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22845)
+- [`math.linear\glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22845)
 
   maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
 
@@ -2897,7 +2897,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22845):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
   ```
 
   <details>
@@ -2930,7 +2930,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22854)
+- [`math.linear\glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22854)
 
   maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
 
@@ -2939,7 +2939,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22854):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)
   ```
 
   <details>

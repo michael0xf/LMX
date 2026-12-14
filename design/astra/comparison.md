@@ -80,7 +80,7 @@ target/actual/place/binding/admission/result contract; его зависимос
 | Canonical TYPE в types | Описание — system Structure, требующая header/storage/record construction |
 | Writer/restorer в records | Требуются TypeRef, размеры и выравнивание из types |
 | Admission и аналитический test | Требуется общий call/execution contract |
-| Полный sys\compile в translator | Нужны L1 backend, принимающий interpreter и installation/lifetime |
+| Полный `sys.compile` в translator | Нужны L1 backend, принимающий interpreter и installation/lifetime |
 | Arena и conversion context | Есть Message owner, хотя полный thread расположен в конце |
 
 Это не аргумент за монолит. Я предлагаю сохранить папки, но отделить **порядок объявления интерфейсов**, **инициализацию взаимосвязанной основы** и **приёмку законченных функций**.

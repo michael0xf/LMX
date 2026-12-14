@@ -10,4 +10,4 @@ Consumer:
         total := 0
         quantity
     receiveEvent:
-        node\int\total += quantity
+        up.int\total += quantity

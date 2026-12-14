@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\linear`.
+Группа: `math.linear`.
 
 Кватернион задаёт поворот и позволяет составлять повороты умножением. Порядок множителей определяет порядок преобразований. У cglm компоненты `versor` расположены как `(x, y, z, w)`; операции интерполяции используют собственные условия нормализации.
 
@@ -32,14 +32,14 @@
 | `m`, `M` | Матрица поворота; `m` — вход cglm-преобразования, в linmath `M` бывает назначением `mat4x4_from_quat` или источником `quat_from_mat4x4`. |
 | `dest`, `R` | Место для результата; у `glms_*` соответствующая структура возвращается значением. |
 
-- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22216)
+- [`math.linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22216)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z (поворот, тангаж, рыскание)
 
   **Форма вызова [`glm_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22216):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-488) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -50,14 +50,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22223)
+- [`math.linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22223)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z левой рукой (по тангажу, рысканью)
 
   **Форма вызова [`glm_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22223):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-38) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -68,14 +68,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22230)
+- [`math.linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22230)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z правой рукой (по тангажу, рысканию)
 
   **Форма вызова [`glm_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22230):**
 
   ```lm2
-  math\linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-37) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -86,14 +86,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22237)
+- [`math.linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22237)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y (шаг поворота относительно рыскания)
 
   **Форма вызова [`glm_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22237):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-505) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -104,14 +104,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22244)
+- [`math.linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22244)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y левой рукой (шаг поворота по рысканью)
 
   **Форма вызова [`glm_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22244):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-61) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -122,14 +122,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22251)
+- [`math.linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22251)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке x z y правой рукой (шаг поворота по рысканью)
 
   **Форма вызова [`glm_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22251):**
 
   ```lm2
-  math\linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-61) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -140,14 +140,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22258)
+- [`math.linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22258)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z (тангаж, крен, отклонение от курса)
 
   **Форма вызова [`glm_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22258):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-522) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -158,14 +158,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22265)
+- [`math.linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22265)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z левой рукой (тангаж, крен, отклонение от курса)
 
   **Форма вызова [`glm_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22265):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-84) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -176,14 +176,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22272)
+- [`math.linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22272)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z правой рукой (тангаж, крен, рыскание)
 
   **Форма вызова [`glm_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22272):**
 
   ```lm2
-  math\linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-85) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -194,14 +194,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22279)
+- [`math.linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22279)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x (по тангажу и рысканию)
 
   **Форма вызова [`glm_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22279):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-539) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -212,14 +212,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22286)
+- [`math.linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22286)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x левой рукой (по тангажу и рысканью)
 
   **Форма вызова [`glm_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22286):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-107) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -230,14 +230,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22293)
+- [`math.linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22293)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x правой рукой (по тангажу и рысканью)
 
   **Форма вызова [`glm_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22293):**
 
   ```lm2
-  math\linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-108) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -248,14 +248,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22300)
+- [`math.linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22300)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y (шаг крена по рысканью)
 
   **Форма вызова [`glm_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22300):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-556) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -266,14 +266,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22307)
+- [`math.linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22307)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y левой рукой (шаг крена по рысканию)
 
   **Форма вызова [`glm_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22307):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-130) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -284,14 +284,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22314)
+- [`math.linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22314)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y правой рукой (шаг крена по рысканию)
 
   **Форма вызова [`glm_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22314):**
 
   ```lm2
-  math\linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-132) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -302,14 +302,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22321)
+- [`math.linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22321)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x (поворот по тангажу по рысканию)
 
   **Форма вызова [`glm_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22321):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-573) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -320,14 +320,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22328)
+- [`math.linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22328)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x левой рукой (по тангажу по рысканию)
 
   **Форма вызова [`glm_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22328):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-153) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -338,14 +338,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22335)
+- [`math.linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22335)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке z y x правой рукой (рыскание по тангажу)
 
   **Форма вызова [`glm_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22335):**
 
   ```lm2
-  math\linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
+  math.linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-155) · [Адаптер LMX: math.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22209)
@@ -356,14 +356,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16688)
+- [`math.linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16688)
 
   преобразовать mat3 в кватернион
 
   **Форма вызова [`glm_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16688):**
 
   ```lm2
-  math\linear\cglm\mat3_quat(input_m input_dest)
+  math.linear\cglm\mat3_quat(input_m input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:16675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16675)
@@ -374,14 +374,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18666)
+- [`math.linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18666)
 
   преобразовать часть вращения mat4 в кватернион
 
   **Форма вызова [`glm_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18666):**
 
   ```lm2
-  math\linear\cglm\mat4_quat(input_m input_dest)
+  math.linear\cglm\mat4_quat(input_m input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-450) · [Адаптер LMX: math.lm2:18653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18653)
@@ -392,14 +392,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24042)
+- [`math.linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24042)
 
   преобразовать кватернион в mat3
 
   **Форма вызова [`glm_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24042):**
 
   ```lm2
-  math\linear\cglm\quat_mat3(input_q input_dest)
+  math.linear\cglm\quat_mat3(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-578) · [Адаптер LMX: math.lm2:24023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24023)
@@ -410,14 +410,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24049)
+- [`math.linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24049)
 
   преобразовать кватернион в mat3 (транспонированный)
 
   **Форма вызова [`glm_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24049):**
 
   ```lm2
-  math\linear\cglm\quat_mat3t(input_q input_dest)
+  math.linear\cglm\quat_mat3t(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-617) · [Адаптер LMX: math.lm2:24023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24023)
@@ -428,14 +428,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24073)
+- [`math.linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24073)
 
   преобразовать кватернион в mat4
 
   **Форма вызова [`glm_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24073):**
 
   ```lm2
-  math\linear\cglm\quat_mat4(input_q input_dest)
+  math.linear\cglm\quat_mat4(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-484) · [Адаптер LMX: math.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24054)
@@ -446,14 +446,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24080)
+- [`math.linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24080)
 
   преобразовать кватернион в mat4 (транспонированный)
 
   **Форма вызова [`glm_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24080):**
 
   ```lm2
-  math\linear\cglm\quat_mat4t(input_q input_dest)
+  math.linear\cglm\quat_mat4t(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-531) · [Адаптер LMX: math.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24054)
@@ -464,12 +464,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22341)
+- [`math.linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22341)
 
   **Форма вызова [`glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22341):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-67)
@@ -480,12 +480,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22347)
+- [`math.linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22347)
 
   **Форма вызова [`glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22347):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-73)
@@ -496,12 +496,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22353)
+- [`math.linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22353)
 
   **Форма вызова [`glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22353):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-79)
@@ -512,12 +512,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22359)
+- [`math.linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22359)
 
   **Форма вызова [`glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22359):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-85)
@@ -528,12 +528,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22365)
+- [`math.linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22365)
 
   **Форма вызова [`glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22365):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-91)
@@ -544,12 +544,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22371)
+- [`math.linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22371)
 
   **Форма вызова [`glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22371):**
 
   ```lm2
-  math\linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
+  math.linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
   ```
 
   **Реализация C:** [euler.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Feuler.c&lang=ru#line-97)
@@ -560,12 +560,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16681)
+- [`math.linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16681)
 
   **Форма вызова [`glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L16681):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_quat(input_m input_dest)
+  math.linear\cglm\glmc_mat3_quat(input_m input_dest)
   ```
 
   **Реализация C:** [mat3.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-67)
@@ -576,12 +576,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18659)
+- [`math.linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18659)
 
   **Форма вызова [`glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L18659):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_quat(input_m input_dest)
+  math.linear\cglm\glmc_mat4_quat(input_m input_dest)
   ```
 
   **Реализация C:** [mat4.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-97)
@@ -592,12 +592,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24029)
+- [`math.linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24029)
 
   **Форма вызова [`glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24029):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat3(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat3(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-157)
@@ -608,12 +608,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24035)
+- [`math.linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24035)
 
   **Форма вызова [`glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24035):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat3t(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat3t(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-163)
@@ -624,12 +624,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24060)
+- [`math.linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24060)
 
   **Форма вызова [`glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24060):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat4(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat4(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-145)
@@ -640,12 +640,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24066)
+- [`math.linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24066)
 
   **Форма вызова [`glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24066):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mat4t(input_q input_dest)
+  math.linear\cglm\glmc_quat_mat4t(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-151)
@@ -656,7 +656,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L27276)
+- [`math.linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L27276)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z (поворот, тангаж, рыскание)
 
@@ -665,7 +665,7 @@
   **Форма вызова [`glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L27276):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat(input_angles)
   ```
 
   <a id="worked-capi_ca6d7ea73e0264c2"></a>
@@ -675,10 +675,10 @@
 
   ```lm2
   ReadGlmsEulerXyzQuat:
-      math\linear\cglm\vec3s: angles
-      return: math\linear\cglm\versors
+      math.linear\cglm\vec3s: angles
+      return: math.linear\cglm\versors
       run:
-          return: math\linear\cglm\glms_euler_xyz_quat(angles)
+          return: math.linear\cglm\glms_euler_xyz_quat(angles)
   ```
 
   При вызове `run` получим значение типа `versors`. Его можно передать следующему методу с таким же типом входа.
@@ -691,14 +691,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27282)
+- [`math.linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27282)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z левой рукой (по тангажу, рысканью)
 
   **Форма вызова [`glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27282):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-33) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -709,14 +709,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27288)
+- [`math.linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27288)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z правой рукой (по тангажу, рысканию)
 
   **Форма вызова [`glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27288):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xyz_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_xyz_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-33) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -727,7 +727,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L27295)
+- [`math.linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L27295)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y (шаг поворота относительно рыскания)
 
@@ -736,7 +736,7 @@
   **Форма вызова [`glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L27295):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-182) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -747,14 +747,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27301)
+- [`math.linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27301)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y левой рукой (шаг поворота по рысканью)
 
   **Форма вызова [`glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27301):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-48) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -765,14 +765,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27307)
+- [`math.linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27307)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке x z y правой рукой (шаг поворота по рысканью)
 
   **Форма вызова [`glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27307):**
 
   ```lm2
-  math\linear\cglm\glms_euler_xzy_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_xzy_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-48) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -783,7 +783,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L27314)
+- [`math.linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L27314)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z (тангаж, крен, отклонение от курса)
 
@@ -792,7 +792,7 @@
   **Форма вызова [`glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L27314):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-197) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -803,14 +803,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27320)
+- [`math.linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27320)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z левой рукой (тангаж, крен, отклонение от курса)
 
   **Форма вызова [`glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27320):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-63) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -821,14 +821,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27326)
+- [`math.linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27326)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z правой рукой (тангаж, крен, рыскание)
 
   **Форма вызова [`glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27326):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yxz_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_yxz_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-63) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -839,7 +839,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L27333)
+- [`math.linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L27333)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x (по тангажу и рысканию)
 
@@ -848,7 +848,7 @@
   **Форма вызова [`glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L27333):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-212) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -859,14 +859,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27339)
+- [`math.linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27339)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x левой рукой (по тангажу и рысканью)
 
   **Форма вызова [`glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27339):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -877,14 +877,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27345)
+- [`math.linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27345)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x правой рукой (по тангажу и рысканью)
 
   **Форма вызова [`glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27345):**
 
   ```lm2
-  math\linear\cglm\glms_euler_yzx_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_yzx_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -895,7 +895,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L27352)
+- [`math.linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L27352)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y (шаг крена по рысканью)
 
@@ -904,7 +904,7 @@
   **Форма вызова [`glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L27352):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-227) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -915,14 +915,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27358)
+- [`math.linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27358)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y левой рукой (шаг крена по рысканию)
 
   **Форма вызова [`glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27358):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-93) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -933,14 +933,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27364)
+- [`math.linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27364)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y правой рукой (шаг крена по рысканию)
 
   **Форма вызова [`glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27364):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zxy_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_zxy_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-93) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -951,7 +951,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L27371)
+- [`math.linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L27371)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x (поворот по тангажу по рысканию)
 
@@ -960,7 +960,7 @@
   **Форма вызова [`glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L27371):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat(input_angles)
   ```
 
   **Реализация в заголовке:** [euler.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Feuler.h&lang=ru#line-242) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -971,14 +971,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27377)
+- [`math.linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27377)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x левой рукой (по тангажу по рысканию)
 
   **Форма вызова [`glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27377):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat_lh(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat_lh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_lh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_lh.h&lang=ru#line-108) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -989,14 +989,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27383)
+- [`math.linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27383)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке z y x правой рукой (рыскание по тангажу)
 
   **Форма вызова [`glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27383):**
 
   ```lm2
-  math\linear\cglm\glms_euler_zyx_quat_rh(input_angles)
+  math.linear\cglm\glms_euler_zyx_quat_rh(input_angles)
   ```
 
   **Реализация в заголовке:** [euler_to_quat_rh.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fhanded%2Feuler_to_quat_rh.h&lang=ru#line-108) · [Адаптер LMX: math.lm2:27269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27269)
@@ -1007,12 +1007,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12489)
+- [`math.linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12489)
 
   **Форма вызова [`glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12489):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_quat(input_m)
+  math.linear\cglm\glms_mat3_quat(input_m)
   ```
 
   **Реализация в заголовке:** [mat3.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-191) · [Адаптер LMX: math.lm2:12484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12484)
@@ -1023,12 +1023,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L13131)
+- [`math.linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L13131)
 
   **Форма вызова [`glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L13131):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_quat(input_m)
+  math.linear\cglm\glms_mat4_quat(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:13126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13126)
@@ -1039,12 +1039,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L29461)
+- [`math.linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L29461)
 
   **Форма вызова [`glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L29461):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat3(input_q)
+  math.linear\cglm\glms_quat_mat3(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-372) · [Адаптер LMX: math.lm2:29456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29456)
@@ -1055,12 +1055,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L29467)
+- [`math.linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L29467)
 
   **Форма вызова [`glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L29467):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat3t(input_q)
+  math.linear\cglm\glms_quat_mat3t(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-386) · [Адаптер LMX: math.lm2:29456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29456)
@@ -1071,12 +1071,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L29476)
+- [`math.linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L29476)
 
   **Форма вызова [`glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L29476):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat4(input_q)
+  math.linear\cglm\glms_quat_mat4(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-344) · [Адаптер LMX: math.lm2:29471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29471)
@@ -1087,12 +1087,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L29482)
+- [`math.linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L29482)
 
   **Форма вызова [`glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L29482):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mat4t(input_q)
+  math.linear\cglm\glms_quat_mat4t(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-358) · [Адаптер LMX: math.lm2:29471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29471)
@@ -1103,12 +1103,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33987)
+- [`math.linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33987)
 
   **Форма вызова [`mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L33987):**
 
   ```lm2
-  math\linear\linmath\mat4x4_from_quat(input_M input_q)
+  math.linear\linmath\mat4x4_from_quat(input_M input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-502) · [Адаптер LMX: math.lm2:33981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33981)
@@ -1119,12 +1119,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:502 (linmath: mat4x4_from_quat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-502) · [Адаптер LMX: math.lm2:33981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33981)
 
-- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33960)
+- [`math.linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33960)
 
   **Форма вызова [`mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L33960):**
 
   ```lm2
-  math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
+  math.linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-532) · [Адаптер LMX: math.lm2:33952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33952)
@@ -1135,14 +1135,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:532 (linmath: mat4x4o_mul_quat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-532) · [Адаптер LMX: math.lm2:33952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33952)
 
-- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L33242)
+- [`math.linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L33242)
 
   Единичный кватернион к матрице вращения
 
   **Форма вызова [`qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L33242):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
+  math.linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
   ```
 
   **Реализация C:** [fixquat.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-124)
@@ -1153,12 +1153,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:53 (libfixmatrix: qf16_to_matrix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-53) · [Адаптер LMX: math.lm2:33235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33235)
 
-- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L34036)
+- [`math.linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L34036)
 
   **Форма вызова [`quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L34036):**
 
   ```lm2
-  math\linear\linmath\quat_from_mat4x4(input_q input_M)
+  math.linear\linmath\quat_from_mat4x4(input_q input_M)
   ```
 
   **Реализация в заголовке:** [linmath.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-546) · [Адаптер LMX: math.lm2:34030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34030)
@@ -1179,14 +1179,14 @@
 | `angle`, `axis`, `x`, `y`, `z` | Ось задаётся вектором либо тремя компонентами; угол поворота — в радианах. |
 | `s`, `power`, `weight` | Множитель, показатель степени либо вес усреднения; в `qf16_*` эти значения также имеют формат Q16.16. |
 
-- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L23974)
+- [`math.linear\quat`](../../docs/core_catalog/bindings/math.lm2#L23974)
 
   создает кватернион NEW с отдельными компонентами оси
 
   **Форма вызова [`glm_quat`](../../docs/core_catalog/bindings/math.lm2#L23974):**
 
   ```lm2
-  math\linear\cglm\quat(input_q input_angle input_x input_y input_z)
+  math.linear\cglm\quat(input_q input_angle input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [quat.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-179) · [Адаптер LMX: math.lm2:23955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23955)
@@ -1197,14 +1197,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L29208)
+- [`math.linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L29208)
 
   добавить (покомпонентно) два кватерниона и сохранить результат в dest
 
   **Форма вызова [`glm_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29208):**
 
   ```lm2
-  math\linear\cglm\quat_add(input_p input_q input_dest)
+  math.linear\cglm\quat_add(input_p input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-349) · [Адаптер LMX: math.lm2:29180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29180)
@@ -1215,14 +1215,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29275)
+- [`math.linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29275)
 
   сопряженный кватернион
 
   **Форма вызова [`glm_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29275):**
 
   ```lm2
-  math\linear\cglm\quat_conjugate(input_q input_dest)
+  math.linear\cglm\quat_conjugate(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-321) · [Адаптер LMX: math.lm2:29245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29245)
@@ -1233,14 +1233,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29241)
+- [`math.linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29241)
 
   скалярное произведение двух кватернионов
 
   **Форма вызова [`glm_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29241):**
 
   ```lm2
-  math\linear\cglm\quat_dot(input_p input_q)
+  math.linear\cglm\quat_dot(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-309) · [Адаптер LMX: math.lm2:29228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29228)
@@ -1251,14 +1251,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24135)
+- [`math.linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24135)
 
   возвращает мнимую часть кватерниона
 
   **Форма вызова [`glm_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24135):**
 
   ```lm2
-  math\linear\cglm\quat_imag(input_q input_dest)
+  math.linear\cglm\quat_imag(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-385) · [Адаптер LMX: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24103)
@@ -1269,14 +1269,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29332)
+- [`math.linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29332)
 
   возвращает длину мнимой части кватерниона
 
   **Форма вызова [`glm_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29332):**
 
   ```lm2
-  math\linear\cglm\quat_imaglen(input_q)
+  math.linear\cglm\quat_imaglen(input_q)
   ```
 
   <a id="worked-capi_d746cf5d218f0b88"></a>
@@ -1285,7 +1285,7 @@
   Измерим отклонение результата `quat_imaglen` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\quat_imaglen(q), difference := observed - reference
+  float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1298,14 +1298,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24142)
+- [`math.linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24142)
 
   возвращает нормализованную мнимую часть кватерниона
 
   **Форма вызова [`glm_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24142):**
 
   ```lm2
-  math\linear\cglm\quat_imagn(input_q input_dest)
+  math.linear\cglm\quat_imagn(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-398) · [Адаптер LMX: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24103)
@@ -1316,14 +1316,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1167 (cglm: glm_quat_imagn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1167) · [Адаптер LMX: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24103)
 
-- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29289)
+- [`math.linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29289)
 
   обратный ненулевому кватерниону
 
   **Форма вызова [`glm_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29289):**
 
   ```lm2
-  math\linear\cglm\quat_inv(input_q input_dest)
+  math.linear\cglm\quat_inv(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-334) · [Адаптер LMX: math.lm2:29245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29245)
@@ -1334,14 +1334,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29216)
+- [`math.linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29216)
 
   умножает два кватерниона и сохраняет результат в dest, это также называется произведением Гамильтона
 
   **Форма вызова [`glm_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29216):**
 
   ```lm2
-  math\linear\cglm\quat_mul(input_p input_q input_dest)
+  math.linear\cglm\quat_mul(input_p input_q input_dest)
   ```
 
   <details>
@@ -1360,14 +1360,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29338)
+- [`math.linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29338)
 
   возвращает норму (величину) кватерниона
 
   **Форма вызова [`glm_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29338):**
 
   ```lm2
-  math\linear\cglm\quat_norm(input_q)
+  math.linear\cglm\quat_norm(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-234) · [Адаптер LMX: math.lm2:29300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29300)
@@ -1378,14 +1378,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29369)
+- [`math.linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29369)
 
   Макросы: GLM_QUAT_IDENTITY_INIT GLM_QUAT_IDENTITY
 
   **Форма вызова [`glm_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29369):**
 
   ```lm2
-  math\linear\cglm\quat_normalize(input_q)
+  math.linear\cglm\quat_normalize(input_q)
   ```
 
   <details>
@@ -1404,14 +1404,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29296)
+- [`math.linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29296)
 
   нормализовать кватернион и сохранить результат в dest
 
   **Форма вызова [`glm_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29296):**
 
   ```lm2
-  math\linear\cglm\quat_normalize_to(input_q input_dest)
+  math.linear\cglm\quat_normalize_to(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-246) · [Адаптер LMX: math.lm2:29245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29245)
@@ -1422,14 +1422,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L29344)
+- [`math.linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L29344)
 
   возвращает действительную часть кватерниона
 
   **Форма вызова [`glm_quat_real`](../../docs/core_catalog/bindings/math.lm2#L29344):**
 
   ```lm2
-  math\linear\cglm\quat_real(input_q)
+  math.linear\cglm\quat_real(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-373) · [Адаптер LMX: math.lm2:29300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29300)
@@ -1440,14 +1440,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29224)
+- [`math.linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29224)
 
   вычесть (покомпонентно) два кватерниона и сохранить результат в dest
 
   **Форма вызова [`glm_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29224):**
 
   ```lm2
-  math\linear\cglm\quat_sub(input_p input_q input_dest)
+  math.linear\cglm\quat_sub(input_p input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-362) · [Адаптер LMX: math.lm2:29180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29180)
@@ -1458,14 +1458,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L24018)
+- [`math.linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L24018)
 
   создает кватернион NEW с вектором оси
 
   **Форма вызова [`glm_quatv`](../../docs/core_catalog/bindings/math.lm2#L24018):**
 
   ```lm2
-  math\linear\cglm\quatv(input_q input_angle input_axis)
+  math.linear\cglm\quatv(input_q input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [quat.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-152) · [Адаптер LMX: math.lm2:24002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24002)
@@ -1476,12 +1476,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L23950)
+- [`math.linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L23950)
 
   **Форма вызова [`glm_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23950):**
 
   ```lm2
-  math\linear\cglm\versor_print(input_vec input_ostream)
+  math.linear\cglm\versor_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-367) · [Адаптер LMX: math.lm2:23938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23938)
@@ -1492,12 +1492,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23964)
+- [`math.linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23964)
 
   **Форма вызова [`glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L23964):**
 
   ```lm2
-  math\linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
+  math.linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
   ```
 
   **Реализация C:** [quat.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-31)
@@ -1508,12 +1508,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29186)
+- [`math.linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29186)
 
   **Форма вызова [`glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29186):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_add(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_add(input_p input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-91)
@@ -1524,12 +1524,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29250)
+- [`math.linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29250)
 
   **Форма вызова [`glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29250):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_conjugate(input_q input_dest)
+  math.linear\cglm\glmc_quat_conjugate(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-79)
@@ -1540,12 +1540,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29234)
+- [`math.linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29234)
 
   **Форма вызова [`glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29234):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_dot(input_p input_q)
+  math.linear\cglm\glmc_quat_dot(input_p input_q)
   ```
 
   **Реализация C:** [quat.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-73)
@@ -1556,12 +1556,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24115)
+- [`math.linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24115)
 
   **Форма вызова [`glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24115):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imag(input_q input_dest)
+  math.linear\cglm\glmc_quat_imag(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-109)
@@ -1572,12 +1572,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29310)
+- [`math.linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29310)
 
   **Форма вызова [`glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29310):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imaglen(input_q)
+  math.linear\cglm\glmc_quat_imaglen(input_q)
   ```
 
   **Реализация C:** [quat.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-121)
@@ -1588,12 +1588,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24121)
+- [`math.linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24121)
 
   **Форма вызова [`glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24121):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_imagn(input_q input_dest)
+  math.linear\cglm\glmc_quat_imagn(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-115)
@@ -1604,12 +1604,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: vec3.h:1167 (cglm: glmc_quat_imagn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1167) · [Адаптер LMX: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24103)
 
-- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29262)
+- [`math.linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29262)
 
   **Форма вызова [`glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29262):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_inv(input_q input_dest)
+  math.linear\cglm\glmc_quat_inv(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-85)
@@ -1620,12 +1620,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29193)
+- [`math.linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29193)
 
   **Форма вызова [`glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29193):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_mul(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_mul(input_p input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-139)
@@ -1636,12 +1636,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29315)
+- [`math.linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29315)
 
   **Форма вызова [`glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29315):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_norm(input_q)
+  math.linear\cglm\glmc_quat_norm(input_q)
   ```
 
   **Реализация C:** [quat.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-55)
@@ -1652,12 +1652,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29357)
+- [`math.linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29357)
 
   **Форма вызова [`glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29357):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_normalize(input_q)
+  math.linear\cglm\glmc_quat_normalize(input_q)
   ```
 
   **Реализация C:** [quat.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-67)
@@ -1668,12 +1668,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29268)
+- [`math.linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29268)
 
   **Форма вызова [`glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29268):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_normalize_to(input_q input_dest)
+  math.linear\cglm\glmc_quat_normalize_to(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-61)
@@ -1684,12 +1684,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L29320)
+- [`math.linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L29320)
 
   **Форма вызова [`glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L29320):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_real(input_q)
+  math.linear\cglm\glmc_quat_real(input_q)
   ```
 
   **Реализация C:** [quat.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-103)
@@ -1700,12 +1700,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29200)
+- [`math.linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29200)
 
   **Форма вызова [`glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29200):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_sub(input_p input_q input_dest)
+  math.linear\cglm\glmc_quat_sub(input_p input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-97)
@@ -1716,12 +1716,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L24010)
+- [`math.linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L24010)
 
   **Форма вызова [`glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L24010):**
 
   ```lm2
-  math\linear\cglm\glmc_quatv(input_q input_angle input_axis)
+  math.linear\cglm\glmc_quatv(input_q input_angle input_axis)
   ```
 
   **Реализация C:** [quat.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-37)
@@ -1732,12 +1732,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23944)
+- [`math.linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23944)
 
   **Форма вызова [`glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L23944):**
 
   ```lm2
-  math\linear\cglm\glmc_versor_print(input_vec input_ostream)
+  math.linear\cglm\glmc_versor_print(input_vec input_ostream)
   ```
 
   **Реализация C:** [io.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=ru#line-43)
@@ -1748,7 +1748,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L9108)
+- [`math.linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L9108)
 
   создает кватернион NEW с отдельными компонентами оси
 
@@ -1757,7 +1757,7 @@
   **Форма вызова [`glms_quat`](../../docs/core_catalog/bindings/math.lm2#L9108):**
 
   ```lm2
-  math\linear\cglm\glms_quat(input_angle input_x input_y input_z)
+  math.linear\cglm\glms_quat(input_angle input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [quat.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-150) · [Адаптер LMX: math.lm2:9098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9098)
@@ -1768,7 +1768,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L10089)
+- [`math.linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L10089)
 
   придает значение идентичности
 
@@ -1777,7 +1777,7 @@
   **Форма вызова [`glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L10089):**
 
   ```lm2
-  math\linear\cglm\glms_quat_(input_arg1)
+  math.linear\cglm\glms_quat_(input_arg1)
   ```
 
   <details>
@@ -1825,12 +1825,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29392)
+- [`math.linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29392)
 
   **Форма вызова [`glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29392):**
 
   ```lm2
-  math\linear\cglm\glms_quat_add(input_p input_q)
+  math.linear\cglm\glms_quat_add(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-246) · [Адаптер LMX: math.lm2:29386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29386)
@@ -1841,12 +1841,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29423)
+- [`math.linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29423)
 
   **Форма вызова [`glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29423):**
 
   ```lm2
-  math\linear\cglm\glms_quat_conjugate(input_q)
+  math.linear\cglm\glms_quat_conjugate(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-217) · [Адаптер LMX: math.lm2:29418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29418)
@@ -1857,12 +1857,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29414)
+- [`math.linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29414)
 
   **Форма вызова [`glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29414):**
 
   ```lm2
-  math\linear\cglm\glms_quat_dot(input_p input_q)
+  math.linear\cglm\glms_quat_dot(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-205) · [Адаптер LMX: math.lm2:29408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29408)
@@ -1873,12 +1873,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29447)
+- [`math.linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29447)
 
   **Форма вызова [`glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L29447):**
 
   ```lm2
-  math\linear\cglm\glms_quat_imaglen(input_q)
+  math.linear\cglm\glms_quat_imaglen(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-287) · [Адаптер LMX: math.lm2:29437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29437)
@@ -1889,12 +1889,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L29496)
+- [`math.linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L29496)
 
   **Форма вызова [`glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L29496):**
 
   ```lm2
-  math\linear\cglm\glms_quat_imagn(input_q)
+  math.linear\cglm\glms_quat_imagn(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-274) · [Адаптер LMX: math.lm2:29486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29486)
@@ -1905,12 +1905,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29428)
+- [`math.linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29428)
 
   **Форма вызова [`glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29428):**
 
   ```lm2
-  math\linear\cglm\glms_quat_inv(input_q)
+  math.linear\cglm\glms_quat_inv(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-231) · [Адаптер LMX: math.lm2:29418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29418)
@@ -1921,12 +1921,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29398)
+- [`math.linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29398)
 
   **Форма вызова [`glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29398):**
 
   ```lm2
-  math\linear\cglm\glms_quat_mul(input_p input_q)
+  math.linear\cglm\glms_quat_mul(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-330) · [Адаптер LMX: math.lm2:29386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29386)
@@ -1937,12 +1937,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29452)
+- [`math.linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29452)
 
   **Форма вызова [`glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L29452):**
 
   ```lm2
-  math\linear\cglm\glms_quat_norm(input_q)
+  math.linear\cglm\glms_quat_norm(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-178) · [Адаптер LMX: math.lm2:29437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29437)
@@ -1953,12 +1953,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29433)
+- [`math.linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29433)
 
   **Форма вызова [`glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L29433):**
 
   ```lm2
-  math\linear\cglm\glms_quat_normalize(input_q)
+  math.linear\cglm\glms_quat_normalize(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-190) · [Адаптер LMX: math.lm2:29418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29418)
@@ -1969,12 +1969,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29404)
+- [`math.linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29404)
 
   **Форма вызова [`glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29404):**
 
   ```lm2
-  math\linear\cglm\glms_quat_sub(input_p input_q)
+  math.linear\cglm\glms_quat_sub(input_p input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:29386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29386)
@@ -1985,7 +1985,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14609)
+- [`math.linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14609)
 
   создает кватернион NEW с вектором оси
 
@@ -1994,7 +1994,7 @@
   **Форма вызова [`glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14609):**
 
   ```lm2
-  math\linear\cglm\glms_quatv(input_angle input_axis)
+  math.linear\cglm\glms_quatv(input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [quat.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-133) · [Адаптер LMX: math.lm2:14600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14600)
@@ -2005,12 +2005,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24274)
+- [`math.linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24274)
 
   **Форма вызова [`glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24274):**
 
   ```lm2
-  math\linear\cglm\glms_versor_print(input_vec input_ostream)
+  math.linear\cglm\glms_versor_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:24268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24268)
@@ -2021,14 +2021,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L33326)
+- [`math.linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L33326)
 
   Добавьте два кватерниона, dest = q + r
 
   **Форма вызова [`qf16_add`](../../docs/core_catalog/bindings/math.lm2#L33326):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
+  math.linear\libfixmatrix\qf16_add(input_dest input_q input_r)
   ```
 
   **Реализация C:** [fixquat.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-25)
@@ -2039,14 +2039,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:24 (libfixmatrix: qf16_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-24) · [Адаптер LMX: math.lm2:33316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33316)
 
-- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L33352)
+- [`math.linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L33352)
 
   Средневзвешенное значение двух кватернионов. Думайте об этом как q = w * q1 + (1 - w) * q2, но внутренний алгоритм учитывает отношения.
 
   **Форма вызова [`qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L33352):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
+  math.linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
   ```
 
   <details>
@@ -2064,14 +2064,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:46 (libfixmatrix: qf16_avg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-46) · [Адаптер LMX: math.lm2:33341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33341)
 
-- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L33269)
+- [`math.linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L33269)
 
   Сопряженное кватерниона
 
   **Форма вызова [`qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L33269):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_conj(input_dest input_q)
+  math.linear\libfixmatrix\qf16_conj(input_dest input_q)
   ```
 
   **Реализация C:** [fixquat.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-5)
@@ -2082,14 +2082,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:18 (libfixmatrix: qf16_conj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-18) · [Адаптер LMX: math.lm2:33262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33262)
 
-- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33303)
+- [`math.linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33303)
 
   Разделить кватернион на скаляр
 
   **Форма вызова [`qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33303):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
+  math.linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
   ```
 
   **Реализация C:** [fixquat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-43)
@@ -2100,14 +2100,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:30 (libfixmatrix: qf16_div_s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:33294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33294)
 
-- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L33563)
+- [`math.linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L33563)
 
   Скалярное произведение двух кватернионов
 
   **Форма вызова [`qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L33563):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_dot(input_q input_r)
+  math.linear\libfixmatrix\qf16_dot(input_q input_r)
   ```
 
   **Реализация C:** [fixquat.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-51)
@@ -2118,12 +2118,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Скалярное произведение](https://ru.wikipedia.org/wiki/%D0%A1%D0%BA%D0%B0%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:33 (libfixmatrix: qf16_dot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-33) · [Адаптер LMX: math.lm2:33554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33554)
 
-- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L33379)
+- [`math.linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L33379)
 
   **Форма вызова [`qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L33379):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
+  math.linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
   ```
 
   **Реализация в заголовке:** [fixquat.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-58) · [Адаптер LMX: math.lm2:33371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33371)
@@ -2134,14 +2134,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:58 (libfixmatrix: qf16_from_v3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-58) · [Адаптер LMX: math.lm2:33371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33371)
 
-- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33336)
+- [`math.linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33336)
 
   Умножьте два кватерниона, dest = q * r.
 
   **Форма вызова [`qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33336):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
+  math.linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
   ```
 
   <details>
@@ -2159,14 +2159,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:21 (libfixmatrix: qf16_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-21) · [Адаптер LMX: math.lm2:33316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33316)
 
-- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33311)
+- [`math.linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33311)
 
   Умножить кватернион на скаляр
 
   **Форма вызова [`qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33311):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
+  math.linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
   ```
 
   **Реализация C:** [fixquat.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-34)
@@ -2177,14 +2177,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:27 (libfixmatrix: qf16_mul_s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-27) · [Адаптер LMX: math.lm2:33294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33294)
 
-- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L33550)
+- [`math.linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L33550)
 
   Кватернионная норма
 
   **Форма вызова [`qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L33550):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_norm(input_q)
+  math.linear\libfixmatrix\qf16_norm(input_q)
   ```
 
   **Реализация C:** [fixquat.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-57)
@@ -2195,14 +2195,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:36 (libfixmatrix: qf16_norm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-36) · [Адаптер LMX: math.lm2:33544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33544)
 
-- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L33276)
+- [`math.linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L33276)
 
   Нормализовать кватернион
 
   **Форма вызова [`qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L33276):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
+  math.linear\libfixmatrix\qf16_normalize(input_dest input_q)
   ```
 
   **Реализация C:** [fixquat.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-63)
@@ -2213,14 +2213,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Единичный вектор](https://ru.wikipedia.org/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:39 (libfixmatrix: qf16_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-39) · [Адаптер LMX: math.lm2:33262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33262)
 
-- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L33290)
+- [`math.linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L33290)
 
   Степень кватерниона (возведение в степень)
 
   **Форма вызова [`qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L33290):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
+  math.linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
   ```
 
   <details>
@@ -2238,12 +2238,12 @@
 
   **По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:42 (libfixmatrix: qf16_pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:33281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33281)
 
-- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L33454)
+- [`math.linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L33454)
 
   **Форма вызова [`qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L33454):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
+  math.linear\libfixmatrix\qf16_to_v3d(input_v input_q)
   ```
 
   **Реализация в заголовке:** [fixquat.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-66) · [Адаптер LMX: math.lm2:33448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33448)
@@ -2254,12 +2254,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:66 (libfixmatrix: qf16_to_v3d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-66) · [Адаптер LMX: math.lm2:33448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33448)
 
-- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L34047)
+- [`math.linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L34047)
 
   **Форма вызова [`quat_conj`](../../docs/core_catalog/bindings/math.lm2#L34047):**
 
   ```lm2
-  math\linear\linmath\quat_conj(input_r input_q)
+  math.linear\linmath\quat_conj(input_r input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-467) · [Адаптер LMX: math.lm2:34041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34041)
@@ -2270,12 +2270,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:467 (linmath: quat_conj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-467) · [Адаптер LMX: math.lm2:34041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34041)
 
-- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L34059)
+- [`math.linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L34059)
 
   **Форма вызова [`quat_mul`](../../docs/core_catalog/bindings/math.lm2#L34059):**
 
   ```lm2
-  math\linear\linmath\quat_mul(input_r input_p input_q)
+  math.linear\linmath\quat_mul(input_r input_p input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-454) · [Адаптер LMX: math.lm2:34052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34052)
@@ -2286,12 +2286,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Исходник C: linmath.h:454 (linmath: quat_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-454) · [Адаптер LMX: math.lm2:34052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34052)
 
-- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L34139)
+- [`math.linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L34139)
 
   **Форма вызова [`quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L34139):**
 
   ```lm2
-  math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
+  math.linear\linmath\quat_mul_vec3(input_r input_q input_v)
   ```
 
   **Реализация в заголовке:** [linmath.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-482) · [Адаптер LMX: math.lm2:34131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34131)
@@ -2313,14 +2313,14 @@
 | `angle` | Угол поворота в радианах. |
 | `dest`, `r` | Результирующий вектор, кватернион или матрица соответствующего типа. |
 
-- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29326)
+- [`math.linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29326)
 
   возвращает угол кватерниона
 
   **Форма вызова [`glm_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29326):**
 
   ```lm2
-  math\linear\cglm\quat_angle(input_q)
+  math.linear\cglm\quat_angle(input_q)
   ```
 
   <a id="worked-capi_10e69ae1930261cc"></a>
@@ -2329,7 +2329,7 @@
   Кватернион q задаёт поворот камеры на четверть оборота. Выразим угол в градусах.
 
   ```lm2
-  float: radians := math\linear\cglm\quat_angle(q), degrees := radians * 57.29578
+  float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
   ```
 
   Из 1,57 радиана получим примерно 90°.
@@ -2342,14 +2342,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24128)
+- [`math.linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24128)
 
   ось кватерниона
 
   **Форма вызова [`glm_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24128):**
 
   ```lm2
-  math\linear\cglm\quat_axis(input_q input_dest)
+  math.linear\cglm\quat_axis(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-437) · [Адаптер LMX: math.lm2:24103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24103)
@@ -2360,14 +2360,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L22204)
+- [`math.linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L22204)
 
   создает кватернион вращения взгляда
 
   **Форма вызова [`glm_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22204):**
 
   ```lm2
-  math\linear\cglm\quat_for(input_dir input_up input_dest)
+  math.linear\cglm\quat_for(input_dir input_up input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-819) · [Адаптер LMX: math.lm2:22189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22189)
@@ -2378,14 +2378,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22132)
+- [`math.linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22132)
 
   создает кватернион вращения взгляда, используя позиции источника и назначения. Суффикс p обозначает позицию
 
   **Форма вызова [`glm_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22132):**
 
   ```lm2
-  math\linear\cglm\quat_forp(input_from input_to input_up input_dest)
+  math.linear\cglm\quat_forp(input_from input_to input_up input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-844) · [Адаптер LMX: math.lm2:22115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22115)
@@ -2396,14 +2396,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22185)
+- [`math.linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22185)
 
   вычислить вращающий вектор кватерниона A в вектор B
 
   **Форма вызова [`glm_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22185):**
 
   ```lm2
-  math\linear\cglm\quat_from_vecs(input_a input_b input_dest)
+  math.linear\cglm\quat_from_vecs(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-205) · [Адаптер LMX: math.lm2:22170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22170)
@@ -2414,14 +2414,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L22392)
+- [`math.linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L22392)
 
   создает матрицу вида, используя кватернион в качестве ориентации камеры
 
   **Форма вызова [`glm_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22392):**
 
   ```lm2
-  math\linear\cglm\quat_look(input_eye input_ori input_dest)
+  math.linear\cglm\quat_look(input_eye input_ori input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-801) · [Адаптер LMX: math.lm2:22376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22376)
@@ -2432,14 +2432,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18687)
+- [`math.linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18687)
 
   повернуть существующую матрицу преобразования, используя кватернион
 
   **Форма вызова [`glm_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18687):**
 
   ```lm2
-  math\linear\cglm\quat_rotate(input_m input_q input_dest)
+  math.linear\cglm\quat_rotate(input_m input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-887) · [Адаптер LMX: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18671)
@@ -2450,14 +2450,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18708)
+- [`math.linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18708)
 
   повернуть существующую матрицу преобразования, используя кватернион в точке поворота
 
   **Форма вызова [`glm_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18708):**
 
   ```lm2
-  math\linear\cglm\quat_rotate_at(input_m input_q input_pivot)
+  math.linear\cglm\quat_rotate_at(input_m input_q input_pivot)
   ```
 
   **Реализация в заголовке:** [quat.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-902) · [Адаптер LMX: math.lm2:18692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18692)
@@ -2468,14 +2468,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18716)
+- [`math.linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18716)
 
   повернуть матрицу преобразования NEW, используя кватернион в точке поворота
 
   **Форма вызова [`glm_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18716):**
 
   ```lm2
-  math\linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
+  math.linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
   ```
 
   <details>
@@ -2495,14 +2495,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24166)
+- [`math.linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24166)
 
   повернуть вектор, используя кватернион
 
   **Форма вызова [`glm_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24166):**
 
   ```lm2
-  math\linear\cglm\quat_rotatev(input_q input_v input_dest)
+  math.linear\cglm\quat_rotatev(input_q input_v input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-859) · [Адаптер LMX: math.lm2:24158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24158)
@@ -2513,12 +2513,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29305)
+- [`math.linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29305)
 
   **Форма вызова [`glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29305):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_angle(input_q)
+  math.linear\cglm\glmc_quat_angle(input_q)
   ```
 
   **Реализация C:** [quat.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-127)
@@ -2529,12 +2529,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24109)
+- [`math.linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24109)
 
   **Форма вызова [`glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24109):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_axis(input_q input_dest)
+  math.linear\cglm\glmc_quat_axis(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-133)
@@ -2545,12 +2545,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22196)
+- [`math.linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22196)
 
   **Форма вызова [`glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22196):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_for(input_dir input_up input_dest)
+  math.linear\cglm\glmc_quat_for(input_dir input_up input_dest)
   ```
 
   **Реализация C:** [quat.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-205)
@@ -2561,12 +2561,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22123)
+- [`math.linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22123)
 
   **Форма вызова [`glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22123):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
+  math.linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
   ```
 
   **Реализация C:** [quat.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-211)
@@ -2577,12 +2577,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22177)
+- [`math.linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22177)
 
   **Форма вызова [`glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22177):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
+  math.linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
   ```
 
   **Реализация C:** [quat.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-49)
@@ -2593,12 +2593,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22384)
+- [`math.linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22384)
 
   **Форма вызова [`glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22384):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
+  math.linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
   ```
 
   **Реализация C:** [quat.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-199)
@@ -2609,12 +2609,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18679)
+- [`math.linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18679)
 
   **Форма вызова [`glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L18679):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
+  math.linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-223)
@@ -2625,12 +2625,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18728)
+- [`math.linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18728)
 
   **Форма вызова [`glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18728):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
+  math.linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
   ```
 
   **Реализация C:** [quat.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-229)
@@ -2641,12 +2641,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18700)
+- [`math.linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18700)
 
   **Форма вызова [`glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18700):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
+  math.linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
   ```
 
   **Реализация C:** [quat.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-235)
@@ -2657,12 +2657,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24154)
+- [`math.linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24154)
 
   **Форма вызова [`glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24154):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
+  math.linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
   ```
 
   **Реализация C:** [quat.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-217)
@@ -2673,12 +2673,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29442)
+- [`math.linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29442)
 
   **Форма вызова [`glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L29442):**
 
   ```lm2
-  math\linear\cglm\glms_quat_angle(input_q)
+  math.linear\cglm\glms_quat_angle(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-298) · [Адаптер LMX: math.lm2:29437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29437)
@@ -2689,12 +2689,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L29491)
+- [`math.linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L29491)
 
   **Форма вызова [`glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L29491):**
 
   ```lm2
-  math\linear\cglm\glms_quat_axis(input_q)
+  math.linear\cglm\glms_quat_axis(input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-310) · [Адаптер LMX: math.lm2:29486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29486)
@@ -2705,12 +2705,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L27395)
+- [`math.linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L27395)
 
   **Форма вызова [`glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L27395):**
 
   ```lm2
-  math\linear\cglm\glms_quat_for(input_dir input_up)
+  math.linear\cglm\glms_quat_for(input_dir input_up)
   ```
 
   **Реализация в заголовке:** [quat.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-502) · [Адаптер LMX: math.lm2:27387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27387)
@@ -2721,12 +2721,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L27576)
+- [`math.linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L27576)
 
   **Форма вызова [`glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L27576):**
 
   ```lm2
-  math\linear\cglm\glms_quat_forp(input_from input_to input_up)
+  math.linear\cglm\glms_quat_forp(input_from input_to input_up)
   ```
 
   **Реализация в заголовке:** [quat.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-519) · [Адаптер LMX: math.lm2:27566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27566)
@@ -2737,12 +2737,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L27219)
+- [`math.linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L27219)
 
   **Форма вызова [`glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L27219):**
 
   ```lm2
-  math\linear\cglm\glms_quat_from_vecs(input_a input_b)
+  math.linear\cglm\glms_quat_from_vecs(input_a input_b)
   ```
 
   **Реализация в заголовке:** [quat.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-165) · [Адаптер LMX: math.lm2:27211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27211)
@@ -2753,12 +2753,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L23040)
+- [`math.linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L23040)
 
   **Форма вызова [`glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L23040):**
 
   ```lm2
-  math\linear\cglm\glms_quat_look(input_eye input_ori)
+  math.linear\cglm\glms_quat_look(input_eye input_ori)
   ```
 
   **Реализация в заголовке:** [quat.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-487) · [Адаптер LMX: math.lm2:23032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23032)
@@ -2769,12 +2769,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19624)
+- [`math.linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19624)
 
   **Форма вызова [`glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19624):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate(input_m input_q)
+  math.linear\cglm\glms_quat_rotate(input_m input_q)
   ```
 
   **Реализация в заголовке:** [quat.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-549) · [Адаптер LMX: math.lm2:19615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19615)
@@ -2785,12 +2785,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19640)
+- [`math.linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19640)
 
   **Форма вызова [`glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19640):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
+  math.linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
   ```
 
   **Реализация в заголовке:** [quat.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-563) · [Адаптер LMX: math.lm2:19629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19629)
@@ -2801,12 +2801,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L24299)
+- [`math.linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L24299)
 
   **Форма вызова [`glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L24299):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
+  math.linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
   ```
 
   **Реализация в заголовке:** [quat.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-581) · [Адаптер LMX: math.lm2:24292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24292)
@@ -2817,12 +2817,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24310)
+- [`math.linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24310)
 
   **Форма вызова [`glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24310):**
 
   ```lm2
-  math\linear\cglm\glms_quat_rotatev(input_q input_v)
+  math.linear\cglm\glms_quat_rotatev(input_q input_v)
   ```
 
   **Реализация в заголовке:** [quat.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-534) · [Адаптер LMX: math.lm2:24303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24303)
@@ -2833,14 +2833,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L33367)
+- [`math.linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L33367)
 
   Единичный кватернион от оси и угла. Ось должна иметь единичную длину и угол в радианах.
 
   **Форма вызова [`qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L33367):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
+  math.linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
   ```
 
   **Реализация C:** [fixquat.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-112)
@@ -2851,14 +2851,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:50 (libfixmatrix: qf16_from_axis_angle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-50) · [Адаптер LMX: math.lm2:33357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33357)
 
-- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L33468)
+- [`math.linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L33468)
 
   Поворот вектора с помощью кватерниона
 
   **Форма вызова [`qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L33468):**
 
   ```lm2
-  math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
+  math.linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
   ```
 
   **Реализация C:** [fixquat.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-142)
@@ -2869,12 +2869,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: fixquat.h:56 (libfixmatrix: qf16_rotate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:33459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33459)
 
-- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L34025)
+- [`math.linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L34025)
 
   **Форма вызова [`quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L34025):**
 
   ```lm2
-  math\linear\linmath\quat_rotate(input_r input_angle input_axis)
+  math.linear\linmath\quat_rotate(input_r input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [linmath.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-474) · [Адаптер LMX: math.lm2:34017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34017)
@@ -2897,16 +2897,16 @@
   LinmathQuaternionTurn:
       return: int
       run:
-          math\linear\linmath\vec3:
+          math.linear\linmath\vec3:
               axis := [0.0, 0.0, 1.0]
               direction := [1.0, 0.0, 0.0]
               turned := [0.0, 0.0, 0.0]
-          math\linear\linmath\quat: rotation := [0.0, 0.0, 0.0, 1.0]
-          math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
-          math\linear\quat_mul_vec3(turned rotation direction)
-          Standard\assert(math\fabs(turned[0]) < 1e-6)
-          Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
-          Standard\assert(math\fabs(turned[2]) < 1e-6)
+          math.linear\linmath\quat: rotation := [0.0, 0.0, 0.0, 1.0]
+          math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+          math.linear\quat_mul_vec3(turned rotation direction)
+          Standard\assert(math.fabs(turned[0]) < 1e-6)
+          Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
+          Standard\assert(math.fabs(turned[2]) < 1e-6)
           Standard\puts("turned direction = (0, 1, 0)")
           return: 0
   ```
@@ -2924,14 +2924,14 @@
 | `q`, `src`, `dest` | Исходный кватернион и назначение при копировании; `identity` записывает единичный кватернион. |
 | `count` | Число кватернионов в массиве для `identity_array`. |
 
-- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29282)
+- [`math.linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29282)
 
   скопировать кватернион в другой
 
   **Форма вызова [`glm_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29282):**
 
   ```lm2
-  math\linear\cglm\quat_copy(input_q input_dest)
+  math.linear\cglm\quat_copy(input_q input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:29245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-29245)
@@ -2942,14 +2942,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29363)
+- [`math.linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29363)
 
   придает значение идентичности
 
   **Форма вызова [`glm_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29363):**
 
   ```lm2
-  math\linear\cglm\quat_identity(input_q)
+  math.linear\cglm\quat_identity(input_q)
   ```
 
   <a id="worked-capi_17358ef8cfa21d14"></a>
@@ -2959,7 +2959,7 @@
 
   ```lm2
   if: hasItem
-      math\linear\cglm\quat_identity(q)
+      math.linear\cglm\quat_identity(q)
       calls += 1
   ```
 
@@ -2973,14 +2973,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24098)
+- [`math.linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24098)
 
   создать кватернион идентификации каждого элемента данного array кватернионов
 
   **Форма вызова [`glm_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24098):**
 
   ```lm2
-  math\linear\cglm\quat_identity_array(input_q input_count)
+  math.linear\cglm\quat_identity_array(input_q input_count)
   ```
 
   **Реализация в заголовке:** [quat.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-116) · [Адаптер LMX: math.lm2:24085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24085)
@@ -2991,14 +2991,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L23997)
+- [`math.linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L23997)
 
   инициализирует кватернион с необработанными значениями
 
   **Форма вызова [`glm_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23997):**
 
   ```lm2
-  math\linear\cglm\quat_init(input_q input_x input_y input_z input_w)
+  math.linear\cglm\quat_init(input_q input_x input_y input_z input_w)
   ```
 
   **Реализация в заголовке:** [quat.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:23978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23978)
@@ -3009,14 +3009,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13610)
+- [`math.linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13610)
 
   Создать кватернион из pointer
 
   **Форма вызова [`glm_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13610):**
 
   ```lm2
-  math\linear\cglm\quat_make(input_src input_dest)
+  math.linear\cglm\quat_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-944) · [Адаптер LMX: math.lm2:13597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13597)
@@ -3027,12 +3027,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29256)
+- [`math.linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29256)
 
   **Форма вызова [`glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29256):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_copy(input_q input_dest)
+  math.linear\cglm\glmc_quat_copy(input_q input_dest)
   ```
 
   **Реализация C:** [quat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-43)
@@ -3043,12 +3043,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29352)
+- [`math.linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29352)
 
   **Форма вызова [`glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L29352):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_identity(input_q)
+  math.linear\cglm\glmc_quat_identity(input_q)
   ```
 
   **Реализация C:** [quat.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-13)
@@ -3059,12 +3059,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24091)
+- [`math.linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24091)
 
   **Форма вызова [`glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24091):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_identity_array(input_q input_count)
+  math.linear\cglm\glmc_quat_identity_array(input_q input_count)
   ```
 
   **Реализация C:** [quat.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-19)
@@ -3075,12 +3075,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23987)
+- [`math.linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23987)
 
   **Форма вызова [`glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L23987):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
+  math.linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
   ```
 
   **Реализация C:** [quat.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-25)
@@ -3091,12 +3091,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13603)
+- [`math.linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13603)
 
   **Форма вызова [`glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13603):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_make(input_src input_dest)
+  math.linear\cglm\glmc_quat_make(input_src input_dest)
   ```
 
   **Реализация C:** [quat.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-241)
@@ -3107,12 +3107,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L24531)
+- [`math.linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L24531)
 
   **Форма вызова [`glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L24531):**
 
   ```lm2
-  math\linear\cglm\glms_quat_identity()
+  math.linear\cglm\glms_quat_identity()
   ```
 
   **Реализация в заголовке:** [quat.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-82) · [Адаптер LMX: math.lm2:24526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24526)
@@ -3123,12 +3123,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24287)
+- [`math.linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24287)
 
   **Форма вызова [`glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24287):**
 
   ```lm2
-  math\linear\cglm\glms_quat_identity_array(input_q input_count)
+  math.linear\cglm\glms_quat_identity_array(input_q input_count)
   ```
 
   **Реализация в заголовке:** [quat.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-98) · [Адаптер LMX: math.lm2:24279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24279)
@@ -3139,12 +3139,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10041)
+- [`math.linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10041)
 
   **Форма вызова [`glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10041):**
 
   ```lm2
-  math\linear\cglm\glms_quat_init(input_x input_y input_z input_w)
+  math.linear\cglm\glms_quat_init(input_x input_y input_z input_w)
   ```
 
   **Реализация в заголовке:** [quat.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-118) · [Адаптер LMX: math.lm2:10029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10029)
@@ -3155,12 +3155,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9028)
+- [`math.linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9028)
 
   **Форма вызова [`glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9028):**
 
   ```lm2
-  math\linear\cglm\glms_quat_make(input_src)
+  math.linear\cglm\glms_quat_make(input_src)
   ```
 
   **Реализация в заголовке:** [quat.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-595) · [Адаптер LMX: math.lm2:9022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9022)
@@ -3171,12 +3171,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L34363)
+- [`math.linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L34363)
 
   **Форма вызова [`quat_identity`](../../docs/core_catalog/bindings/math.lm2#L34363):**
 
   ```lm2
-  math\linear\linmath\quat_identity(input_q)
+  math.linear\linmath\quat_identity(input_q)
   ```
 
   **Реализация в заголовке:** [linmath.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-449) · [Адаптер LMX: math.lm2:34359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-34359)
@@ -3196,14 +3196,14 @@
 | `t` | Параметр интерполяции: 0 соответствует первому, 1 — второму кватерниону. |
 | `dest` | Результат интерполяции; `glms_*` возвращает его значением. |
 
-- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24197)
+- [`math.linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24197)
 
   интерполирует между двумя кватернионами, используя линейную интерполяцию (LERP)
 
   **Форма вызова [`glm_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24197):**
 
   ```lm2
-  math\linear\cglm\quat_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_lerp(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-659) · [Адаптер LMX: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24171)
@@ -3214,14 +3214,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24206)
+- [`math.linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24206)
 
   интерполирует между двумя кватернионами, используя линейную интерполяцию (LERP)
 
   **Форма вызова [`glm_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24206):**
 
   ```lm2
-  math\linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-674) · [Адаптер LMX: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24171)
@@ -3232,14 +3232,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24216)
+- [`math.linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24216)
 
   интерполирует между двумя кватернионами, выбирая кратчайший путь вращения, используя нормализованную линейную интерполяцию (NLERP)
 
   **Форма вызова [`glm_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24216):**
 
   ```lm2
-  math\linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-690) · [Адаптер LMX: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24171)
@@ -3250,14 +3250,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24225)
+- [`math.linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24225)
 
   интерполирует между двумя кватернионами, используя сферическую линейную интерполяцию (SLERP)
 
   **Форма вызова [`glm_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24225):**
 
   ```lm2
-  math\linear\cglm\quat_slerp(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_slerp(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-712) · [Адаптер LMX: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24171)
@@ -3268,14 +3268,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24234)
+- [`math.linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24234)
 
   интерполирует между двумя кватернионами, используя сферическую линейную интерполяцию (SLERP) и всегда выбирает длинный путь
 
   **Форма вызова [`glm_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24234):**
 
   ```lm2
-  math\linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
+  math.linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
   ```
 
   **Реализация в заголовке:** [quat.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fquat.h&lang=ru#line-757) · [Адаптер LMX: math.lm2:24171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24171)
@@ -3286,12 +3286,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24180)
+- [`math.linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24180)
 
   **Форма вызова [`glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24180):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-169)
@@ -3302,12 +3302,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24188)
+- [`math.linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24188)
 
   **Форма вызова [`glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24188):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-175)
@@ -3318,12 +3318,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24247)
+- [`math.linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24247)
 
   **Форма вызова [`glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24247):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-181)
@@ -3334,12 +3334,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24255)
+- [`math.linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24255)
 
   **Форма вызова [`glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24255):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-187)
@@ -3350,12 +3350,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24263)
+- [`math.linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24263)
 
   **Форма вызова [`glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24263):**
 
   ```lm2
-  math\linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
+  math.linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
   ```
 
   **Реализация C:** [quat.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fquat.c&lang=ru#line-193)
@@ -3366,12 +3366,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24323)
+- [`math.linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24323)
 
   **Форма вызова [`glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24323):**
 
   ```lm2
-  math\linear\cglm\glms_quat_lerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_lerp(input_from input_to input_t)
   ```
 
   <a id="worked-capi_71b3229d8e8a0452"></a>
@@ -3381,12 +3381,12 @@
 
   ```lm2
   ReadGlmsQuatLerp:
-      math\linear\cglm\versors: from
-      math\linear\cglm\versors: to
+      math.linear\cglm\versors: from
+      math.linear\cglm\versors: to
       float: t
-      return: math\linear\cglm\versors
+      return: math.linear\cglm\versors
       run:
-          return: math\linear\cglm\glms_quat_lerp(from to t)
+          return: math.linear\cglm\glms_quat_lerp(from to t)
   ```
 
   При вызове `run` получим значение типа `versors`. Его можно передать следующему методу с таким же типом входа.
@@ -3399,12 +3399,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24331)
+- [`math.linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24331)
 
   **Форма вызова [`glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24331):**
 
   ```lm2
-  math\linear\cglm\glms_quat_lerpc(input_from input_to input_t)
+  math.linear\cglm\glms_quat_lerpc(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [quat.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-420) · [Адаптер LMX: math.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24315)
@@ -3415,12 +3415,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24341)
+- [`math.linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24341)
 
   **Форма вызова [`glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24341):**
 
   ```lm2
-  math\linear\cglm\glms_quat_nlerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_nlerp(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [quat.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-438) · [Адаптер LMX: math.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24315)
@@ -3431,12 +3431,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24349)
+- [`math.linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24349)
 
   **Форма вызова [`glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24349):**
 
   ```lm2
-  math\linear\cglm\glms_quat_slerp(input_from input_to input_t)
+  math.linear\cglm\glms_quat_slerp(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [quat.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-455) · [Адаптер LMX: math.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24315)
@@ -3447,12 +3447,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24357)
+- [`math.linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24357)
 
   **Форма вызова [`glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24357):**
 
   ```lm2
-  math\linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
+  math.linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
   ```
 
   **Реализация в заголовке:** [quat.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fquat.h&lang=ru#line-472) · [Адаптер LMX: math.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24315)

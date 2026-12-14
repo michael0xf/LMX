@@ -20,10 +20,10 @@ LazyMessage:
         value := 0
     return: int
     get:
-        if: node\int\ready = 0
-            node\int\value := build()
-            node\int\ready := 1
-        return: node\int\value
+        if: up.int\ready = 0
+            up.int\value := build()
+            up.int\ready := 1
+        return: up.int\value
 ```
 
 In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.

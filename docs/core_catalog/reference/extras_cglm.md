@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/extras_cglm.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\linear](../bindings/math.lm2#L8826).
+Адаптеры: [math.linear](../bindings/math.lm2#L8826).
 
 Версия: `v0.9.7`.
 Записей: **2530**; кандидатов вызова: **2333**; scalar prototypes: **34**.
 
-Пакеты: `math\linear`.
+Пакеты: `math.linear`.
 CMake: `LMX::cglm`.
 
 | Категория | Записи |

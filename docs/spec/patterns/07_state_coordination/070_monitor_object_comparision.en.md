@@ -19,10 +19,10 @@ AccountMessage:
     withdraw:
         if: amount < 0 || read() < amount
             return: 0
-        node\int\balance -= amount
+        up.int\balance -= amount
         return: 1
     read:
-        return: node\int\balance
+        return: up.int\balance
 ```
 
 In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.

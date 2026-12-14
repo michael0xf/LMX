@@ -294,9 +294,9 @@
                   uy := vertices[2 * b + 1] - vertices[2 * a + 1]
                   vx := vertices[2 * third] - vertices[2 * a]
                   vy := vertices[2 * third + 1] - vertices[2 * a + 1]
-              area := area + 0.5 * math\fabs(ux * vy - uy * vx)
+              area := area + 0.5 * math.fabs(ux * vy - uy * vx)
               i := i + 1
-          Standard\assert(math\fabs(area - 4) < 1e-6)
+          Standard\assert(math.fabs(area - 4) < 1e-6)
           geo\tessellation\tessDeleteTess(tess)
           Standard\puts("square triangulation = 2 triangles; total area = 4")
           return: 0

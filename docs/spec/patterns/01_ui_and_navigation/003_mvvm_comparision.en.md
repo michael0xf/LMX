@@ -18,7 +18,7 @@ Screen:
         shown := 0
         value
     show:
-        node\int\shown := value
+        up.int\shown := value
 
 ViewModel:
     int:
@@ -26,8 +26,8 @@ ViewModel:
         value
     @: changed := @Screen\show
     set:
-        node\int\count := value
-        changed(value := node\int\count * 2)
+        up.int\count := value
+        changed(value := up.int\count * 2)
 
 Demo:
     return: int

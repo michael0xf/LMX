@@ -167,7 +167,7 @@ An explicit graph read or write in L2 becomes a memory access by address. Native
 The loader does not need to embed P0 or keep source text as an execution reserve. A generated
 initialization method constructs or restores the graph through the common mechanisms; it does
 not leave a static DATA replica or a second prepared program alongside that graph. Construction
-from text, `sys\fromLmx`, copy/merge results, child reservation, and mail uses the common graph
+from text, `sys.fromLmx`, copy/merge results, child reservation, and mail uses the common graph
 allocation and ownership mechanisms. It does not execute arbitrary initializers or `test` to
 prepare future calls. Constant property acquisition, admission, or DATA consumption uses its own
 ordinary namespace operation; its results do not replace source receivers.
@@ -317,7 +317,7 @@ If all axis lengths are specified, declaration immediately allocates fixed stora
 for their product, including a zero product. This fixed Array has no capacity and
 its length cannot change. If any axis length is unspecified, the Array is dynamic;
 reserve is proportional to the explicitly specified axes without a prescribed
-unknown-axis factor. Only dynamic Arrays have `sys\capacity`/`sys\reserve` and
+unknown-axis factor. Only dynamic Arrays have `sys.capacity`/`sys.reserve` and
 admitted resize. A dynamic instance may omit its extra reserve entry when capacity
 equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capacity
 from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
@@ -452,7 +452,7 @@ element writes store ints. [Storage contract](ARRAY_STORAGE.en.md#direct-storage
 <a id="get-descriptor"></a>
 ### 3.1.1. Actual header addresses
 
-`sys\descriptor(S)` for an ordinary Structure/Array value returns an ordinary Structure containing its three live primary field addresses:
+`sys.descriptor(S)` for an ordinary Structure/Array value returns an ordinary Structure containing its three live primary field addresses:
 `Lmx **` for parent, `size_t *` for length, and `void **` for storage. With no explicit S it selects
 the current launch's DATA under the ordinary default-argument contract, including inside inline
 control bodies; code must be selected explicitly. R0's lack of DATA is not repaired with a
@@ -474,13 +474,13 @@ is not a substitute spelling for every explicit DATA path. [L2 addresses](L2_spe
 
 For a primitive, pointer or Array, `type(obj)` returns an `lmx` referring to the canonical system
 Structure. The more specific canonical system-TYPE contract makes
-`sys\descriptor(type(obj))` return that **same description**. It takes
+`sys.descriptor(type(obj))` return that **same description**. It takes
 precedence for canonical TYPE objects, not for a user Structure selected by name
 or a similar field layout. There is no integer-code lookup, cast of an arbitrary
 int to metadata, copy or per-object descriptor allocation. The common description
 contains the complete normalized LEFT, declared dimensions, actual storage rules
 and compatibility. It contains no instance reserve or initializer-inferred extents.
-For a dynamic Array, `sys\capacity(obj)` reads the optional reserve entry or returns
+For a dynamic Array, `sys.capacity(obj)` reads the optional reserve entry or returns
 length when it is absent. Fixed Arrays have no capacity. Missing dimensions stay unknown unless TYPE plus
 current length determines them.
 Saved TypeRefs remain valid and immutable; reserve/resize does not change them.
@@ -492,23 +492,23 @@ The ordinary object overload and no-argument DATA default remain intact.
 ### 3.1.2. Header and service queries
 
 Here `S` is a variable holding a pointer to a Structure or an Array value accepted by the query. For a named Structure `Tree`, write `parent(@Tree)`.
-`parent(S)`, `length(S)`, and `sys\storage(S)` directly read the three fields. `sys\native(S)`
+`parent(S)`, `length(S)`, and `sys.storage(S)` directly read the three fields. `sys.native(S)`
 queries the existing call tables for the ordinary descriptor of native variants, or zero when
-absent. For dynamic Arrays, `sys\capacity(S)` reads the optional reserve entry
+absent. For dynamic Arrays, `sys.capacity(S)` reads the optional reserve entry
 or returns length when it is absent, without allocation or a different TYPE.
 Fixed Arrays have no capacity and this query does not apply to them. These queries execute no target
 code and create no auxiliary descriptor. Their zero-argument forms select current DATA by the
 ordinary contract; they do not give R0 artificial DATA.
 
-For dynamic Arrays, `sys\resize(S,n)` changes length and provides storage;
-`sys\reserve(S,n)` ensures reserve only. Fixed Arrays have immutable length and
+For dynamic Arrays, `sys.resize(S,n)` changes length and provides storage;
+`sys.reserve(S,n)` ensures reserve only. Fixed Arrays have immutable length and
 no reserve/capacity contract.
 Ordinary source paths `S\parent`, `S\length`, and `S\storage` select written fields;
 there are no pseudo-fields. Renaming a header's size/data to length/storage does not rename every
 unrelated technical structure. Call takes args/code, and `node` retains its lexical context.
 
 <a id="change-parent"></a>
-`sys\changeParent(@Struct, @Parent)` stores `Parent` into the `parent` header field of `Struct` and
+`sys.changeParent(@Struct, @Parent)` stores `Parent` into the `parent` header field of `Struct` and
 changes nothing else. Merge initializes parents of copied Structures through its common map; copy retains original targets and parents.
 `moveField` moves a Structure in the lexical tree: it stores its address
 into the element `Parent[index]`, changes `parent` and empties the element of the former parent.
@@ -521,9 +521,9 @@ record has no parent (the author's clarifications of 2026-11-30).
 <a id="system-indexof"></a>
 ### 3.1.3. A field's physical index
 
-`sys\indexof(field parent)` returns the physical index of the unique reference occurrence among
+`sys.indexof(field parent)` returns the physical index of the unique reference occurrence among
 parent's immediate elements. Absence or multiple occurrences fails under the ordinary failure
-rules. `sys\indexof(field index parent)` selects zero-based occurrence index of that same
+rules. `sys.indexof(field index parent)` selects zero-based occurrence index of that same
 reference and returns its physical index. If the reference occurs at positions 2 and 5,
 occurrence 1 returns 5. Both forms require parent explicitly; neither has a zero-argument form.
 
@@ -551,7 +551,7 @@ namespace place and leaves this source graph unchanged. In contrast, a write int
 stores the value into the `{type value}` record of its addressed field. For source `int: novalue`, the write
 `struct\int\novalue := 5` is impossible: `{uninit:int}` has no value place, an assignment does not change a type,
 and the translator and the interpreter reject it; such a write would break the printing of the graph by
-`sys\toLmx`. With `int: i := -1` the write `struct\int\i := 0` is possible. Only the physical write
+`sys.toLmx`. With `int: i := -1` the write `struct\int\i := 0` is possible. Only the physical write
 `struct[0] := 0` replaces the reference in `storage`.
 
 This follows the [semantics](LMX_semantics.en.md#uninit-zero-payload)
@@ -595,7 +595,7 @@ opcode, `LmxOp`, or special code-memory type is introduced. Written Frames, grou
 parent/order/length relationships survive parsing. A path-head call and a path assignment are
 distinguished through the common structural form and consuming role, not a private parser.
 
-**Numeric power clarification, 2026-11-27:** `sys\priority("**") = 131`, with derived RHS minimum `131`; the common grouper admits equal-level power on the right. This value is `max(110, 130) + 1`, strictly above multiplication and the prefix-sign argument threshold. `2 ** 3 ** 2` is `512`, `2 * 3 ** 2` is `18`, and `2 ** 3 * 4` is `32`; existing unary asymmetry and low assignment priority are retained. [Derivation and implementation status](EXPRESSION_ALGORITHM.md#power-priority).
+**Numeric power clarification, 2026-11-27:** `sys.priority("**") = 131`, with derived RHS minimum `131`; the common grouper admits equal-level power on the right. This value is `max(110, 130) + 1`, strictly above multiplication and the prefix-sign argument threshold. `2 ** 3 ** 2` is `512`, `2 * 3 ** 2` is `18`, and `2 ** 3 * 4` is `32`; existing unary asymmetry and low assignment priority are retained. [Derivation and implementation status](EXPRESSION_ALGORITHM.md#power-priority).
 
 After P0, common expression analysis determines grouping, priorities and value
 dependencies in the namespace. LMX precedence is a superset of C precedence:
@@ -616,7 +616,7 @@ not replaced by a later read of a mutable destination. `v := v + 1` reads the ol
 normally and does not recursively demand the assignment itself.
 
 Short-circuit consumers request only their reached operands. There is no eager pass over all
-groups or assignments. A new invocation, iteration, condition check, or `sys\eval` performs a
+groups or assignments. A new invocation, iteration, condition check, or `sys.eval` performs a
 new evaluation. These temporary results are not cached as fields of the source graph. Native
 emission uses this same analysis and may order statically known dependencies directly.
 
@@ -646,11 +646,11 @@ TYPE, DATA, WHOLE and source contracts are retained.
 
 The method keeps its declared result type. Addressable scalar results use the
 existing typed storage bridge where required; dense elements/native locals do
-not acquire mandatory per-value wrappers. Explicit `sys\eval(fragment)` runs
+not acquire mandatory per-value wrappers. Explicit `sys.eval(fragment)` runs
 the same evaluator in the source occurrence's original active context. Each
 explicit invocation is a new evaluation; dereferencing is not execution.
-Passing a fragment does not extend its activation's lifetime. `sys\name` and
-`sys\priority` keep their existing name/metadata query contracts.
+Passing a fragment does not extend its activation's lifetime. `sys.name` and
+`sys.priority` keep their existing name/metadata query contracts.
 [Grouping](EXPRESSION_GROUPING.md) · [Depth](OPERATOR_DEPTH.en.md).
 
 ### 3.4. Callables and namespace
@@ -872,15 +872,15 @@ persistent name/type permission table is created beside the graph.
 
 One identifier spelling has one stable canonical string address per process. The existing
 process-owned string table and its byte lookup index serve input boundaries: parsing, unit
-loading, `sys\fromLmx`, and restoration from another process. The translator's pointer is not a
+loading, `sys.fromLmx`, and restoration from another process. The translator's pointer is not a
 pointer valid in a later process, so a loaded unit normalizes spellings once to the new process's
 canonical addresses. After that, identifier comparisons use pointers; no numeric spelling codes
 or string comparisons are inserted into normal resolved-name execution.
 
 A source identifier is interned from every byte of its token. Bare `x` and the token `` `x` `` get distinct canonical addresses in the same context. User string
-values are ordinary char Arrays and are not universally interned. The explicit `sys\priority`
+values are ordinary char Arrays and are not universally interned. The explicit `sys.priority`
 string-to-name boundary resolves equal contents through the existing mechanism; it does not
-require pointer identity from a caller's arbitrary string. `sys\name` uses existing canonical
+require pointer identity from a caller's arbitrary string. `sys.name` uses existing canonical
 name storage and service names to return ordinary string content; it creates no new name table.
 Language operator and receiver words use these same canonical strings and ordinary word records.
 
@@ -902,7 +902,7 @@ hidden service element before them (the author's clarifications of 2026-11-30).
 <a id="native-table"></a>
 Native descriptors live in a table of the same kind: its row is
 `{Structure address → native implementation descriptor}`. Explicit compilation enters the row and adds
-nothing to the compiled Structure; `sys\native(@S)` reads the row by the address of S ([§7](#native)).
+nothing to the compiled Structure; `sys.native(@S)` reads the row by the address of S ([§7](#native)).
 
 <a id="no-service-structures"></a>
 There is no service data outside Lmx data: the clean Lmx graph holds any data, including service data
@@ -947,7 +947,7 @@ call/native, and ownership tables retain their distinct required purposes. Physi
 through `S[n]` store the actual slot representation; they do not preserve a frozen historical
 field requirement merely because that slot once contained a different value.
 
-`sys\check`, `sys\checkL3`, and `sys\translate` reuse the necessary common builder/checker parts.
+`sys.check`, `sys.checkL3`, and `sys.translate` reuse the necessary common builder/checker parts.
 Checking executes neither arbitrary user initializers nor `test`. Construction establishes known
 candidate interface facts; reached interpreter calls invoke standard `satisfies`, including the
 required receiving checks and its scoped correspondence. A prepared call reuses an established match within its scope. Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check outstanding requirements when the operation is reached. Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation. In interpreted code and native L3, actual-value
@@ -1093,7 +1093,7 @@ retain their identities and parents. A copied method still uses its original
 parent/DATA. Destination slots are distinct: replacing one via an admitted
 `[]@` view does not replace the source slot, although a write through either
 alias to a shared record is visible through both. Names remain attached to
-slot addresses. The explicit `sys\changeParent` operation changes parent;
+slot addresses. The explicit `sys.changeParent` operation changes parent;
 copying or grouping does not. New independent mutable records require their
 own ordinary construction.
 
@@ -1141,7 +1141,7 @@ transfers have no role. Keep common references, typed storage, and GC for indepe
 do not replace invalidation with dirty journals, version tracking, endturn hashing, or hidden
 compilation. An arbitrarily broken graph has no automatic repair guarantee.
 
-On the ahead-of-time (AOT) path, `sys\compile([@S])` passes one entrypoint address to the
+On the ahead-of-time (AOT) path, `sys.compile([@S])` passes one entrypoint address to the
 receiver's single Array formal. It checks/builds the clean graph (from sources only when they are
 given; an already built runtime or clean graph is used as it is), translates through L1 and C,
 performs its required build/test phase in interpretation mode on the graph being accepted, and
@@ -1149,13 +1149,13 @@ only after the tests pass compiles, links and registers successful variants in t
 tables. The run-time path of the SLJIT module is described below. The check phase can execute
 checkers and their candidate calls through ordinary receiving contracts, without launching S's
 application entry or scanning all nested DATA for tests. Failure installs no new entry.
-`sys\translate([@S])` uses the same one-Array formal and returns L1 text and diagnostics, not LMX
-or installed native; it and `sys\check`/`sys\checkL3` do not execute application code or `test`.
+`sys.translate([@S])` uses the same one-Array formal and returns L1 text and diagnostics, not LMX
+or installed native; it and `sys.check`/`sys.checkL3` do not execute application code or `test`.
 Reuse common working builder components for the requested operation; no second infrastructure is
 required to maintain hypothetical future execution.
 
 <a id="endturn-receiver"></a>
-`sys\endturn()` exits through registered finally cleanups in reverse order to the ordinary turn
+`sys.endturn()` exits through registered finally cleanups in reverse order to the ordinary turn
 boundary. Catch does not intercept this system exit; it neither returns to its call site nor
 retains that stack continuation. The receiver itself changes neither running nor success and
 does not complete a Message. A later scheduled turn starts at its ordinary entry.
@@ -1175,7 +1175,7 @@ graph being accepted through the common graph and its own lowering in this order
 preparation of the backend, interpreted tests, machine compilation and registration, acceptance
 of the changes at `endturn`. This path requires neither C text nor an external C compiler, so the
 AOT chain is not the only path to a native entry. L1/C paths appear in the native descriptor only
-if the path produces such artifacts, and `sys\translate([@S])` keeps its explicit contract.
+if the path produces such artifacts, and `sys.translate([@S])` keeps its explicit contract.
 
 Platforms and gates. The AOT targets are C99 (Windows, Ubuntu, macOS) and, from the generated C99, MIR, WASM linear memory and the RISC-V ISA. The backends JVM classfile, .NET CIL, WASM GC and Lua 5.4 are cancelled and are not requirements. The libraries of `third_party/` are the dependency list of the kernel build; the list is an inventory of dependencies and does not by itself prove that each library is integrated and working. L2 and L3 share a direct gate to Python. The common P0 delimits the `py.*` target as it does `c.*`. The selected Python session resolves names and attributes. Ordinary LMX receivers `installPython` and `openPython` manage installation and session creation. The `c.*` doors and the `include` abilities of L2 remain as its low-level interface and part of the C99 build; they are not another language, and L3 differs from L2 only by the absence of `c.*`.
 
@@ -1196,7 +1196,7 @@ binary-module/entry identifiers, and L1/C source paths. It is found through an a
 `{Structure address → native implementation descriptor}`, built like the name table
 `{address → name}` ([§5.1](#native-table)). Explicit compilation enters a row of that table and adds
 nothing to the source Structure or catch: neither the Lmx header nor the elements of the Structure
-hold a record of the implementation. `sys\native(@S)` reads the table by the address of S.
+hold a record of the implementation. `sys.native(@S)` reads the table by the address of S.
 A named signature requirement creates no implementation
 entry. Machine addresses are bindings of the current process, not portable saved addresses.
 
@@ -1234,7 +1234,7 @@ Maintained sources remain L2/L3 with generated L1/C; there is no permanent alter
 <a id="codec"></a>
 ## 8. Graph serialization and restoration
 
-`sys\toLmx(@S)` saves S's current graph: field order, null slots, shared links, cycles, names,
+`sys.toLmx(@S)` saves S's current graph: field order, null slots, shared links, cycles, names,
 parent relationships, typed contents/absence, written receiver records, and written groups.
 A terminal primitive record serializes as its ordinary declaration. Computed receiver results
 are not silently substituted for the source record, and earlier source is not reconstructed after
@@ -1243,7 +1243,7 @@ explicit graph mutations. A path to a receiver is not a request to execute it be
 Saving a Thread also includes its arena's legitimate tables, including call/native descriptors.
 The arena owns them, not R0's fields. They are not automatically added to every arbitrary saved S.
 Namespace/traversal maps, native stack addresses, and cached expression results are not portable
-source graph values. `sys\fromLmx` uses the common parser/builder, canonical strings, and link
+source graph values. `sys.fromLmx` uses the common parser/builder, canonical strings, and link
 restoration. Module/entry identifiers and source paths persist rather than old-process machine
 addresses. On the same platform, ready ABI-compatible binaries can be rebound without translation.
 Type descriptions are serialized by their complete requirements, never by old-process
@@ -1410,8 +1410,8 @@ description, including storage, argument transport, admission and adapters.
 
 Publish the constructor only as the symbolic name `->`, with quoted receiver
 and path spellings such as `` `->`(tokens := (A B)) `` and `` FxToTokens\`->` ``. Retain
-its existing ready `sys\priority("+")`; the named declaration `::` has ready
-`sys\priority(":=")`. Common expression grouping therefore supplies one
+its existing ready `sys.priority("+")`; the named declaration `::` has ready
+`sys.priority(":=")`. Common expression grouping therefore supplies one
 constructor result in `f :: int -> (int int)`. Obtaining that descriptor does not
 execute the described inputs or body. Do not keep the former constructor name
 `to` as an export or forwarding method, or turn this flat TYPE sequence into an

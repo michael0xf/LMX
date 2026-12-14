@@ -3,7 +3,7 @@ FxRetryEmptyFailure:
     return: @
     make:
         @: outcome := (merge(@FxOutcome, ()))
-        sys\resize(outcome\[]char\failure, length(name))
+        sys.resize(outcome\[]char\failure, length(name))
         outcome\[]char\failure := name
         @: emptyPayload := ()
         outcome\@\payload := emptyPayload
@@ -31,11 +31,11 @@ FxRetryPostJob:
     @: finalResult := 0
     int: notificationUndelivered := 0
     dispatch:
-        if: node\completed != 0
+        if: up.completed != 0
             return
-        node\attempts += 1
-        node\pending += 1
-        @: request := node\request
+        up.attempts += 1
+        up.pending += 1
+        @: request := up.request
         post:
             ask:
                 request()
@@ -43,7 +43,7 @@ FxRetryPostJob:
                 Replies\accept
             timeout:
                 ms:
-                    int: time := node\timeoutMs
+                    int: time := up.timeoutMs
             ---
             undelivered:
                 Events\undelivered()
@@ -98,7 +98,7 @@ FxRetryPostJob:
             if: job\completed != 0
                 return
             @: result := (merge(@FxRetryPostResult, ()))
-            sys\resize(result\[]char\kind, length(kind))
+            sys.resize(result\[]char\kind, length(kind))
             result\[]char\kind := kind
             result\int\attempts := job\attempts
             result\@\outcome := outcome

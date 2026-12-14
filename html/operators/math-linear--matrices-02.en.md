@@ -6,7 +6,7 @@ Matrices and linear systems — the cglm, libfixmatrix and linmath.h libraries.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\linear`.
+Group: `math.linear`.
 
 Matrix dimensions are explicit. In cglm names, `matCxR` means C columns and R rows; `mat4` is a 4 × 4 matrix. Matrix multiplication respects the inner dimension and factor order; transposition exchanges rows and columns.
 
@@ -33,7 +33,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `l`, `r`, `b`, `t`, `n`, `f` | linmath matrices are 4 × 4. Arithmetic and transform constructors write their first argument; `M` in `invert`/`rotate` and in `col`/`row` reads is the source matrix. |
 | `y_fov`, `aspect`, `angle`, `x`, `y`, `z`, `s`, `k` | Angles in radians, width/height ratio, axis/translation/scale components and scalar scale factor. |
 
-- [`math\linear\glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L29569)
+- [`math.linear\glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L29569)
 
   Zero out the mat4x2s (dest).
 
@@ -42,7 +42,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glms_mat4x2_`](../../docs/core_catalog/bindings/math.lm2#L29569):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x2_(input_arg1)
+  math.linear\cglm\glms_mat4x2_(input_arg1)
   ```
 
   <a id="worked-capi_1c23da14ac49a9b6"></a>
@@ -52,10 +52,10 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   ```lm2
   ReadGlmsMat4x2:
-      math\linear\cglm\zero: inputZero1
-      return: math\linear\cglm\mat4x2s
+      math.linear\cglm\zero: inputZero1
+      return: math.linear\cglm\mat4x2s
       run:
-          return: math\linear\cglm\glms_mat4x2_(inputZero1)
+          return: math.linear\cglm\glms_mat4x2_(inputZero1)
   ```
 
   Calling `run` yields a `mat4x2s` value that another method of the same input type can receive.
@@ -78,12 +78,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L8978)
+- [`math.linear\glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L8978)
 
   **Call shape [`glms_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L8978):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x2_make(input_src)
+  math.linear\cglm\glms_mat4x2_make(input_src)
   ```
 
   **Implementation in header:** [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59) · [LMX adapter: math.lm2:8972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8972)
@@ -94,12 +94,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19748)
+- [`math.linear\glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19748)
 
   **Call shape [`glms_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19748):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x2_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat4x2_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78) · [LMX adapter: math.lm2:19740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19740)
@@ -110,12 +110,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19762)
+- [`math.linear\glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19762)
 
   **Call shape [`glms_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19762):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x2_mulv(input_m input_v)
+  math.linear\cglm\glms_mat4x2_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93) · [LMX adapter: math.lm2:19753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19753)
@@ -126,12 +126,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19735)
+- [`math.linear\glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19735)
 
   **Call shape [`glms_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19735):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x2_scale(input_m input_s)
+  math.linear\cglm\glms_mat4x2_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121) · [LMX adapter: math.lm2:19727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19727)
@@ -142,12 +142,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L13311)
+- [`math.linear\glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L13311)
 
   **Call shape [`glms_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L13311):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x2_transpose(input_m)
+  math.linear\cglm\glms_mat4x2_transpose(input_m)
   ```
 
   **Implementation in header:** [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107) · [LMX adapter: math.lm2:13306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13306)
@@ -158,12 +158,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24476)
+- [`math.linear\glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24476)
 
   **Call shape [`glms_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24476):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x2_zero()
+  math.linear\cglm\glms_mat4x2_zero()
   ```
 
   **Implementation in header:** [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [LMX adapter: math.lm2:24471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24471)
@@ -174,7 +174,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L29581)
+- [`math.linear\glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L29581)
 
   Zero out the mat4x3s (dest).
 
@@ -183,7 +183,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glms_mat4x3_`](../../docs/core_catalog/bindings/math.lm2#L29581):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x3_(input_arg1)
+  math.linear\cglm\glms_mat4x3_(input_arg1)
   ```
 
   <details>
@@ -204,12 +204,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L8988)
+- [`math.linear\glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L8988)
 
   **Call shape [`glms_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L8988):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x3_make(input_src)
+  math.linear\cglm\glms_mat4x3_make(input_src)
   ```
 
   **Implementation in header:** [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58) · [LMX adapter: math.lm2:8982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8982)
@@ -220,12 +220,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19866)
+- [`math.linear\glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19866)
 
   **Call shape [`glms_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19866):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x3_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat4x3_mul(input_m1 input_m2)
   ```
 
   **Implementation in header:** [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77) · [LMX adapter: math.lm2:19858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19858)
@@ -236,12 +236,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19880)
+- [`math.linear\glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19880)
 
   **Call shape [`glms_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19880):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x3_mulv(input_m input_v)
+  math.linear\cglm\glms_mat4x3_mulv(input_m input_v)
   ```
 
   **Implementation in header:** [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92) · [LMX adapter: math.lm2:19871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19871)
@@ -252,12 +252,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19853)
+- [`math.linear\glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19853)
 
   **Call shape [`glms_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19853):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x3_scale(input_m input_s)
+  math.linear\cglm\glms_mat4x3_scale(input_m input_s)
   ```
 
   **Implementation in header:** [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120) · [LMX adapter: math.lm2:19845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19845)
@@ -268,12 +268,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L13376)
+- [`math.linear\glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L13376)
 
   **Call shape [`glms_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L13376):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x3_transpose(input_m)
+  math.linear\cglm\glms_mat4x3_transpose(input_m)
   ```
 
   **Implementation in header:** [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106) · [LMX adapter: math.lm2:13371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13371)
@@ -284,12 +284,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24484)
+- [`math.linear\glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24484)
 
   **Call shape [`glms_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24484):**
 
   ```lm2
-  math\linear\cglm\glms_mat4x3_zero()
+  math.linear\cglm\glms_mat4x3_zero()
   ```
 
   **Implementation in header:** [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [LMX adapter: math.lm2:24479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24479)
@@ -300,12 +300,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L33933)
+- [`math.linear\mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L33933)
 
   **Call shape [`mat4x4_add`](../../docs/core_catalog/bindings/math.lm2#L33933):**
 
   ```lm2
-  math\linear\linmath\mat4x4_add(input_M input_a input_b)
+  math.linear\linmath\mat4x4_add(input_M input_a input_b)
   ```
 
   **Implementation in header:** [linmath.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33926)
@@ -316,12 +316,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:140 (linmath: mat4x4_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33926)
 
-- [`math\linear\mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L33976)
+- [`math.linear\mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L33976)
 
   **Call shape [`mat4x4_arcball`](../../docs/core_catalog/bindings/math.lm2#L33976):**
 
   ```lm2
-  math\linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
+  math.linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
   ```
 
   **Implementation in header:** [linmath.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33965)
@@ -332,12 +332,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:576 (linmath: mat4x4_arcball)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33965)
 
-- [`math\linear\mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L34237)
+- [`math.linear\mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L34237)
 
   **Call shape [`mat4x4_col`](../../docs/core_catalog/bindings/math.lm2#L34237):**
 
   ```lm2
-  math\linear\linmath\mat4x4_col(input_r input_M input_i)
+  math.linear\linmath\mat4x4_col(input_r input_M input_i)
   ```
 
   **Implementation in header:** [linmath.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:34229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34229)
@@ -348,12 +348,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:125 (linmath: mat4x4_col)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:34229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34229)
 
-- [`math\linear\mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L33825)
+- [`math.linear\mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L33825)
 
   **Call shape [`mat4x4_dup`](../../docs/core_catalog/bindings/math.lm2#L33825):**
 
   ```lm2
-  math\linear\linmath\mat4x4_dup(input_M input_N)
+  math.linear\linmath\mat4x4_dup(input_M input_N)
   ```
 
   **Implementation in header:** [linmath.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33819)
@@ -364,12 +364,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:113 (linmath: mat4x4_dup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33819)
 
-- [`math\linear\mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L33999)
+- [`math.linear\mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L33999)
 
   **Call shape [`mat4x4_from_vec3_mul_outer`](../../docs/core_catalog/bindings/math.lm2#L33999):**
 
   ```lm2
-  math\linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
+  math.linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
   ```
 
   **Implementation in header:** [linmath.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33992)
@@ -380,12 +380,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:202 (linmath: mat4x4_from_vec3_mul_outer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33992)
 
-- [`math\linear\mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L33803)
+- [`math.linear\mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L33803)
 
   **Call shape [`mat4x4_frustum`](../../docs/core_catalog/bindings/math.lm2#L33803):**
 
   ```lm2
-  math\linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
+  math.linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
   ```
 
   **Implementation in header:** [linmath.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33792)
@@ -396,12 +396,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: linmath.h:342 (linmath: mat4x4_frustum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33792)
 
-- [`math\linear\mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L33747)
+- [`math.linear\mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L33747)
 
   **Call shape [`mat4x4_identity`](../../docs/core_catalog/bindings/math.lm2#L33747):**
 
   ```lm2
-  math\linear\linmath\mat4x4_identity(input_M)
+  math.linear\linmath\mat4x4_identity(input_M)
   ```
 
   **Implementation in header:** [linmath.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33743)
@@ -412,12 +412,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:106 (linmath: mat4x4_identity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33743)
 
-- [`math\linear\mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L33851)
+- [`math.linear\mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L33851)
 
   **Call shape [`mat4x4_invert`](../../docs/core_catalog/bindings/math.lm2#L33851):**
 
   ```lm2
-  math\linear\linmath\mat4x4_invert(input_T input_M)
+  math.linear\linmath\mat4x4_invert(input_T input_M)
   ```
 
   **Implementation in header:** [linmath.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33845)
@@ -440,22 +440,22 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   LinmathTransformRoundtrip:
       return: int
       run:
-          math\linear\linmath\mat4x4: transform inverse
-          math\linear\linmath\vec4:
+          math.linear\linmath\mat4x4: transform inverse
+          math.linear\linmath\vec4:
               local := [1.0, 2.0, 3.0, 1.0]
               world := [0.0, 0.0, 0.0, 0.0]
               restored := [0.0, 0.0, 0.0, 0.0]
-          math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
-          math\linear\mat4x4_mul_vec4(world transform local)
-          math\linear\mat4x4_invert(inverse transform)
-          math\linear\mat4x4_mul_vec4(restored inverse world)
+          math.linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
+          math.linear\mat4x4_mul_vec4(world transform local)
+          math.linear\mat4x4_invert(inverse transform)
+          math.linear\mat4x4_mul_vec4(restored inverse world)
           Standard\assert(world[0] = 11.0)
           Standard\assert(world[1] = 0.0)
           Standard\assert(world[2] = 8.0)
           Standard\assert(world[3] = 1.0)
           int: i := 0
           while: i < 4
-              Standard\assert(math\fabs(restored[i] - local[i]) < 1e-6)
+              Standard\assert(math.fabs(restored[i] - local[i]) < 1e-6)
               i := i + 1
           Standard\puts("world = (11, 0, 8); local point restored")
           return: 0
@@ -465,12 +465,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`math\linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34012)
+- [`math.linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34012)
 
   **Call shape [`mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34012):**
 
   ```lm2
-  math\linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
+  math.linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
   ```
 
   **Implementation in header:** [linmath.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:34004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34004)
@@ -481,12 +481,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: linmath.h:400 (linmath: mat4x4_look_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:34004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34004)
 
-- [`math\linear\mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L33940)
+- [`math.linear\mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L33940)
 
   **Call shape [`mat4x4_mul`](../../docs/core_catalog/bindings/math.lm2#L33940):**
 
   ```lm2
-  math\linear\linmath\mat4x4_mul(input_M input_a input_b)
+  math.linear\linmath\mat4x4_mul(input_M input_a input_b)
   ```
 
   **Implementation in header:** [linmath.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33926)
@@ -497,12 +497,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:165 (linmath: mat4x4_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33926)
 
-- [`math\linear\mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L34257)
+- [`math.linear\mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L34257)
 
   **Call shape [`mat4x4_mul_vec4`](../../docs/core_catalog/bindings/math.lm2#L34257):**
 
   ```lm2
-  math\linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
+  math.linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
   ```
 
   **Implementation in header:** [linmath.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:34249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34249)
@@ -513,12 +513,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:176 (linmath: mat4x4_mul_vec4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:34249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34249)
 
-- [`math\linear\mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L33814)
+- [`math.linear\mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L33814)
 
   **Call shape [`mat4x4_ortho`](../../docs/core_catalog/bindings/math.lm2#L33814):**
 
   ```lm2
-  math\linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
+  math.linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
   ```
 
   **Implementation in header:** [linmath.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33792)
@@ -529,12 +529,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: linmath.h:358 (linmath: mat4x4_ortho)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33792)
 
-- [`math\linear\mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L33841)
+- [`math.linear\mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L33841)
 
   **Call shape [`mat4x4_orthonormalize`](../../docs/core_catalog/bindings/math.lm2#L33841):**
 
   ```lm2
-  math\linear\linmath\mat4x4_orthonormalize(input_R input_M)
+  math.linear\linmath\mat4x4_orthonormalize(input_R input_M)
   ```
 
   **Implementation in header:** [linmath.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33835)
@@ -545,12 +545,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Unit vector](https://en.wikipedia.org/wiki/Unit_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:319 (linmath: mat4x4_orthonormalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33835)
 
-- [`math\linear\mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L33787)
+- [`math.linear\mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L33787)
 
   **Call shape [`mat4x4_perspective`](../../docs/core_catalog/bindings/math.lm2#L33787):**
 
   ```lm2
-  math\linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
+  math.linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
   ```
 
   **Implementation in header:** [linmath.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33777)
@@ -561,12 +561,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: linmath.h:374 (linmath: mat4x4_perspective)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33777)
 
-- [`math\linear\mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L33921)
+- [`math.linear\mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L33921)
 
   **Call shape [`mat4x4_rotate`](../../docs/core_catalog/bindings/math.lm2#L33921):**
 
   ```lm2
-  math\linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
+  math.linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
   ```
 
   **Implementation in header:** [linmath.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33910)
@@ -577,12 +577,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:208 (linmath: mat4x4_rotate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33910)
 
-- [`math\linear\mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L33876)
+- [`math.linear\mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L33876)
 
   **Call shape [`mat4x4_rotate_X`](../../docs/core_catalog/bindings/math.lm2#L33876):**
 
   ```lm2
-  math\linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
+  math.linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
   ```
 
   **Implementation in header:** [linmath.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33868)
@@ -593,12 +593,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:242 (linmath: mat4x4_rotate_X)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33868)
 
-- [`math\linear\mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L33883)
+- [`math.linear\mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L33883)
 
   **Call shape [`mat4x4_rotate_Y`](../../docs/core_catalog/bindings/math.lm2#L33883):**
 
   ```lm2
-  math\linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
+  math.linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
   ```
 
   **Implementation in header:** [linmath.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33868)
@@ -609,12 +609,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:254 (linmath: mat4x4_rotate_Y)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33868)
 
-- [`math\linear\mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L33890)
+- [`math.linear\mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L33890)
 
   **Call shape [`mat4x4_rotate_Z`](../../docs/core_catalog/bindings/math.lm2#L33890):**
 
   ```lm2
-  math\linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
+  math.linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
   ```
 
   **Implementation in header:** [linmath.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33868)
@@ -625,12 +625,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:266 (linmath: mat4x4_rotate_Z)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33868)
 
-- [`math\linear\mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L34244)
+- [`math.linear\mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L34244)
 
   **Call shape [`mat4x4_row`](../../docs/core_catalog/bindings/math.lm2#L34244):**
 
   ```lm2
-  math\linear\linmath\mat4x4_row(input_r input_M input_i)
+  math.linear\linmath\mat4x4_row(input_r input_M input_i)
   ```
 
   **Implementation in header:** [linmath.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:34229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34229)
@@ -641,12 +641,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:119 (linmath: mat4x4_row)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:34229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-34229)
 
-- [`math\linear\mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L33864)
+- [`math.linear\mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L33864)
 
   **Call shape [`mat4x4_scale`](../../docs/core_catalog/bindings/math.lm2#L33864):**
 
   ```lm2
-  math\linear\linmath\mat4x4_scale(input_M input_a input_k)
+  math.linear\linmath\mat4x4_scale(input_M input_a input_k)
   ```
 
   **Implementation in header:** [linmath.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33856)
@@ -657,12 +657,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:152 (linmath: mat4x4_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33856)
 
-- [`math\linear\mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L33905)
+- [`math.linear\mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L33905)
 
   **Call shape [`mat4x4_scale_aniso`](../../docs/core_catalog/bindings/math.lm2#L33905):**
 
   ```lm2
-  math\linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
+  math.linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
   ```
 
   **Implementation in header:** [linmath.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33895)
@@ -673,12 +673,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:158 (linmath: mat4x4_scale_aniso)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33895)
 
-- [`math\linear\mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L33947)
+- [`math.linear\mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L33947)
 
   **Call shape [`mat4x4_sub`](../../docs/core_catalog/bindings/math.lm2#L33947):**
 
   ```lm2
-  math\linear\linmath\mat4x4_sub(input_M input_a input_b)
+  math.linear\linmath\mat4x4_sub(input_M input_a input_b)
   ```
 
   **Implementation in header:** [linmath.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33926)
@@ -689,12 +689,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:146 (linmath: mat4x4_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33926)
 
-- [`math\linear\mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L33772)
+- [`math.linear\mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L33772)
 
   **Call shape [`mat4x4_translate`](../../docs/core_catalog/bindings/math.lm2#L33772):**
 
   ```lm2
-  math\linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
+  math.linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
   ```
 
   **Implementation in header:** [linmath.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33764)
@@ -705,12 +705,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:185 (linmath: mat4x4_translate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33764)
 
-- [`math\linear\mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L33760)
+- [`math.linear\mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L33760)
 
   **Call shape [`mat4x4_translate_in_place`](../../docs/core_catalog/bindings/math.lm2#L33760):**
 
   ```lm2
-  math\linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
+  math.linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
   ```
 
   **Implementation in header:** [linmath.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33752)
@@ -721,12 +721,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: linmath.h:192 (linmath: mat4x4_translate_in_place)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33752)
 
-- [`math\linear\mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L33831)
+- [`math.linear\mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L33831)
 
   **Call shape [`mat4x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L33831):**
 
   ```lm2
-  math\linear\linmath\mat4x4_transpose(input_M input_N)
+  math.linear\linmath\mat4x4_transpose(input_M input_N)
   ```
 
   **Implementation in header:** [linmath.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33819)
@@ -745,7 +745,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `center`, `size` | Center `[x, y]` and size `[width, height]` of the window picking region. |
 | `vp` | Viewport `[x, y, width, height]`; the result maps the picking region to the entire viewport. |
 
-- [`math\linear\glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20595)
+- [`math.linear\glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20595)
 
   define a picking region
 
@@ -754,7 +754,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   **Call shape [`glms_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20595):**
 
   ```lm2
-  math\linear\cglm\glms_pickmatrix(input_center input_size input_vp)
+  math.linear\cglm\glms_pickmatrix(input_center input_size input_vp)
   ```
 
   <a id="worked-capi_a7bc8d4d9d374162"></a>
@@ -764,12 +764,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   ```lm2
   ReadGlmsPickmatrix:
-      math\linear\cglm\vec2s: center
-      math\linear\cglm\vec2s: size
-      math\linear\cglm\vec4s: vp
-      return: math\linear\cglm\mat4s
+      math.linear\cglm\vec2s: center
+      math.linear\cglm\vec2s: size
+      math.linear\cglm\vec4s: vp
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_pickmatrix(center size vp)
+          return: math.linear\cglm\glms_pickmatrix(center size vp)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -792,14 +792,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `scalar`, `value` | A Q16.16 scalar for multiplication, division or filling. |
 | `reorthogonalize` | Enables reorthogonalization in QR decomposition. |
 
-- [`math\linear\mf16_add`](../../docs/core_catalog/bindings/math.lm2#L33174)
+- [`math.linear\mf16_add`](../../docs/core_catalog/bindings/math.lm2#L33174)
 
   In addition and subtraction, a = dest and b = dest are allowed.
 
   **Call shape [`mf16_add`](../../docs/core_catalog/bindings/math.lm2#L33174):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
+  math.linear\libfixmatrix\mf16_add(input_dest input_a input_b)
   ```
 
   **C implementation:** [fixmatrix.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-162)
@@ -810,14 +810,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:81 (libfixmatrix: mf16_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-81) · [LMX adapter: math.lm2:33166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33166)
 
-- [`math\linear\mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L33124)
+- [`math.linear\mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L33124)
 
   Cholesky decomposition of a symmetric positive-definite matrix (matrix square root)
 
   **Call shape [`mf16_cholesky`](../../docs/core_catalog/bindings/math.lm2#L33124):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
+  math.linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
   ```
 
   <details>
@@ -850,12 +850,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:139 (libfixmatrix: mf16_cholesky)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-139) · [LMX adapter: math.lm2:33115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33115)
 
-- [`math\linear\mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33153)
+- [`math.linear\mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33153)
 
   **Call shape [`mf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33153):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
+  math.linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
   ```
 
   **C implementation:** [fixmatrix.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-247)
@@ -866,14 +866,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:91 (libfixmatrix: mf16_div_s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-91) · [LMX adapter: math.lm2:33145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33145)
 
-- [`math\linear\mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L33102)
+- [`math.linear\mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L33102)
 
   Initialization functions. These expect rows and column counts to be set be the caller, everything else is initialized by the functions.
 
   **Call shape [`mf16_fill`](../../docs/core_catalog/bindings/math.lm2#L33102):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_fill(input_dest input_value)
+  math.linear\libfixmatrix\mf16_fill(input_dest input_value)
   ```
 
   <a id="worked-capi_d47daf5b099cb261"></a>
@@ -883,7 +883,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   ```lm2
   if: hasItem
-      math\linear\libfixmatrix\mf16_fill(dest givenValue)
+      math.linear\libfixmatrix\mf16_fill(dest givenValue)
       calls += 1
   ```
 
@@ -908,14 +908,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:66 (libfixmatrix: mf16_fill)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-66) · [LMX adapter: math.lm2:33093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33093)
 
-- [`math\linear\mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L33110)
+- [`math.linear\mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L33110)
 
   Fill the diagonal entries with the given value and everything else with zeroes, and clear error status.
 
   **Call shape [`mf16_fill_diagonal`](../../docs/core_catalog/bindings/math.lm2#L33110):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
+  math.linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
   ```
 
   **C implementation:** [fixmatrix.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-22)
@@ -926,14 +926,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:69 (libfixmatrix: mf16_fill_diagonal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-69) · [LMX adapter: math.lm2:33093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33093)
 
-- [`math\linear\mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L33133)
+- [`math.linear\mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L33133)
 
   Matrix inversion of a matrix through its lower triangular decomposition.
 
   **Call shape [`mf16_invert_lt`](../../docs/core_catalog/bindings/math.lm2#L33133):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
+  math.linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
   ```
 
   <details>
@@ -963,14 +963,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:152 (libfixmatrix: mf16_invert_lt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-152) · [LMX adapter: math.lm2:33115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33115)
 
-- [`math\linear\mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33182)
+- [`math.linear\mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33182)
 
   Operations between two matrices
 
   **Call shape [`mf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33182):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
+  math.linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
   ```
 
   <details>
@@ -1003,7 +1003,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   FixedMatrixScale:
       return: int
       run:
-          math\linear\libfixmatrix\mf16: a b out
+          math.linear\libfixmatrix\mf16: a b out
           Standard\memset(@a 0 sizeof(a))
           Standard\memset(@b 0 sizeof(b))
           Standard\memset(@out 0 sizeof(out))
@@ -1015,7 +1015,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
           a\data[1][1] := 3 * LibFixMathNative\one()
           b\data[0][0] := 4 * LibFixMathNative\one()
           b\data[1][0] := 5 * LibFixMathNative\one()
-          math\linear\mf16_mul(@out @a @b)
+          math.linear\mf16_mul(@out @a @b)
           Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
           Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
           Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
@@ -1026,14 +1026,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=en&ref=main#line-1)
 
-- [`math\linear\mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L33213)
+- [`math.linear\mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L33213)
 
   Multiply transpose of at with b
 
   **Call shape [`mf16_mul_at`](../../docs/core_catalog/bindings/math.lm2#L33213):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
+  math.linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
   ```
 
   **C implementation:** [fixmatrix.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-71)
@@ -1044,14 +1044,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:75 (libfixmatrix: mf16_mul_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-75) · [LMX adapter: math.lm2:33205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33205)
 
-- [`math\linear\mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L33201)
+- [`math.linear\mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L33201)
 
   Multiply a with transpose of bt
 
   **Call shape [`mf16_mul_bt`](../../docs/core_catalog/bindings/math.lm2#L33201):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
+  math.linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
   ```
 
   **C implementation:** [fixmatrix.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-102)
@@ -1062,14 +1062,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:78 (libfixmatrix: mf16_mul_bt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-78) · [LMX adapter: math.lm2:33193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33193)
 
-- [`math\linear\mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33161)
+- [`math.linear\mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33161)
 
   Operations of a matrix and a scalar matrix and dest can alias.
 
   **Call shape [`mf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33161):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
+  math.linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
   ```
 
   **C implementation:** [fixmatrix.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-242)
@@ -1080,14 +1080,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:90 (libfixmatrix: mf16_mul_s)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-90) · [LMX adapter: math.lm2:33145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33145)
 
-- [`math\linear\mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L33257)
+- [`math.linear\mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L33257)
 
   QR-decomposition of a matrix
 
   **Call shape [`mf16_qr_decomposition`](../../docs/core_catalog/bindings/math.lm2#L33257):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
+  math.linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
   ```
 
   <details>
@@ -1121,14 +1121,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:112 (libfixmatrix: mf16_qr_decomposition)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-112) · [LMX adapter: math.lm2:33247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33247)
 
-- [`math\linear\mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L33230)
+- [`math.linear\mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L33230)
 
   Solving a system of linear equations Ax = b, or equivalently, left division A\b, using QR-decomposition. matrix is the b and x is stored to dest. Dest can alias with matrix or q, but not with r. matrix may have multiple columns, which are then solved independently. If you really really want and think that it is a good idea to invert matrices, you can do it by passing identity matrix as 'matrix'.
 
   **Call shape [`mf16_solve`](../../docs/core_catalog/bindings/math.lm2#L33230):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
+  math.linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
   ```
 
   **C implementation:** [fixmatrix.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-352)
@@ -1139,12 +1139,12 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:123 (libfixmatrix: mf16_solve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-123) · [LMX adapter: math.lm2:33218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33218)
 
-- [`math\linear\mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L33189)
+- [`math.linear\mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L33189)
 
   **Call shape [`mf16_sub`](../../docs/core_catalog/bindings/math.lm2#L33189):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
+  math.linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
   ```
 
   **C implementation:** [fixmatrix.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-167)
@@ -1155,14 +1155,14 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [C source: fixmatrix.h:82 (libfixmatrix: mf16_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=en#line-82) · [LMX adapter: math.lm2:33166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33166)
 
-- [`math\linear\mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L33140)
+- [`math.linear\mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L33140)
 
   Operations on a single matrix matrix and dest can alias.
 
   **Call shape [`mf16_transpose`](../../docs/core_catalog/bindings/math.lm2#L33140):**
 
   ```lm2
-  math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
+  math.linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
   ```
 
   <details>

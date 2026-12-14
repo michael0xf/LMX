@@ -25,7 +25,7 @@ Consumer:
         total := 0
         quantity
     receiveEvent:
-        node\int\total += quantity
+        up.int\total += quantity
 ```
 
 sendEvent(destination:Message-ref,quantity:int)→no result is a supplied adapter for the existing Message send/post; it creates a separate letter with the prepared arguments and delivers receiveEvent in the recipient's sequential turn. Audit and Stock are two separately created executable Messages derived from Consumer.

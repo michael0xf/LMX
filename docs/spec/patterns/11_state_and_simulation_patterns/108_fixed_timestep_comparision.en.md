@@ -73,10 +73,10 @@ Frames:
     []int: deltas
     return: @
     run:
-        throws: copy(@SimulationMake\make\throws) copy(@sys\resize\throws)
+        throws: copy(@SimulationMake\make\throws) copy(@sys.resize\throws)
         @: state := SimulationMake\make(step deltas)
         []@: output := []
-        sys\resize(output, length(deltas))
+        sys.resize(output, length(deltas))
         int: frame := 0
         while: frame < length(deltas)
             state\int\lag += deltas[frame]

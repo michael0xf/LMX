@@ -62,7 +62,7 @@ RxComposeData:
         @: data := parent(code)
         if: data = 0
             throw: ReceiverParent()
-        int: bodyIndex := sys\indexof(code data)
+        int: bodyIndex := sys.indexof(code data)
         @: composed := (merge(data overlay))
         return: composed[bodyIndex]
 

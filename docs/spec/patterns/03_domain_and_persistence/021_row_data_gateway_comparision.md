@@ -20,10 +20,10 @@ Row:
         cents := 150
     return: int
     update:
-        return: node\@\db\execute("UPDATE account SET cents = ? WHERE id = ?" node\int\cents node\int\id)
+        return: up.@\db\execute("UPDATE account SET cents = ? WHERE id = ?" up.int\cents up.int\id)
 ```
 
-node выбирает хранимые id/cents шлюза. Внешний код может явным присваиванием изменить поле перед update.
+`up.` выбирает хранимые id/cents шлюза. Внешний код может явным присваиванием изменить поле перед update.
 
 [Отдельный листинг](examples/lmx/021_row_data_gateway.lm3)
 

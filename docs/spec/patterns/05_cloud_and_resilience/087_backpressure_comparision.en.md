@@ -18,12 +18,12 @@ ProducerMessage:
     @: consumer
     return: int
     grant:
-        node\int\credit += 1
-        return: node\int\credit
+        up.int\credit += 1
+        return: up.int\credit
     offer:
-        if: node\int\credit = 0
+        if: up.int\credit = 0
             return: 0
-        node\int\credit -= 1
+        up.int\credit -= 1
         post:
             ask:
                 consumer\accept(value := value)

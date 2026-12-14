@@ -6,10 +6,10 @@ ThrottleMessage:
     return: int
     allow:
         int: current := now / 10
-        if: current != node\int\window
-            node\int\window := current
-            node\int\count := 0
-        if: node\int\count >= 2
+        if: current != up.int\window
+            up.int\window := current
+            up.int\count := 0
+        if: up.int\count >= 2
             return: 0
-        node\int\count += 1
+        up.int\count += 1
         return: 1

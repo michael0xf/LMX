@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\linear`.
+Группа: `math.linear`.
 
 Размер матрицы выбирается явно. В именах cglm `matCxR` означает C столбцов и R строк; `mat4` — матрицу 4 × 4. Матричное умножение учитывает внутренний размер и порядок множителей; транспонирование меняет местами строки и столбцы.
 
@@ -32,14 +32,14 @@
 | `col1`, `col2`, `row1`, `row2` | Индексы переставляемых столбцов или строк, начиная с нуля. |
 | `r`, `c` | В `rmc` — входные векторы строки и столбца: возвращается скаляр `r × m × c`. |
 
-- [`math\linear\mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12085)
+- [`math.linear\mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12085)
 
   Скопируйте mat2 (mat) в mat2 (dest).
 
   **Форма вызова [`glm_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12085):**
 
   ```lm2
-  math\linear\cglm\mat2_copy(input_mat input_dest)
+  math.linear\cglm\mat2_copy(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-82) · [Адаптер LMX: math.lm2:12061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12061)
@@ -50,7 +50,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12014)
+- [`math.linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12014)
 
   Возвращает определитель mat2.
 
@@ -59,7 +59,7 @@
   **Форма вызова [`glm_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12014):**
 
   ```lm2
-  math\linear\cglm\mat2_det(input_m)
+  math.linear\cglm\mat2_det(input_m)
   ```
 
   <a id="worked-capi_fc312f325503e453"></a>
@@ -68,7 +68,7 @@
   Измерим отклонение результата `mat2_det` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\mat2_det(m), difference := observed - reference
+  float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -81,7 +81,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12045)
+- [`math.linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12045)
 
   Скопируйте идентификатор mat2 в mat2 (m) или сделайте mat2 (m) идентификатором.
 
@@ -97,7 +97,7 @@
   **Форма вызова [`glm_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12045):**
 
   ```lm2
-  math\linear\cglm\mat2_identity(input_m)
+  math.linear\cglm\mat2_identity(input_m)
   ```
 
   <details>
@@ -115,14 +115,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15969)
+- [`math.linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15969)
 
   Учитывая array mat2 (матов), сделайте каждую матрицу единичной матрицей.
 
   **Форма вызова [`glm_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15969):**
 
   ```lm2
-  math\linear\cglm\mat2_identity_array(input_mats input_count)
+  math.linear\cglm\mat2_identity_array(input_mats input_count)
   ```
 
   **Реализация в заголовке:** [mat2.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-117) · [Адаптер LMX: math.lm2:15956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15956)
@@ -133,14 +133,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12092)
+- [`math.linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12092)
 
   Инвертируйте mat2 (mat) и сохраните в mat2 (dest).
 
   **Форма вызова [`glm_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12092):**
 
   ```lm2
-  math\linear\cglm\mat2_inv(input_mat input_dest)
+  math.linear\cglm\mat2_inv(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:12061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12061)
@@ -151,14 +151,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13394)
+- [`math.linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13394)
 
   Создайте mat2 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13394):**
 
   ```lm2
-  math\linear\cglm\mat2_make(input_src input_dest)
+  math.linear\cglm\mat2_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-67) · [Адаптер LMX: math.lm2:13381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13381)
@@ -169,7 +169,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11993)
+- [`math.linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11993)
 
   Умножьте mat2 (m1) на mat2 (m2) и сохраните в mat2 (dest).
 
@@ -183,7 +183,7 @@
   **Форма вызова [`glm_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11993):**
 
   ```lm2
-  math\linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -201,14 +201,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15989)
+- [`math.linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15989)
 
   Умножьте mat2 (m) на vec2 (v) и сохраните в vec2 (dest).
 
   **Форма вызова [`glm_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15989):**
 
   ```lm2
-  math\linear\cglm\mat2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-183) · [Адаптер LMX: math.lm2:15974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15974)
@@ -219,12 +219,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15894)
+- [`math.linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15894)
 
   **Форма вызова [`glm_mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15894):**
 
   ```lm2
-  math\linear\cglm\mat2_print(input_matrix input_ostream)
+  math.linear\cglm\mat2_print(input_matrix input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-205) · [Адаптер LMX: math.lm2:15888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15888)
@@ -235,7 +235,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20289)
+- [`math.linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20289)
 
   Помощник для R (вектор-строка) * M (матрица) * C (вектор-столбец)
 
@@ -244,7 +244,7 @@
   **Форма вызова [`glm_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20289):**
 
   ```lm2
-  math\linear\cglm\mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\mat2_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -264,14 +264,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15912)
+- [`math.linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15912)
 
   Умножьте mat2 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15912):**
 
   ```lm2
-  math\linear\cglm\mat2_scale(input_m input_s)
+  math.linear\cglm\mat2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-231) · [Адаптер LMX: math.lm2:15899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15899)
@@ -282,14 +282,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15932)
+- [`math.linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15932)
 
   Поменяйте местами два столбца в mat2 (mat) и сохраните в той же матрице.
 
   **Форма вызова [`glm_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15932):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat2.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-277) · [Адаптер LMX: math.lm2:15917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15917)
@@ -300,14 +300,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15951)
+- [`math.linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15951)
 
   Поменяйте местами две строки в mat2 (mat) и сохраните в той же матрице.
 
   **Форма вызова [`glm_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15951):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat2.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-299) · [Адаптер LMX: math.lm2:15936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15936)
@@ -318,7 +318,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12021)
+- [`math.linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12021)
 
   Возвращает трассировку матрицы. Что такое:
 
@@ -327,7 +327,7 @@
   **Форма вызова [`glm_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12021):**
 
   ```lm2
-  math\linear\cglm\mat2_trace(input_m)
+  math.linear\cglm\mat2_trace(input_m)
   ```
 
   <details>
@@ -345,14 +345,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12051)
+- [`math.linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12051)
 
   Транспонируйте mat2 (m) и сохраните результат в той же матрице.
 
   **Форма вызова [`glm_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12051):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose(input_m)
+  math.linear\cglm\mat2_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-216) · [Адаптер LMX: math.lm2:12025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12025)
@@ -363,14 +363,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12099)
+- [`math.linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12099)
 
   Транспонируйте mat2 (mat) и сохраните в mat2 (dest).
 
   **Форма вызова [`glm_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12099):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose_to(input_mat input_dest)
+  math.linear\cglm\mat2_transpose_to(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-196) · [Адаптер LMX: math.lm2:12061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12061)
@@ -381,14 +381,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12057)
+- [`math.linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12057)
 
   Обнулите mat2 (м).
 
   **Форма вызова [`glm_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12057):**
 
   ```lm2
-  math\linear\cglm\mat2_zero(input_m)
+  math.linear\cglm\mat2_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-133) · [Адаптер LMX: math.lm2:12025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12025)
@@ -399,12 +399,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12066)
+- [`math.linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12066)
 
   **Форма вызова [`glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12066):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_copy(input_mat input_dest)
   ```
 
   **Реализация C:** [mat2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-19)
@@ -415,12 +415,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12002)
+- [`math.linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12002)
 
   **Форма вызова [`glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12002):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_det(input_m)
+  math.linear\cglm\glmc_mat2_det(input_m)
   ```
 
   **Реализация C:** [mat2.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-91)
@@ -431,12 +431,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12029)
+- [`math.linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12029)
 
   **Форма вызова [`glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12029):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity(input_m)
+  math.linear\cglm\glmc_mat2_identity(input_m)
   ```
 
   **Реализация C:** [mat2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-25)
@@ -447,12 +447,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15962)
+- [`math.linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15962)
 
   **Форма вызова [`glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15962):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity_array(input_mats input_count)
+  math.linear\cglm\glmc_mat2_identity_array(input_mats input_count)
   ```
 
   **Реализация C:** [mat2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-31)
@@ -463,12 +463,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12072)
+- [`math.linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12072)
 
   **Форма вызова [`glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12072):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_inv(input_mat input_dest)
   ```
 
   **Реализация C:** [mat2.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-73)
@@ -479,12 +479,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13387)
+- [`math.linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13387)
 
   **Форма вызова [`glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13387):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-13)
@@ -495,12 +495,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11985)
+- [`math.linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11985)
 
   **Форма вызова [`glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11985):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-43)
@@ -511,12 +511,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15981)
+- [`math.linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15981)
 
   **Форма вызова [`glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15981):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-49)
@@ -527,12 +527,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20280)
+- [`math.linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20280)
 
   **Форма вызова [`glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20280):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
   ```
 
   **Реализация C:** [mat2.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-103)
@@ -543,12 +543,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15905)
+- [`math.linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15905)
 
   **Форма вызова [`glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15905):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat2.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-67)
@@ -559,12 +559,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15924)
+- [`math.linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15924)
 
   **Форма вызова [`glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15924):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация C:** [mat2.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-79)
@@ -575,12 +575,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15943)
+- [`math.linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15943)
 
   **Форма вызова [`glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15943):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация C:** [mat2.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-85)
@@ -591,12 +591,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12007)
+- [`math.linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12007)
 
   **Форма вызова [`glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12007):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_trace(input_m)
+  math.linear\cglm\glmc_mat2_trace(input_m)
   ```
 
   **Реализация C:** [mat2.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-97)
@@ -607,12 +607,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12034)
+- [`math.linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12034)
 
   **Форма вызова [`glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12034):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose(input_m)
+  math.linear\cglm\glmc_mat2_transpose(input_m)
   ```
 
   **Реализация C:** [mat2.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-61)
@@ -623,12 +623,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12078)
+- [`math.linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12078)
 
   **Форма вызова [`glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12078):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
   ```
 
   **Реализация C:** [mat2.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-55)
@@ -639,12 +639,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12039)
+- [`math.linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12039)
 
   **Форма вызова [`glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12039):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_zero(input_m)
+  math.linear\cglm\glmc_mat2_zero(input_m)
   ```
 
   **Реализация C:** [mat2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-37)
@@ -655,7 +655,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11962)
+- [`math.linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11962)
 
   Возвращает mat2s(r) из pointer (src).
 
@@ -664,7 +664,7 @@
   **Форма вызова [`glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11962):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_(input_arg1)
+  math.linear\cglm\glms_mat2_(input_arg1)
   ```
 
   <details>
@@ -693,12 +693,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12145)
+- [`math.linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12145)
 
   **Форма вызова [`glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12145):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_det(input_m)
+  math.linear\cglm\glms_mat2_det(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-234) · [Адаптер LMX: math.lm2:12140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12140)
@@ -709,12 +709,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L24405)
+- [`math.linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L24405)
 
   **Форма вызова [`glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L24405):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_identity()
+  math.linear\cglm\glms_mat2_identity()
   ```
 
   **Реализация в заголовке:** [mat2.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-81) · [Адаптер LMX: math.lm2:24400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24400)
@@ -725,12 +725,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16039)
+- [`math.linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16039)
 
   **Форма вызова [`glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16039):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_identity_array(input_mats input_count)
+  math.linear\cglm\glms_mat2_identity_array(input_mats input_count)
   ```
 
   **Реализация в заголовке:** [mat2.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-95) · [Адаптер LMX: math.lm2:16031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16031)
@@ -741,12 +741,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12121)
+- [`math.linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12121)
 
   **Форма вызова [`glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12121):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_inv(input_m)
+  math.linear\cglm\glms_mat2_inv(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-189) · [Адаптер LMX: math.lm2:12116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12116)
@@ -757,12 +757,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8908)
+- [`math.linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8908)
 
   **Форма вызова [`glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8908):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_make(input_src)
+  math.linear\cglm\glms_mat2_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat2.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-57) · [Адаптер LMX: math.lm2:8902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8902)
@@ -773,12 +773,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12136)
+- [`math.linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12136)
 
   **Форма вызова [`glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12136):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat2.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-133) · [Адаптер LMX: math.lm2:12130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12130)
@@ -789,12 +789,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16052)
+- [`math.linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16052)
 
   **Форма вызова [`glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16052):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat2.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-148) · [Адаптер LMX: math.lm2:16044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16044)
@@ -805,12 +805,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20548)
+- [`math.linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20548)
 
   **Форма вызова [`glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20548):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat2_rmc(input_r input_m input_c)
   ```
 
   **Реализация в заголовке:** [mat2.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-270) · [Адаптер LMX: math.lm2:20537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20537)
@@ -821,12 +821,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16001)
+- [`math.linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16001)
 
   **Форма вызова [`glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16001):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_scale(input_m input_s)
+  math.linear\cglm\glms_mat2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:15994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15994)
@@ -837,12 +837,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16014)
+- [`math.linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16014)
 
   **Форма вызова [`glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16014):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat2.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-205) · [Адаптер LMX: math.lm2:16006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16006)
@@ -853,12 +853,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16026)
+- [`math.linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16026)
 
   **Форма вызова [`glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16026):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat2.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-220) · [Адаптер LMX: math.lm2:16018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16018)
@@ -869,12 +869,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12150)
+- [`math.linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12150)
 
   **Форма вызова [`glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12150):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_trace(input_m)
+  math.linear\cglm\glms_mat2_trace(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-250) · [Адаптер LMX: math.lm2:12140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12140)
@@ -885,12 +885,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12126)
+- [`math.linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12126)
 
   **Форма вызова [`glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12126):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_transpose(input_m)
+  math.linear\cglm\glms_mat2_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-162) · [Адаптер LMX: math.lm2:12116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12116)
@@ -901,12 +901,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L24410)
+- [`math.linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L24410)
 
   **Форма вызова [`glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L24410):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_zero()
+  math.linear\cglm\glms_mat2_zero()
   ```
 
   **Реализация в заголовке:** [mat2.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-111) · [Адаптер LMX: math.lm2:24400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24400)
@@ -926,14 +926,14 @@
 | `dest` | Место для результата соответствующего размера. `glms_*` возвращает матрицу-структуру значением; транспонирование без отдельного назначения меняет исходную квадратную матрицу. |
 | `v`, `s` | `v` — входной вектор, `s` — скаляр масштаба; `last` дополняет vec3 четвёртым компонентом при умножении на mat4. |
 
-- [`math\linear\mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12193)
+- [`math.linear\mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12193)
 
   Скопируйте mat2x3 (src) в mat2x3 (dest).
 
   **Форма вызова [`glm_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12193):**
 
   ```lm2
-  math\linear\cglm\mat2x3_copy(input_src input_dest)
+  math.linear\cglm\mat2x3_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-41) · [Адаптер LMX: math.lm2:12181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12181)
@@ -944,14 +944,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13412)
+- [`math.linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13412)
 
   Создайте mat2x3 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13412):**
 
   ```lm2
-  math\linear\cglm\mat2x3_make(input_src input_dest)
+  math.linear\cglm\mat2x3_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-66) · [Адаптер LMX: math.lm2:13399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13399)
@@ -962,7 +962,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16109)
+- [`math.linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16109)
 
   Умножьте mat2x3 (m1) на mat3x2 (m2) и сохраните в mat3 (dest).
 
@@ -975,7 +975,7 @@
   **Форма вызова [`glm_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16109):**
 
   ```lm2
-  math\linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-89) · [Адаптер LMX: math.lm2:16093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16093)
@@ -986,14 +986,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16130)
+- [`math.linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16130)
 
   Умножьте mat2x3 (m) на vec2 (v) и сохраните в vec3 (dest).
 
   **Форма вызова [`glm_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16130):**
 
   ```lm2
-  math\linear\cglm\mat2x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2x3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:16114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16114)
@@ -1004,14 +1004,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16070)
+- [`math.linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16070)
 
   Умножьте mat2x3 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16070):**
 
   ```lm2
-  math\linear\cglm\mat2x3_scale(input_m input_s)
+  math.linear\cglm\mat2x3_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-149) · [Адаптер LMX: math.lm2:16057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16057)
@@ -1022,14 +1022,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16088)
+- [`math.linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16088)
 
   Транспонируйте mat2x3 (src) и сохраните в mat3x2 (dest).
 
   **Форма вызова [`glm_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16088):**
 
   ```lm2
-  math\linear\cglm\mat2x3_transpose(input_src input_dest)
+  math.linear\cglm\mat2x3_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:16075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16075)
@@ -1040,14 +1040,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12177)
+- [`math.linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12177)
 
   Обнулить mat2x3 (m).
 
   **Форма вызова [`glm_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12177):**
 
   ```lm2
-  math\linear\cglm\mat2x3_zero(input_m)
+  math.linear\cglm\mat2x3_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-53) · [Адаптер LMX: math.lm2:12167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12167)
@@ -1058,14 +1058,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12258)
+- [`math.linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12258)
 
   Скопируйте mat2x4 (src) в mat2x4 (dest).
 
   **Форма вызова [`glm_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12258):**
 
   ```lm2
-  math\linear\cglm\mat2x4_copy(input_src input_dest)
+  math.linear\cglm\mat2x4_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:12246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12246)
@@ -1076,14 +1076,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13430)
+- [`math.linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13430)
 
   Создайте mat2x4 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13430):**
 
   ```lm2
-  math\linear\cglm\mat2x4_make(input_src input_dest)
+  math.linear\cglm\mat2x4_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-67) · [Адаптер LMX: math.lm2:13417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13417)
@@ -1094,7 +1094,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16227)
+- [`math.linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16227)
 
   Умножьте mat2x4 (m1) на mat4x2 (m2) и сохраните в mat4 (dest).
 
@@ -1107,7 +1107,7 @@
   **Форма вызова [`glm_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16227):**
 
   ```lm2
-  math\linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-92) · [Адаптер LMX: math.lm2:16211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16211)
@@ -1118,14 +1118,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16248)
+- [`math.linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16248)
 
   Умножьте mat2x4 (m) на vec2 (v) и сохраните в vec4 (dest).
 
   **Форма вызова [`glm_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16248):**
 
   ```lm2
-  math\linear\cglm\mat2x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2x4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:16232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16232)
@@ -1136,14 +1136,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16188)
+- [`math.linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16188)
 
   Умножьте mat2x4 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16188):**
 
   ```lm2
-  math\linear\cglm\mat2x4_scale(input_m input_s)
+  math.linear\cglm\mat2x4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-163) · [Адаптер LMX: math.lm2:16175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16175)
@@ -1154,14 +1154,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16206)
+- [`math.linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16206)
 
   Транспонируйте mat2x4 (src) и сохраните в mat4x2 (dest).
 
   **Форма вызова [`glm_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16206):**
 
   ```lm2
-  math\linear\cglm\mat2x4_transpose(input_src input_dest)
+  math.linear\cglm\mat2x4_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-148) · [Адаптер LMX: math.lm2:16193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16193)
@@ -1172,14 +1172,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12242)
+- [`math.linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12242)
 
   Обнулить mat2x4 (m).
 
   **Форма вызова [`glm_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12242):**
 
   ```lm2
-  math\linear\cglm\mat2x4_zero(input_m)
+  math.linear\cglm\mat2x4_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-54) · [Адаптер LMX: math.lm2:12232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12232)
@@ -1190,14 +1190,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12555)
+- [`math.linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12555)
 
   Скопируйте mat3x2 (src) в mat3x2 (dest).
 
   **Форма вызова [`glm_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12555):**
 
   ```lm2
-  math\linear\cglm\mat3x2_copy(input_src input_dest)
+  math.linear\cglm\mat3x2_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-41) · [Адаптер LMX: math.lm2:12543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12543)
@@ -1208,14 +1208,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13466)
+- [`math.linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13466)
 
   Создайте mat3x2 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13466):**
 
   ```lm2
-  math\linear\cglm\mat3x2_make(input_src input_dest)
+  math.linear\cglm\mat3x2_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-67) · [Адаптер LMX: math.lm2:13453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13453)
@@ -1226,7 +1226,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16919)
+- [`math.linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16919)
 
   Умножьте mat3x2 (m1) на mat2x3 (m2) и сохраните в mat2 (dest).
 
@@ -1239,7 +1239,7 @@
   **Форма вызова [`glm_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16919):**
 
   ```lm2
-  math\linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:16903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16903)
@@ -1250,14 +1250,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16940)
+- [`math.linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16940)
 
   Умножьте mat3x2 (m) на vec3 (v) и сохраните в vec2 (dest).
 
   **Форма вызова [`glm_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16940):**
 
   ```lm2
-  math\linear\cglm\mat3x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3x2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-115) · [Адаптер LMX: math.lm2:16924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16924)
@@ -1268,14 +1268,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16880)
+- [`math.linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16880)
 
   Умножьте mat3x2 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16880):**
 
   ```lm2
-  math\linear\cglm\mat3x2_scale(input_m input_s)
+  math.linear\cglm\mat3x2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-143) · [Адаптер LMX: math.lm2:16867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16867)
@@ -1286,14 +1286,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16898)
+- [`math.linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16898)
 
   Транспонируйте mat3x2 (src) и сохраните в mat2x3 (dest).
 
   **Форма вызова [`glm_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16898):**
 
   ```lm2
-  math\linear\cglm\mat3x2_transpose(input_src input_dest)
+  math.linear\cglm\mat3x2_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-130) · [Адаптер LMX: math.lm2:16885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16885)
@@ -1304,14 +1304,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12539)
+- [`math.linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12539)
 
   Обнулите mat3x2 (м).
 
   **Форма вызова [`glm_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12539):**
 
   ```lm2
-  math\linear\cglm\mat3x2_zero(input_m)
+  math.linear\cglm\mat3x2_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-54) · [Адаптер LMX: math.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12529)
@@ -1322,14 +1322,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12620)
+- [`math.linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12620)
 
   Скопируйте mat3x4 (src) в mat3x4 (dest).
 
   **Форма вызова [`glm_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12620):**
 
   ```lm2
-  math\linear\cglm\mat3x4_copy(input_src input_dest)
+  math.linear\cglm\mat3x4_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:12608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12608)
@@ -1340,14 +1340,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13484)
+- [`math.linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13484)
 
   Создайте mat3x4 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13484):**
 
   ```lm2
-  math\linear\cglm\mat3x4_make(input_src input_dest)
+  math.linear\cglm\mat3x4_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-69) · [Адаптер LMX: math.lm2:13471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13471)
@@ -1358,7 +1358,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17037)
+- [`math.linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17037)
 
   Умножьте mat3x4 (m1) на mat4x3 (m2) и сохраните в mat4 (dest).
 
@@ -1371,7 +1371,7 @@
   **Форма вызова [`glm_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17037):**
 
   ```lm2
-  math\linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-99) · [Адаптер LMX: math.lm2:17021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17021)
@@ -1382,14 +1382,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17058)
+- [`math.linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17058)
 
   Умножьте mat3x4 (m) на vec3 (v) и сохраните в vec4 (dest).
 
   **Форма вызова [`glm_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17058):**
 
   ```lm2
-  math\linear\cglm\mat3x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3x4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:17042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17042)
@@ -1400,14 +1400,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16998)
+- [`math.linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16998)
 
   Умножьте mat3x4 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16998):**
 
   ```lm2
-  math\linear\cglm\mat3x4_scale(input_m input_s)
+  math.linear\cglm\mat3x4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-171) · [Адаптер LMX: math.lm2:16985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16985)
@@ -1418,14 +1418,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17016)
+- [`math.linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17016)
 
   Транспонируйте mat3x4 (src) и сохраните в mat4x3 (dest).
 
   **Форма вызова [`glm_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17016):**
 
   ```lm2
-  math\linear\cglm\mat3x4_transpose(input_src input_dest)
+  math.linear\cglm\mat3x4_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-156) · [Адаптер LMX: math.lm2:17003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17003)
@@ -1436,14 +1436,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12604)
+- [`math.linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12604)
 
   Обнулите mat3x4 (m).
 
   **Форма вызова [`glm_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12604):**
 
   ```lm2
-  math\linear\cglm\mat3x4_zero(input_m)
+  math.linear\cglm\mat3x4_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:12594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12594)
@@ -1454,14 +1454,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13289)
+- [`math.linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13289)
 
   Скопируйте mat4x2 (src) в mat4x2 (dest).
 
   **Форма вызова [`glm_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13289):**
 
   ```lm2
-  math\linear\cglm\mat4x2_copy(input_src input_dest)
+  math.linear\cglm\mat4x2_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-41) · [Адаптер LMX: math.lm2:13277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13277)
@@ -1472,14 +1472,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13520)
+- [`math.linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13520)
 
   Создайте mat4x2 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13520):**
 
   ```lm2
-  math\linear\cglm\mat4x2_make(input_src input_dest)
+  math.linear\cglm\mat4x2_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-68) · [Адаптер LMX: math.lm2:13507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13507)
@@ -1490,7 +1490,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19701)
+- [`math.linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19701)
 
   Умножьте mat4x2 (m1) на mat2x4 (m2) и сохраните в mat2 (dest).
 
@@ -1503,7 +1503,7 @@
   **Форма вызова [`glm_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19701):**
 
   ```lm2
-  math\linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-95) · [Адаптер LMX: math.lm2:19685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19685)
@@ -1514,14 +1514,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19722)
+- [`math.linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19722)
 
   Умножьте mat4x2 (m) на vec4 (v) и сохраните в vec2 (dest).
 
   **Форма вызова [`glm_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19722):**
 
   ```lm2
-  math\linear\cglm\mat4x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4x2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:19706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19706)
@@ -1532,14 +1532,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19658)
+- [`math.linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19658)
 
   Умножьте mat4x2 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19658):**
 
   ```lm2
-  math\linear\cglm\mat4x2_scale(input_m input_s)
+  math.linear\cglm\mat4x2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-148) · [Адаптер LMX: math.lm2:19645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19645)
@@ -1550,14 +1550,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19670)
+- [`math.linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19670)
 
   Транспонируйте mat4x2 (src) и сохраните в mat2x4 (dest).
 
   **Форма вызова [`glm_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19670):**
 
   ```lm2
-  math\linear\cglm\mat4x2_transpose(input_m input_dest)
+  math.linear\cglm\mat4x2_transpose(input_m input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:19663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19663)
@@ -1568,14 +1568,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13273)
+- [`math.linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13273)
 
   Обнулите mat4x2 (м).
 
   **Форма вызова [`glm_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13273):**
 
   ```lm2
-  math\linear\cglm\mat4x2_zero(input_m)
+  math.linear\cglm\mat4x2_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-55) · [Адаптер LMX: math.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13263)
@@ -1586,14 +1586,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13354)
+- [`math.linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13354)
 
   Скопируйте mat4x3 (src) в mat4x3 (dest).
 
   **Форма вызова [`glm_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13354):**
 
   ```lm2
-  math\linear\cglm\mat4x3_copy(input_src input_dest)
+  math.linear\cglm\mat4x3_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:13342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13342)
@@ -1604,14 +1604,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13538)
+- [`math.linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13538)
 
   Создайте mat4x3 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13538):**
 
   ```lm2
-  math\linear\cglm\mat4x3_make(input_src input_dest)
+  math.linear\cglm\mat4x3_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-69) · [Адаптер LMX: math.lm2:13525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13525)
@@ -1622,7 +1622,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19819)
+- [`math.linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19819)
 
   Умножьте mat4x3 (m1) на mat3x4 (m2) и сохраните в mat3 (dest).
 
@@ -1635,7 +1635,7 @@
   **Форма вызова [`glm_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19819):**
 
   ```lm2
-  math\linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:19803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19803)
@@ -1646,14 +1646,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19840)
+- [`math.linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19840)
 
   Умножьте mat4x3 (m) на vec4 (v) и сохраните в vec3 (dest).
 
   **Форма вызова [`glm_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19840):**
 
   ```lm2
-  math\linear\cglm\mat4x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4x3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-132) · [Адаптер LMX: math.lm2:19824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19824)
@@ -1664,14 +1664,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19780)
+- [`math.linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19780)
 
   Умножьте mat4x3 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19780):**
 
   ```lm2
-  math\linear\cglm\mat4x3_scale(input_m input_s)
+  math.linear\cglm\mat4x3_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-162) · [Адаптер LMX: math.lm2:19767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19767)
@@ -1682,14 +1682,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19798)
+- [`math.linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19798)
 
   Транспонируйте mat4x3 (src) и сохраните в mat3x4 (dest).
 
   **Форма вызова [`glm_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19798):**
 
   ```lm2
-  math\linear\cglm\mat4x3_transpose(input_src input_dest)
+  math.linear\cglm\mat4x3_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-148) · [Адаптер LMX: math.lm2:19785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19785)
@@ -1700,14 +1700,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13338)
+- [`math.linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13338)
 
   Обнулите mat4x3 (м).
 
   **Форма вызова [`glm_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13338):**
 
   ```lm2
-  math\linear\cglm\mat4x3_zero(input_m)
+  math.linear\cglm\mat4x3_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:13328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13328)
@@ -1718,12 +1718,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12186)
+- [`math.linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12186)
 
   **Форма вызова [`glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12186):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-13)
@@ -1734,12 +1734,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13405)
+- [`math.linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13405)
 
   **Форма вызова [`glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13405):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-25)
@@ -1750,12 +1750,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16101)
+- [`math.linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16101)
 
   **Форма вызова [`glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16101):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-31)
@@ -1766,12 +1766,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16122)
+- [`math.linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16122)
 
   **Форма вызова [`glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16122):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-37)
@@ -1782,12 +1782,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16063)
+- [`math.linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16063)
 
   **Форма вызова [`glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16063):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2x3_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat2x3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-49)
@@ -1798,12 +1798,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16081)
+- [`math.linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16081)
 
   **Форма вызова [`glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16081):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-43)
@@ -1814,12 +1814,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12171)
+- [`math.linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12171)
 
   **Форма вызова [`glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12171):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_zero(input_m)
+  math.linear\cglm\glmc_mat2x3_zero(input_m)
   ```
 
   **Реализация C:** [mat2x3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-19)
@@ -1830,12 +1830,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12251)
+- [`math.linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12251)
 
   **Форма вызова [`glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12251):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-13)
@@ -1846,12 +1846,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13423)
+- [`math.linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13423)
 
   **Форма вызова [`glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13423):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-25)
@@ -1862,12 +1862,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16219)
+- [`math.linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16219)
 
   **Форма вызова [`glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16219):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-31)
@@ -1878,12 +1878,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16240)
+- [`math.linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16240)
 
   **Форма вызова [`glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16240):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-37)
@@ -1894,12 +1894,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16181)
+- [`math.linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16181)
 
   **Форма вызова [`glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16181):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2x4_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat2x4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-49)
@@ -1910,12 +1910,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16199)
+- [`math.linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16199)
 
   **Форма вызова [`glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16199):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-43)
@@ -1926,12 +1926,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12236)
+- [`math.linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12236)
 
   **Форма вызова [`glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12236):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_zero(input_m)
+  math.linear\cglm\glmc_mat2x4_zero(input_m)
   ```
 
   **Реализация C:** [mat2x4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-19)
@@ -1942,12 +1942,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12548)
+- [`math.linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12548)
 
   **Форма вызова [`glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12548):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-13)
@@ -1958,12 +1958,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13459)
+- [`math.linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13459)
 
   **Форма вызова [`glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13459):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-25)
@@ -1974,12 +1974,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16911)
+- [`math.linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16911)
 
   **Форма вызова [`glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16911):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-31)
@@ -1990,12 +1990,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16932)
+- [`math.linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16932)
 
   **Форма вызова [`glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16932):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-37)
@@ -2006,12 +2006,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16873)
+- [`math.linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16873)
 
   **Форма вызова [`glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16873):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3x2_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat3x2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-49)
@@ -2022,12 +2022,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16891)
+- [`math.linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16891)
 
   **Форма вызова [`glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16891):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-43)
@@ -2038,12 +2038,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12533)
+- [`math.linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12533)
 
   **Форма вызова [`glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12533):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_zero(input_m)
+  math.linear\cglm\glmc_mat3x2_zero(input_m)
   ```
 
   **Реализация C:** [mat3x2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-19)
@@ -2054,12 +2054,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12613)
+- [`math.linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12613)
 
   **Форма вызова [`glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12613):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-13)
@@ -2070,12 +2070,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13477)
+- [`math.linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13477)
 
   **Форма вызова [`glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13477):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-25)
@@ -2086,12 +2086,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17029)
+- [`math.linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17029)
 
   **Форма вызова [`glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17029):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-31)
@@ -2102,12 +2102,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17050)
+- [`math.linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17050)
 
   **Форма вызова [`glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17050):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-37)
@@ -2118,12 +2118,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16991)
+- [`math.linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16991)
 
   **Форма вызова [`glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16991):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3x4_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat3x4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-49)
@@ -2134,12 +2134,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17009)
+- [`math.linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17009)
 
   **Форма вызова [`glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17009):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-43)
@@ -2150,12 +2150,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12598)
+- [`math.linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12598)
 
   **Форма вызова [`glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12598):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_zero(input_m)
+  math.linear\cglm\glmc_mat3x4_zero(input_m)
   ```
 
   **Реализация C:** [mat3x4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-19)
@@ -2166,12 +2166,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13282)
+- [`math.linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13282)
 
   **Форма вызова [`glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13282):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-13)
@@ -2182,12 +2182,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13513)
+- [`math.linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13513)
 
   **Форма вызова [`glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13513):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-25)
@@ -2198,12 +2198,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19693)
+- [`math.linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19693)
 
   **Форма вызова [`glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19693):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-31)
@@ -2214,12 +2214,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19714)
+- [`math.linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19714)
 
   **Форма вызова [`glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19714):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-37)
@@ -2230,12 +2230,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19651)
+- [`math.linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19651)
 
   **Форма вызова [`glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19651):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4x2_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat4x2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-49)
@@ -2246,12 +2246,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19680)
+- [`math.linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19680)
 
   **Форма вызова [`glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19680):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-43)
@@ -2262,12 +2262,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13267)
+- [`math.linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13267)
 
   **Форма вызова [`glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13267):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_zero(input_m)
+  math.linear\cglm\glmc_mat4x2_zero(input_m)
   ```
 
   **Реализация C:** [mat4x2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-19)
@@ -2278,12 +2278,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13347)
+- [`math.linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13347)
 
   **Форма вызова [`glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13347):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-13)
@@ -2294,12 +2294,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13531)
+- [`math.linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13531)
 
   **Форма вызова [`glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13531):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-25)
@@ -2310,12 +2310,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19811)
+- [`math.linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19811)
 
   **Форма вызова [`glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19811):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-31)
@@ -2326,12 +2326,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19832)
+- [`math.linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19832)
 
   **Форма вызова [`glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19832):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-37)
@@ -2342,12 +2342,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19773)
+- [`math.linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19773)
 
   **Форма вызова [`glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19773):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4x3_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat4x3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-49)
@@ -2358,12 +2358,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19791)
+- [`math.linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19791)
 
   **Форма вызова [`glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19791):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-43)
@@ -2374,12 +2374,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13332)
+- [`math.linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13332)
 
   **Форма вызова [`glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13332):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_zero(input_m)
+  math.linear\cglm\glmc_mat4x3_zero(input_m)
   ```
 
   **Реализация C:** [mat4x3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-19)
@@ -2390,7 +2390,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L29521)
+- [`math.linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L29521)
 
   Обнулите mat2x3s (dest).
 
@@ -2399,7 +2399,7 @@
   **Форма вызова [`glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L29521):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_(input_arg1)
+  math.linear\cglm\glms_mat2x3_(input_arg1)
   ```
 
   <a id="worked-capi_2fba5cb08feb3572"></a>
@@ -2409,10 +2409,10 @@
 
   ```lm2
   ReadGlmsMat2x3:
-      math\linear\cglm\zero: inputZero1
-      return: math\linear\cglm\mat2x3s
+      math.linear\cglm\zero: inputZero1
+      return: math.linear\cglm\mat2x3s
       run:
-          return: math\linear\cglm\glms_mat2x3_(inputZero1)
+          return: math.linear\cglm\glms_mat2x3_(inputZero1)
   ```
 
   При вызове `run` получим значение типа `mat2x3s`. Его можно передать следующему методу с таким же типом входа.
@@ -2435,12 +2435,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8918)
+- [`math.linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8918)
 
   **Форма вызова [`glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8918):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_make(input_src)
+  math.linear\cglm\glms_mat2x3_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-58) · [Адаптер LMX: math.lm2:8912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8912)
@@ -2451,12 +2451,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16156)
+- [`math.linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16156)
 
   **Форма вызова [`glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16156):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-77) · [Адаптер LMX: math.lm2:16148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16148)
@@ -2467,12 +2467,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16170)
+- [`math.linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16170)
 
   **Форма вызова [`glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16170):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2x3_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-92) · [Адаптер LMX: math.lm2:16161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16161)
@@ -2483,12 +2483,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16143)
+- [`math.linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16143)
 
   **Форма вызова [`glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16143):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_scale(input_m input_s)
+  math.linear\cglm\glms_mat2x3_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:16135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16135)
@@ -2499,12 +2499,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12215)
+- [`math.linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12215)
 
   **Форма вызова [`glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12215):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_transpose(input_m)
+  math.linear\cglm\glms_mat2x3_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-106) · [Адаптер LMX: math.lm2:12210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12210)
@@ -2515,12 +2515,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24418)
+- [`math.linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24418)
 
   **Форма вызова [`glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24418):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_zero()
+  math.linear\cglm\glms_mat2x3_zero()
   ```
 
   **Реализация в заголовке:** [mat2x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:24413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24413)
@@ -2531,7 +2531,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L29533)
+- [`math.linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L29533)
 
   Обнулите mat2x4s (dest).
 
@@ -2540,7 +2540,7 @@
   **Форма вызова [`glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L29533):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_(input_arg1)
+  math.linear\cglm\glms_mat2x4_(input_arg1)
   ```
 
   <details>
@@ -2561,12 +2561,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8928)
+- [`math.linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8928)
 
   **Форма вызова [`glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8928):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_make(input_src)
+  math.linear\cglm\glms_mat2x4_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-58) · [Адаптер LMX: math.lm2:8922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8922)
@@ -2577,12 +2577,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16274)
+- [`math.linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16274)
 
   **Форма вызова [`glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16274):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-77) · [Адаптер LMX: math.lm2:16266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16266)
@@ -2593,12 +2593,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16288)
+- [`math.linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16288)
 
   **Форма вызова [`glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16288):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2x4_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-92) · [Адаптер LMX: math.lm2:16279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16279)
@@ -2609,12 +2609,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16261)
+- [`math.linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16261)
 
   **Форма вызова [`glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16261):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_scale(input_m input_s)
+  math.linear\cglm\glms_mat2x4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:16253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16253)
@@ -2625,12 +2625,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12280)
+- [`math.linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12280)
 
   **Форма вызова [`glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12280):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_transpose(input_m)
+  math.linear\cglm\glms_mat2x4_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-106) · [Адаптер LMX: math.lm2:12275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12275)
@@ -2641,12 +2641,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24426)
+- [`math.linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24426)
 
   **Форма вызова [`glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24426):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_zero()
+  math.linear\cglm\glms_mat2x4_zero()
   ```
 
   **Реализация в заголовке:** [mat2x4.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:24421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24421)
@@ -2657,7 +2657,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L29545)
+- [`math.linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L29545)
 
   Обнулите mat3x2s (dest).
 
@@ -2666,7 +2666,7 @@
   **Форма вызова [`glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L29545):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_(input_arg1)
+  math.linear\cglm\glms_mat3x2_(input_arg1)
   ```
 
   <details>
@@ -2687,12 +2687,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8948)
+- [`math.linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8948)
 
   **Форма вызова [`glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8948):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_make(input_src)
+  math.linear\cglm\glms_mat3x2_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-58) · [Адаптер LMX: math.lm2:8942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8942)
@@ -2703,12 +2703,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16966)
+- [`math.linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16966)
 
   **Форма вызова [`glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16966):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-77) · [Адаптер LMX: math.lm2:16958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16958)
@@ -2719,12 +2719,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16980)
+- [`math.linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16980)
 
   **Форма вызова [`glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16980):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3x2_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-92) · [Адаптер LMX: math.lm2:16971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16971)
@@ -2735,12 +2735,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16953)
+- [`math.linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16953)
 
   **Форма вызова [`glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16953):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_scale(input_m input_s)
+  math.linear\cglm\glms_mat3x2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:16945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16945)
@@ -2751,12 +2751,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12577)
+- [`math.linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12577)
 
   **Форма вызова [`glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12577):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_transpose(input_m)
+  math.linear\cglm\glms_mat3x2_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-106) · [Адаптер LMX: math.lm2:12572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12572)
@@ -2767,12 +2767,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24447)
+- [`math.linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24447)
 
   **Форма вызова [`glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24447):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_zero()
+  math.linear\cglm\glms_mat3x2_zero()
   ```
 
   **Реализация в заголовке:** [mat3x2.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:24442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24442)
@@ -2783,7 +2783,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L29557)
+- [`math.linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L29557)
 
   Обнулите mat3x4s (dest).
 
@@ -2792,7 +2792,7 @@
   **Форма вызова [`glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L29557):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_(input_arg1)
+  math.linear\cglm\glms_mat3x4_(input_arg1)
   ```
 
   <details>
@@ -2813,12 +2813,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8958)
+- [`math.linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8958)
 
   **Форма вызова [`glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8958):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_make(input_src)
+  math.linear\cglm\glms_mat3x4_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-58) · [Адаптер LMX: math.lm2:8952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8952)
@@ -2829,12 +2829,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17084)
+- [`math.linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17084)
 
   **Форма вызова [`glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17084):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-77) · [Адаптер LMX: math.lm2:17076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17076)
@@ -2845,12 +2845,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17098)
+- [`math.linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17098)
 
   **Форма вызова [`glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17098):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3x4_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-92) · [Адаптер LMX: math.lm2:17089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17089)
@@ -2861,12 +2861,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17071)
+- [`math.linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17071)
 
   **Форма вызова [`glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17071):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_scale(input_m input_s)
+  math.linear\cglm\glms_mat3x4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:17063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17063)
@@ -2877,12 +2877,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12642)
+- [`math.linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12642)
 
   **Форма вызова [`glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12642):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_transpose(input_m)
+  math.linear\cglm\glms_mat3x4_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-106) · [Адаптер LMX: math.lm2:12637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12637)
@@ -2893,12 +2893,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24455)
+- [`math.linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24455)
 
   **Форма вызова [`glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24455):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_zero()
+  math.linear\cglm\glms_mat3x4_zero()
   ```
 
   **Реализация в заголовке:** [mat3x4.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:24450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24450)
@@ -2921,7 +2921,7 @@
 | `col1`, `col2`, `row1`, `row2` | Индексы переставляемых столбцов или строк, начиная с нуля. |
 | `r`, `c` | В `rmc` — входные векторы строки и столбца: возвращается скаляр `r × m × c`. |
 
-- [`math\linear\mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12353)
+- [`math.linear\mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12353)
 
   конвертирует mat3 в SIMD type Apple simd_float3x3
 
@@ -2930,7 +2930,7 @@
   **Форма вызова [`glm_mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12353):**
 
   ```lm2
-  math\linear\cglm\mat3_applesimd(input_m)
+  math.linear\cglm\mat3_applesimd(input_m)
   ```
 
   **Реализация в заголовке:** [applesimd.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=ru#line-57) · [Адаптер LMX: math.lm2:12346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12346)
@@ -2941,14 +2941,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12390)
+- [`math.linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12390)
 
   скопировать все member [mat] в [dest]
 
   **Форма вызова [`glm_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12390):**
 
   ```lm2
-  math\linear\cglm\mat3_copy(input_mat input_dest)
+  math.linear\cglm\mat3_copy(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-74) · [Адаптер LMX: math.lm2:12371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12371)
@@ -2959,7 +2959,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12413)
+- [`math.linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12413)
 
   определитель mat3
 
@@ -2968,7 +2968,7 @@
   **Форма вызова [`glm_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12413):**
 
   ```lm2
-  math\linear\cglm\mat3_det(input_mat)
+  math.linear\cglm\mat3_det(input_mat)
   ```
 
   <a id="worked-capi_d3d43c982222d916"></a>
@@ -2977,7 +2977,7 @@
   Измерим отклонение результата `mat3_det` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\mat3_det(mat), difference := observed - reference
+  float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2990,7 +2990,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12433)
+- [`math.linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12433)
 
   сделать данную матрицу тождественной. Это идентично приведенному ниже, но с помощью этой функции это проще сделать, особенно для участников, например. glm_mat3_identity(aStruct->aMatrix);
 
@@ -3006,7 +3006,7 @@
   **Форма вызова [`glm_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12433):**
 
   ```lm2
-  math\linear\cglm\mat3_identity(input_mat)
+  math.linear\cglm\mat3_identity(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-104) · [Адаптер LMX: math.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12417)
@@ -3017,14 +3017,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16528)
+- [`math.linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16528)
 
   создать единичную матрицу каждого элемента данного матричного array
 
   **Форма вызова [`glm_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16528):**
 
   ```lm2
-  math\linear\cglm\mat3_identity_array(input_mat input_count)
+  math.linear\cglm\mat3_identity_array(input_mat input_count)
   ```
 
   **Реализация в заголовке:** [mat3.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:16515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16515)
@@ -3035,14 +3035,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12397)
+- [`math.linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12397)
 
   инвертировать mat3 и сохранить в dest
 
   **Форма вызова [`glm_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12397):**
 
   ```lm2
-  math\linear\cglm\mat3_inv(input_mat input_dest)
+  math.linear\cglm\mat3_inv(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-349) · [Адаптер LMX: math.lm2:12371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12371)
@@ -3053,14 +3053,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13448)
+- [`math.linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13448)
 
   Создать матрицу mat3 из pointer
 
   **Форма вызова [`glm_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13448):**
 
   ```lm2
-  math\linear\cglm\mat3_make(input_src input_dest)
+  math.linear\cglm\mat3_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-438) · [Адаптер LMX: math.lm2:13435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13435)
@@ -3071,7 +3071,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12311)
+- [`math.linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12311)
 
   умножьте m1 и m2 на dest
 
@@ -3085,7 +3085,7 @@
   **Форма вызова [`glm_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12311):**
 
   ```lm2
-  math\linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -3103,14 +3103,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16662)
+- [`math.linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16662)
 
   умножьте mat3 на vec3 (вектор-столбец) и сохраните в векторе назначения
 
   **Форма вызова [`glm_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16662):**
 
   ```lm2
-  math\linear\cglm\mat3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-238) · [Адаптер LMX: math.lm2:16640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16640)
@@ -3121,12 +3121,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16305)
+- [`math.linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16305)
 
   **Форма вызова [`glm_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16305):**
 
   ```lm2
-  math\linear\cglm\mat3_print(input_matrix input_ostream)
+  math.linear\cglm\mat3_print(input_matrix input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-163) · [Адаптер LMX: math.lm2:16293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16293)
@@ -3137,7 +3137,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21326)
+- [`math.linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21326)
 
   помощник для R (вектор-строка) * M (матрица) * C (вектор-столбец)
 
@@ -3146,7 +3146,7 @@
   **Форма вызова [`glm_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21326):**
 
   ```lm2
-  math\linear\cglm\mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\mat3_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -3166,14 +3166,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16382)
+- [`math.linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16382)
 
   масштабная (умножить на скалярную) матрицу
 
   **Форма вызова [`glm_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16382):**
 
   ```lm2
-  math\linear\cglm\mat3_scale(input_m input_s)
+  math.linear\cglm\mat3_scale(input_m input_s)
   ```
 
   <details>
@@ -3191,14 +3191,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16473)
+- [`math.linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16473)
 
   поменять местами два столбца матрицы
 
   **Форма вызова [`glm_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16473):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat3.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-377) · [Адаптер LMX: math.lm2:16458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16458)
@@ -3209,14 +3209,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16492)
+- [`math.linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16492)
 
   поменять местами две строки матрицы
 
   **Форма вызова [`glm_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16492):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat3.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-393) · [Адаптер LMX: math.lm2:16477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16477)
@@ -3227,14 +3227,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13871)
+- [`math.linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13871)
 
   Создайте матрицу mat3 из parameter преобразования texture.
 
   **Форма вызова [`glm_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13871):**
 
   ```lm2
-  math\linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-464) · [Адаптер LMX: math.lm2:13850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13850)
@@ -3245,14 +3245,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12342)
+- [`math.linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12342)
 
   след матрицы
 
   **Форма вызова [`glm_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12342):**
 
   ```lm2
-  math\linear\cglm\mat3_trace(input_m)
+  math.linear\cglm\mat3_trace(input_m)
   ```
 
   <details>
@@ -3270,14 +3270,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12367)
+- [`math.linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12367)
 
   транспонировать mat3 и сохранить результат в той же матрице
 
   **Форма вызова [`glm_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12367):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose(input_m)
+  math.linear\cglm\mat3_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat3.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-211) · [Адаптер LMX: math.lm2:12357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12357)
@@ -3288,14 +3288,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12327)
+- [`math.linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12327)
 
   транспонировать mat3 и сохранить в dest
 
   **Форма вызова [`glm_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12327):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose_to(input_m input_dest)
+  math.linear\cglm\mat3_transpose_to(input_m input_dest)
   ```
 
   <details>
@@ -3313,14 +3313,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12439)
+- [`math.linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12439)
 
   сделать данную матрицу нулевой.
 
   **Форма вызова [`glm_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12439):**
 
   ```lm2
-  math\linear\cglm\mat3_zero(input_mat)
+  math.linear\cglm\mat3_zero(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12417)
@@ -3331,14 +3331,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12377)
+- [`math.linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12377)
 
   устарел! используйте версии _copy, _ucopy
 
   **Форма вызова [`glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12377):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat3_copy(input_mat input_dest)
   ```
 
   **Реализация C:** [mat3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-13)
@@ -3349,12 +3349,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12406)
+- [`math.linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12406)
 
   **Форма вызова [`glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12406):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_det(input_mat)
+  math.linear\cglm\glmc_mat3_det(input_mat)
   ```
 
   **Реализация C:** [mat3.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-79)
@@ -3365,12 +3365,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12421)
+- [`math.linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12421)
 
   **Форма вызова [`glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12421):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity(input_mat)
+  math.linear\cglm\glmc_mat3_identity(input_mat)
   ```
 
   **Реализация C:** [mat3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-19)
@@ -3381,12 +3381,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16521)
+- [`math.linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16521)
 
   **Форма вызова [`glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16521):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity_array(input_mat input_count)
+  math.linear\cglm\glmc_mat3_identity_array(input_mat input_count)
   ```
 
   **Реализация C:** [mat3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-31)
@@ -3397,12 +3397,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12383)
+- [`math.linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12383)
 
   **Форма вызова [`glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12383):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat3_inv(input_mat input_dest)
   ```
 
   **Реализация C:** [mat3.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-85)
@@ -3413,12 +3413,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13441)
+- [`math.linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13441)
 
   **Форма вызова [`glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13441):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat3.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-109)
@@ -3429,12 +3429,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12303)
+- [`math.linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12303)
 
   **Форма вызова [`glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12303):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-37)
@@ -3445,12 +3445,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16647)
+- [`math.linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16647)
 
   **Форма вызова [`glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16647):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat3.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-55)
@@ -3461,12 +3461,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16299)
+- [`math.linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16299)
 
   **Форма вызова [`glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16299):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_print(input_matrix input_ostream)
+  math.linear\cglm\glmc_mat3_print(input_matrix input_ostream)
   ```
 
   **Реализация C:** [io.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=ru#line-22)
@@ -3477,12 +3477,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21317)
+- [`math.linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21317)
 
   **Форма вызова [`glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21317):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
   ```
 
   **Реализация C:** [mat3.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-103)
@@ -3493,12 +3493,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16369)
+- [`math.linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16369)
 
   **Форма вызова [`glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16369):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat3.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-73)
@@ -3509,12 +3509,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16465)
+- [`math.linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16465)
 
   **Форма вызова [`glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16465):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация C:** [mat3.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-91)
@@ -3525,12 +3525,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16484)
+- [`math.linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16484)
 
   **Форма вызова [`glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16484):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация C:** [mat3.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-97)
@@ -3541,12 +3541,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13860)
+- [`math.linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13860)
 
   **Форма вызова [`glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13860):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Реализация C:** [mat3.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-115)
@@ -3557,12 +3557,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12336)
+- [`math.linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12336)
 
   **Форма вызова [`glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12336):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_trace(input_m)
+  math.linear\cglm\glmc_mat3_trace(input_m)
   ```
 
   **Реализация C:** [mat3.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-61)
@@ -3573,12 +3573,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12361)
+- [`math.linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12361)
 
   **Форма вызова [`glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12361):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose(input_m)
+  math.linear\cglm\glmc_mat3_transpose(input_m)
   ```
 
   **Реализация C:** [mat3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-49)
@@ -3589,12 +3589,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12320)
+- [`math.linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12320)
 
   **Форма вызова [`glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12320):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
+  math.linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
   ```
 
   **Реализация C:** [mat3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-43)
@@ -3605,12 +3605,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12426)
+- [`math.linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12426)
 
   **Форма вызова [`glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12426):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_zero(input_mat)
+  math.linear\cglm\glmc_mat3_zero(input_mat)
   ```
 
   **Реализация C:** [mat3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-25)
@@ -3621,12 +3621,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8875)
+- [`math.linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8875)
 
   **Форма вызова [`glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8875):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_(input_arg1)
+  math.linear\cglm\glms_mat3_(input_arg1)
   ```
 
   <details>
@@ -3659,12 +3659,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12498)
+- [`math.linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12498)
 
   **Форма вызова [`glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12498):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_copy(input_mat)
+  math.linear\cglm\glms_mat3_copy(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-61) · [Адаптер LMX: math.lm2:12493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12493)
@@ -3675,12 +3675,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12512)
+- [`math.linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12512)
 
   **Форма вызова [`glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12512):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_det(input_mat)
+  math.linear\cglm\glms_mat3_det(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-222) · [Адаптер LMX: math.lm2:12507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12507)
@@ -3691,12 +3691,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L24434)
+- [`math.linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L24434)
 
   **Форма вызова [`glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L24434):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_identity()
+  math.linear\cglm\glms_mat3_identity()
   ```
 
   **Реализация в заголовке:** [mat3.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-83) · [Адаптер LMX: math.lm2:24429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24429)
@@ -3707,12 +3707,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16821)
+- [`math.linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16821)
 
   **Форма вызова [`glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16821):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_identity_array(input_mat input_count)
+  math.linear\cglm\glms_mat3_identity_array(input_mat input_count)
   ```
 
   **Реализация в заголовке:** [mat3.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-99) · [Адаптер LMX: math.lm2:16814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16814)
@@ -3723,12 +3723,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12503)
+- [`math.linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12503)
 
   **Форма вызова [`glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12503):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_inv(input_mat)
+  math.linear\cglm\glms_mat3_inv(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-234) · [Адаптер LMX: math.lm2:12493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12493)
@@ -3739,12 +3739,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8938)
+- [`math.linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8938)
 
   **Форма вызова [`glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8938):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_make(input_src)
+  math.linear\cglm\glms_mat3_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat3.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-298) · [Адаптер LMX: math.lm2:8932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8932)
@@ -3755,12 +3755,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12471)
+- [`math.linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12471)
 
   **Форма вызова [`glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12471):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat3.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-137) · [Адаптер LMX: math.lm2:12465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12465)
@@ -3771,12 +3771,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16856)
+- [`math.linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16856)
 
   **Форма вызова [`glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16856):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat3.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-164) · [Адаптер LMX: math.lm2:16848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16848)
@@ -3787,12 +3787,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16699)
+- [`math.linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16699)
 
   **Форма вызова [`glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16699):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_print(input_matrix input_ostream)
+  math.linear\cglm\glms_mat3_print(input_matrix input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:16693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16693)
@@ -3803,12 +3803,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22790)
+- [`math.linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22790)
 
   **Форма вызова [`glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22790):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat3_rmc(input_r input_m input_c)
   ```
 
   **Реализация в заголовке:** [mat3.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:22781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22781)
@@ -3819,12 +3819,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16732)
+- [`math.linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16732)
 
   **Форма вызова [`glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16732):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_scale(input_m input_s)
+  math.linear\cglm\glms_mat3_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-208) · [Адаптер LMX: math.lm2:16725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16725)
@@ -3835,12 +3835,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16781)
+- [`math.linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16781)
 
   **Форма вызова [`glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16781):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat3.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-250) · [Адаптер LMX: math.lm2:16771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16771)
@@ -3851,12 +3851,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16795)
+- [`math.linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16795)
 
   **Форма вызова [`glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16795):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat3.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-265) · [Адаптер LMX: math.lm2:16785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16785)
@@ -3867,12 +3867,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9612)
+- [`math.linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9612)
 
   **Форма вызова [`glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9612):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
+  math.linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   **Реализация в заголовке:** [mat3.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-316) · [Адаптер LMX: math.lm2:9598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9598)
@@ -3883,12 +3883,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12480)
+- [`math.linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12480)
 
   **Форма вызова [`glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12480):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_trace(input_m)
+  math.linear\cglm\glms_mat3_trace(input_m)
   ```
 
   **Реализация в заголовке:** [mat3.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-179) · [Адаптер LMX: math.lm2:12475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12475)
@@ -3899,12 +3899,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12461)
+- [`math.linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12461)
 
   **Форма вызова [`glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12461):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_transpose(input_m)
+  math.linear\cglm\glms_mat3_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat3.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-150) · [Адаптер LMX: math.lm2:12456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12456)
@@ -3915,12 +3915,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L24439)
+- [`math.linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L24439)
 
   **Форма вызова [`glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L24439):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_zero()
+  math.linear\cglm\glms_mat3_zero()
   ```
 
   **Реализация в заголовке:** [mat3.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-115) · [Адаптер LMX: math.lm2:24429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24429)
@@ -3943,7 +3943,7 @@
 | `col1`, `col2`, `row1`, `row2` | Индексы переставляемых столбцов или строк, начиная с нуля. |
 | `r`, `c` | В `rmc` — входные векторы строки и столбца: возвращается скаляр `r × m × c`. |
 
-- [`math\linear\mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12777)
+- [`math.linear\mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12777)
 
   конвертирует mat4 в SIMD type Apple simd_float4x4
 
@@ -3952,7 +3952,7 @@
   **Форма вызова [`glm_mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12777):**
 
   ```lm2
-  math\linear\cglm\mat4_applesimd(input_m)
+  math.linear\cglm\mat4_applesimd(input_m)
   ```
 
   **Реализация в заголовке:** [applesimd.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=ru#line-25) · [Адаптер LMX: math.lm2:12770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12770)
@@ -3963,14 +3963,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12832)
+- [`math.linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12832)
 
   скопировать все member [mat] в [dest]
 
   **Форма вызова [`glm_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12832):**
 
   ```lm2
-  math\linear\cglm\mat4_copy(input_mat input_dest)
+  math.linear\cglm\mat4_copy(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:12795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12795)
@@ -3981,7 +3981,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12869)
+- [`math.linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12869)
 
   определитель mat4
 
@@ -3990,7 +3990,7 @@
   **Форма вызова [`glm_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12869):**
 
   ```lm2
-  math\linear\cglm\mat4_det(input_mat)
+  math.linear\cglm\mat4_det(input_mat)
   ```
 
   <a id="worked-capi_a2860b7bf5633658"></a>
@@ -3999,7 +3999,7 @@
   Проверим, обратимо ли преобразование transform, которое сжимает все точки в одну плоскость.
 
   ```lm2
-  float: determinant := math\linear\cglm\mat4_det(transform)
+  float: determinant := math.linear\cglm\mat4_det(transform)
   int: singular := determinant = 0.0
   ```
 
@@ -4013,7 +4013,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12900)
+- [`math.linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12900)
 
   сделать данную матрицу тождественной. Это идентично приведенному ниже, но с помощью этой функции это проще сделать, особенно для участников, например. glm_mat4_identity(aStruct->aMatrix);
 
@@ -4029,7 +4029,7 @@
   **Форма вызова [`glm_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12900):**
 
   ```lm2
-  math\linear\cglm\mat4_identity(input_mat)
+  math.linear\cglm\mat4_identity(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:12873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12873)
@@ -4040,14 +4040,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18311)
+- [`math.linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18311)
 
   создать единичную матрицу каждого элемента данного матричного array
 
   **Форма вызова [`glm_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18311):**
 
   ```lm2
-  math\linear\cglm\mat4_identity_array(input_mat input_count)
+  math.linear\cglm\mat4_identity_array(input_mat input_count)
   ```
 
   **Реализация в заголовке:** [mat4.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-184) · [Адаптер LMX: math.lm2:18298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18298)
@@ -4058,14 +4058,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16510)
+- [`math.linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16510)
 
   скопируйте mat3 в верхний левый угол mat4
 
   **Форма вызова [`glm_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16510):**
 
   ```lm2
-  math\linear\cglm\mat4_ins3(input_mat input_dest)
+  math.linear\cglm\mat4_ins3(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-287) · [Адаптер LMX: math.lm2:16497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16497)
@@ -4076,14 +4076,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12839)
+- [`math.linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12839)
 
   инвертировать mat4 и сохранить в dest
 
   **Форма вызова [`glm_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12839):**
 
   ```lm2
-  math\linear\cglm\mat4_inv(input_mat input_dest)
+  math.linear\cglm\mat4_inv(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-652) · [Адаптер LMX: math.lm2:12795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12795)
@@ -4094,14 +4094,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12846)
+- [`math.linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12846)
 
   инвертировать mat4 и сохранить в dest
 
   **Форма вызова [`glm_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12846):**
 
   ```lm2
-  math\linear\cglm\mat4_inv_fast(input_mat input_dest)
+  math.linear\cglm\mat4_inv_fast(input_mat input_dest)
   ```
 
   <details>
@@ -4121,14 +4121,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13502)
+- [`math.linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13502)
 
   Создать матрицу mat4 из pointer
 
   **Форма вызова [`glm_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13502):**
 
   ```lm2
-  math\linear\cglm\mat4_make(input_src input_dest)
+  math.linear\cglm\mat4_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-791) · [Адаптер LMX: math.lm2:13489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13489)
@@ -4139,7 +4139,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12688)
+- [`math.linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12688)
 
   умножьте m1 и m2 на dest
 
@@ -4153,7 +4153,7 @@
   **Форма вызова [`glm_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12688):**
 
   ```lm2
-  math\linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -4171,7 +4171,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18293)
+- [`math.linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18293)
 
   mupliply N mat4 матрицы и сохранить результат в dest
 
@@ -4186,7 +4186,7 @@
   **Форма вызова [`glm_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18293):**
 
   ```lm2
-  math\linear\cglm\mat4_mulN(input_matrices input_len input_dest)
+  math.linear\cglm\mat4_mulN(input_matrices input_len input_dest)
   ```
 
   <details>
@@ -4207,14 +4207,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18648)
+- [`math.linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18648)
 
   умножьте mat4 на vec4 (вектор-столбец) и сохраните в векторе назначения
 
   **Форма вызова [`glm_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18648):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-399) · [Адаптер LMX: math.lm2:18633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18633)
@@ -4225,14 +4225,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18497)
+- [`math.linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18497)
 
   умножить вектор с помощью mat4
 
   **Форма вызова [`glm_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18497):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
+  math.linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   <details>
@@ -4250,14 +4250,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18245)
+- [`math.linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18245)
 
   скопировать верхний левый угол mat4 в mat3
 
   **Форма вызова [`glm_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18245):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3(input_mat input_dest)
+  math.linear\cglm\mat4_pick3(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-241) · [Адаптер LMX: math.lm2:18226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18226)
@@ -4268,14 +4268,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18252)
+- [`math.linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18252)
 
   скопировать верхний левый угол mat4 в mat3 (транспонированный)
 
   **Форма вызова [`glm_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18252):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3t(input_mat input_dest)
+  math.linear\cglm\mat4_pick3t(input_mat input_dest)
   ```
 
   <details>
@@ -4293,12 +4293,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17115)
+- [`math.linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17115)
 
   **Форма вызова [`glm_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17115):**
 
   ```lm2
-  math\linear\cglm\mat4_print(input_matrix input_ostream)
+  math.linear\cglm\mat4_print(input_matrix input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:17103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17103)
@@ -4309,7 +4309,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23404)
+- [`math.linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23404)
 
   помощник для R (вектор-строка) * M (матрица) * C (вектор-столбец)
 
@@ -4318,7 +4318,7 @@
   **Форма вызова [`glm_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23404):**
 
   ```lm2
-  math\linear\cglm\mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\mat4_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -4338,14 +4338,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17167)
+- [`math.linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17167)
 
   масштабная (умножить на скалярную) матрицу
 
   **Форма вызова [`glm_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17167):**
 
   ```lm2
-  math\linear\cglm\mat4_scale(input_m input_s)
+  math.linear\cglm\mat4_scale(input_m input_s)
   ```
 
   <details>
@@ -4363,14 +4363,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17174)
+- [`math.linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17174)
 
   масштабировать (умножать на скалярную) матрицу без оптимизации SIMD
 
   **Форма вызова [`glm_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17174):**
 
   ```lm2
-  math\linear\cglm\mat4_scale_p(input_m input_s)
+  math.linear\cglm\mat4_scale_p(input_m input_s)
   ```
 
   <details>
@@ -4388,14 +4388,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18202)
+- [`math.linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18202)
 
   поменять местами два столбца матрицы
 
   **Форма вызова [`glm_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18202):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat4.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-727) · [Адаптер LMX: math.lm2:18187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18187)
@@ -4406,14 +4406,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18221)
+- [`math.linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18221)
 
   поменять местами две строки матрицы
 
   **Форма вызова [`glm_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18221):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat4.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-743) · [Адаптер LMX: math.lm2:18206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18206)
@@ -4424,14 +4424,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13897)
+- [`math.linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13897)
 
   Создайте матрицу mat4 из parameter преобразования texture.
 
   **Форма вызова [`glm_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13897):**
 
   ```lm2
-  math\linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-815) · [Адаптер LMX: math.lm2:13876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13876)
@@ -4442,14 +4442,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12751)
+- [`math.linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12751)
 
   след матрицы
 
   **Форма вызова [`glm_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12751):**
 
   ```lm2
-  math\linear\cglm\mat4_trace(input_m)
+  math.linear\cglm\mat4_trace(input_m)
   ```
 
   <details>
@@ -4467,14 +4467,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12757)
+- [`math.linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12757)
 
   след матрицы (часть вращения)
 
   **Форма вызова [`glm_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12757):**
 
   ```lm2
-  math\linear\cglm\mat4_trace3(input_m)
+  math.linear\cglm\mat4_trace3(input_m)
   ```
 
   <details>
@@ -4492,14 +4492,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12791)
+- [`math.linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12791)
 
   транспонировать mat4 и сохранить результат в той же матрице
 
   **Форма вызова [`glm_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12791):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose(input_m)
+  math.linear\cglm\mat4_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-549) · [Адаптер LMX: math.lm2:12781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12781)
@@ -4510,14 +4510,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12720)
+- [`math.linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12720)
 
   транспонировать mat4 и сохранить в dest
 
   **Форма вызова [`glm_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12720):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose_to(input_m input_dest)
+  math.linear\cglm\mat4_transpose_to(input_m input_dest)
   ```
 
   <details>
@@ -4535,14 +4535,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12853)
+- [`math.linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12853)
 
   скопировать все member [mat] в [dest]
 
   **Форма вызова [`glm_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12853):**
 
   ```lm2
-  math\linear\cglm\mat4_ucopy(input_mat input_dest)
+  math.linear\cglm\mat4_ucopy(input_mat input_dest)
   ```
 
   <details>
@@ -4560,14 +4560,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12906)
+- [`math.linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12906)
 
   сделать данную матрицу нулевой.
 
   **Форма вызова [`glm_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12906):**
 
   ```lm2
-  math\linear\cglm\mat4_zero(input_mat)
+  math.linear\cglm\mat4_zero(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-200) · [Адаптер LMX: math.lm2:12873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12873)
@@ -4578,14 +4578,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20365)
+- [`math.linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20365)
 
   определить регион комплектования
 
   **Форма вызова [`glm_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20365):**
 
   ```lm2
-  math\linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
+  math.linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   **Реализация в заголовке:** [project.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fproject.h&lang=ru#line-149) · [Адаптер LMX: math.lm2:20347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20347)
@@ -4596,12 +4596,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12800)
+- [`math.linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12800)
 
   **Форма вызова [`glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12800):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_copy(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-19)
@@ -4612,12 +4612,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12862)
+- [`math.linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12862)
 
   **Форма вызова [`glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12862):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_det(input_mat)
+  math.linear\cglm\glmc_mat4_det(input_mat)
   ```
 
   **Реализация C:** [mat4.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-127)
@@ -4628,12 +4628,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12882)
+- [`math.linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12882)
 
   **Форма вызова [`glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12882):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity(input_mat)
+  math.linear\cglm\glmc_mat4_identity(input_mat)
   ```
 
   **Реализация C:** [mat4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-25)
@@ -4644,12 +4644,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18304)
+- [`math.linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18304)
 
   **Форма вызова [`glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18304):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity_array(input_mat input_count)
+  math.linear\cglm\glmc_mat4_identity_array(input_mat input_count)
   ```
 
   **Реализация C:** [mat4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-31)
@@ -4660,12 +4660,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16503)
+- [`math.linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16503)
 
   **Форма вызова [`glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16503):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ins3(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_ins3(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-55)
@@ -4676,12 +4676,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12806)
+- [`math.linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12806)
 
   **Форма вызова [`glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12806):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-133)
@@ -4692,12 +4692,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12812)
+- [`math.linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12812)
 
   **Форма вызова [`glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12812):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-145)
@@ -4708,12 +4708,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12818)
+- [`math.linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12818)
 
   **Форма вызова [`glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12818):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-139)
@@ -4724,12 +4724,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13495)
+- [`math.linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13495)
 
   **Форма вызова [`glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13495):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat4.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-169)
@@ -4740,12 +4740,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12665)
+- [`math.linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12665)
 
   **Форма вызова [`glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12665):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat4.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-61)
@@ -4756,12 +4756,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18285)
+- [`math.linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18285)
 
   **Форма вызова [`glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18285):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
+  math.linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
   ```
 
   **Реализация C:** [mat4.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-67)
@@ -4772,12 +4772,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18640)
+- [`math.linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18640)
 
   **Форма вызова [`glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18640):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat4.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-73)
@@ -4788,12 +4788,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18488)
+- [`math.linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18488)
 
   **Форма вызова [`glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18488):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
+  math.linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   **Реализация C:** [mat4.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-79)
@@ -4804,12 +4804,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18232)
+- [`math.linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18232)
 
   **Форма вызова [`glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18232):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_pick3(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-43)
@@ -4820,12 +4820,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18238)
+- [`math.linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18238)
 
   **Форма вызова [`glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18238):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-49)
@@ -4836,12 +4836,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17109)
+- [`math.linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17109)
 
   **Форма вызова [`glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17109):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_print(input_matrix input_ostream)
+  math.linear\cglm\glmc_mat4_print(input_matrix input_ostream)
   ```
 
   **Реализация C:** [io.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=ru#line-15)
@@ -4852,12 +4852,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23395)
+- [`math.linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23395)
 
   **Форма вызова [`glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23395):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
   ```
 
   **Реализация C:** [mat4.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-163)
@@ -4868,12 +4868,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17148)
+- [`math.linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17148)
 
   **Форма вызова [`glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17148):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat4.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-121)
@@ -4884,12 +4884,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17154)
+- [`math.linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17154)
 
   **Форма вызова [`glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17154):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale_p(input_m input_s)
+  math.linear\cglm\glmc_mat4_scale_p(input_m input_s)
   ```
 
   **Реализация C:** [mat4.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-115)
@@ -4900,12 +4900,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18194)
+- [`math.linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18194)
 
   **Форма вызова [`glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18194):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация C:** [mat4.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-151)
@@ -4916,12 +4916,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18213)
+- [`math.linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18213)
 
   **Форма вызова [`glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18213):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация C:** [mat4.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-157)
@@ -4932,12 +4932,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13886)
+- [`math.linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13886)
 
   **Форма вызова [`glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13886):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Реализация C:** [mat4.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-175)
@@ -4948,12 +4948,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12740)
+- [`math.linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12740)
 
   **Форма вызова [`glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12740):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace(input_m)
+  math.linear\cglm\glmc_mat4_trace(input_m)
   ```
 
   **Реализация C:** [mat4.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-85)
@@ -4964,12 +4964,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12745)
+- [`math.linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12745)
 
   **Форма вызова [`glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12745):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace3(input_m)
+  math.linear\cglm\glmc_mat4_trace3(input_m)
   ```
 
   **Реализация C:** [mat4.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-91)
@@ -4980,12 +4980,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12785)
+- [`math.linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12785)
 
   **Форма вызова [`glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12785):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose(input_m)
+  math.linear\cglm\glmc_mat4_transpose(input_m)
   ```
 
   **Реализация C:** [mat4.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-109)
@@ -4996,12 +4996,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12713)
+- [`math.linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12713)
 
   **Форма вызова [`glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12713):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
+  math.linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
   ```
 
   **Реализация C:** [mat4.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-103)
@@ -5012,14 +5012,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12825)
+- [`math.linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12825)
 
   устарел! используйте версии _copy, _ucopy
 
   **Форма вызова [`glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12825):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-13)
@@ -5030,12 +5030,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12887)
+- [`math.linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12887)
 
   **Форма вызова [`glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12887):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_zero(input_mat)
+  math.linear\cglm\glmc_mat4_zero(input_mat)
   ```
 
   **Реализация C:** [mat4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-37)
@@ -5046,12 +5046,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20356)
+- [`math.linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20356)
 
   **Форма вызова [`glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20356):**
 
   ```lm2
-  math\linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
+  math.linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   **Реализация C:** [project.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fproject.c&lang=ru#line-37)
@@ -5062,12 +5062,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8897)
+- [`math.linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8897)
 
   **Форма вызова [`glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8897):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_(input_arg1)
+  math.linear\cglm\glms_mat4_(input_arg1)
   ```
 
   <details>
@@ -5109,12 +5109,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13140)
+- [`math.linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13140)
 
   **Форма вызова [`glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13140):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_copy(input_mat)
+  math.linear\cglm\glms_mat4_copy(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-93) · [Адаптер LMX: math.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13135)
@@ -5125,12 +5125,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13164)
+- [`math.linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13164)
 
   **Форма вызова [`glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13164):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_det(input_mat)
+  math.linear\cglm\glms_mat4_det(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-376) · [Адаптер LMX: math.lm2:13159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13159)
@@ -5141,12 +5141,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L24463)
+- [`math.linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L24463)
 
   **Форма вызова [`glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L24463):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_identity()
+  math.linear\cglm\glms_mat4_identity()
   ```
 
   **Реализация в заголовке:** [mat4.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-115) · [Адаптер LMX: math.lm2:24458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24458)
@@ -5157,12 +5157,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19471)
+- [`math.linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19471)
 
   **Форма вызова [`glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19471):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_identity_array(input_mat input_count)
+  math.linear\cglm\glms_mat4_identity_array(input_mat input_count)
   ```
 
   **Реализация в заголовке:** [mat4.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:19464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19464)
@@ -5173,12 +5173,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16809)
+- [`math.linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16809)
 
   **Форма вызова [`glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16809):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ins3(input_mat input_dest)
+  math.linear\cglm\glms_mat4_ins3(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:16800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16800)
@@ -5189,12 +5189,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13145)
+- [`math.linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13145)
 
   **Форма вызова [`glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13145):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv(input_mat)
+  math.linear\cglm\glms_mat4_inv(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-388) · [Адаптер LMX: math.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13135)
@@ -5205,12 +5205,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13150)
+- [`math.linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13150)
 
   **Форма вызова [`glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13150):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv_fast(input_mat)
+  math.linear\cglm\glms_mat4_inv_fast(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-408) · [Адаптер LMX: math.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13135)
@@ -5221,12 +5221,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8968)
+- [`math.linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8968)
 
   **Форма вызова [`glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8968):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_make(input_src)
+  math.linear\cglm\glms_mat4_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat4.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-472) · [Адаптер LMX: math.lm2:8962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8962)
@@ -5237,12 +5237,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L13063)
+- [`math.linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L13063)
 
   **Форма вызова [`glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L13063):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat4_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat4.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-213) · [Адаптер LMX: math.lm2:13057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13057)
@@ -5253,12 +5253,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L19459)
+- [`math.linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L19459)
 
   **Форма вызова [`glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L19459):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulN(input_matrices input_len)
+  math.linear\cglm\glms_mat4_mulN(input_matrices input_len)
   ```
 
   **Реализация в заголовке:** [mat4.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-240) · [Адаптер LMX: math.lm2:19451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19451)
@@ -5269,12 +5269,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19570)
+- [`math.linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19570)
 
   **Форма вызова [`glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19570):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat4_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat4.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-260) · [Адаптер LMX: math.lm2:19562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19562)
@@ -5285,12 +5285,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L19529)
+- [`math.linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L19529)
 
   **Форма вызова [`glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L19529):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
+  math.linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
   ```
 
   **Реализация в заголовке:** [mat4.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-316) · [Адаптер LMX: math.lm2:19517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19517)
@@ -5301,12 +5301,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L13173)
+- [`math.linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L13173)
 
   **Форма вызова [`glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L13173):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3(input_mat)
+  math.linear\cglm\glms_mat4_pick3(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-161) · [Адаптер LMX: math.lm2:13168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13168)
@@ -5317,12 +5317,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L13178)
+- [`math.linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L13178)
 
   **Форма вызова [`glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L13178):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3t(input_mat)
+  math.linear\cglm\glms_mat4_pick3t(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-177) · [Адаптер LMX: math.lm2:13168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13168)
@@ -5333,14 +5333,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18743)
+- [`math.linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18743)
 
   function: матрица CGLM_INLINE void glms_mat4_print(mat4s, FILE *ostream); Матрица CGLM_INLINE void glms_mat3_print(mat3s, FILE *ostream); CGLM_INLINE void glms_vec4_print(vec4s vec, FILE *ostream); CGLM_INLINE void glms_ivec4_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec3_print(vec3s vec, FILE *ostream); CGLM_INLINE void glms_ivec3_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec2_print(vec2s vec, FILE *ostream); CGLM_INLINE void glms_ivec2_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_versor_print(версия vec, FILE *ostream); CGLM_INLINE void glms_aabb_print(vec3s bbox[2], const char *tag, FILE *ostream);
 
   **Форма вызова [`glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18743):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_print(input_matrix input_ostream)
+  math.linear\cglm\glms_mat4_print(input_matrix input_ostream)
   ```
 
   <details>
@@ -5358,12 +5358,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23844)
+- [`math.linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23844)
 
   **Форма вызова [`glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23844):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat4_rmc(input_r input_m input_c)
   ```
 
   **Реализация в заголовке:** [mat4.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-460) · [Адаптер LMX: math.lm2:23835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23835)
@@ -5374,12 +5374,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18808)
+- [`math.linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18808)
 
   **Форма вызова [`glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18808):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale(input_m input_s)
+  math.linear\cglm\glms_mat4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat4.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-362) · [Адаптер LMX: math.lm2:18801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18801)
@@ -5390,12 +5390,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18814)
+- [`math.linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18814)
 
   **Форма вызова [`glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18814):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale_p(input_m input_s)
+  math.linear\cglm\glms_mat4_scale_p(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat4.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-346) · [Адаптер LMX: math.lm2:18801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18801)
@@ -5406,12 +5406,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19418)
+- [`math.linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19418)
 
   **Форма вызова [`glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19418):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat4.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-424) · [Адаптер LMX: math.lm2:19408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19408)
@@ -5422,12 +5422,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19432)
+- [`math.linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19432)
 
   **Форма вызова [`glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19432):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat4.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-439) · [Адаптер LMX: math.lm2:19422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19422)
@@ -5438,12 +5438,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9630)
+- [`math.linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9630)
 
   **Форма вызова [`glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9630):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
+  math.linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   **Реализация в заголовке:** [mat4.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-490) · [Адаптер LMX: math.lm2:9616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9616)
@@ -5454,12 +5454,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13099)
+- [`math.linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13099)
 
   **Форма вызова [`glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13099):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace(input_m)
+  math.linear\cglm\glms_mat4_trace(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:13094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13094)
@@ -5470,12 +5470,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13104)
+- [`math.linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13104)
 
   **Форма вызова [`glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13104):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace3(input_m)
+  math.linear\cglm\glms_mat4_trace3(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-288) · [Адаптер LMX: math.lm2:13094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13094)
@@ -5486,12 +5486,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13053)
+- [`math.linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13053)
 
   **Форма вызова [`glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13053):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_transpose(input_m)
+  math.linear\cglm\glms_mat4_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-330) · [Адаптер LMX: math.lm2:13041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13041)
@@ -5502,12 +5502,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13155)
+- [`math.linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13155)
 
   **Форма вызова [`glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13155):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ucopy(input_mat)
+  math.linear\cglm\glms_mat4_ucopy(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-79) · [Адаптер LMX: math.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13135)
@@ -5518,12 +5518,12 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L24468)
+- [`math.linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L24468)
 
   **Форма вызова [`glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L24468):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_zero()
+  math.linear\cglm\glms_mat4_zero()
   ```
 
   **Реализация в заголовке:** [mat4.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:24458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24458)

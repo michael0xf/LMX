@@ -47,7 +47,7 @@ factorizations and matrix functions retain their own contracts and do not become
 scalar kernels just because they have square-bracket spelling.
 
 The full matrix family includes `[+]`, unary/binary `[-]`, `[*]`, `[/]`, `[\]`,
-`[**]`, `[=]`, `[!=]`, and canonical `math\linear` functions such as inv,
+`[**]`, `[=]`, `[!=]`, and canonical `math.linear` functions such as inv,
 transpose, adjoint, det, trace, rank, norm, lu, qr, cholesky, eig, svd, schur,
 pinv, nullspace, cond, kron, leastSquares, exp, log, sqrt, sin and cos. Their
 contracts are described in the Array specification; this source module does not

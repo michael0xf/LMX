@@ -375,7 +375,7 @@ The common depth transport accepts a signed integer and preserves absence. A cus
 
 The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. An omitted declared side receives `nil` for this application and stays unsupplied. An explicit depth is the final named input. The adapter passes only logical arguments to its source.
 
-The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis at compilation or interpretation resolves a square structure that the one main parser has read; TYPE prefixes are analysed by the builder pass `sys\fromLmx`.
+The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis at compilation or interpretation resolves a square structure that the one main parser has read; TYPE prefixes are analysed by the builder pass `sys.fromLmx`.
 
 ## Publication and related implementations
 

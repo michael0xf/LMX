@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_cmpfit.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\fit](../bindings/math.lm2#L2820).
+Адаптеры: [math.fit](../bindings/math.lm2#L2820).
 
 Версия: `1.5`.
 Записей: **4**; кандидатов вызова: **1**; scalar prototypes: **0**.
 
-Пакеты: `math\fit`.
+Пакеты: `math.fit`.
 CMake: `LMX::cmpfit`.
 
 | Категория | Записи |

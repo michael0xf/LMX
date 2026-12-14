@@ -19,11 +19,11 @@ SupervisorMessage:
     stopped:
         if: failed = 0
             return
-        if: node\int\restarts >= 1
+        if: up.int\restarts >= 1
             lifecycle\reportExhausted()
             return
-        node\int\restarts += 1
-        node\@\child := lifecycle\startChild(template)
+        up.int\restarts += 1
+        up.@\child := lifecycle\startChild(template)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.

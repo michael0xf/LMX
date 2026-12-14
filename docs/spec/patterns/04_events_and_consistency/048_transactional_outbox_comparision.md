@@ -25,12 +25,12 @@ OutboxMessage:
 RelayMessage:
     @: db transport
     relay:
-        @: batch := node\@\db\pending()
+        @: batch := up.@\db\pending()
         int: i := 0
         while: i < length(batch)
             @: event := batch[i]
-            node\@\transport\publish(event := event)
-            node\@\db\markSent(event\int\id)
+            up.@\transport\publish(event := event)
+            up.@\db\markSent(event\int\id)
             i += 1
 ```
 

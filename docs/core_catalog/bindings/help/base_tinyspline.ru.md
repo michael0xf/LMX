@@ -9,10 +9,10 @@
 
 ```lm2
 SplineOrder:
-    const: @math\spline\tinyspline\tsBSpline: spline
+    const: @math.spline\tinyspline\tsBSpline: spline
     return: size_t
     run:
-        size_t: degree := math\spline\tinyspline\ts_bspline_degree(spline)
+        size_t: degree := math.spline\tinyspline\ts_bspline_degree(spline)
         return: degree + 1
 ```
 
@@ -60,7 +60,7 @@ void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
 **Форма вызова [`ts_arr_fill`](../math.lm2#L39190):**
 
 ```lm2
-math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
+math.spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
 ```
 
 **Реализация C:** [tinyspline.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3457)
@@ -98,7 +98,7 @@ TS_MALLOC Если не удалось выделить memory.
 **Форма вызова [`ts_bspline_align`](../math.lm2#L38269):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
+math.spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
 ```
 
 **Реализация C:** [tinyspline.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2630)
@@ -142,7 +142,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_bisect`](../math.lm2#L38747):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
+math.spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
 ```
 
 <details>
@@ -199,7 +199,7 @@ TS_MALLOC Если не удалось выделить memory.
 **Форма вызова [`ts_bspline_chord_lengths`](../math.lm2#L38369):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
+math.spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
 ```
 
 <details>
@@ -244,7 +244,7 @@ TS_MALLOC Если не удалось выделить memory.
 **Форма вызова [`ts_bspline_compute_rmf`](../math.lm2#L38321):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
+math.spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
 ```
 
 <details>
@@ -297,7 +297,7 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 **Форма вызова [`ts_bspline_control_point_at_ptr`](../math.lm2#L38484):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
+math.spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
 ```
 
 **Реализация C:** [tinyspline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-220)
@@ -332,7 +332,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_control_points`](../math.lm2#L38402):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
+math.spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
 ```
 
 **Реализация C:** [tinyspline.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-208)
@@ -364,7 +364,7 @@ const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * 
 **Форма вызова [`ts_bspline_control_points_ptr`](../math.lm2#L39290):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
+math.spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-202)
@@ -399,7 +399,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_copy`](../math.lm2#L38451):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
+math.spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
 ```
 
 <details>
@@ -438,7 +438,7 @@ size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_degree`](../math.lm2#L39310):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_degree(input_spline)
+math.spline\tinyspline\ts_bspline_degree(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-165)
@@ -477,7 +477,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_derive`](../math.lm2#L38609):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
+math.spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
 ```
 
 <a id="worked-capi_cc7b674cff9a5f6d"></a>
@@ -487,14 +487,14 @@ math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon inpu
 
 ```lm2
 ReadTsBsplineDerive:
-    const: @math\spline\tinyspline\tsBSpline: spline
+    const: @math.spline\tinyspline\tsBSpline: spline
     size_t: n
-    math\spline\tinyspline\tsReal: epsilon
-    @math\spline\tinyspline\tsBSpline: deriv
-    @math\spline\tinyspline\tsStatus: status
-    return: math\spline\tinyspline\tsError
+    math.spline\tinyspline\tsReal: epsilon
+    @math.spline\tinyspline\tsBSpline: deriv
+    @math.spline\tinyspline\tsStatus: status
+    return: math.spline\tinyspline\tsError
     run:
-        return: math\spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
+        return: math.spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
 ```
 
 При вызове `run` получим значение типа `tsError`. Его можно передать следующему методу с таким же типом входа.
@@ -545,7 +545,7 @@ size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_dimension`](../math.lm2#L39318):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_dimension(input_spline)
+math.spline\tinyspline\ts_bspline_dimension(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-177)
@@ -577,7 +577,7 @@ void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min 
 **Форма вызова [`ts_bspline_domain`](../math.lm2#L38464):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
+math.spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
 ```
 
 **Реализация C:** [tinyspline.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1482)
@@ -614,7 +614,7 @@ TS_MALLOC Если не удалось выделить memory.
 **Форма вызова [`ts_bspline_elevate_degree`](../math.lm2#L38586):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
+math.spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
 ```
 
 **Реализация C:** [tinyspline.c:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2377)
@@ -651,7 +651,7 @@ TS_MALLOC Если не удалось выделить memory.
 **Форма вызова [`ts_bspline_equidistant_knot_seq`](../math.lm2#L38561):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
+math.spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
 ```
 
 <details>
@@ -696,7 +696,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_eval`](../math.lm2#L38690):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
+math.spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
 ```
 
 <a id="worked-capi_37afc99e7f92c7fc"></a>
@@ -706,13 +706,13 @@ math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_s
 
 ```lm2
 ReadTsBsplineEval:
-    const: @math\spline\tinyspline\tsBSpline: spline
-    math\spline\tinyspline\tsReal: knot
-    @math\spline\tinyspline\tsDeBoorNet: net
-    @math\spline\tinyspline\tsStatus: status
-    return: math\spline\tinyspline\tsError
+    const: @math.spline\tinyspline\tsBSpline: spline
+    math.spline\tinyspline\tsReal: knot
+    @math.spline\tinyspline\tsDeBoorNet: net
+    @math.spline\tinyspline\tsStatus: status
+    return: math.spline\tinyspline\tsError
     run:
-        return: math\spline\tinyspline\ts_bspline_eval(spline knot net status)
+        return: math.spline\tinyspline\ts_bspline_eval(spline knot net status)
 ```
 
 При вызове `run` получим значение типа `tsError`. Его можно передать следующему методу с таким же типом входа.
@@ -735,16 +735,16 @@ include: "../bindings/extensions/base_tinyspline.lm2"
 LinearSplinePoint:
     return: int
     run:
-        math\spline\tinyspline\tsBSpline: spline := math\spline\ts_bspline_init()
-        math\spline\tinyspline\tsDeBoorNet: net := math\spline\ts_deboornet_init()
+        math.spline\tinyspline\tsBSpline: spline := math.spline\ts_bspline_init()
+        math.spline\tinyspline\tsDeBoorNet: net := math.spline\ts_deboornet_init()
         [4]double: control := [0, 0, 4, 8]
-        Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
-        Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
-        Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
-        const: @double: point := math\spline\ts_deboornet_result_ptr(@net)
-        Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
-        math\spline\ts_deboornet_free(@net)
-        math\spline\ts_bspline_free(@spline)
+        Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+        Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+        Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+        const: @double: point := math.spline\ts_deboornet_result_ptr(@net)
+        Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
+        math.spline\ts_deboornet_free(@net)
+        math.spline\ts_bspline_free(@spline)
         Standard\puts("spline(0.25) = (1, 2)")
         return: 0
 ```
@@ -783,7 +783,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_eval_all`](../math.lm2#L38344):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
+math.spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
 ```
 
 <details>
@@ -820,7 +820,7 @@ void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
 **Форма вызова [`ts_bspline_free`](../math.lm2#L39485):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_free(input_spline)
+math.spline\tinyspline\ts_bspline_free(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-568)
@@ -850,7 +850,7 @@ tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 **Форма вызова [`ts_bspline_init`](../math.lm2#L39265):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_init()
+math.spline\tinyspline\ts_bspline_init()
 ```
 
 **Реализация C:** [tinyspline.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-401)
@@ -892,7 +892,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_insert_knot`](../math.lm2#L38716):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
+math.spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
 ```
 
 **Реализация C:** [tinyspline.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2211)
@@ -937,7 +937,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L39054):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
+math.spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
 ```
 
 <details>
@@ -987,7 +987,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L39019):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
+math.spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
 ```
 
 <details>
@@ -1040,7 +1040,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_is_closed`](../math.lm2#L38628):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
+math.spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
 ```
 
 **Реализация C:** [tinyspline.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1493)
@@ -1076,7 +1076,7 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 **Форма вызова [`ts_bspline_knot_at`](../math.lm2#L38539):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
+math.spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
 ```
 
 **Реализация C:** [tinyspline.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-294)
@@ -1111,7 +1111,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_knots`](../math.lm2#L38418):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
+math.spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
 ```
 
 **Реализация C:** [tinyspline.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-282)
@@ -1143,7 +1143,7 @@ const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_knots_ptr`](../math.lm2#L39299):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
+math.spline\tinyspline\ts_bspline_knots_ptr(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-276)
@@ -1175,7 +1175,7 @@ size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_len_control_points`](../math.lm2#L39325):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
+math.spline\tinyspline\ts_bspline_len_control_points(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-183)
@@ -1221,7 +1221,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_load`](../math.lm2#L38226):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
+math.spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 ```
 
 **Реализация C:** [tinyspline.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3112)
@@ -1260,7 +1260,7 @@ TS_MALLOC Если не удалось выделить memory.
 **Форма вызова [`ts_bspline_morph`](../math.lm2#L38295):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
+math.spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
 ```
 
 <details>
@@ -1307,7 +1307,7 @@ void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
 **Форма вызова [`ts_bspline_move`](../math.lm2#L39497):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_move(input_src input_dest)
+math.spline\tinyspline\ts_bspline_move(input_src input_dest)
 ```
 
 **Реализация C:** [tinyspline.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-559)
@@ -1351,7 +1351,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_new`](../math.lm2#L39254):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
+math.spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
 ```
 
 **Реализация C:** [tinyspline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-459)
@@ -1435,7 +1435,7 @@ size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_num_control_points`](../math.lm2#L39332):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
+math.spline\tinyspline\ts_bspline_num_control_points(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-190)
@@ -1467,7 +1467,7 @@ size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_num_knots`](../math.lm2#L39339):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_num_knots(input_spline)
+math.spline\tinyspline\ts_bspline_num_knots(input_spline)
 ```
 
 <a id="worked-capi_0e7bd610b395c7f5"></a>
@@ -1476,7 +1476,7 @@ math\spline\tinyspline\ts_bspline_num_knots(input_spline)
 Сравним результат `ts_bspline_num_knots` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured := math\spline\tinyspline\ts_bspline_num_knots(spline)
+size_t: measured := math.spline\tinyspline\ts_bspline_num_knots(spline)
 int: atLeast16 := measured >= 16
 ```
 
@@ -1511,7 +1511,7 @@ size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_order`](../math.lm2#L39346):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_order(input_spline)
+math.spline\tinyspline\ts_bspline_order(input_spline)
 ```
 
 <a id="worked-capi_69578d70d1f9f4d1"></a>
@@ -1520,7 +1520,7 @@ math\spline\tinyspline\ts_bspline_order(input_spline)
 Сверим ответ `ts_bspline_order` с контрольным значением `expected` того же типа.
 
 ```lm2
-size_t: observed := math\spline\tinyspline\ts_bspline_order(spline)
+size_t: observed := math.spline\tinyspline\ts_bspline_order(spline)
 int: matches := observed = expected
 ```
 
@@ -1568,7 +1568,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_parse_json`](../math.lm2#L38206):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
+math.spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
 ```
 
 **Реализация C:** [tinyspline.c:3074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3074)
@@ -1605,7 +1605,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_sample`](../math.lm2#L38506):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
+math.spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
 ```
 
 <details>
@@ -1651,7 +1651,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_save`](../math.lm2#L38243):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
+math.spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
 ```
 
 **Реализация C:** [tinyspline.c:3096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3096)
@@ -1687,7 +1687,7 @@ TS_INDEX_ERROR Если `index` находится вне диапазона.
 **Форма вызова [`ts_bspline_set_control_point_at`](../math.lm2#L39120):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
+math.spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
 ```
 
 <details>
@@ -1730,7 +1730,7 @@ tsError TINYSPLINE_API ts_bspline_set_control_points ( tsBSpline * spline , cons
 **Форма вызова [`ts_bspline_set_control_points`](../math.lm2#L39086):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
+math.spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
 ```
 
 <details>
@@ -1777,7 +1777,7 @@ TS_MULTIPLICITY Если установка узла по адресу `index` �
 **Форма вызова [`ts_bspline_set_knot_at`](../math.lm2#L39140):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
+math.spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
 ```
 
 <details>
@@ -1820,7 +1820,7 @@ TS_MULTIPLICITY Если есть узел с кратностью > заказ�
 **Форма вызова [`ts_bspline_set_knots`](../math.lm2#L39102):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
+math.spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
 ```
 
 <details>
@@ -1909,7 +1909,7 @@ size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_sof_control_points`](../math.lm2#L39354):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
+math.spline\tinyspline\ts_bspline_sof_control_points(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-196)
@@ -1941,7 +1941,7 @@ size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
 **Форма вызова [`ts_bspline_sof_knots`](../math.lm2#L39362):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
+math.spline\tinyspline\ts_bspline_sof_knots(input_spline)
 ```
 
 **Реализация C:** [tinyspline.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-270)
@@ -1980,7 +1980,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_split`](../math.lm2#L38651):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
+math.spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
 ```
 
 **Реализация C:** [tinyspline.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2239)
@@ -2021,7 +2021,7 @@ TS_MALLOC
 **Форма вызова [`ts_bspline_sub_spline`](../math.lm2#L38771):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
+math.spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
 ```
 
 **Реализация C:** [tinyspline.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1743)
@@ -2057,7 +2057,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_tension`](../math.lm2#L38671):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
+math.spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
 ```
 
 <details>
@@ -2110,7 +2110,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_to_beziers`](../math.lm2#L38436):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
+math.spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
 ```
 
 **Реализация C:** [tinyspline.c:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2306)
@@ -2145,7 +2145,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_bspline_to_json`](../math.lm2#L38385):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
+math.spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
 ```
 
 **Реализация C:** [tinyspline.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3058)
@@ -2177,7 +2177,7 @@ void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , siz
 **Форма вызова [`ts_bspline_uniform_knot_seq`](../math.lm2#L38521):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
+math.spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
 ```
 
 **Реализация C:** [tinyspline.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1876)
@@ -2215,7 +2215,7 @@ TS_NO_RESULT Если `num` — `0.`
 **Форма вызова [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L38923):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
+math.spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
 ```
 
 <details>
@@ -2265,7 +2265,7 @@ TS_NO_RESULT Если `num` — `0.`
 **Форма вызова [`ts_chord_lengths_length_to_knot`](../math.lm2#L38947):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
+math.spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
 ```
 
 <details>
@@ -2314,7 +2314,7 @@ TS_NO_RESULT Если `num` — `0.`
 **Форма вызова [`ts_chord_lengths_t_to_knot`](../math.lm2#L38971):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
+math.spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
 ```
 
 <details>
@@ -2358,7 +2358,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_deboornet_copy`](../math.lm2#L38820):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
+math.spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
 ```
 
 <details>
@@ -2397,7 +2397,7 @@ size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_dimension`](../math.lm2#L39399):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_dimension(input_net)
+math.spline\tinyspline\ts_deboornet_dimension(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-606)
@@ -2427,7 +2427,7 @@ void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_free`](../math.lm2#L39507):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_free(input_net)
+math.spline\tinyspline\ts_deboornet_free(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-730)
@@ -2459,7 +2459,7 @@ size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_index`](../math.lm2#L39406):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_index(input_net)
+math.spline\tinyspline\ts_deboornet_index(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-588)
@@ -2489,7 +2489,7 @@ tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 **Форма вызова [`ts_deboornet_init`](../math.lm2#L39275):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_init()
+math.spline\tinyspline\ts_deboornet_init()
 ```
 
 **Реализация C:** [tinyspline.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-693)
@@ -2521,7 +2521,7 @@ tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_knot`](../math.lm2#L39475):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_knot(input_net)
+math.spline\tinyspline\ts_deboornet_knot(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-582)
@@ -2553,7 +2553,7 @@ size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_len_points`](../math.lm2#L39413):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_len_points(input_net)
+math.spline\tinyspline\ts_deboornet_len_points(input_net)
 ```
 
 <a id="worked-capi_bd316808e8f29b56"></a>
@@ -2562,7 +2562,7 @@ math\spline\tinyspline\ts_deboornet_len_points(input_net)
 Сравним результат `ts_deboornet_len_points` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured := math\spline\tinyspline\ts_deboornet_len_points(net)
+size_t: measured := math.spline\tinyspline\ts_deboornet_len_points(net)
 int: atLeast16 := measured >= 16
 ```
 
@@ -2597,7 +2597,7 @@ size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_len_result`](../math.lm2#L39420):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_len_result(input_net)
+math.spline\tinyspline\ts_deboornet_len_result(input_net)
 ```
 
 <a id="worked-capi_82f91564951781e9"></a>
@@ -2606,7 +2606,7 @@ math\spline\tinyspline\ts_deboornet_len_result(input_net)
 Сравним результат `ts_deboornet_len_result` с порогом 16, включая саму границу.
 
 ```lm2
-size_t: measured := math\spline\tinyspline\ts_deboornet_len_result(net)
+size_t: measured := math.spline\tinyspline\ts_deboornet_len_result(net)
 int: atLeast16 := measured >= 16
 ```
 
@@ -2640,7 +2640,7 @@ void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
 **Форма вызова [`ts_deboornet_move`](../math.lm2#L39519):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
+math.spline\tinyspline\ts_deboornet_move(input_src input_dest)
 ```
 
 **Реализация C:** [tinyspline.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-752)
@@ -2672,7 +2672,7 @@ size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_multiplicity`](../math.lm2#L39427):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
+math.spline\tinyspline\ts_deboornet_multiplicity(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-594)
@@ -2704,7 +2704,7 @@ size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_num_insertions`](../math.lm2#L39434):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
+math.spline\tinyspline\ts_deboornet_num_insertions(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-600)
@@ -2736,7 +2736,7 @@ size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_num_points`](../math.lm2#L39441):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_points(input_net)
+math.spline\tinyspline\ts_deboornet_num_points(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-619)
@@ -2768,7 +2768,7 @@ size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_num_result`](../math.lm2#L39448):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_result(input_net)
+math.spline\tinyspline\ts_deboornet_num_result(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-656)
@@ -2803,7 +2803,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_deboornet_points`](../math.lm2#L38788):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
+math.spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
 ```
 
 **Реализация C:** [tinyspline.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-637)
@@ -2835,7 +2835,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net 
 **Форма вызова [`ts_deboornet_points_ptr`](../math.lm2#L39377):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
+math.spline\tinyspline\ts_deboornet_points_ptr(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-631)
@@ -2870,7 +2870,7 @@ TS_MALLOC Если выделение memory не удалось.
 **Форма вызова [`ts_deboornet_result`](../math.lm2#L38804):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
+math.spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
 ```
 
 **Реализация C:** [tinyspline.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-674)
@@ -2902,7 +2902,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net 
 **Форма вызова [`ts_deboornet_result_ptr`](../math.lm2#L39387):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
+math.spline\tinyspline\ts_deboornet_result_ptr(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-668)
@@ -2934,7 +2934,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_sof_points`](../math.lm2#L39456):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_sof_points(input_net)
+math.spline\tinyspline\ts_deboornet_sof_points(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-625)
@@ -2966,7 +2966,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
 **Форма вызова [`ts_deboornet_sof_result`](../math.lm2#L39464):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_sof_result(input_net)
+math.spline\tinyspline\ts_deboornet_sof_result(input_net)
 ```
 
 **Реализация C:** [tinyspline.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-662)
@@ -3000,7 +3000,7 @@ tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t
 **Форма вызова [`ts_distance`](../math.lm2#L38868):**
 
 ```lm2
-math\spline\tinyspline\ts_distance(input_x input_y input_dim)
+math.spline\tinyspline\ts_distance(input_x input_y input_dim)
 ```
 
 **Реализация C:** [tinyspline.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3466)
@@ -3034,7 +3034,7 @@ int TINYSPLINE_API ts_knots_equal ( tsReal x , tsReal y )
 **Форма вызова [`ts_knots_equal`](../math.lm2#L39605):**
 
 ```lm2
-math\spline\tinyspline\ts_knots_equal(input_x input_y)
+math.spline\tinyspline\ts_knots_equal(input_x input_y)
 ```
 
 <a id="worked-capi_469ec2746db6e862"></a>
@@ -3044,7 +3044,7 @@ math\spline\tinyspline\ts_knots_equal(input_x input_y)
 
 ```lm2
 int:
-    observed := math\spline\tinyspline\ts_knots_equal(x y)
+    observed := math.spline\tinyspline\ts_knots_equal(x y)
     matches := observed = expected
 ```
 
@@ -3079,7 +3079,7 @@ void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
 **Форма вызова [`ts_vec2_init`](../math.lm2#L39203):**
 
 ```lm2
-math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
+math.spline\tinyspline\ts_vec2_init(input_out input_x input_y)
 ```
 
 <details>
@@ -3120,7 +3120,7 @@ void TINYSPLINE_API ts_vec2_set ( tsReal * out , const tsReal * x , size_t dim )
 **Форма вызова [`ts_vec2_set`](../math.lm2#L39156):**
 
 ```lm2
-math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
+math.spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3161,7 +3161,7 @@ void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal
 **Форма вызова [`ts_vec3_cross`](../math.lm2#L38833):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
+math.spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
 ```
 
 <details>
@@ -3201,7 +3201,7 @@ void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 **Форма вызова [`ts_vec3_init`](../math.lm2#L39217):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
+math.spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
 ```
 
 <details>
@@ -3242,7 +3242,7 @@ void TINYSPLINE_API ts_vec3_set ( tsReal * out , const tsReal * x , size_t dim )
 **Форма вызова [`ts_vec3_set`](../math.lm2#L39166):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
+math.spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3285,7 +3285,7 @@ void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 **Форма вызова [`ts_vec4_init`](../math.lm2#L39232):**
 
 ```lm2
-math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
+math.spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
 ```
 
 <details>
@@ -3326,7 +3326,7 @@ void TINYSPLINE_API ts_vec4_set ( tsReal * out , const tsReal * x , size_t dim )
 **Форма вызова [`ts_vec4_set`](../math.lm2#L39176):**
 
 ```lm2
-math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
+math.spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3368,7 +3368,7 @@ void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t di
 **Форма вызова [`ts_vec_add`](../math.lm2#L38892):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
+math.spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
 ```
 
 **Реализация C:** [tinyspline.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3214)
@@ -3403,7 +3403,7 @@ tsReal TINYSPLINE_API ts_vec_angle ( const tsReal * x , const tsReal * y , tsRea
 **Форма вызова [`ts_vec_angle`](../math.lm2#L38853):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
+math.spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
 ```
 
 <details>
@@ -3447,7 +3447,7 @@ tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t 
 **Форма вызова [`ts_vec_dot`](../math.lm2#L38877):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
+math.spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
 ```
 
 <a id="worked-capi_ad6807bb3254aaed"></a>
@@ -3457,12 +3457,12 @@ math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
 
 ```lm2
 ReadTsVecDot:
-    const: @math\spline\tinyspline\tsReal: x
-    const: @math\spline\tinyspline\tsReal: y
+    const: @math.spline\tinyspline\tsReal: x
+    const: @math.spline\tinyspline\tsReal: y
     size_t: dim
-    return: math\spline\tinyspline\tsReal
+    return: math.spline\tinyspline\tsReal
     run:
-        return: math\spline\tinyspline\ts_vec_dot(x y dim)
+        return: math.spline\tinyspline\ts_vec_dot(x y dim)
 ```
 
 При вызове `run` получим значение типа `tsReal`. Его можно передать следующему методу с таким же типом входа.
@@ -3506,7 +3506,7 @@ tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
 **Форма вызова [`ts_vec_mag`](../math.lm2#L38984):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_mag(input_x input_dim)
+math.spline\tinyspline\ts_vec_mag(input_x input_dim)
 ```
 
 <details>
@@ -3548,7 +3548,7 @@ void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , ts
 **Форма вызова [`ts_vec_mul`](../math.lm2#L39070):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
+math.spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
 ```
 
 **Реализация C:** [tinyspline.c:3318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3318)
@@ -3580,7 +3580,7 @@ void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
 **Форма вызова [`ts_vec_norm`](../math.lm2#L38998):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
+math.spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
 ```
 
 <details>
@@ -3622,7 +3622,7 @@ void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t di
 **Форма вызова [`ts_vec_sub`](../math.lm2#L38901):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
+math.spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
 ```
 
 **Реализация C:** [tinyspline.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3225)

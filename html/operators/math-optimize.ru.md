@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\optimize`.
+Группа: `math.optimize`.
 
 L-BFGS минимизирует функцию нескольких переменных, используя её значение и градиент. Задайте начальный вектор и параметры, передайте синхронный метод вычисления функции и градиента, затем прочитайте найденный вектор и код завершения.
 
@@ -25,7 +25,7 @@ L-BFGS минимизирует функцию нескольких переме
 | `param`, `ptr_fx` | Параметры остановки/поиска шага и место для итогового значения функции. |
 | `err` | Код завершения для получения текстового описания. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L37566)
+- [`math.optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L37566)
 
   Запустите оптимизацию L-BFGS.
 
@@ -34,7 +34,7 @@ L-BFGS минимизирует функцию нескольких переме
   **Форма вызова [`lbfgs`](../../docs/core_catalog/bindings/math.lm2#L37566):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
+  math.optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
   ```
 
   **Реализация C:** [lbfgs.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-249)
@@ -57,18 +57,18 @@ L-BFGS минимизирует функцию нескольких переме
   QuadraticMinimum:
       return: int
       run:
-          @math\optimize\liblbfgs\lbfgsfloatval_t: x := math\optimize\lbfgs_malloc(2)
-          math\optimize\liblbfgs\lbfgsfloatval_t: value
+          @math.optimize\liblbfgs\lbfgsfloatval_t: x := math.optimize\lbfgs_malloc(2)
+          math.optimize\liblbfgs\lbfgsfloatval_t: value
           Standard\assert(x != 0)
           x[0] := 0
           x[1] := 0
-          math\optimize\liblbfgs\lbfgs_parameter_t: parameters
-          math\optimize\lbfgs_parameter_init(@parameters)
-          int: status := math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+          math.optimize\liblbfgs\lbfgs_parameter_t: parameters
+          math.optimize\lbfgs_parameter_init(@parameters)
+          int: status := math.optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
           Standard\assert(status = LbfgsNative\success())
-          Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
+          Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
           Standard\assert(value < 1e-12)
-          math\optimize\lbfgs_free(x)
+          math.optimize\lbfgs_free(x)
           Standard\puts("minimum = (3, -2); objective < 1e-12")
           return: 0
   ```
@@ -77,14 +77,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=ru&ref=main#line-1)
 
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37586)
+- [`math.optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37586)
 
   Освободите array переменных.
 
   **Форма вызова [`lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37586):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_free(input_x)
+  math.optimize\liblbfgs\lbfgs_free(input_x)
   ```
 
   **Реализация C:** [lbfgs.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-239)
@@ -95,14 +95,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Limited-memory BFGS (англ.)](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Википедия: Оптимизация (математика)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: lbfgs.h:516 (liblbfgs: lbfgs_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-516) · [Адаптер LMX: math.lm2:37581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37581)
 
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37482)
+- [`math.optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37482)
 
   Выделите array для переменных.
 
   **Форма вызова [`lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37482):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_malloc(input_n)
+  math.optimize\liblbfgs\lbfgs_malloc(input_n)
   ```
 
   <a id="worked-capi_8e3faacc08ad183c"></a>
@@ -111,7 +111,7 @@ L-BFGS минимизирует функцию нескольких переме
   Сохраним адрес, возвращённый `lbfgs_malloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  @math\optimize\liblbfgs\lbfgsfloatval_t: address := math\optimize\liblbfgs\lbfgs_malloc(n)
+  @math.optimize\liblbfgs\lbfgsfloatval_t: address := math.optimize\liblbfgs\lbfgs_malloc(n)
   int: hasAddress := address != 0
   ```
 
@@ -133,14 +133,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Limited-memory BFGS (англ.)](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Википедия: Оптимизация (математика)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: lbfgs.h:508 (liblbfgs: lbfgs_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-508) · [Адаптер LMX: math.lm2:37476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37476)
 
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37576)
+- [`math.optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37576)
 
   Инициализируйте parameter L-BFGS значениями по умолчанию.
 
   **Форма вызова [`lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37576):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
+  math.optimize\liblbfgs\lbfgs_parameter_init(input_param)
   ```
 
   <details>
@@ -158,14 +158,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Limited-memory BFGS (англ.)](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Википедия: Оптимизация (математика)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Исходник C: lbfgs.h:495 (liblbfgs: lbfgs_parameter_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-495) · [Адаптер LMX: math.lm2:37571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37571)
 
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37472)
+- [`math.optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37472)
 
   Получите строковое описание кода возврата lbfgs().
 
   **Форма вызова [`lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37472):**
 
   ```lm2
-  math\optimize\liblbfgs\lbfgs_strerror(input_err)
+  math.optimize\liblbfgs\lbfgs_strerror(input_err)
   ```
 
   **Реализация C:** [lbfgs.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-647)
@@ -183,16 +183,16 @@ L-BFGS минимизирует функцию нескольких переме
 
 ```lm2
 AtMinimum:
-    @math\optimize\liblbfgs\lbfgsfloatval_t: point
-    @math\optimize\liblbfgs\lbfgsfloatval_t: value
-    math\optimize\liblbfgs\lbfgs_evaluate_t: evaluate
-    math\optimize\liblbfgs\lbfgs_progress_t: progress
+    @math.optimize\liblbfgs\lbfgsfloatval_t: point
+    @math.optimize\liblbfgs\lbfgsfloatval_t: value
+    math.optimize\liblbfgs\lbfgs_evaluate_t: evaluate
+    math.optimize\liblbfgs\lbfgs_progress_t: progress
     @: context
-    @math\optimize\liblbfgs\lbfgs_parameter_t: options
+    @math.optimize\liblbfgs\lbfgs_parameter_t: options
     return: int
     run:
         int: count := 16
-        return: math\optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
+        return: math.optimize\liblbfgs\lbfgs(count point value evaluate progress context options)
 ```
 
 Код 2 означает, что минимум достигнут уже в начальной точке. Сумма равна нулю. Освободите точку через `lbfgs_free`.

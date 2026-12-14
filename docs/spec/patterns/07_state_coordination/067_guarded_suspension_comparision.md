@@ -21,15 +21,15 @@ ReadyMessage:
         value := 0
     @: waiters replies
     reply:
-        replies\send(requestId node\int\value)
+        replies\send(requestId up.int\value)
     awaitValue:
-        if: node\int\ready = 1
+        if: up.int\ready = 1
             reply()
             return
         waiters\push(requestId)
     publish:
-        node\int\value := next
-        node\int\ready := 1
+        up.int\value := next
+        up.int\ready := 1
         while: waiters\size() > 0
             reply(waiters\pop())
 ```

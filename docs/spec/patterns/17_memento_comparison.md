@@ -17,9 +17,9 @@ Editor:
         state := 0
     return: int
     set:
-        node\int\state := value
+        up.int\state := value
     read:
-        return: node\int\state
+        return: up.int\state
     history:
         @: snapshot
         return: Editor

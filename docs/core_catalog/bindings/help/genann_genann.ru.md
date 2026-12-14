@@ -568,8 +568,8 @@ GenannOneLearningStep:
         prediction := ml\genann_run(network @input[0])
         double: after := prediction[0]
         Standard\assert(before = 0.0)
-        Standard\assert(math\fabs(after - 2.0) < 1e-12)
-        Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
+        Standard\assert(math.fabs(after - 2.0) < 1e-12)
+        Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
         ml\genann_free(network)
         Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
         return: 0

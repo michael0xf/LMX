@@ -21,13 +21,13 @@ AmbassadorMessage:
     @: http
     return: int
     read:
-        return: node\@\http\post("https://catalog.example" "/catalog/read")
+        return: up.@\http\post("https://catalog.example" "/catalog/read")
     catalog:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         return: retry(@read, @Http503\retryOn, 2)
 ```
 
-`read` holds the service address and request path. It accesses the installed HTTP provider through `node\http`, so intermediate calls use the same dependency.
+`read` holds the service address and request path. It accesses the installed HTTP provider through `up.http`, so intermediate calls use the same dependency.
 
 `catalog` selects the policy: at most two attempts, retrying only after 503. No delay is supplied. The client therefore chooses the service and policy, while the shared `retry` performs the loop.
 

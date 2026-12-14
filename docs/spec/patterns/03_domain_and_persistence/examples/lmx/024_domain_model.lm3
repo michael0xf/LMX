@@ -5,7 +5,7 @@ Account:
     return: int
     debit:
         throws: Funds
-        if: amount < 0 || amount > node\int\balance
+        if: amount < 0 || amount > up.int\balance
             throw: Funds()
-        node\int\balance -= amount
-        return: node\int\balance
+        up.int\balance -= amount
+        return: up.int\balance

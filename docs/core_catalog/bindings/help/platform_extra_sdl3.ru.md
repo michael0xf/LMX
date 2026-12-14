@@ -11,7 +11,7 @@
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math\sdl\sqrt(area)
+        double: area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -32984,7 +32984,7 @@ SDL_FORCE_INLINE bool SDL_HasExactlyOneBitSet32 ( Uint32 x )
 **Форма вызова [`SDL_HasExactlyOneBitSet32`](../math.lm2#L37637):**
 
 ```lm2
-math\sdl\HasExactlyOneBitSet32(input_x)
+math.sdl\HasExactlyOneBitSet32(input_x)
 ```
 
 <a id="worked-capi_26e10e247ede6e87"></a>
@@ -32994,7 +32994,7 @@ math\sdl\HasExactlyOneBitSet32(input_x)
 
 ```lm2
 int: matches := 0
-native_bool: flag := math\sdl\HasExactlyOneBitSet32(x)
+native_bool: flag := math.sdl\HasExactlyOneBitSet32(x)
 if: flag
     matches += 1
 ```
@@ -37685,7 +37685,7 @@ SDL_FORCE_INLINE int SDL_MostSignificantBitIndex32 ( Uint32 x )
 **Форма вызова [`SDL_MostSignificantBitIndex32`](../math.lm2#L37626):**
 
 ```lm2
-math\sdl\MostSignificantBitIndex32(input_x)
+math.sdl\MostSignificantBitIndex32(input_x)
 ```
 
 <details>
@@ -57893,7 +57893,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_abs ( int x )
 **Форма вызова [`SDL_abs`](../math.lm2#L38009):**
 
 ```lm2
-math\sdl\abs(input_x)
+math.sdl\abs(input_x)
 ```
 
 <a id="worked-capi_5fb4d4a0b7cbe300"></a>
@@ -57906,7 +57906,7 @@ FloorDistance:
     return: int
     run:
         int: difference := -7
-        return: math\sdl\abs(difference)
+        return: math.sdl\abs(difference)
 ```
 
 Пройдено семь этажей.
@@ -57949,7 +57949,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_acos ( double x )
 **Форма вызова [`SDL_acos`](../math.lm2#L37649):**
 
 ```lm2
-math\sdl\acos(input_x)
+math.sdl\acos(input_x)
 ```
 
 <a id="worked-capi_ee6b6391b1d342b7"></a>
@@ -57962,7 +57962,7 @@ RightAngle:
     return: double
     run:
         double: cosine := 0.0
-        return: math\sdl\acos(cosine)
+        return: math.sdl\acos(cosine)
 ```
 
 Получаем π/2 радиана. Направления перпендикулярны.
@@ -58019,7 +58019,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_acosf ( float x )
 **Форма вызова [`SDL_acosf`](../math.lm2#L37829):**
 
 ```lm2
-math\sdl\acosf(input_x)
+math.sdl\acosf(input_x)
 ```
 
 <details>
@@ -58182,7 +58182,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_asin ( double x )
 **Форма вызова [`SDL_asin`](../math.lm2#L37656):**
 
 ```lm2
-math\sdl\asin(input_x)
+math.sdl\asin(input_x)
 ```
 
 <a id="worked-capi_ff02207003697789"></a>
@@ -58195,7 +58195,7 @@ ElevationAngle:
     return: double
     run:
         double: ratio := 0.5
-        return: math\sdl\asin(ratio)
+        return: math.sdl\asin(ratio)
 ```
 
 Угол равен π/6 радиана, или 30°.
@@ -58252,7 +58252,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_asinf ( float x )
 **Форма вызова [`SDL_asinf`](../math.lm2#L37836):**
 
 ```lm2
-math\sdl\asinf(input_x)
+math.sdl\asinf(input_x)
 ```
 
 <details>
@@ -58358,7 +58358,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_atan ( double x )
 **Форма вызова [`SDL_atan`](../math.lm2#L37663):**
 
 ```lm2
-math\sdl\atan(input_x)
+math.sdl\atan(input_x)
 ```
 
 <a id="worked-capi_8373998da5266bba"></a>
@@ -58371,7 +58371,7 @@ Incline:
     return: double
     run:
         double: gradient := 1.0
-        return: math\sdl\atan(gradient)
+        return: math.sdl\atan(gradient)
 ```
 
 Это π/4 радиана, или 45°.
@@ -58433,7 +58433,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_atan2 ( double y , double x )
 **Форма вызова [`SDL_atan2`](../math.lm2#L37817):**
 
 ```lm2
-math\sdl\atan2(input_y input_x)
+math.sdl\atan2(input_y input_x)
 ```
 
 <a id="worked-capi_7c1b6e066586510d"></a>
@@ -58446,7 +58446,7 @@ DirectionAngle:
     return: double
     run:
         double: vertical := 1.0, horizontal := 1.0
-        return: math\sdl\atan2(vertical horizontal)
+        return: math.sdl\atan2(vertical horizontal)
 ```
 
 Угол с горизонталью равен π/4, примерно 0,7854 радиана.
@@ -58506,7 +58506,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_atan2f ( float y , float x )
 **Форма вызова [`SDL_atan2f`](../math.lm2#L37997):**
 
 ```lm2
-math\sdl\atan2f(input_y input_x)
+math.sdl\atan2f(input_y input_x)
 ```
 
 <details>
@@ -58563,7 +58563,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_atanf ( float x )
 **Форма вызова [`SDL_atanf`](../math.lm2#L37843):**
 
 ```lm2
-math\sdl\atanf(input_x)
+math.sdl\atanf(input_x)
 ```
 
 <details>
@@ -58945,7 +58945,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_ceil ( double x )
 **Форма вызова [`SDL_ceil`](../math.lm2#L37670):**
 
 ```lm2
-math\sdl\ceil(input_x)
+math.sdl\ceil(input_x)
 ```
 
 <a id="worked-capi_917272fa6c63ad0c"></a>
@@ -58958,7 +58958,7 @@ ParcelBoxes:
     return: double
     run:
         double: boxes := 4.2
-        return: math\sdl\ceil(boxes)
+        return: math.sdl\ceil(boxes)
 ```
 
 Пятой коробки хватит для оставшейся части заказа.
@@ -59015,7 +59015,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_ceilf ( float x )
 **Форма вызова [`SDL_ceilf`](../math.lm2#L37850):**
 
 ```lm2
-math\sdl\ceilf(input_x)
+math.sdl\ceilf(input_x)
 ```
 
 <details>
@@ -59071,7 +59071,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_copysign ( double x , double y )
 **Форма вызова [`SDL_copysign`](../math.lm2#L37788):**
 
 ```lm2
-math\sdl\copysign(input_x input_y)
+math.sdl\copysign(input_x input_y)
 ```
 
 <a id="worked-capi_ed9461aaa7f3b238"></a>
@@ -59084,7 +59084,7 @@ DirectedSpeed:
     return: double
     run:
         double: speed := 4.5, direction := -1.0
-        return: math\sdl\copysign(speed direction)
+        return: math.sdl\copysign(speed direction)
 ```
 
 Проекция скорости на ось равна −4,5 м/с.
@@ -59139,7 +59139,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_copysignf ( float x , float y )
 **Форма вызова [`SDL_copysignf`](../math.lm2#L37968):**
 
 ```lm2
-math\sdl\copysignf(input_x input_y)
+math.sdl\copysignf(input_x input_y)
 ```
 
 <details>
@@ -59191,7 +59191,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_cos ( double x )
 **Форма вызова [`SDL_cos`](../math.lm2#L37677):**
 
 ```lm2
-math\sdl\cos(input_x)
+math.sdl\cos(input_x)
 ```
 
 <a id="worked-capi_05ceb9666eb3abe4"></a>
@@ -59200,7 +59200,7 @@ math\sdl\cos(input_x)
 Луч длиной 8 м наклонён на 60°. Найдём его горизонтальную проекцию, передав угол в радианах.
 
 ```lm2
-double: angle := 1.0471975512, metres := 8.0 * math\sdl\cos(angle)
+double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
 ```
 
 Косинус угла равен 0,5. Проекция составит 4 м.
@@ -59255,7 +59255,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_cosf ( float x )
 **Форма вызова [`SDL_cosf`](../math.lm2#L37857):**
 
 ```lm2
-math\sdl\cosf(input_x)
+math.sdl\cosf(input_x)
 ```
 
 <details>
@@ -59402,7 +59402,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_exp ( double x )
 **Форма вызова [`SDL_exp`](../math.lm2#L37684):**
 
 ```lm2
-math\sdl\exp(input_x)
+math.sdl\exp(input_x)
 ```
 
 <a id="worked-capi_1a35528d0998d0fe"></a>
@@ -59415,7 +59415,7 @@ RemainingShare:
     return: double
     run:
         double: exponent := -1.0
-        return: math\sdl\exp(exponent)
+        return: math.sdl\exp(exponent)
 ```
 
 Останется примерно 0,3679 исходного значения.
@@ -59473,7 +59473,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_expf ( float x )
 **Форма вызова [`SDL_expf`](../math.lm2#L37864):**
 
 ```lm2
-math\sdl\expf(input_x)
+math.sdl\expf(input_x)
 ```
 
 <details>
@@ -59529,7 +59529,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_fabs ( double x )
 **Форма вызова [`SDL_fabs`](../math.lm2#L37691):**
 
 ```lm2
-math\sdl\fabs(input_x)
+math.sdl\fabs(input_x)
 ```
 
 <a id="worked-capi_e6199f465e4bc162"></a>
@@ -59542,7 +59542,7 @@ DistanceFromZero:
     return: double
     run:
         double: coordinate := -2.75
-        return: math\sdl\fabs(coordinate)
+        return: math.sdl\fabs(coordinate)
 ```
 
 Расстояние до начала координат равно 2,75 м.
@@ -59593,7 +59593,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_fabsf ( float x )
 **Форма вызова [`SDL_fabsf`](../math.lm2#L37871):**
 
 ```lm2
-math\sdl\fabsf(input_x)
+math.sdl\fabsf(input_x)
 ```
 
 <details>
@@ -59642,7 +59642,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_floor ( double x )
 **Форма вызова [`SDL_floor`](../math.lm2#L37698):**
 
 ```lm2
-math\sdl\floor(input_x)
+math.sdl\floor(input_x)
 ```
 
 <a id="worked-capi_b9f89a07fda81d6d"></a>
@@ -59655,7 +59655,7 @@ FullHours:
     return: double
     run:
         double: hours := 3.75
-        return: math\sdl\floor(hours)
+        return: math.sdl\floor(hours)
 ```
 
 Полностью прошли три часа.
@@ -59712,7 +59712,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_floorf ( float x )
 **Форма вызова [`SDL_floorf`](../math.lm2#L37878):**
 
 ```lm2
-math\sdl\floorf(input_x)
+math.sdl\floorf(input_x)
 ```
 
 <details>
@@ -59768,7 +59768,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_fmod ( double x , double y )
 **Форма вызова [`SDL_fmod`](../math.lm2#L37796):**
 
 ```lm2
-math\sdl\fmod(input_x input_y)
+math.sdl\fmod(input_x input_y)
 ```
 
 <a id="worked-capi_611bc1b2246ea11b"></a>
@@ -59781,7 +59781,7 @@ ClockHours:
     return: double
     run:
         double: elapsed := 53.5, period := 24.0
-        return: math\sdl\fmod(elapsed period)
+        return: math.sdl\fmod(elapsed period)
 ```
 
 После двух полных суток остаётся 5,5 часа, то есть половина шестого утра.
@@ -59841,7 +59841,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_fmodf ( float x , float y )
 **Форма вызова [`SDL_fmodf`](../math.lm2#L37976):**
 
 ```lm2
-math\sdl\fmodf(input_x input_y)
+math.sdl\fmodf(input_x input_y)
 ```
 
 <details>
@@ -61579,7 +61579,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_isinf ( double x )
 **Форма вызова [`SDL_isinf`](../math.lm2#L37758):**
 
 ```lm2
-math\sdl\isinf(input_x)
+math.sdl\isinf(input_x)
 ```
 
 <details>
@@ -61622,7 +61622,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_isinff ( float x )
 **Форма вызова [`SDL_isinff`](../math.lm2#L37938):**
 
 ```lm2
-math\sdl\isinff(input_x)
+math.sdl\isinff(input_x)
 ```
 
 <details>
@@ -61708,7 +61708,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_isnan ( double x )
 **Форма вызова [`SDL_isnan`](../math.lm2#L37765):**
 
 ```lm2
-math\sdl\isnan(input_x)
+math.sdl\isnan(input_x)
 ```
 
 <a id="worked-capi_44585ec9065a82ba"></a>
@@ -61721,7 +61721,7 @@ MissingSample:
     return: int
     run:
         double: sample := 0.0
-        return: math\sdl\isnan(sample)
+        return: math.sdl\isnan(sample)
 ```
 
 Функция возвращает 0. Число 0,0 можно учитывать в расчёте.
@@ -61766,7 +61766,7 @@ extern SDL_DECLSPEC int SDLCALL SDL_isnanf ( float x )
 **Форма вызова [`SDL_isnanf`](../math.lm2#L37945):**
 
 ```lm2
-math\sdl\isnanf(input_x)
+math.sdl\isnanf(input_x)
 ```
 
 <details>
@@ -62168,7 +62168,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_log ( double x )
 **Форма вызова [`SDL_log`](../math.lm2#L37705):**
 
 ```lm2
-math\sdl\log(input_x)
+math.sdl\log(input_x)
 ```
 
 <a id="worked-capi_825ccdf3542c4810"></a>
@@ -62181,7 +62181,7 @@ DoublingInterval:
     return: double
     run:
         double: ratio := 2.0
-        return: math\sdl\log(ratio)
+        return: math.sdl\log(ratio)
 ```
 
 Удвоение займёт примерно 0,6931 единицы времени.
@@ -62238,7 +62238,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_log10 ( double x )
 **Форма вызова [`SDL_log10`](../math.lm2#L37712):**
 
 ```lm2
-math\sdl\log10(input_x)
+math.sdl\log10(input_x)
 ```
 
 <details>
@@ -62293,7 +62293,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_log10f ( float x )
 **Форма вызова [`SDL_log10f`](../math.lm2#L37885):**
 
 ```lm2
-math\sdl\log10f(input_x)
+math.sdl\log10f(input_x)
 ```
 
 <details>
@@ -62348,7 +62348,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_logf ( float x )
 **Форма вызова [`SDL_logf`](../math.lm2#L37892):**
 
 ```lm2
-math\sdl\logf(input_x)
+math.sdl\logf(input_x)
 ```
 
 <details>
@@ -62402,7 +62402,7 @@ extern SDL_DECLSPEC long SDLCALL SDL_lround ( double x )
 **Форма вызова [`SDL_lround`](../math.lm2#L37776):**
 
 ```lm2
-math\sdl\lround(input_x)
+math.sdl\lround(input_x)
 ```
 
 <details>
@@ -62457,7 +62457,7 @@ extern SDL_DECLSPEC long SDLCALL SDL_lroundf ( float x )
 **Форма вызова [`SDL_lroundf`](../math.lm2#L37956):**
 
 ```lm2
-math\sdl\lroundf(input_x)
+math.sdl\lroundf(input_x)
 ```
 
 <details>
@@ -62895,7 +62895,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_modf ( double x , double * y )
 **Форма вызова [`SDL_modf`](../math.lm2#L38037):**
 
 ```lm2
-math\sdl\modf(input_x input_y)
+math.sdl\modf(input_x input_y)
 ```
 
 <details>
@@ -62943,7 +62943,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_modff ( float x , float * y )
 **Форма вызова [`SDL_modff`](../math.lm2#L38065):**
 
 ```lm2
-math\sdl\modff(input_x input_y)
+math.sdl\modff(input_x input_y)
 ```
 
 <details>
@@ -63040,7 +63040,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_pow ( double x , double y )
 **Форма вызова [`SDL_pow`](../math.lm2#L37804):**
 
 ```lm2
-math\sdl\pow(input_x input_y)
+math.sdl\pow(input_x input_y)
 ```
 
 <a id="worked-capi_5c9cb8ccd0e102ae"></a>
@@ -63053,7 +63053,7 @@ CompoundGrowth:
     return: double
     run:
         double: factor := 1.5, periods := 2.0
-        return: math\sdl\pow(factor periods)
+        return: math.sdl\pow(factor periods)
 ```
 
 Итоговое значение в 2,25 раза больше исходного.
@@ -63111,7 +63111,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_powf ( float x , float y )
 **Форма вызова [`SDL_powf`](../math.lm2#L37984):**
 
 ```lm2
-math\sdl\powf(input_x input_y)
+math.sdl\powf(input_x input_y)
 ```
 
 <details>
@@ -63683,7 +63683,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_round ( double x )
 **Форма вызова [`SDL_round`](../math.lm2#L37719):**
 
 ```lm2
-math\sdl\round(input_x)
+math.sdl\round(input_x)
 ```
 
 <a id="worked-capi_b0647afa0df71da8"></a>
@@ -63696,7 +63696,7 @@ NearestGrid:
     return: double
     run:
         double: coordinate := 12.7
-        return: math\sdl\round(coordinate)
+        return: math.sdl\round(coordinate)
 ```
 
 Ближайший узел имеет координату 13.
@@ -63753,7 +63753,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_roundf ( float x )
 **Форма вызова [`SDL_roundf`](../math.lm2#L37899):**
 
 ```lm2
-math\sdl\roundf(input_x)
+math.sdl\roundf(input_x)
 ```
 
 <details>
@@ -63809,7 +63809,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_scalbn ( double x , int n )
 **Форма вызова [`SDL_scalbn`](../math.lm2#L38023):**
 
 ```lm2
-math\sdl\scalbn(input_x input_n)
+math.sdl\scalbn(input_x input_n)
 ```
 
 <a id="worked-capi_93f288959ec9b25e"></a>
@@ -63823,7 +63823,7 @@ SmallerImage:
     run:
         double: width := 640.0
         int: exponent := -2
-        return: math\sdl\scalbn(width exponent)
+        return: math.sdl\scalbn(width exponent)
 ```
 
 Вместо 640 пикселей ширина составит 160 пикселей.
@@ -63878,7 +63878,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_scalbnf ( float x , int n )
 **Форма вызова [`SDL_scalbnf`](../math.lm2#L38051):**
 
 ```lm2
-math\sdl\scalbnf(input_x input_n)
+math.sdl\scalbnf(input_x input_n)
 ```
 
 <details>
@@ -63975,7 +63975,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_sin ( double x )
 **Форма вызова [`SDL_sin`](../math.lm2#L37726):**
 
 ```lm2
-math\sdl\sin(input_x)
+math.sdl\sin(input_x)
 ```
 
 <details>
@@ -64028,7 +64028,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_sinf ( float x )
 **Форма вызова [`SDL_sinf`](../math.lm2#L37906):**
 
 ```lm2
-math\sdl\sinf(input_x)
+math.sdl\sinf(input_x)
 ```
 
 <details>
@@ -64083,7 +64083,7 @@ SDL_FORCE_INLINE bool SDL_size_add_check_overflow ( size_t a , size_t b , size_t
 **Форма вызова [`SDL_size_add_check_overflow`](../math.lm2#L38080):**
 
 ```lm2
-math\sdl\size_add_check_overflow(input_a input_b input_ret)
+math.sdl\size_add_check_overflow(input_a input_b input_ret)
 ```
 
 <details>
@@ -64130,7 +64130,7 @@ SDL_FORCE_INLINE bool SDL_size_add_check_overflow_builtin ( size_t a , size_t b 
 **Форма вызова [`SDL_size_add_check_overflow_builtin`](../math.lm2#L38089):**
 
 ```lm2
-math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
+math.sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
 ```
 
 **Реализация в заголовке:** [SDL_stdinc.h:6147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6147) · [Адаптер LMX: math.lm2:38070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38070)
@@ -64164,7 +64164,7 @@ SDL_FORCE_INLINE bool SDL_size_mul_check_overflow ( size_t a , size_t b , size_t
 **Форма вызова [`SDL_size_mul_check_overflow`](../math.lm2#L38098):**
 
 ```lm2
-math\sdl\size_mul_check_overflow(input_a input_b input_ret)
+math.sdl\size_mul_check_overflow(input_a input_b input_ret)
 ```
 
 <details>
@@ -64211,7 +64211,7 @@ SDL_FORCE_INLINE bool SDL_size_mul_check_overflow_builtin ( size_t a , size_t b 
 **Форма вызова [`SDL_size_mul_check_overflow_builtin`](../math.lm2#L38107):**
 
 ```lm2
-math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
+math.sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
 ```
 
 **Реализация в заголовке:** [SDL_stdinc.h:6109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6109) · [Адаптер LMX: math.lm2:38070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38070)
@@ -64295,7 +64295,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_sqrt ( double x )
 **Пример LMX:**
 
 ```lm2
-math\sdl\sqrt(81.0)
+math.sdl\sqrt(81.0)
 ```
 
 Ожидаемый результат — `9.0`.
@@ -64303,7 +64303,7 @@ math\sdl\sqrt(81.0)
 **Форма вызова [`SDL_sqrt`](../math.lm2#L37733):**
 
 ```lm2
-math\sdl\sqrt(input_x)
+math.sdl\sqrt(input_x)
 ```
 
 <details>
@@ -64354,7 +64354,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_sqrtf ( float x )
 **Форма вызова [`SDL_sqrtf`](../math.lm2#L37913):**
 
 ```lm2
-math\sdl\sqrtf(input_x)
+math.sdl\sqrtf(input_x)
 ```
 
 <details>
@@ -65799,7 +65799,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_tan ( double x )
 **Форма вызова [`SDL_tan`](../math.lm2#L37740):**
 
 ```lm2
-math\sdl\tan(input_x)
+math.sdl\tan(input_x)
 ```
 
 <details>
@@ -65854,7 +65854,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_tanf ( float x )
 **Форма вызова [`SDL_tanf`](../math.lm2#L37920):**
 
 ```lm2
-math\sdl\tanf(input_x)
+math.sdl\tanf(input_x)
 ```
 
 <details>
@@ -66029,7 +66029,7 @@ extern SDL_DECLSPEC double SDLCALL SDL_trunc ( double x )
 **Форма вызова [`SDL_trunc`](../math.lm2#L37747):**
 
 ```lm2
-math\sdl\trunc(input_x)
+math.sdl\trunc(input_x)
 ```
 
 <a id="worked-capi_eddaa15f2df2010e"></a>
@@ -66042,7 +66042,7 @@ WholeDisplacement:
     return: double
     run:
         double: displacement := -3.8
-        return: math\sdl\trunc(displacement)
+        return: math.sdl\trunc(displacement)
 ```
 
 При отбрасывании дробной части получаем −3.
@@ -66100,7 +66100,7 @@ extern SDL_DECLSPEC float SDLCALL SDL_truncf ( float x )
 **Форма вызова [`SDL_truncf`](../math.lm2#L37927):**
 
 ```lm2
-math\sdl\truncf(input_x)
+math.sdl\truncf(input_x)
 ```
 
 <details>

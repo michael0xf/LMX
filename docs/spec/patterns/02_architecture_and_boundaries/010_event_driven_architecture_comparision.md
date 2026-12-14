@@ -25,7 +25,7 @@ Consumer:
         total := 0
         quantity
     receiveEvent:
-        node\int\total += quantity
+        up.int\total += quantity
 ```
 
 sendEvent(destination:Message-ref,quantity:int)→без результата — supplied адаптер существующего Message send/post; он создаёт отдельное письмо с сформированными аргументами и доставляет receiveEvent в последовательный turn адресата. Audit и Stock — два отдельно созданных исполняемых Message из Consumer.

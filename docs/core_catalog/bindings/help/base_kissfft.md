@@ -13,7 +13,7 @@ PaddingForTransform:
     run:
         int:
             samples := 17
-            length := math\transform\kissfft\kiss_fft_next_fast_size(samples)
+            length := math.transform\kissfft\kiss_fft_next_fast_size(samples)
         return: length - samples
 ```
 
@@ -53,7 +53,7 @@ void KISS_FFT_API kfc_cleanup ( void )
 **Call shape [`kfc_cleanup`](../math.lm2#L40286):**
 
 ```lm2
-math\transform\kissfft\kfc_cleanup()
+math.transform\kissfft\kfc_cleanup()
 ```
 
 **C implementation:** [kfc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-63)
@@ -85,7 +85,7 @@ void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx *
 **Call shape [`kfc_fft`](../math.lm2#L40161):**
 
 ```lm2
-math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
+math.transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 ```
 
 **C implementation:** [kfc.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-75)
@@ -117,7 +117,7 @@ void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx 
 **Call shape [`kfc_ifft`](../math.lm2#L40169):**
 
 ```lm2
-math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
+math.transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 ```
 
 **C implementation:** [kfc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-80)
@@ -149,7 +149,7 @@ void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_
 **Call shape [`kiss_fft`](../math.lm2#L40184):**
 
 ```lm2
-math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
+math.transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 ```
 
 <details>
@@ -186,7 +186,7 @@ KissfftLinearConvolution:
             values := [1.0, 2.0, 3.0, 0.0]
             taps := [1.0, -1.0, 0.0, 0.0]
             expected := [1.0, 1.0, 1.0, -3.0]
-        [4]math\transform\kissfft\kiss_fft_cpx: input filter a b product output
+        [4]math.transform\kissfft\kiss_fft_cpx: input filter a b product output
         int: i := 0
         while: i < 4
             input[i]\r := values[i]
@@ -194,23 +194,23 @@ KissfftLinearConvolution:
             filter[i]\r := taps[i]
             filter[i]\i := 0.0
             i := i + 1
-        math\transform\kissfft\kiss_fft_cfg:
-            forward := math\transform\kiss_fft_alloc(4 0 0 0)
-            inverse := math\transform\kiss_fft_alloc(4 1 0 0)
+        math.transform\kissfft\kiss_fft_cfg:
+            forward := math.transform\kiss_fft_alloc(4 0 0 0)
+            inverse := math.transform\kiss_fft_alloc(4 1 0 0)
         Standard\assert(forward != 0)
         Standard\assert(inverse != 0)
-        math\transform\kiss_fft(forward @input[0] @a[0])
-        math\transform\kiss_fft(forward @filter[0] @b[0])
+        math.transform\kiss_fft(forward @input[0] @a[0])
+        math.transform\kiss_fft(forward @filter[0] @b[0])
         i := 0
         while: i < 4
             product[i]\r := a[i]\r * b[i]\r - a[i]\i * b[i]\i
             product[i]\i := a[i]\r * b[i]\i + a[i]\i * b[i]\r
             i := i + 1
-        math\transform\kiss_fft(inverse @product[0] @output[0])
+        math.transform\kiss_fft(inverse @product[0] @output[0])
         i := 0
         while: i < 4
-            Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-            Standard\assert(math\fabs(output[i]\i) < 1e-5)
+            Standard\assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+            Standard\assert(math.fabs(output[i]\i) < 1e-5)
             i := i + 1
         Standard\free(inverse)
         Standard\free(forward)
@@ -248,7 +248,7 @@ kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * m
 **Call shape [`kiss_fft_alloc`](../math.lm2#L40132):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+math.transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
 ```
 
 <details>
@@ -305,7 +305,7 @@ void KISS_FFT_API kiss_fft_cleanup ( void )
 **Call shape [`kiss_fft_cleanup`](../math.lm2#L40293):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_cleanup()
+math.transform\kissfft\kiss_fft_cleanup()
 ```
 
 **C implementation:** [kiss_fft.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-403)
@@ -337,7 +337,7 @@ int KISS_FFT_API kiss_fft_next_fast_size ( int n )
 **LMX example:**
 
 ```lm2
-math\transform\kissfft\kiss_fft_next_fast_size(17)
+math.transform\kissfft\kiss_fft_next_fast_size(17)
 ```
 
 Expected result — `18`.
@@ -345,7 +345,7 @@ Expected result — `18`.
 **Call shape [`kiss_fft_next_fast_size`](../math.lm2#L40008):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_next_fast_size(input_n)
+math.transform\kissfft\kiss_fft_next_fast_size(input_n)
 ```
 
 **C implementation:** [kiss_fft.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-408)
@@ -378,7 +378,7 @@ void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin 
 **Call shape [`kiss_fft_stride`](../math.lm2#L40201):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
+math.transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
 ```
 
 **C implementation:** [kiss_fft.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-371)
@@ -400,24 +400,24 @@ KissfftInterleavedChannels:
     return: int
     run:
         [8]float: values := [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
-        [8]math\transform\kissfft\kiss_fft_cpx: interleaved
-        [4]math\transform\kissfft\kiss_fft_cpx: left right
+        [8]math.transform\kissfft\kiss_fft_cpx: interleaved
+        [4]math.transform\kissfft\kiss_fft_cpx: left right
         int: i := 0
         while: i < 8
             interleaved[i]\r := values[i]
             interleaved[i]\i := 0.0
             i := i + 1
-        math\transform\kissfft\kiss_fft_cfg: plan := math\transform\kiss_fft_alloc(4 0 0 0)
+        math.transform\kissfft\kiss_fft_cfg: plan := math.transform\kiss_fft_alloc(4 0 0 0)
         Standard\assert(plan != 0)
-        math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
-        math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-        Standard\assert(math\fabs(left[0]\r) < 1e-5)
-        Standard\assert(math\fabs(left[1]\r - 2.0) < 1e-5)
-        Standard\assert(math\fabs(right[0]\r - 8.0) < 1e-5)
+        math.transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
+        math.transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
+        Standard\assert(math.fabs(left[0]\r) < 1e-5)
+        Standard\assert(math.fabs(left[1]\r - 2.0) < 1e-5)
+        Standard\assert(math.fabs(right[0]\r - 8.0) < 1e-5)
         i := 1
         while: i < 4
-            Standard\assert(math\fabs(right[i]\r) < 1e-5)
-            Standard\assert(math\fabs(right[i]\i) < 1e-5)
+            Standard\assert(math.fabs(right[i]\r) < 1e-5)
+            Standard\assert(math.fabs(right[i]\i) < 1e-5)
             i := i + 1
         Standard\free(plan)
         Standard\puts("left bin 1 = 2; right DC = 8")
@@ -451,7 +451,7 @@ void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , k
 **Call shape [`kiss_fftnd`](../math.lm2#L40216):**
 
 ```lm2
-math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
+math.transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
 ```
 
 <details>
@@ -548,7 +548,7 @@ kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , in
 **Call shape [`kiss_fftnd_alloc`](../math.lm2#L40098):**
 
 ```lm2
-math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
+math.transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
 ```
 
 **C implementation:** [kiss_fftnd.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=en#line-20)
@@ -580,7 +580,7 @@ void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * ti
 **Call shape [`kiss_fftndr`](../math.lm2#L40247):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
+math.transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 ```
 
 <details>
@@ -621,7 +621,7 @@ kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , 
 **Call shape [`kiss_fftndr_alloc`](../math.lm2#L40115):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
+math.transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
 ```
 
 **C implementation:** [kiss_fftndr.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-30)
@@ -653,7 +653,7 @@ void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freq
 **Call shape [`kiss_fftndri`](../math.lm2#L40232):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
+math.transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 ```
 
 **C implementation:** [kiss_fftndr.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-100)
@@ -685,7 +685,7 @@ void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timeda
 **Call shape [`kiss_fftr`](../math.lm2#L40277):**
 
 ```lm2
-math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
+math.transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 ```
 
 <details>
@@ -713,28 +713,28 @@ include: "../bindings/math.lm2"
 KissfftRealTone:
     return: int
     run:
-        [8]math\transform\kissfft\kiss_fft_scalar:
+        [8]math.transform\kissfft\kiss_fft_scalar:
             input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
             restored
-        [5]math\transform\kissfft\kiss_fft_cpx: spectrum
-        math\transform\kissfft\kiss_fftr_cfg:
-            forward := math\transform\kiss_fftr_alloc(8 0 0 0)
-            inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
+        [5]math.transform\kissfft\kiss_fft_cpx: spectrum
+        math.transform\kissfft\kiss_fftr_cfg:
+            forward := math.transform\kiss_fftr_alloc(8 0 0 0)
+            inverse := math.transform\kiss_fftr_alloc(8 1 0 0)
         Standard\assert(forward != 0)
         Standard\assert(inverse != 0)
-        math\transform\kiss_fftr(forward @input[0] @spectrum[0])
+        math.transform\kiss_fftr(forward @input[0] @spectrum[0])
         int: k := 0
         while: k < 5
             float: expected := 0.0
             if: k = 2
                 expected := 4.0
-            Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
-            Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
+            Standard\assert(math.fabs(spectrum[k]\r - expected) < 1e-5)
+            Standard\assert(math.fabs(spectrum[k]\i) < 1e-5)
             k := k + 1
-        math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
+        math.transform\kiss_fftri(inverse @spectrum[0] @restored[0])
         int: i := 0
         while: i < 8
-            Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+            Standard\assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
             i := i + 1
         Standard\free(inverse)
         Standard\free(forward)
@@ -770,7 +770,7 @@ kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void *
 **Call shape [`kiss_fftr_alloc`](../math.lm2#L40147):**
 
 ```lm2
-math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+math.transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
 ```
 
 **C implementation:** [kiss_fftr.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-21)
@@ -802,7 +802,7 @@ void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata
 **Call shape [`kiss_fftri`](../math.lm2#L40262):**
 
 ```lm2
-math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
+math.transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
 ```
 
 **C implementation:** [kiss_fftr.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-119)

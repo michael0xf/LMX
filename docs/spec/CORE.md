@@ -14,7 +14,15 @@ The actual `parent(C)`, including `0`, determines the DATA declarations and argu
 
 The current Structure types an unknown atom. Under `int:`, `x` declares an uninitialized integer and `y := 1` initializes an integer. Under `Struct:`, a new `a := other` declares a `Struct`. A known name retains its binding. Include type and modifier steps in graph paths such as `S\const\int\x`. The namespace walk still exposes `x`.
 
-`type(x)` returns the declared type in the frame record `{type value}` as an `lmx`. Primitive, pointer and Array types use their canonical descriptors. A user Structure is its own type. The adjacent spelling `type@(p)` follows the entire pointer chain and returns `nil` on a null link. In a generic algorithm `lmx: T` supports `T: arg` and `return: T`. A head such as `type(x): arg` computes the type directly. For overloads `math\choose(T)\sqrt(x)` selects the branch by full type in `math`. The step `math\T` is literal. `choose(T)(args)` calls the selected branch.
+`type(x)` returns the declared type in the frame record `{type value}` as an `lmx`. Primitive, pointer and Array types use their canonical descriptors. A user Structure is its own type. The adjacent spelling `type@(p)` follows the entire pointer chain and returns `nil` on a null link. In a generic algorithm `lmx: T` supports `T: arg` and `return: T`. A head such as `type(x): arg` computes the type directly. For overloads `math.choose(T)\sqrt(x)` selects the branch by full type in `math`. The step `math.T` is literal. `choose(T)(args)` calls the selected branch.
+
+In a proven `choose` operation, `type(a b)` returns an ordered group of complete
+types, including repetitions. The group is consumed as successive branch keys.
+The paths `S\choose(type(a))\choose(type(b))\field`,
+`S\choose(type(a) type(b))\field` and `S\choose(type(a b))\field`
+select the same place when each branch is unambiguous for the same owner and key
+sequence. The written call and argument boundaries are preserved.
+[Branch selection](LMX_semantics.en.md#choose-type-branch)
 
 **Kernel written from scratch, 6 December 2026.** The kernel is written anew in the source tree `src/`, directly in the current semantics. [Section 0](#kernel-from-scratch) fixes its base contracts, its components and its first build; the order of work is the [work plan](../../work_plan.md). The kernel milestone completes one graph, Message, `satisfies`, the receiving `test`, the primitive conversion table reachable in each Message, and every project script on L3. All builds exclude `third_party` through kernel acceptance. Full runtime SLJIT and the remaining integrations follow. [Kernel acceptance](kernel-implementation.en.md#interpreter-jit-stages) · [Interpreter and JIT](INTERPRETER_AND_NATIVE.md#kernel-before-jit).
 
@@ -149,14 +157,14 @@ path.
 | `records` | The one writer and the one restorer of a leaf, `uninit` of a scalar or a pointer as a TypeRef alone, the instance descriptor an Array has from its declaration, the flat Lmx header, storage of Structures and Arrays, fixed and dynamic allocation, resize. | [value records](kernel-implementation.en.md#value-record) · [Lmx](kernel-implementation.en.md#lmx) · [Array storage](ARRAY_STORAGE.en.md) |
 | `names` | Canonical identifier strings and the table `{slot address → name}`. Printing a reference needs the slot or a unique occurrence found by traversing its owner. | [names](kernel-implementation.en.md#names) · [tables](kernel-implementation.en.md#tables) |
 | `parser` | P0: one parser that reads the square brackets as written structure, with Mix documents, literals, levels and written boundaries. It keeps every Frame and group as written; indentation determines nesting without waiting for semantic terminators. `return` and `end` are ordinary names. | [grammar](../../html/LMX_grammar.en.md) · [square contract](BRACKET_SUBPARSER.en.md) |
-| `graph` | The builder of the clean graph, the constructors shared with the generated loader, `sys\toLmx` and `sys\fromLmx`. The builder uses the common grouper to fold known built-in expressions and records primitive values and slot names. | [builder and consumers](kernel-implementation.en.md#contract) · [codec](kernel-implementation.en.md#codec) |
+| `graph` | The builder of the clean graph, the constructors shared with the generated loader, `sys.toLmx` and `sys.fromLmx`. The builder uses the common grouper to fold known built-in expressions and records primitive values and slot names. | [builder and consumers](kernel-implementation.en.md#contract) · [codec](kernel-implementation.en.md#codec) |
 | `expression` | The one semantic grouper, operator shapes and priorities, consumption by the operation's contract. | §5 · [grouping algorithm](EXPRESSION_ALGORITHM.md) |
 | `binding` | The namespace walker, visibility, resolution of the target, DATA frames, the one actual sequence, admission by `satisfies`, `required`, `context`, logical places. Both consumers use it. | §3, §4 · [call and DATA](kernel-implementation.en.md#call-receivers) · [DATA frames](kernel-implementation.en.md#retained-data-frame) |
-| `translator` | The same graph to L1: the general entry of a native method that takes a node of the clean graph, direct C entries for known calls and for machine L2 methods, native descriptors and their table, `sys\check`, `sys\translate`, `sys\compile`. | §8 · [native](kernel-implementation.en.md#native) · [crossings](kernel-implementation.en.md#interpreter) |
+| `translator` | The same graph to L1: the general entry of a native method that takes a node of the clean graph, direct C entries for known calls and for machine L2 methods, native descriptors and their table, `sys.check`, `sys.translate`, `sys.compile`. | §8 · [native](kernel-implementation.en.md#native) · [crossings](kernel-implementation.en.md#interpreter) |
 | `l1` | The translation of generated L1 to C. | [L1 specification](L1_spec_en.md) |
 | `cdoor` | The records of the C interface and the receivers that print C declarations from them. | [§0.5](#c-declarations) |
 | `interpreter` | Execution of reached operations on the clean graph: the three writes, control forms, `catch` and `throw` on the common call model, copy, merge, import, pointers, Arrays, the `sys` receivers. | §2–§6 · [interpreter](kernel-implementation.en.md#interpreter) |
-| `thread` | Message as the owner of an arena, Thread, the start of R0 under the stub, roots; then mail, `sys\endturn`, saving of a Thread, collection. The first build has the first four in their smallest form: one Thread, one Message, the roots its own run needs. | §7 · [collection](kernel-implementation.en.md#arena) |
+| `thread` | Message as the owner of an arena, Thread, the start of R0 under the stub, roots; then mail, `sys.endturn`, saving of a Thread, collection. The first build has the first four in their smallest form: one Thread, one Message, the roots its own run needs. | §7 · [collection](kernel-implementation.en.md#arena) |
 
 <a id="base-bring-up"></a>
 #### The base is brought up in one finite sequence
@@ -214,7 +222,7 @@ The tool reads the recipe; it does not carry texts of headers or of generated co
   ([activation and crossings](kernel-implementation.en.md#interpreter)).
 - A native local has no TypeRef before it. Its type follows from the contract of the call and of the place.
 - The facts of the C interface are records written in LMX, as a tree of typed records in the order of the C
-  layout: records, constants, function-pointer types and prototypes. The receivers of the block `sys\c\…` print
+  layout: records, constants, function-pointer types and prototypes. The receivers of the block `sys.c\…` print
   the C declarations from these records as they are written. Nobody writes a C declaration by hand, in L1 or
   in C. The principle and the facts about the former headers are in the
   [header design](../../design/l1-to-l2/DESIGN-L1-TO-L2.md).
@@ -342,7 +350,7 @@ A runtime operation can allocate the values and graph nodes required for its res
 A Structure is an ordered collection of fields holding references to values.
 Lexical nesting forms a forest, while stored references may add sharing and cycles.
 Placing a reference in another container does not reparent its target;
-`sys\changeParent(@Struct, @Parent)` stores a new parent, and `moveField`
+`sys.changeParent(@Struct, @Parent)` stores a new parent, and `moveField`
 moves a Structure in the lexical tree. Names
 belong to the existing address-to-name representation; they are not extra
 fields inserted into every value.
@@ -408,13 +416,13 @@ remains a raw address under its existing lifetime and memory contract.
 references; it does not introduce another array-of-arrays entity. `S\(N)field` selects the Nth occurrence of a declared name; it is
 a different operation from either Array-index form.
 
-`sys\descriptor` returns the actual header-field addresses for an ordinary
+`sys.descriptor` returns the actual header-field addresses for an ordinary
 Array/Structure. Its more specific canonical system-TYPE contract returns the
 same immutable type description when given TypeRef, including
-`sys\descriptor(type(obj))`. This branch does not recognize user objects by
-field-name resemblance. Writing a length field does not allocate backing. `sys\resize`, `sys\reserve`, and `sys\capacity`
+`sys.descriptor(type(obj))`. This branch does not recognize user objects by
+field-name resemblance. Writing a length field does not allocate backing. `sys.resize`, `sys.reserve`, and `sys.capacity`
 perform their documented storage operations. `parent`, `length`, and
-`sys\storage` read their corresponding values; `sys\native` queries the call
+`sys.storage` read their corresponding values; `sys.native` queries the call
 tables. No-argument forms use the current data role where that role exists.
 
 ## 3. Callable graph representation and activation
@@ -663,7 +671,7 @@ Merge deeply copies the complete used graph, including required referenced value
 
 Import selects eligible root constant declarations, preserving original identities and parents. Its result goes to its surrounding consumer without a duplicate hidden import elsewhere. Ordinary groups preserve boundaries. A constructed lmx result retains its group boundary; the surrounding consumer reads its fields under the applicable field-stream contract.
 
-A copied method pointer still uses its original parent/DATA. Independent mutable state requires explicit new records and correctly constructed DATA/CODE relationships. `sys\changeParent` changes the existing target explicitly and is visible through every alias. Copy does not create a fresh callable owner, capture frames, extend lifetimes or compile native code. Explicit arena relocation by the independent/ownership protocol retains its separate contract.
+A copied method pointer still uses its original parent/DATA. Independent mutable state requires explicit new records and correctly constructed DATA/CODE relationships. `sys.changeParent` changes the existing target explicitly and is visible through every alias. Copy does not create a fresh callable owner, capture frames, extend lifetimes or compile native code. Explicit arena relocation by the independent/ownership protocol retains its separate contract.
 
 [Composition contract](../../html/LMX_semantics.en.md#composition) · [storage identity](ARRAY_STORAGE.en.md).
 
@@ -723,16 +731,16 @@ or implicit compilation on a failed native lookup. The current
 [call-frame contract](../../html/LMX_semantics.en.md#call-frame-20261115) and
 [editing API](../../html/LMX_semantics.en.md#edit-api) define the detailed boundary.
 
-`sys\compile([@S])` passes the address of Structure `S` as the sole element of its one Array argument. `sys\compile` and `sys\translate` each take one Array of entrypoint addresses. Compile explicitly checks/prepares the selected graph, translates through L1/C, runs its required
+`sys.compile([@S])` passes the address of Structure `S` as the sole element of its one Array argument. `sys.compile` and `sys.translate` each take one Array of entrypoint addresses. Compile explicitly checks/prepares the selected graph, translates through L1/C, runs its required
 build/test phase in interpretation mode on the graph being accepted, and only after the tests pass invokes the host toolchain and installs
 successful native descriptors in the call tables. That check phase may execute
 checkers and their candidate calls; compile does not launch the selected graph's
-application entry. `sys\translate([@S])` produces L1 text and diagnostics, and
-`sys\check`/`sys\checkL3` return diagnostics; these check/translate operations
+application entry. `sys.translate([@S])` produces L1 text and diagnostics, and
+`sys.check`/`sys.checkL3` return diagnostics; these check/translate operations
 do not execute application code or `test` merely to obtain a source representation.
 
 A successful compile does not rewrite already compiled direct callers. Compile
-the required unit when those call sites must change. `sys\endturn` unwinds
+the required unit when those call sites must change. `sys.endturn` unwinds
 registered finally blocks to the ordinary turn boundary; catch does not intercept
 it, it does not return to its call site, and it does not itself compile, detect,
 or publish edits. The documented compile-plus-endturn boundary controls when

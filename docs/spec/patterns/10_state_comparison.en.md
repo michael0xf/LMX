@@ -14,10 +14,10 @@ The call `machine\demo()` returns **1**.
 machine:
     return: int
     closed:
-        node\lmx\state := @opened
+        up.lmx\state := @opened
         return: 0
     opened:
-        node\lmx\state := @closed
+        up.lmx\state := @closed
         return: 1
     lmx: state := @closed
     demo:
@@ -237,7 +237,7 @@ pub fn demo() -> i32 {
 
 ## What the example shows
 
-`merge` copies the machine graph and remaps its `parent` links. A write to `node\lmx\state` therefore changes the field that the next `m\lmx\state()` reads. Empty parentheses call the selected method without arguments. After the third call `m` points to `opened` and the `machine` prototype still points to `closed`.
+`merge` copies the machine graph and remaps its `parent` links. A write to `up.lmx\state` therefore changes the field that the next `m\lmx\state()` reads. Empty parentheses call the selected method without arguments. After the third call `m` points to `opened` and the `machine` prototype still points to `closed`.
 
 `import` uses the source declarations and `copy` transfers the addresses held in source slots. Both retain the original parent of the method. This example requires an independent instance for each run.
 

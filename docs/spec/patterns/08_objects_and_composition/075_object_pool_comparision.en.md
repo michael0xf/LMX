@@ -22,11 +22,11 @@ Pool:
         item
     return: @
     take:
-        @: result := node\@\free
-        node\@\free := 0
+        @: result := up.@\free
+        up.@\free := 0
         return: result
     give:
-        node\@\free := item
+        up.@\free := item
         return: item
 
 Demo:

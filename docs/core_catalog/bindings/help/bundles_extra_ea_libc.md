@@ -12,7 +12,7 @@ DistanceFromOrigin:
     return: int
     run:
         int: coordinate := -17
-        return: math\ea_libc\lmx_ea_abs(coordinate)
+        return: math.ea_libc\lmx_ea_abs(coordinate)
 ```
 
 The absolute value is 17. A point at 17 has the same distance.
@@ -55,7 +55,7 @@ int lmx_ea_abs ( int value )
 **LMX example:**
 
 ```lm2
-math\ea_libc\lmx_ea_abs(-17)
+math.ea_libc\lmx_ea_abs(-17)
 ```
 
 Expected result — `17`.
@@ -63,7 +63,7 @@ Expected result — `17`.
 **Call shape [`lmx_ea_abs`](../math.lm2#L1331):**
 
 ```lm2
-math\ea_libc\lmx_ea_abs(input_value)
+math.ea_libc\lmx_ea_abs(input_value)
 ```
 
 **C implementation:** [abs.c:32 (abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=en#line-32)
@@ -159,7 +159,7 @@ div_t lmx_ea_div ( int a , int b )
 **Call shape [`lmx_ea_div`](../math.lm2#L1322):**
 
 ```lm2
-math\ea_libc\lmx_ea_div(input_a input_b)
+math.ea_libc\lmx_ea_div(input_a input_b)
 ```
 
 **C implementation:** [div.c:35 (div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=en#line-35)
@@ -189,7 +189,7 @@ double lmx_ea_fabs ( double value )
 **Call shape [`lmx_ea_fabs`](../math.lm2#L1289):**
 
 ```lm2
-math\ea_libc\lmx_ea_fabs(input_value)
+math.ea_libc\lmx_ea_fabs(input_value)
 ```
 
 **C implementation:** [fabs.c:4 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=en#line-4)
@@ -219,7 +219,7 @@ float lmx_ea_fabsf ( float value )
 **Call shape [`lmx_ea_fabsf`](../math.lm2#L1299):**
 
 ```lm2
-math\ea_libc\lmx_ea_fabsf(input_value)
+math.ea_libc\lmx_ea_fabsf(input_value)
 ```
 
 **C implementation:** [fabsf.c:4 (fabsf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=en#line-4)
@@ -249,7 +249,7 @@ int lmx_ea_fls ( int value )
 **Call shape [`lmx_ea_fls`](../math.lm2#L1336):**
 
 ```lm2
-math\ea_libc\lmx_ea_fls(input_value)
+math.ea_libc\lmx_ea_fls(input_value)
 ```
 
 **C implementation — source variants:** [fls.c:36 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-36) · [fls.c:66 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-66)
@@ -279,7 +279,7 @@ int lmx_ea_flsl ( long value )
 **Call shape [`lmx_ea_flsl`](../math.lm2#L1385):**
 
 ```lm2
-math\ea_libc\lmx_ea_flsl(input_value)
+math.ea_libc\lmx_ea_flsl(input_value)
 ```
 
 **C implementation — source variants:** [flsl.c:36 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-36) · [flsl.c:66 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-66)
@@ -309,7 +309,7 @@ int lmx_ea_flsll ( long long value )
 **Call shape [`lmx_ea_flsll`](../math.lm2#L1414):**
 
 ```lm2
-math\ea_libc\lmx_ea_flsll(input_value)
+math.ea_libc\lmx_ea_flsll(input_value)
 ```
 
 **C implementation — source variants:** [flsll.c:36 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-36) · [flsll.c:66 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-66)
@@ -406,7 +406,7 @@ intmax_t lmx_ea_imaxabs ( intmax_t value )
 **Call shape [`lmx_ea_imaxabs`](../math.lm2#L1356):**
 
 ```lm2
-math\ea_libc\lmx_ea_imaxabs(input_value)
+math.ea_libc\lmx_ea_imaxabs(input_value)
 ```
 
 **C implementation:** [imaxabs.c:29 (imaxabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=en#line-29)
@@ -437,7 +437,7 @@ imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 **Call shape [`lmx_ea_imaxdiv`](../math.lm2#L1347):**
 
 ```lm2
-math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
+math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
 ```
 
 **C implementation:** [imaxdiv.c:30 (imaxdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=en#line-30)
@@ -1231,7 +1231,7 @@ long lmx_ea_labs ( long value )
 **Call shape [`lmx_ea_labs`](../math.lm2#L1376):**
 
 ```lm2
-math\ea_libc\lmx_ea_labs(input_value)
+math.ea_libc\lmx_ea_labs(input_value)
 ```
 
 **C implementation:** [labs.c:32 (labs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=en#line-32)
@@ -1262,7 +1262,7 @@ ldiv_t lmx_ea_ldiv ( long a , long b )
 **Call shape [`lmx_ea_ldiv`](../math.lm2#L1367):**
 
 ```lm2
-math\ea_libc\lmx_ea_ldiv(input_a input_b)
+math.ea_libc\lmx_ea_ldiv(input_a input_b)
 ```
 
 **C implementation:** [ldiv.c:35 (ldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=en#line-35)
@@ -1292,7 +1292,7 @@ long long lmx_ea_llabs ( long long value )
 **Call shape [`lmx_ea_llabs`](../math.lm2#L1405):**
 
 ```lm2
-math\ea_libc\lmx_ea_llabs(input_value)
+math.ea_libc\lmx_ea_llabs(input_value)
 ```
 
 **C implementation:** [llabs.c:29 (llabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=en#line-29)
@@ -1323,7 +1323,7 @@ lldiv_t lmx_ea_lldiv ( long long a , long long b )
 **Call shape [`lmx_ea_lldiv`](../math.lm2#L1396):**
 
 ```lm2
-math\ea_libc\lmx_ea_lldiv(input_a input_b)
+math.ea_libc\lmx_ea_lldiv(input_a input_b)
 ```
 
 **C implementation:** [lldiv.c:30 (lldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=en#line-30)

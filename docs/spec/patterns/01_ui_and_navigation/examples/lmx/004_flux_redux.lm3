@@ -9,7 +9,7 @@ Store:
         state := 0
         delta
     dispatch:
-        node\int\state := Reducer\reduce(node\int\state delta)
+        up.int\state := Reducer\reduce(up.int\state delta)
 
 Demo:
     return: int

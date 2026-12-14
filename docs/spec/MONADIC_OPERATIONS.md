@@ -83,8 +83,8 @@ FxRecordAdapter:
             resultType := FxKernel\normalizeType(FxTypeTokens\reference[0])
             failures := FxCaptureFailures\names()
         []char:
-            plainBody := "return: (p0 node\\state\\@\\record)\n"
-            constructorBody := "return: node\\state\\@FxRecordConstructor\\constructor((p0 node\\state\\@\\record))\n"
+            plainBody := "return: (p0 up.state\\@\\record)\n"
+            constructorBody := "return: up.state\\@FxRecordConstructor\\constructor((p0 up.state\\@\\record))\n"
         @[]char: body := @plainBody
         if: constructor != 0
             state\@FxRecordConstructor\constructor := constructor
@@ -120,7 +120,7 @@ FxCaptureOne:
 
 Когда нужна готовая вызываемая функция, `FxRecordAdapter\make` создаёт её собственное состояние через `merge(@FxRecordAdapterState, ())`. Указатель `body` сначала адресует `plainBody`. Если передан конструктор, он переключается на `constructorBody`. В `FxBuild\make` передаётся выбранная строка `\body`.
 
-Используемые помощники — существующие `FxOne`, `FxLabels`, `FxCaptureFailures`, `FxFailures` и `FxBuild`. Строка тела разбирается существующим `sys\fromLmx` внутри `FxBuild`; строится обычный граф функции. Повторного вычисления пользовательского выражения, скрытой компиляции или заимствования адреса завершившегося native-кадра здесь нет. Правила хранения и времени жизни записи остаются правилами [типизированных значений](L2_spec_en.md#value-record) и [prepared operand storage](LMX_semantics.en.md#operand-storage).
+Используемые помощники — существующие `FxOne`, `FxLabels`, `FxCaptureFailures`, `FxFailures` и `FxBuild`. Строка тела разбирается существующим `sys.fromLmx` внутри `FxBuild`; строится обычный граф функции. Повторного вычисления пользовательского выражения, скрытой компиляции или заимствования адреса завершившегося native-кадра здесь нет. Правила хранения и времени жизни записи остаются правилами [типизированных значений](L2_spec_en.md#value-record) и [prepared operand storage](LMX_semantics.en.md#operand-storage).
 
 `p0` находится в настоящем DATA полученной функции и следует обычному договору входа. Blanket `required` здесь не добавляется: допустимое значение может поступить из обычного источника, а потребление оставшегося `uninit:T` проверяет допуск типа. Переданные `0`, пустая строка, пустая Structure и нулевая ссылка остаются полноценными переданными значениями. Служебное `state` принадлежит построенному владельцу и не становится вторым пользовательским параметром.
 

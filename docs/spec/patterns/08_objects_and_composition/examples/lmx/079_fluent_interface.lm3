@@ -2,11 +2,11 @@ Options:
     int: value count price
     return: @
     withCount:
-        node\int\count := value
-        return: @node
+        up.int\count := value
+        return: @up.
     withPrice:
-        node\int\price := value
-        return: @node
+        up.int\price := value
+        return: @up.
 
 Demo:
     return: int

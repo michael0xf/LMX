@@ -558,8 +558,8 @@ SatelliteEpochState:
         Standard\assert(tle\sgp4Error = 0)
         int: i := 0
         while: i < 3
-            Standard\assert(math\fabs(position[i] - expected_position[i]) < 1e-5)
-            Standard\assert(math\fabs(velocity[i] - expected_velocity[i]) < 1e-8)
+            Standard\assert(math.fabs(position[i] - expected_position[i]) < 1e-5)
+            Standard\assert(math.fabs(velocity[i] - expected_velocity[i]) < 1e-8)
             i := i + 1
         Standard\puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
         return: 0

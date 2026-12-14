@@ -2,7 +2,7 @@ Probe:
     int: evaluations := 0
     return: int
     initialize:
-        node\int\evaluations += 1
+        up.int\evaluations += 1
         return: 77
 
 Outer:

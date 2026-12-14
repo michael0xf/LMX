@@ -6,7 +6,7 @@ Vectors — the cglm library.
 
 Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `math\linear`.
+Group: `math.linear`.
 
 Vector operations are grouped by component count. `dot` returns a scalar; three-dimensional `cross` returns a cross product, while its two-dimensional form returns `a₀b₁ − a₁b₀`. The `glm_`, `glmc_` and `glms_` variants provide different forms of the same interface families.
 
@@ -32,12 +32,12 @@ Vector components, arithmetic, norms, directions and products.
 | `angle`, `axis` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `mask` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glmc_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L21138)
+- [`math.linear\glmc_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L21138)
 
   **Call shape [`glmc_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L21138):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_rotate(input_v input_angle input_axis)
+  math.linear\cglm\glmc_vec3_rotate(input_v input_angle input_axis)
   ```
 
   **C implementation:** [vec3.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-235)
@@ -48,12 +48,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:174 (cglm: glmc_vec3_rotate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-174) · [LMX adapter: math.lm2:21130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21130)
 
-- [`math\linear\glmc_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16654)
+- [`math.linear\glmc_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16654)
 
   **Call shape [`glmc_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16654):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_rotate_m3(input_m input_v input_dest)
+  math.linear\cglm\glmc_vec3_rotate_m3(input_m input_v input_dest)
   ```
 
   **C implementation:** [vec3.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-247)
@@ -64,12 +64,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:182 (cglm: glmc_vec3_rotate_m3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-182) · [LMX adapter: math.lm2:16640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16640)
 
-- [`math\linear\glmc_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L18560)
+- [`math.linear\glmc_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L18560)
 
   **Call shape [`glmc_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L18560):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_rotate_m4(input_m input_v input_dest)
+  math.linear\cglm\glmc_vec3_rotate_m4(input_m input_v input_dest)
   ```
 
   **C implementation:** [vec3.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-241)
@@ -80,12 +80,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:178 (cglm: glmc_vec3_rotate_m4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-178) · [LMX adapter: math.lm2:18553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18553)
 
-- [`math\linear\glmc_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L21172)
+- [`math.linear\glmc_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L21172)
 
   **Call shape [`glmc_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L21172):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_scale(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec3_scale(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec3.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-121)
@@ -96,12 +96,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:98 (cglm: glmc_vec3_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-98) · [LMX adapter: math.lm2:21150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21150)
 
-- [`math\linear\glmc_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L21179)
+- [`math.linear\glmc_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L21179)
 
   **Call shape [`glmc_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L21179):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_scale_as(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec3_scale_as(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec3.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-127)
@@ -112,12 +112,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:102 (cglm: glmc_vec3_scale_as)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-102) · [LMX adapter: math.lm2:21150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21150)
 
-- [`math\linear\glmc_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26682)
+- [`math.linear\glmc_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26682)
 
   **Call shape [`glmc_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26682):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_sign(input_v input_dest)
+  math.linear\cglm\glmc_vec3_sign(input_v input_dest)
   ```
 
   **C implementation:** [vec3.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-429)
@@ -128,12 +128,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:316 (cglm: glmc_vec3_sign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-316) · [LMX adapter: math.lm2:26641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26641)
 
-- [`math\linear\glmc_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21652)
+- [`math.linear\glmc_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21652)
 
   **Call shape [`glmc_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21652):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_smoothinterp(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_vec3_smoothinterp(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [vec3.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-331)
@@ -144,12 +144,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:250 (cglm: glmc_vec3_smoothinterp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-250) · [LMX adapter: math.lm2:21611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21611)
 
-- [`math\linear\glmc_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21660)
+- [`math.linear\glmc_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21660)
 
   **Call shape [`glmc_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21660):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_smoothinterpc(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_vec3_smoothinterpc(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [vec3.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-337)
@@ -160,12 +160,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:254 (cglm: glmc_vec3_smoothinterpc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-254) · [LMX adapter: math.lm2:21611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21611)
 
-- [`math\linear\glmc_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L26564)
+- [`math.linear\glmc_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L26564)
 
   **Call shape [`glmc_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L26564):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
+  math.linear\cglm\glmc_vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
   ```
 
   **C implementation:** [vec3.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-325)
@@ -176,12 +176,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:246 (cglm: glmc_vec3_smoothstep)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-246) · [LMX adapter: math.lm2:26557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26557)
 
-- [`math\linear\glmc_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14156)
+- [`math.linear\glmc_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14156)
 
   **Call shape [`glmc_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14156):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
+  math.linear\cglm\glmc_vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
   ```
 
   **C implementation:** [vec3.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-319)
@@ -192,12 +192,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:242 (cglm: glmc_vec3_smoothstep_uni)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-242) · [LMX adapter: math.lm2:14148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14148)
 
-- [`math\linear\glmc_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26688)
+- [`math.linear\glmc_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26688)
 
   **Call shape [`glmc_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26688):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_sqrt(input_v input_dest)
+  math.linear\cglm\glmc_vec3_sqrt(input_v input_dest)
   ```
 
   **C implementation:** [vec3.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-477)
@@ -208,12 +208,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:348 (cglm: glmc_vec3_sqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-348) · [LMX adapter: math.lm2:26641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26641)
 
-- [`math\linear\glmc_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L26583)
+- [`math.linear\glmc_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L26583)
 
   **Call shape [`glmc_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L26583):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_step(input_edge input_x input_dest)
+  math.linear\cglm\glmc_vec3_step(input_edge input_x input_dest)
   ```
 
   **C implementation:** [vec3.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-313)
@@ -224,12 +224,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:238 (cglm: glmc_vec3_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-238) · [LMX adapter: math.lm2:26577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26577)
 
-- [`math\linear\glmc_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L21118)
+- [`math.linear\glmc_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L21118)
 
   **Call shape [`glmc_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L21118):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_stepr(input_edge input_x input_dest)
+  math.linear\cglm\glmc_vec3_stepr(input_edge input_x input_dest)
   ```
 
   **C implementation:** [vec3.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-465)
@@ -240,12 +240,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:340 (cglm: glmc_vec3_stepr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-340) · [LMX adapter: math.lm2:21110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21110)
 
-- [`math\linear\glmc_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14574)
+- [`math.linear\glmc_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14574)
 
   **Call shape [`glmc_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14574):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_steps(input_edge input_x input_dest)
+  math.linear\cglm\glmc_vec3_steps(input_edge input_x input_dest)
   ```
 
   **C implementation:** [vec3.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-459)
@@ -256,12 +256,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:336 (cglm: glmc_vec3_steps)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-336) · [LMX adapter: math.lm2:14567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14567)
 
-- [`math\linear\glmc_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L26219)
+- [`math.linear\glmc_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L26219)
 
   **Call shape [`glmc_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L26219):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_sub(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec3_sub(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec3.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-103)
@@ -272,12 +272,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:86 (cglm: glmc_vec3_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-86) · [LMX adapter: math.lm2:26101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26101)
 
-- [`math\linear\glmc_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L26226)
+- [`math.linear\glmc_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L26226)
 
   **Call shape [`glmc_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L26226):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_subadd(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec3_subadd(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec3.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-151)
@@ -288,12 +288,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:118 (cglm: glmc_vec3_subadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-118) · [LMX adapter: math.lm2:26101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26101)
 
-- [`math\linear\glmc_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L21186)
+- [`math.linear\glmc_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L21186)
 
   **Call shape [`glmc_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L21186):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_subs(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec3_subs(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec3.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-109)
@@ -304,12 +304,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:90 (cglm: glmc_vec3_subs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-90) · [LMX adapter: math.lm2:21150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21150)
 
-- [`math\linear\glmc_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L26233)
+- [`math.linear\glmc_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L26233)
 
   **Call shape [`glmc_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L26233):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_subsub(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec3_subsub(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec3.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-181)
@@ -320,12 +320,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:138 (cglm: glmc_vec3_subsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-138) · [LMX adapter: math.lm2:26101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26101)
 
-- [`math\linear\glmc_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L26520)
+- [`math.linear\glmc_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L26520)
 
   **Call shape [`glmc_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L26520):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_swap(input_a input_b)
+  math.linear\cglm\glmc_vec3_swap(input_a input_b)
   ```
 
   **C implementation:** [vec3.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-507)
@@ -336,12 +336,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:368 (cglm: glmc_vec3_swap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-368) · [LMX adapter: math.lm2:26515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26515)
 
-- [`math\linear\glmc_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L21295)
+- [`math.linear\glmc_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L21295)
 
   **Call shape [`glmc_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L21295):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_swizzle(input_v input_mask input_dest)
+  math.linear\cglm\glmc_vec3_swizzle(input_v input_mask input_dest)
   ```
 
   **C implementation:** [vec3.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-343)
@@ -352,12 +352,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:258 (cglm: glmc_vec3_swizzle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-258) · [LMX adapter: math.lm2:21287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21287)
 
-- [`math\linear\glmc_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26944)
+- [`math.linear\glmc_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26944)
 
   **Call shape [`glmc_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26944):**
 
   ```lm2
-  math\linear\cglm\glmc_vec3_zero(input_v)
+  math.linear\cglm\glmc_vec3_zero(input_v)
   ```
 
   **C implementation:** [vec3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec3.c&lang=en#line-25)
@@ -368,7 +368,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec3.h:34 (cglm: glmc_vec3_zero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec3.h&lang=en#line-34) · [LMX adapter: math.lm2:26925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26925)
 
-- [`math\linear\glms_cross`](../../docs/core_catalog/bindings/math.lm2#L27083)
+- [`math.linear\glms_cross`](../../docs/core_catalog/bindings/math.lm2#L27083)
 
   vec3 cross product
 
@@ -377,7 +377,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_cross`](../../docs/core_catalog/bindings/math.lm2#L27083):**
 
   ```lm2
-  math\linear\cglm\glms_cross(input_a input_b)
+  math.linear\cglm\glms_cross(input_a input_b)
   ```
 
   <details>
@@ -395,7 +395,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Cross product](https://en.wikipedia.org/wiki/Cross_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_dot`](../../docs/core_catalog/bindings/math.lm2#L27177)
+- [`math.linear\glms_dot`](../../docs/core_catalog/bindings/math.lm2#L27177)
 
   vec3 dot product
 
@@ -404,7 +404,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_dot`](../../docs/core_catalog/bindings/math.lm2#L27177):**
 
   ```lm2
-  math\linear\cglm\glms_dot(input_a input_b)
+  math.linear\cglm\glms_dot(input_a input_b)
   ```
 
   <details>
@@ -422,7 +422,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Dot product](https://en.wikipedia.org/wiki/Dot_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_normalize`](../../docs/core_catalog/bindings/math.lm2#L27622)
+- [`math.linear\glms_normalize`](../../docs/core_catalog/bindings/math.lm2#L27622)
 
   normalize vec3 and store result in same vec
 
@@ -431,7 +431,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_normalize`](../../docs/core_catalog/bindings/math.lm2#L27622):**
 
   ```lm2
-  math\linear\cglm\glms_normalize(input_v)
+  math.linear\cglm\glms_normalize(input_v)
   ```
 
   <details>
@@ -449,7 +449,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Unit vector](https://en.wikipedia.org/wiki/Unit_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L27601)
+- [`math.linear\glms_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L27601)
 
   Classic perlin noise
 
@@ -458,7 +458,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L27601):**
 
   ```lm2
-  math\linear\cglm\glms_perlin_vec3(input_point)
+  math.linear\cglm\glms_perlin_vec3(input_point)
   ```
 
   **Implementation in header:** [noise.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fnoise.h&lang=en#line-41) · [LMX adapter: math.lm2:27594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27594)
@@ -469,7 +469,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3`](../../docs/core_catalog/bindings/math.lm2#L29063)
+- [`math.linear\glms_vec3`](../../docs/core_catalog/bindings/math.lm2#L29063)
 
   init vec3 using vec4
 
@@ -478,7 +478,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_vec3`](../../docs/core_catalog/bindings/math.lm2#L29063):**
 
   ```lm2
-  math\linear\cglm\glms_vec3(input_v4)
+  math.linear\cglm\glms_vec3(input_v4)
   ```
 
   <a id="worked-capi_ee95f5079bdaa764"></a>
@@ -488,10 +488,10 @@ Vector components, arithmetic, norms, directions and products.
 
   ```lm2
   ReadGlmsVec3:
-      math\linear\cglm\vec4s: v4
-      return: math\linear\cglm\vec3s
+      math.linear\cglm\vec4s: v4
+      return: math.linear\cglm\vec3s
       run:
-          return: math\linear\cglm\glms_vec3(v4)
+          return: math.linear\cglm\glms_vec3(v4)
   ```
 
   Calling `run` yields a `vec3s` value that another method of the same input type can receive.
@@ -504,12 +504,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_`](../../docs/core_catalog/bindings/math.lm2#L8864)
+- [`math.linear\glms_vec3_`](../../docs/core_catalog/bindings/math.lm2#L8864)
 
   **Call shape [`glms_vec3_`](../../docs/core_catalog/bindings/math.lm2#L8864):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_(input_arg1)
+  math.linear\cglm\glms_vec3_(input_arg1)
   ```
 
   <details>
@@ -607,12 +607,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L27627)
+- [`math.linear\glms_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L27627)
 
   **Call shape [`glms_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L27627):**
 
   ```lm2
-  math\linear\cglm\glms_vec3_abs(input_v)
+  math.linear\cglm\glms_vec3_abs(input_v)
   ```
 
   **Implementation in header:** [vec3-ext.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec3-ext.h&lang=en#line-217) · [LMX adapter: math.lm2:27615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27615)
@@ -635,14 +635,14 @@ Vector components, arithmetic, norms, directions and products.
 | `n`, `eta` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `mask` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glmc_vec4`](../../docs/core_catalog/bindings/math.lm2#L21248)
+- [`math.linear\glmc_vec4`](../../docs/core_catalog/bindings/math.lm2#L21248)
 
   DEPRECATED! use _copy, _ucopy versions
 
   **Call shape [`glmc_vec4`](../../docs/core_catalog/bindings/math.lm2#L21248):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4(input_v3 input_last input_dest)
+  math.linear\cglm\glmc_vec4(input_v3 input_last input_dest)
   ```
 
   **C implementation:** [vec4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-13)
@@ -653,12 +653,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:27 (cglm: glmc_vec4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-27) · [LMX adapter: math.lm2:21239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21239)
 
-- [`math\linear\glmc_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L28409)
+- [`math.linear\glmc_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L28409)
 
   **Call shape [`glmc_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L28409):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_abs(input_v input_dest)
+  math.linear\cglm\glmc_vec4_abs(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-399)
@@ -669,12 +669,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:297 (cglm: glmc_vec4_abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-297) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27937)
+- [`math.linear\glmc_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27937)
 
   **Call shape [`glmc_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27937):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_add(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_add(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-91)
@@ -685,12 +685,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:79 (cglm: glmc_vec4_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-79) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27944)
+- [`math.linear\glmc_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27944)
 
   **Call shape [`glmc_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27944):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_addadd(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_addadd(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-145)
@@ -701,12 +701,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:115 (cglm: glmc_vec4_addadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-115) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23277)
+- [`math.linear\glmc_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23277)
 
   **Call shape [`glmc_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23277):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_adds(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec4_adds(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-97)
@@ -717,12 +717,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:83 (cglm: glmc_vec4_adds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-83) · [LMX adapter: math.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23269)
 
-- [`math\linear\glmc_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27951)
+- [`math.linear\glmc_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27951)
 
   **Call shape [`glmc_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27951):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_addsub(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_addsub(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-187)
@@ -733,12 +733,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:143 (cglm: glmc_vec4_addsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-143) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14650)
+- [`math.linear\glmc_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14650)
 
   **Call shape [`glmc_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14650):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_broadcast(input_val input_d)
+  math.linear\cglm\glmc_vec4_broadcast(input_val input_d)
   ```
 
   **C implementation:** [vec4.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-321)
@@ -749,12 +749,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:245 (cglm: glmc_vec4_broadcast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-245) · [LMX adapter: math.lm2:14644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14644)
 
-- [`math\linear\glmc_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23201)
+- [`math.linear\glmc_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23201)
 
   **Call shape [`glmc_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23201):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\glmc_vec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   **C implementation:** [vec4.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-253)
@@ -765,12 +765,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:187 (cglm: glmc_vec4_clamp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-187) · [LMX adapter: math.lm2:23194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23194)
 
-- [`math\linear\glmc_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L28415)
+- [`math.linear\glmc_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L28415)
 
   **Call shape [`glmc_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L28415):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_copy(input_v input_dest)
+  math.linear\cglm\glmc_vec4_copy(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-37)
@@ -781,12 +781,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:43 (cglm: glmc_vec4_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-43) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L23487)
+- [`math.linear\glmc_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L23487)
 
   **Call shape [`glmc_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L23487):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_copy3(input_v input_dest)
+  math.linear\cglm\glmc_vec4_copy3(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-31)
@@ -797,12 +797,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:39 (cglm: glmc_vec4_copy3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-39) · [LMX adapter: math.lm2:23481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23481)
 
-- [`math\linear\glmc_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14633)
+- [`math.linear\glmc_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14633)
 
   **Call shape [`glmc_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14633):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_cubic(input_s input_dest)
+  math.linear\cglm\glmc_vec4_cubic(input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-301)
@@ -813,12 +813,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:231 (cglm: glmc_vec4_cubic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-231) · [LMX adapter: math.lm2:14627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14627)
 
-- [`math\linear\glmc_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28191)
+- [`math.linear\glmc_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28191)
 
   **Call shape [`glmc_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28191):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_distance(input_a input_b)
+  math.linear\cglm\glmc_vec4_distance(input_a input_b)
   ```
 
   **C implementation:** [vec4.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-229)
@@ -829,12 +829,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:171 (cglm: glmc_vec4_distance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-171) · [LMX adapter: math.lm2:28185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28185)
 
-- [`math\linear\glmc_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28197)
+- [`math.linear\glmc_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28197)
 
   **Call shape [`glmc_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28197):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_distance2(input_a input_b)
+  math.linear\cglm\glmc_vec4_distance2(input_a input_b)
   ```
 
   **C implementation:** [vec4.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-235)
@@ -845,12 +845,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:175 (cglm: glmc_vec4_distance2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-175) · [LMX adapter: math.lm2:28185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28185)
 
-- [`math\linear\glmc_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27958)
+- [`math.linear\glmc_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27958)
 
   **Call shape [`glmc_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27958):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_div(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_div(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-133)
@@ -861,12 +861,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:107 (cglm: glmc_vec4_div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-107) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23284)
+- [`math.linear\glmc_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23284)
 
   **Call shape [`glmc_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23284):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_divs(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec4_divs(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-139)
@@ -877,12 +877,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:111 (cglm: glmc_vec4_divs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-111) · [LMX adapter: math.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23269)
 
-- [`math\linear\glmc_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28203)
+- [`math.linear\glmc_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28203)
 
   **Call shape [`glmc_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28203):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_dot(input_a input_b)
+  math.linear\cglm\glmc_vec4_dot(input_a input_b)
   ```
 
   **C implementation:** [vec4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-49)
@@ -893,12 +893,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Dot product](https://en.wikipedia.org/wiki/Dot_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:51 (cglm: glmc_vec4_dot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-51) · [LMX adapter: math.lm2:28185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28185)
 
-- [`math\linear\glmc_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23166)
+- [`math.linear\glmc_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23166)
 
   **Call shape [`glmc_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23166):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_eq(input_v input_val)
+  math.linear\cglm\glmc_vec4_eq(input_v input_val)
   ```
 
   **C implementation:** [vec4.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-333)
@@ -909,12 +909,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:253 (cglm: glmc_vec4_eq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-253) · [LMX adapter: math.lm2:23159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23159)
 
-- [`math\linear\glmc_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L28664)
+- [`math.linear\glmc_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L28664)
 
   **Call shape [`glmc_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L28664):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_eq_all(input_v)
+  math.linear\cglm\glmc_vec4_eq_all(input_v)
   ```
 
   **C implementation:** [vec4.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-345)
@@ -925,12 +925,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:261 (cglm: glmc_vec4_eq_all)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-261) · [LMX adapter: math.lm2:28659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28659)
 
-- [`math\linear\glmc_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23172)
+- [`math.linear\glmc_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23172)
 
   **Call shape [`glmc_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23172):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_eq_eps(input_v input_val)
+  math.linear\cglm\glmc_vec4_eq_eps(input_v input_val)
   ```
 
   **C implementation:** [vec4.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-339)
@@ -941,12 +941,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:257 (cglm: glmc_vec4_eq_eps)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-257) · [LMX adapter: math.lm2:23159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23159)
 
-- [`math\linear\glmc_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28237)
+- [`math.linear\glmc_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28237)
 
   **Call shape [`glmc_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28237):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_eqv(input_a input_b)
+  math.linear\cglm\glmc_vec4_eqv(input_a input_b)
   ```
 
   **C implementation:** [vec4.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-351)
@@ -957,12 +957,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:265 (cglm: glmc_vec4_eqv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-265) · [LMX adapter: math.lm2:28231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28231)
 
-- [`math\linear\glmc_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28243)
+- [`math.linear\glmc_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28243)
 
   **Call shape [`glmc_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28243):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_eqv_eps(input_a input_b)
+  math.linear\cglm\glmc_vec4_eqv_eps(input_a input_b)
   ```
 
   **C implementation:** [vec4.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-357)
@@ -973,12 +973,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:269 (cglm: glmc_vec4_eqv_eps)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-269) · [LMX adapter: math.lm2:28231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28231)
 
-- [`math\linear\glmc_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L23182)
+- [`math.linear\glmc_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L23182)
 
   **Call shape [`glmc_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L23182):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_fill(input_v input_val)
+  math.linear\cglm\glmc_vec4_fill(input_v input_val)
   ```
 
   **C implementation:** [vec4.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-327)
@@ -989,12 +989,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:249 (cglm: glmc_vec4_fill)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-249) · [LMX adapter: math.lm2:23176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23176)
 
-- [`math\linear\glmc_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L28421)
+- [`math.linear\glmc_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L28421)
 
   **Call shape [`glmc_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L28421):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_floor(input_v input_dest)
+  math.linear\cglm\glmc_vec4_floor(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-411)
@@ -1005,12 +1005,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:305 (cglm: glmc_vec4_floor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-305) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L28427)
+- [`math.linear\glmc_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L28427)
 
   **Call shape [`glmc_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L28427):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_fract(input_v input_dest)
+  math.linear\cglm\glmc_vec4_fract(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-405)
@@ -1021,12 +1021,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:301 (cglm: glmc_vec4_fract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-301) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L28575)
+- [`math.linear\glmc_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L28575)
 
   **Call shape [`glmc_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L28575):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_hadd(input_v)
+  math.linear\cglm\glmc_vec4_hadd(input_v)
   ```
 
   **C implementation:** [vec4.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-435)
@@ -1037,12 +1037,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:321 (cglm: glmc_vec4_hadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-321) · [LMX adapter: math.lm2:28570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28570)
 
-- [`math\linear\glmc_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L28669)
+- [`math.linear\glmc_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L28669)
 
   **Call shape [`glmc_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L28669):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_isinf(input_v)
+  math.linear\cglm\glmc_vec4_isinf(input_v)
   ```
 
   **C implementation:** [vec4.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-381)
@@ -1053,12 +1053,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:285 (cglm: glmc_vec4_isinf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-285) · [LMX adapter: math.lm2:28659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28659)
 
-- [`math\linear\glmc_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L28674)
+- [`math.linear\glmc_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L28674)
 
   **Call shape [`glmc_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L28674):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_isnan(input_v)
+  math.linear\cglm\glmc_vec4_isnan(input_v)
   ```
 
   **C implementation:** [vec4.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-375)
@@ -1069,12 +1069,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:281 (cglm: glmc_vec4_isnan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-281) · [LMX adapter: math.lm2:28659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28659)
 
-- [`math\linear\glmc_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L28679)
+- [`math.linear\glmc_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L28679)
 
   **Call shape [`glmc_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L28679):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_isvalid(input_v)
+  math.linear\cglm\glmc_vec4_isvalid(input_v)
   ```
 
   <a id="worked-capi_d60e330e61617168"></a>
@@ -1084,7 +1084,7 @@ Vector components, arithmetic, norms, directions and products.
 
   ```lm2
   int: matches := 0
-  native_bool: flag := math\linear\cglm\glmc_vec4_isvalid(v)
+  native_bool: flag := math.linear\cglm\glmc_vec4_isvalid(v)
   if: flag
       matches += 1
   ```
@@ -1099,12 +1099,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:289 (cglm: glmc_vec4_isvalid)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-289) · [LMX adapter: math.lm2:28659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28659)
 
-- [`math\linear\glmc_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L23501)
+- [`math.linear\glmc_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L23501)
 
   **Call shape [`glmc_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L23501):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_vec4_lerp(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [vec4.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-259)
@@ -1115,12 +1115,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:191 (cglm: glmc_vec4_lerp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-191) · [LMX adapter: math.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23492)
 
-- [`math\linear\glmc_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23509)
+- [`math.linear\glmc_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23509)
 
   **Call shape [`glmc_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23509):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_vec4_lerpc(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [vec4.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-265)
@@ -1131,12 +1131,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:195 (cglm: glmc_vec4_lerpc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-195) · [LMX adapter: math.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23492)
 
-- [`math\linear\glmc_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L13585)
+- [`math.linear\glmc_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L13585)
 
   **Call shape [`glmc_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L13585):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_make(input_src input_dest)
+  math.linear\cglm\glmc_vec4_make(input_src input_dest)
   ```
 
   **C implementation:** [vec4.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-447)
@@ -1147,12 +1147,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:329 (cglm: glmc_vec4_make)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-329) · [LMX adapter: math.lm2:13579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13579)
 
-- [`math\linear\glmc_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L28580)
+- [`math.linear\glmc_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L28580)
 
   **Call shape [`glmc_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L28580):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_max(input_v)
+  math.linear\cglm\glmc_vec4_max(input_v)
   ```
 
   **C implementation:** [vec4.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-363)
@@ -1163,12 +1163,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:273 (cglm: glmc_vec4_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-273) · [LMX adapter: math.lm2:28570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28570)
 
-- [`math\linear\glmc_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L27965)
+- [`math.linear\glmc_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L27965)
 
   **Call shape [`glmc_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L27965):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_maxadd(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_maxadd(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-169)
@@ -1179,12 +1179,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:131 (cglm: glmc_vec4_maxadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-131) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L27972)
+- [`math.linear\glmc_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L27972)
 
   **Call shape [`glmc_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L27972):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_maxsub(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_maxsub(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-205)
@@ -1195,12 +1195,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:155 (cglm: glmc_vec4_maxsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-155) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L27979)
+- [`math.linear\glmc_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L27979)
 
   **Call shape [`glmc_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L27979):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_maxv(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_maxv(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-241)
@@ -1211,12 +1211,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:179 (cglm: glmc_vec4_maxv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-179) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L28585)
+- [`math.linear\glmc_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L28585)
 
   **Call shape [`glmc_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L28585):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_min(input_v)
+  math.linear\cglm\glmc_vec4_min(input_v)
   ```
 
   **C implementation:** [vec4.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-369)
@@ -1227,12 +1227,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:277 (cglm: glmc_vec4_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-277) · [LMX adapter: math.lm2:28570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28570)
 
-- [`math\linear\glmc_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L27986)
+- [`math.linear\glmc_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L27986)
 
   **Call shape [`glmc_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L27986):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_minadd(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_minadd(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-175)
@@ -1243,12 +1243,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:135 (cglm: glmc_vec4_minadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-135) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L27993)
+- [`math.linear\glmc_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L27993)
 
   **Call shape [`glmc_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L27993):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_minsub(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_minsub(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-211)
@@ -1259,12 +1259,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:159 (cglm: glmc_vec4_minsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-159) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28000)
+- [`math.linear\glmc_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28000)
 
   **Call shape [`glmc_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28000):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_minv(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_minv(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-247)
@@ -1275,12 +1275,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:183 (cglm: glmc_vec4_minv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-183) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L23517)
+- [`math.linear\glmc_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L23517)
 
   **Call shape [`glmc_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L23517):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_mix(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_vec4_mix(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [vec4.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-199) · [LMX adapter: math.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23492)
@@ -1291,12 +1291,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:199 (cglm: glmc_vec4_mix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-199) · [LMX adapter: math.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23492)
 
-- [`math\linear\glmc_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L23525)
+- [`math.linear\glmc_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L23525)
 
   **Call shape [`glmc_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L23525):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_mixc(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_vec4_mixc(input_from input_to input_t input_dest)
   ```
 
   **Implementation in header:** [vec4.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-205) · [LMX adapter: math.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23492)
@@ -1307,12 +1307,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:205 (cglm: glmc_vec4_mixc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-205) · [LMX adapter: math.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23492)
 
-- [`math\linear\glmc_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23291)
+- [`math.linear\glmc_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23291)
 
   **Call shape [`glmc_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23291):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_mods(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec4_mods(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-417)
@@ -1323,12 +1323,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:309 (cglm: glmc_vec4_mods)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-309) · [LMX adapter: math.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23269)
 
-- [`math\linear\glmc_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28269)
+- [`math.linear\glmc_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28269)
 
   **Call shape [`glmc_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28269):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_mul(input_a input_b input_d)
+  math.linear\cglm\glmc_vec4_mul(input_a input_b input_d)
   ```
 
   **C implementation:** [vec4.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-115)
@@ -1339,12 +1339,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:95 (cglm: glmc_vec4_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-95) · [LMX adapter: math.lm2:28263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28263)
 
-- [`math\linear\glmc_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28007)
+- [`math.linear\glmc_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28007)
 
   **Call shape [`glmc_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28007):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_muladd(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_muladd(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-157)
@@ -1355,12 +1355,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:123 (cglm: glmc_vec4_muladd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-123) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23222)
+- [`math.linear\glmc_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23222)
 
   **Call shape [`glmc_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23222):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_muladds(input_a input_s input_dest)
+  math.linear\cglm\glmc_vec4_muladds(input_a input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-163)
@@ -1371,12 +1371,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:127 (cglm: glmc_vec4_muladds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-127) · [LMX adapter: math.lm2:23214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23214)
 
-- [`math\linear\glmc_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28014)
+- [`math.linear\glmc_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28014)
 
   **Call shape [`glmc_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28014):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_mulsub(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_mulsub(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-193)
@@ -1387,12 +1387,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:147 (cglm: glmc_vec4_mulsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-147) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23229)
+- [`math.linear\glmc_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23229)
 
   **Call shape [`glmc_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23229):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\glmc_vec4_mulsubs(input_a input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-199)
@@ -1403,14 +1403,14 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:151 (cglm: glmc_vec4_mulsubs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-151) · [LMX adapter: math.lm2:23214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23214)
 
-- [`math\linear\glmc_vec4_mulv`](../../docs/core_catalog/bindings/math.lm2#L28277)
+- [`math.linear\glmc_vec4_mulv`](../../docs/core_catalog/bindings/math.lm2#L28277)
 
   ext
 
   **Call shape [`glmc_vec4_mulv`](../../docs/core_catalog/bindings/math.lm2#L28277):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_mulv(input_a input_b input_d)
+  math.linear\cglm\glmc_vec4_mulv(input_a input_b input_d)
   ```
 
   **C implementation:** [vec4.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-315)
@@ -1421,12 +1421,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:241 (cglm: glmc_vec4_mulv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-241) · [LMX adapter: math.lm2:28263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28263)
 
-- [`math\linear\glmc_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L28698)
+- [`math.linear\glmc_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L28698)
 
   **Call shape [`glmc_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L28698):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_negate(input_v)
+  math.linear\cglm\glmc_vec4_negate(input_v)
   ```
 
   **C implementation:** [vec4.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-217)
@@ -1437,12 +1437,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:163 (cglm: glmc_vec4_negate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-163) · [LMX adapter: math.lm2:28694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28694)
 
-- [`math\linear\glmc_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L28433)
+- [`math.linear\glmc_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L28433)
 
   **Call shape [`glmc_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L28433):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_negate_to(input_v input_dest)
+  math.linear\cglm\glmc_vec4_negate_to(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-223)
@@ -1453,12 +1453,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:167 (cglm: glmc_vec4_negate_to)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-167) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L28590)
+- [`math.linear\glmc_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L28590)
 
   **Call shape [`glmc_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L28590):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_norm(input_v)
+  math.linear\cglm\glmc_vec4_norm(input_v)
   ```
 
   **C implementation:** [vec4.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-55)
@@ -1469,12 +1469,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:55 (cglm: glmc_vec4_norm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-55) · [LMX adapter: math.lm2:28570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28570)
 
-- [`math\linear\glmc_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L28595)
+- [`math.linear\glmc_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L28595)
 
   **Call shape [`glmc_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L28595):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_norm2(input_v)
+  math.linear\cglm\glmc_vec4_norm2(input_v)
   ```
 
   **C implementation:** [vec4.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-73)
@@ -1485,12 +1485,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:59 (cglm: glmc_vec4_norm2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-59) · [LMX adapter: math.lm2:28570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28570)
 
-- [`math\linear\glmc_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L28600)
+- [`math.linear\glmc_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L28600)
 
   **Call shape [`glmc_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L28600):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_norm_inf(input_v)
+  math.linear\cglm\glmc_vec4_norm_inf(input_v)
   ```
 
   **C implementation:** [vec4.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-85)
@@ -1501,12 +1501,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:67 (cglm: glmc_vec4_norm_inf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-67) · [LMX adapter: math.lm2:28570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28570)
 
-- [`math\linear\glmc_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L28605)
+- [`math.linear\glmc_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L28605)
 
   **Call shape [`glmc_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L28605):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_norm_one(input_v)
+  math.linear\cglm\glmc_vec4_norm_one(input_v)
   ```
 
   **C implementation:** [vec4.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-79)
@@ -1517,12 +1517,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:63 (cglm: glmc_vec4_norm_one)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-63) · [LMX adapter: math.lm2:28570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28570)
 
-- [`math\linear\glmc_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L28703)
+- [`math.linear\glmc_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L28703)
 
   **Call shape [`glmc_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L28703):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_normalize(input_v)
+  math.linear\cglm\glmc_vec4_normalize(input_v)
   ```
 
   **C implementation:** [vec4.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-67)
@@ -1533,12 +1533,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Unit vector](https://en.wikipedia.org/wiki/Unit_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:75 (cglm: glmc_vec4_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-75) · [LMX adapter: math.lm2:28694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28694)
 
-- [`math\linear\glmc_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28439)
+- [`math.linear\glmc_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28439)
 
   **Call shape [`glmc_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L28439):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_normalize_to(input_v input_dest)
+  math.linear\cglm\glmc_vec4_normalize_to(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-61)
@@ -1549,12 +1549,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Unit vector](https://en.wikipedia.org/wiki/Unit_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:71 (cglm: glmc_vec4_normalize_to)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-71) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L28708)
+- [`math.linear\glmc_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L28708)
 
   **Call shape [`glmc_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L28708):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_one(input_v)
+  math.linear\cglm\glmc_vec4_one(input_v)
   ```
 
   **C implementation:** [vec4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-25)
@@ -1565,12 +1565,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:35 (cglm: glmc_vec4_one)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-35) · [LMX adapter: math.lm2:28694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28694)
 
-- [`math\linear\glmc_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23129)
+- [`math.linear\glmc_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23129)
 
   **Call shape [`glmc_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23129):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_print(input_vec input_ostream)
+  math.linear\cglm\glmc_vec4_print(input_vec input_ostream)
   ```
 
   **C implementation:** [io.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=en#line-29)
@@ -1581,12 +1581,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glmc_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L28530)
+- [`math.linear\glmc_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L28530)
 
   **Call shape [`glmc_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L28530):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_reflect(input_v input_n input_dest)
+  math.linear\cglm\glmc_vec4_reflect(input_v input_n input_dest)
   ```
 
   **C implementation:** [vec4.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-453)
@@ -1597,12 +1597,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:333 (cglm: glmc_vec4_reflect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-333) · [LMX adapter: math.lm2:28524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28524)
 
-- [`math\linear\glmc_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L23625)
+- [`math.linear\glmc_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L23625)
 
   **Call shape [`glmc_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L23625):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_refract(input_v input_n input_eta input_dest)
+  math.linear\cglm\glmc_vec4_refract(input_v input_n input_eta input_dest)
   ```
 
   **C implementation:** [vec4.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-459)
@@ -1613,12 +1613,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:337 (cglm: glmc_vec4_refract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-337) · [LMX adapter: math.lm2:23615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23615)
 
-- [`math\linear\glmc_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23298)
+- [`math.linear\glmc_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23298)
 
   **Call shape [`glmc_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23298):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_scale(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec4_scale(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-121)
@@ -1629,12 +1629,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:99 (cglm: glmc_vec4_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-99) · [LMX adapter: math.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23269)
 
-- [`math\linear\glmc_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23305)
+- [`math.linear\glmc_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23305)
 
   **Call shape [`glmc_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23305):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_scale_as(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec4_scale_as(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-127)
@@ -1645,12 +1645,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:103 (cglm: glmc_vec4_scale_as)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-103) · [LMX adapter: math.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23269)
 
-- [`math\linear\glmc_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L28445)
+- [`math.linear\glmc_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L28445)
 
   **Call shape [`glmc_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L28445):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_sign(input_v input_dest)
+  math.linear\cglm\glmc_vec4_sign(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-393)
@@ -1661,12 +1661,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:293 (cglm: glmc_vec4_sign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-293) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L23533)
+- [`math.linear\glmc_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L23533)
 
   **Call shape [`glmc_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L23533):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_smoothinterp(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_vec4_smoothinterp(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [vec4.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-289)
@@ -1677,12 +1677,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:223 (cglm: glmc_vec4_smoothinterp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-223) · [LMX adapter: math.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23492)
 
-- [`math\linear\glmc_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L23541)
+- [`math.linear\glmc_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L23541)
 
   **Call shape [`glmc_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L23541):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_smoothinterpc(input_from input_to input_t input_dest)
+  math.linear\cglm\glmc_vec4_smoothinterpc(input_from input_to input_t input_dest)
   ```
 
   **C implementation:** [vec4.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-295)
@@ -1693,12 +1693,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:227 (cglm: glmc_vec4_smoothinterpc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-227) · [LMX adapter: math.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23492)
 
-- [`math\linear\glmc_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28288)
+- [`math.linear\glmc_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28288)
 
   **Call shape [`glmc_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28288):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_smoothstep(input_edge0 input_edge1 input_x input_dest)
+  math.linear\cglm\glmc_vec4_smoothstep(input_edge0 input_edge1 input_x input_dest)
   ```
 
   **C implementation:** [vec4.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-283)
@@ -1709,12 +1709,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:219 (cglm: glmc_vec4_smoothstep)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-219) · [LMX adapter: math.lm2:28281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28281)
 
-- [`math\linear\glmc_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14194)
+- [`math.linear\glmc_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14194)
 
   **Call shape [`glmc_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14194):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
+  math.linear\cglm\glmc_vec4_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
   ```
 
   **C implementation:** [vec4.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-277)
@@ -1725,12 +1725,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:215 (cglm: glmc_vec4_smoothstep_uni)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-215) · [LMX adapter: math.lm2:14186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14186)
 
-- [`math\linear\glmc_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L28451)
+- [`math.linear\glmc_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L28451)
 
   **Call shape [`glmc_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L28451):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_sqrt(input_v input_dest)
+  math.linear\cglm\glmc_vec4_sqrt(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-441)
@@ -1741,12 +1741,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:325 (cglm: glmc_vec4_sqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-325) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28307)
+- [`math.linear\glmc_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28307)
 
   **Call shape [`glmc_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28307):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_step(input_edge input_x input_dest)
+  math.linear\cglm\glmc_vec4_step(input_edge input_x input_dest)
   ```
 
   **C implementation:** [vec4.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-271)
@@ -1757,12 +1757,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:211 (cglm: glmc_vec4_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-211) · [LMX adapter: math.lm2:28301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28301)
 
-- [`math\linear\glmc_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23257)
+- [`math.linear\glmc_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23257)
 
   **Call shape [`glmc_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23257):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_stepr(input_edge input_x input_dest)
+  math.linear\cglm\glmc_vec4_stepr(input_edge input_x input_dest)
   ```
 
   **C implementation:** [vec4.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-429)
@@ -1773,12 +1773,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:317 (cglm: glmc_vec4_stepr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-317) · [LMX adapter: math.lm2:23249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23249)
 
-- [`math\linear\glmc_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L14669)
+- [`math.linear\glmc_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L14669)
 
   **Call shape [`glmc_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L14669):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_steps(input_edge input_x input_dest)
+  math.linear\cglm\glmc_vec4_steps(input_edge input_x input_dest)
   ```
 
   **C implementation:** [vec4.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-423)
@@ -1789,12 +1789,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:313 (cglm: glmc_vec4_steps)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-313) · [LMX adapter: math.lm2:14662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14662)
 
-- [`math\linear\glmc_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28021)
+- [`math.linear\glmc_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28021)
 
   **Call shape [`glmc_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28021):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_sub(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_sub(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-103)
@@ -1805,12 +1805,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:87 (cglm: glmc_vec4_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-87) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28028)
+- [`math.linear\glmc_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28028)
 
   **Call shape [`glmc_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28028):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_subadd(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_subadd(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-151)
@@ -1821,12 +1821,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:119 (cglm: glmc_vec4_subadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-119) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23312)
+- [`math.linear\glmc_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23312)
 
   **Call shape [`glmc_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23312):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_subs(input_v input_s input_dest)
+  math.linear\cglm\glmc_vec4_subs(input_v input_s input_dest)
   ```
 
   **C implementation:** [vec4.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-109)
@@ -1837,12 +1837,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:91 (cglm: glmc_vec4_subs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-91) · [LMX adapter: math.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23269)
 
-- [`math\linear\glmc_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28035)
+- [`math.linear\glmc_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28035)
 
   **Call shape [`glmc_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28035):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_subsub(input_a input_b input_dest)
+  math.linear\cglm\glmc_vec4_subsub(input_a input_b input_dest)
   ```
 
   **C implementation:** [vec4.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-181)
@@ -1853,12 +1853,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:139 (cglm: glmc_vec4_subsub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-139) · [LMX adapter: math.lm2:27931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27931)
 
-- [`math\linear\glmc_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L28252)
+- [`math.linear\glmc_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L28252)
 
   **Call shape [`glmc_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L28252):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_swap(input_a input_b)
+  math.linear\cglm\glmc_vec4_swap(input_a input_b)
   ```
 
   **C implementation:** [vec4.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-465)
@@ -1869,12 +1869,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:341 (cglm: glmc_vec4_swap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-341) · [LMX adapter: math.lm2:28247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28247)
 
-- [`math\linear\glmc_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23373)
+- [`math.linear\glmc_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23373)
 
   **Call shape [`glmc_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23373):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_swizzle(input_v input_mask input_dest)
+  math.linear\cglm\glmc_vec4_swizzle(input_v input_mask input_dest)
   ```
 
   **C implementation:** [vec4.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-307)
@@ -1885,12 +1885,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:235 (cglm: glmc_vec4_swizzle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-235) · [LMX adapter: math.lm2:23365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23365)
 
-- [`math\linear\glmc_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L28457)
+- [`math.linear\glmc_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L28457)
 
   **Call shape [`glmc_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L28457):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_ucopy(input_v input_dest)
+  math.linear\cglm\glmc_vec4_ucopy(input_v input_dest)
   ```
 
   **C implementation:** [vec4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-43)
@@ -1901,12 +1901,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:47 (cglm: glmc_vec4_ucopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-47) · [LMX adapter: math.lm2:28404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28404)
 
-- [`math\linear\glmc_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L28713)
+- [`math.linear\glmc_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L28713)
 
   **Call shape [`glmc_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L28713):**
 
   ```lm2
-  math\linear\cglm\glmc_vec4_zero(input_v)
+  math.linear\cglm\glmc_vec4_zero(input_v)
   ```
 
   **C implementation:** [vec4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fvec4.c&lang=en#line-19)
@@ -1917,7 +1917,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [C source: vec4.h:31 (cglm: glmc_vec4_zero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcall%2Fvec4.h&lang=en#line-31) · [LMX adapter: math.lm2:28694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28694)
 
-- [`math\linear\glms_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L28969)
+- [`math.linear\glms_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L28969)
 
   Classic perlin noise
 
@@ -1926,7 +1926,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L28969):**
 
   ```lm2
-  math\linear\cglm\glms_perlin_vec4(input_point)
+  math.linear\cglm\glms_perlin_vec4(input_point)
   ```
 
   **Implementation in header:** [noise.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fnoise.h&lang=en#line-29) · [LMX adapter: math.lm2:28962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28962)
@@ -1937,7 +1937,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L28958)
+- [`math.linear\glms_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L28958)
 
   normalizes a plane
 
@@ -1946,7 +1946,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L28958):**
 
   ```lm2
-  math\linear\cglm\glms_plane_normalize(input_plane)
+  math.linear\cglm\glms_plane_normalize(input_plane)
   ```
 
   **Implementation in header:** [plane.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fplane.h&lang=en#line-35) · [LMX adapter: math.lm2:28951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28951)
@@ -1967,7 +1967,7 @@ Vector components, arithmetic, norms, directions and products.
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 | `dst`, `len` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glms_ivec2`](../../docs/core_catalog/bindings/math.lm2#L10161)
+- [`math.linear\glms_ivec2`](../../docs/core_catalog/bindings/math.lm2#L10161)
 
   init ivec2 using ivec3 or ivec4
 
@@ -1976,7 +1976,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_ivec2`](../../docs/core_catalog/bindings/math.lm2#L10161):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2(input_v)
+  math.linear\cglm\glms_ivec2(input_v)
   ```
 
   <a id="worked-capi_813038b6eb65600d"></a>
@@ -1987,9 +1987,9 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   ReadGlmsIvec2:
       @int: v
-      return: math\linear\cglm\ivec2s
+      return: math.linear\cglm\ivec2s
       run:
-          return: math\linear\cglm\glms_ivec2(v)
+          return: math.linear\cglm\glms_ivec2(v)
   ```
 
   Calling `run` yields a `ivec2s` value that another method of the same input type can receive.
@@ -2002,14 +2002,14 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_`](../../docs/core_catalog/bindings/math.lm2#L24554)
+- [`math.linear\glms_ivec2_`](../../docs/core_catalog/bindings/math.lm2#L24554)
 
   pack an array of ivec2 into an array of ivec2s
 
   **Call shape [`glms_ivec2_`](../../docs/core_catalog/bindings/math.lm2#L24554):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_(input_arg1)
+  math.linear\cglm\glms_ivec2_(input_arg1)
   ```
 
   <details>
@@ -2064,12 +2064,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10782)
+- [`math.linear\glms_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10782)
 
   **Call shape [`glms_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10782):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_abs(input_v)
+  math.linear\cglm\glms_ivec2_abs(input_v)
   ```
 
   **Implementation in header:** [ivec2.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-702) · [LMX adapter: math.lm2:10777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10777)
@@ -2080,12 +2080,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10685)
+- [`math.linear\glms_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10685)
 
   **Call shape [`glms_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10685):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_add(input_a input_b)
+  math.linear\cglm\glms_ivec2_add(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-187) · [LMX adapter: math.lm2:10679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10679)
@@ -2096,12 +2096,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10599)
+- [`math.linear\glms_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10599)
 
   **Call shape [`glms_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10599):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_addadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_addadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-325) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2112,12 +2112,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15063)
+- [`math.linear\glms_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15063)
 
   **Call shape [`glms_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15063):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_addadds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec2_addadds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-342) · [LMX adapter: math.lm2:15052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15052)
@@ -2128,12 +2128,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15010)
+- [`math.linear\glms_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15010)
 
   **Call shape [`glms_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15010):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_adds(input_v input_s)
+  math.linear\cglm\glms_ivec2_adds(input_v input_s)
   ```
 
   **Implementation in header:** [ivec2.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-202) · [LMX adapter: math.lm2:15002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15002)
@@ -2144,12 +2144,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10608)
+- [`math.linear\glms_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10608)
 
   **Call shape [`glms_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10608):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_addsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_addsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-495) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2160,12 +2160,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15072)
+- [`math.linear\glms_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15072)
 
   **Call shape [`glms_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15072):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_addsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec2_addsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-512) · [LMX adapter: math.lm2:15052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15052)
@@ -2176,12 +2176,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15047)
+- [`math.linear\glms_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15047)
 
   **Call shape [`glms_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15047):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\glms_ivec2_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [ivec2.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-689) · [LMX adapter: math.lm2:15036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15036)
@@ -2192,12 +2192,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10757)
+- [`math.linear\glms_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10757)
 
   **Call shape [`glms_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10757):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_cross(input_a input_b)
+  math.linear\cglm\glms_ivec2_cross(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-174) · [LMX adapter: math.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10749)
@@ -2208,12 +2208,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Cross product](https://en.wikipedia.org/wiki/Cross_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10745)
+- [`math.linear\glms_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10745)
 
   **Call shape [`glms_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10745):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_distance(input_a input_b)
+  math.linear\cglm\glms_ivec2_distance(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-607) · [LMX adapter: math.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10737)
@@ -2224,12 +2224,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10765)
+- [`math.linear\glms_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10765)
 
   **Call shape [`glms_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10765):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_distance2(input_a input_b)
+  math.linear\cglm\glms_ivec2_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-594) · [LMX adapter: math.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10749)
@@ -2240,12 +2240,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10691)
+- [`math.linear\glms_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10691)
 
   **Call shape [`glms_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10691):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_div(input_a input_b)
+  math.linear\cglm\glms_ivec2_div(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-277) · [LMX adapter: math.lm2:10679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10679)
@@ -2256,12 +2256,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15017)
+- [`math.linear\glms_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15017)
 
   **Call shape [`glms_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15017):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_divs(input_v input_s)
+  math.linear\cglm\glms_ivec2_divs(input_v input_s)
   ```
 
   **Implementation in header:** [ivec2.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-292) · [LMX adapter: math.lm2:15002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15002)
@@ -2272,12 +2272,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10773)
+- [`math.linear\glms_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10773)
 
   **Call shape [`glms_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10773):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_dot(input_a input_b)
+  math.linear\cglm\glms_ivec2_dot(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-158) · [LMX adapter: math.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10749)
@@ -2288,12 +2288,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Dot product](https://en.wikipedia.org/wiki/Dot_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14998)
+- [`math.linear\glms_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14998)
 
   **Call shape [`glms_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14998):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_eq(input_v input_val)
+  math.linear\cglm\glms_ivec2_eq(input_v input_val)
   ```
 
   **Implementation in header:** [ivec2.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-633) · [LMX adapter: math.lm2:14990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14990)
@@ -2304,12 +2304,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10733)
+- [`math.linear\glms_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10733)
 
   **Call shape [`glms_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10733):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_eqv(input_a input_b)
+  math.linear\cglm\glms_ivec2_eqv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-645) · [LMX adapter: math.lm2:10725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10725)
@@ -2320,12 +2320,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L10129)
+- [`math.linear\glms_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L10129)
 
   **Call shape [`glms_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L10129):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_fill(input_val)
+  math.linear\cglm\glms_ivec2_fill(input_val)
   ```
 
   **Implementation in header:** [ivec2.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-619) · [LMX adapter: math.lm2:10124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10124)
@@ -2336,12 +2336,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10616)
+- [`math.linear\glms_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10616)
 
   **Call shape [`glms_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10616):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_maxadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_maxadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-427) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2352,12 +2352,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10624)
+- [`math.linear\glms_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10624)
 
   **Call shape [`glms_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10624):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_maxsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_maxsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-563) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2368,12 +2368,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10697)
+- [`math.linear\glms_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10697)
 
   **Call shape [`glms_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10697):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_maxv(input_a input_b)
+  math.linear\cglm\glms_ivec2_maxv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-658) · [LMX adapter: math.lm2:10679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10679)
@@ -2384,12 +2384,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10632)
+- [`math.linear\glms_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10632)
 
   **Call shape [`glms_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10632):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_minadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_minadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-444) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2400,12 +2400,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10640)
+- [`math.linear\glms_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10640)
 
   **Call shape [`glms_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10640):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_minsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_minsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-580) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2416,12 +2416,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10703)
+- [`math.linear\glms_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10703)
 
   **Call shape [`glms_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10703):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_minv(input_a input_b)
+  math.linear\cglm\glms_ivec2_minv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-673) · [LMX adapter: math.lm2:10679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10679)
@@ -2432,12 +2432,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10709)
+- [`math.linear\glms_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10709)
 
   **Call shape [`glms_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10709):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_mod(input_a input_b)
+  math.linear\cglm\glms_ivec2_mod(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-307) · [LMX adapter: math.lm2:10679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10679)
@@ -2448,12 +2448,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10715)
+- [`math.linear\glms_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10715)
 
   **Call shape [`glms_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10715):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_mul(input_a input_b)
+  math.linear\cglm\glms_ivec2_mul(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-247) · [LMX adapter: math.lm2:10679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10679)
@@ -2464,12 +2464,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10648)
+- [`math.linear\glms_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10648)
 
   **Call shape [`glms_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10648):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_muladd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_muladd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-393) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2480,12 +2480,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15081)
+- [`math.linear\glms_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15081)
 
   **Call shape [`glms_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15081):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_muladds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec2_muladds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-410) · [LMX adapter: math.lm2:15052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15052)
@@ -2496,12 +2496,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10657)
+- [`math.linear\glms_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10657)
 
   **Call shape [`glms_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10657):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_mulsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_mulsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-529) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2512,12 +2512,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15090)
+- [`math.linear\glms_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15090)
 
   **Call shape [`glms_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15090):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec2_mulsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-546) · [LMX adapter: math.lm2:15052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15052)
@@ -2528,12 +2528,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L24366)
+- [`math.linear\glms_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L24366)
 
   **Call shape [`glms_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L24366):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_one()
+  math.linear\cglm\glms_ivec2_one()
   ```
 
   **Implementation in header:** [ivec2.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-142) · [LMX adapter: math.lm2:24361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24361)
@@ -2544,12 +2544,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_pack`](../../docs/core_catalog/bindings/math.lm2#L14985)
+- [`math.linear\glms_ivec2_pack`](../../docs/core_catalog/bindings/math.lm2#L14985)
 
   **Call shape [`glms_ivec2_pack`](../../docs/core_catalog/bindings/math.lm2#L14985):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_pack(input_dst input_src input_len)
+  math.linear\cglm\glms_ivec2_pack(input_dst input_src input_len)
   ```
 
   **Implementation in header:** [ivec2.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-97) · [LMX adapter: math.lm2:14974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14974)
@@ -2560,12 +2560,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14969)
+- [`math.linear\glms_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14969)
 
   **Call shape [`glms_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14969):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_print(input_vec input_ostream)
+  math.linear\cglm\glms_ivec2_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=en#line-84) · [LMX adapter: math.lm2:14963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14963)
@@ -2576,12 +2576,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15024)
+- [`math.linear\glms_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15024)
 
   **Call shape [`glms_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15024):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_scale(input_v input_s)
+  math.linear\cglm\glms_ivec2_scale(input_v input_s)
   ```
 
   **Implementation in header:** [ivec2.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-262) · [LMX adapter: math.lm2:15002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15002)
@@ -2592,12 +2592,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10721)
+- [`math.linear\glms_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10721)
 
   **Call shape [`glms_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10721):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_sub(input_a input_b)
+  math.linear\cglm\glms_ivec2_sub(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-217) · [LMX adapter: math.lm2:10679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10679)
@@ -2608,12 +2608,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10666)
+- [`math.linear\glms_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10666)
 
   **Call shape [`glms_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10666):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_subadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_subadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-359) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2624,12 +2624,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15099)
+- [`math.linear\glms_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15099)
 
   **Call shape [`glms_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15099):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_subadds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec2_subadds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-376) · [LMX adapter: math.lm2:15052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15052)
@@ -2640,12 +2640,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15031)
+- [`math.linear\glms_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15031)
 
   **Call shape [`glms_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15031):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_subs(input_v input_s)
+  math.linear\cglm\glms_ivec2_subs(input_v input_s)
   ```
 
   **Implementation in header:** [ivec2.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-232) · [LMX adapter: math.lm2:15002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15002)
@@ -2656,12 +2656,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10675)
+- [`math.linear\glms_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10675)
 
   **Call shape [`glms_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10675):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_subsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec2_subsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-461) · [LMX adapter: math.lm2:10591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10591)
@@ -2672,12 +2672,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108)
+- [`math.linear\glms_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108)
 
   **Call shape [`glms_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_subsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec2_subsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-478) · [LMX adapter: math.lm2:15052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15052)
@@ -2688,12 +2688,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L14725)
+- [`math.linear\glms_ivec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L14725)
 
   **Call shape [`glms_ivec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L14725):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_unpack(input_dst input_src input_len)
+  math.linear\cglm\glms_ivec2_unpack(input_dst input_src input_len)
   ```
 
   **Implementation in header:** [ivec2.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-114) · [LMX adapter: math.lm2:14714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14714)
@@ -2704,12 +2704,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24371)
+- [`math.linear\glms_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24371)
 
   **Call shape [`glms_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24371):**
 
   ```lm2
-  math\linear\cglm\glms_ivec2_zero()
+  math.linear\cglm\glms_ivec2_zero()
   ```
 
   **Implementation in header:** [ivec2.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec2.h&lang=en#line-129) · [LMX adapter: math.lm2:24361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24361)
@@ -2730,7 +2730,7 @@ Vector components, arithmetic, norms, directions and products.
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 | `dst`, `len` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glms_ivec3`](../../docs/core_catalog/bindings/math.lm2#L11937)
+- [`math.linear\glms_ivec3`](../../docs/core_catalog/bindings/math.lm2#L11937)
 
   init ivec3 using ivec4
 
@@ -2739,7 +2739,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_ivec3`](../../docs/core_catalog/bindings/math.lm2#L11937):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3(input_v4)
+  math.linear\cglm\glms_ivec3(input_v4)
   ```
 
   <a id="worked-capi_ccc0ce92f63c0623"></a>
@@ -2749,10 +2749,10 @@ Vector components, arithmetic, norms, directions and products.
 
   ```lm2
   ReadGlmsIvec3:
-      math\linear\cglm\ivec4s: v4
-      return: math\linear\cglm\ivec3s
+      math.linear\cglm\ivec4s: v4
+      return: math.linear\cglm\ivec3s
       run:
-          return: math\linear\cglm\glms_ivec3(v4)
+          return: math.linear\cglm\glms_ivec3(v4)
   ```
 
   Calling `run` yields a `ivec3s` value that another method of the same input type can receive.
@@ -2765,14 +2765,14 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_`](../../docs/core_catalog/bindings/math.lm2#L24561)
+- [`math.linear\glms_ivec3_`](../../docs/core_catalog/bindings/math.lm2#L24561)
 
   pack an array of ivec3 into an array of ivec3s
 
   **Call shape [`glms_ivec3_`](../../docs/core_catalog/bindings/math.lm2#L24561):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_(input_arg1)
+  math.linear\cglm\glms_ivec3_(input_arg1)
   ```
 
   <details>
@@ -2828,12 +2828,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11409)
+- [`math.linear\glms_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11409)
 
   **Call shape [`glms_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11409):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_abs(input_v)
+  math.linear\cglm\glms_ivec3_abs(input_v)
   ```
 
   **Implementation in header:** [ivec3.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-719) · [LMX adapter: math.lm2:11404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11404)
@@ -2844,12 +2844,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11320)
+- [`math.linear\glms_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11320)
 
   **Call shape [`glms_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11320):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_add(input_a input_b)
+  math.linear\cglm\glms_ivec3_add(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-202) · [LMX adapter: math.lm2:11314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11314)
@@ -2860,12 +2860,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11234)
+- [`math.linear\glms_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11234)
 
   **Call shape [`glms_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11234):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_addadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_addadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-342) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -2876,12 +2876,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15496)
+- [`math.linear\glms_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15496)
 
   **Call shape [`glms_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15496):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_addadds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec3_addadds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-359) · [LMX adapter: math.lm2:15485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15485)
@@ -2892,12 +2892,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15443)
+- [`math.linear\glms_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15443)
 
   **Call shape [`glms_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15443):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_adds(input_v input_s)
+  math.linear\cglm\glms_ivec3_adds(input_v input_s)
   ```
 
   **Implementation in header:** [ivec3.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-217) · [LMX adapter: math.lm2:15435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15435)
@@ -2908,12 +2908,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11243)
+- [`math.linear\glms_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11243)
 
   **Call shape [`glms_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11243):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_addsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_addsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-512) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -2924,12 +2924,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15505)
+- [`math.linear\glms_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15505)
 
   **Call shape [`glms_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15505):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_addsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec3_addsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-529) · [LMX adapter: math.lm2:15485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15485)
@@ -2940,12 +2940,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15480)
+- [`math.linear\glms_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15480)
 
   **Call shape [`glms_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15480):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\glms_ivec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [ivec3.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-706) · [LMX adapter: math.lm2:15469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15469)
@@ -2956,12 +2956,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11380)
+- [`math.linear\glms_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11380)
 
   **Call shape [`glms_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11380):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_distance(input_a input_b)
+  math.linear\cglm\glms_ivec3_distance(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-624) · [LMX adapter: math.lm2:11372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11372)
@@ -2972,12 +2972,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11392)
+- [`math.linear\glms_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11392)
 
   **Call shape [`glms_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11392):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_distance2(input_a input_b)
+  math.linear\cglm\glms_ivec3_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-611) · [LMX adapter: math.lm2:11384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11384)
@@ -2988,12 +2988,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11326)
+- [`math.linear\glms_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11326)
 
   **Call shape [`glms_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11326):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_div(input_a input_b)
+  math.linear\cglm\glms_ivec3_div(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-292) · [LMX adapter: math.lm2:11314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11314)
@@ -3004,12 +3004,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15450)
+- [`math.linear\glms_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15450)
 
   **Call shape [`glms_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15450):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_divs(input_v input_s)
+  math.linear\cglm\glms_ivec3_divs(input_v input_s)
   ```
 
   **Implementation in header:** [ivec3.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-307) · [LMX adapter: math.lm2:15435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15435)
@@ -3020,12 +3020,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11400)
+- [`math.linear\glms_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11400)
 
   **Call shape [`glms_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11400):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_dot(input_a input_b)
+  math.linear\cglm\glms_ivec3_dot(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-158) · [LMX adapter: math.lm2:11384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11384)
@@ -3036,12 +3036,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Dot product](https://en.wikipedia.org/wiki/Dot_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15431)
+- [`math.linear\glms_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15431)
 
   **Call shape [`glms_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15431):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_eq(input_v input_val)
+  math.linear\cglm\glms_ivec3_eq(input_v input_val)
   ```
 
   **Implementation in header:** [ivec3.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-650) · [LMX adapter: math.lm2:15423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15423)
@@ -3052,12 +3052,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11368)
+- [`math.linear\glms_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11368)
 
   **Call shape [`glms_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11368):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_eqv(input_a input_b)
+  math.linear\cglm\glms_ivec3_eqv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-662) · [LMX adapter: math.lm2:11360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11360)
@@ -3068,12 +3068,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L10138)
+- [`math.linear\glms_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L10138)
 
   **Call shape [`glms_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L10138):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_fill(input_val)
+  math.linear\cglm\glms_ivec3_fill(input_val)
   ```
 
   **Implementation in header:** [ivec3.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-636) · [LMX adapter: math.lm2:10133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10133)
@@ -3084,12 +3084,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11251)
+- [`math.linear\glms_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11251)
 
   **Call shape [`glms_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11251):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_maxadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_maxadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-444) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -3100,12 +3100,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11259)
+- [`math.linear\glms_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11259)
 
   **Call shape [`glms_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11259):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_maxsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_maxsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-580) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -3116,12 +3116,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11332)
+- [`math.linear\glms_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11332)
 
   **Call shape [`glms_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11332):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_maxv(input_a input_b)
+  math.linear\cglm\glms_ivec3_maxv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-675) · [LMX adapter: math.lm2:11314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11314)
@@ -3132,12 +3132,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11267)
+- [`math.linear\glms_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11267)
 
   **Call shape [`glms_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11267):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_minadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_minadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-461) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -3148,12 +3148,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11275)
+- [`math.linear\glms_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11275)
 
   **Call shape [`glms_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11275):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_minsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_minsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-597) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -3164,12 +3164,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11338)
+- [`math.linear\glms_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11338)
 
   **Call shape [`glms_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11338):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_minv(input_a input_b)
+  math.linear\cglm\glms_ivec3_minv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-690) · [LMX adapter: math.lm2:11314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11314)
@@ -3180,12 +3180,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11344)
+- [`math.linear\glms_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11344)
 
   **Call shape [`glms_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11344):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_mod(input_a input_b)
+  math.linear\cglm\glms_ivec3_mod(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-324) · [LMX adapter: math.lm2:11314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11314)
@@ -3196,12 +3196,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11350)
+- [`math.linear\glms_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11350)
 
   **Call shape [`glms_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11350):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_mul(input_a input_b)
+  math.linear\cglm\glms_ivec3_mul(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-262) · [LMX adapter: math.lm2:11314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11314)
@@ -3212,12 +3212,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11283)
+- [`math.linear\glms_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11283)
 
   **Call shape [`glms_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11283):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_muladd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_muladd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-410) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -3228,12 +3228,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15514)
+- [`math.linear\glms_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15514)
 
   **Call shape [`glms_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15514):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_muladds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec3_muladds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-427) · [LMX adapter: math.lm2:15485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15485)
@@ -3244,12 +3244,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11292)
+- [`math.linear\glms_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11292)
 
   **Call shape [`glms_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11292):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_mulsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_mulsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-546) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -3260,12 +3260,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15523)
+- [`math.linear\glms_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15523)
 
   **Call shape [`glms_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15523):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec3_mulsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-563) · [LMX adapter: math.lm2:15485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15485)
@@ -3276,12 +3276,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11418)
+- [`math.linear\glms_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11418)
 
   **Call shape [`glms_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11418):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_norm(input_v)
+  math.linear\cglm\glms_ivec3_norm(input_v)
   ```
 
   **Implementation in header:** [ivec3.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-189) · [LMX adapter: math.lm2:11413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11413)
@@ -3292,12 +3292,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11424)
+- [`math.linear\glms_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11424)
 
   **Call shape [`glms_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11424):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_norm2(input_v)
+  math.linear\cglm\glms_ivec3_norm2(input_v)
   ```
 
   **Implementation in header:** [ivec3.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-175) · [LMX adapter: math.lm2:11413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11413)
@@ -3308,12 +3308,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L24379)
+- [`math.linear\glms_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L24379)
 
   **Call shape [`glms_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L24379):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_one()
+  math.linear\cglm\glms_ivec3_one()
   ```
 
   **Implementation in header:** [ivec3.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-142) · [LMX adapter: math.lm2:24374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24374)
@@ -3324,12 +3324,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_pack`](../../docs/core_catalog/bindings/math.lm2#L15405)
+- [`math.linear\glms_ivec3_pack`](../../docs/core_catalog/bindings/math.lm2#L15405)
 
   **Call shape [`glms_ivec3_pack`](../../docs/core_catalog/bindings/math.lm2#L15405):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_pack(input_dst input_src input_len)
+  math.linear\cglm\glms_ivec3_pack(input_dst input_src input_len)
   ```
 
   **Implementation in header:** [ivec3.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-97) · [LMX adapter: math.lm2:15394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15394)
@@ -3340,12 +3340,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L15389)
+- [`math.linear\glms_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L15389)
 
   **Call shape [`glms_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L15389):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_print(input_vec input_ostream)
+  math.linear\cglm\glms_ivec3_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=en#line-70) · [LMX adapter: math.lm2:15383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15383)
@@ -3356,12 +3356,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15457)
+- [`math.linear\glms_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15457)
 
   **Call shape [`glms_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15457):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_scale(input_v input_s)
+  math.linear\cglm\glms_ivec3_scale(input_v input_s)
   ```
 
   **Implementation in header:** [ivec3.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-277) · [LMX adapter: math.lm2:15435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15435)
@@ -3372,12 +3372,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11356)
+- [`math.linear\glms_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11356)
 
   **Call shape [`glms_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11356):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_sub(input_a input_b)
+  math.linear\cglm\glms_ivec3_sub(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-232) · [LMX adapter: math.lm2:11314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11314)
@@ -3388,12 +3388,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11301)
+- [`math.linear\glms_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11301)
 
   **Call shape [`glms_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11301):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_subadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_subadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-376) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -3404,12 +3404,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15532)
+- [`math.linear\glms_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15532)
 
   **Call shape [`glms_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15532):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_subadds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec3_subadds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-393) · [LMX adapter: math.lm2:15485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15485)
@@ -3420,12 +3420,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15464)
+- [`math.linear\glms_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15464)
 
   **Call shape [`glms_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15464):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_subs(input_v input_s)
+  math.linear\cglm\glms_ivec3_subs(input_v input_s)
   ```
 
   **Implementation in header:** [ivec3.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-247) · [LMX adapter: math.lm2:15435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15435)
@@ -3436,12 +3436,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11310)
+- [`math.linear\glms_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11310)
 
   **Call shape [`glms_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11310):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_subsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec3_subsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-478) · [LMX adapter: math.lm2:11226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11226)
@@ -3452,12 +3452,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15541)
+- [`math.linear\glms_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15541)
 
   **Call shape [`glms_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15541):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_subsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec3_subsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-495) · [LMX adapter: math.lm2:15485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15485)
@@ -3468,12 +3468,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L15124)
+- [`math.linear\glms_ivec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L15124)
 
   **Call shape [`glms_ivec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L15124):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_unpack(input_dst input_src input_len)
+  math.linear\cglm\glms_ivec3_unpack(input_dst input_src input_len)
   ```
 
   **Implementation in header:** [ivec3.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-114) · [LMX adapter: math.lm2:15113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15113)
@@ -3484,12 +3484,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L24384)
+- [`math.linear\glms_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L24384)
 
   **Call shape [`glms_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L24384):**
 
   ```lm2
-  math\linear\cglm\glms_ivec3_zero()
+  math.linear\cglm\glms_ivec3_zero()
   ```
 
   **Implementation in header:** [ivec3.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec3.h&lang=en#line-129) · [LMX adapter: math.lm2:24374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24374)
@@ -3510,7 +3510,7 @@ Vector components, arithmetic, norms, directions and products.
 | `s`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 | `dst`, `len` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glms_ivec4`](../../docs/core_catalog/bindings/math.lm2#L15419)
+- [`math.linear\glms_ivec4`](../../docs/core_catalog/bindings/math.lm2#L15419)
 
   init ivec4 using ivec3
 
@@ -3519,7 +3519,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_ivec4`](../../docs/core_catalog/bindings/math.lm2#L15419):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4(input_v3 input_last)
+  math.linear\cglm\glms_ivec4(input_v3 input_last)
   ```
 
   <a id="worked-capi_b6e7fd51febd3329"></a>
@@ -3529,11 +3529,11 @@ Vector components, arithmetic, norms, directions and products.
 
   ```lm2
   ReadGlmsIvec4:
-      math\linear\cglm\ivec3s: v3
+      math.linear\cglm\ivec3s: v3
       int: last
-      return: math\linear\cglm\ivec4s
+      return: math.linear\cglm\ivec4s
       run:
-          return: math\linear\cglm\glms_ivec4(v3 last)
+          return: math.linear\cglm\glms_ivec4(v3 last)
   ```
 
   Calling `run` yields a `ivec4s` value that another method of the same input type can receive.
@@ -3546,14 +3546,14 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_`](../../docs/core_catalog/bindings/math.lm2#L24568)
+- [`math.linear\glms_ivec4_`](../../docs/core_catalog/bindings/math.lm2#L24568)
 
   pack an array of ivec4 into an array of ivec4s
 
   **Call shape [`glms_ivec4_`](../../docs/core_catalog/bindings/math.lm2#L24568):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_(input_arg1)
+  math.linear\cglm\glms_ivec4_(input_arg1)
   ```
 
   <details>
@@ -3600,12 +3600,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11926)
+- [`math.linear\glms_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11926)
 
   **Call shape [`glms_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11926):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_abs(input_v)
+  math.linear\cglm\glms_ivec4_abs(input_v)
   ```
 
   **Implementation in header:** [ivec4.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-582) · [LMX adapter: math.lm2:11921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11921)
@@ -3616,12 +3616,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11869)
+- [`math.linear\glms_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11869)
 
   **Call shape [`glms_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11869):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_add(input_a input_b)
+  math.linear\cglm\glms_ivec4_add(input_a input_b)
   ```
 
   **Implementation in header:** [ivec4.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-150) · [LMX adapter: math.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11863)
@@ -3632,12 +3632,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11783)
+- [`math.linear\glms_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11783)
 
   **Call shape [`glms_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11783):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_addadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_addadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-243) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -3648,12 +3648,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15838)
+- [`math.linear\glms_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15838)
 
   **Call shape [`glms_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15838):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_addadds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec4_addadds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-260) · [LMX adapter: math.lm2:15827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15827)
@@ -3664,12 +3664,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15792)
+- [`math.linear\glms_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15792)
 
   **Call shape [`glms_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15792):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_adds(input_v input_s)
+  math.linear\cglm\glms_ivec4_adds(input_v input_s)
   ```
 
   **Implementation in header:** [ivec4.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-165) · [LMX adapter: math.lm2:15784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15784)
@@ -3680,12 +3680,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11792)
+- [`math.linear\glms_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11792)
 
   **Call shape [`glms_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11792):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_addsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_addsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-413) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -3696,12 +3696,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15847)
+- [`math.linear\glms_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15847)
 
   **Call shape [`glms_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15847):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_addsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec4_addsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-430) · [LMX adapter: math.lm2:15827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15827)
@@ -3712,12 +3712,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15822)
+- [`math.linear\glms_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15822)
 
   **Call shape [`glms_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15822):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\glms_ivec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [ivec4.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-569) · [LMX adapter: math.lm2:15811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15811)
@@ -3728,12 +3728,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11905)
+- [`math.linear\glms_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11905)
 
   **Call shape [`glms_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11905):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_distance(input_a input_b)
+  math.linear\cglm\glms_ivec4_distance(input_a input_b)
   ```
 
   **Implementation in header:** [ivec4.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-525) · [LMX adapter: math.lm2:11897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11897)
@@ -3744,12 +3744,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11917)
+- [`math.linear\glms_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11917)
 
   **Call shape [`glms_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11917):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_distance2(input_a input_b)
+  math.linear\cglm\glms_ivec4_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [ivec4.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-512) · [LMX adapter: math.lm2:11909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11909)
@@ -3760,12 +3760,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11800)
+- [`math.linear\glms_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11800)
 
   **Call shape [`glms_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11800):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_maxadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_maxadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-345) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -3776,12 +3776,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11808)
+- [`math.linear\glms_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11808)
 
   **Call shape [`glms_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11808):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_maxsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_maxsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-481) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -3792,12 +3792,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11875)
+- [`math.linear\glms_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11875)
 
   **Call shape [`glms_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11875):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_maxv(input_a input_b)
+  math.linear\cglm\glms_ivec4_maxv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec4.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-538) · [LMX adapter: math.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11863)
@@ -3808,12 +3808,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11816)
+- [`math.linear\glms_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11816)
 
   **Call shape [`glms_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11816):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_minadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_minadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-362) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -3824,12 +3824,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11824)
+- [`math.linear\glms_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11824)
 
   **Call shape [`glms_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11824):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_minsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_minsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-498) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -3840,12 +3840,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11881)
+- [`math.linear\glms_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11881)
 
   **Call shape [`glms_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11881):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_minv(input_a input_b)
+  math.linear\cglm\glms_ivec4_minv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec4.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-553) · [LMX adapter: math.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11863)
@@ -3856,12 +3856,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11887)
+- [`math.linear\glms_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11887)
 
   **Call shape [`glms_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11887):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_mul(input_a input_b)
+  math.linear\cglm\glms_ivec4_mul(input_a input_b)
   ```
 
   **Implementation in header:** [ivec4.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-210) · [LMX adapter: math.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11863)
@@ -3872,12 +3872,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11832)
+- [`math.linear\glms_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11832)
 
   **Call shape [`glms_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11832):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_muladd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_muladd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-311) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -3888,12 +3888,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15856)
+- [`math.linear\glms_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15856)
 
   **Call shape [`glms_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15856):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_muladds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec4_muladds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-328) · [LMX adapter: math.lm2:15827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15827)
@@ -3904,12 +3904,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11841)
+- [`math.linear\glms_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11841)
 
   **Call shape [`glms_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11841):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_mulsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_mulsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-447) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -3920,12 +3920,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15865)
+- [`math.linear\glms_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15865)
 
   **Call shape [`glms_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15865):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec4_mulsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-464) · [LMX adapter: math.lm2:15827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15827)
@@ -3936,12 +3936,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L24392)
+- [`math.linear\glms_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L24392)
 
   **Call shape [`glms_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L24392):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_one()
+  math.linear\cglm\glms_ivec4_one()
   ```
 
   **Implementation in header:** [ivec4.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-135) · [LMX adapter: math.lm2:24387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24387)
@@ -3952,12 +3952,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_pack`](../../docs/core_catalog/bindings/math.lm2#L15779)
+- [`math.linear\glms_ivec4_pack`](../../docs/core_catalog/bindings/math.lm2#L15779)
 
   **Call shape [`glms_ivec4_pack`](../../docs/core_catalog/bindings/math.lm2#L15779):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_pack(input_dst input_src input_len)
+  math.linear\cglm\glms_ivec4_pack(input_dst input_src input_len)
   ```
 
   **Implementation in header:** [ivec4.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-90) · [LMX adapter: math.lm2:15768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15768)
@@ -3968,12 +3968,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L15763)
+- [`math.linear\glms_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L15763)
 
   **Call shape [`glms_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L15763):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_print(input_vec input_ostream)
+  math.linear\cglm\glms_ivec4_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=en#line-56) · [LMX adapter: math.lm2:15757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15757)
@@ -3984,12 +3984,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15799)
+- [`math.linear\glms_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15799)
 
   **Call shape [`glms_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15799):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_scale(input_v input_s)
+  math.linear\cglm\glms_ivec4_scale(input_v input_s)
   ```
 
   **Implementation in header:** [ivec4.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-225) · [LMX adapter: math.lm2:15784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15784)
@@ -4000,12 +4000,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11893)
+- [`math.linear\glms_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11893)
 
   **Call shape [`glms_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11893):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_sub(input_a input_b)
+  math.linear\cglm\glms_ivec4_sub(input_a input_b)
   ```
 
   **Implementation in header:** [ivec4.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-180) · [LMX adapter: math.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11863)
@@ -4016,12 +4016,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11850)
+- [`math.linear\glms_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11850)
 
   **Call shape [`glms_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11850):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_subadd(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_subadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-277) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -4032,12 +4032,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15874)
+- [`math.linear\glms_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15874)
 
   **Call shape [`glms_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15874):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_subadds(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec4_subadds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-294) · [LMX adapter: math.lm2:15827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15827)
@@ -4048,12 +4048,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15806)
+- [`math.linear\glms_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15806)
 
   **Call shape [`glms_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15806):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_subs(input_v input_s)
+  math.linear\cglm\glms_ivec4_subs(input_v input_s)
   ```
 
   **Implementation in header:** [ivec4.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-195) · [LMX adapter: math.lm2:15784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15784)
@@ -4064,12 +4064,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11859)
+- [`math.linear\glms_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11859)
 
   **Call shape [`glms_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11859):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_subsub(input_a input_b input_dest)
+  math.linear\cglm\glms_ivec4_subsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-379) · [LMX adapter: math.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11775)
@@ -4080,12 +4080,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15883)
+- [`math.linear\glms_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15883)
 
   **Call shape [`glms_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15883):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_subsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_ivec4_subsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-396) · [LMX adapter: math.lm2:15827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15827)
@@ -4096,12 +4096,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L15557)
+- [`math.linear\glms_ivec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L15557)
 
   **Call shape [`glms_ivec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L15557):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_unpack(input_dst input_src input_len)
+  math.linear\cglm\glms_ivec4_unpack(input_dst input_src input_len)
   ```
 
   **Implementation in header:** [ivec4.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-107) · [LMX adapter: math.lm2:15546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15546)
@@ -4112,12 +4112,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L24397)
+- [`math.linear\glms_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L24397)
 
   **Call shape [`glms_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L24397):**
 
   ```lm2
-  math\linear\cglm\glms_ivec4_zero()
+  math.linear\cglm\glms_ivec4_zero()
   ```
 
   **Implementation in header:** [ivec4.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fivec4.h&lang=en#line-122) · [LMX adapter: math.lm2:24387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24387)
@@ -4140,7 +4140,7 @@ Vector components, arithmetic, norms, directions and products.
 | `n`, `eta`, `angle` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `dst`, `len` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glms_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L25814)
+- [`math.linear\glms_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L25814)
 
   Classic perlin noise
 
@@ -4149,7 +4149,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L25814):**
 
   ```lm2
-  math\linear\cglm\glms_perlin_vec2(input_point)
+  math.linear\cglm\glms_perlin_vec2(input_point)
   ```
 
   **Implementation in header:** [noise.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fnoise.h&lang=en#line-53) · [LMX adapter: math.lm2:25807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25807)
@@ -4160,7 +4160,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2`](../../docs/core_catalog/bindings/math.lm2#L27680)
+- [`math.linear\glms_vec2`](../../docs/core_catalog/bindings/math.lm2#L27680)
 
   init vec2 using vec2
 
@@ -4169,7 +4169,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_vec2`](../../docs/core_catalog/bindings/math.lm2#L27680):**
 
   ```lm2
-  math\linear\cglm\glms_vec2(input_v3)
+  math.linear\cglm\glms_vec2(input_v3)
   ```
 
   <a id="worked-capi_66f80bdb67c7950a"></a>
@@ -4179,10 +4179,10 @@ Vector components, arithmetic, norms, directions and products.
 
   ```lm2
   ReadGlmsVec2:
-      math\linear\cglm\vec3s: v3
-      return: math\linear\cglm\vec2s
+      math.linear\cglm\vec3s: v3
+      return: math.linear\cglm\vec2s
       run:
-          return: math\linear\cglm\glms_vec2(v3)
+          return: math.linear\cglm\glms_vec2(v3)
   ```
 
   Calling `run` yields a `vec2s` value that another method of the same input type can receive.
@@ -4195,7 +4195,7 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_`](../../docs/core_catalog/bindings/math.lm2#L9053)
+- [`math.linear\glms_vec2_`](../../docs/core_catalog/bindings/math.lm2#L9053)
 
   fill a vector with specified value
 
@@ -4204,7 +4204,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glms_vec2_`](../../docs/core_catalog/bindings/math.lm2#L9053):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_(input_arg1)
+  math.linear\cglm\glms_vec2_(input_arg1)
   ```
 
   <details>
@@ -4282,12 +4282,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L25823)
+- [`math.linear\glms_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L25823)
 
   **Call shape [`glms_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L25823):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_abs(input_v)
+  math.linear\cglm\glms_vec2_abs(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-201) · [LMX adapter: math.lm2:25818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25818)
@@ -4298,12 +4298,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L25700)
+- [`math.linear\glms_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L25700)
 
   **Call shape [`glms_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L25700):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_add(input_a input_b)
+  math.linear\cglm\glms_vec2_add(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-220) · [LMX adapter: math.lm2:25694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25694)
@@ -4314,12 +4314,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L25583)
+- [`math.linear\glms_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L25583)
 
   **Call shape [`glms_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L25583):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_addadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_addadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-357) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4330,12 +4330,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20405)
+- [`math.linear\glms_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20405)
 
   **Call shape [`glms_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20405):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_adds(input_a input_s)
+  math.linear\cglm\glms_vec2_adds(input_a input_s)
   ```
 
   **Implementation in header:** [vec2.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-235) · [LMX adapter: math.lm2:20397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20397)
@@ -4346,12 +4346,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L25591)
+- [`math.linear\glms_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L25591)
 
   **Call shape [`glms_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L25591):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_addsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_addsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-469) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4362,12 +4362,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L25706)
+- [`math.linear\glms_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L25706)
 
   **Call shape [`glms_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L25706):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_center(input_a input_b)
+  math.linear\cglm\glms_vec2_center(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-588) · [LMX adapter: math.lm2:25694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25694)
@@ -4378,12 +4378,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20507)
+- [`math.linear\glms_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20507)
 
   **Call shape [`glms_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20507):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\glms_vec2_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [vec2.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-660) · [LMX adapter: math.lm2:20496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20496)
@@ -4394,12 +4394,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L25690)
+- [`math.linear\glms_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L25690)
 
   **Call shape [`glms_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L25690):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_complex_conjugate(input_a input_dest)
+  math.linear\cglm\glms_vec2_complex_conjugate(input_a input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-332) · [LMX adapter: math.lm2:25681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25681)
@@ -4410,12 +4410,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L25602)
+- [`math.linear\glms_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L25602)
 
   **Call shape [`glms_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L25602):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_complex_div(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_complex_div(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-319) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4426,12 +4426,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L25613)
+- [`math.linear\glms_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L25613)
 
   **Call shape [`glms_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L25613):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_complex_mul(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_complex_mul(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-305) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4442,12 +4442,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L25768)
+- [`math.linear\glms_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L25768)
 
   **Call shape [`glms_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L25768):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_cross(input_a input_b)
+  math.linear\cglm\glms_vec2_cross(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-177) · [LMX adapter: math.lm2:25760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25760)
@@ -4458,12 +4458,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Cross product](https://en.wikipedia.org/wiki/Cross_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L25776)
+- [`math.linear\glms_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L25776)
 
   **Call shape [`glms_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L25776):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_distance(input_a input_b)
+  math.linear\cglm\glms_vec2_distance(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-603) · [LMX adapter: math.lm2:25760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25760)
@@ -4474,12 +4474,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L25784)
+- [`math.linear\glms_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L25784)
 
   **Call shape [`glms_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L25784):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_distance2(input_a input_b)
+  math.linear\cglm\glms_vec2_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-616) · [LMX adapter: math.lm2:25760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25760)
@@ -4490,12 +4490,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L25712)
+- [`math.linear\glms_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L25712)
 
   **Call shape [`glms_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L25712):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_div(input_a input_b)
+  math.linear\cglm\glms_vec2_div(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-325) · [LMX adapter: math.lm2:25694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25694)
@@ -4506,12 +4506,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20412)
+- [`math.linear\glms_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20412)
 
   **Call shape [`glms_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20412):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_divs(input_a input_s)
+  math.linear\cglm\glms_vec2_divs(input_a input_s)
   ```
 
   **Implementation in header:** [vec2.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-340) · [LMX adapter: math.lm2:20397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20397)
@@ -4522,12 +4522,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L25792)
+- [`math.linear\glms_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L25792)
 
   **Call shape [`glms_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L25792):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_dot(input_a input_b)
+  math.linear\cglm\glms_vec2_dot(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-161) · [LMX adapter: math.lm2:25760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25760)
@@ -4538,12 +4538,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Dot product](https://en.wikipedia.org/wiki/Dot_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20456)
+- [`math.linear\glms_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20456)
 
   **Call shape [`glms_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20456):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_eq(input_v input_val)
+  math.linear\cglm\glms_vec2_eq(input_v input_val)
   ```
 
   **Implementation in header:** [vec2-ext.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-68) · [LMX adapter: math.lm2:20448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20448)
@@ -4554,12 +4554,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L25864)
+- [`math.linear\glms_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L25864)
 
   **Call shape [`glms_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L25864):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_eq_all(input_v)
+  math.linear\cglm\glms_vec2_eq_all(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-91) · [LMX adapter: math.lm2:25858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25858)
@@ -4570,12 +4570,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20464)
+- [`math.linear\glms_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20464)
 
   **Call shape [`glms_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20464):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_eq_eps(input_v input_val)
+  math.linear\cglm\glms_vec2_eq_eps(input_v input_val)
   ```
 
   **Implementation in header:** [vec2-ext.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-80) · [LMX adapter: math.lm2:20448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20448)
@@ -4586,12 +4586,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L25748)
+- [`math.linear\glms_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L25748)
 
   **Call shape [`glms_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L25748):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_eqv(input_a input_b)
+  math.linear\cglm\glms_vec2_eqv(input_a input_b)
   ```
 
   **Implementation in header:** [vec2-ext.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-103) · [LMX adapter: math.lm2:25740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25740)
@@ -4602,12 +4602,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25756)
+- [`math.linear\glms_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25756)
 
   **Call shape [`glms_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25756):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_eqv_eps(input_a input_b)
+  math.linear\cglm\glms_vec2_eqv_eps(input_a input_b)
   ```
 
   **Implementation in header:** [vec2-ext.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-115) · [LMX adapter: math.lm2:25740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25740)
@@ -4618,12 +4618,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L9987)
+- [`math.linear\glms_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L9987)
 
   **Call shape [`glms_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L9987):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_fill(input_val)
+  math.linear\cglm\glms_vec2_fill(input_val)
   ```
 
   **Implementation in header:** [vec2-ext.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-54) · [LMX adapter: math.lm2:9982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9982)
@@ -4634,12 +4634,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L25829)
+- [`math.linear\glms_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L25829)
 
   **Call shape [`glms_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L25829):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_floor(input_v)
+  math.linear\cglm\glms_vec2_floor(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-229) · [LMX adapter: math.lm2:25818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25818)
@@ -4650,12 +4650,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L25834)
+- [`math.linear\glms_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L25834)
 
   **Call shape [`glms_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L25834):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_fract(input_v)
+  math.linear\cglm\glms_vec2_fract(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-215) · [LMX adapter: math.lm2:25818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25818)
@@ -4666,12 +4666,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L25869)
+- [`math.linear\glms_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L25869)
 
   **Call shape [`glms_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L25869):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_isinf(input_v)
+  math.linear\cglm\glms_vec2_isinf(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-161) · [LMX adapter: math.lm2:25858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25858)
@@ -4682,12 +4682,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L25874)
+- [`math.linear\glms_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L25874)
 
   **Call shape [`glms_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L25874):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_isnan(input_v)
+  math.linear\cglm\glms_vec2_isnan(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-149) · [LMX adapter: math.lm2:25858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25858)
@@ -4698,14 +4698,14 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25880)
+- [`math.linear\glms_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25880)
 
   check if all items are valid number you should only use this in DEBUG mode or very critical asserts
 
   **Call shape [`glms_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25880):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_isvalid(input_v)
+  math.linear\cglm\glms_vec2_isvalid(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-173) · [LMX adapter: math.lm2:25858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25858)
@@ -4716,12 +4716,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20561)
+- [`math.linear\glms_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20561)
 
   **Call shape [`glms_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20561):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_lerp(input_from input_to input_t)
+  math.linear\cglm\glms_vec2_lerp(input_from input_to input_t)
   ```
 
   **Implementation in header:** [vec2.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-677) · [LMX adapter: math.lm2:20553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20553)
@@ -4732,12 +4732,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L8998)
+- [`math.linear\glms_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L8998)
 
   **Call shape [`glms_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L8998):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_make(input_src)
+  math.linear\cglm\glms_vec2_make(input_src)
   ```
 
   **Implementation in header:** [vec2.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-706) · [LMX adapter: math.lm2:8992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8992)
@@ -4748,12 +4748,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L25889)
+- [`math.linear\glms_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L25889)
 
   **Call shape [`glms_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L25889):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_max(input_v)
+  math.linear\cglm\glms_vec2_max(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-126) · [LMX adapter: math.lm2:25884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25884)
@@ -4764,12 +4764,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25621)
+- [`math.linear\glms_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25621)
 
   **Call shape [`glms_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25621):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_maxadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_maxadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-421) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4780,12 +4780,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25629)
+- [`math.linear\glms_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25629)
 
   **Call shape [`glms_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25629):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_maxsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_maxsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-517) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4796,12 +4796,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L25718)
+- [`math.linear\glms_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L25718)
 
   **Call shape [`glms_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L25718):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_maxv(input_a input_b)
+  math.linear\cglm\glms_vec2_maxv(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-629) · [LMX adapter: math.lm2:25694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25694)
@@ -4812,14 +4812,14 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L25895)
+- [`math.linear\glms_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L25895)
 
   min value of vector
 
   **Call shape [`glms_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L25895):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_min(input_v)
+  math.linear\cglm\glms_vec2_min(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-137) · [LMX adapter: math.lm2:25884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25884)
@@ -4830,12 +4830,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L25637)
+- [`math.linear\glms_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L25637)
 
   **Call shape [`glms_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L25637):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_minadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_minadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-437) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4846,12 +4846,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L25645)
+- [`math.linear\glms_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L25645)
 
   **Call shape [`glms_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L25645):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_minsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_minsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-533) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4862,12 +4862,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L25724)
+- [`math.linear\glms_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L25724)
 
   **Call shape [`glms_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L25724):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_minv(input_a input_b)
+  math.linear\cglm\glms_vec2_minv(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-644) · [LMX adapter: math.lm2:25694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25694)
@@ -4878,12 +4878,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20476)
+- [`math.linear\glms_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20476)
 
   **Call shape [`glms_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20476):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_mods(input_v input_s)
+  math.linear\cglm\glms_vec2_mods(input_v input_s)
   ```
 
   **Implementation in header:** [vec2-ext.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-244) · [LMX adapter: math.lm2:20468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20468)
@@ -4894,12 +4894,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L25730)
+- [`math.linear\glms_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L25730)
 
   **Call shape [`glms_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L25730):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_mul(input_a input_b)
+  math.linear\cglm\glms_vec2_mul(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-280) · [LMX adapter: math.lm2:25694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25694)
@@ -4910,12 +4910,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L25653)
+- [`math.linear\glms_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L25653)
 
   **Call shape [`glms_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L25653):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_muladd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_muladd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-389) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4926,12 +4926,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20523)
+- [`math.linear\glms_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20523)
 
   **Call shape [`glms_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20523):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_muladds(input_a input_s input_dest)
+  math.linear\cglm\glms_vec2_muladds(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [vec2.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-405) · [LMX adapter: math.lm2:20512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20512)
@@ -4942,12 +4942,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25661)
+- [`math.linear\glms_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25661)
 
   **Call shape [`glms_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25661):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_mulsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_mulsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-485) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -4958,12 +4958,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20532)
+- [`math.linear\glms_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20532)
 
   **Call shape [`glms_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20532):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\glms_vec2_mulsubs(input_a input_s input_dest)
   ```
 
   **Implementation in header:** [vec2.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-501) · [LMX adapter: math.lm2:20512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20512)
@@ -4974,12 +4974,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L25839)
+- [`math.linear\glms_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L25839)
 
   **Call shape [`glms_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L25839):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_negate(input_v)
+  math.linear\cglm\glms_vec2_negate(input_v)
   ```
 
   **Implementation in header:** [vec2.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-546) · [LMX adapter: math.lm2:25818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25818)
@@ -4990,12 +4990,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L25900)
+- [`math.linear\glms_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L25900)
 
   **Call shape [`glms_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L25900):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_norm(input_v)
+  math.linear\cglm\glms_vec2_norm(input_v)
   ```
 
   **Implementation in header:** [vec2.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-207) · [LMX adapter: math.lm2:25884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25884)
@@ -5006,12 +5006,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L25906)
+- [`math.linear\glms_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L25906)
 
   **Call shape [`glms_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L25906):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_norm2(input_v)
+  math.linear\cglm\glms_vec2_norm2(input_v)
   ```
 
   **Implementation in header:** [vec2.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-194) · [LMX adapter: math.lm2:25884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25884)
@@ -5022,12 +5022,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L25844)
+- [`math.linear\glms_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L25844)
 
   **Call shape [`glms_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L25844):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_normalize(input_v)
+  math.linear\cglm\glms_vec2_normalize(input_v)
   ```
 
   **Implementation in header:** [vec2.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-559) · [LMX adapter: math.lm2:25818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25818)
@@ -5038,12 +5038,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Unit vector](https://en.wikipedia.org/wiki/Unit_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24492)
+- [`math.linear\glms_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24492)
 
   **Call shape [`glms_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24492):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_one()
+  math.linear\cglm\glms_vec2_one()
   ```
 
   **Implementation in header:** [vec2.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-145) · [LMX adapter: math.lm2:24487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24487)
@@ -5054,12 +5054,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_pack`](../../docs/core_catalog/bindings/math.lm2#L20392)
+- [`math.linear\glms_vec2_pack`](../../docs/core_catalog/bindings/math.lm2#L20392)
 
   **Call shape [`glms_vec2_pack`](../../docs/core_catalog/bindings/math.lm2#L20392):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_pack(input_dst input_src input_len)
+  math.linear\cglm\glms_vec2_pack(input_dst input_src input_len)
   ```
 
   **Implementation in header:** [vec2.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-100) · [LMX adapter: math.lm2:20381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20381)
@@ -5070,12 +5070,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L20376)
+- [`math.linear\glms_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L20376)
 
   **Call shape [`glms_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L20376):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_print(input_vec input_ostream)
+  math.linear\cglm\glms_vec2_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=en#line-77) · [LMX adapter: math.lm2:20370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20370)
@@ -5086,12 +5086,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L25934)
+- [`math.linear\glms_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L25934)
 
   **Call shape [`glms_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L25934):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_reflect(input_v input_n)
+  math.linear\cglm\glms_vec2_reflect(input_v input_n)
   ```
 
   **Implementation in header:** [vec2.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-721) · [LMX adapter: math.lm2:25928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25928)
@@ -5102,12 +5102,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20580)
+- [`math.linear\glms_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20580)
 
   **Call shape [`glms_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20580):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_refract(input_v input_n input_eta input_dest)
+  math.linear\cglm\glms_vec2_refract(input_v input_n input_eta input_dest)
   ```
 
   **Implementation in header:** [vec2.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-743) · [LMX adapter: math.lm2:20566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20566)
@@ -5118,12 +5118,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20444)
+- [`math.linear\glms_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20444)
 
   **Call shape [`glms_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20444):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_rotate(input_v input_angle)
+  math.linear\cglm\glms_vec2_rotate(input_v input_angle)
   ```
 
   **Implementation in header:** [vec2.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-573) · [LMX adapter: math.lm2:20436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20436)
@@ -5134,12 +5134,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20483)
+- [`math.linear\glms_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20483)
 
   **Call shape [`glms_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20483):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_scale(input_v input_s)
+  math.linear\cglm\glms_vec2_scale(input_v input_s)
   ```
 
   **Implementation in header:** [vec2.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-295) · [LMX adapter: math.lm2:20468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20468)
@@ -5150,12 +5150,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20491)
+- [`math.linear\glms_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20491)
 
   **Call shape [`glms_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20491):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_scale_as(input_v input_s)
+  math.linear\cglm\glms_vec2_scale_as(input_v input_s)
   ```
 
   **Implementation in header:** [vec2.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-310) · [LMX adapter: math.lm2:20468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20468)
@@ -5166,12 +5166,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L25849)
+- [`math.linear\glms_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L25849)
 
   **Call shape [`glms_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L25849):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_sign(input_v)
+  math.linear\cglm\glms_vec2_sign(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-187) · [LMX adapter: math.lm2:25818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25818)
@@ -5182,12 +5182,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L25854)
+- [`math.linear\glms_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L25854)
 
   **Call shape [`glms_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L25854):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_sqrt(input_v)
+  math.linear\cglm\glms_vec2_sqrt(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-290) · [LMX adapter: math.lm2:25818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25818)
@@ -5198,12 +5198,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L25803)
+- [`math.linear\glms_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L25803)
 
   **Call shape [`glms_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L25803):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_step(input_edge input_x)
+  math.linear\cglm\glms_vec2_step(input_edge input_x)
   ```
 
   **Implementation in header:** [vec2.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-692) · [LMX adapter: math.lm2:25796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25796)
@@ -5214,12 +5214,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20432)
+- [`math.linear\glms_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20432)
 
   **Call shape [`glms_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20432):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_stepr(input_edge input_x)
+  math.linear\cglm\glms_vec2_stepr(input_edge input_x)
   ```
 
   **Implementation in header:** [vec2-ext.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-276) · [LMX adapter: math.lm2:20423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20423)
@@ -5230,12 +5230,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14544)
+- [`math.linear\glms_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14544)
 
   **Call shape [`glms_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14544):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_steps(input_edge input_x)
+  math.linear\cglm\glms_vec2_steps(input_edge input_x)
   ```
 
   **Implementation in header:** [vec2-ext.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2-ext.h&lang=en#line-260) · [LMX adapter: math.lm2:14535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14535)
@@ -5246,12 +5246,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L25736)
+- [`math.linear\glms_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L25736)
 
   **Call shape [`glms_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L25736):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_sub(input_a input_b)
+  math.linear\cglm\glms_vec2_sub(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-250) · [LMX adapter: math.lm2:25694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25694)
@@ -5262,12 +5262,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L25669)
+- [`math.linear\glms_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L25669)
 
   **Call shape [`glms_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L25669):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_subadd(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_subadd(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-373) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -5278,12 +5278,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20419)
+- [`math.linear\glms_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20419)
 
   **Call shape [`glms_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20419):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_subs(input_a input_s)
+  math.linear\cglm\glms_vec2_subs(input_a input_s)
   ```
 
   **Implementation in header:** [vec2.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-265) · [LMX adapter: math.lm2:20397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20397)
@@ -5294,12 +5294,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L25677)
+- [`math.linear\glms_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L25677)
 
   **Call shape [`glms_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L25677):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_subsub(input_a input_b input_dest)
+  math.linear\cglm\glms_vec2_subsub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-453) · [LMX adapter: math.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25575)
@@ -5310,12 +5310,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L19995)
+- [`math.linear\glms_vec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L19995)
 
   **Call shape [`glms_vec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L19995):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_unpack(input_dst input_src input_len)
+  math.linear\cglm\glms_vec2_unpack(input_dst input_src input_len)
   ```
 
   **Implementation in header:** [vec2.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-117) · [LMX adapter: math.lm2:19984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19984)
@@ -5326,12 +5326,12 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
-- [`math\linear\glms_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24497)
+- [`math.linear\glms_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24497)
 
   **Call shape [`glms_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24497):**
 
   ```lm2
-  math\linear\cglm\glms_vec2_zero()
+  math.linear\cglm\glms_vec2_zero()
   ```
 
   **Implementation in header:** [vec2.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fvec2.h&lang=en#line-132) · [LMX adapter: math.lm2:24487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24487)

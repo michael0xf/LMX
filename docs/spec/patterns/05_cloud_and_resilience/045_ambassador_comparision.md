@@ -19,13 +19,13 @@ AmbassadorMessage:
     @: http
     return: int
     read:
-        return: node\@\http\post("https://catalog.example" "/catalog/read")
+        return: up.@\http\post("https://catalog.example" "/catalog/read")
     catalog:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
         return: retry(@read, @Http503\retryOn, 2)
 ```
 
-`read` хранит адрес службы и путь запроса. Он обращается к установленному HTTP-провайдеру через `node\http`, поэтому промежуточные вызовы используют ту же зависимость.
+`read` хранит адрес службы и путь запроса. Он обращается к установленному HTTP-провайдеру через `up.http`, поэтому промежуточные вызовы используют ту же зависимость.
 
 `catalog` задаёт политику: максимум две попытки, повтор только после 503. Задержка между попытками не задана. Так клиент выбирает службу и политику, а общий `retry` выполняет цикл.
 

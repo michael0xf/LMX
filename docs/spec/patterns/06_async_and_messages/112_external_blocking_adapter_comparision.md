@@ -29,41 +29,41 @@ BlockingClientMessage:
         next := 0
         current := 0
     submit:
-        if: node\(2)int\phase != 0 || node\(2)int\active = 1
+        if: up.(2)int\phase != 0 || up.(2)int\active = 1
             events\rejected(1)
             return
-        if: node\(1)i64\next = 9223372036854775807
+        if: up.(1)i64\next = 9223372036854775807
             events\rejected(2)
             return
-        node\(1)i64\next += 1
-        node\(1)i64\current := node\(1)i64\next
-        node\(2)int\active := 1
-        int: admitted := native\submit(node\(1)i64\current value selfAddress)
+        up.(1)i64\next += 1
+        up.(1)i64\current := up.(1)i64\next
+        up.(2)int\active := 1
+        int: admitted := native\submit(up.(1)i64\current value selfAddress)
         if: admitted != 1
-            node\(2)int\active := 0
+            up.(2)int\active := 0
             events\rejected(3)
     completed:
-        if: node\(2)int\active = 0 || token != node\(1)i64\current
+        if: up.(2)int\active = 0 || token != up.(1)i64\current
             return
-        node\(2)int\active := 0
+        up.(2)int\active := 0
         events\finished(token ok value)
-        if: node\(2)int\phase = 1
+        if: up.(2)int\phase = 1
             finishClose()
     beginClose:
-        if: node\(2)int\phase != 0
+        if: up.(2)int\phase != 0
             return
-        node\(2)int\phase := 1
-        if: node\(2)int\active = 0
+        up.(2)int\phase := 1
+        if: up.(2)int\active = 0
             finishClose()
     finishClose:
-        if: node\(2)int\phase != 1 || node\(2)int\active != 0
+        if: up.(2)int\phase != 1 || up.(2)int\active != 0
             return
         native\releaseIdle()
-        node\(2)int\phase := 2
+        up.(2)int\phase := 2
         events\closed()
         lifecycle\requestOwnerClose()
     query:
-        events\status(node\(2)int\phase node\(2)int\active)
+        events\status(up.(2)int\phase up.(2)int\active)
 ```
 
 [Исходник](examples/lmx/112_external_blocking_adapter.lm3)

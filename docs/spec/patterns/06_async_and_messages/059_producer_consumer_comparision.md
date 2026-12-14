@@ -27,9 +27,9 @@ ConsumerMessage:
     int: value total := 0
     @: sink
     accept:
-        node\int\total += value
+        up.int\total += value
     finish:
-        sink\write(node\int\total)
+        sink\write(up.int\total)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.

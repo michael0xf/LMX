@@ -20,10 +20,10 @@ Host:
         addon
     return: @
     install:
-        node\@\extension := addon
+        up.@\extension := addon
         return: addon
     query:
-        return: node\@\extension
+        return: up.@\extension
 
 Report:
     @: target := @Host

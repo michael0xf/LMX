@@ -22,15 +22,15 @@ ProjectionMessage:
     return: int
     apply:
         throws: Gap
-        if: seq <= node\int\last
+        if: seq <= up.int\last
             return: query()
-        if: seq != node\int\last + 1
+        if: seq != up.int\last + 1
             throw: Gap()
-        node\int\total += delta
-        node\int\last := seq
+        up.int\total += delta
+        up.int\last := seq
         return: query()
     query:
-        return: node\int\total
+        return: up.int\total
 ```
 
 Один Message владеет total/last. Параметры seq/delta приходят по Message или HTTP intake, apply изменяет только собственный граф. Возврат query не сканирует исходный журнал.

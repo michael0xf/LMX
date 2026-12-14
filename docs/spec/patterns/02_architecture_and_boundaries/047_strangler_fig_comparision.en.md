@@ -27,13 +27,13 @@ Router:
         route
     return: int
     handle:
-        if: route = 1 && node\int\migrated != 0
+        if: route = 1 && up.int\migrated != 0
             return: Backends\modern(route)
         return: Backends\legacy(route)
     demo:
-        node\int\migrated := 0
+        up.int\migrated := 0
         int: before := handle(route := 1)
-        node\int\migrated := 1
+        up.int\migrated := 1
         return: before + handle(route := 1) + handle(route := 2)
 ```
 

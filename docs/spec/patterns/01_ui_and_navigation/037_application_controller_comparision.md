@@ -19,15 +19,15 @@ Navigation:
         valid
     return: int
     submit:
-        if: node\int\screen = 1 && valid != 0
-            node\int\screen := 2
-        return: node\int\screen
+        if: up.int\screen = 1 && valid != 0
+            up.int\screen := 2
+        return: up.int\screen
     demo:
-        node\int\screen := 1
+        up.int\screen := 1
         return: submit(valid := 1)
 ```
 
-Вызов `Navigation\demo()`. node\screen хранит состояние конкретного владельца навигации; в многопользовательском сервисе это отдельный session Message, не глобальная переменная.
+Вызов `Navigation\demo()`. up.screen хранит состояние конкретного владельца навигации; в многопользовательском сервисе это отдельный session Message, не глобальная переменная.
 
 [Отдельный листинг](examples/lmx/037_application_controller.lm3)
 

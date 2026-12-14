@@ -30,10 +30,10 @@ ReducerMessage:
     int: count := 0
     return: int
     add:
-        node\int\count += 1
+        up.int\count += 1
         return: read()
     read:
-        return: node\int\count
+        return: up.int\count
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.

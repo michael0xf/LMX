@@ -2,6 +2,13 @@
 
 Draft for Opus's review, revision 6, 8 Dec 2026. Basis: `main` at `77046fa0e`; the last WSL run is `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, 21 of 21). The quotes are copied from `work_plan.md` by a script, not retyped.
 
+**Later rule.** On 13 Dec the author specified service bases `up.`, `sys.` and `math.`, including
+standalone `up.` and `math.` and admissible standalone `sys.`; bare `up`, `sys`, `math` and `node` are
+ordinary names. `f(math. other)` has another field after the space. This is not general dotted path syntax:
+`up.(1)int\field` and the ordinary `up\var` are distinct; `c.*`, `py.*`, exact names, decimals, `.:`
+and `.(E)` retain their rules. The dated evidence in this document has not tested that later rule;
+see [SIGNS](SIGNS.md#c9-точка) for the current boundary.
+
 **Rule applied.** A bullet is *done* only when a run that checks it has passed on the current tree. *Partly done*: some code or checks exist, but a required part has no passing run on the current set. *Open*: no code or no run.
 
 **Hosts** (Opus, 8 Dec). Rows of `lmx-dev/kernel-draft/VERIFICATION.md` with the target `linux`, `lp64` are Opus's WSL runs; their folders are on WSL under `/opt/apps/LMX/build2/kernel-draft/verification-*`. The other rows are Windows runs. The rows `2d1b84fff` and `c2f0737e6` of 8 Dec state WSL in the row itself.

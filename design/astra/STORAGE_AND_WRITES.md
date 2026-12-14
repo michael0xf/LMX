@@ -130,7 +130,7 @@ shallow `copy` и deep `merge`. Это согласовано; возвраща�
 и [L1.1b п.1/5](../leaf-writer/SPEC-L1-1b.md) описывают создание описаний по
 запросу. Теперь надо прямо указать, что потребление `@[]T`, `@@[]T` и прочих
 производных TYPE уже создаёт/интернирует целевой Array TYPE. Его нельзя
-откладывать до первого Array instance, индексирования или `sys\typeof`.
+откладывать до первого Array instance, индексирования или `sys.typeof`.
 
 При этом `@[][3]int: p` не создаёт Array instance. У p может отсутствовать
 payload; существование pointer TYPE и target Array TYPE не превращает отсутствие
@@ -222,7 +222,7 @@ capacity отсутствует и length неизменна. При неука�
 
 **Предложение.** Уточнить в общих операциях конструктора/восстановителя, что
 `capacity == length` и отсутствие optional reserve entry не классифицируют
-Array как fixed. `sys\capacity`/reserve применимы к dynamic; fixed не получает
+Array как fixed. `sys.capacity`/reserve применимы к dynamic; fixed не получает
 синтетический ответ capacity=length. Указательный TYPE-only путь создаёт
 описания типов, а не выполняет этот instance allocation.
 

@@ -13,10 +13,10 @@ Kernel:
     int: value
     return: int
     install:
-        node\@\extension := implementation
+        up.@\extension := implementation
         return: 1
     execute:
-        return: node\@\extension(value)
+        return: up.@\extension(value)
     demo:
         install(implementation := @Plugins\twice)
         int: first := execute(value := 5)

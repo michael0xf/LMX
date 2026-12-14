@@ -559,11 +559,11 @@ GeodesicEquatorRoundtrip:
             longitude := 0.0
         geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
         geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-        Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
-        Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
+        Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+        Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
         geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-        Standard\assert(math\fabs(latitude) < 1e-12)
-        Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+        Standard\assert(math.fabs(latitude) < 1e-12)
+        Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
         Standard\puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
         return: 0
 ```
@@ -921,8 +921,8 @@ GeodesicSphericalTriangle:
         geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
         geo\geodesic\unsigned_GEOD_DLL: vertices := geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
         Standard\assert(vertices = 3)
-        Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
-        Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+        Standard\assert(math.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+        Standard\assert(math.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
         Standard\puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
         return: 0
 ```

@@ -251,7 +251,7 @@ Check:
 
 ### 006_inactive_intermediate: Пропуск неактивного промежуточного DATA
 
-Вызов Middle\Deep\read пропускает неактивное DATA Middle. Если бы сработал инициализатор unused, метод Probe\initialize увеличил бы счётчик через node\int\evaluations.
+Вызов Middle\Deep\read пропускает неактивное DATA Middle. Если бы сработал инициализатор unused, метод Probe\initialize увеличил бы счётчик через up.int\evaluations.
 
 Наблюдение `Outer\run()`: ожидается [7, 0]. Deep читает 7 из живого Outer; выражение инициализации unused не исполняется. Проверка вызовов ниже отдельно требует отсутствия синтетической активации Middle.
 
@@ -260,7 +260,7 @@ Probe:
     int: evaluations := 0
     return: int
     initialize:
-        node\int\evaluations += 1
+        up.int\evaluations += 1
         return: 77
 
 Outer:

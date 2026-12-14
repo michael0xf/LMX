@@ -10,6 +10,13 @@ Scope read in full: `kernel/parser.lm2` (2025 lines), `kernel/fields.lm2` (1295)
 parser calls in `kernel/scan.lm2`, `kernel/text.lm2`, `kernel/literal.lm2`. Other modules the parser calls are listed in
 section 5 with the call lines; their bodies are not audited here.
 
+**Current boundary, 13 Dec.** The author has since specified service bases `up.`, `sys.` and `math.`;
+bare `up`, `sys`, `math` and `node` remain ordinary names. `up.` and `math.` can stand alone, as can
+`sys.` where admissible; in `f(math. other)` the space starts another field. A selected step such as
+`up.(1)int\field` is distinct from the ordinary path `up\var`. This does not make every dotted word a
+path or change `c.*`, `py.*`, exact quoted names, decimals, `.:`, or `.(E)`. The dated findings and runs below
+are observations of their original snapshot, not acceptance of this later rule. See [SIGNS](SIGNS.md#c9-точка).
+
 ## 1. Criteria
 
 - **Data grammar (K, keep).** Reads text into structure without knowing what a word or sign means: whitespace and line

@@ -45,6 +45,12 @@ graph data. It does not by itself prove those production hooks are connected.
 
 ## Verification and required runtime observations
 
+The checks and counts below describe the existing source snapshot and its recorded
+coverage. Its `.lmx` fixtures retain their written pre-DOT service paths; these
+observations are not a run of the current DOT spelling or evidence that the
+updated notation has been implemented. Current service paths use the first dot,
+for example `sys.resize\throws`, with subsequent `\` steps unchanged.
+
 `tools/check_static.py` passes the package checks: canonical migration and
 variant coverage, two forms, unique public projections, source existence,
 balanced literals/brackets, indentation/cutters, qualified root coverage,
@@ -53,12 +59,16 @@ checks cover 647 active Fx/Rx root definitions and 226 prepared assertions.
 They also reject undocumented system-template imports and missing explicit
 priorities on the shared prepared-operand fragment's consumers.
 
-`tools/sync_effects.py --check` compares **420 records** against the sources.
-It checks 397 explicit declarations and expands 20 shared lists. The other
-23 records identify methods without an explicit `throws` declaration.
-The [array example](examples/array_storage_revision.lmx) imports
-`sys\resize\throws`. The report keeps this path separate from known failure
-names. Add `--require-resolved` to require every definition locally.
+A prior coverage record reports **420 records**, including 397 explicit
+declarations, 20 shared lists and 23 methods without an explicit `throws`.
+The source-only `tools/sync_effects.py --check` run on this snapshot reports
+**421 records**, 397 explicit declarations and 20 shared lists; it does not
+execute LMX or validate DOT syntax.
+The historical [array example](examples/array_storage_revision.lmx) writes
+`sys\resize\throws`; the current service-path spelling is `sys.resize\throws`.
+The source fixture and its report retain their original bytes and are not a DOT
+execution result. The report keeps this path separate from known failure names.
+Add `--require-resolved` to require every definition locally.
 
 [The earlier explicit declaration change record](tests/effect_contract_changes.json)
 and [the current tensor source revision](tests/tensor_effect_revision_20261127.json)

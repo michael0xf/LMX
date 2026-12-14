@@ -211,7 +211,7 @@ Build ordinary DATA declarations from normalized requirements. Labels match the 
 
 ### callable(contract; labels; bodyGraph; state; failures; policy)
 
-Build real owner → DATA → CODE. `node\state` is the passed explicit state by reference. Generated CODE's actual parent is its own DATA. The policy is retained by reference in an ordinary `node\inputPolicy` graph field; it is not a hidden native field or a factory-local address. State is not implicitly copied per invocation. Failure names are validated, interned and deduplicated before publication.
+Build real owner → DATA → CODE. `up.state` is the passed explicit state by reference. Generated CODE's actual parent is its own DATA. The policy is retained by reference in an ordinary `up.inputPolicy` graph field; it is not a hidden native field or a factory-local address. State is not implicitly copied per invocation. Failure names are validated, interned and deduplicated before publication.
 
 `contract` supplies exact public inputs and R/void. `policy` supplies actual input behavior:
 
@@ -253,7 +253,7 @@ This remains a required provider contract, not evidence of runtime execution.
 
 ### fieldNames(source)
 
-Read the existing owning-field association in physical order, including repeated names. A named field yields a ready `@[]char` pointing to its LMX string; an anonymous field yields `uninit:@[]char`, distinct from a pointer to an empty string or a ready null pointer. The string Array itself always has an instance descriptor. `sys\name(identifier)` is a different source-identifier operation. No second name table is stored in graph fields.
+Read the existing owning-field association in physical order, including repeated names. A named field yields a ready `@[]char` pointing to its LMX string; an anonymous field yields `uninit:@[]char`, distinct from a pointer to an empty string or a ready null pointer. The string Array itself always has an instance descriptor. `sys.name(identifier)` is a different source-identifier operation. No second name table is stored in graph fields.
 
 ### renameFields(target; indices; labels)
 
@@ -418,7 +418,7 @@ permissions. The primary header remains parent/length/storage. No second reserve
 descriptor is needed for a dynamic Array when capacity=length. A fixed Array
 has no capacity, and all Array declarations already have an instance descriptor.
 A pointer TYPE mentioning that Array creates only its shared TYPE descriptor.
-The TYPE branch of sys\descriptor
+The TYPE branch of `sys.descriptor`
 returns the canonical type description rather than interpreting an integer code.
 
 RAW/DATA/TYPE/NAME/PLACE/callable roles are not blindly routed through this VALUE

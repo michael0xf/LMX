@@ -27,9 +27,9 @@ ConsumerMessage:
     int: value total := 0
     @: sink
     accept:
-        node\int\total += value
+        up.int\total += value
     finish:
-        sink\write(node\int\total)
+        sink\write(up.int\total)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.

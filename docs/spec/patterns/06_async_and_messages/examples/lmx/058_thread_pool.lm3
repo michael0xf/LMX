@@ -3,9 +3,9 @@ PoolMessage:
     @: worker0 worker1
     submit:
         @: selected := worker0
-        if: node\int\next = 1
+        if: up.int\next = 1
             selected := worker1
-        node\int\next := 1 - node\int\next
+        up.int\next := 1 - up.int\next
         post:
             ask:
                 selected\work(job := job)

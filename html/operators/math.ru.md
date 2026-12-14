@@ -56,34 +56,34 @@ SqrtExampleClient:
 
 ## Связанные группы
 
-- [Фильтры](math-filter.ru.md) — `math\filter`.
-- [Аппроксимация](math-fit.ru.md) — `math\fit`.
-- [Численное интегрирование](math-integrate.ru.md) — `math\integrate`.
-- [Линейная алгебра](math-linear.ru.md) — `math\linear`.
-- [Дифференциальные уравнения](math-ode.ru.md) — `math\ode`.
-- [Оптимизация](math-optimize.ru.md) — `math\optimize`.
-- [Сплайны](math-spline.ru.md) — `math\spline`.
-- [Преобразования сигналов](math-transform.ru.md) — `math\transform`.
+- [Фильтры](math-filter.ru.md) — `math.filter`.
+- [Аппроксимация](math-fit.ru.md) — `math.fit`.
+- [Численное интегрирование](math-integrate.ru.md) — `math.integrate`.
+- [Линейная алгебра](math-linear.ru.md) — `math.linear`.
+- [Дифференциальные уравнения](math-ode.ru.md) — `math.ode`.
+- [Оптимизация](math-optimize.ru.md) — `math.optimize`.
+- [Сплайны](math-spline.ru.md) — `math.spline`.
+- [Преобразования сигналов](math-transform.ru.md) — `math.transform`.
 
 ## Стандартные методы
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`math\argMax`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L90) | `argMax(items)` | Вернуть индекс первого максимального значения, считая с нуля. |
-| [`math\argMin`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L82) | `argMin(items)` | Вернуть индекс первого минимального значения, считая с нуля. |
-| [`math\clamp`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L141) | `clamp(value, lower, upper)` | Ограничить значение включительным интервалом; обратные границы дают NumericDomain. |
-| [`math\divMod`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L187) | `divMod(dividend, divisor)` | Вернуть точное целочисленное частное с округлением вниз и остаток со знаком делителя. |
-| [`math\extrema`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L98) | `extrema(items)` | Вернуть пару исходных минимального и максимального значений. |
-| [`math\gcd`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L159) | `gcd(first, second)` | Вычислить точный неотрицательный наибольший общий делитель; для двух нулей результат 0. |
-| [`math\lcm`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L174) | `lcm(first, second)` | Вычислить точное неотрицательное наименьшее общее кратное; нулевой вход даёт 0. |
-| [`math\max`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L124) | `max(first, second)` | Выбрать большее из двух значений; при равенстве сохранить первое. |
-| [`math\maximum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L74) | `maximum(items)` | Вернуть первое максимальное значение; пустой источник даёт SequenceSize. |
-| [`math\min`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L117) | `min(first, second)` | Выбрать меньшее из двух значений; при равенстве сохранить первое. |
-| [`math\minMax`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L131) | `minMax(first, second)` | Вернуть два исходных значения в неубывающем порядке. |
-| [`math\minimum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L66) | `minimum(items)` | Вернуть первое минимальное значение; пустой источник даёт SequenceSize. |
-| [`math\product`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L38) | `product(items, initial)` | Перемножить числовые элементы с начальной записью `initial`. По умолчанию `initial` — `(1 record)`, указатель на `{int 1}`; см. [`call\record`](call.ru.md). |
-| [`math\sign`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L150) | `sign(value)` | Вернуть int -1, 0 или 1 по знаку упорядоченного числового значения. |
-| [`math\sum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L30) | `sum(items, initial)` | Сложить числовые элементы с начальной записью `initial`. По умолчанию `initial` — `(0 record)`, указатель на `{int 0}`; см. [`call\record`](call.ru.md). |
+| [`math.argMax`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L90) | `argMax(items)` | Вернуть индекс первого максимального значения, считая с нуля. |
+| [`math.argMin`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L82) | `argMin(items)` | Вернуть индекс первого минимального значения, считая с нуля. |
+| [`math.clamp`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L141) | `clamp(value, lower, upper)` | Ограничить значение включительным интервалом; обратные границы дают NumericDomain. |
+| [`math.divMod`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L187) | `divMod(dividend, divisor)` | Вернуть точное целочисленное частное с округлением вниз и остаток со знаком делителя. |
+| [`math.extrema`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L98) | `extrema(items)` | Вернуть пару исходных минимального и максимального значений. |
+| [`math.gcd`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L159) | `gcd(first, second)` | Вычислить точный неотрицательный наибольший общий делитель; для двух нулей результат 0. |
+| [`math.lcm`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L174) | `lcm(first, second)` | Вычислить точное неотрицательное наименьшее общее кратное; нулевой вход даёт 0. |
+| [`math.max`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L124) | `max(first, second)` | Выбрать большее из двух значений; при равенстве сохранить первое. |
+| [`math.maximum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L74) | `maximum(items)` | Вернуть первое максимальное значение; пустой источник даёт SequenceSize. |
+| [`math.min`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L117) | `min(first, second)` | Выбрать меньшее из двух значений; при равенстве сохранить первое. |
+| [`math.minMax`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L131) | `minMax(first, second)` | Вернуть два исходных значения в неубывающем порядке. |
+| [`math.minimum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L66) | `minimum(items)` | Вернуть первое минимальное значение; пустой источник даёт SequenceSize. |
+| [`math.product`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L38) | `product(items, initial)` | Перемножить числовые элементы с начальной записью `initial`. По умолчанию `initial` — `(1 record)`, указатель на `{int 1}`; см. [`call\record`](call.ru.md). |
+| [`math.sign`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L150) | `sign(value)` | Вернуть int -1, 0 или 1 по знаку упорядоченного числового значения. |
+| [`math.sum`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx#L30) | `sum(items, initial)` | Сложить числовые элементы с начальной записью `initial`. По умолчанию `initial` — `(0 record)`, указатель на `{int 0}`; см. [`call\record`](call.ru.md). |
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 
@@ -107,12 +107,12 @@ SqrtExampleClient:
 
 **Аргументы:** `v`, `x` — Порядок `v` и вещественный аргумент `x` функции Struve.
 
-- [`math\struve`](../../docs/core_catalog/bindings/math.lm2#L220)
+- [`math.struve`](../../docs/core_catalog/bindings/math.lm2#L220)
 
   **Форма вызова [`lmx_cephes_struve`](../../docs/core_catalog/bindings/math.lm2#L220):**
 
   ```lm2
-  math\cephes\struve(input_v input_x)
+  math.cephes\struve(input_v input_x)
   ```
 
   <a id="worked-capi_e6aa6da07e327a33"></a>
@@ -121,7 +121,7 @@ SqrtExampleClient:
   Измерим отклонение результата `struve` от опорного значения `reference`.
 
   ```lm2
-  double: observed := math\cephes\struve(v x), difference := observed - reference
+  double: observed := math.cephes\struve(v x), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -144,7 +144,7 @@ SqrtExampleClient:
 | `x` | Число для проверки конечности, NaN или знака. В `copysign` из `x` берётся модуль. |
 | `y` | В `copysign` из `y` берётся знак результата. |
 
-- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L37788)
+- [`math.copysign`](../../docs/core_catalog/bindings/math.lm2#L37788)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
 
@@ -153,7 +153,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L37788):**
 
   ```lm2
-  math\sdl\copysign(input_x input_y)
+  math.sdl\copysign(input_x input_y)
   ```
 
   <a id="worked-capi_ed9461aaa7f3b238"></a>
@@ -166,7 +166,7 @@ SqrtExampleClient:
       return: double
       run:
           double: speed := 4.5, direction := -1.0
-          return: math\sdl\copysign(speed direction)
+          return: math.sdl\copysign(speed direction)
   ```
 
   Проекция скорости на ось равна −4,5 м/с.
@@ -199,7 +199,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_copysign](https://wiki.libsdl.org/SDL3/SDL_copysign) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L37968)
+- [`math.copysignf`](../../docs/core_catalog/bindings/math.lm2#L37968)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
 
@@ -208,7 +208,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L37968):**
 
   ```lm2
-  math\sdl\copysignf(input_x input_y)
+  math.sdl\copysignf(input_x input_y)
   ```
 
   <details>
@@ -239,7 +239,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_copysignf](https://wiki.libsdl.org/SDL3/SDL_copysignf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L37758)
+- [`math.isinf`](../../docs/core_catalog/bindings/math.lm2#L37758)
 
   Возвращает значение, равное бесконечности.
 
@@ -248,7 +248,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L37758):**
 
   ```lm2
-  math\sdl\isinf(input_x)
+  math.sdl\isinf(input_x)
   ```
 
   <details>
@@ -270,7 +270,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isinf](https://wiki.libsdl.org/SDL3/SDL_isinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L37938)
+- [`math.isinff`](../../docs/core_catalog/bindings/math.lm2#L37938)
 
   Возвращает значение, равное бесконечности.
 
@@ -279,7 +279,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L37938):**
 
   ```lm2
-  math\sdl\isinff(input_x)
+  math.sdl\isinff(input_x)
   ```
 
   <details>
@@ -301,7 +301,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isinff](https://wiki.libsdl.org/SDL3/SDL_isinff) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L37765)
+- [`math.isnan`](../../docs/core_catalog/bindings/math.lm2#L37765)
 
   Возвращает значение, является ли значение NaN.
 
@@ -310,7 +310,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L37765):**
 
   ```lm2
-  math\sdl\isnan(input_x)
+  math.sdl\isnan(input_x)
   ```
 
   <a id="worked-capi_44585ec9065a82ba"></a>
@@ -323,7 +323,7 @@ SqrtExampleClient:
       return: int
       run:
           double: sample := 0.0
-          return: math\sdl\isnan(sample)
+          return: math.sdl\isnan(sample)
   ```
 
   Функция возвращает 0. Число 0,0 можно учитывать в расчёте.
@@ -347,7 +347,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isnan](https://wiki.libsdl.org/SDL3/SDL_isnan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L37945)
+- [`math.isnanf`](../../docs/core_catalog/bindings/math.lm2#L37945)
 
   Возвращает значение, является ли значение NaN.
 
@@ -356,7 +356,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L37945):**
 
   ```lm2
-  math\sdl\isnanf(input_x)
+  math.sdl\isnanf(input_x)
   ```
 
   <details>
@@ -378,12 +378,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isnanf](https://wiki.libsdl.org/SDL3/SDL_isnanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L474)
+- [`math.isfinite`](../../docs/core_catalog/bindings/math.lm2#L474)
 
   **Форма вызова [`lmx_cephes_isfinite`](../../docs/core_catalog/bindings/math.lm2#L474):**
 
   ```lm2
-  math\cephes\isfinite(input_x)
+  math.cephes\isfinite(input_x)
   ```
 
   <a id="worked-capi_df723c3806466f09"></a>
@@ -396,7 +396,7 @@ SqrtExampleClient:
       return: int
       run:
           double: reading := 23.5
-          return: math\cephes\isfinite(reading)
+          return: math.cephes\isfinite(reading)
   ```
 
   Ненулевой результат означает, что значение конечно.
@@ -409,12 +409,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L479)
+- [`math.cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L479)
 
   **Форма вызова [`lmx_cephes_isnan`](../../docs/core_catalog/bindings/math.lm2#L479):**
 
   ```lm2
-  math\cephes\isnan(input_x)
+  math.cephes\isnan(input_x)
   ```
 
   **Реализация C:** [isnan.c:119 (isnan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-119)
@@ -425,12 +425,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L484)
+- [`math.signbit`](../../docs/core_catalog/bindings/math.lm2#L484)
 
   **Форма вызова [`lmx_cephes_signbit`](../../docs/core_catalog/bindings/math.lm2#L484):**
 
   ```lm2
-  math\cephes\signbit(input_x)
+  math.cephes\signbit(input_x)
   ```
 
   **Реализация C:** [isnan.c:78 (signbit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-78)
@@ -451,7 +451,7 @@ SqrtExampleClient:
 | `a`, `b` | Целочисленные делимое `a` и делитель `b`; формы `div` возвращают частное и остаток. |
 | `aa`, `bb`, `xx`, `yy0` | `aa` и `bb` — положительные параметры beta-распределения; `xx` — точка [0, 1] для `incbet`, `yy0` — вероятность [0, 1] для обратной `incbi`. |
 
-- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L38009)
+- [`math.abs`](../../docs/core_catalog/bindings/math.lm2#L38009)
 
   Вычислите абсолютное значение `x`.
 
@@ -460,7 +460,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L38009):**
 
   ```lm2
-  math\sdl\abs(input_x)
+  math.sdl\abs(input_x)
   ```
 
   <a id="worked-capi_5fb4d4a0b7cbe300"></a>
@@ -473,7 +473,7 @@ SqrtExampleClient:
       return: int
       run:
           int: difference := -7
-          return: math\sdl\abs(difference)
+          return: math.sdl\abs(difference)
   ```
 
   Пройдено семь этажей.
@@ -495,7 +495,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: abs (связанная операция C)](https://devdocs.io/c/numeric/math/abs) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_abs](https://wiki.libsdl.org/SDL3/SDL_abs) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L37691)
+- [`math.fabs`](../../docs/core_catalog/bindings/math.lm2#L37691)
 
   Вычислите абсолютное значение `x`.
 
@@ -504,7 +504,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L37691):**
 
   ```lm2
-  math\sdl\fabs(input_x)
+  math.sdl\fabs(input_x)
   ```
 
   <a id="worked-capi_e6199f465e4bc162"></a>
@@ -517,7 +517,7 @@ SqrtExampleClient:
       return: double
       run:
           double: coordinate := -2.75
-          return: math\sdl\fabs(coordinate)
+          return: math.sdl\fabs(coordinate)
   ```
 
   Расстояние до начала координат равно 2,75 м.
@@ -547,7 +547,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: fabs (связанная операция C)](https://devdocs.io/c/numeric/math/fabs) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fabs](https://wiki.libsdl.org/SDL3/SDL_fabs) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L37871)
+- [`math.fabsf`](../../docs/core_catalog/bindings/math.lm2#L37871)
 
   Вычислите абсолютное значение `x`.
 
@@ -556,7 +556,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L37871):**
 
   ```lm2
-  math\sdl\fabsf(input_x)
+  math.sdl\fabsf(input_x)
   ```
 
   <details>
@@ -584,7 +584,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fabsf](https://wiki.libsdl.org/SDL3/SDL_fabsf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L37796)
+- [`math.fmod`](../../docs/core_catalog/bindings/math.lm2#L37796)
 
   Вернуть остаток с плавающей запятой от `x / y`.
 
@@ -593,7 +593,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L37796):**
 
   ```lm2
-  math\sdl\fmod(input_x input_y)
+  math.sdl\fmod(input_x input_y)
   ```
 
   <a id="worked-capi_611bc1b2246ea11b"></a>
@@ -606,7 +606,7 @@ SqrtExampleClient:
       return: double
       run:
           double: elapsed := 53.5, period := 24.0
-          return: math\sdl\fmod(elapsed period)
+          return: math.sdl\fmod(elapsed period)
   ```
 
   После двух полных суток остаётся 5,5 часа, то есть половина шестого утра.
@@ -644,7 +644,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fmod](https://wiki.libsdl.org/SDL3/SDL_fmod) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L37976)
+- [`math.fmodf`](../../docs/core_catalog/bindings/math.lm2#L37976)
 
   Вернуть остаток с плавающей запятой от `x / y`.
 
@@ -653,7 +653,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L37976):**
 
   ```lm2
-  math\sdl\fmodf(input_x input_y)
+  math.sdl\fmodf(input_x input_y)
   ```
 
   <details>
@@ -689,7 +689,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fmodf](https://wiki.libsdl.org/SDL3/SDL_fmodf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L38037)
+- [`math.modf`](../../docs/core_catalog/bindings/math.lm2#L38037)
 
   Разделить `x` на целую и дробную части
 
@@ -698,7 +698,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L38037):**
 
   ```lm2
-  math\sdl\modf(input_x input_y)
+  math.sdl\modf(input_x input_y)
   ```
 
   <details>
@@ -724,7 +724,7 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_modf](https://wiki.libsdl.org/SDL3/SDL_modf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L38065)
+- [`math.modff`](../../docs/core_catalog/bindings/math.lm2#L38065)
 
   Разделить `x` на целую и дробную части
 
@@ -733,7 +733,7 @@ SqrtExampleClient:
   **Форма вызова [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L38065):**
 
   ```lm2
-  math\sdl\modff(input_x input_y)
+  math.sdl\modff(input_x input_y)
   ```
 
   <details>
@@ -759,12 +759,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_modff](https://wiki.libsdl.org/SDL3/SDL_modff) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L325)
+- [`math.cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L325)
 
   **Форма вызова [`lmx_cephes_fabs`](../../docs/core_catalog/bindings/math.lm2#L325):**
 
   ```lm2
-  math\cephes\fabs(input_x)
+  math.cephes\fabs(input_x)
   ```
 
   **Реализация C:** [fabs.c:32 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=ru#line-32)
@@ -775,12 +775,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: fabs (связанная операция C)](https://devdocs.io/c/numeric/math/fabs) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L56)
+- [`math.incbet`](../../docs/core_catalog/bindings/math.lm2#L56)
 
   **Форма вызова [`lmx_cephes_incbet`](../../docs/core_catalog/bindings/math.lm2#L56):**
 
   ```lm2
-  math\cephes\incbet(input_aa input_bb input_xx)
+  math.cephes\incbet(input_aa input_bb input_xx)
   ```
 
   **Реализация C:** [incbet.c:90 (incbet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=ru#line-90)
@@ -791,12 +791,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L67)
+- [`math.incbi`](../../docs/core_catalog/bindings/math.lm2#L67)
 
   **Форма вызова [`lmx_cephes_incbi`](../../docs/core_catalog/bindings/math.lm2#L67):**
 
   ```lm2
-  math\cephes\incbi(input_aa input_bb input_yy0)
+  math.cephes\incbi(input_aa input_bb input_yy0)
   ```
 
   **Реализация C:** [incbi.c:62 (incbi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=ru#line-62)
@@ -807,12 +807,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1331)
+- [`math.lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1331)
 
   **Пример LMX:**
 
   ```lm2
-  math\ea_libc\lmx_ea_abs(-17)
+  math.ea_libc\lmx_ea_abs(-17)
   ```
 
   Ожидаемый результат — `17`.
@@ -820,7 +820,7 @@ SqrtExampleClient:
   **Форма вызова [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1331):**
 
   ```lm2
-  math\ea_libc\lmx_ea_abs(input_value)
+  math.ea_libc\lmx_ea_abs(input_value)
   ```
 
   **Реализация C:** [abs.c:32 (abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32)
@@ -831,12 +831,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1322)
+- [`math.lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1322)
 
   **Форма вызова [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1322):**
 
   ```lm2
-  math\ea_libc\lmx_ea_div(input_a input_b)
+  math.ea_libc\lmx_ea_div(input_a input_b)
   ```
 
   **Реализация C:** [div.c:35 (div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=ru#line-35)
@@ -847,12 +847,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1289)
+- [`math.lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1289)
 
   **Форма вызова [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1289):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fabs(input_value)
+  math.ea_libc\lmx_ea_fabs(input_value)
   ```
 
   **Реализация C:** [fabs.c:4 (fabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=ru#line-4)
@@ -863,12 +863,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1299)
+- [`math.lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1299)
 
   **Форма вызова [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1299):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fabsf(input_value)
+  math.ea_libc\lmx_ea_fabsf(input_value)
   ```
 
   **Реализация C:** [fabsf.c:4 (fabsf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=ru#line-4)
@@ -879,12 +879,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1356)
+- [`math.lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1356)
 
   **Форма вызова [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1356):**
 
   ```lm2
-  math\ea_libc\lmx_ea_imaxabs(input_value)
+  math.ea_libc\lmx_ea_imaxabs(input_value)
   ```
 
   **Реализация C:** [imaxabs.c:29 (imaxabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=ru#line-29)
@@ -895,12 +895,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1347)
+- [`math.lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1347)
 
   **Форма вызова [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1347):**
 
   ```lm2
-  math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
+  math.ea_libc\lmx_ea_imaxdiv(input_a input_b)
   ```
 
   **Реализация C:** [imaxdiv.c:30 (imaxdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=ru#line-30)
@@ -911,12 +911,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1376)
+- [`math.lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1376)
 
   **Форма вызова [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1376):**
 
   ```lm2
-  math\ea_libc\lmx_ea_labs(input_value)
+  math.ea_libc\lmx_ea_labs(input_value)
   ```
 
   **Реализация C:** [labs.c:32 (labs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=ru#line-32)
@@ -927,12 +927,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1367)
+- [`math.lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1367)
 
   **Форма вызова [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1367):**
 
   ```lm2
-  math\ea_libc\lmx_ea_ldiv(input_a input_b)
+  math.ea_libc\lmx_ea_ldiv(input_a input_b)
   ```
 
   **Реализация C:** [ldiv.c:35 (ldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=ru#line-35)
@@ -943,12 +943,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1405)
+- [`math.lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1405)
 
   **Форма вызова [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1405):**
 
   ```lm2
-  math\ea_libc\lmx_ea_llabs(input_value)
+  math.ea_libc\lmx_ea_llabs(input_value)
   ```
 
   **Реализация C:** [llabs.c:29 (llabs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=ru#line-29)
@@ -959,12 +959,12 @@ SqrtExampleClient:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1396)
+- [`math.lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1396)
 
   **Форма вызова [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1396):**
 
   ```lm2
-  math\ea_libc\lmx_ea_lldiv(input_a input_b)
+  math.ea_libc\lmx_ea_lldiv(input_a input_b)
   ```
 
   **Реализация C:** [lldiv.c:30 (lldiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=ru#line-30)
@@ -985,7 +985,7 @@ DistanceFromOrigin:
     return: int
     run:
         int: coordinate := -17
-        return: math\ea_libc\lmx_ea_abs(coordinate)
+        return: math.ea_libc\lmx_ea_abs(coordinate)
 ```
 
 Модуль числа равен 17. Точка в позиции 17 находится на том же расстоянии.
@@ -1001,7 +1001,7 @@ DistanceFromOrigin:
 
 **Аргументы:** `value`, `x` — Целочисленное слово: функция подсчитывает биты либо находит ближайшую степень двойки.
 
-- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L37637)
+- [`math.HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L37637)
 
   Определите, имеет ли unsigned значение 32-bit ровно один установленный bit.
 
@@ -1010,7 +1010,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L37637):**
 
   ```lm2
-  math\sdl\HasExactlyOneBitSet32(input_x)
+  math.sdl\HasExactlyOneBitSet32(input_x)
   ```
 
   <a id="worked-capi_26e10e247ede6e87"></a>
@@ -1020,7 +1020,7 @@ DistanceFromOrigin:
 
   ```lm2
   int: matches := 0
-  native_bool: flag := math\sdl\HasExactlyOneBitSet32(x)
+  native_bool: flag := math.sdl\HasExactlyOneBitSet32(x)
   if: flag
       matches += 1
   ```
@@ -1048,7 +1048,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasExactlyOneBitSet32](https://wiki.libsdl.org/SDL3/SDL_HasExactlyOneBitSet32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37626)
+- [`math.MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37626)
 
   Получите index старшего (установленного) bit в битовом номере 32.
 
@@ -1057,7 +1057,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37626):**
 
   ```lm2
-  math\sdl\MostSignificantBitIndex32(input_x)
+  math.sdl\MostSignificantBitIndex32(input_x)
   ```
 
   <details>
@@ -1081,12 +1081,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_MostSignificantBitIndex32](https://wiki.libsdl.org/SDL3/SDL_MostSignificantBitIndex32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1336)
+- [`math.lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1336)
 
   **Форма вызова [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1336):**
 
   ```lm2
-  math\ea_libc\lmx_ea_fls(input_value)
+  math.ea_libc\lmx_ea_fls(input_value)
   ```
 
   **Реализация C — варианты исходников:** [fls.c:36 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-36) · [fls.c:66 (fls)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-66)
@@ -1097,12 +1097,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1385)
+- [`math.lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1385)
 
   **Форма вызова [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1385):**
 
   ```lm2
-  math\ea_libc\lmx_ea_flsl(input_value)
+  math.ea_libc\lmx_ea_flsl(input_value)
   ```
 
   **Реализация C — варианты исходников:** [flsl.c:36 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-36) · [flsl.c:66 (flsl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-66)
@@ -1113,12 +1113,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1414)
+- [`math.lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1414)
 
   **Форма вызова [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1414):**
 
   ```lm2
-  math\ea_libc\lmx_ea_flsll(input_value)
+  math.ea_libc\lmx_ea_flsll(input_value)
   ```
 
   **Реализация C — варианты исходников:** [flsll.c:36 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-36) · [flsll.c:66 (flsll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-66)
@@ -1139,7 +1139,7 @@ DistanceFromOrigin:
 | `x` | Округляемое число. |
 | `n`, `pw2` | Целый показатель степени двойки в `ldexp`: результат равен `x × 2^n`. |
 
-- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L37670)
+- [`math.ceil`](../../docs/core_catalog/bindings/math.lm2#L37670)
 
   Вычислите потолок `x`.
 
@@ -1148,7 +1148,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L37670):**
 
   ```lm2
-  math\sdl\ceil(input_x)
+  math.sdl\ceil(input_x)
   ```
 
   <a id="worked-capi_917272fa6c63ad0c"></a>
@@ -1161,7 +1161,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: boxes := 4.2
-          return: math\sdl\ceil(boxes)
+          return: math.sdl\ceil(boxes)
   ```
 
   Пятой коробки хватит для оставшейся части заказа.
@@ -1197,7 +1197,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: ceil (связанная операция C)](https://devdocs.io/c/numeric/math/ceil) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ceil](https://wiki.libsdl.org/SDL3/SDL_ceil) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L37850)
+- [`math.ceilf`](../../docs/core_catalog/bindings/math.lm2#L37850)
 
   Вычислите потолок `x`.
 
@@ -1206,7 +1206,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L37850):**
 
   ```lm2
-  math\sdl\ceilf(input_x)
+  math.sdl\ceilf(input_x)
   ```
 
   <details>
@@ -1240,7 +1240,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ceilf](https://wiki.libsdl.org/SDL3/SDL_ceilf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L37698)
+- [`math.floor`](../../docs/core_catalog/bindings/math.lm2#L37698)
 
   Вычислите пол `x`.
 
@@ -1249,7 +1249,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L37698):**
 
   ```lm2
-  math\sdl\floor(input_x)
+  math.sdl\floor(input_x)
   ```
 
   <a id="worked-capi_b9f89a07fda81d6d"></a>
@@ -1262,7 +1262,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: hours := 3.75
-          return: math\sdl\floor(hours)
+          return: math.sdl\floor(hours)
   ```
 
   Полностью прошли три часа.
@@ -1298,7 +1298,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_floor](https://wiki.libsdl.org/SDL3/SDL_floor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L37878)
+- [`math.floorf`](../../docs/core_catalog/bindings/math.lm2#L37878)
 
   Вычислите пол `x`.
 
@@ -1307,7 +1307,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L37878):**
 
   ```lm2
-  math\sdl\floorf(input_x)
+  math.sdl\floorf(input_x)
   ```
 
   <details>
@@ -1341,7 +1341,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_floorf](https://wiki.libsdl.org/SDL3/SDL_floorf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L37776)
+- [`math.lround`](../../docs/core_catalog/bindings/math.lm2#L37776)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
 
@@ -1350,7 +1350,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L37776):**
 
   ```lm2
-  math\sdl\lround(input_x)
+  math.sdl\lround(input_x)
   ```
 
   <details>
@@ -1384,7 +1384,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_lround](https://wiki.libsdl.org/SDL3/SDL_lround) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L37956)
+- [`math.lroundf`](../../docs/core_catalog/bindings/math.lm2#L37956)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
 
@@ -1393,7 +1393,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L37956):**
 
   ```lm2
-  math\sdl\lroundf(input_x)
+  math.sdl\lroundf(input_x)
   ```
 
   <details>
@@ -1427,7 +1427,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_lroundf](https://wiki.libsdl.org/SDL3/SDL_lroundf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L37719)
+- [`math.round`](../../docs/core_catalog/bindings/math.lm2#L37719)
 
   Округлите `x` до ближайшего integer.
 
@@ -1436,7 +1436,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L37719):**
 
   ```lm2
-  math\sdl\round(input_x)
+  math.sdl\round(input_x)
   ```
 
   <a id="worked-capi_b0647afa0df71da8"></a>
@@ -1449,7 +1449,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: coordinate := 12.7
-          return: math\sdl\round(coordinate)
+          return: math.sdl\round(coordinate)
   ```
 
   Ближайший узел имеет координату 13.
@@ -1485,7 +1485,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_round](https://wiki.libsdl.org/SDL3/SDL_round) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L37899)
+- [`math.roundf`](../../docs/core_catalog/bindings/math.lm2#L37899)
 
   Округлите `x` до ближайшего integer.
 
@@ -1494,7 +1494,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L37899):**
 
   ```lm2
-  math\sdl\roundf(input_x)
+  math.sdl\roundf(input_x)
   ```
 
   <details>
@@ -1528,7 +1528,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_roundf](https://wiki.libsdl.org/SDL3/SDL_roundf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L38023)
+- [`math.scalbn`](../../docs/core_catalog/bindings/math.lm2#L38023)
 
   Масштабируйте `x` на целую степень двойки.
 
@@ -1537,7 +1537,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L38023):**
 
   ```lm2
-  math\sdl\scalbn(input_x input_n)
+  math.sdl\scalbn(input_x input_n)
   ```
 
   <a id="worked-capi_93f288959ec9b25e"></a>
@@ -1551,7 +1551,7 @@ DistanceFromOrigin:
       run:
           double: width := 640.0
           int: exponent := -2
-          return: math\sdl\scalbn(width exponent)
+          return: math.sdl\scalbn(width exponent)
   ```
 
   Вместо 640 пикселей ширина составит 160 пикселей.
@@ -1584,7 +1584,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_scalbn](https://wiki.libsdl.org/SDL3/SDL_scalbn) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38051)
+- [`math.scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38051)
 
   Масштабируйте `x` на целую степень двойки.
 
@@ -1593,7 +1593,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38051):**
 
   ```lm2
-  math\sdl\scalbnf(input_x input_n)
+  math.sdl\scalbnf(input_x input_n)
   ```
 
   <details>
@@ -1624,7 +1624,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_scalbnf](https://wiki.libsdl.org/SDL3/SDL_scalbnf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L37747)
+- [`math.trunc`](../../docs/core_catalog/bindings/math.lm2#L37747)
 
   Усеките `x` до integer.
 
@@ -1633,7 +1633,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L37747):**
 
   ```lm2
-  math\sdl\trunc(input_x)
+  math.sdl\trunc(input_x)
   ```
 
   <a id="worked-capi_eddaa15f2df2010e"></a>
@@ -1646,7 +1646,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: displacement := -3.8
-          return: math\sdl\trunc(displacement)
+          return: math.sdl\trunc(displacement)
   ```
 
   При отбрасывании дробной части получаем −3.
@@ -1683,7 +1683,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: trunc (связанная операция C)](https://devdocs.io/c/numeric/math/trunc) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_trunc](https://wiki.libsdl.org/SDL3/SDL_trunc) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L37927)
+- [`math.truncf`](../../docs/core_catalog/bindings/math.lm2#L37927)
 
   Усеките `x` до integer.
 
@@ -1692,7 +1692,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L37927):**
 
   ```lm2
-  math\sdl\truncf(input_x)
+  math.sdl\truncf(input_x)
   ```
 
   <details>
@@ -1727,12 +1727,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_truncf](https://wiki.libsdl.org/SDL3/SDL_truncf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L265)
+- [`math.cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L265)
 
   **Форма вызова [`lmx_cephes_ceil`](../../docs/core_catalog/bindings/math.lm2#L265):**
 
   ```lm2
-  math\cephes\ceil(input_x)
+  math.cephes\ceil(input_x)
   ```
 
   **Реализация C:** [floor.c:109 (ceil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-109)
@@ -1743,12 +1743,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: ceil (связанная операция C)](https://devdocs.io/c/numeric/math/ceil) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L330)
+- [`math.cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L330)
 
   **Форма вызова [`lmx_cephes_floor`](../../docs/core_catalog/bindings/math.lm2#L330):**
 
   ```lm2
-  math\cephes\floor(input_x)
+  math.cephes\floor(input_x)
   ```
 
   **Реализация C:** [floor.c:166 (floor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-166)
@@ -1759,12 +1759,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L695)
+- [`math.frexp`](../../docs/core_catalog/bindings/math.lm2#L695)
 
   **Форма вызова [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L695):**
 
   ```lm2
-  math\cephes\frexp(input_x input_pw2)
+  math.cephes\frexp(input_x input_pw2)
   ```
 
   **Реализация C:** [floor.c:252 (frexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-252)
@@ -1775,12 +1775,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L622)
+- [`math.ldexp`](../../docs/core_catalog/bindings/math.lm2#L622)
 
   **Форма вызова [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L622):**
 
   ```lm2
-  math\cephes\ldexp(input_x input_pw2)
+  math.cephes\ldexp(input_x input_pw2)
   ```
 
   <a id="worked-capi_5a478906bb005183"></a>
@@ -1794,7 +1794,7 @@ DistanceFromOrigin:
       run:
           double: fraction := 0.75
           int: shift := 4
-          return: math\cephes\ldexp(fraction shift)
+          return: math.cephes\ldexp(fraction shift)
   ```
 
   Результат равен 12.
@@ -1807,12 +1807,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L420)
+- [`math.cephes\round`](../../docs/core_catalog/bindings/math.lm2#L420)
 
   **Форма вызова [`lmx_cephes_round`](../../docs/core_catalog/bindings/math.lm2#L420):**
 
   ```lm2
-  math\cephes\round(input_x)
+  math.cephes\round(input_x)
   ```
 
   **Реализация C:** [round.c:42 (round)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=ru#line-42)
@@ -1832,7 +1832,7 @@ DistanceFromOrigin:
 | `y` | В `atan2(y, x)` — координата y; в `hypot(x, y)` — длина второго катета. |
 | `d`, `m`, `s` | Градусы, угловые минуты и секунды для перевода в радианы методом `radian`. |
 
-- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L37649)
+- [`math.acos`](../../docs/core_catalog/bindings/math.lm2#L37649)
 
   Вычислите арккосинус `x`.
 
@@ -1841,7 +1841,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L37649):**
 
   ```lm2
-  math\sdl\acos(input_x)
+  math.sdl\acos(input_x)
   ```
 
   <a id="worked-capi_ee6b6391b1d342b7"></a>
@@ -1854,7 +1854,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: cosine := 0.0
-          return: math\sdl\acos(cosine)
+          return: math.sdl\acos(cosine)
   ```
 
   Получаем π/2 радиана. Направления перпендикулярны.
@@ -1890,7 +1890,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: acos (связанная операция C)](https://devdocs.io/c/numeric/math/acos) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_acos](https://wiki.libsdl.org/SDL3/SDL_acos) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L37829)
+- [`math.acosf`](../../docs/core_catalog/bindings/math.lm2#L37829)
 
   Вычислите арккосинус `x`.
 
@@ -1899,7 +1899,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L37829):**
 
   ```lm2
-  math\sdl\acosf(input_x)
+  math.sdl\acosf(input_x)
   ```
 
   <details>
@@ -1933,7 +1933,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_acosf](https://wiki.libsdl.org/SDL3/SDL_acosf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L37656)
+- [`math.asin`](../../docs/core_catalog/bindings/math.lm2#L37656)
 
   Вычислите арксинус `x`.
 
@@ -1942,7 +1942,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L37656):**
 
   ```lm2
-  math\sdl\asin(input_x)
+  math.sdl\asin(input_x)
   ```
 
   <a id="worked-capi_ff02207003697789"></a>
@@ -1955,7 +1955,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: ratio := 0.5
-          return: math\sdl\asin(ratio)
+          return: math.sdl\asin(ratio)
   ```
 
   Угол равен π/6 радиана, или 30°.
@@ -1991,7 +1991,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: asin (связанная операция C)](https://devdocs.io/c/numeric/math/asin) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_asin](https://wiki.libsdl.org/SDL3/SDL_asin) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L37836)
+- [`math.asinf`](../../docs/core_catalog/bindings/math.lm2#L37836)
 
   Вычислите арксинус `x`.
 
@@ -2000,7 +2000,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L37836):**
 
   ```lm2
-  math\sdl\asinf(input_x)
+  math.sdl\asinf(input_x)
   ```
 
   <details>
@@ -2034,7 +2034,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_asinf](https://wiki.libsdl.org/SDL3/SDL_asinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L37663)
+- [`math.atan`](../../docs/core_catalog/bindings/math.lm2#L37663)
 
   Вычислить арктангенс `x`.
 
@@ -2043,7 +2043,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L37663):**
 
   ```lm2
-  math\sdl\atan(input_x)
+  math.sdl\atan(input_x)
   ```
 
   <a id="worked-capi_8373998da5266bba"></a>
@@ -2056,7 +2056,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: gradient := 1.0
-          return: math\sdl\atan(gradient)
+          return: math.sdl\atan(gradient)
   ```
 
   Это π/4 радиана, или 45°.
@@ -2096,7 +2096,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: atan (связанная операция C)](https://devdocs.io/c/numeric/math/atan) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan](https://wiki.libsdl.org/SDL3/SDL_atan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L37817)
+- [`math.atan2`](../../docs/core_catalog/bindings/math.lm2#L37817)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
 
@@ -2105,7 +2105,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L37817):**
 
   ```lm2
-  math\sdl\atan2(input_y input_x)
+  math.sdl\atan2(input_y input_x)
   ```
 
   <a id="worked-capi_7c1b6e066586510d"></a>
@@ -2118,7 +2118,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: vertical := 1.0, horizontal := 1.0
-          return: math\sdl\atan2(vertical horizontal)
+          return: math.sdl\atan2(vertical horizontal)
   ```
 
   Угол с горизонталью равен π/4, примерно 0,7854 радиана.
@@ -2156,7 +2156,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: atan2 (связанная операция C)](https://devdocs.io/c/numeric/math/atan2) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan2](https://wiki.libsdl.org/SDL3/SDL_atan2) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L37997)
+- [`math.atan2f`](../../docs/core_catalog/bindings/math.lm2#L37997)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
 
@@ -2165,7 +2165,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L37997):**
 
   ```lm2
-  math\sdl\atan2f(input_y input_x)
+  math.sdl\atan2f(input_y input_x)
   ```
 
   <details>
@@ -2201,7 +2201,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan2f](https://wiki.libsdl.org/SDL3/SDL_atan2f) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L37843)
+- [`math.atanf`](../../docs/core_catalog/bindings/math.lm2#L37843)
 
   Вычислить арктангенс `x`.
 
@@ -2210,7 +2210,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L37843):**
 
   ```lm2
-  math\sdl\atanf(input_x)
+  math.sdl\atanf(input_x)
   ```
 
   <details>
@@ -2246,7 +2246,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atanf](https://wiki.libsdl.org/SDL3/SDL_atanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L37677)
+- [`math.cos`](../../docs/core_catalog/bindings/math.lm2#L37677)
 
   Вычислите косинус `x`.
 
@@ -2255,7 +2255,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L37677):**
 
   ```lm2
-  math\sdl\cos(input_x)
+  math.sdl\cos(input_x)
   ```
 
   <a id="worked-capi_05ceb9666eb3abe4"></a>
@@ -2264,7 +2264,7 @@ DistanceFromOrigin:
   Луч длиной 8 м наклонён на 60°. Найдём его горизонтальную проекцию, передав угол в радианах.
 
   ```lm2
-  double: angle := 1.0471975512, metres := 8.0 * math\sdl\cos(angle)
+  double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
   ```
 
   Косинус угла равен 0,5. Проекция составит 4 м.
@@ -2298,7 +2298,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: cos (связанная операция C)](https://devdocs.io/c/numeric/math/cos) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_cos](https://wiki.libsdl.org/SDL3/SDL_cos) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L37857)
+- [`math.cosf`](../../docs/core_catalog/bindings/math.lm2#L37857)
 
   Вычислите косинус `x`.
 
@@ -2307,7 +2307,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L37857):**
 
   ```lm2
-  math\sdl\cosf(input_x)
+  math.sdl\cosf(input_x)
   ```
 
   <details>
@@ -2339,7 +2339,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_cosf](https://wiki.libsdl.org/SDL3/SDL_cosf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L37726)
+- [`math.sin`](../../docs/core_catalog/bindings/math.lm2#L37726)
 
   Вычислите синус `x`.
 
@@ -2348,7 +2348,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L37726):**
 
   ```lm2
-  math\sdl\sin(input_x)
+  math.sdl\sin(input_x)
   ```
 
   <details>
@@ -2380,7 +2380,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: sin (связанная операция C)](https://devdocs.io/c/numeric/math/sin) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sin](https://wiki.libsdl.org/SDL3/SDL_sin) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L37906)
+- [`math.sinf`](../../docs/core_catalog/bindings/math.lm2#L37906)
 
   Вычислите синус `x`.
 
@@ -2389,7 +2389,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L37906):**
 
   ```lm2
-  math\sdl\sinf(input_x)
+  math.sdl\sinf(input_x)
   ```
 
   <details>
@@ -2421,7 +2421,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sinf](https://wiki.libsdl.org/SDL3/SDL_sinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L37740)
+- [`math.tan`](../../docs/core_catalog/bindings/math.lm2#L37740)
 
   Вычислите тангенс `x`.
 
@@ -2430,7 +2430,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L37740):**
 
   ```lm2
-  math\sdl\tan(input_x)
+  math.sdl\tan(input_x)
   ```
 
   <details>
@@ -2464,7 +2464,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: tan (связанная операция C)](https://devdocs.io/c/numeric/math/tan) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_tan](https://wiki.libsdl.org/SDL3/SDL_tan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L37920)
+- [`math.tanf`](../../docs/core_catalog/bindings/math.lm2#L37920)
 
   Вычислите тангенс `x`.
 
@@ -2473,7 +2473,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L37920):**
 
   ```lm2
-  math\sdl\tanf(input_x)
+  math.sdl\tanf(input_x)
   ```
 
   <details>
@@ -2507,12 +2507,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_tanf](https://wiki.libsdl.org/SDL3/SDL_tanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L235)
+- [`math.cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L235)
 
   **Форма вызова [`lmx_cephes_acos`](../../docs/core_catalog/bindings/math.lm2#L235):**
 
   ```lm2
-  math\cephes\acos(input_x)
+  math.cephes\acos(input_x)
   ```
 
   **Реализация C:** [asin.c:306 (acos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-306)
@@ -2523,12 +2523,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: acos (связанная операция C)](https://devdocs.io/c/numeric/math/acos) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L240)
+- [`math.acosh`](../../docs/core_catalog/bindings/math.lm2#L240)
 
   **Форма вызова [`lmx_cephes_acosh`](../../docs/core_catalog/bindings/math.lm2#L240):**
 
   ```lm2
-  math\cephes\acosh(input_x)
+  math.cephes\acosh(input_x)
   ```
 
   **Реализация C:** [acosh.c:137 (acosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=ru#line-137)
@@ -2539,12 +2539,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L245)
+- [`math.cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L245)
 
   **Форма вызова [`lmx_cephes_asin`](../../docs/core_catalog/bindings/math.lm2#L245):**
 
   ```lm2
-  math\cephes\asin(input_x)
+  math.cephes\asin(input_x)
   ```
 
   **Реализация C:** [asin.c:255 (asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-255)
@@ -2555,12 +2555,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: asin (связанная операция C)](https://devdocs.io/c/numeric/math/asin) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L493)
+- [`math.asinh`](../../docs/core_catalog/bindings/math.lm2#L493)
 
   **Форма вызова [`lmx_cephes_asinh`](../../docs/core_catalog/bindings/math.lm2#L493):**
 
   ```lm2
-  math\cephes\asinh(input_xx)
+  math.cephes\asinh(input_xx)
   ```
 
   **Реализация C:** [asinh.c:123 (asinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=ru#line-123)
@@ -2571,12 +2571,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L250)
+- [`math.cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L250)
 
   **Форма вызова [`lmx_cephes_atan`](../../docs/core_catalog/bindings/math.lm2#L250):**
 
   ```lm2
-  math\cephes\atan(input_x)
+  math.cephes\atan(input_x)
   ```
 
   **Реализация C:** [atan.c:191 (atan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-191)
@@ -2587,12 +2587,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: atan (связанная операция C)](https://devdocs.io/c/numeric/math/atan) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L537)
+- [`math.cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L537)
 
   **Форма вызова [`lmx_cephes_atan2`](../../docs/core_catalog/bindings/math.lm2#L537):**
 
   ```lm2
-  math\cephes\atan2(input_y input_x)
+  math.cephes\atan2(input_y input_x)
   ```
 
   **Реализация C:** [atan.c:250 (atan2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-250)
@@ -2603,12 +2603,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: atan2 (связанная операция C)](https://devdocs.io/c/numeric/math/atan2) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L255)
+- [`math.atanh`](../../docs/core_catalog/bindings/math.lm2#L255)
 
   **Форма вызова [`lmx_cephes_atanh`](../../docs/core_catalog/bindings/math.lm2#L255):**
 
   ```lm2
-  math\cephes\atanh(input_x)
+  math.cephes\atanh(input_x)
   ```
 
   **Реализация C:** [atanh.c:125 (atanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=ru#line-125)
@@ -2619,12 +2619,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L270)
+- [`math.cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L270)
 
   **Форма вызова [`lmx_cephes_cos`](../../docs/core_catalog/bindings/math.lm2#L270):**
 
   ```lm2
-  math\cephes\cos(input_x)
+  math.cephes\cos(input_x)
   ```
 
   **Реализация C:** [sin.c:297 (cos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-297)
@@ -2635,12 +2635,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: cos (связанная операция C)](https://devdocs.io/c/numeric/math/cos) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L275)
+- [`math.cosdg`](../../docs/core_catalog/bindings/math.lm2#L275)
 
   **Форма вызова [`lmx_cephes_cosdg`](../../docs/core_catalog/bindings/math.lm2#L275):**
 
   ```lm2
-  math\cephes\cosdg(input_x)
+  math.cephes\cosdg(input_x)
   ```
 
   <a id="worked-capi_3b1a44b875dcf302"></a>
@@ -2653,7 +2653,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: degrees := 60.0
-          return: math\cephes\cosdg(degrees) * 8.0
+          return: math.cephes\cosdg(degrees) * 8.0
   ```
 
   Проекция равна 4 м.
@@ -2666,12 +2666,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L280)
+- [`math.cosh`](../../docs/core_catalog/bindings/math.lm2#L280)
 
   **Форма вызова [`lmx_cephes_cosh`](../../docs/core_catalog/bindings/math.lm2#L280):**
 
   ```lm2
-  math\cephes\cosh(input_x)
+  math.cephes\cosh(input_x)
   ```
 
   **Реализация C:** [cosh.c:58 (cosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=ru#line-58)
@@ -2682,12 +2682,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L285)
+- [`math.cosm1`](../../docs/core_catalog/bindings/math.lm2#L285)
 
   **Форма вызова [`lmx_cephes_cosm1`](../../docs/core_catalog/bindings/math.lm2#L285):**
 
   ```lm2
-  math\cephes\cosm1(input_x)
+  math.cephes\cosm1(input_x)
   ```
 
   **Реализация C:** [unity.c:128 (cosm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-128)
@@ -2698,12 +2698,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L290)
+- [`math.cot`](../../docs/core_catalog/bindings/math.lm2#L290)
 
   **Форма вызова [`lmx_cephes_cot`](../../docs/core_catalog/bindings/math.lm2#L290):**
 
   ```lm2
-  math\cephes\cot(input_x)
+  math.cephes\cot(input_x)
   ```
 
   **Реализация C:** [tan.c:219 (cot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-219)
@@ -2714,12 +2714,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L295)
+- [`math.cotdg`](../../docs/core_catalog/bindings/math.lm2#L295)
 
   **Форма вызова [`lmx_cephes_cotdg`](../../docs/core_catalog/bindings/math.lm2#L295):**
 
   ```lm2
-  math\cephes\cotdg(input_x)
+  math.cephes\cotdg(input_x)
   ```
 
   **Реализация C:** [tandg.c:171 (cotdg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=ru#line-171)
@@ -2730,12 +2730,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L503)
+- [`math.hypot`](../../docs/core_catalog/bindings/math.lm2#L503)
 
   **Форма вызова [`lmx_cephes_hypot`](../../docs/core_catalog/bindings/math.lm2#L503):**
 
   ```lm2
-  math\cephes\hypot(input_x input_y)
+  math.cephes\hypot(input_x input_y)
   ```
 
   <a id="worked-capi_20a89ab2d387434d"></a>
@@ -2748,7 +2748,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: width := 12.0, height := 5.0
-          return: math\cephes\hypot(width height)
+          return: math.cephes\hypot(width height)
   ```
 
   Диагональ равна 13 см.
@@ -2761,12 +2761,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L185)
+- [`math.radian`](../../docs/core_catalog/bindings/math.lm2#L185)
 
   **Форма вызова [`lmx_cephes_radian`](../../docs/core_catalog/bindings/math.lm2#L185):**
 
   ```lm2
-  math\cephes\radian(input_d input_m input_s)
+  math.cephes\radian(input_d input_m input_s)
   ```
 
   <a id="worked-capi_b34f901217b6203d"></a>
@@ -2782,7 +2782,7 @@ DistanceFromOrigin:
               degrees := 90.0
               minutes := 0.0
               seconds := 0.0
-          return: math\cephes\radian(degrees minutes seconds)
+          return: math.cephes\radian(degrees minutes seconds)
   ```
 
   Четверть оборота равна π/2, примерно 1,5708 радиана.
@@ -2795,12 +2795,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L425)
+- [`math.cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L425)
 
   **Форма вызова [`lmx_cephes_sin`](../../docs/core_catalog/bindings/math.lm2#L425):**
 
   ```lm2
-  math\cephes\sin(input_x)
+  math.cephes\sin(input_x)
   ```
 
   **Реализация C:** [sin.c:217 (sin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-217)
@@ -2811,12 +2811,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: sin (связанная операция C)](https://devdocs.io/c/numeric/math/sin) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L430)
+- [`math.sindg`](../../docs/core_catalog/bindings/math.lm2#L430)
 
   **Форма вызова [`lmx_cephes_sindg`](../../docs/core_catalog/bindings/math.lm2#L430):**
 
   ```lm2
-  math\cephes\sindg(input_x)
+  math.cephes\sindg(input_x)
   ```
 
   <a id="worked-capi_e5fb67267e74e3fb"></a>
@@ -2829,7 +2829,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: degrees := 30.0
-          return: math\cephes\sindg(degrees) * 6.0
+          return: math.cephes\sindg(degrees) * 6.0
   ```
 
   Синус угла равен 0,5. Высота составляет 3 м.
@@ -2842,12 +2842,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L435)
+- [`math.sinh`](../../docs/core_catalog/bindings/math.lm2#L435)
 
   **Форма вызова [`lmx_cephes_sinh`](../../docs/core_catalog/bindings/math.lm2#L435):**
 
   ```lm2
-  math\cephes\sinh(input_x)
+  math.cephes\sinh(input_x)
   ```
 
   **Реализация C:** [sinh.c:111 (sinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=ru#line-111)
@@ -2858,12 +2858,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L445)
+- [`math.cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L445)
 
   **Форма вызова [`lmx_cephes_tan`](../../docs/core_catalog/bindings/math.lm2#L445):**
 
   ```lm2
-  math\cephes\tan(input_x)
+  math.cephes\tan(input_x)
   ```
 
   **Реализация C:** [tan.c:199 (tan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-199)
@@ -2874,12 +2874,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: tan (связанная операция C)](https://devdocs.io/c/numeric/math/tan) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L450)
+- [`math.tandg`](../../docs/core_catalog/bindings/math.lm2#L450)
 
   **Форма вызова [`lmx_cephes_tandg`](../../docs/core_catalog/bindings/math.lm2#L450):**
 
   ```lm2
-  math\cephes\tandg(input_x)
+  math.cephes\tandg(input_x)
   ```
 
   <a id="worked-capi_7997c922227d0171"></a>
@@ -2892,7 +2892,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: degrees := 45.0
-          return: math\cephes\tandg(degrees) * 3.0
+          return: math.cephes\tandg(degrees) * 3.0
   ```
 
   Тангенс 45° равен 1, поэтому перепад составляет 3 м.
@@ -2905,12 +2905,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L455)
+- [`math.tanh`](../../docs/core_catalog/bindings/math.lm2#L455)
 
   **Форма вызова [`lmx_cephes_tanh`](../../docs/core_catalog/bindings/math.lm2#L455):**
 
   ```lm2
-  math\cephes\tanh(input_x)
+  math.cephes\tanh(input_x)
   ```
 
   **Реализация C:** [tanh.c:107 (tanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=ru#line-107)
@@ -2932,7 +2932,7 @@ DistanceFromOrigin:
 | `ret`, `err` | `ret` получает результат сложения или умножения с проверкой переполнения; `err` — оценку ошибки гипергеометрической функции. |
 | `sign`, `type` | В `expx2` отрицательный `sign` выбирает `exp(−x²)`, иначе вычисляется `exp(x²)`. `type` выбирает поправку сходимости в `hyp2f0`. |
 
-- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L37684)
+- [`math.exp`](../../docs/core_catalog/bindings/math.lm2#L37684)
 
   Вычислите экспоненту `x`.
 
@@ -2941,7 +2941,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L37684):**
 
   ```lm2
-  math\sdl\exp(input_x)
+  math.sdl\exp(input_x)
   ```
 
   <a id="worked-capi_1a35528d0998d0fe"></a>
@@ -2954,7 +2954,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: exponent := -1.0
-          return: math\sdl\exp(exponent)
+          return: math.sdl\exp(exponent)
   ```
 
   Останется примерно 0,3679 исходного значения.
@@ -2991,7 +2991,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_exp](https://wiki.libsdl.org/SDL3/SDL_exp) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L37864)
+- [`math.expf`](../../docs/core_catalog/bindings/math.lm2#L37864)
 
   Вычислите экспоненту `x`.
 
@@ -3000,7 +3000,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L37864):**
 
   ```lm2
-  math\sdl\expf(input_x)
+  math.sdl\expf(input_x)
   ```
 
   <details>
@@ -3035,7 +3035,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_expf](https://wiki.libsdl.org/SDL3/SDL_expf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L37705)
+- [`math.log`](../../docs/core_catalog/bindings/math.lm2#L37705)
 
   Вычислите натуральный логарифм `x`.
 
@@ -3044,7 +3044,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L37705):**
 
   ```lm2
-  math\sdl\log(input_x)
+  math.sdl\log(input_x)
   ```
 
   <a id="worked-capi_825ccdf3542c4810"></a>
@@ -3057,7 +3057,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: ratio := 2.0
-          return: math\sdl\log(ratio)
+          return: math.sdl\log(ratio)
   ```
 
   Удвоение займёт примерно 0,6931 единицы времени.
@@ -3093,7 +3093,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: log (связанная операция C)](https://devdocs.io/c/numeric/math/log) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log](https://wiki.libsdl.org/SDL3/SDL_log) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L37712)
+- [`math.log10`](../../docs/core_catalog/bindings/math.lm2#L37712)
 
   Вычислите логарифм по основанию 10 от `x`.
 
@@ -3102,7 +3102,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L37712):**
 
   ```lm2
-  math\sdl\log10(input_x)
+  math.sdl\log10(input_x)
   ```
 
   <details>
@@ -3136,7 +3136,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: log10 (связанная операция C)](https://devdocs.io/c/numeric/math/log10) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log10](https://wiki.libsdl.org/SDL3/SDL_log10) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L37885)
+- [`math.log10f`](../../docs/core_catalog/bindings/math.lm2#L37885)
 
   Вычислите логарифм по основанию 10 от `x`.
 
@@ -3145,7 +3145,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L37885):**
 
   ```lm2
-  math\sdl\log10f(input_x)
+  math.sdl\log10f(input_x)
   ```
 
   <details>
@@ -3179,7 +3179,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log10f](https://wiki.libsdl.org/SDL3/SDL_log10f) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L37892)
+- [`math.logf`](../../docs/core_catalog/bindings/math.lm2#L37892)
 
   Вычислите натуральный логарифм `x`.
 
@@ -3188,7 +3188,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L37892):**
 
   ```lm2
-  math\sdl\logf(input_x)
+  math.sdl\logf(input_x)
   ```
 
   <details>
@@ -3221,7 +3221,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_logf](https://wiki.libsdl.org/SDL3/SDL_logf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L37804)
+- [`math.pow`](../../docs/core_catalog/bindings/math.lm2#L37804)
 
   Возведите `x` в степень `y`.
 
@@ -3230,7 +3230,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L37804):**
 
   ```lm2
-  math\sdl\pow(input_x input_y)
+  math.sdl\pow(input_x input_y)
   ```
 
   <a id="worked-capi_5c9cb8ccd0e102ae"></a>
@@ -3243,7 +3243,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: factor := 1.5, periods := 2.0
-          return: math\sdl\pow(factor periods)
+          return: math.sdl\pow(factor periods)
   ```
 
   Итоговое значение в 2,25 раза больше исходного.
@@ -3279,7 +3279,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_pow](https://wiki.libsdl.org/SDL3/SDL_pow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L37984)
+- [`math.powf`](../../docs/core_catalog/bindings/math.lm2#L37984)
 
   Возведите `x` в степень `y`.
 
@@ -3288,7 +3288,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L37984):**
 
   ```lm2
-  math\sdl\powf(input_x input_y)
+  math.sdl\powf(input_x input_y)
   ```
 
   <details>
@@ -3322,7 +3322,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_powf](https://wiki.libsdl.org/SDL3/SDL_powf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38080)
+- [`math.size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38080)
 
   Добавьте два integer, проверив переполнение.
 
@@ -3331,7 +3331,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38080):**
 
   ```lm2
-  math\sdl\size_add_check_overflow(input_a input_b input_ret)
+  math.sdl\size_add_check_overflow(input_a input_b input_ret)
   ```
 
   <details>
@@ -3355,14 +3355,14 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_size_add_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_add_check_overflow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38089)
+- [`math.size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38089)
 
   Это необходимо обернуть строкой, а не прямым #define, как и вызов __builtin_mul_overflow() выше.
 
   **Форма вызова [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38089):**
 
   ```lm2
-  math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
+  math.sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
   ```
 
   **Реализация в заголовке:** [SDL_stdinc.h:6147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6147) · [Адаптер LMX: math.lm2:38070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38070)
@@ -3373,7 +3373,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38098)
+- [`math.size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38098)
 
   Умножьте два integer, проверив на переполнение.
 
@@ -3382,7 +3382,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38098):**
 
   ```lm2
-  math\sdl\size_mul_check_overflow(input_a input_b input_ret)
+  math.sdl\size_mul_check_overflow(input_a input_b input_ret)
   ```
 
   <details>
@@ -3406,14 +3406,14 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_size_mul_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_mul_check_overflow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38107)
+- [`math.size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38107)
 
   Это необходимо обернуть строкой, а не прямым #define, поскольку __builtin_mul_overflow() является универсальным по type, но мы хотим быть последовательными в интерпретации a и b как size_t.
 
   **Форма вызова [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38107):**
 
   ```lm2
-  math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
+  math.sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
   ```
 
   **Реализация в заголовке:** [SDL_stdinc.h:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6109) · [Адаптер LMX: math.lm2:38070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38070)
@@ -3424,7 +3424,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L37733)
+- [`math.sqrt`](../../docs/core_catalog/bindings/math.lm2#L37733)
 
   Вычислить квадратный корень из `x`.
 
@@ -3433,7 +3433,7 @@ DistanceFromOrigin:
   **Пример LMX:**
 
   ```lm2
-  math\sdl\sqrt(81.0)
+  math.sdl\sqrt(81.0)
   ```
 
   Ожидаемый результат — `9.0`.
@@ -3441,7 +3441,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L37733):**
 
   ```lm2
-  math\sdl\sqrt(input_x)
+  math.sdl\sqrt(input_x)
   ```
 
   <details>
@@ -3471,7 +3471,7 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sqrt](https://wiki.libsdl.org/SDL3/SDL_sqrt) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L37913)
+- [`math.sqrtf`](../../docs/core_catalog/bindings/math.lm2#L37913)
 
   Вычислить квадратный корень из `x`.
 
@@ -3480,7 +3480,7 @@ DistanceFromOrigin:
   **Форма вызова [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L37913):**
 
   ```lm2
-  math\sdl\sqrtf(input_x)
+  math.sdl\sqrtf(input_x)
   ```
 
   <details>
@@ -3510,12 +3510,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sqrtf](https://wiki.libsdl.org/SDL3/SDL_sqrtf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L682)
+- [`math.airy`](../../docs/core_catalog/bindings/math.lm2#L682)
 
   **Форма вызова [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L682):**
 
   ```lm2
-  math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
+  math.cephes\airy(input_x input_ai input_aip input_bi input_bip)
   ```
 
   **Реализация C:** [airy.c:838 (airy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=ru#line-838)
@@ -3526,12 +3526,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L77)
+- [`math.beta`](../../docs/core_catalog/bindings/math.lm2#L77)
 
   **Форма вызова [`lmx_cephes_beta`](../../docs/core_catalog/bindings/math.lm2#L77):**
 
   ```lm2
-  math\cephes\beta(input_a input_b)
+  math.cephes\beta(input_a input_b)
   ```
 
   <a id="worked-capi_3d4cb6851988156f"></a>
@@ -3544,7 +3544,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: first := 1.0, second := 1.0
-          return: math\cephes\beta(first second)
+          return: math.cephes\beta(first second)
   ```
 
   Интеграл единицы от 0 до 1 равен 1.
@@ -3557,12 +3557,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L260)
+- [`math.cbrt`](../../docs/core_catalog/bindings/math.lm2#L260)
 
   **Форма вызова [`lmx_cephes_cbrt`](../../docs/core_catalog/bindings/math.lm2#L260):**
 
   ```lm2
-  math\cephes\cbrt(input_x)
+  math.cephes\cbrt(input_x)
   ```
 
   <a id="worked-capi_86d2aa733a3ead84"></a>
@@ -3575,7 +3575,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: volume := 125.0
-          return: math\cephes\cbrt(volume)
+          return: math.cephes\cbrt(volume)
   ```
 
   Длина ребра равна 5 см.
@@ -3588,12 +3588,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: cbrt (связанная операция C)](https://devdocs.io/c/numeric/math/cbrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L300)
+- [`math.erf`](../../docs/core_catalog/bindings/math.lm2#L300)
 
   **Пример LMX:**
 
   ```lm2
-  math\cephes\erf(0.0)
+  math.cephes\erf(0.0)
   ```
 
   Ожидаемый результат — `0.0`.
@@ -3601,7 +3601,7 @@ DistanceFromOrigin:
   **Форма вызова [`lmx_cephes_erf`](../../docs/core_catalog/bindings/math.lm2#L300):**
 
   ```lm2
-  math\cephes\erf(input_x)
+  math.cephes\erf(input_x)
   ```
 
   **Реализация C:** [ndtr.c:513 (erf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-513)
@@ -3612,12 +3612,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L30)
+- [`math.erfc`](../../docs/core_catalog/bindings/math.lm2#L30)
 
   **Форма вызова [`lmx_cephes_erfc`](../../docs/core_catalog/bindings/math.lm2#L30):**
 
   ```lm2
-  math\cephes\erfc(input_a)
+  math.cephes\erfc(input_a)
   ```
 
   **Реализация C:** [ndtr.c:435 (erfc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-435)
@@ -3628,12 +3628,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L305)
+- [`math.cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L305)
 
   **Форма вызова [`lmx_cephes_exp`](../../docs/core_catalog/bindings/math.lm2#L305):**
 
   ```lm2
-  math\cephes\exp(input_x)
+  math.cephes\exp(input_x)
   ```
 
   **Реализация C:** [exp.c:154 (exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=ru#line-154)
@@ -3644,12 +3644,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L310)
+- [`math.exp10`](../../docs/core_catalog/bindings/math.lm2#L310)
 
   **Форма вызова [`lmx_cephes_exp10`](../../docs/core_catalog/bindings/math.lm2#L310):**
 
   ```lm2
-  math\cephes\exp10(input_x)
+  math.cephes\exp10(input_x)
   ```
 
   <a id="worked-capi_97202826a3bde671"></a>
@@ -3662,7 +3662,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: exponent := 3.0
-          return: math\cephes\exp10(exponent)
+          return: math.cephes\exp10(exponent)
   ```
 
   Один километр содержит 1000 метров.
@@ -3675,12 +3675,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L315)
+- [`math.exp2`](../../docs/core_catalog/bindings/math.lm2#L315)
 
   **Форма вызова [`lmx_cephes_exp2`](../../docs/core_catalog/bindings/math.lm2#L315):**
 
   ```lm2
-  math\cephes\exp2(input_x)
+  math.cephes\exp2(input_x)
   ```
 
   <a id="worked-capi_c88e9af4ff5e26f6"></a>
@@ -3693,7 +3693,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: bits := 8.0
-          return: math\cephes\exp2(bits)
+          return: math.cephes\exp2(bits)
   ```
 
   Восемь двоичных разрядов дают 256 кодов.
@@ -3706,12 +3706,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L320)
+- [`math.expm1`](../../docs/core_catalog/bindings/math.lm2#L320)
 
   **Форма вызова [`lmx_cephes_expm1`](../../docs/core_catalog/bindings/math.lm2#L320):**
 
   ```lm2
-  math\cephes\expm1(input_x)
+  math.cephes\expm1(input_x)
   ```
 
   **Реализация C:** [unity.c:89 (expm1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-89)
@@ -3722,12 +3722,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L633)
+- [`math.expx2`](../../docs/core_catalog/bindings/math.lm2#L633)
 
   **Форма вызова [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L633):**
 
   ```lm2
-  math\cephes\expx2(input_x input_sign)
+  math.cephes\expx2(input_x input_sign)
   ```
 
   **Реализация C:** [expx2.c:61 (expx2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=ru#line-61)
@@ -3738,12 +3738,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L335)
+- [`math.gamma`](../../docs/core_catalog/bindings/math.lm2#L335)
 
   **Форма вызова [`lmx_cephes_gamma`](../../docs/core_catalog/bindings/math.lm2#L335):**
 
   ```lm2
-  math\cephes\gamma(input_x)
+  math.cephes\gamma(input_x)
   ```
 
   <a id="worked-capi_6bf54a6c5d8fab87"></a>
@@ -3756,7 +3756,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: argument := 6.0
-          return: math\cephes\gamma(argument)
+          return: math.cephes\gamma(argument)
   ```
 
   Для пяти книг есть 120 перестановок.
@@ -3782,10 +3782,10 @@ DistanceFromOrigin:
       return: int
       run:
           double:
-              orders := math\gamma(6.0)
-              half := math\gamma(0.5)
+              orders := math.gamma(6.0)
+              half := math.gamma(0.5)
           Standard\assert(orders = 120.0)
-          Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+          Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
           Standard\puts("permutations of five tasks = 120")
           return: 0
   ```
@@ -3794,12 +3794,12 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru&ref=main#line-1)
 
-- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L598)
+- [`math.hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L598)
 
   **Форма вызова [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L598):**
 
   ```lm2
-  math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
+  math.cephes\hyp2f0(input_a input_b input_x input_type input_err)
   ```
 
   **Реализация C:** [hyperg.c:288 (hyp2f0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-288)
@@ -3810,12 +3810,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L98)
+- [`math.hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L98)
 
   **Форма вызова [`lmx_cephes_hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L98):**
 
   ```lm2
-  math\cephes\hyp2f1(input_a input_b input_c input_x)
+  math.cephes\hyp2f1(input_a input_b input_c input_x)
   ```
 
   **Реализация C:** [hyp2f1.c:111 (hyp2f1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=ru#line-111)
@@ -3826,12 +3826,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L132)
+- [`math.hyperg`](../../docs/core_catalog/bindings/math.lm2#L132)
 
   **Форма вызова [`lmx_cephes_hyperg`](../../docs/core_catalog/bindings/math.lm2#L132):**
 
   ```lm2
-  math\cephes\hyperg(input_a input_b input_x)
+  math.cephes\hyperg(input_a input_b input_x)
   ```
 
   **Реализация C:** [hyperg.c:87 (hyperg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-87)
@@ -3842,12 +3842,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L340)
+- [`math.i0`](../../docs/core_catalog/bindings/math.lm2#L340)
 
   **Форма вызова [`lmx_cephes_i0`](../../docs/core_catalog/bindings/math.lm2#L340):**
 
   ```lm2
-  math\cephes\i0(input_x)
+  math.cephes\i0(input_x)
   ```
 
   **Реализация C:** [i0.c:362 (i0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-362)
@@ -3858,12 +3858,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L345)
+- [`math.i0e`](../../docs/core_catalog/bindings/math.lm2#L345)
 
   **Форма вызова [`lmx_cephes_i0e`](../../docs/core_catalog/bindings/math.lm2#L345):**
 
   ```lm2
-  math\cephes\i0e(input_x)
+  math.cephes\i0e(input_x)
   ```
 
   **Реализация C:** [i0.c:382 (i0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-382)
@@ -3874,12 +3874,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L350)
+- [`math.i1`](../../docs/core_catalog/bindings/math.lm2#L350)
 
   **Форма вызова [`lmx_cephes_i1`](../../docs/core_catalog/bindings/math.lm2#L350):**
 
   ```lm2
-  math\cephes\i1(input_x)
+  math.cephes\i1(input_x)
   ```
 
   **Реализация C:** [i1.c:362 (i1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-362)
@@ -3890,12 +3890,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L355)
+- [`math.i1e`](../../docs/core_catalog/bindings/math.lm2#L355)
 
   **Форма вызова [`lmx_cephes_i1e`](../../docs/core_catalog/bindings/math.lm2#L355):**
 
   ```lm2
-  math\cephes\i1e(input_x)
+  math.cephes\i1e(input_x)
   ```
 
   **Реализация C:** [i1.c:384 (i1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-384)
@@ -3906,12 +3906,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L142)
+- [`math.igam`](../../docs/core_catalog/bindings/math.lm2#L142)
 
   **Форма вызова [`lmx_cephes_igam`](../../docs/core_catalog/bindings/math.lm2#L142):**
 
   ```lm2
-  math\cephes\igam(input_a input_x)
+  math.cephes\igam(input_a input_x)
   ```
 
   **Реализация C:** [igam.c:176 (igam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-176)
@@ -3922,12 +3922,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L148)
+- [`math.igamc`](../../docs/core_catalog/bindings/math.lm2#L148)
 
   **Форма вызова [`lmx_cephes_igamc`](../../docs/core_catalog/bindings/math.lm2#L148):**
 
   ```lm2
-  math\cephes\igamc(input_a input_x)
+  math.cephes\igamc(input_a input_x)
   ```
 
   **Реализация C:** [igam.c:101 (igamc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-101)
@@ -3938,12 +3938,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L45)
+- [`math.igami`](../../docs/core_catalog/bindings/math.lm2#L45)
 
   **Форма вызова [`lmx_cephes_igami`](../../docs/core_catalog/bindings/math.lm2#L45):**
 
   ```lm2
-  math\cephes\igami(input_a input_y0)
+  math.cephes\igami(input_a input_y0)
   ```
 
   **Реализация C:** [igami.c:66 (igami)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=ru#line-66)
@@ -3954,12 +3954,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L214)
+- [`math.iv`](../../docs/core_catalog/bindings/math.lm2#L214)
 
   **Форма вызова [`lmx_cephes_iv`](../../docs/core_catalog/bindings/math.lm2#L214):**
 
   ```lm2
-  math\cephes\iv(input_v input_x)
+  math.cephes\iv(input_v input_x)
   ```
 
   **Реализация C:** [iv.c:68 (iv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=ru#line-68)
@@ -3970,12 +3970,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L360)
+- [`math.j0`](../../docs/core_catalog/bindings/math.lm2#L360)
 
   **Форма вызова [`lmx_cephes_j0`](../../docs/core_catalog/bindings/math.lm2#L360):**
 
   ```lm2
-  math\cephes\j0(input_x)
+  math.cephes\j0(input_x)
   ```
 
   **Реализация C:** [j0.c:475 (j0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-475)
@@ -3999,10 +3999,10 @@ DistanceFromOrigin:
       return: int
       run:
           double: node := 2.4048255576957728
-          Standard\assert(math\j0(0.0) = 1.0)
-          Standard\assert(math\fabs(math\j0(node)) < 1e-12)
-          Standard\assert(math\j0(2.0) > 0.0)
-          Standard\assert(math\j0(3.0) < 0.0)
+          Standard\assert(math.j0(0.0) = 1.0)
+          Standard\assert(math.fabs(math.j0(node)) < 1e-12)
+          Standard\assert(math.j0(2.0) > 0.0)
+          Standard\assert(math.j0(3.0) < 0.0)
           Standard\puts("first radial node = 2.4048255577")
           return: 0
   ```
@@ -4011,12 +4011,12 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=ru&ref=main#line-1)
 
-- [`math\j1`](../../docs/core_catalog/bindings/math.lm2#L365)
+- [`math.j1`](../../docs/core_catalog/bindings/math.lm2#L365)
 
   **Форма вызова [`lmx_cephes_j1`](../../docs/core_catalog/bindings/math.lm2#L365):**
 
   ```lm2
-  math\cephes\j1(input_x)
+  math.cephes\j1(input_x)
   ```
 
   **Реализация C:** [j1.c:461 (j1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-461)
@@ -4027,12 +4027,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L790)
+- [`math.jn`](../../docs/core_catalog/bindings/math.lm2#L790)
 
   **Форма вызова [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L790):**
 
   ```lm2
-  math\cephes\jn(input_n input_x)
+  math.cephes\jn(input_n input_x)
   ```
 
   **Реализация C:** [jn.c:58 (jn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=ru#line-58)
@@ -4043,12 +4043,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L195)
+- [`math.jv`](../../docs/core_catalog/bindings/math.lm2#L195)
 
   **Форма вызова [`lmx_cephes_jv`](../../docs/core_catalog/bindings/math.lm2#L195):**
 
   ```lm2
-  math\cephes\jv(input_n input_x)
+  math.cephes\jv(input_n input_x)
   ```
 
   **Реализация C:** [jv.c:92 (jv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=ru#line-92)
@@ -4059,12 +4059,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L370)
+- [`math.k0`](../../docs/core_catalog/bindings/math.lm2#L370)
 
   **Форма вызова [`lmx_cephes_k0`](../../docs/core_catalog/bindings/math.lm2#L370):**
 
   ```lm2
-  math\cephes\k0(input_x)
+  math.cephes\k0(input_x)
   ```
 
   **Реализация C:** [k0.c:288 (k0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-288)
@@ -4075,12 +4075,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L375)
+- [`math.k0e`](../../docs/core_catalog/bindings/math.lm2#L375)
 
   **Форма вызова [`lmx_cephes_k0e`](../../docs/core_catalog/bindings/math.lm2#L375):**
 
   ```lm2
-  math\cephes\k0e(input_x)
+  math.cephes\k0e(input_x)
   ```
 
   **Реализация C:** [k0.c:313 (k0e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-313)
@@ -4091,12 +4091,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L380)
+- [`math.k1`](../../docs/core_catalog/bindings/math.lm2#L380)
 
   **Форма вызова [`lmx_cephes_k1`](../../docs/core_catalog/bindings/math.lm2#L380):**
 
   ```lm2
-  math\cephes\k1(input_x)
+  math.cephes\k1(input_x)
   ```
 
   **Реализация C:** [k1.c:291 (k1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-291)
@@ -4107,12 +4107,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L385)
+- [`math.k1e`](../../docs/core_catalog/bindings/math.lm2#L385)
 
   **Форма вызова [`lmx_cephes_k1e`](../../docs/core_catalog/bindings/math.lm2#L385):**
 
   ```lm2
-  math\cephes\k1e(input_x)
+  math.cephes\k1e(input_x)
   ```
 
   **Реализация C:** [k1.c:316 (k1e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-316)
@@ -4123,12 +4123,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L768)
+- [`math.kn`](../../docs/core_catalog/bindings/math.lm2#L768)
 
   **Форма вызова [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L768):**
 
   ```lm2
-  math\cephes\kn(input_nn input_x)
+  math.cephes\kn(input_nn input_x)
   ```
 
   **Реализация C:** [kn.c:94 (kn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=ru#line-94)
@@ -4139,12 +4139,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L83)
+- [`math.lbeta`](../../docs/core_catalog/bindings/math.lm2#L83)
 
   **Форма вызова [`lmx_cephes_lbeta`](../../docs/core_catalog/bindings/math.lm2#L83):**
 
   ```lm2
-  math\cephes\lbeta(input_a input_b)
+  math.cephes\lbeta(input_a input_b)
   ```
 
   **Реализация C:** [beta.c:140 (lbeta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=ru#line-140)
@@ -4155,12 +4155,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L390)
+- [`math.lgam`](../../docs/core_catalog/bindings/math.lm2#L390)
 
   **Форма вызова [`lmx_cephes_lgam`](../../docs/core_catalog/bindings/math.lm2#L390):**
 
   ```lm2
-  math\cephes\lgam(input_x)
+  math.cephes\lgam(input_x)
   ```
 
   **Реализация C:** [gamma.c:577 (lgam)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=ru#line-577)
@@ -4171,12 +4171,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L395)
+- [`math.cephes\log`](../../docs/core_catalog/bindings/math.lm2#L395)
 
   **Форма вызова [`lmx_cephes_log`](../../docs/core_catalog/bindings/math.lm2#L395):**
 
   ```lm2
-  math\cephes\log(input_x)
+  math.cephes\log(input_x)
   ```
 
   **Реализация C:** [log.c:209 (log)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=ru#line-209)
@@ -4187,12 +4187,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: log (связанная операция C)](https://devdocs.io/c/numeric/math/log) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L400)
+- [`math.cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L400)
 
   **Форма вызова [`lmx_cephes_log10`](../../docs/core_catalog/bindings/math.lm2#L400):**
 
   ```lm2
-  math\cephes\log10(input_x)
+  math.cephes\log10(input_x)
   ```
 
   <a id="worked-capi_edf5bff2e4c2e8d0"></a>
@@ -4205,7 +4205,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: ratio := 10000.0
-          return: math\cephes\log10(ratio)
+          return: math.cephes\log10(ratio)
   ```
 
   Масштабы различаются на четыре порядка.
@@ -4218,12 +4218,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: log10 (связанная операция C)](https://devdocs.io/c/numeric/math/log10) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L405)
+- [`math.log1p`](../../docs/core_catalog/bindings/math.lm2#L405)
 
   **Форма вызова [`lmx_cephes_log1p`](../../docs/core_catalog/bindings/math.lm2#L405):**
 
   ```lm2
-  math\cephes\log1p(input_x)
+  math.cephes\log1p(input_x)
   ```
 
   **Реализация C:** [unity.c:56 (log1p)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-56)
@@ -4248,10 +4248,10 @@ DistanceFromOrigin:
       run:
           double:
               relativeChange := 1e-12
-              logarithmicChange := math\log1p(relativeChange)
-              recovered := math\expm1(logarithmicChange)
+              logarithmicChange := math.log1p(relativeChange)
+              recovered := math.expm1(logarithmicChange)
           Standard\assert(logarithmicChange > 0.0)
-          Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+          Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
           Standard\puts("relative change recovered = 1e-12")
           return: 0
   ```
@@ -4260,12 +4260,12 @@ DistanceFromOrigin:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=ru&ref=main#line-1)
 
-- [`math\log2`](../../docs/core_catalog/bindings/math.lm2#L410)
+- [`math.log2`](../../docs/core_catalog/bindings/math.lm2#L410)
 
   **Форма вызова [`lmx_cephes_log2`](../../docs/core_catalog/bindings/math.lm2#L410):**
 
   ```lm2
-  math\cephes\log2(input_x)
+  math.cephes\log2(input_x)
   ```
 
   <a id="worked-capi_8e816e1b7f7cfe00"></a>
@@ -4278,7 +4278,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: choices := 32.0
-          return: math\cephes\log2(choices)
+          return: math.cephes\log2(choices)
   ```
 
   Достаточно пяти бит, поскольку 2⁵ = 32.
@@ -4291,12 +4291,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: log2 (связанная операция C)](https://devdocs.io/c/numeric/math/log2) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L567)
+- [`math.onef2`](../../docs/core_catalog/bindings/math.lm2#L567)
 
   **Форма вызова [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L567):**
 
   ```lm2
-  math\cephes\onef2(input_a input_b input_c input_x input_err)
+  math.cephes\onef2(input_a input_b input_c input_x input_err)
   ```
 
   **Реализация C:** [struve.c:60 (onef2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-60)
@@ -4307,12 +4307,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L509)
+- [`math.cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L509)
 
   **Форма вызова [`lmx_cephes_pow`](../../docs/core_catalog/bindings/math.lm2#L509):**
 
   ```lm2
-  math\cephes\pow(input_x input_y)
+  math.cephes\pow(input_x input_y)
   ```
 
   **Реализация C:** [pow.c:366 (pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=ru#line-366)
@@ -4323,12 +4323,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L610)
+- [`math.powi`](../../docs/core_catalog/bindings/math.lm2#L610)
 
   **Форма вызова [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L610):**
 
   ```lm2
-  math\cephes\powi(input_x input_nn)
+  math.cephes\powi(input_x input_nn)
   ```
 
   <a id="worked-capi_3e15da4c096424a9"></a>
@@ -4342,7 +4342,7 @@ DistanceFromOrigin:
       run:
           double: side := 8.0
           int: dimensions := 3
-          return: math\cephes\powi(side dimensions)
+          return: math.cephes\powi(side dimensions)
   ```
 
   Всего в сетке 512 ячеек.
@@ -4355,12 +4355,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L415)
+- [`math.psi`](../../docs/core_catalog/bindings/math.lm2#L415)
 
   **Форма вызова [`lmx_cephes_psi`](../../docs/core_catalog/bindings/math.lm2#L415):**
 
   ```lm2
-  math\cephes\psi(input_x)
+  math.cephes\psi(input_x)
   ```
 
   **Реализация C:** [psi.c:122 (psi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=ru#line-122)
@@ -4371,12 +4371,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L440)
+- [`math.cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L440)
 
   **Форма вызова [`lmx_cephes_sqrt`](../../docs/core_catalog/bindings/math.lm2#L440):**
 
   ```lm2
-  math\cephes\sqrt(input_x)
+  math.cephes\sqrt(input_x)
   ```
 
   <a id="worked-capi_ea061486af6a4996"></a>
@@ -4389,7 +4389,7 @@ DistanceFromOrigin:
       return: double
       run:
           double: area := 144.0
-          return: math\cephes\sqrt(area)
+          return: math.cephes\sqrt(area)
   ```
 
   Сторона участка равна 12 м.
@@ -4402,12 +4402,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L579)
+- [`math.threef0`](../../docs/core_catalog/bindings/math.lm2#L579)
 
   **Форма вызова [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L579):**
 
   ```lm2
-  math\cephes\threef0(input_a input_b input_c input_x input_err)
+  math.cephes\threef0(input_a input_b input_c input_x input_err)
   ```
 
   **Реализация C:** [struve.c:129 (threef0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-129)
@@ -4418,12 +4418,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L460)
+- [`math.y0`](../../docs/core_catalog/bindings/math.lm2#L460)
 
   **Форма вызова [`lmx_cephes_y0`](../../docs/core_catalog/bindings/math.lm2#L460):**
 
   ```lm2
-  math\cephes\y0(input_x)
+  math.cephes\y0(input_x)
   ```
 
   **Реализация C:** [j0.c:518 (y0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-518)
@@ -4434,12 +4434,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L465)
+- [`math.y1`](../../docs/core_catalog/bindings/math.lm2#L465)
 
   **Форма вызова [`lmx_cephes_y1`](../../docs/core_catalog/bindings/math.lm2#L465):**
 
   ```lm2
-  math\cephes\y1(input_x)
+  math.cephes\y1(input_x)
   ```
 
   **Реализация C:** [j1.c:490 (y1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-490)
@@ -4450,12 +4450,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L796)
+- [`math.yn`](../../docs/core_catalog/bindings/math.lm2#L796)
 
   **Форма вызова [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L796):**
 
   ```lm2
-  math\cephes\yn(input_n input_x)
+  math.cephes\yn(input_n input_x)
   ```
 
   **Реализация C:** [yn.c:65 (yn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=ru#line-65)
@@ -4466,12 +4466,12 @@ DistanceFromOrigin:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L226)
+- [`math.yv`](../../docs/core_catalog/bindings/math.lm2#L226)
 
   **Форма вызова [`lmx_cephes_yv`](../../docs/core_catalog/bindings/math.lm2#L226):**
 
   ```lm2
-  math\cephes\yv(input_v input_x)
+  math.cephes\yv(input_v input_x)
   ```
 
   **Реализация C:** [struve.c:280 (yv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-280)
@@ -4491,7 +4491,7 @@ DistanceFromOrigin:
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math\sdl\sqrt(area)
+        double: area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -4512,7 +4512,7 @@ SquarePerimeter:
 NormalMidpoint:
     return: double
     run:
-        double: offset := 0.0, errorFunction := math\cephes\erf(offset)
+        double: offset := 0.0, errorFunction := math.cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -4541,12 +4541,12 @@ NormalMidpoint:
 | `z`, `a`, `b` | Комплексные числа с действительной и мнимой частями. В `cmov(a, b)` копирование идёт из `a` в `b`; `cneg(a)` меняет `a` на месте. |
 | `w`, `c` | Место для комплексного результата. Для `csub`/`cdiv` порядок в Cephes — `b−a` и `b/a`. |
 
-- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L971)
+- [`math.cabs`](../../docs/core_catalog/bindings/math.lm2#L971)
 
   **Форма вызова [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L971):**
 
   ```lm2
-  math\cephes\cabs(input_z)
+  math.cephes\cabs(input_z)
   ```
 
   <a id="worked-capi_c97bb84f7b8a882e"></a>
@@ -4555,7 +4555,7 @@ NormalMidpoint:
   Измерим отклонение результата `cabs` от опорного значения `reference`.
 
   ```lm2
-  double: observed := math\cephes\cabs(z), difference := observed - reference
+  double: observed := math.cephes\cabs(z), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4568,12 +4568,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L980)
+- [`math.cacos`](../../docs/core_catalog/bindings/math.lm2#L980)
 
   **Форма вызова [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L980):**
 
   ```lm2
-  math\cephes\cacos(input_z input_w)
+  math.cephes\cacos(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:642 (cacos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-642)
@@ -4584,12 +4584,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L986)
+- [`math.cacosh`](../../docs/core_catalog/bindings/math.lm2#L986)
 
   **Форма вызова [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L986):**
 
   ```lm2
-  math\cephes\cacosh(input_z input_w)
+  math.cephes\cacosh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:887 (cacosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-887)
@@ -4600,12 +4600,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L931)
+- [`math.cadd`](../../docs/core_catalog/bindings/math.lm2#L931)
 
   **Форма вызова [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L931):**
 
   ```lm2
-  math\cephes\cadd(input_a input_b input_c)
+  math.cephes\cadd(input_a input_b input_c)
   ```
 
   **Реализация C:** [cmplx.c:109 (cadd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-109)
@@ -4616,12 +4616,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L992)
+- [`math.casin`](../../docs/core_catalog/bindings/math.lm2#L992)
 
   **Форма вызова [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L992):**
 
   ```lm2
-  math\cephes\casin(input_z input_w)
+  math.cephes\casin(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:524 (casin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-524)
@@ -4632,12 +4632,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L998)
+- [`math.casinh`](../../docs/core_catalog/bindings/math.lm2#L998)
 
   **Форма вызова [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L998):**
 
   ```lm2
-  math\cephes\casinh(input_z input_w)
+  math.cephes\casinh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:805 (casinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-805)
@@ -4648,12 +4648,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L1004)
+- [`math.catan`](../../docs/core_catalog/bindings/math.lm2#L1004)
 
   **Форма вызова [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L1004):**
 
   ```lm2
-  math\cephes\catan(input_z input_w)
+  math.cephes\catan(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:697 (catan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-697)
@@ -4664,12 +4664,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L1010)
+- [`math.catanh`](../../docs/core_catalog/bindings/math.lm2#L1010)
 
   **Форма вызова [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L1010):**
 
   ```lm2
-  math\cephes\catanh(input_z input_w)
+  math.cephes\catanh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:971 (catanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-971)
@@ -4680,12 +4680,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1016)
+- [`math.ccos`](../../docs/core_catalog/bindings/math.lm2#L1016)
 
   **Форма вызова [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1016):**
 
   ```lm2
-  math\cephes\ccos(input_z input_w)
+  math.cephes\ccos(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:255 (ccos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-255)
@@ -4696,12 +4696,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022)
+- [`math.ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022)
 
   **Форма вызова [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022):**
 
   ```lm2
-  math\cephes\ccosh(input_z input_w)
+  math.cephes\ccosh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:847 (ccosh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-847)
@@ -4712,12 +4712,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1028)
+- [`math.ccot`](../../docs/core_catalog/bindings/math.lm2#L1028)
 
   **Форма вызова [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1028):**
 
   ```lm2
-  math\cephes\ccot(input_z input_w)
+  math.cephes\ccot(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:365 (ccot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-365)
@@ -4728,12 +4728,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L938)
+- [`math.cdiv`](../../docs/core_catalog/bindings/math.lm2#L938)
 
   **Форма вызова [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L938):**
 
   ```lm2
-  math\cephes\cdiv(input_a input_b input_c)
+  math.cephes\cdiv(input_a input_b input_c)
   ```
 
   **Реализация C:** [cmplx.c:147 (cdiv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-147)
@@ -4744,12 +4744,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1034)
+- [`math.cexp`](../../docs/core_catalog/bindings/math.lm2#L1034)
 
   **Форма вызова [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1034):**
 
   ```lm2
-  math\cephes\cexp(input_z input_w)
+  math.cephes\cexp(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:142 (cexp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-142)
@@ -4760,12 +4760,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1040)
+- [`math.clog`](../../docs/core_catalog/bindings/math.lm2#L1040)
 
   **Форма вызова [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1040):**
 
   ```lm2
-  math\cephes\clog(input_z input_w)
+  math.cephes\clog(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:86 (clog)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-86)
@@ -4776,12 +4776,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L902)
+- [`math.cmov`](../../docs/core_catalog/bindings/math.lm2#L902)
 
   **Форма вызова [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L902):**
 
   ```lm2
-  math\cephes\cmov(input_a input_b)
+  math.cephes\cmov(input_a input_b)
   ```
 
   **Реализация C:** [cmplx.c:177 (cmov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-177)
@@ -4792,12 +4792,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L945)
+- [`math.cmul`](../../docs/core_catalog/bindings/math.lm2#L945)
 
   **Форма вызова [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L945):**
 
   ```lm2
-  math\cephes\cmul(input_a input_b input_c)
+  math.cephes\cmul(input_a input_b input_c)
   ```
 
   **Реализация C:** [cmplx.c:132 (cmul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-132)
@@ -4808,12 +4808,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L921)
+- [`math.cneg`](../../docs/core_catalog/bindings/math.lm2#L921)
 
   **Форма вызова [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L921):**
 
   ```lm2
-  math\cephes\cneg(input_a)
+  math.cephes\cneg(input_a)
   ```
 
   **Реализация C:** [cmplx.c:192 (cneg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-192)
@@ -4824,12 +4824,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L962)
+- [`math.cpow`](../../docs/core_catalog/bindings/math.lm2#L962)
 
   **Форма вызова [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L962):**
 
   ```lm2
-  math\cephes\cpow(input_a input_z input_w)
+  math.cephes\cpow(input_a input_z input_w)
   ```
 
   **Реализация C:** [clog.c:1018 (cpow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-1018)
@@ -4840,12 +4840,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1046)
+- [`math.csin`](../../docs/core_catalog/bindings/math.lm2#L1046)
 
   **Форма вызова [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1046):**
 
   ```lm2
-  math\cephes\csin(input_z input_w)
+  math.cephes\csin(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:187 (csin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-187)
@@ -4856,12 +4856,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1052)
+- [`math.csinh`](../../docs/core_catalog/bindings/math.lm2#L1052)
 
   **Форма вызова [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1052):**
 
   ```lm2
-  math\cephes\csinh(input_z input_w)
+  math.cephes\csinh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:765 (csinh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-765)
@@ -4872,12 +4872,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058)
+- [`math.csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058)
 
   **Форма вызова [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058):**
 
   ```lm2
-  math\cephes\csqrt(input_z input_w)
+  math.cephes\csqrt(input_z input_w)
   ```
 
   **Реализация C:** [cmplx.c:390 (csqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-390)
@@ -4888,12 +4888,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L952)
+- [`math.csub`](../../docs/core_catalog/bindings/math.lm2#L952)
 
   **Форма вызова [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L952):**
 
   ```lm2
-  math\cephes\csub(input_a input_b input_c)
+  math.cephes\csub(input_a input_b input_c)
   ```
 
   **Реализация C:** [cmplx.c:121 (csub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-121)
@@ -4904,12 +4904,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1064)
+- [`math.ctan`](../../docs/core_catalog/bindings/math.lm2#L1064)
 
   **Форма вызова [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1064):**
 
   ```lm2
-  math\cephes\ctan(input_z input_w)
+  math.cephes\ctan(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:304 (ctan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-304)
@@ -4920,12 +4920,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070)
+- [`math.ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070)
 
   **Форма вызова [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070):**
 
   ```lm2
-  math\cephes\ctanh(input_z input_w)
+  math.cephes\ctanh(input_z input_w)
   ```
 
   **Реализация C:** [clog.c:929 (ctanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-929)
@@ -4947,12 +4947,12 @@ NormalMidpoint:
 | `coef`, `N` | Коэффициенты Horner по убыванию степени и степень N: `polevl` читает N+1 коэффициент; `p1evl` подразумевает старший коэффициент 1. |
 | `array`, `n` | Коэффициенты ряда Chebyshev и их число. |
 
-- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L647)
+- [`math.chbevl`](../../docs/core_catalog/bindings/math.lm2#L647)
 
   **Форма вызова [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L647):**
 
   ```lm2
-  math\cephes\chbevl(input_x input_array input_n)
+  math.cephes\chbevl(input_x input_array input_n)
   ```
 
   **Реализация C:** [chbevl.c:60 (chbevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=ru#line-60)
@@ -4963,12 +4963,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L660)
+- [`math.p1evl`](../../docs/core_catalog/bindings/math.lm2#L660)
 
   **Форма вызова [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L660):**
 
   ```lm2
-  math\cephes\p1evl(input_x input_coef input_N)
+  math.cephes\p1evl(input_x input_coef input_N)
   ```
 
   <a id="worked-capi_a055bd6490b30c33"></a>
@@ -4979,7 +4979,7 @@ NormalMidpoint:
   ```lm2
   double: x := 4.0
   int: degree := 2
-  double: value := math\cephes\p1evl(x coefficients degree)
+  double: value := math.cephes\p1evl(x coefficients degree)
   ```
 
   Получим 16 + 8 + 3 = 27.
@@ -4992,12 +4992,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L667)
+- [`math.polevl`](../../docs/core_catalog/bindings/math.lm2#L667)
 
   **Форма вызова [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L667):**
 
   ```lm2
-  math\cephes\polevl(input_x input_coef input_N)
+  math.cephes\polevl(input_x input_coef input_N)
   ```
 
   **Реализация C:** [polevl.c:53 (polevl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=ru#line-53)
@@ -5021,7 +5021,7 @@ NormalMidpoint:
       return: int
       run:
           [3]double: coefficients := [2.0, -3.0, 5.0]
-          double: measurement := math\polevl(3.0 @coefficients[0] 2)
+          double: measurement := math.polevl(3.0 @coefficients[0] 2)
           Standard\assert(measurement = 14.0)
           Standard\puts("calibrated = 14")
           return: 0
@@ -5040,12 +5040,12 @@ NormalMidpoint:
 | `x`, `y`, `y0` | Точка вычисления функции распределения либо вероятность для обратной функции. |
 | `a`, `b`, `ia`, `ib`, `df`, `m` | Параметры формы, степени свободы или среднее соответствующего распределения. |
 
-- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L840)
+- [`math.bdtr`](../../docs/core_catalog/bindings/math.lm2#L840)
 
   **Форма вызова [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L840):**
 
   ```lm2
-  math\cephes\bdtr(input_k input_n input_p)
+  math.cephes\bdtr(input_k input_n input_p)
   ```
 
   **Реализация C:** [bdtr.c:198 (bdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-198)
@@ -5069,10 +5069,10 @@ NormalMidpoint:
       return: int
       run:
           double:
-              accepted := math\bdtr(1 10 0.1)
-              rejected := math\bdtrc(1 10 0.1)
-          Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
-          Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
+              accepted := math.bdtr(1 10 0.1)
+              rejected := math.bdtrc(1 10 0.1)
+          Standard\assert(math.fabs(accepted - 0.7360989291) < 1e-12)
+          Standard\assert(math.fabs(accepted + rejected - 1.0) < 1e-12)
           Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
           return: 0
   ```
@@ -5081,12 +5081,12 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.lm3&lang=ru&ref=main#line-1)
 
-- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L847)
+- [`math.bdtrc`](../../docs/core_catalog/bindings/math.lm2#L847)
 
   **Форма вызова [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L847):**
 
   ```lm2
-  math\cephes\bdtrc(input_k input_n input_p)
+  math.cephes\bdtrc(input_k input_n input_p)
   ```
 
   **Реализация C:** [bdtr.c:160 (bdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-160)
@@ -5097,12 +5097,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L880)
+- [`math.bdtri`](../../docs/core_catalog/bindings/math.lm2#L880)
 
   **Форма вызова [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L880):**
 
   ```lm2
-  math\cephes\bdtri(input_k input_n input_y)
+  math.cephes\bdtri(input_k input_n input_y)
   ```
 
   **Реализация C:** [bdtr.c:230 (bdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-230)
@@ -5113,12 +5113,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L109)
+- [`math.btdtr`](../../docs/core_catalog/bindings/math.lm2#L109)
 
   **Форма вызова [`lmx_cephes_btdtr`](../../docs/core_catalog/bindings/math.lm2#L109):**
 
   ```lm2
-  math\cephes\btdtr(input_a input_b input_x)
+  math.cephes\btdtr(input_a input_b input_x)
   ```
 
   **Реализация C:** [btdtr.c:59 (btdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=ru#line-59)
@@ -5129,12 +5129,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L158)
+- [`math.chdtr`](../../docs/core_catalog/bindings/math.lm2#L158)
 
   **Форма вызова [`lmx_cephes_chdtr`](../../docs/core_catalog/bindings/math.lm2#L158):**
 
   ```lm2
-  math\cephes\chdtr(input_df input_x)
+  math.cephes\chdtr(input_df input_x)
   ```
 
   **Реализация C:** [chdtr.c:173 (chdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-173)
@@ -5145,12 +5145,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L164)
+- [`math.chdtrc`](../../docs/core_catalog/bindings/math.lm2#L164)
 
   **Форма вызова [`lmx_cephes_chdtrc`](../../docs/core_catalog/bindings/math.lm2#L164):**
 
   ```lm2
-  math\cephes\chdtrc(input_df input_x)
+  math.cephes\chdtrc(input_df input_x)
   ```
 
   **Реализация C:** [chdtr.c:159 (chdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-159)
@@ -5161,12 +5161,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L174)
+- [`math.chdtri`](../../docs/core_catalog/bindings/math.lm2#L174)
 
   **Форма вызова [`lmx_cephes_chdtri`](../../docs/core_catalog/bindings/math.lm2#L174):**
 
   ```lm2
-  math\cephes\chdtri(input_df input_y)
+  math.cephes\chdtri(input_df input_y)
   ```
 
   **Реализация C:** [chdtr.c:187 (chdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-187)
@@ -5177,12 +5177,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L912)
+- [`math.drand`](../../docs/core_catalog/bindings/math.lm2#L912)
 
   **Форма вызова [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L912):**
 
   ```lm2
-  math\cephes\drand(input_a)
+  math.cephes\drand(input_a)
   ```
 
   **Реализация C:** [drand.c:106 (drand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=ru#line-106)
@@ -5193,12 +5193,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L809)
+- [`math.fdtr`](../../docs/core_catalog/bindings/math.lm2#L809)
 
   **Форма вызова [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L809):**
 
   ```lm2
-  math\cephes\fdtr(input_ia input_ib input_x)
+  math.cephes\fdtr(input_ia input_ib input_x)
   ```
 
   **Реализация C:** [fdtr.c:190 (fdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-190)
@@ -5209,12 +5209,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L816)
+- [`math.fdtrc`](../../docs/core_catalog/bindings/math.lm2#L816)
 
   **Форма вызова [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L816):**
 
   ```lm2
-  math\cephes\fdtrc(input_ia input_ib input_x)
+  math.cephes\fdtrc(input_ia input_ib input_x)
   ```
 
   **Реализация C:** [fdtr.c:171 (fdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-171)
@@ -5225,12 +5225,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L828)
+- [`math.fdtri`](../../docs/core_catalog/bindings/math.lm2#L828)
 
   **Форма вызова [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L828):**
 
   ```lm2
-  math\cephes\fdtri(input_ia input_ib input_y)
+  math.cephes\fdtri(input_ia input_ib input_y)
   ```
 
   **Реализация C:** [fdtr.c:209 (fdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-209)
@@ -5241,12 +5241,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L116)
+- [`math.gdtr`](../../docs/core_catalog/bindings/math.lm2#L116)
 
   **Форма вызова [`lmx_cephes_gdtr`](../../docs/core_catalog/bindings/math.lm2#L116):**
 
   ```lm2
-  math\cephes\gdtr(input_a input_b input_x)
+  math.cephes\gdtr(input_a input_b input_x)
   ```
 
   **Реализация C:** [gdtr.c:106 (gdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-106)
@@ -5257,12 +5257,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L123)
+- [`math.gdtrc`](../../docs/core_catalog/bindings/math.lm2#L123)
 
   **Форма вызова [`lmx_cephes_gdtrc`](../../docs/core_catalog/bindings/math.lm2#L123):**
 
   ```lm2
-  math\cephes\gdtrc(input_a input_b input_x)
+  math.cephes\gdtrc(input_a input_b input_x)
   ```
 
   **Реализация C:** [gdtr.c:120 (gdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-120)
@@ -5273,12 +5273,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L204)
+- [`math.kolmogi`](../../docs/core_catalog/bindings/math.lm2#L204)
 
   **Форма вызова [`lmx_cephes_kolmogi`](../../docs/core_catalog/bindings/math.lm2#L204):**
 
   ```lm2
-  math\cephes\kolmogi(input_p)
+  math.cephes\kolmogi(input_p)
   ```
 
   **Реализация C:** [kolmogorov.c:160 (kolmogi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-160)
@@ -5289,12 +5289,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L518)
+- [`math.kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L518)
 
   **Форма вызова [`lmx_cephes_kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L518):**
 
   ```lm2
-  math\cephes\kolmogorov(input_y)
+  math.cephes\kolmogorov(input_y)
   ```
 
   **Реализация C:** [kolmogorov.c:93 (kolmogorov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-93)
@@ -5305,12 +5305,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L854)
+- [`math.nbdtr`](../../docs/core_catalog/bindings/math.lm2#L854)
 
   **Форма вызова [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L854):**
 
   ```lm2
-  math\cephes\nbdtr(input_k input_n input_p)
+  math.cephes\nbdtr(input_k input_n input_p)
   ```
 
   **Реализация C:** [nbdtr.c:147 (nbdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-147)
@@ -5321,12 +5321,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L861)
+- [`math.nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L861)
 
   **Форма вызова [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L861):**
 
   ```lm2
-  math\cephes\nbdtrc(input_k input_n input_p)
+  math.cephes\nbdtrc(input_k input_n input_p)
   ```
 
   **Реализация C:** [nbdtr.c:125 (nbdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-125)
@@ -5337,12 +5337,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L868)
+- [`math.nbdtri`](../../docs/core_catalog/bindings/math.lm2#L868)
 
   **Форма вызова [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L868):**
 
   ```lm2
-  math\cephes\nbdtri(input_k input_n input_p)
+  math.cephes\nbdtri(input_k input_n input_p)
   ```
 
   **Реализация C:** [nbdtr.c:168 (nbdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-168)
@@ -5353,12 +5353,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L35)
+- [`math.ndtr`](../../docs/core_catalog/bindings/math.lm2#L35)
 
   **Форма вызова [`lmx_cephes_ndtr`](../../docs/core_catalog/bindings/math.lm2#L35):**
 
   ```lm2
-  math\cephes\ndtr(input_a)
+  math.cephes\ndtr(input_a)
   ```
 
   <a id="worked-capi_b6c2d7ef91645c69"></a>
@@ -5371,7 +5371,7 @@ NormalMidpoint:
       return: double
       run:
           double: deviations := 0.0
-          return: math\cephes\ndtr(deviations)
+          return: math.cephes\ndtr(deviations)
   ```
 
   Из-за симметрии распределения вероятность равна 0,5.
@@ -5398,8 +5398,8 @@ NormalMidpoint:
       run:
           double:
               sigma := 0.5
-              probability := math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
-          Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
+              probability := math.ndtr(1.0 / sigma) - math.ndtr(-1.0 / sigma)
+          Standard\assert(math.fabs(probability - 0.9544997361036416) < 1e-12)
           Standard\puts("within tolerance = 95.45%")
           return: 0
   ```
@@ -5408,12 +5408,12 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.lm3&lang=ru&ref=main#line-1)
 
-- [`math\ndtri`](../../docs/core_catalog/bindings/math.lm2#L527)
+- [`math.ndtri`](../../docs/core_catalog/bindings/math.lm2#L527)
 
   **Форма вызова [`lmx_cephes_ndtri`](../../docs/core_catalog/bindings/math.lm2#L527):**
 
   ```lm2
-  math\cephes\ndtri(input_y0)
+  math.cephes\ndtri(input_y0)
   ```
 
   <a id="worked-capi_f95e398fdfa64a9a"></a>
@@ -5426,7 +5426,7 @@ NormalMidpoint:
       return: double
       run:
           double: probability := 0.5
-          return: math\cephes\ndtri(probability)
+          return: math.cephes\ndtri(probability)
   ```
 
   Половина значений лежит ниже нуля. Медиана равна 0.
@@ -5452,10 +5452,10 @@ NormalMidpoint:
       return: int
       run:
           double:
-              z := math\ndtri(0.95)
+              z := math.ndtri(0.95)
               cutoff := 100.0 + 15.0 * z
-          Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
-          Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+          Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
+          Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
           Standard\puts("95th percentile = 124.673")
           return: 0
   ```
@@ -5464,12 +5464,12 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=ru&ref=main#line-1)
 
-- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L707)
+- [`math.pdtr`](../../docs/core_catalog/bindings/math.lm2#L707)
 
   **Форма вызова [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L707):**
 
   ```lm2
-  math\cephes\pdtr(input_k input_m)
+  math.cephes\pdtr(input_k input_m)
   ```
 
   **Реализация C:** [pdtr.c:154 (pdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-154)
@@ -5480,12 +5480,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713)
+- [`math.pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713)
 
   **Форма вызова [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713):**
 
   ```lm2
-  math\cephes\pdtrc(input_k input_m)
+  math.cephes\pdtrc(input_k input_m)
   ```
 
   **Реализация C:** [pdtr.c:137 (pdtrc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-137)
@@ -5509,10 +5509,10 @@ NormalMidpoint:
       return: int
       run:
           double:
-              overload := math\pdtrc(4 2.0)
-              withinCapacity := math\pdtr(4 2.0)
-          Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
-          Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
+              overload := math.pdtrc(4 2.0)
+              withinCapacity := math.pdtr(4 2.0)
+          Standard\assert(math.fabs(overload - 0.05265301734371116) < 1e-12)
+          Standard\assert(math.fabs(overload + withinCapacity - 1.0) < 1e-12)
           Standard\puts("overload probability = 0.0526530173")
           return: 0
   ```
@@ -5521,12 +5521,12 @@ NormalMidpoint:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.lm3&lang=ru&ref=main#line-1)
 
-- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L746)
+- [`math.pdtri`](../../docs/core_catalog/bindings/math.lm2#L746)
 
   **Форма вызова [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L746):**
 
   ```lm2
-  math\cephes\pdtri(input_k input_y)
+  math.cephes\pdtri(input_k input_y)
   ```
 
   **Реализация C:** [pdtr.c:170 (pdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-170)
@@ -5537,12 +5537,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L757)
+- [`math.smirnov`](../../docs/core_catalog/bindings/math.lm2#L757)
 
   **Форма вызова [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L757):**
 
   ```lm2
-  math\cephes\smirnov(input_n input_e)
+  math.cephes\smirnov(input_n input_e)
   ```
 
   **Реализация C:** [kolmogorov.c:41 (smirnov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-41)
@@ -5553,12 +5553,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779)
+- [`math.smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779)
 
   **Форма вызова [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779):**
 
   ```lm2
-  math\cephes\smirnovi(input_n input_p)
+  math.cephes\smirnovi(input_n input_p)
   ```
 
   **Реализация C:** [kolmogorov.c:118 (smirnovi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-118)
@@ -5569,12 +5569,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L735)
+- [`math.stdtr`](../../docs/core_catalog/bindings/math.lm2#L735)
 
   **Форма вызова [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L735):**
 
   ```lm2
-  math\cephes\stdtr(input_k input_t)
+  math.cephes\stdtr(input_k input_t)
   ```
 
   **Реализация C:** [stdtr.c:100 (stdtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-100)
@@ -5585,12 +5585,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
-- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L724)
+- [`math.stdtri`](../../docs/core_catalog/bindings/math.lm2#L724)
 
   **Форма вызова [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L724):**
 
   ```lm2
-  math\cephes\stdtri(input_k input_p)
+  math.cephes\stdtri(input_k input_p)
   ```
 
   **Реализация C:** [stdtr.c:187 (stdtri)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-187)
@@ -5611,12 +5611,12 @@ NormalMidpoint:
 | `lacunarity`, `gain`, `octaves`, `offset`, `seed` | Изменение частоты и амплитуды между октавами, число октав, смещение ridge и seed. |
 | `dx`, `dy`, `dz` | Места для производных шума по координатам. |
 
-- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L39900)
+- [`math.stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L39900)
 
   **Форма вызова [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L39900):**
 
   ```lm2
-  math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+  math.stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-445) · [Адаптер LMX: math.lm2:39889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39889)
@@ -5627,12 +5627,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L39926)
+- [`math.stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L39926)
 
   **Форма вызова [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L39926):**
 
   ```lm2
-  math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
+  math.stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-410) · [Адаптер LMX: math.lm2:39915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39915)
@@ -5643,12 +5643,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L39964)
+- [`math.stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L39964)
 
   **Форма вызова [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L39964):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
+  math.stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-367) · [Адаптер LMX: math.lm2:39948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39948)
@@ -5659,12 +5659,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L39943)
+- [`math.stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L39943)
 
   **Форма вызова [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L39943):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+  math.stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-415) · [Адаптер LMX: math.lm2:39931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39931)
@@ -5675,12 +5675,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L39982)
+- [`math.stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L39982)
 
   **Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L39982):**
 
   ```lm2
-  math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+  math.stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-420) · [Адаптер LMX: math.lm2:39969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39969)
@@ -5691,12 +5691,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L39884)
+- [`math.stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L39884)
 
   **Форма вызова [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L39884):**
 
   ```lm2
-  math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
+  math.stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
   ```
 
   **Реализация в заголовке:** [stb_perlin.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-425) · [Адаптер LMX: math.lm2:39872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39872)
@@ -5707,12 +5707,12 @@ NormalMidpoint:
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L39910)
+- [`math.stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L39910)
 
   **Форма вызова [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L39910):**
 
   ```lm2
-  math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+  math.stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
   ```
 
   <a id="worked-capi_8740dbae905613df"></a>
@@ -5722,7 +5722,7 @@ NormalMidpoint:
 
   ```lm2
   float:
-      observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+      observed := math.stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
       difference := observed - reference
   ```
 
@@ -5741,12 +5741,12 @@ NormalMidpoint:
 
 **Аргументы:** `name`, `code` — Имя математической функции и код ошибки для обработчика диагностики Cephes.
 
-- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L892)
+- [`math.mtherr`](../../docs/core_catalog/bindings/math.lm2#L892)
 
   **Форма вызова [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L892):**
 
   ```lm2
-  math\cephes\mtherr(input_name input_code)
+  math.cephes\mtherr(input_name input_code)
   ```
 
   <a id="worked-capi_2a187df77e099022"></a>
@@ -5755,7 +5755,7 @@ NormalMidpoint:
   Сверим ответ `mtherr` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := math\cephes\mtherr(name code), matches := observed = expected
+  int: observed := math.cephes\mtherr(name code), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5841,7 +5841,7 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 
 Здесь `op` обозначает выбранный метод, а `axes` — список номеров осей. Для стандартного Map положительная глубина d проходит d внешних осей; явный 0 задаёт максимальную глубину. Отсутствие модификатора сохраняет поведение операции по умолчанию: `A * B` умножает элементы, `A [*] B` — матрицы.
 
-Индексы осей начинаются с нуля. У `[\]` квадратной невырожденной должна быть A, у `[/]` — B. Методы факторизации, обратной матрицы и матричных функций входят в группу [`math\linear`](math-linear.ru.md).
+Индексы осей начинаются с нуля. У `[\]` квадратной невырожденной должна быть A, у `[/]` — B. Методы факторизации, обратной матрицы и матричных функций входят в группу [`math.linear`](math-linear.ru.md).
 
 [Массивные операции](../LMX_semantics.ru.md#array-operations) · [Полные матричные контракты](../../docs/spec/TENSOR_EXPRESSIONS.md#matrix-contracts) · [Depth](../../docs/spec/OPERATOR_DEPTH.ru.md)
 

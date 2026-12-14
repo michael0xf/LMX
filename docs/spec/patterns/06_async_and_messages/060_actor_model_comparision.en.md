@@ -17,10 +17,10 @@ CounterMessage:
     int: delta total := 0
     return: int
     add:
-        node\int\total += delta
+        up.int\total += delta
         return: read()
     read:
-        return: node\int\total
+        return: up.int\total
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.

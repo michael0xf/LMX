@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_libfixmatrix.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\linear](../bindings/math.lm2#L32954).
+Адаптеры: [math.linear](../bindings/math.lm2#L32954).
 
 Версия: `snapshot a8d583e4fe1f`.
 Записей: **53**; кандидатов вызова: **53**; scalar prototypes: **0**.
 
-Пакеты: `math\linear`.
+Пакеты: `math.linear`.
 CMake: `LMX::fixmatrix`.
 
 | Категория | Записи |

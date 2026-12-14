@@ -5168,10 +5168,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
           [1]float: input := [2]
           const: @float: out := ml\xtpredict(net @input[0])
           double:
-              hidden := 1 / (1 + math\exp(-1.0))
-              expected := 1 / (1 + math\exp(-(2 * hidden - 1)))
-          Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
-          Standard\assert(math\fabs(out[0] - expected) < 1e-6)
+              hidden := 1 / (1 + math.exp(-1.0))
+              expected := 1 / (1 + math.exp(-(2 * hidden - 1)))
+          Standard\assert(math.fabs(net\h[0] - hidden) < 1e-6)
+          Standard\assert(math.fabs(out[0] - expected) < 1e-6)
           ml\xtfree(net)
           Standard\puts("hidden = 0.731059; output = 0.613516")
           return: 0
@@ -5992,8 +5992,8 @@ A forward pass evaluates the model, a loss function compares it with the target,
           prediction := ml\genann_run(network @input[0])
           double: after := prediction[0]
           Standard\assert(before = 0.0)
-          Standard\assert(math\fabs(after - 2.0) < 1e-12)
-          Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
+          Standard\assert(math.fabs(after - 2.0) < 1e-12)
+          Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
           ml\genann_free(network)
           Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
           return: 0

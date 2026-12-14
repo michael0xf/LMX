@@ -6,7 +6,7 @@
 
 Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
 
-Группа: `math\ode`.
+Группа: `math.ode`.
 
 Подготовьте контекст и параметры, задайте начальные `y` и `t`, затем вызывайте `lsoda` для требуемого времени `tout`. Метод производной синхронно записывает производные в выходной массив; состояние интегратора сохраняется между вызовами.
 
@@ -32,7 +32,7 @@
 | `ctx` | Контекст: `neq` задаёт число уравнений, `function` — синхронное вычисление производных, `data` — его данные; `state = 1` начинает задачу. |
 | `opt` | Параметры solver: массивы `rtol`/`atol` по `neq` элементов, режим `itask`, ограничения шага и числа шагов. |
 
-- [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_186995b9895bbc05)
+- [`math.ode\lsoda_create_ctx`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_186995b9895bbc05)
 
   **Форма вызова `lsoda_create_ctx`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -44,7 +44,7 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
 
-- [`math\ode\lsoda_create_opt`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0)
+- [`math.ode\lsoda_create_opt`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0)
 
   **Форма вызова `lsoda_create_opt`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -56,14 +56,14 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
 
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37392)
+- [`math.ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37392)
 
   готовит lsoda_context_t с опциями. используйте lsoda_free в context после того, как context больше не используется.
 
   **Форма вызова [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37392):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
+  math.ode\liblsoda\lsoda_prepare(input_ctx input_opt)
   ```
 
   <a id="worked-capi_a540549d3eed5b8a"></a>
@@ -72,7 +72,7 @@
   Сверим ответ `lsoda_prepare` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := math\ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
+  int: observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -103,14 +103,14 @@
 | `y` | Изменяемый массив из `ctx.neq` значений: начальное состояние на входе, найденное решение на выходе. |
 | `t`, `tout` | `t` — изменяемое текущее время, `tout` — целевое. Их единицы должны совпадать с независимой переменной callback. |
 
-- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L37377)
+- [`math.ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L37377)
 
   интегрировать от t к tout в context ctx.
 
   **Форма вызова [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L37377):**
 
   ```lm2
-  math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
+  math.ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
   ```
 
   <a id="worked-capi_beaed5e4b0c57a46"></a>
@@ -120,7 +120,7 @@
 
   ```lm2
   double: nextTime := 2.0
-  int: status := math\ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
+  int: status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
   ```
 
   Проверяем код до чтения обновлённого значения. При коде 2 можно использовать следующий отсчёт.
@@ -145,8 +145,8 @@
   ExponentialDecay:
       return: int
       run:
-          math\ode\liblsoda\struct_lsoda_context_t: context
-          math\ode\liblsoda\struct_lsoda_opt_t: options
+          math.ode\liblsoda\struct_lsoda_context_t: context
+          math.ode\liblsoda\struct_lsoda_opt_t: options
           Standard\memset(@context 0 sizeof(context))
           Standard\memset(@options 0 sizeof(options))
           [1]double:
@@ -160,11 +160,11 @@
           options\itask := 1
           options\rtol := @rtol[0]
           options\atol := @atol[0]
-          Standard\assert(math\ode\lsoda_prepare(@context @options))
-          Standard\assert(math\ode\lsoda(@context @state[0] @time 2) = 2)
+          Standard\assert(math.ode\lsoda_prepare(@context @options))
+          Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
           Standard\assert(context\state = 2 && time = 2)
-          Standard\assert(math\fabs(state[0] - math\exp(-2.0)) < 2e-9)
-          math\ode\lsoda_free(@context)
+          Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
+          math.ode\lsoda_free(@context)
           Standard\puts("y(2) = exp(-2) within 2e-9")
           return: 0
   ```
@@ -180,12 +180,12 @@
 
 ```lm2
 ExponentialDecay:
-    @math\ode\liblsoda\struct_lsoda_context_t: solver
+    @math.ode\liblsoda\struct_lsoda_context_t: solver
     @double: value time
     return: int
     run:
         double: finish := 1.0
-        return: math\ode\liblsoda\lsoda(solver value time finish)
+        return: math.ode\liblsoda\lsoda(solver value time finish)
 ```
 
 Код 2 означает, что расчёт дошёл до времени 1. В `value` теперь около 0,367879, что соответствует экспоненциальному убыванию.
@@ -206,14 +206,14 @@ ExponentialDecay:
 | `ctx` | Контекст для reset либо освобождения внутренней рабочей памяти; сам блок контекста остаётся у вызывающего. |
 | `opt` | Блок параметров; `lsoda_free_opt` освобождает также принадлежащие ему массивы допусков. |
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37404)
+- [`math.ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37404)
 
   Уничтожьте context, обратите внимание, что memory, содержащая context, не освобождается, поскольку это может быть автоматическая переменная в stack вызывающего объекта.
 
   **Форма вызова [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37404):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_free(input_ctx)
+  math.ode\liblsoda\lsoda_free(input_ctx)
   ```
 
   <a id="worked-capi_fce998da4c5b1e9d"></a>
@@ -223,7 +223,7 @@ ExponentialDecay:
 
   ```lm2
   if: releasePending
-      math\ode\liblsoda\lsoda_free(ctx)
+      math.ode\liblsoda\lsoda_free(ctx)
       releasePending := 0
   ```
 
@@ -237,12 +237,12 @@ ExponentialDecay:
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
 
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37421)
+- [`math.ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37421)
 
   **Форма вызова [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37421):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_free_opt(input_opt)
+  math.ode\liblsoda\lsoda_free_opt(input_opt)
   ```
 
   **Реализация C:** [lsoda.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-895)
@@ -253,14 +253,14 @@ ExponentialDecay:
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5) · [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
 
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37411)
+- [`math.ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37411)
 
   Чтобы повторно использовать context для другой проблемы (не продолжая текущую проблему!), вызовите lsoda_reset.
 
   **Форма вызова [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37411):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_reset(input_ctx)
+  math.ode\liblsoda\lsoda_reset(input_ctx)
   ```
 
   <details>

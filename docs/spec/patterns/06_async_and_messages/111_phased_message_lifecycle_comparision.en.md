@@ -10,12 +10,12 @@ The parent waits for both replies and requests shutdown of its children. Only af
 
 ## LMX
 
-**Status:** The OCC target has not been checked with the new P0; the child Message retains historical square selections pending owner and occurrence-index review.
+**Status:** OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.
 
 `phase` advances from 0 through 1 and 2 to 3. In phases 1 and 2 the parent can still answer `query`. A child ID and a generation number, `epoch`, prevent duplicate or stale notifications from decrementing a counter twice. A failed flush still releases its resources and produces a failed outcome.
 
 ```lmx
-# OCC target is unverified; child occurrence indices retain the historical square form.
+# OCC occurrence selection requires new P0 support; not yet validated.
 # A live parent drains, requests child close, then closes itself safely.
 PhasedParentMessage:
     int: childId
@@ -73,25 +73,25 @@ PhasedChildMessage:
     i64: generation := 1
     int: phase := 0
     work:
-        if: node\[3]int\phase != 0
+        if: node\(2)int\phase != 0
             events\rejected()
             return
         events\value(value * 2)
     drain:
-        if: node\[3]int\phase != 0 || epoch != node\[1]i64\generation
+        if: node\(2)int\phase != 0 || epoch != node\(1)i64\generation
             return
-        node\[3]int\phase := 1
-        native\beginFlush(node\[1]i64\generation selfAddress)
+        node\(2)int\phase := 1
+        native\beginFlush(node\(1)i64\generation selfAddress)
     flushed:
-        if: node\[3]int\phase != 1 || epoch != node\[1]i64\generation
+        if: node\(2)int\phase != 1 || epoch != node\(1)i64\generation
             return
         native\releaseCompleted()
-        node\[3]int\phase := 2
+        node\(2)int\phase := 2
         post:
             ask:
-                parentAddress\drained(childId := node\[2]int\childId, epoch := node\[1]i64\generation, ok := ok)
+                parentAddress\drained(childId := node\(1)int\childId, epoch := node\(1)i64\generation, ok := ok)
     query:
-        events\childStatus(node\[2]int\childId node\[3]int\phase)
+        events\childStatus(node\(1)int\childId node\(2)int\phase)
 ```
 
 [Source](examples/lmx/111_phased_message_lifecycle.lm3)
@@ -227,7 +227,7 @@ A completed write and a terminated child are two distinct events. Here both chil
 
 | Language | Non-whitespace characters | Nonblank lines |
 | --- | ---: | ---: |
-| LMX | 1785 | 76 |
+| LMX | 1770 | 76 |
 | Go | 1233 | 55 |
 | Erlang | 1858 | 52 |
 

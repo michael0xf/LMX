@@ -10,12 +10,12 @@
 
 ## LMX
 
-**Статус:** Историческая запись выбора вхождения: владелец и номера требуют проверки по ASTRA-OCC-1213. Этот LMX-пример не принят для нового P0.
+**Статус:** Выбор вхождения OCC требует поддержки нового P0; этот LMX-пример ещё не принят на новом синтаксисе.
 
 Числа 0, 1 и 2 означают паузу, работу и остановку. В кольцевой очереди хранятся номера и значения заданий. Поле `head` указывает первое задание, `count` хранит длину очереди. Метод `pump` извлекает задание до обработки и посылает себе сообщение для следующего шага. Поэтому повторный вызов не выполнит задание дважды.
 
 ```lmx
-# Historical square occurrence selection; owner and occurrence indices await review.
+# OCC occurrence selection requires new P0 support; not yet validated.
 # Only queued work is deferred. Control, queries and replies keep their routes.
 SelectiveMessage:
     int: requestId value mode
@@ -28,56 +28,56 @@ SelectiveMessage:
         ids := [0 0]
         values := [0 0]
     work:
-        if: node\[3]int\phase = 2
+        if: node\(1)int\phase = 2
             events\rejected(requestId 2)
             return
-        if: node\[3]int\phase = 1 && node\[3]int\count = 0
+        if: node\(1)int\phase = 1 && node\(1)int\count = 0
             events\finished(requestId, value * 2)
             return
-        if: node\[3]int\count = 2
+        if: node\(1)int\count = 2
             events\rejected(requestId 1)
             return
-        int: index := (node\[3]int\head + node\[3]int\count) % 2
+        int: index := (node\(1)int\head + node\(1)int\count) % 2
         node\[]int\ids[index] := requestId
         node\[]int\values[index] := value
-        node\[3]int\count += 1
-        if: node\[3]int\phase = 1
+        node\(1)int\count += 1
+        if: node\(1)int\phase = 1
             post:
                 ask:
                     selfAddress\pump()
     become:
-        if: node\[3]int\phase = 2 || mode < 0 || mode > 1
+        if: node\(1)int\phase = 2 || mode < 0 || mode > 1
             return
-        node\[3]int\phase := mode
-        if: node\[3]int\phase = 1 && node\[3]int\count > 0
+        node\(1)int\phase := mode
+        if: node\(1)int\phase = 1 && node\(1)int\count > 0
             post:
                 ask:
                     selfAddress\pump()
     pump:
-        if: node\[3]int\phase != 1 || node\[3]int\count = 0
+        if: node\(1)int\phase != 1 || node\(1)int\count = 0
             return
         int:
-            id := node\[]int\ids[node\[3]int\head]
-            nextValue := node\[]int\values[node\[3]int\head]
-        node\[3]int\head := (node\[3]int\head + 1) % 2
-        node\[3]int\count -= 1
+            id := node\[]int\ids[node\(1)int\head]
+            nextValue := node\[]int\values[node\(1)int\head]
+        node\(1)int\head := (node\(1)int\head + 1) % 2
+        node\(1)int\count -= 1
         events\finished(id, nextValue * 2)
-        if: node\[3]int\count > 0
+        if: node\(1)int\count > 0
             post:
                 ask:
                     selfAddress\pump()
     reply:
         events\replySeen(requestId value)
     query:
-        events\status(node\[3]int\phase node\[3]int\count)
+        events\status(node\(1)int\phase node\(1)int\count)
     stop:
-        if: node\[3]int\phase = 2
+        if: node\(1)int\phase = 2
             return
-        node\[3]int\phase := 2
-        while: node\[3]int\count > 0
-            int: id := node\[]int\ids[node\[3]int\head]
-            node\[3]int\head := (node\[3]int\head + 1) % 2
-            node\[3]int\count -= 1
+        node\(1)int\phase := 2
+        while: node\(1)int\count > 0
+            int: id := node\[]int\ids[node\(1)int\head]
+            node\(1)int\head := (node\(1)int\head + 1) % 2
+            node\(1)int\count -= 1
             events\rejected(id 2)
         events\stopped()
 ```
@@ -187,7 +187,7 @@ selective_loop(Observer, Phase, Queue) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1364 | 65 |
+| LMX | 1350 | 65 |
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 

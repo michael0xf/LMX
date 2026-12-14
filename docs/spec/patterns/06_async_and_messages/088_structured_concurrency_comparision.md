@@ -12,10 +12,10 @@ Parent-child hierarchy сама по себе не вычисляет join ре�
 
 ## LMX
 
-**Статус:** Историческая запись выбора вхождения: владелец и номера требуют проверки по ASTRA-OCC-1213. Этот LMX-пример не принят для нового P0.
+**Статус:** Выбор вхождения OCC требует поддержки нового P0; этот LMX-пример ещё не принят на новом синтаксисе.
 
 ```lmx
-# Historical square occurrence selection; owner and occurrence indices await review.
+# OCC occurrence selection requires new P0 support; not yet validated.
 ScopeMessage:
     int: childId ok value
     []int: seen := [0 0]
@@ -29,13 +29,13 @@ ScopeMessage:
             return
         node\[]int\seen[childId] := 1
         if: ok = 0
-            node\[3]int\failed := 1
+            node\(1)int\failed := 1
             lifecycle\requestStopChildren()
         if: ok = 1
-            node\[3]int\total += value
-        node\[3]int\remaining -= 1
-        if: node\[3]int\remaining = 0
-            result\finish(1 - node\[3]int\failed, node\[3]int\total)
+            node\(1)int\total += value
+        node\(1)int\remaining -= 1
+        if: node\(1)int\remaining = 0
+            result\finish(1 - node\(1)int\failed, node\(1)int\total)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
@@ -112,7 +112,7 @@ LMX использует уже описанную иерархию Message и �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 434 | 21 |
+| LMX | 420 | 21 |
 | Go | 517 | 20 |
 | Erlang | 602 | 18 |
 

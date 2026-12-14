@@ -10,12 +10,12 @@
 
 ## LMX
 
-**Статус:** Целевая запись OCC ещё не проверена с новым P0; квадратные обращения дочернего Message сохранены исторически до проверки владельца и номеров вхождений.
+**Статус:** Выбор вхождения OCC требует поддержки нового P0; этот LMX-пример ещё не принят на новом синтаксисе.
 
 Поле `phase` последовательно принимает значения 0, 1, 2 и 3. В фазах 1 и 2 родитель продолжает отвечать на `query`. Идентификатор ребёнка и номер поколения `epoch` не позволяют повторному или устаревшему уведомлению уменьшить счётчик второй раз. При ошибке записи ресурсы также освобождаются, а итог сообщает об отказе.
 
 ```lmx
-# OCC target is unverified; child occurrence indices retain the historical square form.
+# OCC occurrence selection requires new P0 support; not yet validated.
 # A live parent drains, requests child close, then closes itself safely.
 PhasedParentMessage:
     int: childId
@@ -73,25 +73,25 @@ PhasedChildMessage:
     i64: generation := 1
     int: phase := 0
     work:
-        if: node\[3]int\phase != 0
+        if: node\(2)int\phase != 0
             events\rejected()
             return
         events\value(value * 2)
     drain:
-        if: node\[3]int\phase != 0 || epoch != node\[1]i64\generation
+        if: node\(2)int\phase != 0 || epoch != node\(1)i64\generation
             return
-        node\[3]int\phase := 1
-        native\beginFlush(node\[1]i64\generation selfAddress)
+        node\(2)int\phase := 1
+        native\beginFlush(node\(1)i64\generation selfAddress)
     flushed:
-        if: node\[3]int\phase != 1 || epoch != node\[1]i64\generation
+        if: node\(2)int\phase != 1 || epoch != node\(1)i64\generation
             return
         native\releaseCompleted()
-        node\[3]int\phase := 2
+        node\(2)int\phase := 2
         post:
             ask:
-                parentAddress\drained(childId := node\[2]int\childId, epoch := node\[1]i64\generation, ok := ok)
+                parentAddress\drained(childId := node\(1)int\childId, epoch := node\(1)i64\generation, ok := ok)
     query:
-        events\childStatus(node\[2]int\childId node\[3]int\phase)
+        events\childStatus(node\(1)int\childId node\(2)int\phase)
 ```
 
 [Исходник](examples/lmx/111_phased_message_lifecycle.lm3)
@@ -227,7 +227,7 @@ phase_child_loop(Id,Gen,Observer,Flush,Release,Phase,Parent) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1785 | 76 |
+| LMX | 1770 | 76 |
 | Go | 1233 | 55 |
 | Erlang | 1858 | 52 |
 

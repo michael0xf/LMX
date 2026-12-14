@@ -1,8 +1,5 @@
-# The LMX side of the native callback carrier (design note design/stage-3-translator/P2-CALLBACK-CARRIER.md, decisions Q1-Q7).
-# A carrier is an item of the arena of the Thread that runs it (Q4). Its three fields are references, as in RunningWork: the
-# typed entry, the payload that entry gets, and the int outcome. A run keeps no mark and rewinds nothing (CORE section 7);
-# release drops the references the carrier holds, and collection reclaims the item with its arena. The C thread entries that
-# call enter, and the printing of sys\c\callback, belong to the receiver of that form and are not here.
+# A callback packet belongs to the Thread whose arena is passed to its maker. An execution root holds it while its address
+# is outside the LMX graph. The owner calls release after the last possible entry and, for an OS thread, after joining it.
 
 Callback:
     Entry :: @Callback\arguments
@@ -15,42 +12,73 @@ Callback:
         @: argument
         return: @lmx
         make:
+            if: arena = 0 || arena\root = 0 || entry = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: owner (cast: (@lmx) \roots\thread)
+            if: owner = 0 || Thread\item_to_ref_KernelArena\arena(owner) != arena
+                return: 0
             @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(CallbackFields) / sizeof(@))
             if: item = 0
                 return: 0
             @CallbackFields: fields (cast: (@CallbackFields) item\storage)
             fields\entry := RuntimeRecords\arena_value_to_ref_ref\make(arena entry)
             fields\argument := RuntimeRecords\arena_value_to_ref_ref\make(arena argument)
+            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
+            fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
+            @lmx: token ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))
+            if: token = 0
+                return: 0
+            \fields\root_token := token
             return: item
         ---
     ---
+    packet_to_ref_CallbackFields:
+        @lmx: packet
+        return: @CallbackFields
+        fields:
+            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+                return: 0
+            return: (cast: (@CallbackFields) packet\storage)
+        ---
     packet:
         @lmx: packet
         return: int
         enter:
-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+            @CallbackFields: fields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0 || \fields\entry = 0 || \fields\owner = 0
                 return: 1
-            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
             @Entry: callee (cast: (@Entry) \fields\entry)
+            @lmx: previous Thread\ref_lmx\current()
+            Thread\item\make_current((cast: (@lmx) \fields\owner))
             int: answer callee(\fields\argument)
+            Thread\item\make_current(previous)
             Memory\flag_value\store(fields\status answer)
             return: 0
         ---
         read:
-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+            @CallbackFields: fields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
                 return: 1
-            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
-            return: \fields\status
+            return: Memory\flag\load(fields\status)
         ---
         release:
-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+            @CallbackFields: fields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
                 return: 1
-            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
+            @lmx: token (cast: (@lmx) \fields\root_token)
+            if: token != 0
+                @KernelArena: arena Thread\item_to_ref_KernelArena\arena((cast: (@lmx) \fields\owner))
+                if: ExecutionRoots\arena_token\release(arena token) != 0
+                    return: 1
+                \fields\root_token := 0
+                ---
             \fields\entry := 0,
-            \fields\argument := 0
+            \fields\argument := 0,
+            \fields\owner := 0
             return: 0
         ---
     ---

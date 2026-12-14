@@ -24,10 +24,31 @@ ParserOutputCheck:
         Parser\document\close(document)
         if: result != 0
             return: result
+        result := arena_to_int\borrowed(arena)
+        if: result != 0
+            return: result
         return: arena_to_int\diagnostics(arena)
     arena_to_int:
         @KernelArena: arena
         return: int
+        borrowed:
+            # No terminator fits in this input. The completed graph still carries its name after both buffers are freed.
+            @char: bytes (cast: (@char) Memory\count_size\allocate(4U 1U))
+            if: bytes = 0
+                return: 67
+            Memory\destination_source_count\copy(bytes "x: 7" 4U)
+            @P0Document: document Parser\arena_source_count\parse_borrowed(arena bytes 4U)
+            @lmx: graph 0
+            if: document != 0 && document\code = 0 && document\source = bytes
+                graph := document\root
+            Parser\document\close(document)
+            Memory\address\free(bytes)
+            if: graph = 0 || length(graph) != 1U
+                return: 68
+            @lmx: name Names\arena_slot\lookup(arena, (cast: (@@) graph\storage))
+            if: Printer\arena_name_word\equals(arena name "x") = 0
+                return: 69
+            return: 0
         # the first diagnostic stays; positions in a source and in a payload of it
         diagnostics:
             @char: outer "x\r\n(a\nb)"

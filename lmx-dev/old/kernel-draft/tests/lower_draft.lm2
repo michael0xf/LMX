@@ -60,8 +60,7 @@ LowerDraftCheck:
             if: built_arena = 0 || Types\arena_to_int\start(built_arena) != 0
                 return: 2
             @lmx: roots Graph\arena_parent_count\create(built_arena 0 files)
-            @@: documents (cast: (@@) Memory\count_size\allocate(files sizeof(@)))
-            if: roots = 0 || documents = 0
+            if: roots = 0
                 return: 2
             size_t: at 0U
             size_t: built 0U
@@ -74,7 +73,7 @@ LowerDraftCheck:
                 if: path = 0
                     return: 2
                 Memory\destination_source_count\copy(path modules + at end - at)
-                problems := problems + BindingDraftCheck\arena_root_path_roots_documents_number\module(built_arena root path roots documents built)
+                problems := problems + BindingDraftCheck\arena_root_path_roots_number\module(built_arena root path roots built)
                 built := built + 1U
                 Memory\address\free(path)
                 at := end

@@ -101,7 +101,7 @@ ParserService:
             @lmx: text (cast: (@lmx) asked[ParserService\request_fields\text])
             if: Names\arena\own_spellings(arena) != 0
                 return: 0
-            @P0Document: document Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+            @P0Document: document Parser\arena_source_count\parse_borrowed(arena, (cast: (@char) text\storage), length(text))
             if: document = 0
                 return: 0
             size_t: count ParserService\reply_fields\read_count

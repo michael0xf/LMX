@@ -28,6 +28,8 @@ PrinterCheck:
         Thread\item\make_current(thread)
         int: result PrinterCheck\arena_root\from_lmx(arena root)
         if: result = 0
+            result := PrinterCheck\arena_root\floating_initializers(arena root)
+        if: result = 0
             result := PrinterCheck\arena_root\literals(arena root) = 1
         if: result = 0
             result := PrinterCheck\arena_root\set(arena root)
@@ -143,6 +145,39 @@ PrinterCheck:
         literals:
             @char: source "f(1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L 'a' '\\'' '\\001' L'w' \"q\\\"\\n\\001{m}\" L\"w\\u0436\")\nfloat: x 0.1f\ndouble: y -2\nuint: u 5\nulonglong: v 18446744073709551615U\nchar: c 65\nint: n -2147483647\n[2][2]int: m [[1 -2] [3 4]]\n[]char: s \"ab\"\n@char: p \"ab\"\n@: q 4096\nint: z\nldouble: w 2\n[2]ldouble: v [1.5L -3]\n"
             return: PrinterCheck\arena_source_count_label\trip(arena source Memory\text\measure(source) "literals")
+        floating_initializers:
+            @char: source "ldouble: direct 0.1\nldouble: grouped (-0.1)\nldouble: explicit 0.1f\n0.1\nos:\n    win:\n        ldouble: pending 1e100000\n    default:\n        ldouble: selected 0.1\n"
+            @lmx: graph sys\fromLmx(PrinterCheck\arena_text\made(arena source))
+            if: graph = 0 || length(graph) != 5U
+                return: 42
+            @@: values (cast: (@@) graph\storage)
+            @lmx: wide Literal\arena_spelled\system(arena "ldouble")
+            if: Records\value\type_of((cast: (@byte) values[0])) != wide || Records\value\type_of((cast: (@byte) values[1])) != wide
+                return: 43
+            if: \(cast: (@ldouble) values[0]) != 0.1L || \(cast: (@ldouble) values[1]) != -0.1L
+                return: 44
+            if: Records\value\type_of((cast: (@byte) values[2])) != wide || \(cast: (@ldouble) values[2]) != (cast: (ldouble) 0.1f)
+                return: 45
+            @lmx: real Types\arena_to_ref_lmx\real(arena)
+            @lmx: literal Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) real)
+            if: Records\value\type_of((cast: (@byte) values[3])) != literal || \(cast: (@double) values[3]) != 0.1
+                return: 46
+            if: PrinterCheck\arena_slot\holds_structure(arena @values[4]) = 0
+                return: 47
+            @lmx: branches (cast: (@lmx) values[4])
+            @@: alternatives (cast: (@@) branches\storage)
+            if: length(branches) != 2U || PrinterCheck\arena_slot\holds_structure(arena alternatives) = 0
+                return: 47
+            @lmx: unselected (cast: (@lmx) \alternatives)
+            @@: declarations (cast: (@@) unselected\storage)
+            # The unselected branch is still DATA, including the declaration whose literal is out of range.
+            if: length(unselected) != 1U || PrinterCheck\arena_slot\holds_structure(arena declarations) = 0
+                return: 48
+            @lmx: declaration (cast: (@lmx) \declarations)
+            @@: data (cast: (@@) declaration\storage)
+            if: length(declaration) != 2U || Records\value\type_of((cast: (@byte) data[1])) != Types\arena_to_ref_lmx\literal_spelling(arena)
+                return: 48
+            return: 0
         # the sources the parser set reads
         set:
             size_t: count 0U

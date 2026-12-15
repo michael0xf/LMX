@@ -6,6 +6,7 @@ import hashlib
 import shutil
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -72,6 +73,37 @@ class LinkedCaseTest(unittest.TestCase):
                 after = checker.linked_inventory("executor_watchdog")
             self.assertNotEqual(before, after)
             self.assertEqual(after[PROBE], hashlib.sha256(source.read_bytes()).hexdigest())
+
+    def test_tinycc_does_not_apply_to_the_probe_case_but_gcc_does(self):
+        reason = checker.not_applicable_reason("executor_watchdog", "tcc")
+        self.assertIsNotNone(reason)
+        self.assertIn("GNU ld --wrap", reason)
+        self.assertIsNone(checker.not_applicable_reason("executor_watchdog", "gcc"))
+        self.assertIsNone(checker.not_applicable_reason("executor_watchdog", "clang"))
+
+    def test_tinycc_still_applies_to_every_ordinary_case(self):
+        for name in checker.CASES:
+            if name != "executor_watchdog":
+                self.assertIsNone(checker.not_applicable_reason(name, "tcc"), name)
+
+    def test_the_probe_case_is_recorded_as_not_applicable_under_tinycc_and_not_failed(self):
+        work = {"case": "executor_watchdog", "directory": "w", "result": "notRun"}
+        compiler = types.SimpleNamespace(family="tcc")
+        checker.finish_case(work, {}, None, None, None, None, compiler, [], {}, True)
+        self.assertEqual(work["result"], "notApplicable")
+        self.assertIn("GNU ld --wrap", work["message"])
+
+    def test_the_shared_pool_records_the_probe_case_as_not_applicable_under_tinycc(self):
+        work = {"case": "executor_watchdog", "directory": "w", "result": "notRun"}
+        ledger = mock.Mock()
+        slots = mock.Mock()
+        pool = mock.Mock()
+        compiler = types.SimpleNamespace(family="tcc")
+        checker.compile_and_queue(ledger, "executor_watchdog", work, {}, slots, pool, None, None, None, None,
+                                  compiler, [], {})
+        self.assertEqual(work["result"], "notApplicable")
+        pool.submit.assert_not_called()
+        slots.release.assert_called_once()
 
 
 if __name__ == "__main__":

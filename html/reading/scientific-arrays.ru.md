@@ -39,6 +39,8 @@ Scientific dataset часто представляет многомерный ar
 
 [Spreadsheet](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content) наглядно показывает таблицу значений, но scientific data дополнительно требует смысла осей и единиц.
 
+<a id="reading-figure-1"></a>
+
 ![Оси дают числам координаты](images/scientific-arrays-1.ru.svg)
 
 Значение становится измерением только вместе с координатами и units.
@@ -58,6 +60,8 @@ Scientific dataset часто представляет многомерный ar
 
 У [geodata](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) координаты и система отсчёта — часть смысла измерения, а не просто подписи к array.
 
+<a id="reading-figure-2"></a>
+
 ![Dataset читают отдельными chunks](images/scientific-arrays-2.ru.svg)
 
 Размер и форма блоков влияют на объём лишних данных при частичном чтении.
@@ -73,9 +77,86 @@ Scientific dataset часто представляет многомерный ar
 
 Описание осей, преобразований и версии обработки помогает повторить результат позже. Parallel I/O позволяет нескольким участникам работать с данными, но требует согласованных правил доступа. При переносе между программами проверяют типы, порядок измерений и трактовку отсутствующих значений. Хороший dataset объясняет себя следующему исследователю, а не только текущему скрипту.
 
+<a id="reading-figure-3"></a>
+
 ![Missing value не становится измерением](images/scientific-arrays-3.ru.svg)
 
 Метаданные объявляют −9999 маркером missing value. На графике ему соответствует пропуск, а не огромное падение температуры; другой программе нужна эта договорённость вместе с числами.
+
+## Shape — часть значения, а не только размер buffer
+
+Shape — размеры и порядок dimensions. Шесть чисел могут образовывать array 2 × 3 или 3 × 2; арифметический объём одинаков, а смысл coordinates различен. Hyperslab, выбранный многомерный участок, задаётся start и count для каждой dimension. При обмене с MATLAB отдельно сверяют порядок осей и размещение элементов. Совпавшее число bytes не доказывает, что rows и columns интерпретируются одинаково. [netCDF variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
+
+<a id="reading-quote-3"></a>
+
+> Variables хранят многомерные arrays данных.
+
+перевод [Variables хранят многомерные arrays данных…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+
+
+<a id="reading-example-scientific-arrays-variable"></a>
+
+### Найти variable по имени
+
+file_id — открытый netCDF dataset; name — C string temperature; variable_out указывает на writable int.
+
+```lmx
+document\netcdf\netcdf\nc_inq_varid(file_id name variable_out)
+```
+
+При успехе получаем variable_id. Identifier даёт доступ к variable, но не сообщает её units, порядок dimensions или missing-value convention.
+
+Пример и операции: [document\\netcdf\\netcdf\\nc\_inq\_varid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-78470).
+
+<a id="reading-figure-4"></a>
+
+![Имя, identifier и units различаются](images/scientific-arrays-4.ru.svg)
+
+Поиск identifier — начало чтения, а не полное описание измерения.
+
+<a id="reading-example-scientific-arrays-slice"></a>
+
+### Прочитать один слой 2 × 3
+
+Variable имеет dimensions [time,row,column]. start содержит [2,0,0], count — [1,2,3]; output вмещает шесть double values.
+
+```lmx
+document\netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output)
+```
+
+Читается только time index 2 и прямоугольник из двух rows, трёх columns. Shape selection не преобразует units и не определяет смысл fill values.
+
+Пример и операции: [document\\netcdf\\netcdf\\nc\_get\_vara\_double](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-78358).
+
+<a id="reading-figure-5"></a>
+
+![Один слой содержит шесть values](images/scientific-arrays-5.ru.svg)
+
+Произведение count равно шести; time dimension выбирает один слой.
+
+## Metadata связывает числа с экспериментом
+
+Metadata описывает units, axes, время измерения, type и missing values. HDF5 организует datasets и groups; netCDF задаёт собственную модель variables, dimensions и attributes, а некоторые его форматы используют HDF5. MPI, Message Passing Interface, координирует несколько процессов и может участвовать в parallel I/O. Это не отменяет общего договора о dataset: каждый процесс должен понимать свою область и правила совместного завершения.
+
+<a id="reading-example-scientific-arrays-close"></a>
+
+### Закрыть dataset после чтения
+
+Все reads закончены; file_id больше не понадобится.
+
+```lmx
+document\netcdf\netcdf\nc_close(file_id)
+```
+
+После успешного close identifier недействителен. Уже скопированные в caller-owned output числа могут жить дольше dataset; pointers во внутреннее состояние — нет.
+
+Пример и операции: [document\\netcdf\\netcdf\\nc\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-78271).
+
+<a id="reading-figure-6"></a>
+
+![После close остаётся собственная copy](images/scientific-arrays-6.ru.svg)
+
+Сохранённые значения находятся в caller-owned buffer.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -5268,6 +5349,10 @@ Scientific dataset часто представляет многомерный ar
 
 2. Hierarchical Data Format — перевод [В результате получается иерархический data format, похожий на…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
 
+<a id="reading-source-3"></a>
+
+3. netCDF-C — Variables — перевод [Variables хранят многомерные arrays данных…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+
 <details>
 <summary>Связанные материалы (17)</summary>
 
@@ -5293,5 +5378,7 @@ Scientific dataset часто представляет многомерный ar
 
 
 Wikipedia contributors: [Hierarchical Data Format — авторы и история изменений](https://en.wikipedia.org/wiki/Hierarchical_Data_Format?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Unidata netCDF contributors: [netCDF-C — Variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html). [Условия источника](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

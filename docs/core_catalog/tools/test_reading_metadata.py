@@ -68,8 +68,8 @@ class ReadingMetadataTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content.encode("utf-8") if isinstance(content, str) else content)
 
-    def prepare(self):
-        return metadata.prepare_reading_metadata(self.project, self.replacements)
+    def prepare(self, **options):
+        return metadata.prepare_reading_metadata(self.project, self.replacements, **options)
 
     def test_only_help_hashes_change_and_previous_scan_is_not_claimed_as_new(self):
         before = (self.project / metadata.INDEX).read_bytes()
@@ -111,6 +111,81 @@ class ReadingMetadataTests(unittest.TestCase):
         report = json.loads(first[metadata.REPORT])
         self.assertNotIn(metadata.REPORT[len(metadata.CATALOG):], report["outputs"])
         self.assertEqual(report["reading_projection"]["receipt"], metadata.RECEIPT[len(metadata.CATALOG):])
+
+    def test_explicit_retirement_restores_report_inputs_and_remains_idempotent(self):
+        original = metadata.CATALOG + "reading/art/original.png"
+        added = metadata.CATALOG + "reading/art/added.png"
+        assets = {original: b"former original artwork", added: b"former added artwork"}
+        original_key = metadata._report_key(original)
+        self.report["inputs"][original_key] = "a" * 64
+        self.write(metadata.REPORT, metadata._json_bytes(self.report, pretty=True))
+        for name, content in assets.items():
+            self.write(name, content)
+        first = self.prepare(additional_inputs=assets)
+        first_receipt = json.loads(first[metadata.RECEIPT])
+        for name, content in {**self.replacements, **first}.items():
+            self.write(name, content)
+        for name in assets:
+            (self.project / name).unlink()
+        # Omitting the explicit retirement still treats a missing prior input
+        # as a broken generation, even though it is no longer requested.
+        with self.assertRaises(FileNotFoundError):
+            self.prepare()
+        outputs = self.prepare(retired_inputs=assets)
+        receipt = json.loads(outputs[metadata.RECEIPT])
+        report = json.loads(outputs[metadata.REPORT])
+        retired = {name: metadata._digest(content) for name, content in assets.items()}
+        self.assertEqual(receipt["retired_inputs"], retired)
+        self.assertEqual(receipt["retired_inputs_sha256"], metadata._semantic_digest(retired))
+        self.assertFalse(set(assets) & set(receipt["inputs"]))
+        self.assertEqual(receipt["retained_render"], first_receipt["retained_render"])
+        self.assertEqual(report["inputs"][original_key], "a" * 64)
+        self.assertNotIn(metadata._report_key(added), report["inputs"])
+        metadata.validate_reading_metadata(self.project, overlays=outputs)
+        for name, content in outputs.items():
+            self.write(name, content)
+        self.assertEqual(self.prepare(), outputs)
+        self.assertEqual(self.prepare(retired_inputs=assets), outputs)
+        metadata.validate_reading_metadata(self.project)
+        with self.assertRaisesRegex(ValueError, "still exists"):
+            metadata.validate_reading_metadata(self.project, overlays={added: b"reintroduced artwork"})
+        bad_receipt = deepcopy(receipt)
+        bad_receipt["retired_inputs"][added] = "b" * 64
+        with self.assertRaisesRegex(ValueError, "ledger hash differs"):
+            metadata.validate_reading_metadata(self.project, overlays={
+                metadata.RECEIPT: metadata._json_bytes(bad_receipt, pretty=True)})
+        # The retained-boundary check restores overridden keys while comparing;
+        # a retired key must additionally contain its real baseline value now.
+        bad_report = deepcopy(report)
+        bad_report["inputs"][original_key] = "b" * 64
+        bad_report_bytes = metadata._json_bytes(bad_report, pretty=True)
+        bad_receipt = deepcopy(receipt)
+        bad_receipt["metadata_outputs"][metadata.REPORT] = metadata._digest(bad_report_bytes)
+        with self.assertRaisesRegex(ValueError, "restore its retained value"):
+            metadata.validate_reading_metadata(self.project, overlays={
+                metadata.REPORT: bad_report_bytes,
+                metadata.RECEIPT: metadata._json_bytes(bad_receipt, pretty=True)})
+
+    def test_retirement_rejects_unknown_existing_and_required_inputs(self):
+        asset = metadata.CATALOG + "reading/art/former.png"
+        unknown = metadata.CATALOG + "reading/art/unknown.png"
+        with self.assertRaisesRegex(ValueError, "not a prior projection input"):
+            self.prepare(retired_inputs=[unknown])
+        self.write(asset, b"prior artwork")
+        first = self.prepare(additional_inputs=[asset])
+        for name, content in {**self.replacements, **first}.items():
+            self.write(name, content)
+        with self.assertRaisesRegex(ValueError, "still exists"):
+            self.prepare(retired_inputs=[asset])
+        with self.assertRaisesRegex(ValueError, "not a prior projection input"):
+            self.prepare(retired_inputs=[unknown])
+        (self.project / asset).unlink()
+        with self.assertRaisesRegex(ValueError, "still required"):
+            self.prepare(additional_inputs=[asset], retired_inputs=[asset])
+        required = metadata.INPUT_PATHS[0]
+        (self.project / required).unlink()
+        with self.assertRaisesRegex(ValueError, "still required"):
+            self.prepare(retired_inputs=[required])
 
     def test_validator_rejects_stale_projection_input_and_published_output(self):
         prepared = self.prepare()

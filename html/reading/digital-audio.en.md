@@ -306,7 +306,7 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio) · [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio) · [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)
 
 <a id="reading-content"></a>
 
@@ -317,6 +317,8 @@ Digital audio represents sound with numbers. A microphone signal is measured at 
 ## Two measures of precision
 
 Sample rate specifies measurements per second; bit depth describes their numerical resolution. Raising these parameters addresses different limits and increases data volume. Frequencies must be limited before sampling: otherwise rapid oscillations can appear as slower ones. This is aliasing, and turning up the volume cannot remove it.
+
+<a id="reading-figure-1"></a>
 
 ![A wave and samples](images/digital-audio-1.en.svg)
 
@@ -343,6 +345,8 @@ Stereo has left and right channels. Their samples may be interleaved or stored i
 
 [Music synthesis](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-content) creates samples from events and instrument parameters rather than only recorded sound.
 
+<a id="reading-figure-2"></a>
+
 ![Two channels in a buffer](images/digital-audio-2.en.svg)
 
 In an interleaved representation, each frame groups left and right values for one instant.
@@ -368,13 +372,104 @@ A buffer holds the next block of samples. Hardware consumes them at a steady rat
 
 Changing sample rate requires an appropriate [filter](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) to avoid unwanted frequencies turning into distortion.
 
+<a id="reading-figure-3"></a>
+
 ![A longer queue adds waiting time](images/digital-audio-3.en.svg)
 
 All illustrated blocks have equal duration, and the new sound is at the queue's tail. The lower example places more ready data ahead of it: scheduling margin grows together with the delay before playback.
 
+<a id="reading-example-digital-audio-lmx-1"></a>
+
+### Four mono frames
+
+The WAV writer uses mono 8 kHz 16-bit PCM; samples are [−1000,0,1000,2000].
+
+```lmx
+Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+```
+
+Four frames occupy eight PCM bytes, excluding the WAV header.
+
+Example and operations: [more\_systems\_wav\_memory.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=en#line-19) · [audio\\dr\_wav\\drwav\_init\_memory\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4126) · [audio\\dr\_wav\\drwav\_write\_pcm\_frames](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3610) · [audio\\dr\_wav\\drwav\_uninit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4334) · [audio\\dr\_wav\\drwav\_init\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3384) · [audio\\dr\_wav\\drwav\_read\_pcm\_frames\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3680).
+
+<a id="reading-figure-4"></a>
+
+![Four mono frames](images/digital-audio-4.en.svg)
+
+Four frames occupy eight PCM bytes, excluding the WAV header.
+
+## A frame groups channels at one instant
+
+One stereo frame contains a left and a right sample from the same instant. At 48,000 frames/s with two 16-bit channels, the stream occupies 192,000 bytes/s: 48,000 × 2 × 2. An interleaved layout stores L₀, R₀, L₁, R₁; a planar layout separates channels. Check whether an API’s count means samples, frames or bytes: these describe different sizes for the same buffer.
+
+<a id="reading-quote-3"></a>
+
+> A "frame" is one sample for each channel.
+
+[A "frame" is one sample for each channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
+
+
+<a id="reading-example-digital-audio-lmx-2"></a>
+
+### Loop four samples
+
+The output has room for six mono frames.
+
+```lmx
+samples :[]short [10 20 30 40]
+output :[6]short
+buffer :audio\miniaudio\ma_audio_buffer_ref
+Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
+Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+```
+
+Looping produces 10, 20, 30, 40, 10, 20.
+
+Example and operations: [more\_systems\_audio\_buffer\_loop.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.lm3&lang=en#line-8) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40131) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_read\_pcm\_frames](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43963).
+
+<a id="reading-figure-5"></a>
+
+![Loop four samples](images/digital-audio-5.en.svg)
+
+Looping produces 10, 20, 30, 40, 10, 20.
+
+## Loops and quantization can be read as numbers
+
+Looping repeats a buffer: reading six frames from [10, 20, 30, 40] gives [10, 20, 30, 40, 10, 20]. A jump between the last and first sample may produce a click. Quantization maps amplitudes onto a finite set of values. In the signed 16-bit PCM example, float values −1 and +1 become −32768 and 32767: the negative and positive endpoints are asymmetric.
+
+<a id="reading-example-digital-audio-lmx-3"></a>
+
+### Float becomes PCM16
+
+Five amplitudes span −1 through +1.
+
+```lmx
+samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
+pcm :[5]short
+audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+```
+
+The endpoints are −32768 and 32767, not symmetric integers.
+
+Example and operations: [more\_systems\_mp3\_pcm\_quantize.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=en#line-7) · [audio\\dr\_mp3\\drmp3dec\_f32\_to\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2279).
+
+<a id="reading-figure-6"></a>
+
+![Float becomes PCM16](images/digital-audio-6.en.svg)
+
+The endpoints are −32768 and 32767, not symmetric integers.
+
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio) · [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)
+**Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio) · [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)
 
 <details>
 <summary>Back to the full reference (1880)</summary>
@@ -2333,6 +2428,10 @@ Sources, translations and rights
 
 2. Digital audio — [recorded, edited, modified, and copied using computers…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. miniaudio: frames and samples — [A "frame" is one sample for each channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
+
 <details>
 <summary>Related materials (300)</summary>
 
@@ -2641,5 +2740,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Digital audio — contributors and revision history](https://en.wikipedia.org/wiki/Digital_audio?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+David Reid / miniaudio contributors: [miniaudio: frames and samples](https://miniaud.io/docs/manual/index.html). [Source terms](https://miniaud.io/docs/manual/index.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

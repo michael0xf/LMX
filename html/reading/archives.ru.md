@@ -180,6 +180,8 @@ Archive объединяет записи с именами и дополнит�
 
 Объединение файлов и [compression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) — разные операции: archive может существовать и без сжатия.
 
+<a id="reading-figure-1"></a>
+
 ![Один archive хранит много частей](images/archives-1.ru.svg)
 
 Имена и metadata позволяют восстановить назначение отдельных записей.
@@ -198,6 +200,8 @@ Archive объединяет записи с именами и дополнит�
 <a id="reading-connection-files-paths"></a>
 
 Имя записи при извлечении превращается в [filesystem path](../read.html?doc=html/reading/files-paths.ru.md&lang=ru#reading-content), поэтому его нужно рассматривать относительно выбранного каталога.
+
+<a id="reading-figure-2"></a>
 
 ![Путь проверяют перед записью](images/archives-2.ru.svg)
 
@@ -218,9 +222,86 @@ Archive объединяет записи с именами и дополнит�
 
 [Checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content) помогает заметить повреждение записи, но не доказывает, что archive прислал доверенный автор.
 
+<a id="reading-figure-3"></a>
+
 ![Состав архива сравнивают с нужным набором](images/archives-3.ru.svg)
 
 В нужном наборе три части, а в listing архива видны только две. Такое сравнение обнаруживает пропуск ещё до извлечения; затем пробное восстановление проверяет, что сохранённые части действительно удаётся вернуть.
+
+## Tar идёт последовательно, ZIP хранит свой index
+
+Tar последовательно располагает headers и содержимое файлов; традиционный block занимает 512 bytes. ZIP хранит отдельные members и central directory, перечень записей для навигации по archive. Оба формата могут содержать много файлов, но упаковка и compression остаются разными операциями. Небольшой tar member может занимать намного больше своего payload из-за header, padding и завершающих blocks. [microtar](https://github.com/rxi/microtar#basic-usage).
+
+<a id="reading-quote-3"></a>
+
+> Library состоит из microtar.c и microtar.h.
+
+перевод [Library состоит из microtar.c и microtar.h…](https://github.com/rxi/microtar#basic-usage).
+
+
+<a id="reading-example-archives-member"></a>
+
+### Объявить файл внутри tar
+
+tar — открытый для записи microtar handle; name — C string moon.txt. Payload будет состоять из пяти bytes hello.
+
+```lmx
+archive\microtar\mtar_write_file_header(tar name 5)
+```
+
+Header сохраняет имя и длину payload. Значение 5 относится к содержимому файла, а не ко всему размеру archive.
+
+Пример и операции: [archive\\microtar\\mtar\_write\_file\_header](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8257).
+
+<a id="reading-figure-4"></a>
+
+![Header обещает hello из пяти bytes](images/archives-4.ru.svg)
+
+Длина содержимого не включает header archive.
+
+<a id="reading-example-archives-payload"></a>
+
+### Записать обещанные bytes
+
+Предыдущий header записан успешно; payload указывает на пять bytes hello.
+
+```lmx
+archive\microtar\mtar_write_data(tar payload 5)
+```
+
+После успеха записано ровно заявленное содержимое. Tar дополняет запись до границы block; padding не является частью извлекаемого hello.
+
+Пример и операции: [archive\\microtar\\mtar\_write\_data](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8255).
+
+<a id="reading-figure-5"></a>
+
+![Пять bytes занимают часть tar block](images/archives-5.ru.svg)
+
+Padding заполняет block; при извлечении возвращаются только пять bytes payload.
+
+## Извлечение превращает metadata в действия
+
+Member name, имя записи внутри archive, становится path при извлечении. Поэтому extractor заранее определяет корневую directory, допустимые имена, поведение links и предел суммарного output. Проверка checksum относится к целостности bytes, но не разрешает записывать файл в любое место. Для чтения без извлечения можно просматривать members по одному: так легче сохранить контроль над памятью и понять ошибку конкретной записи.
+
+<a id="reading-example-archives-finish"></a>
+
+### Поставить конец archive
+
+Все tar members уже записаны успешно; новых файлов не будет.
+
+```lmx
+archive\microtar\mtar_finalize(tar)
+```
+
+Finalize добавляет завершающие blocks. Затем проверяют результат и отдельно закрывают handle; формирование конца archive и освобождение ресурса — разные шаги.
+
+Пример и операции: [archive\\microtar\\mtar\_finalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8246).
+
+<a id="reading-figure-6"></a>
+
+![Сначала entries, затем конец и close](images/archives-6.ru.svg)
+
+Finalize и close не подменяют проверку успеха предыдущих writes.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -490,6 +571,10 @@ Archive объединяет записи с именами и дополнит�
 
 2. ZIP (file format) — перевод [В конце ZIP file расположен directory. Он указывает…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
 
+<a id="reading-source-3"></a>
+
+3. microtar — Usage — перевод [Library состоит из microtar.c и microtar.h…](https://github.com/rxi/microtar#basic-usage).
+
 <details>
 <summary>Связанные материалы (158)</summary>
 
@@ -656,5 +741,7 @@ Archive объединяет записи с именами и дополнит�
 
 
 Wikipedia contributors: [ZIP (file format) — авторы и история изменений](https://en.wikipedia.org/wiki/ZIP_(file_format)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+rxi and microtar contributors: [microtar — Usage](https://github.com/rxi/microtar). [Условия источника](https://github.com/rxi/microtar/blob/master/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

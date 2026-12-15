@@ -941,6 +941,8 @@ Vector — набор числовых компонентов, который м
 
 [Embeddings](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content) используют vectors для описания объектов; это помогает отличить математические координаты от предметного смысла.
 
+<a id="reading-figure-1"></a>
+
 ![Одна фигура в двух положениях](images/vectors-transforms-1.ru.svg)
 
 Поворот меняет координаты вершин, сохраняя взаимные расстояния внутри фигуры.
@@ -959,6 +961,8 @@ Matrices удобно объединяют повороты и масштаби�
 <a id="reading-connection-collisions"></a>
 
 [Collision detection](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) показывает, зачем координаты объектов нужно привести к согласованному пространству.
+
+<a id="reading-figure-3"></a>
 
 ![Перестановка transformations меняет точку](images/vectors-transforms-3.ru.svg)
 
@@ -979,9 +983,101 @@ Matrices удобно объединяют повороты и масштаби�
 
 [Splines](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) показывают ещё один геометрический объект, заданный координатами control points.
 
+<a id="reading-figure-2"></a>
+
 ![Преобразования сцены](images/vectors-transforms-2.ru.svg)
 
 Узлы обозначают части сцены; связи показывают, где искать родительские преобразования.
+
+<a id="reading-example-vectors-transforms-lmx-1"></a>
+
+### Направление отдельно от длины
+
+start = (1,2,3), target = (4,6,3); output vectors объявлены.
+
+```lmx
+math\linear\linmath\vec3_sub(difference target start)
+distance :float math\linear\vec3_len(difference)
+Standard\assert(distance > 0.0)
+math\linear\linmath\vec3_norm(direction difference)
+math\linear\linmath\vec3_scale(step direction 2.0)
+```
+
+Distance = 5, unit direction = (0.6,0.8,0), step = (1.2,1.6,0).
+
+Пример и операции: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=ru#line-13) · [math\\linear\\linmath\\vec3\_sub](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25681) · [math\\linear\\vec3\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33735) · [math\\linear\\linmath\\vec3\_norm](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26166) · [math\\linear\\linmath\\vec3\_scale](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20642).
+
+<a id="reading-figure-4"></a>
+
+![Направление отдельно от длины](images/vectors-transforms-4.ru.svg)
+
+Distance = 5, unit direction = (0.6,0.8,0), step = (1.2,1.6,0).
+
+## Направление, площадь и поворот
+
+Разность точек (4, 6, 3) и (1, 2, 3) равна (3, 4, 0), а её длина — 5. Unit vector, vector длиной 1, равен (0.6, 0.8, 0): он хранит направление отдельно от скорости. Cross product, vector перпендикулярно двум исходным, помогает найти normal поверхности и площадь triangle. Dot product, сумма попарных произведений координат, показывает, насколько направления согласованы.
+
+<a id="reading-quote-3"></a>
+
+> Euclidean norm, длина, также называется L2 norm
+
+перевод [Euclidean norm, длина, также называется L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+
+
+<a id="reading-example-vectors-transforms-lmx-2"></a>
+
+### Площадь и normal одного triangle
+
+Vertices a = (0,0,0), b = (3,0,0), c = (0,4,0); output vectors объявлены.
+
+```lmx
+math\linear\linmath\vec3_sub(ab b a)
+math\linear\linmath\vec3_sub(ac c a)
+math\linear\vec3_mul_cross(cross ab ac)
+area :float (0.5 * math\linear\vec3_len(cross))
+Standard\assert(area > 0.0)
+math\linear\linmath\vec3_norm(normal cross)
+Standard\assert(area = 6.0)
+```
+
+Cross product имеет длину 12; половина этой длины даёт площадь 6.
+
+Пример и операции: [linmath-triangle-normal.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.lm3&lang=ru#line-15) · [math\\linear\\linmath\\vec3\_sub](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25681) · [math\\linear\\vec3\_mul\_cross](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33550) · [math\\linear\\vec3\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33735) · [math\\linear\\linmath\\vec3\_norm](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26166).
+
+<a id="reading-figure-5"></a>
+
+![Площадь и normal одного triangle](images/vectors-transforms-5.ru.svg)
+
+Cross product имеет длину 12; половина этой длины даёт площадь 6.
+
+## Quaternion хранит поворот, а не положение
+
+Unit quaternion — четыре согласованных числа, представляющие 3D rotation. В примере quarter turn вокруг оси z переводит направление (1, 0, 0) в (0, 1, 0); его длина остаётся прежней. Translation, перенос, задаётся отдельно. При переносе между OBJ, glTF и собственной scene проверяют порядок координат, единицы и направление осей: одинаковые числа в разных соглашениях могут повернуть объект совсем по-разному.
+
+<a id="reading-example-vectors-transforms-lmx-3"></a>
+
+### Quarter turn вокруг z
+
+axis = (0,0,1), direction = (1,0,0), turned объявлен.
+
+```lmx
+rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+math\linear\quat_mul_vec3(turned rotation direction)
+Standard\assert(math\fabs(turned[0]) < 1e-6)
+Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
+Standard\assert(math\fabs(turned[2]) < 1e-6)
+```
+
+Angle задан в radians; результат (0,1,0) сохраняет длину направления.
+
+Пример и операции: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=ru#line-11) · [math\\linear\\linmath\\quat\_rotate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18111) · [math\\linear\\quat\_mul\_vec3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33483) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+
+<a id="reading-figure-6"></a>
+
+![Quarter turn вокруг z](images/vectors-transforms-6.ru.svg)
+
+Angle задан в radians; результат (0,1,0) сохраняет длину направления.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -6029,6 +6125,10 @@ Matrices удобно объединяют повороты и масштаби�
 
 2. Linear algebra — перевод [Bijective linear map между двумя vector spaces, то…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
 
+<a id="reading-source-3"></a>
+
+3. cglm: vec3 norm — перевод [Euclidean norm, длина, также называется L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+
 <details>
 <summary>Связанные материалы (915)</summary>
 
@@ -6952,5 +7052,7 @@ Matrices удобно объединяют повороты и масштаби�
 
 
 Wikipedia contributors: [Linear algebra — авторы и история изменений](https://en.wikipedia.org/wiki/Linear_algebra?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+cglm contributors: [cglm: vec3 norm](https://cglm.readthedocs.io/en/latest/vec3.html). [Условия источника](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

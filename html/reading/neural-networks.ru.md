@@ -1562,6 +1562,8 @@ Neural network преобразует входные числа через сл�
 
 Tensor — многомерная таблица чисел — может описывать изображение, набор наблюдений или промежуточный результат. Layer читает tensor определённой формы и выдаёт следующий. Activation function добавляет нелинейность; без неё цепочка линейных преобразований остаётся линейной. Совпадение размеров важно, но ещё не гарантирует правильный смысл: порядок channels и нормализация входа тоже входят в договорённость.
 
+<a id="reading-figure-1"></a>
+
 ![Числа проходят слои](images/neural-networks-1.ru.svg)
 
 Связи обозначают вычисления между слоями; реальные сети могут иметь гораздо больше элементов и другую структуру.
@@ -1580,6 +1582,8 @@ Forward pass вычисляет ответ. Loss function сравнивает �
 <a id="reading-connection-embeddings"></a>
 
 [Embedding](../read.html?doc=html/reading/embeddings.ru.md&lang=ru#reading-content) может быть промежуточным представлением neural network, удобным для сравнения объектов.
+
+<a id="reading-figure-2"></a>
 
 ![Как меняются параметры](images/neural-networks-2.ru.svg)
 
@@ -1600,9 +1604,103 @@ Convolution применяет один набор весов к разным л
 
 [Optimization](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content) объясняет, как gradients используются для последовательного изменения параметров модели.
 
+<a id="reading-figure-3"></a>
+
 ![Один набор weights применяется к соседним окнам](images/neural-networks-3.ru.svg)
 
 Одинаковые weights 1, 2, 1 применяются сначала к 2, 3, 5, затем к 3, 5, 4. Взвешенные суммы равны 13 и 17; пример показывает локальные окна и повторное использование параметров, лежащие в основе convolution.
+
+<a id="reading-example-neural-networks-lmx-1"></a>
+
+### Один neuron: 2×3+1
+
+net создан с linear activation; input=[3].
+
+```lmx
+net\layers[1]\neurons[0]\weights[0] := 2
+net\layers[1]\neurons[0]\bias := 1
+ml\forward_propagation(net @input[0])
+Standard\assert(net\layers[1]\neurons[0]\output = 7)
+ml\free_network(net)
+```
+
+Forward pass даёт 7; weights здесь заданы вручную.
+
+Пример и операции: [more\_science\_linear\_neuron.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=ru#line-11) · [ml\\forward\_propagation](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-132) · [ml\\free\_network](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-185).
+
+<a id="reading-figure-4"></a>
+
+![Один neuron: 2×3+1](images/neural-networks-4.ru.svg)
+
+Forward pass даёт 7; weights здесь заданы вручную.
+
+## Маленькая сеть позволяет увидеть каждый шаг
+
+Linear neuron вычисляет weighted sum — взвешенную сумму — и bias, постоянное смещение. При weight 2, input 3 и bias 1 получается 7. Activation function затем может изменить результат: ReLU оставляет положительные значения и заменяет отрицательные нулём; sigmoid плавно переводит real input в диапазон (0, 1). Это вычисления, а не готовое доказательство того, что сеть чему-то научилась.
+
+<a id="reading-quote-3"></a>
+
+> genann_train() выполняет один update с использованием standard backpropagation.
+
+перевод [genann\_train() выполняет один update с использованием standard backpropagation…](https://github.com/codeplea/genann#training-anns).
+
+
+<a id="reading-example-neural-networks-lmx-2"></a>
+
+### Один learning step
+
+Network: один input, без hidden layers, один linear output, нулевые weights; input=[2], desired=[4].
+
+```lmx
+prediction :@double ml\genann_run(network @input[0])
+before :double prediction[0]
+ml\genann_train(network @input[0] @desired[0] 0.1)
+prediction := ml\genann_run(network @input[0])
+after :double prediction[0]
+Standard\assert(before = 0.0)
+Standard\assert(math\fabs(after - 2.0) < 1e-12)
+Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
+```
+
+Prediction меняется 0 → 2; это локальное улучшение одного примера.
+
+Пример и операции: [genann-one-learning-step.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=ru#line-17) · [ml\\genann\_run](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-341) · [ml\\genann\_train](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-356) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+
+<a id="reading-figure-5"></a>
+
+![Один learning step](images/neural-networks-5.ru.svg)
+
+Prediction меняется 0 → 2; это локальное улучшение одного примера.
+
+## Архитектура выбирает, какие связи повторяются
+
+CNN, convolutional neural network, повторяет small filters по пространству; pooling объединяет соседние responses. LSTM, long short-term memory, использует управляемое внутреннее state для sequences. Softmax переводит набор scores в положительные доли с суммой 1; эти доли не гарантируют calibrated probabilities. Backpropagation переносит sensitivity loss к weights. Поэтому полезно отдельно смотреть shapes tensors, forward computation, learning step и качество на новых данных.
+
+<a id="reading-example-neural-networks-lmx-3"></a>
+
+### ReLU работает над tensor
+
+operation уже связывает float tensors [-2,0,3,-0.5] и output shape [4].
+
+```lmx
+Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
+Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
+i :int 0
+while: i < 4
+    Standard\assert(result[i] = expected[i])
+    i := i + 1
+Standard\assert(ml\nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+```
+
+Expected [0,0,3,0] проверяется по всем четырём элементам.
+
+Пример и операции: [more\_science\_relu\_tensor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.lm3&lang=ru#line-36) · [ml\\nnabla\\allocate\_relu\_local\_context](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-2474) · [ml\\nnabla\\exec\_relu](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-2846) · [ml\\nnabla\\free\_relu\_local\_context](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3218).
+
+<a id="reading-figure-6"></a>
+
+![ReLU работает над tensor](images/neural-networks-6.ru.svg)
+
+Expected [0,0,3,0] проверяется по всем четырём элементам.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -3188,6 +3286,10 @@ Convolution применяет один набор весов к разным л
 
 2. Neural network (machine learning) — перевод [Signal представляет собой real number, а output каждого…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Genann: training ANNs — перевод [genann\_train() выполняет один update с использованием standard backpropagation…](https://github.com/codeplea/genann#training-anns).
+
 <details>
 <summary>Связанные материалы (1544)</summary>
 
@@ -4740,5 +4842,7 @@ Convolution применяет один набор весов к разным л
 
 
 Wikipedia contributors: [Neural network (machine learning) — авторы и история изменений](https://en.wikipedia.org/wiki/Neural_network_(machine_learning)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Lewis Van Winkle / Genann contributors: [Genann: training ANNs](https://github.com/codeplea/genann). [Условия источника](https://github.com/codeplea/genann#training-anns).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

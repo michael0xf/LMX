@@ -1023,6 +1023,8 @@ An associative array, also called a map, associates each key with a stored value
 
 Buckets still require storage; choosing an [array or linked structure](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) affects memory use and table growth.
 
+<a id="reading-figure-1"></a>
+
 ![A name leads to a bucket](images/maps-hashes-1.en.svg)
 
 The hash narrows the search; the key comparison establishes the match.
@@ -1044,6 +1046,8 @@ The number is computed by a hash function and used to select a slot or bucket. D
 
 [Key-value storage](../read.html?doc=html/reading/key-value.en.md&lang=en#reading-content) adds persistence and coordinated updates to key lookup.
 
+<a id="reading-figure-2"></a>
+
 ![Different keys can meet](images/maps-hashes-2.en.svg)
 
 A collision requires distinguishing entries at the selected location; it must not lose one of their values.
@@ -1061,9 +1065,88 @@ Related collection contracts vary whether one key has several values and whether
 
 A hash table usually does not promise a useful traversal order. Ordered trees can help when neighbouring keys and ranges matter. Table growth may redistribute many records at once. An iterator represents a current traversal position and lets the program advance to another element. Check whether element addresses and iterators remain valid after insertion or removal. These rules are part of collection behaviour, not merely implementation trivia.
 
+<a id="reading-figure-3"></a>
+
 ![Key order makes a range visible](images/maps-hashes-3.en.svg)
 
 In this ordered tree, left keys are smaller than their parent and right keys are larger. The selected range yields 20, 30, 40, 50: key neighbourhood has a meaning that an ordinary hash table need not promise.
+
+## A collision leaves work for equality
+
+A collision occurs when different keys have the same hash. A hash table retains enough original information to compare candidates instead of treating a short number as identity. For a key containing text and a number, define equality first, then hash the same meaningful parts. Otherwise lookup, finding a value by its key, no longer follows the expected agreement. [xxHash](https://xxhash.com/#choosing-a-variant).
+
+<a id="reading-quote-3"></a>
+
+> All variants are stable.
+
+[All variants are stable…](https://xxhash.com/#choosing-a-variant).
+
+
+<a id="reading-example-maps-hashes-one-shot"></a>
+
+### Hash three bytes
+
+data contains exactly three bytes abc. The seed, the chosen hash algorithm’s initial value, is zero here.
+
+```lmx
+hash\xxhash_modern\XXH32(data 3 0)
+```
+
+XXH32 produces a 32-bit hash. A matching hash locates a candidate, but complete keys still need comparison.
+
+Example and operations: [hash\\xxhash\_modern\\XXH32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-3120).
+
+<a id="reading-figure-4"></a>
+
+![One hash does not mean one key](images/maps-hashes-4.en.svg)
+
+Equality on the complete key makes the final decision.
+
+<a id="reading-example-maps-hashes-reset"></a>
+
+### Start a streaming calculation
+
+state is an already allocated XXH32 state; the new calculation uses the same seed 0.
+
+```lmx
+hash\xxhash_modern\XXH32_reset(state 0)
+```
+
+Reset starts a new hash instead of appending bytes to the previous one. Check its result before updating.
+
+Example and operations: [hash\\xxhash\_modern\\XXH32\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-3131).
+
+<a id="reading-figure-5"></a>
+
+![A new calculation starts with a seed](images/maps-hashes-5.en.svg)
+
+Reset separates a new message from the previous one.
+
+## One message can arrive in chunks
+
+A streaming hash retains intermediate state between byte chunks. It suits file reading because the complete file need not stay in memory. The variant, seed and byte sequence must match the one-shot calculation. A fast non-cryptographic hash such as xxHash serves distribution and comparison tasks; it does not become an authentication tag proving who sent a message.
+
+<a id="reading-example-maps-hashes-stream"></a>
+
+### The same data in two chunks
+
+state was successfully reset with seed 0; first contains a and second contains bc.
+
+```lmx
+hash\xxhash_modern\XXH32_update(state first 1)
+hash\xxhash_modern\XXH32_update(state second 2)
+hash\xxhash_modern\XXH32_digest(state)
+```
+
+After successful updates, the result equals the one-shot hash of abc. Chunk boundaries do not change the message; changing byte order does.
+
+Example and operations: [hash\\xxhash\_modern\\XXH32\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-3132) · [hash\\xxhash\_modern\\XXH32\_digest](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-3125).
+
+<a id="reading-figure-6"></a>
+
+![abc = a + bc](images/maps-hashes-6.en.svg)
+
+Equality requires the same byte sequence and the same seed.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1957,6 +2040,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Associative array — [A multimap generalizes an associative array…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+
+<a id="reading-source-3"></a>
+
+3. xxHash — Choosing a variant — [All variants are stable…](https://xxhash.com/#choosing-a-variant).
 
 <details>
 <summary>Related materials (1001)</summary>
@@ -2967,5 +3054,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Associative array — contributors and revision history](https://en.wikipedia.org/wiki/Associative_array?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Yann Collet and xxHash contributors: [xxHash — Choosing a variant](https://xxhash.com/). [Source terms](https://xxhash.com/#choosing-a-variant).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

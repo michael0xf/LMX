@@ -27,6 +27,8 @@ Numerical integration приближённо вычисляет накоплен
 
 Простейшее правило заменяет кривую прямоугольниками или прямыми отрезками. Quadrature rule задаёт, в каких точках вычислить функцию и с какими весами сложить результаты. Более сложные правила точнее учитывают её форму. Увеличение числа вычислений часто улучшает ответ, но его польза зависит от гладкости. Узкий пик между выбранными точками можно пропустить даже при правдоподобном результате.
 
+<a id="reading-figure-1"></a>
+
 ![Сложить площади](images/integration-1.ru.svg)
 
 Площади прямоугольников дают приближение интеграла на выбранном интервале.
@@ -41,6 +43,8 @@ Numerical integration приближённо вычисляет накоплен
 ## Уточнять там, где трудно
 
 Adaptive quadrature сравнивает оценки и делит сложные участки на меньшие. Пользователь задаёт absolute tolerance — допустимое отклонение самого числа — и relative tolerance, допустимую долю от величины результата. Эти числа управляют работой метода, но не заменяют знания об особенностях функции. Известный разрыв или сингулярность полезно сообщить алгоритму через подходящее разбиение или выбор метода.
+
+<a id="reading-figure-2"></a>
 
 ![Больше внимания сложному участку](images/integration-2.ru.svg)
 
@@ -65,9 +69,106 @@ Adaptive refinement размещает дополнительные точки �
 
 В некоторых задачах [sampling](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-content) оценивает integral по выбранным точкам вместо регулярного разбиения области.
 
+<a id="reading-figure-3"></a>
+
 ![Каждая ось умножает число точек полной сетки](images/integration-3.ru.svg)
 
 При трёх положениях вдоль каждой оси полный набор содержит 3, 3 × 3 и 3 × 3 × 3 точек. Справа третья координата выбирает один из трёх слоёв; рост числа комбинаций объясняет цену многомерной quadrature.
+
+<a id="reading-example-integration-lmx-1"></a>
+
+### Три nodes для x⁴
+
+x и w имеют длину 3; value и mass изначально равны 0.
+
+```lmx
+math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+i :int 0
+while: i < 3
+    value := value + w[i] * x[i] * x[i] * x[i] * x[i]
+    mass := mass + w[i]
+    i := i + 1
+Standard\assert(math\fabs(mass - 1.0) < 1e-14)
+Standard\assert(math\fabs(value - 0.2) < 1e-14)
+```
+
+Весовая сумма даёт 1/5 на [0,1], а сумма weights — 1.
+
+Пример и операции: [more\_science\_gaussian\_quadrature.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=ru#line-11) · [math\\integrate\\lmx\_sparse\_gqu](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3912) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+
+<a id="reading-figure-4"></a>
+
+![Три nodes для x⁴](images/integration-4.ru.svg)
+
+Весовая сумма даёт 1/5 на [0,1], а сумма weights — 1.
+
+## Weights можно проверить на простой функции
+
+Quadrature — приближение integral взвешенной суммой — сначала удобно проверить на constant function. Сумма weights должна дать длину interval или площадь области в принятой нормировке. В примере на [0, 1] она равна 1, а для x⁴ три nodes дают 1/5 с указанной tolerance. Nodes — места вычисления функции; weights определяют вклад каждого значения.
+
+<a id="reading-quote-3"></a>
+
+> Вычисляет definite integral.
+
+перевод [Вычисляет definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+
+
+<a id="reading-example-integration-lmx-2"></a>
+
+### Integral по square
+
+nodes и weights выделены для четырёх 2D points; integral и mass равны 0.
+
+```lmx
+Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+i :int 0
+while: i < 4
+    double:
+        x := nodes[2 * i]
+        y := nodes[2 * i + 1]
+    integral := integral + weights[i] * (x * x + y * y)
+    mass := mass + weights[i]
+    i := i + 1
+```
+
+Полная проверка получает area 4 и integral x²+y² = 8/3.
+
+Пример и операции: [more\_science\_square\_energy\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=ru#line-12) · [math\\integrate\\lmx\_stroud\_cn\_leg\_03\_1\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-4873) · [math\\integrate\\lmx\_stroud\_cn\_leg\_03\_1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-6279).
+
+<a id="reading-figure-5"></a>
+
+![Integral по square](images/integration-5.ru.svg)
+
+Область имеет площадь 4. Quadrature из примера интегрирует по ней x²+y² и сравнивает результат с 8/3; positions внутренних nodes здесь не изображены.
+
+## Область и трудные места важнее красивой сетки
+
+На square [−1, 1]² integral x² + y² равен 8/3. Tensor grid, полная комбинация nodes по осям, быстро растёт с dimension; sparse grid сокращает набор комбинаций, но требует подходящей гладкости функции. Adaptive methods семейства QUADPACK уточняют трудные intervals. Они возвращают оценку error, а не математическое доказательство: узкий peak между проверенными точками всё ещё требует внимания к задаче.
+
+<a id="reading-example-integration-lmx-3"></a>
+
+### Бесконечный interval, конечный integral
+
+Callback exponentialIntegrand вычисляет exp(−x).
+
+```lmx
+error :double
+int: evaluations status
+integral :double math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+Standard\assert(status = 0 && evaluations > 0)
+Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+```
+
+Integral на [0,+∞) равен 1; отдельно проверяются status и error estimate.
+
+Пример и операции: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=ru#line-7) · [math\\integrate\\lmx\_quadpack\_dqagi](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3530) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+
+<a id="reading-figure-6"></a>
+
+![Бесконечный interval, конечный integral](images/integration-6.ru.svg)
+
+Integral на [0,+∞) равен 1; отдельно проверяются status и error estimate.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -836,6 +937,10 @@ Adaptive refinement размещает дополнительные точки �
 
 2. Numerical integration — перевод [Numerical integration восходит к геометрической задаче поиска квадрата…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. SciPy: quad / QUADPACK — перевод [Вычисляет definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+
 <details>
 <summary>Связанные материалы (9)</summary>
 
@@ -853,5 +958,7 @@ Adaptive refinement размещает дополнительные точки �
 
 
 Wikipedia contributors: [Numerical integration — авторы и история изменений](https://en.wikipedia.org/wiki/Numerical_integration?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+SciPy developers: [SciPy: quad / QUADPACK](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html). [Условия источника](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

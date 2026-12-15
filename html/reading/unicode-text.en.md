@@ -817,6 +817,8 @@ The screen shows one letter, but the string stores it using two code points: num
 
 Unicode assigns code points to characters. An encoding such as UTF-8 turns those numbers into bytes. Rendering assembles visible marks, and one perceived character may involve several code points. A grapheme cluster groups such code points for text handling—for example, a letter together with a separate accent mark. Byte length, code point count and perceived character count therefore answer different questions. A font adds another layer: the shapes used to draw the text.
 
+<a id="reading-figure-1"></a>
+
 ![From characters to bytes and back](images/unicode-text-1.en.svg)
 
 Encoding stores the text; fonts and rendering rules turn it into visible marks.
@@ -837,6 +839,8 @@ Cutting at an arbitrary byte can break a multibyte encoding. Even a valid code p
 <a id="reading-connection-patterns-parsing"></a>
 
 A [parser](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content) must know whether its units are bytes, code points or larger text structures.
+
+<a id="reading-figure-2"></a>
 
 ![One visible character can have several parts](images/unicode-text-2.en.svg)
 
@@ -863,9 +867,86 @@ Between code points and visible text, [text shaping](../read.html?doc=html/readi
 
 [Terminal](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-content) width is not simply the code-point count: combining marks and wide glyphs change placement.
 
+<a id="reading-figure-3"></a>
+
 ![Different representations can reach one form](images/unicode-text-3.en.svg)
 
 The left spelling uses a letter and accent as two code points; the right uses one. Normalization to the illustrated composed form maps these equivalent representations to U+00E9; visual similarity alone does not make other letters equivalent.
+
+## The relevant boundary depends on the task
+
+Segmentation divides text at grapheme, word or sentence boundaries. Word selection and line wrapping need different boundaries; wrapping also depends on available width. UTF-16 adds another counting layer because some code points occupy two 16-bit code units. “Move by one” must therefore name its unit, and multiplying a byte count cannot determine text width. [Unicode segmentation](https://www.unicode.org/reports/tr29/#Introduction).
+
+<a id="reading-quote-3"></a>
+
+> The process of boundary determination is also called segmentation.
+
+[The process of boundary determination is also called…](https://www.unicode.org/reports/tr29/#Introduction).
+
+
+<a id="reading-example-unicode-text-validate"></a>
+
+### Validate UTF-8 before counting
+
+accent holds the NUL-terminated bytes 65 CC 81 00: Latin e followed by a combining acute accent.
+
+```lmx
+text\utf8\utf8valid(accent)
+```
+
+This valid UTF-8 string produces null. For invalid input the library returns a pointer to the problem; that is different from a character count.
+
+Example and operations: [text\\utf8\\utf8valid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-12141).
+
+<a id="reading-figure-4"></a>
+
+![A valid UTF-8 sequence](images/unicode-text-4.en.svg)
+
+65 encodes e, CC 81 encodes the combining acute accent, and 00 terminates the C string.
+
+<a id="reading-example-unicode-text-codepoints"></a>
+
+### Two code points, one grapheme
+
+accent is the same validated e plus combining accent. A grapheme is a whole character as perceived by a reader.
+
+```lmx
+text\utf8\utf8len(accent)
+```
+
+The result is 2 code points. Caret movement, movement of the text cursor, usually needs to respect one grapheme instead of stopping between the letter and accent.
+
+Example and operations: [text\\utf8\\utf8len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-12119).
+
+<a id="reading-figure-5"></a>
+
+![One grapheme spans two code points](images/unicode-text-5.en.svg)
+
+The displayed é is assembled from two code points; utf8len is not a grapheme count.
+
+## Sharing a string does not normalize its spelling
+
+String interning stores one shared copy of equal strings and returns references to it. It suits repeated names but does not define linguistic equality. An é written as one code point and an e followed by a separate accent can look identical while having different bytes. If they need one identity, define normalization, conversion to a chosen Unicode form, before interning and apply it consistently on insertion and lookup.
+
+<a id="reading-example-unicode-text-bytes"></a>
+
+### How much storage this string occupies
+
+accent is the same buffer. utf8size counts bytes including its terminating NUL.
+
+```lmx
+text\utf8\utf8size(accent)
+```
+
+The result is 4 bytes: three text bytes and one NUL. This is a third count, different from both two code points and one grapheme.
+
+Example and operations: [text\\utf8\\utf8size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-12135).
+
+<a id="reading-figure-6"></a>
+
+![1 grapheme, 2 code points, 4 bytes with NUL](images/unicode-text-6.en.svg)
+
+All three counts describe the same string and answer different questions.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1786,6 +1867,10 @@ Sources, translations and rights
 
 2. Unicode — [Unicode text is processed and stored as binary…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
 
+<a id="reading-source-3"></a>
+
+3. Unicode Standard Annex #29 — Introduction — [The process of boundary determination is also called…](https://www.unicode.org/reports/tr29/#Introduction).
+
 <details>
 <summary>Related materials (799)</summary>
 
@@ -2593,5 +2678,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Unicode — contributors and revision history](https://en.wikipedia.org/wiki/Unicode?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Unicode Consortium: [Unicode Standard Annex #29 — Introduction](https://www.unicode.org/reports/tr29/). [Source terms](https://www.unicode.org/license.txt).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

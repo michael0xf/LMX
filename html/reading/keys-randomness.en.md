@@ -38,6 +38,8 @@ A PRNG (pseudorandom number generator) computes a sequence of apparently random 
 
 [Encryption](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content) is a case where predictable keys or incorrect nonce use can break the scheme's guarantees.
 
+<a id="reading-figure-1"></a>
+
 ![A secret key starts with a suitable source](images/keys-randomness-1.en.svg)
 
 This shows the source’s role; the concrete API defines seeding and CSPRNG guarantees.
@@ -59,6 +61,8 @@ A key derivation function (KDF) derives keys from input material with specified 
 
 [Random sampling](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content) shows why a reproducible simulation generator and a secret-key source serve different purposes.
 
+<a id="reading-figure-2"></a>
+
 ![Different purposes receive different keys](images/keys-randomness-2.en.svg)
 
 KDF context separation avoids treating keys for different purposes as the same key.
@@ -76,9 +80,86 @@ Uniqueness, unpredictability and entropy are different requirements; the role of
 
 Keys, nonces, salts and identifiers can look like similar byte blocks while having different requirements. Some need unpredictability, some uniqueness, and some both. Check the specific construction, then consider the lifecycle: storage, access, renewal and destruction. A good randomness source addresses only the beginning of that story.
 
+<a id="reading-figure-3"></a>
+
 ![Similar blocks, different requirements](images/keys-randomness-3.en.svg)
 
 A key requires suitable unpredictability, nonce rules come from the selected scheme, and a salt separates records with identical passwords. These are different roles, not permission to apply one generation rule to every byte block.
+
+## A uniform range is not any remainder operation
+
+A uniform distribution gives every permitted outcome the same probability. If the source integer range is not divisible by 6, taking remainder modulo 6 favours some outcomes slightly. randombytes_uniform handles this issue. A CSPRNG, Cryptographically Secure Pseudorandom Number Generator, also provides unpredictability: a uniform-looking histogram alone does not prove the next value cannot be guessed. [libsodium randomness](https://doc.libsodium.org/generating_random_data).
+
+<a id="reading-quote-3"></a>
+
+> The randombytes_uniform() function returns an unpredictable value between 0 and upper_bound (excluded).
+
+[The randombytes\_uniform() function returns an unpredictable value between…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
+
+
+<a id="reading-example-keys-randomness-random-buffer"></a>
+
+### Obtain secret material
+
+After successful sodium initialization, key is a writable 32-byte native buffer.
+
+```lmx
+random\libsodium\randombytes_buf(key 32)
+```
+
+The library fills the buffer with unpredictable bytes. This operation does not require a homemade seed based on time or a process identifier.
+
+Example and operations: [random\\libsodium\\randombytes\_buf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-585).
+
+<a id="reading-figure-4"></a>
+
+![32 random bytes are not 32 printed characters](images/keys-randomness-4.en.svg)
+
+A binary key has an explicit length and may include zero bytes.
+
+<a id="reading-example-keys-randomness-uniform"></a>
+
+### Choose one of six indices
+
+A uniformly distributed index is needed for a six-element array.
+
+```lmx
+random\libsodium\randombytes_uniform(6)
+```
+
+Possible values are 0, 1, 2, 3, 4 and 5; 6 is excluded. For a conventional die, the application then adds 1.
+
+Example and operations: [random\\libsodium\\randombytes\_uniform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-593).
+
+<a id="reading-figure-5"></a>
+
+![Upper bound 6 is excluded](images/keys-randomness-5.en.svg)
+
+All six indices are equally eligible; faces 1–6 need a separate shift.
+
+## HKDF and password KDFs start from different inputs
+
+HKDF derives keys from sufficiently strong key material; context labels separate purposes such as sending and receiving. PBKDF2 starts from a password and deliberately repeats computation to increase guessing cost. A salt is a separate, usually public derivation input; it does not turn a weak password into a random secret key. Select a KDF according to the input’s origin rather than merely the desired output length.
+
+<a id="reading-example-keys-randomness-erase"></a>
+
+### End a secret buffer’s lifetime
+
+key is the same writable 32-byte buffer; this copy is no longer needed.
+
+```lmx
+crypto\libsodium\memzero(key 32)
+```
+
+The specified region is cleared. Temporary copies and logs do not disappear because of this call; avoid unnecessary copies of secret material.
+
+Example and operations: [crypto\\libsodium\\memzero](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9860).
+
+<a id="reading-figure-6"></a>
+
+![Secret material has a bounded lifetime](images/keys-randomness-6.en.svg)
+
+After clearing, the buffer is not used as the previous key.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -208,6 +289,10 @@ Sources, translations and rights
 
 2. Cryptographically secure pseudorandom number generator — [creating a nonce in some protocols needs only…](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator#:~:text=The%20%22quality%22%20of%20the%20randomness%20required%20for%20these%20applications%20varies.).
 
+<a id="reading-source-3"></a>
+
+3. libsodium — Generating random data — [The randombytes\_uniform() function returns an unpredictable value between…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
+
 <details>
 <summary>Related materials (16)</summary>
 
@@ -232,5 +317,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Cryptographically secure pseudorandom number generator — contributors and revision history](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libsodium contributors: [libsodium — Generating random data](https://doc.libsodium.org/generating_random_data). [Source terms](https://doc.libsodium.org/generating_random_data).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

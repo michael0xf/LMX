@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from functools import lru_cache
 import gzip
 import json
 from pathlib import Path
@@ -15,12 +16,18 @@ import xml.etree.ElementTree as ET
 import build_reading_pages as build
 import reading_links
 import reading_routes as routes
-from reading_teasers import TEASERS, image_name as teaser_name
+from reading_teasers import TEASERS, image_name as teaser_name, source_name as teaser_source, validate_teaser
 
 
 ROOT = Path(__file__).resolve().parents[3]
 _READER_LINK = re.compile(r"(?<!!)\[(?:\\.|[^\]\\])*\]\(([^\s()]*[?&]doc=[^\s()]*)\)")
 _IMAGE = re.compile(r"!\[(?:\\.|[^\]\\])*\]\(([^\s()]+\.svg)\)")
+
+
+@lru_cache(maxsize=1)
+def _art_items():
+    manifest = json.loads((ROOT / build.INPUT / 'art/manifest.json').read_bytes())
+    return {row['id']: row for row in manifest['creatures']}
 
 
 def _navigation_regions(markdown):
@@ -155,9 +162,16 @@ def validate_art_svg(svg, name, *, teaser=False):
         creature_boxes.append((x,y,x+w,y+h))
     collection_counts=Counter(collection for _,collection in creatures)
     if (not 2<=len(creatures)<=7 or len({ident for ident,_ in creatures})!=len(creatures)
-            or len(collection_counts)<min(3,len(creatures))
-            or max(collection_counts.values())-min(collection_counts.values())>1):
-        raise ValueError('Creature selection is not distinct and evenly mixed: '+name)
+            or len(collection_counts)<2):
+        raise ValueError('Art selection repeats an item or does not mix collections: '+name)
+    if any(collection=='animal-pack-redux' or re.search(r'(?:bunny|rabbit|animal)', ident)
+           for ident,collection in creatures):
+        raise ValueError('An animal remains in the space-themed artwork: '+name)
+    bank = _art_items()
+    if any(ident not in bank or bank[ident]['collection'] != collection for ident,collection in creatures):
+        raise ValueError('An illustration uses an unknown or misattributed decoration: '+name)
+    if sum(bank[ident]['kind'] in {'alien', 'visitor', 'slime'} for ident,_ in creatures) < 2:
+        raise ValueError('An illustration needs at least two small characters among its planets: '+name)
 
     def overlaps(a,b):
         return a[0]<b[2] and b[0]<a[2] and a[1]<b[3] and b[1]<a[3]
@@ -206,6 +220,12 @@ def validate_art_svg(svg, name, *, teaser=False):
         raise ValueError('Two labels overlap: '+name)
     if not rights.get('fonts') or any(not row.get('license_text') for row in rights['fonts']):
         raise ValueError('Standalone font subsets lack their licence text: '+name)
+    from reading_art_typography import font_provenance
+    styles = '\n'.join(node.text or '' for node in svg.iter(namespace+'style'))
+    embedded_fonts = tuple(key for key, family in (('cartoon', 'LMXCartoon-'), ('symbols', 'LMXSymbols-'))
+                           if '@font-face{font-family:"'+family in styles)
+    if rights['fonts'] != font_provenance(embedded_fonts):
+        raise ValueError('Font licences differ from the subsets actually embedded: '+name)
     if not any('data:font/woff;base64,' in (node.text or '') for node in svg.iter(namespace+'style')):
         raise ValueError('Illustration depends on a viewer-installed font: '+name)
     return {'creatures':creatures,'width':width,'height':height,'labels':len(labels)}
@@ -233,15 +253,15 @@ def _svg(project, document, topic, *, art_reports=None):
     return paths
 
 
-def validate_reading_pages(project_root, *, expected_topics=70, expected_origins=133024):
+def validate_reading_pages(project_root, *, expected_topics=71, expected_origins=133024):
     """Prove that both documentation views and the hierarchy share the leaves."""
     project = Path(project_root).resolve()
     taxonomy = reading_links.load_reading_topics(project / "docs/core_catalog")
     if taxonomy is None or len(taxonomy["_leaves"]) != expected_topics:
         raise ValueError("Unexpected number of reading topics")
     content = build.load_content(project)
-    build.validate_content(taxonomy, content)
-    connections = build.load_connections(project, taxonomy)
+    build.validate_content(taxonomy, content, project)
+    connections = build.load_connections(project, taxonomy, content)
     context = json.loads(gzip.decompress((project / build.CONTEXT).read_bytes()))
     if context.get("format") != reading_links.CONTEXT_FORMAT or set(context["leaves"]) != set(taxonomy["_leaves"]):
         raise ValueError("Reading context does not cover the complete taxonomy")
@@ -299,15 +319,21 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
             raise ValueError('Collection bookmarks or font licences are missing from the final footer')
         if not index.rstrip().endswith(build.page_notice(language)):
             raise ValueError('The index has content after its final rights notice')
-        expected_teasers=['images/'+teaser_name(row['id']) for row in taxonomy['categories']
+        expected_teasers=['images/'+teaser_name(row['id'],language) for row in taxonomy['categories']
                          if row['id'] in TEASERS]
         if _IMAGE.findall(index_body)!=expected_teasers:
             raise ValueError('The reading index lost or repeated a category teaser')
-        for href in expected_teasers:
+        for category in taxonomy['categories']:
+            if category['id'] not in TEASERS:
+                continue
+            href = 'images/' + teaser_name(category['id'], language)
             name='html/reading/'+href
             if name not in teaser_paths:
-                svg=ET.fromstring((project/name).read_bytes())
-                art_reports[name]=validate_art_svg(svg,name,teaser=True)
+                source='html/reading/images/'+teaser_source(category['id'], language)
+                original=(project/source).read_bytes()
+                exact=validate_teaser((project/name).read_bytes(),original,category['id'],language)
+                report=validate_art_svg(ET.fromstring(original),source)
+                art_reports[name]={**report,**exact,'labels':0}
                 teaser_paths.add(name)
         hierarchy = []
         for href in _READER_LINK.findall(index_body):
@@ -349,6 +375,11 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
             checked["reading_backlinks"] += result["reading_parents"] * result["reading_copies"]
             checked["retained_source_urls"] += validate_source_footer(markdown, leaf_context, language)
             checked["quote_paragraphs_with_immediate_sources"] += validate_quote_paragraphs(markdown, content[ident], language)
+            for example in content[ident].get('examples', ()):
+                marker='<a id="reading-example-'+example['id']+'"></a>'
+                if markdown.count(marker)!=1 or '\n```lmx\n'+example['code'].strip('\n')+'\n```' not in markdown:
+                    raise ValueError('A short LMX example is missing or altered: '+document)
+                checked['lmx_example_blocks'] += 1
             images = _svg(project, document, content[ident], art_reports=art_reports)
             if all_images.intersection(images):
                 raise ValueError("Different leaf editions unexpectedly share an image path")
@@ -384,6 +415,7 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
         raise ValueError("The reading tree has no connection between subject categories")
     checked["svg_diagrams"] = len(all_images)
     checked['index_teasers']=len(teaser_paths)
+    checked['exact_half_size_topic_previews']=len(teaser_paths)
     checked['small_creatures']=sum(len(row['creatures']) for row in art_reports.values())
     checked['fixed_size_text_labels']=sum(row.get('labels',0) for row in art_reports.values())
     for name in all_images:
@@ -391,6 +423,18 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
             other=name[:-7]+'.en.svg'
             if art_reports[name]['creatures']!=art_reports[other]['creatures']:
                 raise ValueError('The two language editions use different creatures: '+name)
+    for ident in taxonomy['_leaves']:
+        used = [creature for number in range(1, len(content[ident]['figures'])+1)
+                for creature,_collection in art_reports[f'html/reading/images/{ident}-{number}.en.svg']['creatures']]
+        if len(used) != len(set(used)):
+            raise ValueError('A small character repeats within one reading topic: '+ident)
+    individual_uses = Counter(creature for name in all_images if name.endswith('.en.svg')
+                              for creature,_collection in art_reports[name]['creatures'])
+    if set(individual_uses) != set(_art_items()):
+        raise ValueError('The reading pages do not use the complete space-art bank')
+    checked['distinct_space_decorations'] = len(individual_uses)
+    checked['minimum_uses_per_decoration'] = min(individual_uses.values())
+    checked['maximum_uses_per_decoration'] = max(individual_uses.values())
     counts=Counter(len(art_reports[name]['creatures']) for name in all_images)
     if set(counts)!={2,3,4,5,6,7} or max(counts.values())-min(counts.values())>2:
         raise ValueError('Creature counts are not distributed evenly across the topic diagrams')

@@ -80,7 +80,7 @@ Use drmp3_calculate_seek_points() to calculate the seek points.
 
 Source: [dr_mp3.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-544) · [LMX adapter: audio.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2512) · [dr_mp3.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-552) · [LMX adapter: audio.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2512)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_02b6cd57bf5d28c2"></a>
@@ -125,7 +125,7 @@ Note that seektable seeking is not quite sample exact when the MP3 stream contai
 
 Source: [dr_mp3.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-533) · [LMX adapter: audio.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2574) · [dr_mp3.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-542) · [LMX adapter: audio.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2574)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_dca02f86a9ac18f9"></a>
@@ -156,7 +156,7 @@ audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 
 Source: [dr_mp3.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-578) · [LMX adapter: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2367) · [dr_mp3.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-581) · [LMX adapter: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2367)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_5b23779478a1ccfb"></a>
@@ -244,7 +244,7 @@ Calling `run` yields a `drmp3_uint64` value that another method of the same inpu
 
 Source: [dr_mp3.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-519) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649) · [dr_mp3.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-523) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_d184673810071299"></a>
@@ -330,7 +330,7 @@ See also: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
 
 Source: [dr_mp3.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-445) · [LMX adapter: audio.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2488) · [dr_mp3.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-459) · [LMX adapter: audio.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2488)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_4e5b4cd0e49f2b71"></a>
@@ -362,7 +362,7 @@ audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbac
 
 Source: [dr_mp3.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-483) · [LMX adapter: audio.lm2:2400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2400)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e2badf4fd026a58a"></a>
@@ -394,7 +394,7 @@ audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallb
 
 Source: [dr_mp3.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-484) · [LMX adapter: audio.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2473)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_3c59bd94c51fe71e"></a>
@@ -439,7 +439,7 @@ any given time.
 
 Source: [dr_mp3.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-473) · [LMX adapter: audio.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2380) · [dr_mp3.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-480) · [LMX adapter: audio.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2380)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_f2e026c539af0c54"></a>
@@ -473,7 +473,7 @@ audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_on
 
 Source: [dr_mp3.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-481) · [LMX adapter: audio.lm2:2454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2454)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_71510c3f6821670c"></a>
@@ -506,7 +506,7 @@ audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllo
 
 Source: [dr_mp3.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-470) · [LMX adapter: audio.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2437)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_dbbf5f7627f74072"></a>
@@ -553,7 +553,7 @@ The buffer should contain the contents of the entire MP3 file.
 
 Source: [dr_mp3.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-461) · [LMX adapter: audio.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2415) · [dr_mp3.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-469) · [LMX adapter: audio.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2415)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_72b8288581f542a9"></a>
@@ -586,7 +586,7 @@ audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 
 Source: [dr_mp3.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-573) · [LMX adapter: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2626) · [dr_mp3.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-576) · [LMX adapter: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2626)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_a73287fd983ed9d4"></a>
@@ -955,7 +955,7 @@ audio\dr_mp3\drmp3_uninit(input_pMP3)
 
 Source: [dr_mp3.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-487) · [LMX adapter: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2668) · [dr_mp3.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-490) · [LMX adapter: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2668)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_9d5683221e476793"></a>
@@ -987,7 +987,7 @@ audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
 
 Source: [dr_mp3.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-238) · [LMX adapter: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2678) · [dr_mp3.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-241) · [LMX adapter: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2678)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_03e76879a2152b91"></a>
@@ -1015,7 +1015,7 @@ audio\dr_mp3\drmp3_version_string()
 
 Source: [dr_mp3.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-242) · [LMX adapter: audio.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2639)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_decf731eafcbadf0"></a>
@@ -1051,7 +1051,7 @@ audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm
 
 Source: [dr_mp3.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-308) · [LMX adapter: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2606) · [dr_mp3.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-309) · [LMX adapter: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2606)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_bca8f284b0f812cd"></a>
@@ -1138,4 +1138,4 @@ audio\dr_mp3\drmp3dec_init(input_dec)
 
 Source: [dr_mp3.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-305) · [LMX adapter: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2690) · [dr_mp3.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-306) · [LMX adapter: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2690)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)

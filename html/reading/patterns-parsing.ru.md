@@ -74,6 +74,8 @@ Regular expression задаёт допустимые символы, повто�
 
 Перед разбором важно различать единицы [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content): одна видимая буква не обязана занимать один byte или code point.
 
+<a id="reading-figure-1"></a>
+
 ![Сначала единицы, затем отношения](images/patterns-parsing-1.ru.svg)
 
 Распознавание отдельных слов и построение вложенной структуры решают разные части задачи.
@@ -97,6 +99,8 @@ Grammar задаёт правила, по которым tokens образуют
 
 У [XML](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-content) вложенная структура особенно наглядно показывает разницу между списком tokens и деревом документа.
 
+<a id="reading-figure-2"></a>
+
 ![Структура задаёт порядок вычисления](images/patterns-parsing-2.ru.svg)
 
 В дереве явно видны части выражения и их вложенность; плоский список tokens этого не показывает.
@@ -112,9 +116,86 @@ Grammar задаёт правила, по которым tokens образуют
 
 Некоторые движки перебирают варианты совпадения с возвратами. Неудачный образец на длинном входе способен потребовать неожиданно много шагов. Полезно ограничивать вход, выбирать подходящий движок и проверять отрицательные примеры. Для сообщения об ошибке сохраняйте позицию и ожидаемую конструкцию: читателю важнее увидеть место сбоя, чем услышать общее «не распознано».
 
+<a id="reading-figure-3"></a>
+
 ![Полезная ошибка показывает точное место](images/patterns-parsing-3.ru.svg)
 
 В условном арифметическом выражении после + требуется значение, а встречается закрывающая скобка. Отметка у конкретного token вместе с ожидаемой конструкцией помогает исправить ввод лучше, чем общее сообщение о неудаче.
+
+## Search и проверка целого имеют разные цели
+
+Search ищет подходящий участок; validation принимает или отвергает весь вход. Pattern [0-9]+ найдёт 42 внутри moon42, хотя строка не является записью целого числа. Anchors обозначают границы, которые нужно проверить. После совпадения ещё остаётся смысл: диапазон числа, допустимая единица измерения или связь с другими полями. Regex отвечает на вопрос о форме текста, а не заменяет эти правила.
+
+<a id="reading-quote-3"></a>
+
+> Atomic groups не являются capture groups.
+
+перевод [Atomic groups не являются capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
+
+
+<a id="reading-example-patterns-parsing-compile"></a>
+
+### Подготовить pattern цифр
+
+digits — C string [0-9]+. Этот pattern принадлежит поддерживаемому tiny-regex-c подмножеству.
+
+```lmx
+text\tiny_regex_c\re_compile(digits)
+```
+
+Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.
+
+Пример и операции: [text\\tiny\_regex\_c\\re\_compile](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9384).
+
+<a id="reading-figure-4"></a>
+
+![Pattern задаёт множество строк](images/patterns-parsing-4.ru.svg)
+
+Знак + требует одну или несколько цифр.
+
+<a id="reading-example-patterns-parsing-search"></a>
+
+### Найти цифры внутри строки
+
+compiled получен из [0-9]+; после этого re_compile и re_match ещё не вызывались. text — C string moon42; length указывает на writable int.
+
+```lmx
+text\tiny_regex_c\re_matchp(compiled text length)
+```
+
+Совпадение начинается с offset 4 и имеет length 2. Успешный search не утверждает, что вся строка состоит из цифр.
+
+Пример и операции: [text\\tiny\_regex\_c\\re\_matchp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9386).
+
+<a id="reading-figure-5"></a>
+
+![Поиск внутри moon42](images/patterns-parsing-5.ru.svg)
+
+Offset отсчитывается с нуля; длина найденного участка равна двум bytes ASCII.
+
+## Возможности engine не переносятся по имени regex
+
+Regex engine — реализация сопоставления patterns. PCRE2 поддерживает больше конструкций, чем tiny-regex-c, включая atomic groups: участки, в которые engine не возвращается для перебора альтернатив после выхода. Parsing, разбор языка, добавляет структуру вложенных выражений и дальнейшее толкование. Если документ вложенный, полезно выбрать parser его формата; перенос сложного pattern в маленькую engine не превращает её в такой parser. [PCRE2](https://www.pcre.org/current/doc/html/pcre2pattern.html).
+
+<a id="reading-example-patterns-parsing-whole"></a>
+
+### Проверить всю строку
+
+whole — C string ^[0-9]+$; text по-прежнему moon42; length — writable int pointer.
+
+```lmx
+text\tiny_regex_c\re_match(whole text length)
+```
+
+Здесь результат — отсутствие совпадения: anchors ^ и $ требуют начала и конца строки. Для text = 42 этот вопрос имел бы другой ответ.
+
+Пример и операции: [text\\tiny\_regex\_c\\re\_match](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9385).
+
+<a id="reading-figure-6"></a>
+
+![Anchors меняют вопрос](images/patterns-parsing-6.ru.svg)
+
+Наличие цифр внутри строки не удовлетворяет проверке всей строки.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -695,6 +776,10 @@ Grammar задаёт правила, по которым tokens образуют
 
 2. Regular expression — перевод [Character class — самое базовое понятие regex после…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
 
+<a id="reading-source-3"></a>
+
+3. PCRE2 pattern syntax — Atomic grouping — перевод [Atomic groups не являются capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
+
 <details>
 <summary>Связанные материалы (52)</summary>
 
@@ -755,5 +840,7 @@ Grammar задаёт правила, по которым tokens образуют
 
 
 Wikipedia contributors: [Regular expression — авторы и история изменений](https://en.wikipedia.org/wiki/Regular_expression?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+PCRE2 contributors: [PCRE2 pattern syntax — Atomic grouping](https://www.pcre.org/current/doc/html/pcre2pattern.html). [Условия источника](https://www.pcre.org/current/doc/html/pcre2pattern.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

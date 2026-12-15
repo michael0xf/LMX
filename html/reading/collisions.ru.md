@@ -161,6 +161,8 @@ Collision detection — определение пересечений объек
 
 [Spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) помогает заранее исключить далёкие объекты и оставить меньше пар для точной проверки.
 
+<a id="reading-figure-1"></a>
+
 ![Оболочка и настоящая форма](images/collisions-1.ru.svg)
 
 Пересечение простых оболочек означает необходимость уточнения, а не готовый ответ о контакте фигур.
@@ -180,6 +182,8 @@ Collision detection — определение пересечений объек
 
 Перед сравнением shapes нужны совместимые координаты; это задача [transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content).
 
+<a id="reading-figure-2"></a>
+
 ![Два уровня проверки](images/collisions-2.ru.svg)
 
 Отбор пар, геометрическая проверка и физический ответ решают разные задачи.
@@ -195,9 +199,103 @@ Collision detection — определение пересечений объек
 
 Проверка только текущего кадра может пропустить быстрый предмет, успевший перелететь тонкую стену. Непрерывные методы рассматривают движение за интервал. После обнаружения контакта отдельная задача определяет ответ: остановку, скольжение или отскок. Согласованные единицы, допуски и правила обработки касаний помогают избежать дрожания и неоднозначных пограничных случаев.
 
+<a id="reading-figure-3"></a>
+
 ![Контакт может оказаться между кадрами](images/collisions-3.ru.svg)
 
 Ни в одном из двух показанных кадров круг не пересекает стену, но его путь за интервал проходит через неё. Continuous проверка движения может заметить такой контакт; остановка, скольжение или отскок определяются уже отдельной response.
+
+<a id="reading-example-collisions-lmx-1"></a>
+
+### Overlap меняется после переноса
+
+Circles имеют radius 1 и centres (0,0), (1.5,0); contact объявлен.
+
+```lmx
+Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
+geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+b\p\x := 3
+Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+```
+
+Сначала penetration равен 0.5; после x = 3 пересечения нет.
+
+Пример и операции: [more\_systems\_circle\_contact.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=ru#line-15) · [geo\\collision\\cute\_c2\\c2CircletoCircle](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-198) · [geo\\collision\\cute\_c2\\c2CircletoCircleManifold](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-612).
+
+<a id="reading-figure-4"></a>
+
+![Overlap меняется после переноса](images/collisions-4.ru.svg)
+
+Сначала penetration равен 0.5; после x = 3 пересечения нет.
+
+## Есть пересечение — насколько глубокое?
+
+У двух circles радиуса 1 с расстоянием между центрами 1.5 overlap равен 0.5. Contact manifold — данные о соприкосновении — добавляет normal и глубину к простому ответу «да». Normal указывает направление исправления, но не задаёт скорость отскока. Для этого нужны ещё скорости, массы и material response. Поэтому проверка пересечения и simulation столкновения полезно рассматривать отдельно.
+
+<a id="reading-quote-3"></a>
+
+> Вычислить пересечение двух rectangles.
+
+перевод [Вычислить пересечение двух rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+
+
+<a id="reading-example-collisions-lmx-2"></a>
+
+### Ближайшая точка под объектом
+
+a, b, point и nearest — объявленные ccd_vec3_t.
+
+```lmx
+geo\collision\ccdVec3Set(@a 0 0 0)
+geo\collision\ccdVec3Set(@b 4 0 0)
+geo\collision\ccdVec3Set(@point 2 3 0)
+squared :double geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+Standard\assert(math\fabs(squared - 9) < 1e-12)
+Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+```
+
+Nearest = (2,0,0); API возвращает squared distance 9.
+
+Пример и операции: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=ru#line-9) · [geo\\collision\\ccdVec3Set](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1537) · [geo\\collision\\ccdVec3PointSegmentDist2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1639) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326) · [geo\\collision\\ccdVec3X](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1735) · [geo\\collision\\ccdVec3Y](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1740) · [geo\\collision\\ccdVec3Z](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1745).
+
+<a id="reading-figure-5"></a>
+
+![Ближайшая точка под объектом](images/collisions-5.ru.svg)
+
+Nearest = (2,0,0); API возвращает squared distance 9.
+
+## Расстояние и triangulation дают другие ответы
+
+Расстояние точки до segment может быть полезно ещё до контакта: например, для проверки clearance — свободного промежутка. Для точки (2, 3) над segment от (0, 0) до (4, 0) ближайшая точка равна (2, 0), а distance² — 9. Triangulation, разбиение polygon на triangles, готовит сложную границу для дальнейших вычислений. Само разбиение не является ни проверкой столкновения, ни расчётом движения.
+
+<a id="reading-example-collisions-lmx-3"></a>
+
+### Подготовить polygon к проверкам
+
+Четыре угла задают square площадью 4.
+
+```lmx
+contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
+tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
+Standard\assert(tess != 0)
+geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+count :int geo\tessellation\tessGetElementCount(tess)
+Standard\assert(count = 2)
+```
+
+Две triangles описывают ту же область, без расчёта движения.
+
+Пример и операции: [more\_science\_square\_triangulation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=ru#line-8) · [geo\\tessellation\\tessNewTess](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5403) · [geo\\tessellation\\tessAddContour](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5354) · [geo\\tessellation\\tessTesselate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5391) · [geo\\tessellation\\tessGetElementCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5428).
+
+<a id="reading-figure-6"></a>
+
+![Подготовить polygon к проверкам](images/collisions-6.ru.svg)
+
+Две triangles описывают ту же область, без расчёта движения.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -495,6 +593,10 @@ Collision detection — определение пересечений объек
 
 2. Collision detection — перевод [Этот этап стремится быстро найти объекты или части…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
 
+<a id="reading-source-3"></a>
+
+3. SDL\_GetRectIntersection — перевод [Вычислить пересечение двух rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+
 <details>
 <summary>Связанные материалы (139)</summary>
 
@@ -642,5 +744,7 @@ Collision detection — определение пересечений объек
 
 
 Wikipedia contributors: [Collision detection — авторы и история изменений](https://en.wikipedia.org/wiki/Collision_detection?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+SDL contributors: [SDL\_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection). [Условия источника](https://creativecommons.org/licenses/by/4.0/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

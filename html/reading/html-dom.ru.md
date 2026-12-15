@@ -758,6 +758,8 @@ HTML обозначает заголовки, ссылки, списки, изо
 
 Доставка документа через [HTTP](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-content) и его превращение в DOM — разные этапы показа страницы.
 
+<a id="reading-figure-1"></a>
+
 ![Страница — дерево смысловых частей](images/html-dom-1.ru.svg)
 
 Смысловые части остаются различимыми при изменении оформления.
@@ -772,6 +774,8 @@ HTML обозначает заголовки, ссылки, списки, изо
 ## Стиль превращает структуру в расположение
 
 CSS выбирает элементы и задаёт правила оформления. Browser вычисляет стили, затем выполняет layout — определяет размеры и расположение блоков — и рисует результат. Изменение текста или размера окна может потребовать повторного layout. Поэтому положение объекта на экране не является его постоянным свойством: оно зависит от соседей, fonts и доступного места.
+
+<a id="reading-figure-2"></a>
 
 ![Как появляется видимая страница](images/html-dom-2.ru.svg)
 
@@ -792,9 +796,86 @@ CSS выбирает элементы и задаёт правила оформ�
 
 Дерево документа связано с [GUI state](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content): изменение состояния может потребовать обновить соответствующие узлы и layout.
 
+<a id="reading-figure-3"></a>
+
 ![Event может подняться от button к предкам](images/html-dom-3.ru.svg)
 
 Вложенные рамки показывают Document, Panel и Button. Event начинается на Button и может пройти через предков; поэтому handler на окружающем узле может реагировать на действие внутри него.
+
+## Source text и DOM не совпадают построчно
+
+HTML parsing строит DOM, Document Object Model, по правилам tags, implied elements и восстановления структуры. Некоторые закрывающие tags можно опускать; браузер также может вставить недостающую оболочку. Поэтому поиск в исходном тексте и обход дерева отвечают на разные вопросы. Tree order — установленный порядок обхода nodes — позволяет последовательно читать структуру, даже когда исходная запись была компактной или неполной. [DOM Standard](https://dom.spec.whatwg.org/#trees).
+
+<a id="reading-quote-3"></a>
+
+> Tree order — обход дерева в глубину с посещением parent перед children.
+
+перевод [Tree order — обход дерева в глубину с…](https://dom.spec.whatwg.org/#trees).
+
+
+<a id="reading-example-html-dom-html-tree"></a>
+
+### Построить дерево из HTML
+
+source — C string `<ul><li>Io<li>Europa</ul>`. Gumbo использует правила HTML parsing.
+
+```lmx
+document\markup\gumbo\gumbo_parse(source)
+```
+
+В дереве у ul будут два li siblings, соседних elements. Отсутствие отдельных `</li>` здесь не означает вложение Europa внутрь Io.
+
+Пример и операции: [document\\markup\\gumbo\\gumbo\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68048).
+
+<a id="reading-figure-4"></a>
+
+![Два li — siblings](images/html-dom-4.ru.svg)
+
+HTML правила закрывают первый li перед вторым.
+
+<a id="reading-example-html-dom-tag"></a>
+
+### Распознать имя HTML tag
+
+name — NUL-terminated C string li.
+
+```lmx
+document\markup\gumbo\gumbo_tag_enum(name)
+```
+
+Результат — enum, именованный код HTML tag. Он распознаёт имя, но не ищет соответствующий element в уже построенном дереве.
+
+Пример и операции: [document\\markup\\gumbo\\gumbo\_tag\_enum](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68052).
+
+<a id="reading-figure-5"></a>
+
+![Имя tag становится кодом](images/html-dom-5.ru.svg)
+
+Распознавание имени не выбирает один конкретный node из дерева.
+
+## Что знает parser, а что добавляет browser
+
+CSS cascade выбирает итоговые style rules из подходящих правил; layout превращает их вместе с содержимым в размеры и позиции. DOM events, сообщения о действиях, проходят по структуре элементов, а не по исходным строкам HTML. Library вроде Gumbo даёт дерево разбора; она не вычисляет весь внешний вид и не запускает scripts. Такая граница полезна для инструментов: можно извлекать headings и links, не изображая полноценный browser.
+
+<a id="reading-example-html-dom-tree-lifetime"></a>
+
+### Закончить работу с HTML tree
+
+output — ранее возвращённый GumboOutput; options указывает на те же default options, с которыми выполнялся gumbo_parse.
+
+```lmx
+document\markup\gumbo\gumbo_destroy_output(options output)
+```
+
+После уничтожения output сохранённые pointers на nodes недействительны. HTML parser не является browser: этот вызов не завершает CSS layout или JavaScript execution.
+
+Пример и операции: [document\\markup\\gumbo\\gumbo\_destroy\_output](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68044).
+
+<a id="reading-figure-6"></a>
+
+![У разных слоёв разные результаты](images/html-dom-6.ru.svg)
+
+Gumbo output принадлежит первой строке.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2939,6 +3020,10 @@ CSS выбирает элементы и задаёт правила оформ�
 
 2. HTML — перевод [HTML — markup language, с помощью которого web…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
 
+<a id="reading-source-3"></a>
+
+3. DOM Standard — Trees — перевод [Tree order — обход дерева в глубину с…](https://dom.spec.whatwg.org/#trees).
+
 <details>
 <summary>Связанные материалы (728)</summary>
 
@@ -3675,5 +3760,7 @@ CSS выбирает элементы и задаёт правила оформ�
 
 
 Wikipedia contributors: [HTML — авторы и история изменений](https://en.wikipedia.org/wiki/HTML?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+WHATWG contributors: [DOM Standard — Trees](https://dom.spec.whatwg.org/). [Условия источника](https://whatwg.org/ipr-policy#copyrights).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

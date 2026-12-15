@@ -1,7 +1,7 @@
 # Shared reading pages
 
 The full reference and **Reading for the Curious / Занимательное чтение** point
-to the same 70 bilingual topic leaves in `html/reading/`. The introduction places
+to the same 71 bilingual topic leaves in `html/reading/`. The introduction places
 the reading index immediately before its final author link. The index groups
 the leaves into eight categories and 24 subcategories.
 
@@ -10,7 +10,7 @@ the leaves into eight categories and 24 subcategories.
 | Input | Purpose |
 | --- | --- |
 | `topics.json` | Stable topic IDs, bilingual titles, hierarchy, and mappings from source concepts and libraries. |
-| `content_a.json`, `content_b.json` | Explanations, checked source passages and meaningful figure specifications. Both files have the same schema. |
+| `content_*.json` | Explanations, checked source passages, contextual LMX examples and meaningful figure specifications. All files have the same schema; `content_c.json` adds video frames and timing. |
 | `connections.json` | Reciprocal connections, with an explanation and a section position for each direction. |
 | `collection-bookmarks.json` | Additional free illustration collections linked at the end of the reading index. |
 | `art/` | Original CC0 character parts, derived sprites, original licence files and checksummed provenance. |
@@ -21,7 +21,7 @@ and English, explain an unfamiliar term at its first substantive use on each
 page: its meaning and role in the mechanism being described. Explain familiar
 terms only when the context needs it; do not turn the prose into a glossary or
 replace explanations with a list of English names. Keep definitions outside
-quoted source passages. An introduction poses a concrete problem. Three sections build
+quoted source passages. An introduction poses a concrete problem. Five sections build
 the explanation, with diagrams and source passages placed where they help.
 
 Russian source passages translate complete selected paragraphs. The English
@@ -35,7 +35,7 @@ list. Do not invent a permalink,
 silently turn a paraphrase into a quotation, or copy an unrelated image merely
 because it looks attractive.
 
-Each topic has three meaningful diagrams. Figure `after_section` values place
+Each topic has six meaningful diagrams and three short LMX examples. Figure `after_section` values place
 them beside the explanation they illustrate, independently of their file number.
 The SVG drawings are generated from original shapes in
 `../tools/reading_illustrations.py`. Their arrows and positions express the
@@ -44,30 +44,54 @@ operation that uses them; they must not be drawn as stages that produce each
 other. Numeric examples, sample positions and frequency ratios should agree
 between related figures. Text must not be clipped or split inside a word.
 
+Examples are contextual fragments: their lead describes supplied handles,
+buffers or other inputs, the short code uses an existing operation, and the
+explanation describes its result or boundary. Each example links to the exact
+repository source lines that establish its syntax and API contract. It has one
+paired figure, selected by `example_id`, in the same explanation section.
+These fragments do not claim to be complete executable applications. A syntax
+check is recorded separately from runtime validation.
+
+New source passages identify `source_kind`, the actual author and the source's
+own terms. Short exact excerpts accompany original explanatory paragraphs;
+the generator tracks the combined excerpt budget across new language editions.
+Public-domain and CC0 material must have verified provenance. A manual must
+never be attributed to Wikipedia merely because older passages came from it.
+
 Each SVG declares its own display width and height. The lettering has a fixed
 physical size: Nunito Black at weight 1000, 28 px for labels and 36 px for titles. Boxes,
 spacing and canvas size adapt to the measured text; the renderer never shrinks
 the letters to fit a predetermined picture. The font is embedded locally as
 a small WOFF subset, with a separately licensed DejaVu symbol fallback.
+Each SVG carries the complete licence text for the subsets it actually embeds;
+an unused fallback adds no duplicate licence payload.
 Large glyph specimens in typography, Unicode and arithmetic diagrams keep
 their fixed teaching sizes; they are the objects being explained, not labels.
 The canvas (`#7ca5ca`) and teal, gold, sage and lavender panels are sampled from
-the approved mockup. Text uses a dark colour chosen for its background.
+the approved mockup. Text uses a foreground colour chosen for its background; dark numeric cells
+use a light foreground.
 Preserve meaningful distinctions such as signal traces and barcode modules.
 The reader and standalone preview use intrinsic image dimensions. If a diagram
 is wider than the available line, its own row scrolls horizontally; the browser
 does not shrink every label. Printing may scale a diagram to the paper width.
 
-Each illustration has two to seven very small friendly characters, mixed from
-at least two collections, in unused space. Three or more characters cover all
-three collections. Stable seeds keep both language editions consistent and
+Each illustration has two to seven very small decorations, mixed from
+at least two of the four collections, in unused space. At least two are friendly
+characters; the remaining places can hold planets and other details. The bank contains 262 distinct
+decorations, including all ten original finished planets; no animals are used.
+Individual sprites share the selection pool proportionally, so a small source
+pack is not repeated on every page. A topic does not repeat a character across
+its six figures. Stable seeds keep both language editions consistent and
 prevent regeneration from randomly rearranging the cast. Across the topic
 figures each count occurs equally often. Characters do not encode data values
 and must not obstruct labels, arrows or meaningful shapes.
 
-`../tools/reading_teasers.py` draws eight small, recognisable scenes for the
-index. They have accessible descriptions but no visible captions. They use
-the same palette and character bank without adding a competing diagram legend.
+`../tools/reading_teasers.py` copies one actual small topic diagram for each of
+the eight index categories, in each language. Only the SVG display dimensions
+change, to exactly half width and height; the complete drawing, its lettering,
+characters and viewBox stay identical to the topic figure. The index adds no
+caption. This deliberate miniature is the sole screen-size exception to the
+fixed-size lettering of the topic diagrams.
 
 ## Navigation
 
@@ -131,7 +155,11 @@ The tree validator checks every incoming edge, reading parents at both ends,
 complete documentation parents at the bottom, both related-material lists,
 reciprocal cross-links, hierarchy coverage, source retention, source links after
 each quoted paragraph, local targets and SVG syntax. A visual pass must also
-check actual rendered diagrams after a meaningful drawing change.
+check actual rendered diagrams after a meaningful drawing change. The validator
+also checks exact half-size index copies, paired examples, all 262 decorations,
+two-to-seven decorations per main figure and identical selection in both
+language editions. Video sources for H.264, MPEG-1 and WebM lead to the video
+topic; audio coding retains its own page.
 
 For a single-file reading copy, run:
 
@@ -157,8 +185,9 @@ New reading explanations, translations, organisation and illustrations are
 available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Wikipedia passages retain attribution to the article contributors and links to
 their revision history. Changes and translations are identified in each footer.
-The teaching shapes and index scenes are original. The small characters come
-from Kenney's Monster Builder Pack, Animal Pack Redux and Jumper Pack under
+The teaching shapes are original; index miniatures reproduce those same figures.
+The small characters and worlds come from Kenney's Monster Builder Pack,
+Jumper Pack, Planets and Splat Pack under
 CC0. Original licences and source hashes are in `art/`; collection links and
 the additional free-art bookmarks appear only in the reading index's final
 source-and-rights section. Nunito remains under SIL OFL 1.1, and the

@@ -573,6 +573,8 @@ A document combines named fields, arrays and nested records. MongoDB stores docu
 
 Nesting is familiar from [JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content), while the database defines coordinated document updates.
 
+<a id="reading-figure-1"></a>
+
 ![A record holds nested parts](images/document-database-1.en.svg)
 
 Nesting groups related information; the application contract defines its meaning.
@@ -594,6 +596,8 @@ Data usually read and changed together can be embedded in one record. A shared l
 
 [SQL](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) illustrates an alternative: shared facts reside in tables and are combined by queries.
 
+<a id="reading-figure-2"></a>
+
 ![Shared data can be stored separately](images/document-database-2.en.svg)
 
 References reduce repeated shared information while adding accesses and coordinated update rules.
@@ -611,9 +615,86 @@ The chosen shard key influences distribution, so scaling is tied to data and que
 
 A nested-field query may use an index or scan many documents. An aggregation pipeline transforms a record set through stages such as filtering and grouping. Replication maintains copies of data on several participants; sharding distributes different portions of the dataset among them. These address distinct availability and distribution concerns. Neither makes every query inexpensive or automatically supplies atomicity, where a related change is observed as a whole. Size limits and input validation still matter.
 
+<a id="reading-figure-3"></a>
+
 ![Copying a dataset and splitting it are different jobs](images/document-database-3.en.svg)
 
 Every participant in the upper row holds records 1, 2, 3. The lower row distributes them between participants: replication creates copies while sharding splits the dataset. The two arrangements can be combined, but they are not the same operation.
+
+## A cursor brings results in stages
+
+A cursor need not hold the complete result set at once. A driver can fetch batches of documents as iteration advances. This reduces memory pressure but makes the current document’s lifetime important: advancing can replace an internal buffer. Processing must finish using the current document or create an independent copy before taking the next step. [MongoDB cursor](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+
+<a id="reading-quote-3"></a>
+
+> The bson objects set in this function are ephemeral and good until the next call.
+
+[The bson objects set in this function are…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+
+
+<a id="reading-example-document-database-find"></a>
+
+### Describe a query and obtain a cursor
+
+collection is an open MongoDB collection; filter, options and read_preferences are prepared objects with appropriate lifetimes.
+
+```lmx
+db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter options read_preferences)
+```
+
+The result is a cursor, an object for reading results sequentially. Obtaining it does not mean every document is loaded or the query has completed successfully.
+
+Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_collection\_find\_with\_opts](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-14249).
+
+<a id="reading-figure-4"></a>
+
+![A cursor is not the complete result set](images/document-database-4.en.svg)
+
+An error may emerge while advancing the cursor rather than only at creation.
+
+<a id="reading-example-document-database-next"></a>
+
+### Obtain the next document
+
+cursor exists; document_out points to a variable for a borrowed bson_t pointer.
+
+```lmx
+db\document\mongo_c_driver\mongoc_cursor_next(cursor document_out)
+```
+
+True supplies the current document. Borrowed data remain valid until the next next call or cursor destruction; longer retention requires an independent copy.
+
+Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_next](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-14285).
+
+<a id="reading-figure-5"></a>
+
+![The current document has a short lifetime](images/document-database-5.en.svg)
+
+A borrowed pointer does not preserve A beyond the next next call.
+
+## Aggregation changes data through stages
+
+An aggregation pipeline selects, transforms and groups documents in stages. It might select one station’s measurements, group them by day, then calculate an average. Stage order determines meaning and intermediate-data volume. An index, a lookup structure, helps some operations; nested documents do not remove the need to consider the query plan. Check what enters each stage and the resulting data types.
+
+<a id="reading-example-document-database-error"></a>
+
+### Distinguish completion from failure
+
+An ordinary, non-tailable cursor returned false from cursor_next; error points to a writable bson_error_t. A tailable cursor, which follows new documents, has different waiting rules.
+
+```lmx
+db\document\mongo_c_driver\mongoc_cursor_error(cursor error)
+```
+
+No error means the cursor is exhausted. An error means the result is incomplete; previously seen documents do not prove the query completed.
+
+Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-14275).
+
+<a id="reading-figure-6"></a>
+
+![False requires another question](images/document-database-6.en.svg)
+
+This is an ordinary non-tailable cursor: exhaustion and query failure require different behaviour.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2433,6 +2514,10 @@ Sources, translations and rights
 
 2. MongoDB — [MongoDB scales horizontally using sharding…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
 
+<a id="reading-source-3"></a>
+
+3. MongoDB C driver — mongoc\_cursor\_next — [The bson objects set in this function are…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+
 <details>
 <summary>Related materials (551)</summary>
 
@@ -2992,5 +3077,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [MongoDB — contributors and revision history](https://en.wikipedia.org/wiki/MongoDB?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+MongoDB C Driver contributors: [MongoDB C driver — mongoc\_cursor\_next](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html). [Source terms](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -21,7 +21,8 @@ import reading_routes as routes
 from reading_illustrations import render_figure
 from reading_art_assets import get_collections
 from reading_art_typography import font_provenance
-from reading_teasers import TEASERS, image_name as teaser_name, render_teaser
+from reading_teasers import TEASERS, image_name as teaser_name, source_name as teaser_source, render_teaser
+from reading_examples import render_example, validate_examples
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -47,15 +48,17 @@ def quotes_for(topic):
     return topic.get('quotes', [topic['quote']] if 'quote' in topic else [])
 
 
-def validate_content(taxonomy, content):
+def validate_content(taxonomy, content, root=ROOT):
     expected = set(taxonomy['_leaves'])
     if set(content) != expected:
         raise ValueError('Content/topic mismatch: missing=' + str(sorted(expected-set(content)))
                          + ', extra=' + str(sorted(set(content)-expected)))
     exact_words = {}
     for ident, topic in content.items():
-        if len(topic.get('sections', ())) != 3 or len(topic.get('figures', ())) < 3:
-            raise ValueError('A topic needs three connected sections and three diagrams: '+ident)
+        section_count = len(topic.get('sections', ()))
+        if section_count < 5 or len(topic.get('figures', ())) < 6:
+            raise ValueError('A topic needs five connected sections and six diagrams: '+ident)
+        validate_examples(topic, ident, Path(root))
         quotes = quotes_for(topic)
         if len(quotes) < 2:
             raise ValueError('A topic needs more than one substantial source passage: '+ident)
@@ -63,29 +66,33 @@ def validate_content(taxonomy, content):
             for field in ('en','ru','source_url','title','license','checked_at'):
                 if not isinstance(quote.get(field), str) or not quote[field].strip():
                     raise ValueError('Incomplete checked quotation: '+ident+' / '+field)
-            if quote['license'] != 'CC-BY-SA-4.0':
+            if quote['license'] not in {'CC-BY-SA-4.0', 'CC0-1.0', 'public-domain', 'source-terms'}:
                 raise ValueError('Review the new quotation licence before rendering: '+ident)
             if not quote['source_url'].startswith('https://'):
                 raise ValueError('A quotation needs its checked source URL: '+ident)
-            # Count each different English excerpt once per source, including
-            # excerpts used by more than one topic. Russian is a translation.
+            # Count distinct excerpts across topics. Preserve the previously
+            # authored translation material; newly checked quotations declare
+            # source_kind and count both language editions in the small-excerpt
+            # budget. Longer teaching paragraphs are original explanation.
             key=quote['source_url'].split('#',1)[0].split('?',1)[0]
             exact_words.setdefault(key, set()).add(quote['en'])
-            if not 0 <= quote.get('after_section', min(len(quotes)-1,1)) <= 2:
+            if quote.get('source_kind'):
+                exact_words[key].add(quote['ru'])
+            if not 0 <= quote.get('after_section', min(len(quotes)-1,1)) < section_count:
                 raise ValueError('Invalid quotation position: '+ident)
         for section in topic['sections']:
             for lang in ('ru','en'):
                 if not section['heading'][lang].strip() or not section['body'][lang].strip():
                     raise ValueError('Empty reading section: '+ident)
         for number, figure in enumerate(topic['figures']):
-            if figure.get('after_section', min(number, 2)) not in (0, 1, 2):
-                raise ValueError('A diagram must accompany one of the three explanation sections: '+ident)
+            if not 0 <= figure.get('after_section', min(number, 2)) < section_count:
+                raise ValueError('A diagram must accompany an explanation section: '+ident)
             for lang in ('ru','en'):
                 ET.fromstring(render_figure(figure,lang))
     for source, excerpts in exact_words.items():
         count=sum(len(re.findall(r'\S+', text)) for text in excerpts)
         if count > 25:
-            raise ValueError(f'English source quotation budget ({count}>25): '+source)
+            raise ValueError(f'Source quotation budget ({count}>25): '+source)
 
 
 def source_url(quote):
@@ -123,7 +130,7 @@ def reading_parent(leaf, language, taxonomy):
             'label':category['title_'+language]+' / '+sub['title_'+language]}
 
 
-def load_connections(root, taxonomy):
+def load_connections(root, taxonomy, content=None):
     document=json.loads((Path(root)/INPUT/'connections.json').read_bytes())
     if document.get('schema_version') != 1:
         raise ValueError('Unsupported reading-connections schema')
@@ -137,7 +144,8 @@ def load_connections(root, taxonomy):
         seen.add(pair)
         covered.update(pair)
         for side in ('a','b'):
-            if edge[side+'_section'] not in (0,1,2):
+            section_count = len(content[edge[side]]['sections']) if content is not None else 5
+            if not 0 <= edge[side+'_section'] < section_count:
                 raise ValueError('Connection must belong to a specific explanation section')
             for language in ('ru','en'):
                 if len(re.findall(r'\[[^\[\]]+\]',edge[side+'_note'][language]))!=1:
@@ -191,24 +199,28 @@ def collection_credits(language):
     """The collection bookmarks and their licences live at the index's end."""
     ru=language=='ru'
     names={
-        'monster-builder': ('добрые фантастические существа из готовых деталей', 'friendly fantasy creatures assembled from parts'),
-        'animal-pack-redux': ('маленькие животные', 'small animals'),
-        'jumper-pack': ('кролики в разных позах', 'bunnies in different poses'),
+        'monster-builder': ('добрые инопланетные существа из оригинальных деталей', 'friendly alien creatures assembled from original parts'),
+        'jumper-pack': ('маленькие летающие гости и другие фантастические персонажи', 'small flying visitors and other fantasy characters'),
+        'planets': ('планеты и детали для новых маленьких миров', 'planets and layers for new small worlds'),
+        'splat-pack': ('мягкие цветные пятна и фантастические формы', 'soft colourful splats and fantasy shapes'),
     }
-    lines=[('Персонажи на рисунках взяты из трёх коллекций Kenney:' if ru else
-            'The small characters in the illustrations come from three Kenney collections:'),'']
+    lines=[('Персонажи, планеты и маленькие детали на рисунках — из коллекций Kenney:' if ru else
+            'Characters, planets and small details in the illustrations come from Kenney collections:'),'']
     for row in get_collections():
-        description=names[row['id']][0 if ru else 1]
+        description=names.get(row['id'], (row['name'], row['name']))[0 if ru else 1]
         lines += ['- ['+row['name']+']('+row['source_url']+') — '+description+'.']
     lines += ['', ('Другие бесплатные коллекции, сохранённые для следующих иллюстраций:' if ru else
                    'Other free collections kept here for future illustrations:'), '']
     bookmarks=json.loads((ROOT/INPUT/'collection-bookmarks.json').read_bytes())
+    used_names = {row['name'] for row in get_collections()}
     for row in bookmarks['collections']:
+        if row['name'] in used_names:
+            continue
         lines += ['- ['+row['name']+']('+row['url']+') — '+row['author']+'; '+row[language]+'.']
     lines += ['', ('Все перечисленные коллекции опубликованы по [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). '
-                   'Персонажи уменьшены; существа Monster Builder собраны из исходных деталей.' if ru else
+                   'Изображения уменьшены; существа и дополнительные миры собраны из исходных деталей, пятна перекрашены.' if ru else
                    'All listed collections are published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). '
-                   'The characters have been reduced; the Monster Builder creatures combine original parts.'), '',
+                   'The images have been reduced; creatures and additional worlds combine original parts, and splats are recoloured.'), '',
               ('Шрифты: ' if ru else 'Fonts: ')+'; '.join(
                   '['+row['name']+']('+row['source']+') — ['+row['license']+']('+row['license_url']+')'
                   for row in font_provenance())+'. '+
@@ -241,12 +253,23 @@ def source_credits(topic, language):
     credits=[]
     for quote in quotes_for(topic):
         source=quote['source_url'].split('#',1)[0]
-        parts=urlsplit(source)
-        history=urlunsplit((parts.scheme,parts.netloc,parts.path,'action=history',''))
-        label=quote['title']+(' — авторы и история изменений' if language=='ru' else
-                               ' — contributors and revision history')
-        credit=('Wikipedia contributors: ['+md_text(label)+']('+history+'). '
-                '[CC BY-SA 4.0]('+LICENSE+').')
+        if quote.get('source_kind', 'wikipedia') == 'wikipedia':
+            parts=urlsplit(source)
+            history=urlunsplit((parts.scheme,parts.netloc,parts.path,'action=history',''))
+            label=quote['title']+(' — авторы и история изменений' if language=='ru' else
+                                   ' — contributors and revision history')
+            credit=('Wikipedia contributors: ['+md_text(label)+']('+history+'). '
+                    '[CC BY-SA 4.0]('+LICENSE+').')
+        else:
+            credit=(md_text(quote.get('author', quote['title']))+': ['+
+                    md_text(quote['title'])+']('+source+').')
+            rights = quote.get('rights_url')
+            if quote['license'] == 'CC0-1.0':
+                credit += ' [CC0 1.0]('+(rights or 'https://creativecommons.org/publicdomain/zero/1.0/')+').'
+            elif quote['license'] == 'public-domain':
+                credit += (' Public domain.' if not rights else ' [Public domain]('+rights+').')
+            elif rights:
+                credit += ' ['+('Условия источника' if language=='ru' else 'Source terms')+']('+rights+').'
         if credit not in credits:
             credits.append(credit)
     return credits
@@ -294,13 +317,14 @@ def render_topic(leaf, topic, context, taxonomy, language, connections=()):
     def figure(number):
         spec=figures[number]
         name=f'{ident}-{number+1}.{language}.svg'
-        # Three figures per topic distribute counts 2..7 evenly. Both language
-        # editions use the same seed and the same creatures.
+        # Six figures per topic distribute counts 2..7 evenly. Both language
+        # editions share artwork and the same stable seed.
         leaf_number=next(index for index,row in enumerate(taxonomy['leaves']) if row['id']==ident)
         outputs['html/reading/images/'+name]=render_figure(
             spec,language,seed=f'{ident}:{number+1}',
             creature_count=2+(leaf_number*3+number)%6).encode()
-        return ['!['+md_text(spec['title'][language])+'](images/'+name+')','',
+        return ['<a id="reading-figure-'+str(number+1)+'"></a>', '',
+                '!['+md_text(spec['title'][language])+'](images/'+name+')','',
                 spec['caption'][language].strip(),'']
 
     for index,section in enumerate(topic['sections']):
@@ -309,11 +333,17 @@ def render_topic(leaf, topic, context, taxonomy, language, connections=()):
             if connection['after_section']==index:
                 lines += ['<a id="'+connection['anchor']+'"></a>','',connection['markdown'],'']
         for number,spec in enumerate(figures):
-            if spec.get('after_section',min(number,2))==index:
+            if not spec.get('example_id') and spec.get('after_section',min(number,2))==index:
                 lines += figure(number)
         for quote_index,quote in enumerate(quotes):
             if quote.get('after_section',min(quote_index,2))==index:
                 lines += [quote_block(quote,quote_index+1,language),'']
+        for example in topic.get('examples', ()):
+            if example['after_section'] == index:
+                lines += render_example(example, document, language)
+                for number, spec in enumerate(figures):
+                    if spec.get('example_id') == example['id']:
+                        lines += figure(number)
     lines += [routes.BOTTOM_ANCHOR,'',nav,'',source_footer(ident,topic,context,language)]
     markdown='\n'.join(lines)
     routes.validate_parent_links(markdown,parents,origins,from_document=document,language=language)
@@ -332,10 +362,10 @@ def render_index(taxonomy, language):
     top_nav=routes.render_parent_links(parents,docs,from_document=document,language=language,
                                       include_documentation=False)
     intro=('Начните с интересной задачи или выберите знакомое понятие. В каждой теме есть объяснения, '
-           'рисунки и выдержки из источников. Сюда же ведут ссылки из полной справки: это одни и те же '
+           'рисунки, короткие примеры LMX и выдержки из источников. Сюда же ведут ссылки из полной справки: это одни и те же '
            'страницы, которые связывают общий рассказ с конкретными функциями.' if language=='ru' else
            'Start with an interesting problem or a familiar concept. Each topic combines explanations, '
-           'diagrams and source passages. The full reference links to these very same pages, joining '
+           'diagrams, short LMX examples and source passages. The full reference links to these very same pages, joining '
            'the broader account to specific functions.')
     lines=[routes.TOP_ANCHOR,'',top_nav,'',routes.CONTENT_ANCHOR,'','# '+title,'',intro,'']
     for category in taxonomy['categories']:
@@ -343,7 +373,7 @@ def render_index(taxonomy, language):
                   '## '+category['title_'+language],'']
         teaser=TEASERS.get(category['id'])
         if teaser and teaser['topic'] in taxonomy['_leaves']:
-            lines += ['!['+md_text(teaser[language])+'](images/'+teaser_name(category['id'])+')','']
+            lines += ['!['+md_text(teaser[language])+'](images/'+teaser_name(category['id'], language)+')','']
         for sub in taxonomy['subcategories']:
             leaves=[leaf for leaf in taxonomy['leaves']
                     if leaf['category']==category['id'] and leaf['subcategory']==sub['id']]
@@ -403,7 +433,8 @@ def entry_pages(root,language):
 
 def load_content(root):
     result={}
-    for name in ('content_a.json','content_b.json'):
+    for path in sorted((root / INPUT).glob('content_*.json')):
+        name = path.name
         document=json.loads((root/INPUT/name).read_bytes())
         if document.get('schema_version') != 1:
             raise ValueError('Unsupported content schema: '+name)
@@ -417,41 +448,58 @@ def load_content(root):
 def prepared_outputs(root):
     root=Path(root)
     taxonomy=reading_links.load_reading_topics(root/'docs/core_catalog')
+    content_inputs=sorted(path.relative_to(root) for path in (root/INPUT).glob('content_*.json'))
     content=load_content(root)
-    validate_content(taxonomy,content)
-    connections=load_connections(root,taxonomy)
+    validate_content(taxonomy,content,root)
+    connections=load_connections(root,taxonomy,content)
     records=reading_links.retained_reading_records(root,taxonomy)
-    context=reading_links.collect_reading_contexts(root,records=records,taxonomy=taxonomy)
+    previous=reading_links._load_previous_context(root/'docs/core_catalog')
+    previous_links=reading_links.previous_reading_links(root,previous)
+    context=reading_links.collect_reading_contexts(root,records=records,taxonomy=taxonomy,
+                                                  previous=previous,previous_links=previous_links)
     replacements={name:text.encode() for name,text in reading_links.prepare_reading_replacements(
-        root,records=records,taxonomy=taxonomy).items()}
+        root,records=records,taxonomy=taxonomy,previous_links=previous_links).items()}
     outputs=dict(replacements)
     outputs[CONTEXT.as_posix()]=gzip.compress(json_bytes(context),mtime=0)
-    for category in taxonomy['categories']:
-        if category['id'] in TEASERS:
-            outputs['html/reading/images/'+teaser_name(category['id'])]=render_teaser(category['id']).encode()
-    for language in ('ru','en'):
-        for leaf in taxonomy['leaves']:
-            outputs.update(render_topic(leaf,content[leaf['id']],context['leaves'][leaf['id']],
-                                        taxonomy,language,connections))
-        outputs['html/reading/index.'+language+'.md']=render_index(taxonomy,language)
-        outputs.update(entry_pages(root,language))
     from reading_metadata import prepare_reading_metadata
     art_inputs=sorted(path.relative_to(root) for path in
                       (root/'docs/core_catalog/tools').glob('reading_art_*.py'))
     art_inputs += [Path('docs/core_catalog/tools/reading_teasers.py'),
+                   Path('docs/core_catalog/tools/reading_examples.py'),
+                   Path('docs/core_catalog/tools/rebuild_space_art.py'),
                    Path('docs/core_catalog/tools/requirements-reading-art.txt')]
     art_inputs += [INPUT/'collection-bookmarks.json']
     for directory in (INPUT/'art',Path('docs/core_catalog/tools/reading_art_fonts')):
         art_inputs += sorted(path.relative_to(root) for path in (root/directory).rglob('*')
                              if path.is_file() and path.suffix!='.pyc')
-    outputs.update(prepare_reading_metadata(root,replacements,additional_inputs=(
+    # Removed art is an explicit projection migration. Missing unrelated inputs
+    # remain an error; only old bank files absent from this bank are retired.
+    projection_receipt = root / 'docs/core_catalog/bindings/verification/reading_projection.json'
+    prior_projection_inputs = (json.loads(projection_receipt.read_bytes()).get('inputs', {})
+                               if projection_receipt.is_file() else {})
+    current_art_names = {name.as_posix() for name in art_inputs}
+    retired_art = sorted(name for name in prior_projection_inputs
+                         if name.startswith((INPUT/'art').as_posix() + '/')
+                         and name not in current_art_names and not (root/name).is_file())
+    # Verify metadata before rendering the complete set of figures.
+    outputs.update(prepare_reading_metadata(root,replacements,retired_inputs=retired_art,additional_inputs=(
         'docs/core_catalog/tools/build_reading_pages.py',
         'docs/core_catalog/tools/reading_illustrations.py',
-        'docs/core_catalog/reading/content_a.json',
-        'docs/core_catalog/reading/content_b.json',
+        *(name.as_posix() for name in content_inputs),
         'docs/core_catalog/reading/connections.json',
         *(name.as_posix() for name in art_inputs))))
-    inputs=[INPUT/name for name in ('topics.json','content_a.json','content_b.json','connections.json')]
+    for language in ('ru','en'):
+        for leaf in taxonomy['leaves']:
+            outputs.update(render_topic(leaf,content[leaf['id']],context['leaves'][leaf['id']],
+                                        taxonomy,language,connections))
+        for category in taxonomy['categories']:
+            if category['id'] in TEASERS:
+                source = 'html/reading/images/' + teaser_source(category['id'], language)
+                outputs['html/reading/images/'+teaser_name(category['id'], language)] = render_teaser(
+                    category['id'], language, outputs[source]).encode()
+        outputs['html/reading/index.'+language+'.md']=render_index(taxonomy,language)
+        outputs.update(entry_pages(root,language))
+    inputs=[INPUT/'topics.json',INPUT/'connections.json',*content_inputs]
     inputs += [Path('docs/core_catalog/tools')/name for name in
                ('build_reading_pages.py','reading_links.py','reading_routes.py',
                 'reading_illustrations.py','reading_metadata.py')]
@@ -460,7 +508,9 @@ def prepared_outputs(root):
             'status':'COMPLETE_SHARED_READING_LEAVES','counts':context['counts'],
             'topics':len(content),'languages':['en','ru'],
             'diagrams':sum(len(topic['figures']) for topic in content.values())*2,
-            'index_teasers':len([row for row in taxonomy['categories'] if row['id'] in TEASERS]),
+            'index_teasers':len([row for row in taxonomy['categories'] if row['id'] in TEASERS])*2,
+            'index_teaser_scale': .5,
+            'lmx_examples':sum(len(topic.get('examples', ())) for topic in content.values()),
             'creatures_per_diagram':[2,3,4,5,6,7],
             'creature_collections':len(get_collections()),
             'source_passages':sum(len(quotes_for(topic)) for topic in content.values()),
@@ -500,6 +550,16 @@ def main():
         if args.write:
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(data)
+    # The former language-neutral index drawings are replaced by exact,
+    # localized copies of topic figures. Do not leave the old abstract assets
+    # in html/, which the site publisher copies as a complete directory.
+    for category in TEASERS:
+        name = 'html/reading/images/index-' + category + '.svg'
+        path = root/name
+        if path.is_file():
+            changes.append(name)
+            if args.write:
+                path.unlink()
     print(json.dumps({'changed_files':len(changes),'counts':report['counts'],
                       'topics':report['topics'],'diagrams':report['diagrams'],
                       'source_passages':report['source_passages']},ensure_ascii=False))

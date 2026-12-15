@@ -758,6 +758,8 @@ HTML identifies headings, links, lists, images and other page parts. A browser p
 
 Delivering a document over [HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content) and turning it into a DOM are separate page-display stages.
 
+<a id="reading-figure-1"></a>
+
 ![A page is a tree of meaningful parts](images/html-dom-1.en.svg)
 
 Meaningful parts remain identifiable when presentation changes.
@@ -774,6 +776,8 @@ HTML identifies document content and structure; presentation and behaviour can b
 ## Style turns structure into layout
 
 CSS selects elements and supplies presentation rules. The browser computes styles, then performs layout: it determines the dimensions and positions of boxes before painting them. A text change or window resize can trigger another layout. An object’s screen position is therefore not an intrinsic constant: it depends on neighbours, fonts and available space.
+
+<a id="reading-figure-2"></a>
 
 ![How the visible page appears](images/html-dom-2.en.svg)
 
@@ -796,9 +800,86 @@ A button event targets a particular node but can travel through its ancestors. A
 
 The document tree relates to [GUI state](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content): a state change may require updating nodes and layout.
 
+<a id="reading-figure-3"></a>
+
 ![An event can travel from a button to its ancestors](images/html-dom-3.en.svg)
 
 The nested frames show Document, Panel and Button. An event targets the button and can travel through its ancestors, allowing a handler on a containing node to react to an action inside it.
+
+## Source text and the DOM do not correspond line by line
+
+HTML parsing constructs the DOM, Document Object Model, using rules for tags, implied elements and structural recovery. Some closing tags may be omitted, and a browser can insert missing wrappers. Searching source text and walking the tree therefore answer different questions. Tree order provides a defined node traversal even when the original spelling was compact or incomplete. [DOM Standard](https://dom.spec.whatwg.org/#trees).
+
+<a id="reading-quote-3"></a>
+
+> In tree order is preorder, depth-first traversal of a tree.
+
+[In tree order is preorder, depth-first traversal of…](https://dom.spec.whatwg.org/#trees).
+
+
+<a id="reading-example-html-dom-html-tree"></a>
+
+### Build an HTML tree
+
+source is the C string `<ul><li>Io<li>Europa</ul>`. Gumbo applies HTML parsing rules.
+
+```lmx
+document\markup\gumbo\gumbo_parse(source)
+```
+
+The tree gives ul two li siblings, neighbouring elements. Missing individual `</li>` tags here do not nest Europa inside Io.
+
+Example and operations: [document\\markup\\gumbo\\gumbo\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68048).
+
+<a id="reading-figure-4"></a>
+
+![Two li elements are siblings](images/html-dom-4.en.svg)
+
+HTML rules close the first li before the second.
+
+<a id="reading-example-html-dom-tag"></a>
+
+### Recognize an HTML tag name
+
+name is the NUL-terminated C string li.
+
+```lmx
+document\markup\gumbo\gumbo_tag_enum(name)
+```
+
+The result is an enum, a named code for an HTML tag. It recognizes the name without searching for an element in an existing tree.
+
+Example and operations: [document\\markup\\gumbo\\gumbo\_tag\_enum](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68052).
+
+<a id="reading-figure-5"></a>
+
+![A tag name becomes a code](images/html-dom-5.en.svg)
+
+Recognizing a name does not select a particular tree node.
+
+## What a parser knows and what a browser adds
+
+The CSS cascade chooses final style rules from those that match; layout combines them with content to produce sizes and positions. DOM events, messages about actions, travel through element structure rather than HTML source lines. A library such as Gumbo provides a parse tree without computing the complete appearance or executing scripts. That boundary lets tools extract headings and links without pretending to be full browsers.
+
+<a id="reading-example-html-dom-tree-lifetime"></a>
+
+### Finish with the HTML tree
+
+output is the previously returned GumboOutput; options points to the same default options used by gumbo_parse.
+
+```lmx
+document\markup\gumbo\gumbo_destroy_output(options output)
+```
+
+Saved node pointers become invalid after output is destroyed. An HTML parser is not a browser; this call does not finish CSS layout or JavaScript execution.
+
+Example and operations: [document\\markup\\gumbo\\gumbo\_destroy\_output](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68044).
+
+<a id="reading-figure-6"></a>
+
+![Different layers produce different results](images/html-dom-6.en.svg)
+
+Gumbo output belongs to the first row.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2943,6 +3024,10 @@ Sources, translations and rights
 
 2. HTML — [these characteristics can be altered or enhanced…](https://en.wikipedia.org/wiki/HTML#:~:text=HTML%20is%20a%20markup%20language%20that%20web%20browsers%20use).
 
+<a id="reading-source-3"></a>
+
+3. DOM Standard — Trees — [In tree order is preorder, depth-first traversal of…](https://dom.spec.whatwg.org/#trees).
+
 <details>
 <summary>Related materials (728)</summary>
 
@@ -3679,5 +3764,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [HTML — contributors and revision history](https://en.wikipedia.org/wiki/HTML?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+WHATWG contributors: [DOM Standard — Trees](https://dom.spec.whatwg.org/). [Source terms](https://whatwg.org/ipr-policy#copyrights).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

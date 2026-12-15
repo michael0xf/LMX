@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-15",
+  "topic": "video-frames",
+  "content_sha256": "d8e2dcfb2780a2be06987d14536f6d4e9fab1b442aef4d633997233a8a76c169",
+  "sections": 5,
+  "figures": 6,
+  "examples": 3,
+  "quotes": 2,
+  "scope": [
+    "presentation timeline and constant/variable frame rate",
+    "reference pictures, residual and decode/display ordering",
+    "4:2:0 luma/chroma and actual PL_MPEG RGB test",
+    "container, demuxer, codec and exact EBML header sniff",
+    "seek dependencies, key frame and decoder-owned lifetime"
+  ],
+  "source_checks": [
+    {
+      "path": "docs/core_catalog/bindings/video.lm2",
+      "symbol": "video\\pl_mpeg\\plm_get_framerate",
+      "line": 3717,
+      "example_id": "video-frame-period",
+      "declaration_at_line": true,
+      "file_sha256": "1d7d490deb488279a9b1519ab121a0e9ca7e6310de58e096c9ab5ba719f7687d"
+    },
+    {
+      "path": "docs/core_catalog/bindings/video.lm2",
+      "symbol": "video\\pl_mpeg\\plm_frame_to_rgb",
+      "line": 3310,
+      "example_id": "video-ycbcr-rgb",
+      "declaration_at_line": true,
+      "file_sha256": "1d7d490deb488279a9b1519ab121a0e9ca7e6310de58e096c9ab5ba719f7687d"
+    },
+    {
+      "path": "docs/core_catalog/bindings/video.lm2",
+      "symbol": "video\\nestegg\\nestegg_sniff_webm",
+      "line": 2376,
+      "example_id": "video-webm-header",
+      "declaration_at_line": true,
+      "file_sha256": "1d7d490deb488279a9b1519ab121a0e9ca7e6310de58e096c9ab5ba719f7687d"
+    }
+  ],
+  "quote_checks": [
+    {
+      "source_url": "https://www.matroska.org/technical/notes.html#cluster-blocks",
+      "rights_url": "https://www.matroska.org/license.html",
+      "word_counts": {
+        "en": 9,
+        "ru": 8
+      },
+      "combined_words": 17,
+      "verified_text": true,
+      "verified_anchor": true,
+      "editorial_ellipsis": true,
+      "source_kind": "documentation",
+      "license": "source-terms"
+    },
+    {
+      "source_url": "https://www.w3.org/TR/webcodecs/#key-chunk",
+      "rights_url": "https://www.w3.org/copyright/software-license-2023/",
+      "word_counts": {
+        "en": 13,
+        "ru": 10
+      },
+      "combined_words": 23,
+      "verified_text": true,
+      "verified_anchor": true,
+      "editorial_ellipsis": false,
+      "source_kind": "documentation",
+      "license": "source-terms"
+    }
+  ],
+  "additional_primary_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling",
+      "supports": "4:2:0 sample count and luma/chroma distinctions"
+    },
+    {
+      "url": "https://www.matroska.org/what_is_matroska.html#what-is-a-container",
+      "supports": "container versus codec"
+    },
+    {
+      "url": "https://github.com/phoboslab/pl_mpeg#pl_mpeg",
+      "supports": "MPEG-1, MP2 and MPEG-PS support scope"
+    },
+    {
+      "url": "https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424",
+      "supports": "frame lifetime until next decode or destroy; seek decoding from earlier intra frame"
+    },
+    {
+      "url": "https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286",
+      "supports": "reference-frame prediction implementation"
+    }
+  ],
+  "layout_checks": [
+    {
+      "figure": 1,
+      "language": "ru",
+      "width": 544,
+      "height": 405,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 5,
+      "characters": 4,
+      "collections": [
+        "monster-builder",
+        "planets",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 2,
+      "language": "ru",
+      "width": 584,
+      "height": 421,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 6,
+      "characters": 4,
+      "collections": [
+        "monster-builder",
+        "planets",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 3,
+      "language": "ru",
+      "width": 644,
+      "height": 390,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 7,
+      "characters": 6,
+      "collections": [
+        "jumper-pack",
+        "monster-builder",
+        "planets",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 4,
+      "language": "ru",
+      "width": 647,
+      "height": 482,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 2,
+      "characters": 2,
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 5,
+      "language": "ru",
+      "width": 741,
+      "height": 467,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 3,
+      "characters": 3,
+      "collections": [
+        "jumper-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "figure": 6,
+      "language": "ru",
+      "width": 765,
+      "height": 475,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 4,
+      "characters": 3,
+      "collections": [
+        "monster-builder",
+        "planets",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 1,
+      "language": "en",
+      "width": 544,
+      "height": 414,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 5,
+      "characters": 4,
+      "collections": [
+        "monster-builder",
+        "planets",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 2,
+      "language": "en",
+      "width": 584,
+      "height": 415,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 6,
+      "characters": 4,
+      "collections": [
+        "monster-builder",
+        "planets",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 3,
+      "language": "en",
+      "width": 607,
+      "height": 339,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 7,
+      "characters": 6,
+      "collections": [
+        "jumper-pack",
+        "monster-builder",
+        "planets",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 4,
+      "language": "en",
+      "width": 660,
+      "height": 486,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 2,
+      "characters": 2,
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "figure": 5,
+      "language": "en",
+      "width": 700,
+      "height": 486,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 3,
+      "characters": 3,
+      "collections": [
+        "jumper-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "figure": 6,
+      "language": "en",
+      "width": 765,
+      "height": 468,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "clipped": [],
+      "overlaps": [],
+      "creatures": 4,
+      "characters": 3,
+      "collections": [
+        "monster-builder",
+        "planets",
+        "splat-pack"
+      ]
+    }
+  ],
+  "dark_cell_text": {
+    "background": "#0e1a2d",
+    "foreground": "#bed3e4",
+    "checked_after_renderer_fix": true
+  },
+  "visual_review": {
+    "ru": true,
+    "en": true,
+    "preview_method": "Inkscape using bundled Nunito Black, with temporary preview-only family substitution because Inkscape does not load dynamic embedded WOFF names; canonical SVG retains embedded font."
+  },
+  "example_validation": {
+    "source_declarations_and_arguments_checked": true,
+    "runtime_executed": false,
+    "limitation": "Illustrative snippets require the explicitly stated surrounding variables/includes; no standalone or newly executed native runtime claim."
+  },
+  "semantic_checks": {
+    "constant_25_fps_period_seconds": 0.04,
+    "rgb_stride_for_two_8bit_rgb_pixels": 6,
+    "rgb_buffer_for_two_rows_bytes": 12,
+    "plmpeg_neutral_chroma_test_rgb_values": [
+      0,
+      254
+    ],
+    "ebml_header_bytes": 12,
+    "ebml_header_payload_bytes": 7,
+    "ebml_doctype_length": 4,
+    "webm_sniff_expected_full": 1,
+    "webm_sniff_expected_prefix": 0
+  },
+  "notes": [
+    "Full and prefix WebM expectations are from existing source assertions, not from a newly executed native program.",
+    "MPEG I/P/B order diagram is one explicitly defined dependency example, not a universal codec rule.",
+    "Key frame independence does not remove the need for codec configuration.",
+    "Native compiler and full documentation generation are intentionally left to the integrating agent."
+  ],
+  "example_operation_anchors": [
+    {
+      "path": "docs/core_catalog/examples/more_systems_plmpeg_yuv_rgb.lm3",
+      "line": 25,
+      "actual_line": "video\\pl_mpeg\\plm_frame_to_rgb(@frame @rgb[0] 6)",
+      "example_id": "video-ycbcr-rgb"
+    },
+    {
+      "path": "docs/core_catalog/examples/more_systems_webm_signature.lm3",
+      "line": 8,
+      "actual_line": "Standard\\assert(video\\nestegg\\nestegg_sniff_webm(@header[0] 12) = 1)",
+      "example_id": "video-webm-header"
+    }
+  ],
+  "layout_selection": "weighted-unique-deck-v3; production count formula; at least two characters"
+}

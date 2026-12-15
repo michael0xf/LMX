@@ -291,6 +291,8 @@
 
 [JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content) — один из способов записать настройки; формат не определяет их значения по умолчанию и порядок переопределения.
 
+<a id="reading-figure-1"></a>
+
 ![Разделы объясняют назначение параметров](images/configuration-1.ru.svg)
 
 Группировка помогает человеку находить нужное, но смысл и допустимые значения задаёт приложение.
@@ -305,6 +307,8 @@
 ## Настройка проходит проверку
 
 После разбора нужно проверить диапазоны, обязательные поля и совместимость параметров. Значение «10» может означать секунды, попытки или мегабайты. Неизвестное имя стоит обрабатывать явно, иначе опечатка незаметно оставит значение по умолчанию. Сообщение об ошибке должно назвать файл, поле и ожидаемый смысл, а не только сообщить о неверном формате.
+
+<a id="reading-figure-3"></a>
 
 ![Parsing не проверяет правило настройки](images/configuration-3.ru.svg)
 
@@ -321,9 +325,86 @@
 
 Обычная схема объединяет встроенные значения, общий файл, пользовательский файл и параметры запуска. Порядок перекрытия необходимо сделать видимым. Live reload заменяет настройки уже работающей программы без перезапуска. Для этого сначала проверяют полный новый набор, затем согласованно применяют его. Иначе половина программы может получить новые настройки, а другая остаться со старыми. Хранение секрета тоже требует отдельного решения, независимо от удобства формата.
 
+<a id="reading-figure-2"></a>
+
 ![Поздний слой уточняет ранний](images/configuration-2.ru.svg)
 
 Показан возможный порядок перекрытия; конкретная программа должна документировать свой.
+
+## Три формата задают разные ожидания
+
+INI обычно удобен как набор sections и строковых key/value pairs; преобразование строк зависит от конкретного parser и приложения. TOML явно задаёт types и tables, вложенные именованные наборы. YAML позволяет более богатые структуры, включая aliases, ссылки на ранее названные элементы. Для небольшого config полезность измеряется не количеством конструкций, а тем, насколько читатель и программа одинаково понимают одно и то же значение. [TOML](https://toml.io/en/v1.0.0#keyvalue-pair).
+
+<a id="reading-quote-3"></a>
+
+> Неуказанные значения недопустимы.
+
+перевод [Неуказанные значения недопустимы…](https://toml.io/en/v1.0.0#keyvalue-pair).
+
+
+<a id="reading-example-configuration-exists"></a>
+
+### Есть ли настройка
+
+settings — разобранная TOML table; name — C string retries.
+
+```lmx
+document\config\tomlc99\toml_key_exists(settings name)
+```
+
+Наличие key не сообщает его type или допустимость значения. Это первый вопрос перед выбором default, значения по умолчанию.
+
+Пример и операции: [document\\config\\tomlc99\\toml\_key\_exists](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24207).
+
+<a id="reading-figure-4"></a>
+
+![Отсутствие — отдельная ветка](images/configuration-4.ru.svg)
+
+Нельзя выбирать default только потому, что typed read не удался.
+
+<a id="reading-example-configuration-integer"></a>
+
+### Прочитать число попыток
+
+settings содержит retries = 3; name указывает на retries.
+
+```lmx
+document\config\tomlc99\toml_int_in(settings name)
+```
+
+Результат toml_datum_t включает признак ok и значение. После ok приложение проверяет диапазон: например, от 0 до 5 включительно.
+
+Пример и операции: [document\\config\\tomlc99\\toml\_int\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24206).
+
+<a id="reading-figure-5"></a>
+
+![Число проходит две проверки](images/configuration-5.ru.svg)
+
+Parse, type и диапазон — три последовательных условия принятия.
+
+## Default применяется к оговорённому случаю
+
+Default — выбранное значение на случай отсутствия настройки. Он не должен незаметно маскировать ошибочный type или недопустимый диапазон. Иначе опечатка превращается в неожиданное рабочее поведение. Полезно различать «key отсутствует», «key есть, но type неверен» и «значение проверено». После объединения нескольких config layers, слоёв настроек, сохраняют происхождение окончательного значения: так проще объяснить, почему приложение выбрало именно его.
+
+<a id="reading-example-configuration-string"></a>
+
+### Отличить строку от числа
+
+В другом документе записано retries = "3". name снова указывает на retries.
+
+```lmx
+document\config\tomlc99\toml_string_in(settings name)
+```
+
+Теперь type — string. Успех чтения не делает её integer; выделенную library строку освобождают согласно её договору после использования.
+
+Пример и операции: [document\\config\\tomlc99\\toml\_string\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24221).
+
+<a id="reading-figure-6"></a>
+
+![3 и "3" — разные TOML values](images/configuration-6.ru.svg)
+
+Кавычки меняют type, а не только внешний вид.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -543,6 +624,10 @@
 <a id="reading-source-2"></a>
 
 2. INI file — перевод [Помимо программ для Windows, этот формат могут использовать…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+
+<a id="reading-source-3"></a>
+
+3. TOML v1.0.0 — Key/Value Pair — перевод [Неуказанные значения недопустимы…](https://toml.io/en/v1.0.0#keyvalue-pair).
 
 <details>
 <summary>Связанные материалы (269)</summary>
@@ -821,5 +906,7 @@
 
 
 Wikipedia contributors: [INI file — авторы и история изменений](https://en.wikipedia.org/wiki/INI_file?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+TOML authors and contributors: [TOML v1.0.0 — Key/Value Pair](https://toml.io/en/v1.0.0). [Условия источника](https://toml.io/en/v1.0.0#keyvalue-pair).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

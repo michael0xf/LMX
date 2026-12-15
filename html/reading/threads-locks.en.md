@@ -274,6 +274,8 @@ Two workers increase a shared counter at the same time. Both did the work, yet t
 
 Threads divide work into several execution sequences. On one core they can take turns; on several cores they may run in parallel. Shared memory makes communication convenient but makes access order important. An operation that looks like one source line can contain several steps, with another thread running between them.
 
+<a id="reading-figure-1"></a>
+
 ![How an increment disappears](images/threads-locks-1.en.svg)
 
 Two reads of the old value followed by two identical writes lose one update.
@@ -290,6 +292,8 @@ A thread identifies independently scheduled execution, which is distinct from th
 ## A lock protects a rule
 
 A mutex is a lock that admits only one thread at a time to a protected region. It helps preserve a shared invariant: a rule that related data must continue to satisfy. Removing an item and decreasing its stock count, for example, should appear as one coordinated change. Protecting writes while leaving related reads unprotected does not preserve the whole contract. Multiple locks need a consistent acquisition order to avoid circular waiting.
+
+<a id="reading-figure-2"></a>
 
 ![Lock order prevents circular waiting](images/threads-locks-2.en.svg)
 
@@ -316,9 +320,87 @@ When porting concurrent code, check the guarantees of the chosen [standard libra
 
 Some waiting can be expressed through an [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), but data shared with other threads still needs synchronisation.
 
+<a id="reading-figure-3"></a>
+
 ![A wake-up returns to the condition check](images/threads-locks-3.en.svg)
 
 A notification wakes the waiting participant but does not replace the condition check. If the condition is still false after waking, the participant waits again; work proceeds only along the true branch.
+
+## Atomicity belongs to the chosen operation
+
+Atomicity means an operation is observed as indivisible. Incrementing one counter can be atomic, while moving an item between two lists affects two states. A mutex protects a shared invariant, a rule that must hold after an update. A monitor groups protected state with its access rules; it organizes code rather than automatically making arbitrary operations safe. [POSIX mutex](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+
+<a id="reading-quote-3"></a>
+
+> The pthread_mutex_unlock() function shall release the mutex object referenced by mutex.
+
+[The pthread\_mutex\_unlock() function shall release the mutex object…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+
+
+<a id="reading-example-threads-locks-mutex"></a>
+
+### Enter and leave a protected region
+
+mutex points to an initialized cute_sync mutex. The application performs a small coordinated access to shared state between these two calls.
+
+```lmx
+os\thread\cute_sync\cute_lock(mutex)
+os\thread\cute_sync\cute_unlock(mutex)
+```
+
+These are the boundaries of a critical section, code protected by the lock. An empty pair changes nothing; every participant must follow the same protocol.
+
+Example and operations: [os\\thread\\cute\_sync\\cute\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11042) · [os\\thread\\cute\_sync\\cute\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11063).
+
+<a id="reading-figure-4"></a>
+
+![The boundaries of one critical section](images/threads-locks-4.en.svg)
+
+Every access to the protected state follows the same rule.
+
+<a id="reading-example-threads-locks-atomic"></a>
+
+### One indivisible addition
+
+counter points to an initialized cute_atomic_int_t holding 7.
+
+```lmx
+os\thread\cute_sync\cute_atomic_add(counter 1)
+```
+
+The call returns the old value 7 while counter becomes 8. This atomic operation is indivisible but does not include updating another variable in the same transaction.
+
+Example and operations: [os\\thread\\cute\_sync\\cute\_atomic\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11031).
+
+<a id="reading-figure-5"></a>
+
+![Counter: 7 → 8](images/threads-locks-5.en.svg)
+
+This operation’s atomicity does not extend to neighbouring variables.
+
+## A semaphore counts permits
+
+A semaphore stores the number of available permits. A producer adds a permit after preparing an item; a consumer takes one before processing it. This differs from a mutex, where ownership and mutually exclusive access matter. A correct permit count does not say where data resides or who removes it from the queue. One protocol connects those parts, including shutdown and waiting threads.
+
+<a id="reading-example-threads-locks-permit"></a>
+
+### Pass a permit to a waiter
+
+available points to a semaphore, a count of permits; the producer has finished preparing one item.
+
+```lmx
+os\thread\cute_sync\cute_semaphore_post(available)
+```
+
+A successful post returns 1 and adds a permit; 0 reports failure. The consumer separately calls wait to take a permit or wait; a coordinated protocol manages queue data.
+
+Example and operations: [os\\thread\\cute\_sync\\cute\_semaphore\_post](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11049).
+
+<a id="reading-figure-6"></a>
+
+![One item, one permit](images/threads-locks-6.en.svg)
+
+Permit accounting and the queue structure must stay coordinated.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1010,6 +1092,10 @@ Sources, translations and rights
 
 2. Thread (computing) — [the threads of a process share its executable…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
+<a id="reading-source-3"></a>
+
+3. POSIX — pthread\_mutex\_lock / unlock — [The pthread\_mutex\_unlock() function shall release the mutex object…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+
 <details>
 <summary>Related materials (256)</summary>
 
@@ -1274,5 +1360,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Thread (computing) — contributors and revision history](https://en.wikipedia.org/wiki/Thread_(computing)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The Open Group and IEEE; POSIX manual hosted by man7.org: [POSIX — pthread\_mutex\_lock / unlock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html). [Source terms](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#COPYRIGHT).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

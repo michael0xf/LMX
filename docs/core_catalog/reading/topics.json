@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "base_revision": "3e03f1beacd1da4599f61fc87031db9949a35085",
-  "selection": "Choose the first Wikipedia concept in a method external_references list, falling back to the first configured component topic. Retain every original source URL in its leaf source section, deduplicated. Retain all immediate documentation origins as explicit backlinks at both the top and bottom of each leaf; reading parent is its category/subcategory.",
+  "selection": "Choose the first Wikipedia concept in a method external_references list, falling back to the first configured component topic. Retain every original source URL in its leaf source section, deduplicated. Retain all immediate documentation origins as explicit backlinks at both the top and bottom of each leaf; reading parent is its category/subcategory. Video codec/container concepts have a dedicated moving-picture leaf; audio formats retain their own timeline and sound encoding discussion.",
   "inventory": {
     "components": 181,
     "source_topic_keys": 286,
@@ -386,9 +386,9 @@
     "mpeg_1_audio_layer_i": "audio-formats",
     "midi": "music-synthesis",
     "soundfont": "music-synthesis",
-    "advanced_video_coding": "audio-formats",
-    "mpeg_1": "audio-formats",
-    "webm": "audio-formats",
+    "advanced_video_coding": "video-frames",
+    "mpeg_1": "video-frames",
+    "webm": "video-frames",
     "fast_fourier_transform": "fourier",
     "digital_signal_processing": "fourier",
     "window_function": "fourier",
@@ -567,16 +567,16 @@
     "media:dr_flac": "audio-formats",
     "media:dr_mp3": "audio-formats",
     "media:dr_wav": "audio-formats",
-    "media:h264bsd": "audio-formats",
+    "media:h264bsd": "video-frames",
     "media:jo_gif": "pixels",
     "media:jo_mp1": "audio-formats",
-    "media:jo_mpeg": "audio-formats",
+    "media:jo_mpeg": "video-frames",
     "media:libwebp": "pixels",
     "media:miniaudio": "digital-audio",
-    "media:minih264": "audio-formats",
+    "media:minih264": "video-frames",
     "media:minimp3": "audio-formats",
-    "media:nestegg": "audio-formats",
-    "media:pl_mpeg": "audio-formats",
+    "media:nestegg": "video-frames",
+    "media:pl_mpeg": "video-frames",
     "micro_mlp:afan_neural_network": "neural-networks",
     "micro_mlp:tinn": "neural-networks",
     "netsurf_extra:libcss": "html-dom",
@@ -1307,6 +1307,25 @@
       ]
     },
     {
+      "id": "video-frames",
+      "title_ru": "Как frames, codec и timestamps создают движущееся изображение",
+      "title_en": "How frames, a codec and timestamps create moving pictures",
+      "category": "graphics",
+      "subcategory": "pictures",
+      "wiki_keys": [
+        "advanced_video_coding",
+        "mpeg_1",
+        "webm"
+      ],
+      "libraries": [
+        "media:h264bsd",
+        "media:jo_mpeg",
+        "media:minih264",
+        "media:pl_mpeg",
+        "media:nestegg"
+      ]
+    },
+    {
       "id": "raster-vector",
       "title_ru": "Как rasterization превращает линии и фигуры в pixels",
       "title_en": "How vector shapes turn into pixels on a screen",
@@ -1496,8 +1515,8 @@
     },
     {
       "id": "audio-formats",
-      "title_ru": "Как codecs и containers хранят звук и видео",
-      "title_en": "How audio and video formats store sequences of samples and frames",
+      "title_ru": "Как audio codecs и containers сохраняют и восстанавливают звук",
+      "title_en": "How audio codecs and containers preserve and reconstruct sound",
       "category": "signals",
       "subcategory": "audio",
       "wiki_keys": [
@@ -1505,22 +1524,14 @@
         "flac",
         "mp3",
         "vorbis",
-        "mpeg_1_audio_layer_i",
-        "advanced_video_coding",
-        "mpeg_1",
-        "webm"
+        "mpeg_1_audio_layer_i"
       ],
       "libraries": [
         "media:dr_flac",
         "media:dr_mp3",
         "media:dr_wav",
         "media:jo_mp1",
-        "media:minimp3",
-        "media:h264bsd",
-        "media:jo_mpeg",
-        "media:minih264",
-        "media:nestegg",
-        "media:pl_mpeg"
+        "media:minimp3"
       ]
     },
     {

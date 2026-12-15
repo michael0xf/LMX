@@ -73,7 +73,7 @@ video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
 
 Источник: [pl_mpeg.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-755) · [LMX adapter: video.lm2:3123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3123) · [pl_mpeg.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-762) · [LMX adapter: video.lm2:3123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3123)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_95a5e52f740a3bf3"></a>
@@ -105,7 +105,7 @@ video\pl_mpeg\plm_audio_decode(input_self)
 
 Источник: [pl_mpeg.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-803) · [LMX adapter: video.lm2:3552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3552) · [pl_mpeg.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-808) · [LMX adapter: video.lm2:3552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3552)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_053deaeba3faa106"></a>
@@ -135,7 +135,7 @@ video\pl_mpeg\plm_audio_destroy(input_self)
 
 Источник: [pl_mpeg.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-765) · [LMX adapter: video.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3564) · [pl_mpeg.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-767) · [LMX adapter: video.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3564)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_11ef164780a01045"></a>
@@ -167,7 +167,7 @@ video\pl_mpeg\plm_audio_get_samplerate(input_self)
 
 Источник: [pl_mpeg.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-776) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530) · [pl_mpeg.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-778) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_cb99f7a37620782f"></a>
@@ -199,7 +199,7 @@ video\pl_mpeg\plm_audio_get_time(input_self)
 
 Источник: [pl_mpeg.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-781) · [LMX adapter: video.lm2:3520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3520) · [pl_mpeg.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-783) · [LMX adapter: video.lm2:3520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3520)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_a3e0510b7b0e4cde"></a>
@@ -231,7 +231,7 @@ video\pl_mpeg\plm_audio_has_ended(input_self)
 
 Источник: [pl_mpeg.h:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-798) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530) · [pl_mpeg.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-800) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_a3277ed03bad6044"></a>
@@ -263,7 +263,7 @@ video\pl_mpeg\plm_audio_has_header(input_self)
 
 Источник: [pl_mpeg.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-770) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530) · [pl_mpeg.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-773) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3530)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_10533d82417182c9"></a>
@@ -293,7 +293,7 @@ video\pl_mpeg\plm_audio_rewind(input_self)
 
 Источник: [pl_mpeg.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-793) · [LMX adapter: video.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3564) · [pl_mpeg.h:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-795) · [LMX adapter: video.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3564)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_0fa71fd8d5709c4d"></a>
@@ -324,7 +324,7 @@ video\pl_mpeg\plm_audio_set_time(input_self input_time)
 
 Источник: [pl_mpeg.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-786) · [LMX adapter: video.lm2:3110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3110) · [pl_mpeg.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-790) · [LMX adapter: video.lm2:3110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3110)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_a447e25b0efec4e4"></a>
@@ -356,7 +356,7 @@ video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
 
 Источник: [pl_mpeg.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-522) · [LMX adapter: video.lm2:3923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3923) · [pl_mpeg.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-527) · [LMX adapter: video.lm2:3923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3923)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_1976bae8d7aa807b"></a>
@@ -390,7 +390,7 @@ video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_ca
 
 Источник: [pl_mpeg.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-499) · [LMX adapter: video.lm2:3062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3062)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_dd657ffc66c42088"></a>
@@ -422,7 +422,7 @@ video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
 
 Источник: [pl_mpeg.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-516) · [LMX adapter: video.lm2:3912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3912) · [pl_mpeg.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-519) · [LMX adapter: video.lm2:3912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3912)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_b246fecd1b92d4d0"></a>
@@ -455,7 +455,7 @@ video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
 
 Источник: [pl_mpeg.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-486) · [LMX adapter: video.lm2:3083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3083) · [pl_mpeg.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-489) · [LMX adapter: video.lm2:3083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3083)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_ad3db3ce5a92323d"></a>
@@ -487,7 +487,7 @@ video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
 
 Источник: [pl_mpeg.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-480) · [LMX adapter: video.lm2:3041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3041) · [pl_mpeg.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-483) · [LMX adapter: video.lm2:3041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3041)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d6c4353762a6f289"></a>
@@ -521,7 +521,7 @@ video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_
 
 Источник: [pl_mpeg.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-508) · [LMX adapter: video.lm2:3489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3489) · [pl_mpeg.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-513) · [LMX adapter: video.lm2:3489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3489)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_50787de5dbd19a09"></a>
@@ -551,7 +551,7 @@ video\pl_mpeg\plm_buffer_destroy(input_self)
 
 Источник: [pl_mpeg.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-530) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607) · [pl_mpeg.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-532) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c159a44fbad96ea6"></a>
@@ -583,7 +583,7 @@ video\pl_mpeg\plm_buffer_get_remaining(input_self)
 
 Источник: [pl_mpeg.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-569) · [LMX adapter: video.lm2:3590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3590) · [pl_mpeg.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-572) · [LMX adapter: video.lm2:3590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3590)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_01d9d42dce989a2a"></a>
@@ -615,7 +615,7 @@ video\pl_mpeg\plm_buffer_get_size(input_self)
 
 Источник: [pl_mpeg.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-563) · [LMX adapter: video.lm2:3590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3590) · [pl_mpeg.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-566) · [LMX adapter: video.lm2:3590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3590)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_bdce68cb95f8b864"></a>
@@ -647,7 +647,7 @@ video\pl_mpeg\plm_buffer_has_ended(input_self)
 
 Источник: [pl_mpeg.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-575) · [LMX adapter: video.lm2:3580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3580) · [pl_mpeg.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-578) · [LMX adapter: video.lm2:3580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3580)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7979f7ce9b96548a"></a>
@@ -677,7 +677,7 @@ video\pl_mpeg\plm_buffer_rewind(input_self)
 
 Источник: [pl_mpeg.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-557) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607) · [pl_mpeg.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-560) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f09a8dfede7ffa01"></a>
@@ -709,7 +709,7 @@ video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
 
 Источник: [pl_mpeg.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-552) · [LMX adapter: video.lm2:3180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3180) · [pl_mpeg.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-554) · [LMX adapter: video.lm2:3180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3180)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2c9400114d09370b"></a>
@@ -739,7 +739,7 @@ video\pl_mpeg\plm_buffer_signal_end(input_self)
 
 Источник: [pl_mpeg.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-544) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607) · [pl_mpeg.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-549) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3607)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_a488ad56c0c1531f"></a>
@@ -773,7 +773,7 @@ video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
 
 Источник: [pl_mpeg.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-535) · [LMX adapter: video.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3194) · [pl_mpeg.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-541) · [LMX adapter: video.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3194)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2c17d8d8fba73a68"></a>
@@ -806,7 +806,7 @@ video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
 
 Источник: [pl_mpeg.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-287) · [LMX adapter: video.lm2:3151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3151) · [pl_mpeg.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-291) · [LMX adapter: video.lm2:3151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3151)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_4040ce82df5de804"></a>
@@ -839,7 +839,7 @@ video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
 
 Источник: [pl_mpeg.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-271) · [LMX adapter: video.lm2:3096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3096) · [pl_mpeg.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-274) · [LMX adapter: video.lm2:3096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3096)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_182ac8f25fea5e32"></a>
@@ -871,7 +871,7 @@ video\pl_mpeg\plm_create_with_filename(input_filename)
 
 Источник: [pl_mpeg.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-265) · [LMX adapter: video.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3051) · [pl_mpeg.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-268) · [LMX adapter: video.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3051)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f42e08836ef9cf52"></a>
@@ -903,7 +903,7 @@ video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_do
 
 Источник: [pl_mpeg.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-284) · [LMX adapter: video.lm2:3505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_aa7d79717a64849e"></a>
@@ -934,7 +934,7 @@ video\pl_mpeg\plm_decode(input_self input_seconds)
 
 Источник: [pl_mpeg.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-417) · [LMX adapter: video.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3332) · [pl_mpeg.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-422) · [LMX adapter: video.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3332)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_1c6c3518f9407bc7"></a>
@@ -966,7 +966,7 @@ video\pl_mpeg\plm_decode_audio(input_self)
 
 Источник: [pl_mpeg.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-434) · [LMX adapter: video.lm2:3809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3809) · [pl_mpeg.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-440) · [LMX adapter: video.lm2:3809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3809)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f4c6954f369e424b"></a>
@@ -998,7 +998,7 @@ video\pl_mpeg\plm_decode_video(input_self)
 
 Источник: [pl_mpeg.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-425) · [LMX adapter: video.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3797) · [pl_mpeg.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-431) · [LMX adapter: video.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3797)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f5a8a67966f42592"></a>
@@ -1031,7 +1031,7 @@ video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
 
 Источник: [pl_mpeg.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-597) · [LMX adapter: video.lm2:3137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3137) · [pl_mpeg.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-600) · [LMX adapter: video.lm2:3137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3137)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_220995e7c0276685"></a>
@@ -1063,7 +1063,7 @@ video\pl_mpeg\plm_demux_decode(input_self)
 
 Источник: [pl_mpeg.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-664) · [LMX adapter: video.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3667) · [pl_mpeg.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-667) · [LMX adapter: video.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3667)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d008ad1c504102dc"></a>
@@ -1093,7 +1093,7 @@ video\pl_mpeg\plm_demux_destroy(input_self)
 
 Источник: [pl_mpeg.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-603) · [LMX adapter: video.lm2:3679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3679) · [pl_mpeg.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-605) · [LMX adapter: video.lm2:3679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3679)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_31e779aa19ca91b9"></a>
@@ -1126,7 +1126,7 @@ video\pl_mpeg\plm_demux_get_duration(input_self input_type)
 
 Источник: [pl_mpeg.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-657) · [LMX adapter: video.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3232) · [pl_mpeg.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-661) · [LMX adapter: video.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3232)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7c60ca4ad735e4e9"></a>
@@ -1158,7 +1158,7 @@ video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
 
 Источник: [pl_mpeg.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-626) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632) · [pl_mpeg.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-629) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_1a5a933363b88348"></a>
@@ -1190,7 +1190,7 @@ video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
 
 Источник: [pl_mpeg.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-620) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632) · [pl_mpeg.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-623) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_0daf4d70df4f7909"></a>
@@ -1223,7 +1223,7 @@ video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
 
 Источник: [pl_mpeg.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-651) · [LMX adapter: video.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3232) · [pl_mpeg.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-654) · [LMX adapter: video.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3232)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_9c16ce7d8175f533"></a>
@@ -1255,7 +1255,7 @@ video\pl_mpeg\plm_demux_has_ended(input_self)
 
 Источник: [pl_mpeg.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-637) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632) · [pl_mpeg.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-639) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_0532dca61ee4c304"></a>
@@ -1287,7 +1287,7 @@ video\pl_mpeg\plm_demux_has_headers(input_self)
 
 Источник: [pl_mpeg.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-608) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632) · [pl_mpeg.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-611) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3632)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_967b052762243906"></a>
@@ -1320,7 +1320,7 @@ video\pl_mpeg\plm_demux_probe(input_self input_probesize)
 
 Источник: [pl_mpeg.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-614) · [LMX adapter: video.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3256) · [pl_mpeg.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-617) · [LMX adapter: video.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3256)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_0aa69290c982a0b9"></a>
@@ -1350,7 +1350,7 @@ video\pl_mpeg\plm_demux_rewind(input_self)
 
 Источник: [pl_mpeg.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-632) · [LMX adapter: video.lm2:3679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3679) · [pl_mpeg.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-634) · [LMX adapter: video.lm2:3679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3679)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_90e1f437cf511582"></a>
@@ -1385,7 +1385,7 @@ video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
 
 Источник: [pl_mpeg.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-642) · [LMX adapter: video.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3211) · [pl_mpeg.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-648) · [LMX adapter: video.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3211)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6922b3d0e9e7665f"></a>
@@ -1415,7 +1415,7 @@ video\pl_mpeg\plm_destroy(input_self)
 
 Источник: [pl_mpeg.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-294) · [LMX adapter: video.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3821) · [pl_mpeg.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-296) · [LMX adapter: video.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3821)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_b1002f651a6d421f"></a>
@@ -1445,7 +1445,7 @@ video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-752) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2855ef61a6a164ea"></a>
@@ -1475,7 +1475,7 @@ video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-751) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_69a55a427504b5d9"></a>
@@ -1505,7 +1505,7 @@ video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-748) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_5008a17da6722f8b"></a>
@@ -1535,7 +1535,7 @@ video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-750) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_28c98a79871b5fe4"></a>
@@ -1567,7 +1567,7 @@ video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-740) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270) · [pl_mpeg.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-747) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="scenario-more_systems_plmpeg_yuv_rgb"></a>
 **Преобразовать плоскости яркости и цвета в RGB**
@@ -1646,7 +1646,7 @@ video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 
 Источник: [pl_mpeg.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-749) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3270)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_86e01681d18ff23f"></a>
@@ -1678,7 +1678,7 @@ video\pl_mpeg\plm_get_audio_enabled(input_self)
 
 Источник: [pl_mpeg.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-346) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-348) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d1cacc8d060b0758"></a>
@@ -1710,7 +1710,7 @@ video\pl_mpeg\plm_get_audio_lead_time(input_self)
 
 Источник: [pl_mpeg.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-367) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697) · [pl_mpeg.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-372) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_aee552ab05c45083"></a>
@@ -1742,7 +1742,7 @@ video\pl_mpeg\plm_get_duration(input_self)
 
 Источник: [pl_mpeg.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-381) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697) · [pl_mpeg.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-383) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e102b3d5fc5245b0"></a>
@@ -1774,7 +1774,7 @@ video\pl_mpeg\plm_get_framerate(input_self)
 
 Источник: [pl_mpeg.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-341) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697) · [pl_mpeg.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-343) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_28bb0608cd62b4c5"></a>
@@ -1804,7 +1804,7 @@ video\pl_mpeg\plm_get_height(input_self)
 
 Источник: [pl_mpeg.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-337) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_86da7d4d60042602"></a>
@@ -1836,7 +1836,7 @@ video\pl_mpeg\plm_get_loop(input_self)
 
 Источник: [pl_mpeg.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-391) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-393) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_860b1a429f673c19"></a>
@@ -1868,7 +1868,7 @@ video\pl_mpeg\plm_get_num_audio_streams(input_self)
 
 Источник: [pl_mpeg.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-352) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-354) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_ffb63fc99d8ef8fa"></a>
@@ -1900,7 +1900,7 @@ video\pl_mpeg\plm_get_num_video_streams(input_self)
 
 Источник: [pl_mpeg.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-329) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-331) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_90f78347d7f64958"></a>
@@ -1930,7 +1930,7 @@ video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
 
 Источник: [pl_mpeg.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-338) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_785bb36ad875df54"></a>
@@ -1962,7 +1962,7 @@ video\pl_mpeg\plm_get_samplerate(input_self)
 
 Источник: [pl_mpeg.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-362) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-364) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_872744fe18a24380"></a>
@@ -1994,7 +1994,7 @@ video\pl_mpeg\plm_get_time(input_self)
 
 Источник: [pl_mpeg.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-376) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697) · [pl_mpeg.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-378) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3697)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f52200e7db50ceb2"></a>
@@ -2026,7 +2026,7 @@ video\pl_mpeg\plm_get_video_enabled(input_self)
 
 Источник: [pl_mpeg.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-323) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-325) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_8f743c3fad5bb492"></a>
@@ -2069,7 +2069,7 @@ int: measured := video\pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
 
 Источник: [pl_mpeg.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-334) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-336) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e77be6bab6615cb1"></a>
@@ -2101,7 +2101,7 @@ video\pl_mpeg\plm_has_ended(input_self)
 
 Источник: [pl_mpeg.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-397) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-400) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c1b3a46a4f36eec3"></a>
@@ -2133,7 +2133,7 @@ video\pl_mpeg\plm_has_headers(input_self)
 
 Источник: [pl_mpeg.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-299) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732) · [pl_mpeg.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-305) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3732)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7bc68a7c90d49306"></a>
@@ -2177,7 +2177,7 @@ video\pl_mpeg\plm_probe(input_self input_probesize)
 
 Источник: [pl_mpeg.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-308) · [LMX adapter: video.lm2:3447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3447) · [pl_mpeg.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-320) · [LMX adapter: video.lm2:3447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3447)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f1c5281c45eeb337"></a>
@@ -2207,7 +2207,7 @@ video\pl_mpeg\plm_rewind(input_self)
 
 Источник: [pl_mpeg.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-386) · [LMX adapter: video.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3821) · [pl_mpeg.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-388) · [LMX adapter: video.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3821)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f2ba0036b618aae1"></a>
@@ -2252,7 +2252,7 @@ video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 
 Источник: [pl_mpeg.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-443) · [LMX adapter: video.lm2:3346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3346) · [pl_mpeg.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-456) · [LMX adapter: video.lm2:3346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3346)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_14d9f1531c40c96c"></a>
@@ -2286,7 +2286,7 @@ video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
 
 Источник: [pl_mpeg.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-459) · [LMX adapter: video.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3363) · [pl_mpeg.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-463) · [LMX adapter: video.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3363)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_977bdad319c83b6b"></a>
@@ -2318,7 +2318,7 @@ video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
 
 Источник: [pl_mpeg.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-410) · [LMX adapter: video.lm2:3417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3417) · [pl_mpeg.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-414) · [LMX adapter: video.lm2:3417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3417)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_1c202554890cedfe"></a>
@@ -2347,7 +2347,7 @@ video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
 
 Источник: [pl_mpeg.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-349) · [LMX adapter: video.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3379)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e2adb93da36f5a9c"></a>
@@ -2376,7 +2376,7 @@ video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
 
 Источник: [pl_mpeg.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-373) · [LMX adapter: video.lm2:3322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3322)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_863a59573d2ce816"></a>
@@ -2407,7 +2407,7 @@ video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
 
 Источник: [pl_mpeg.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-357) · [LMX adapter: video.lm2:3405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3405) · [pl_mpeg.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-359) · [LMX adapter: video.lm2:3405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3405)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6244fb58bb4df129"></a>
@@ -2436,7 +2436,7 @@ video\pl_mpeg\plm_set_loop(input_self input_loop)
 
 Источник: [pl_mpeg.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-394) · [LMX adapter: video.lm2:3395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3395)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f3f3fd7d4a3f17e4"></a>
@@ -2468,7 +2468,7 @@ video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
 
 Источник: [pl_mpeg.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-403) · [LMX adapter: video.lm2:3432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3432) · [pl_mpeg.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-407) · [LMX adapter: video.lm2:3432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3432)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_ae210cf1c115cc84"></a>
@@ -2497,7 +2497,7 @@ video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
 
 Источник: [pl_mpeg.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-326) · [LMX adapter: video.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3379)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f49d2556caf8a110"></a>
@@ -2537,7 +2537,7 @@ video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
 
 Источник: [pl_mpeg.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-671) · [LMX adapter: video.lm2:3165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3165) · [pl_mpeg.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-678) · [LMX adapter: video.lm2:3165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3165)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_290974573333634c"></a>
@@ -2569,7 +2569,7 @@ video\pl_mpeg\plm_video_decode(input_self)
 
 Источник: [pl_mpeg.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-733) · [LMX adapter: video.lm2:3885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3885) · [pl_mpeg.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-737) · [LMX adapter: video.lm2:3885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3885)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_82a6cf1cf026f9fe"></a>
@@ -2599,7 +2599,7 @@ video\pl_mpeg\plm_video_destroy(input_self)
 
 Источник: [pl_mpeg.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-681) · [LMX adapter: video.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3896) · [pl_mpeg.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-683) · [LMX adapter: video.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3896)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_750e93cb9e6d0a73"></a>
@@ -2631,7 +2631,7 @@ video\pl_mpeg\plm_video_get_framerate(input_self)
 
 Источник: [pl_mpeg.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-692) · [LMX adapter: video.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3837) · [pl_mpeg.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-694) · [LMX adapter: video.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3837)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_5b181c63126b1116"></a>
@@ -2661,7 +2661,7 @@ video\pl_mpeg\plm_video_get_height(input_self)
 
 Источник: [pl_mpeg.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-701) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_11c894d27c3636c3"></a>
@@ -2691,7 +2691,7 @@ video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
 
 Источник: [pl_mpeg.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-695) · [LMX adapter: video.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3837)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c368a65c09b02a93"></a>
@@ -2723,7 +2723,7 @@ video\pl_mpeg\plm_video_get_time(input_self)
 
 Источник: [pl_mpeg.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-711) · [LMX adapter: video.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3837) · [pl_mpeg.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-713) · [LMX adapter: video.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3837)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_5e7281fc5dd157e1"></a>
@@ -2755,7 +2755,7 @@ video\pl_mpeg\plm_video_get_width(input_self)
 
 Источник: [pl_mpeg.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-698) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858) · [pl_mpeg.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-700) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_dd869313f41fc605"></a>
@@ -2787,7 +2787,7 @@ video\pl_mpeg\plm_video_has_ended(input_self)
 
 Источник: [pl_mpeg.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-728) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858) · [pl_mpeg.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-730) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2ce0c28e8a03479c"></a>
@@ -2819,7 +2819,7 @@ video\pl_mpeg\plm_video_has_header(input_self)
 
 Источник: [pl_mpeg.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-686) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858) · [pl_mpeg.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-689) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3858)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_42fd88dd5c232240"></a>
@@ -2849,7 +2849,7 @@ video\pl_mpeg\plm_video_rewind(input_self)
 
 Источник: [pl_mpeg.h:723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-723) · [LMX adapter: video.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3896) · [pl_mpeg.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-725) · [LMX adapter: video.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3896)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_ef8a04937f5a9069"></a>
@@ -2880,7 +2880,7 @@ video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
 
 Источник: [pl_mpeg.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-704) · [LMX adapter: video.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3476) · [pl_mpeg.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-708) · [LMX adapter: video.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3476)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_564dbdba3f98aa0b"></a>
@@ -2911,4 +2911,4 @@ video\pl_mpeg\plm_video_set_time(input_self input_time)
 
 Источник: [pl_mpeg.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-716) · [LMX adapter: video.lm2:3463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3463) · [pl_mpeg.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-720) · [LMX adapter: video.lm2:3463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-3463)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)

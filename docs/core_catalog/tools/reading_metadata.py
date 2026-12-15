@@ -132,13 +132,48 @@ def _check_retained_boundary(binding, report, retained):
         raise ValueError("Binding index and translation report disagree on a full-help hash")
 
 
-def prepare_reading_metadata(project_root, replacements, *, additional_inputs=()):
+def _retired_input_hashes(receipt):
+    values = receipt.get("retired_inputs", {})
+    if not isinstance(values, dict):
+        raise ValueError("Retired projection inputs must retain their prior hashes")
+    result = {}
+    for name, digest in values.items():
+        name = _path(name)
+        if (not isinstance(digest, str) or len(digest) != 64 or
+                any(character not in "0123456789abcdef" for character in digest)):
+            raise ValueError("Invalid retired projection input hash: " + name)
+        result[name] = digest
+    if "retired_inputs" in receipt or "retired_inputs_sha256" in receipt:
+        if receipt.get("retired_inputs_sha256") != _semantic_digest(result):
+            raise ValueError("Retired projection input ledger hash differs")
+    return result
+
+
+def _check_retired_inputs(retirements, active_inputs, report, retained, exists):
+    for name in retirements:
+        if name in INPUT_PATHS or name in active_inputs or name in {INDEX, REPORT, RECEIPT}:
+            raise ValueError("Retired projection input is still required: " + name)
+        if exists(name):
+            raise ValueError("Retired projection input still exists: " + name)
+        key = _report_key(name)
+        if key not in retained["input_overrides_before"]:
+            raise ValueError("Retired input was not a prior projection input: " + name)
+        before = retained["input_overrides_before"][key]
+        if ((before is None and key in report["inputs"]) or
+                (before is not None and report["inputs"].get(key) != before)):
+            raise ValueError("Retired projection input does not restore its retained value: " + name)
+
+
+def prepare_reading_metadata(project_root, replacements, *, additional_inputs=(), retired_inputs=()):
     """Return index/report/receipt bytes after a scoped Markdown projection.
 
     ``replacements`` maps repository paths to bytes or UTF-8 strings. It can
     include unchanged full-help and compact pages. On a subsequent invocation,
     the first retained render remains the baseline; the result is idempotent
     after the caller publishes both documents and these metadata outputs.
+    ``retired_inputs`` explicitly removes absent prior projection inputs.
+    Required inputs cannot retire. Their previous hashes remain in the receipt
+    so a subsequent invocation can repeat or omit the same retirement list.
     """
     project = Path(project_root).resolve()
     documents = _document_bytes(replacements)
@@ -155,6 +190,13 @@ def prepare_reading_metadata(project_root, replacements, *, additional_inputs=()
             report["preserved"].get("bindings_index_except_generated_files_sha256") != contracts):
         raise ValueError("Translation report does not identify the retained binding contracts")
     previous_files = {}
+    previous_inputs = {}
+    retirements = {}
+
+    def exists(name):
+        path = project / name
+        return path.exists() or path.is_symlink()
+
     if report.get("status") == STATUS:
         previous = json.loads((project / RECEIPT).read_bytes())
         if previous.get("format") != FORMAT:
@@ -166,6 +208,9 @@ def prepare_reading_metadata(project_root, replacements, *, additional_inputs=()
         retained = deepcopy(previous["retained_render"])
         _check_retained_boundary(binding, report, retained)
         previous_files = dict(previous["projected_files"])
+        previous_inputs = {_path(name): digest for name, digest in previous["inputs"].items()}
+        retirements = _retired_input_hashes(previous)
+        _check_retired_inputs(retirements, previous_inputs, report, retained, exists)
     elif report.get("status") == "HELP_OUTPUTS_MATCH_RETAINED_INPUTS":
         retained = {
             "translation_report_sha256": _digest(report_bytes),
@@ -188,11 +233,29 @@ def prepare_reading_metadata(project_root, replacements, *, additional_inputs=()
     else:
         raise ValueError("Unknown translation report status; reading projection cannot replace its evidence")
 
-    input_names = sorted(set(INPUT_PATHS) | {_path(name) for name in additional_inputs})
-    if any(name in {INDEX, REPORT, RECEIPT} for name in input_names):
+    required_inputs = set(INPUT_PATHS) | {_path(name) for name in additional_inputs}
+    if required_inputs & {INDEX, REPORT, RECEIPT}:
         raise ValueError("Reading metadata outputs cannot be their own inputs")
-    if report.get("status") == STATUS:
-        input_names = sorted(set(input_names) | set(previous["inputs"]))
+    requested_retirements = {_path(name) for name in retired_inputs}
+    if forbidden := (requested_retirements | set(retirements)) & required_inputs:
+        raise ValueError("Retired projection input is still required: " + sorted(forbidden)[0])
+    for name in sorted(requested_retirements):
+        if name not in previous_inputs and name not in retirements:
+            raise ValueError("Retired input was not a prior projection input: " + name)
+        if exists(name):
+            raise ValueError("Retired projection input still exists: " + name)
+        key = _report_key(name)
+        if key not in retained["input_overrides_before"]:
+            raise ValueError("Retired input has no retained input boundary: " + name)
+        if name in previous_inputs:
+            retirements[name] = previous_inputs[name]
+        before = retained["input_overrides_before"][key]
+        if before is None:
+            report["inputs"].pop(key, None)
+        else:
+            report["inputs"][key] = before
+    input_names = sorted((required_inputs | set(previous_inputs)) - set(retirements))
+    _check_retired_inputs(retirements, input_names, report, retained, exists)
     current_inputs = {name: _digest((project / name).read_bytes()) for name in input_names}
     for name, digest in current_inputs.items():
         key = _report_key(name)
@@ -244,6 +307,8 @@ def prepare_reading_metadata(project_root, replacements, *, additional_inputs=()
         },
         "retained_render": retained,
         "inputs": current_inputs,
+        "retired_inputs": dict(sorted(retirements.items())),
+        "retired_inputs_sha256": _semantic_digest(retirements),
         "projected_files": dict(sorted(projected_files.items())),
         "metadata_outputs": {INDEX: _digest(projected_index_bytes), REPORT: _digest(projected_report_bytes)},
         "counts": {
@@ -299,6 +364,10 @@ def validate_reading_metadata(project_root, *, overlays=None):
         raise ValueError("Translation report does not declare the scoped reading projection")
     retained = receipt["retained_render"]
     _check_retained_boundary(binding, report, retained)
+    retirements = _retired_input_hashes(receipt)
+    _check_retired_inputs(
+        retirements, receipt["inputs"], report, retained,
+        lambda name: name in overlays or (project / name).exists() or (project / name).is_symlink())
     for name, expected in receipt["inputs"].items():
         if report["inputs"].get(_report_key(name)) != expected:
             raise ValueError("Translation report does not pin the projection input: " + name)

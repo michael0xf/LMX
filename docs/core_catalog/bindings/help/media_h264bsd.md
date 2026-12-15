@@ -61,7 +61,7 @@ video\h264bsd\abs(input_a)
 
 Source: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-178) · [LMX adapter: video.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-12)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_cd69c1cba3d2e1c3"></a>
@@ -91,7 +91,7 @@ video\h264bsd\clip(input_x input_y input_z)
 
 Source: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-179) · [LMX adapter: video.lm2:21](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-21)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_30389ad9f77b4304"></a>
@@ -157,7 +157,7 @@ none
 
 Source: [h264bsd_storage.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-265) · [h264bsd_storage.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-164) · [LMX adapter: video.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-667)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_5951aef988d939ad"></a>
@@ -181,7 +181,7 @@ storage_t * h264bsdAlloc ( )
 
 Source: [h264bsd_decoder.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-88) · [LMX description: media_h264bsd.lmx:77](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fmedia_h264bsd.lmx&lang=en#line-77)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c493a317820c48d2"></a>
@@ -227,7 +227,7 @@ positions for decoding of current picture
 
 Source: [h264bsd_dpb.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-863) · [h264bsd_dpb.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-120) · [LMX adapter: video.lm2:1444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1444)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_579f9a88f15a1e05"></a>
@@ -297,7 +297,7 @@ access unit boundary, FALSE otherwise
 
 Source: [h264bsd_storage.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-591) · [h264bsd_storage.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-168) · [LMX adapter: video.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-756)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_0db8ed298694531d"></a>
@@ -359,7 +359,7 @@ deltaPicOrderCnt        values are stored here
 
 Source: [h264bsd_slice_header.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1132) · [h264bsd_slice_header.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-166) · [LMX adapter: video.lm2:843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-843)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_1174148e5fbc6891"></a>
@@ -418,7 +418,7 @@ deltaPicOrderCntBottom  value is stored here
 
 Source: [h264bsd_slice_header.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1027) · [h264bsd_slice_header.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-160) · [LMX adapter: video.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-805)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_81591d8beefe24c3"></a>
@@ -475,7 +475,7 @@ frameNum        value is stored here
 
 Source: [h264bsd_slice_header.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-768) · [h264bsd_slice_header.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-143) · [LMX adapter: video.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1067)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_854002bebf34e96e"></a>
@@ -539,7 +539,7 @@ pictures with sliding window marking process
 
 Source: [h264bsd_dpb.c:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1216) · [h264bsd_dpb.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-140) · [LMX adapter: video.lm2:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-121)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_6db9ea50442da3cf"></a>
@@ -598,7 +598,7 @@ idrPicId        value is stored here
 
 Source: [h264bsd_slice_header.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-842) · [h264bsd_slice_header.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-148) · [LMX adapter: video.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1048)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_e9dd66b725dd4ab7"></a>
@@ -657,7 +657,7 @@ picOrderCntLsb  value is stored here
 
 Source: [h264bsd_slice_header.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-927) · [h264bsd_slice_header.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-154) · [LMX adapter: video.lm2:824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-824)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_cf139f0a061b16fd"></a>
@@ -712,7 +712,7 @@ picParamSetId   value is stored here
 
 Source: [h264bsd_slice_header.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-709) · [h264bsd_slice_header.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-141) · [LMX adapter: video.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-945)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_fefd7a42662d0e33"></a>
@@ -748,7 +748,7 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 
 Source: [h264bsd_slice_header.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1399) · [h264bsd_slice_header.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-180) · [LMX adapter: video.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1084)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_7b562c93a5e8138e"></a>
@@ -809,7 +809,7 @@ redundantPicCnt value is stored here
 
 Source: [h264bsd_slice_header.c:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1237) · [h264bsd_slice_header.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-173) · [LMX adapter: video.lm2:865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-865)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_90e7a9011b0c9f94"></a>
@@ -857,7 +857,7 @@ pStorage    pointer to storage structure
 
 Source: [h264bsd_decoder.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-847) · [h264bsd_decoder.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-82) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_6088d056e53aaeea"></a>
@@ -886,7 +886,7 @@ video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 
 Source: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-208) · [LMX adapter: video.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-276)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_6bc174804c2ab2a4"></a>
@@ -939,7 +939,7 @@ Outputs:
 
 Source: [h264bsd_seq_param_set.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-492) · [h264bsd_seq_param_set.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=en#line-84) · [LMX adapter: video.lm2:1493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1493)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c7d4a661db36e98d"></a>
@@ -990,7 +990,7 @@ none
 
 Source: [h264bsd_storage.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-556) · [h264bsd_storage.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-165) · [LMX adapter: video.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-654)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_01075c0dd3ed3069"></a>
@@ -1087,7 +1087,7 @@ currImage       concealed macroblocks will be written here
 
 Source: [h264bsd_conceal.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=en#line-61) · [h264bsd_conceal.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=en#line-52) · [LMX adapter: video.lm2:476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-476)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_98a5337727438e35"></a>
@@ -1145,7 +1145,7 @@ pOutput     pointer to the buffer where the BGRA data will be written
 
 Source: [h264bsd_decoder.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1219) · [h264bsd_decoder.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-92) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1396)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_264231cb63c00539"></a>
@@ -1203,7 +1203,7 @@ pOutput     pointer to the buffer where the RGBA data will be written
 
 Source: [h264bsd_decoder.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1138) · [h264bsd_decoder.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-91) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1396)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_29584b41e7b9e2a0"></a>
@@ -1260,7 +1260,7 @@ pOutput     pointer to the buffer where the YCbCrA data will be written
 
 Source: [h264bsd_decoder.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1300) · [h264bsd_decoder.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-93) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1396)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_d95083c99fbd0633"></a>
@@ -1313,7 +1313,7 @@ none
 
 Source: [h264bsd_util.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-61) · [h264bsd_util.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-166) · [LMX adapter: video.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1714)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_439d7a02394763d4"></a>
@@ -1371,7 +1371,7 @@ height          height of the image after cropping is stored here
 
 Source: [h264bsd_decoder.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-947) · [h264bsd_decoder.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-78) · [LMX adapter: video.lm2:590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-590)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c1b625c2f0adf553"></a>
@@ -1444,7 +1444,7 @@ here
 
 Source: [h264bsd_decoder.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-115) · [h264bsd_decoder.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-65) · [LMX adapter: video.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-607)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_178837f759e78f26"></a>
@@ -1502,7 +1502,7 @@ value           decoded code word is stored here
 
 Source: [h264bsd_vlc.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-278) · [h264bsd_vlc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-57) · [LMX adapter: video.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-991)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_a0d615548b14b32e"></a>
@@ -1564,7 +1564,7 @@ value           decoded code word is stored here
 
 Source: [h264bsd_vlc.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-203) · [h264bsd_vlc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-55) · [LMX adapter: video.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-685)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_79617c18407b9545"></a>
@@ -1630,7 +1630,7 @@ value           decoded code word is stored here
 
 Source: [h264bsd_vlc.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-333) · [h264bsd_vlc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-60) · [LMX adapter: video.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-974)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_a886825cfffaf152"></a>
@@ -1697,7 +1697,7 @@ codeNum         decoded code word is stored here
 
 Source: [h264bsd_vlc.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-71) · [h264bsd_vlc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-53) · [LMX adapter: video.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-959)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 <a id="scenario-more_systems_h264_golomb"></a>
 **Read three numbers from an H.264 bitstream**
@@ -1801,7 +1801,7 @@ currImage     decoded macroblock is written into output image
 
 Source: [h264bsd_macroblock_layer.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-938) · [h264bsd_macroblock_layer.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-200) · [LMX adapter: video.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-327)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_1d8d36d391e6dd1d"></a>
@@ -1859,7 +1859,7 @@ pMbLayer          stores the macroblock data parsed from stream
 
 Source: [h264bsd_macroblock_layer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-112) · [h264bsd_macroblock_layer.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-191) · [LMX adapter: video.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-720)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_6f60c16618fc31a5"></a>
@@ -1911,7 +1911,7 @@ pNalUnit        NAL unit header information is stored here
 
 Source: [h264bsd_nal_unit.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=en#line-50) · [h264bsd_nal_unit.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=en#line-74) · [LMX adapter: video.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-741)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_f39c65f309ebcf44"></a>
@@ -1976,7 +1976,7 @@ poc         results stored here for computation of next POC
 
 Source: [h264bsd_pic_order_cnt.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=en#line-50) · [h264bsd_pic_order_cnt.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=en#line-65) · [LMX adapter: video.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-458)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_be94eaeff1db64dd"></a>
@@ -2039,7 +2039,7 @@ pPicParamSet    decoded information is stored here
 
 Source: [h264bsd_pic_param_set.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=en#line-59) · [h264bsd_pic_param_set.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=en#line-74) · [LMX adapter: video.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-775)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_020e9d6074e0b5d6"></a>
@@ -2099,7 +2099,7 @@ coeffLevel            stores decoded coefficient levels
 
 Source: [h264bsd_cavlc.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=en#line-724) · [h264bsd_cavlc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=en#line-52) · [LMX adapter: video.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-700)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_797ef26fa893361f"></a>
@@ -2150,7 +2150,7 @@ Outputs:
 
 Source: [h264bsd_sei.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=en#line-166) · [h264bsd_sei.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=en#line-246) · [LMX adapter: video.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-886)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_e90b532a937a7790"></a>
@@ -2207,7 +2207,7 @@ pSeqParamSet    decoded information is stored here
 
 Source: [h264bsd_seq_param_set.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-60) · [h264bsd_seq_param_set.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=en#line-81) · [LMX adapter: video.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-790)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_9ba2b212d6e708d9"></a>
@@ -2272,7 +2272,7 @@ is updated here
 
 Source: [h264bsd_slice_data.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-56) · [h264bsd_slice_data.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=en#line-54) · [LMX adapter: video.lm2:925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-925)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_b543ee9a4291dc61"></a>
@@ -2330,7 +2330,7 @@ map                     slice group map is stored here
 
 Source: [h264bsd_slice_group_map.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=en#line-480) · [h264bsd_slice_group_map.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=en#line-53) · [LMX adapter: video.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1104)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c50b0b5fcf92f1b4"></a>
@@ -2388,7 +2388,7 @@ pSliceHeader    decoded data is stored here
 
 Source: [h264bsd_slice_header.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-74) · [h264bsd_slice_header.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-135) · [LMX adapter: video.lm2:904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-904)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_1617ef3ec9108f8f"></a>
@@ -2440,7 +2440,7 @@ pVuiParameters  decoded information is stored here
 
 Source: [h264bsd_vui.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=en#line-63) · [h264bsd_vui.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=en#line-127) · [LMX adapter: video.lm2:1008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1008)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_56edf3d82b3b6999"></a>
@@ -2485,7 +2485,7 @@ Function to get next display order picture from the output buffer.
 
 Source: [h264bsd_dpb.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1460) · [h264bsd_dpb.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-143) · [LMX adapter: video.lm2:1432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1432)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_425f413b59555bf9"></a>
@@ -2549,7 +2549,7 @@ readBytes       number of bytes "consumed" from the stream buffer
 
 Source: [h264bsd_byte_stream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=en#line-52) · [h264bsd_byte_stream.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=en#line-51) · [LMX adapter: video.lm2:1377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1377)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_7a04e6c7054e3e58"></a>
@@ -2612,7 +2612,7 @@ fill              pointer to array where output block is written
 
 Source: [h264bsd_reconstruct.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2222) · [h264bsd_reconstruct.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-72) · [LMX adapter: video.lm2:1256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1256)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_69a14b56f2011420"></a>
@@ -2667,7 +2667,7 @@ fill      pointer where samples are stored
 
 Source: [h264bsd_reconstruct.c:2174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2174) · [h264bsd_reconstruct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-203) · [LMX adapter: video.lm2:1158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1158)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_dc57902dcaabb57f"></a>
@@ -2696,7 +2696,7 @@ video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 
 Source: [h264bsd_deblocking.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=en#line-52) · [LMX adapter: video.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-207)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_8868a3288054e45a"></a>
@@ -2749,7 +2749,7 @@ none
 
 Source: [h264bsd_stream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-169) · [h264bsd_stream.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-63) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1024)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_3f1b68bc2b3b62eb"></a>
@@ -2794,7 +2794,7 @@ pStorage    pointer to storage data structure
 
 Source: [h264bsd_decoder.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-822) · [h264bsd_decoder.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-84) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_acc63da2101fb572"></a>
@@ -2839,7 +2839,7 @@ re-ordering purposes.
 
 Source: [h264bsd_dpb.c:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1489) · [h264bsd_dpb.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-145) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1456)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c7c21b60f0282daa"></a>
@@ -2887,7 +2887,7 @@ none
 
 Source: [h264bsd_decoder.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1115) · [h264bsd_decoder.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-89) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_6c972a1f804afe88"></a>
@@ -2929,7 +2929,7 @@ Function to free memories reserved for the DPB.
 
 Source: [h264bsd_dpb.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1515) · [h264bsd_dpb.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-147) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1456)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_d9def4e63af4b46b"></a>
@@ -2982,7 +2982,7 @@ none
 
 Source: [h264bsd_stream.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-53) · [h264bsd_stream.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-59) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1024)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_fdbe85514e459fad"></a>
@@ -3036,7 +3036,7 @@ none
 
 Source: [h264bsd_neighbour.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-178) · [h264bsd_neighbour.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-69) · [LMX adapter: video.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-288)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_687c36def289e346"></a>
@@ -3082,7 +3082,7 @@ and 'left' arrays.
 
 Source: [h264bsd_intra_prediction.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-535) · [h264bsd_intra_prediction.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-64) · [LMX adapter: video.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-231)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_dfcb44ba833de815"></a>
@@ -3129,7 +3129,7 @@ list
 
 Source: [h264bsd_dpb.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-833) · [h264bsd_dpb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-122) · [LMX adapter: video.lm2:106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-106)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_e999410b22010c2b"></a>
@@ -3181,7 +3181,7 @@ pStorage            pointer to initialized storage structure
 
 Source: [h264bsd_decoder.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-71) · [h264bsd_decoder.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-64) · [LMX adapter: video.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-641)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_ad7b814ea506c5d5"></a>
@@ -3248,7 +3248,7 @@ dpb             pointer to dpb data storage
 
 Source: [h264bsd_dpb.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-951) · [h264bsd_dpb.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-102) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-139)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_22238c7504f53c6d"></a>
@@ -3304,7 +3304,7 @@ stored here
 
 Source: [h264bsd_neighbour.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-104) · [h264bsd_neighbour.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-66) · [LMX adapter: video.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-444)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_72a3187b4728ae36"></a>
@@ -3355,7 +3355,7 @@ dpb     'list' field initialized
 
 Source: [h264bsd_dpb.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1084) · [h264bsd_dpb.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-118) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1456)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_43ea02b036cd194e"></a>
@@ -3404,7 +3404,7 @@ pStorage    initialized data stored here
 
 Source: [h264bsd_storage.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-68) · [h264bsd_storage.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-158) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_28e37bd1f0987b97"></a>
@@ -3469,7 +3469,7 @@ data          prediction is stored here
 
 Source: [h264bsd_inter_prediction.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-171) · [h264bsd_inter_prediction.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=en#line-53) · [LMX adapter: video.lm2:303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-303)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_292820b9aef5ab22"></a>
@@ -3534,7 +3534,7 @@ predPartChroma    pointer where predicted part is written
 
 Source: [h264bsd_reconstruct.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-86) · [h264bsd_reconstruct.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-83) · [LMX adapter: video.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1218)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_8a07b90eb85010f2"></a>
@@ -3588,7 +3588,7 @@ is written to macroblock's chrominance (predPartChroma)
 
 Source: [h264bsd_reconstruct.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-289) · [h264bsd_reconstruct.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-105) · [LMX adapter: video.lm2:1356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1356)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_abc96977cdd27008"></a>
@@ -3641,7 +3641,7 @@ macroblock's chrominance (predPartChroma)
 
 Source: [h264bsd_reconstruct.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-193) · [h264bsd_reconstruct.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-94) · [LMX adapter: video.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1237)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_329ffed4f5c73b8b"></a>
@@ -3693,7 +3693,7 @@ is written to macroblock array (mb)
 
 Source: [h264bsd_reconstruct.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-730) · [h264bsd_reconstruct.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-138) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1173)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_df782ee064db3416"></a>
@@ -3729,7 +3729,7 @@ video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 
 
 Source: [h264bsd_reconstruct.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-148) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1275)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c8d1cabd6db659b9"></a>
@@ -3765,7 +3765,7 @@ video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 
 Source: [h264bsd_reconstruct.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-159) · [LMX adapter: video.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1306)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_20e234fad4438fd9"></a>
@@ -3817,7 +3817,7 @@ part is written to macroblock array (mb)
 
 Source: [h264bsd_reconstruct.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1197) · [h264bsd_reconstruct.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-170) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1173)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_cfa505135aa089d3"></a>
@@ -3853,7 +3853,7 @@ video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_
 
 Source: [h264bsd_reconstruct.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-191) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1275)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_17d2cec8eb918880"></a>
@@ -3889,7 +3889,7 @@ video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 
 Source: [h264bsd_reconstruct.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-180) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1324)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_b712f13b26b16e2b"></a>
@@ -3941,7 +3941,7 @@ is written to macroblock array (mb)
 
 Source: [h264bsd_reconstruct.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-478) · [h264bsd_reconstruct.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-117) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1173)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_ef7fc9fd00a72f6b"></a>
@@ -3977,7 +3977,7 @@ video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 
 Source: [h264bsd_reconstruct.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-127) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1324)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_446275260a8f3a01"></a>
@@ -4028,7 +4028,7 @@ stored in macroblock array 'data'.
 
 Source: [h264bsd_intra_prediction.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-616) · [h264bsd_intra_prediction.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-58) · [LMX adapter: video.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-379)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_3ba0fd1fdcdb8fbf"></a>
@@ -4080,7 +4080,7 @@ block is stored in 'pMb' structure.
 
 Source: [h264bsd_intra_prediction.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-689) · [h264bsd_intra_prediction.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-55) · [LMX adapter: video.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-422)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_4b894d0350c67b9c"></a>
@@ -4131,7 +4131,7 @@ into prediction. The resulting chroma pixels are stored in 'data'.
 
 Source: [h264bsd_intra_prediction.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-835) · [h264bsd_intra_prediction.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-61) · [LMX adapter: video.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-400)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_d905bc8433842a0e"></a>
@@ -4197,7 +4197,7 @@ data          current macroblock is stored here
 
 Source: [h264bsd_intra_prediction.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-450) · [h264bsd_intra_prediction.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-52) · [LMX adapter: video.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-355)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_9d64f73680fc2cfa"></a>
@@ -4248,7 +4248,7 @@ none
 
 Source: [h264bsd_stream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-211) · [h264bsd_stream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-65) · [LMX adapter: video.lm2:1613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1613) · [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-230)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_244dbf9ddb9f073f"></a>
@@ -4307,7 +4307,7 @@ none
 
 Source: [h264bsd_storage.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-501) · [h264bsd_storage.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-161) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_4ca6aeee957e07bd"></a>
@@ -4362,7 +4362,7 @@ none
 
 Source: [h264bsd_neighbour.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-348) · [h264bsd_neighbour.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-71) · [LMX adapter: video.lm2:1479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1479)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_4f267c23a1fa8cd7"></a>
@@ -4417,7 +4417,7 @@ none
 
 Source: [h264bsd_storage.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-463) · [h264bsd_storage.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-160) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_d0a5348bd356ca82"></a>
@@ -4489,7 +4489,7 @@ dpb         'buffer' modified, possible output frames placed into
 
 Source: [h264bsd_dpb.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-596) · [h264bsd_dpb.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-130) · [LMX adapter: video.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-60)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_4def623b1bb73491"></a>
@@ -4543,7 +4543,7 @@ pStorage        mbStorage for the corrupted macroblocks updated
 
 Source: [h264bsd_slice_data.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-275) · [h264bsd_slice_data.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=en#line-57) · [LMX adapter: video.lm2:629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-629)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_18db15f107ca08ac"></a>
@@ -4594,7 +4594,7 @@ value of matrix_coefficients if received
 
 Source: [h264bsd_decoder.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-912) · [h264bsd_decoder.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-77) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_a460881b55ccd7a0"></a>
@@ -4638,7 +4638,7 @@ Returns the prediction mode of a macroblock type
 
 Source: [h264bsd_macroblock_layer.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-245) · [h264bsd_macroblock_layer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-206) · [LMX adapter: video.lm2:33](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-33)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_2e010c3bc7e85ca7"></a>
@@ -4692,7 +4692,7 @@ none
 
 Source: [h264bsd_util.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-150) · [h264bsd_util.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-172) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1636)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_7077fa7d821a036d"></a>
@@ -4742,7 +4742,7 @@ Outputs:
 
 Source: [h264bsd_neighbour.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-224) · [h264bsd_neighbour.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-73) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1678)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_441e5a3b61c0859f"></a>
@@ -4792,7 +4792,7 @@ Outputs:
 
 Source: [h264bsd_neighbour.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-255) · [h264bsd_neighbour.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-74) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1678)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_da7708e07403da08"></a>
@@ -4842,7 +4842,7 @@ Outputs:
 
 Source: [h264bsd_neighbour.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-286) · [h264bsd_neighbour.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-75) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1678)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_7d5e1c50547e4214"></a>
@@ -4892,7 +4892,7 @@ Outputs:
 
 Source: [h264bsd_neighbour.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-317) · [h264bsd_neighbour.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-76) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1678)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_5126d8296006af97"></a>
@@ -4948,7 +4948,7 @@ none
 
 Source: [h264bsd_util.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-197) · [h264bsd_util.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-174) · [LMX adapter: video.lm2:1121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1121)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c063a63c80af8cae"></a>
@@ -5005,7 +5005,7 @@ will be stored here
 
 Source: [h264bsd_decoder.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-577) · [h264bsd_decoder.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-69) · [LMX adapter: video.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-573)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_bf0a65bd2bc1c67e"></a>
@@ -5063,7 +5063,7 @@ will be stored here
 
 Source: [h264bsd_decoder.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-668) · [h264bsd_decoder.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-71) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-535)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_f7978bacba2f298c"></a>
@@ -5121,7 +5121,7 @@ will be stored here
 
 Source: [h264bsd_decoder.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-626) · [h264bsd_decoder.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-70) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-535)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_15de9c4d105ffd52"></a>
@@ -5179,7 +5179,7 @@ will be stored here
 
 Source: [h264bsd_decoder.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-710) · [h264bsd_decoder.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-72) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-535)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_8c122af9a1d95035"></a>
@@ -5238,7 +5238,7 @@ Returns the amount of macroblock partitions in a macroblock type
 
 Source: [h264bsd_macroblock_layer.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-273) · [h264bsd_macroblock_layer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-195) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-43)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_4d9d9dcc53e87aab"></a>
@@ -5282,7 +5282,7 @@ Returns the amount of sub-partitions in a sub-macroblock type
 
 Source: [h264bsd_macroblock_layer.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-309) · [h264bsd_macroblock_layer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-196) · [LMX adapter: video.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1667)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_286216f5492e4d39"></a>
@@ -5333,7 +5333,7 @@ none
 
 Source: [h264bsd_decoder.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-787) · [h264bsd_decoder.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-75) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_6d5be7998ad2af01"></a>
@@ -5399,7 +5399,7 @@ none
 
 Source: [h264bsd_decoder.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-752) · [h264bsd_decoder.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-74) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_dc0ed52d2cdfae7c"></a>
@@ -5443,7 +5443,7 @@ Returns the prediction mode for intra 16x16 macroblock.
 
 Source: [h264bsd_macroblock_layer.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-910) · [h264bsd_macroblock_layer.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-204) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-43)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_e25035e4e205a74f"></a>
@@ -5511,7 +5511,7 @@ partition is stored at correct position
 
 Source: [h264bsd_reconstruct.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1793) · [h264bsd_reconstruct.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-52) · [LMX adapter: video.lm2:1137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1137)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_7601d609de7ec625"></a>
@@ -5571,7 +5571,7 @@ data            processed data
 
 Source: [h264bsd_transform.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-73) · [h264bsd_transform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-50) · [LMX adapter: video.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-190)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_3d41c472e7d9f2f5"></a>
@@ -5622,7 +5622,7 @@ data            processed data
 
 Source: [h264bsd_transform.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-340) · [h264bsd_transform.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-52) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-169)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c41a555846e8967f"></a>
@@ -5673,7 +5673,7 @@ data            processed data
 
 Source: [h264bsd_transform.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-236) · [h264bsd_transform.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-51) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-169)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_615725e872c3fa2a"></a>
@@ -5723,7 +5723,7 @@ profile   current profile
 
 Source: [h264bsd_decoder.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1070) · [h264bsd_decoder.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-86) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_caa7d5da9a81d948"></a>
@@ -5777,7 +5777,7 @@ none
 
 Source: [h264bsd_util.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-102) · [h264bsd_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-170) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1636)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_72f3c6d65475bb8e"></a>
@@ -5838,7 +5838,7 @@ dpb             'list' field of the structure reordered
 
 Source: [h264bsd_dpb.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-199) · [h264bsd_dpb.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-124) · [LMX adapter: video.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-87)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_c1d16e32da79d3d5"></a>
@@ -5891,7 +5891,7 @@ returns as for h264bsdInitDpb.
 
 Source: [h264bsd_dpb.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1048) · [h264bsd_dpb.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-110) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-139)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_6045a21513f85652"></a>
@@ -5940,7 +5940,7 @@ none
 
 Source: [h264bsd_storage.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-421) · [h264bsd_storage.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-159) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_183b82f896aae20d"></a>
@@ -5991,7 +5991,7 @@ sarHeight   sample aspect ratio width
 
 Source: [h264bsd_decoder.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1003) · [h264bsd_decoder.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-80) · [LMX adapter: video.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-522)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_01bb584f85f220df"></a>
@@ -6040,7 +6040,7 @@ none
 
 Source: [h264bsd_util.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-248) · [h264bsd_util.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-176) · [LMX adapter: video.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-246)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_8e743eec98933d86"></a>
@@ -6094,7 +6094,7 @@ none
 
 Source: [h264bsd_stream.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-94) · [h264bsd_stream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-61) · [LMX adapter: video.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1625)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_f9ff8ff378b7025d"></a>
@@ -6140,7 +6140,7 @@ pStorage    pointer to storage data structure
 
 Source: [h264bsd_decoder.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-517) · [h264bsd_decoder.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-67) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_4c539e78770fd624"></a>
@@ -6195,7 +6195,7 @@ none
 
 Source: [h264bsd_storage.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-188) · [h264bsd_storage.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-163) · [LMX adapter: video.lm2:492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-492)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_09fdf163378b50fa"></a>
@@ -6250,7 +6250,7 @@ none
 
 Source: [h264bsd_storage.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-104) · [h264bsd_storage.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-162) · [LMX adapter: video.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-507)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_e48290d94100ed56"></a>
@@ -6294,7 +6294,7 @@ Returns the macroblock's sub-partition mode.
 
 Source: [h264bsd_macroblock_layer.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-1424) · [h264bsd_macroblock_layer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-198) · [LMX adapter: video.lm2:1657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1657)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_88a711d626c8030a"></a>
@@ -6348,7 +6348,7 @@ HANTRO_NOK  no valid combinations found
 
 Source: [h264bsd_storage.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-843) · [h264bsd_storage.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-174) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_2dfffe7cd461e528"></a>
@@ -6396,7 +6396,7 @@ pStorage    pointer to storage structure
 
 Source: [h264bsd_decoder.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-877) · [h264bsd_decoder.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-76) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_d31a2e527fceba26"></a>
@@ -6447,7 +6447,7 @@ image   pointer to the image where the macroblock will be written
 
 Source: [h264bsd_image.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-61) · [h264bsd_image.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=en#line-61) · [LMX adapter: video.lm2:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-218)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 
 <a id="method-capi_15865c2a605ca3ba"></a>
@@ -6505,4 +6505,4 @@ image       pointer to the image where the data will be written
 
 Source: [h264bsd_image.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-147) · [h264bsd_image.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=en#line-64) · [LMX adapter: video.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-259)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)

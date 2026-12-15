@@ -27,6 +27,8 @@ A B-spline position is a weighted combination of control points, with weights ch
 
 [Elementary functions](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) have a direct formula; splines suit shapes described by pieces and control points.
 
+<a id="reading-figure-1"></a>
+
 ![A control polygon and a smooth curve](images/splines-1.en.svg)
 
 The control polygon guides the shape; the spline need not pass through every control point.
@@ -48,6 +50,8 @@ Basis functions determine each point’s contribution along the curve. Each B-sp
 
 Control points have coordinates, so the resulting shape can use the space's [transformations](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content).
 
+<a id="reading-figure-2"></a>
+
 ![Local contributions](images/splines-2.en.svg)
 
 Overlapping local weights show which control points contribute to a portion of the curve.
@@ -65,9 +69,100 @@ The same control-point machinery supports both shape design and analysis of meas
 
 Uniform parameter changes may produce uneven travel speed along the curve. Constant-speed motion requires considering arc length. Drawing samples the curve to a chosen accuracy, often using more points around tight bends. Endpoints, closure and continuity between pieces deserve separate checks.
 
+<a id="reading-figure-3"></a>
+
 ![Equal parameter steps can travel different distances](images/splines-3.en.svg)
 
 Both rows show the same curve. Upper markers use equal parameter steps and have uneven spacing; lower markers approximately divide arc length equally, as required for constant travel speed.
+
+<a id="reading-example-splines-lmx-1"></a>
+
+### Two control points
+
+The control array stores two 2D points, not four 1D points.
+
+```lmx
+spline :math\spline\tinyspline\tsBSpline math\spline\ts_bspline_init()
+net :math\spline\tinyspline\tsDeBoorNet math\spline\ts_deboornet_init()
+control :[4]double [0, 0, 4, 8]
+Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+```
+
+Degree one connects (0,0) and (4,8) with a straight segment.
+
+Example and operations: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en#line-7) · [math\\spline\\ts\_bspline\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38283) · [math\\spline\\ts\_deboornet\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38293) · [math\\spline\\ts\_bspline\_new](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38272) · [math\\spline\\ts\_bspline\_set\_control\_points](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38104).
+
+<a id="reading-figure-4"></a>
+
+![Two control points](images/splines-4.en.svg)
+
+Degree one connects (0,0) and (4,8) with a straight segment.
+
+## A straight line is a tiny spline
+
+With control points (0, 0) and (4, 8), degree one and clamped knots that fix the endpoints, parameter 0.25 gives (1, 2). The result can be checked without a graphics editor. Degree describes the polynomial pieces; knots and control points also determine the curve. Raising the degree alone does not guarantee a good trajectory.
+
+<a id="reading-quote-3"></a>
+
+> B-Splines of any degree and dimensionality
+
+[B-Splines of any degree and dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+
+
+<a id="reading-example-splines-lmx-2"></a>
+
+### A quarter of the parameter
+
+The spline has the preceding setup and net is initialized.
+
+```lmx
+Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+const: point :@double math\spline\ts_deboornet_result_ptr(@net)
+Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
+math\spline\ts_deboornet_free(@net)
+math\spline\ts_bspline_free(@spline)
+```
+
+Parameter 0.25 gives (1,2); the result pointer is used before freeing net.
+
+Example and operations: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=en#line-12) · [math\\spline\\ts\_bspline\_eval](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37708) · [math\\spline\\ts\_deboornet\_result\_ptr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38405) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\spline\\ts\_deboornet\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38525) · [math\\spline\\ts\_bspline\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38503).
+
+<a id="reading-figure-5"></a>
+
+![A quarter of the parameter](images/splines-5.en.svg)
+
+Parameter 0.25 gives (1,2); the result pointer is used before freeing net.
+
+## Constant-speed travel measures distance
+
+Arc length measures distance along a curve and connects geometric motion to elapsed time. Equal parameter steps may cover unequal distances. A practical method measures curve segments and looks up a parameter by accumulated length. The derivative gives change per parameter and helps find a tangent, the local direction. Its magnitude is not automatically a speed per unit of time.
+
+<a id="reading-example-splines-lmx-3"></a>
+
+### The same path, different timing
+
+This is smoothstep easing, a timing rule, not a B-spline evaluator.
+
+```lmx
+float:
+    elapsed := 1.0
+    duration := 4.0
+    fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
+    position := math\linear\lerp(10.0 30.0 fraction)
+Standard\assert(fraction = 0.15625)
+Standard\assert(position = 13.125)
+```
+
+A quarter of the time gives 0.15625 of the path, position 13.125 from 10 to 30.
+
+Example and operations: [cglm-smooth-motion.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=en#line-7) · [math\\linear\\smoothstep](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9004) · [math\\linear\\lerp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9102).
+
+<a id="reading-figure-6"></a>
+
+![The same path, different timing](images/splines-6.en.svg)
+
+A quarter of the time gives 0.15625 of the path, position 13.125 from 10 to 30.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -274,6 +369,10 @@ Sources, translations and rights
 
 2. B-spline — [curves and surfaces through a set of control…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. TinySpline: features — [B-Splines of any degree and dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+
 <details>
 <summary>Related materials (5)</summary>
 
@@ -287,5 +386,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [B-spline — contributors and revision history](https://en.wikipedia.org/wiki/B-spline?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Marcel Steinbeck / TinySpline contributors: [TinySpline: features](https://github.com/msteinbeck/tinyspline). [Source terms](https://github.com/msteinbeck/tinyspline#features).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

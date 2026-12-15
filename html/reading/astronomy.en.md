@@ -69,6 +69,8 @@ Celestial coordinates and directions above a local horizon describe position dif
 
 [Geodesy](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content) locates the observer on the surface, which determines the local horizon.
 
+<a id="reading-figure-1"></a>
+
 ![Observer and direction](images/astronomy-1.en.svg)
 
 A direction is expressed relative to the observer’s local horizon.
@@ -85,6 +87,8 @@ The subject connects observed objects with mathematical and physical explanation
 ## Time has several working scales
 
 UTC connects calculations with civil time, but some astronomical computations use other time scales. A time scale defines how time’s progression is measured and which reference values are used to count it. They are not interchangeable merely because each is written as a date and time. SOFA and ERFA provide transformation routines; the calling code must still identify the scale represented by each input.
+
+<a id="reading-figure-3"></a>
 
 ![One instant has representations on different time scales](images/astronomy-3.en.svg)
 
@@ -107,9 +111,92 @@ A satellite model uses initial parameters and an epoch: the time they refer to. 
 
 Motion prediction relies on a model, often expressed through [differential equations](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) and initial conditions.
 
+<a id="reading-figure-2"></a>
+
 ![Predicting position](images/astronomy-2.en.svg)
 
 Prediction uses compatible model parameters and a specified time.
+
+<a id="reading-example-astronomy-lmx-1"></a>
+
+### A calendar becomes a Julian date
+
+This is calendar conversion without selecting a physical time scale.
+
+```lmx
+double: base day fraction
+int: year month date
+Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+Standard\assert(base + day = 2451544.5)
+```
+
+Midnight on 2000-01-01 corresponds to a sum of 2451544.5.
+
+Example and operations: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-7) · [astro\\eraCal2jd](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fastro.lm2&lang=en#line-3133).
+
+<a id="reading-figure-4"></a>
+
+![A calendar becomes a Julian date](images/astronomy-4.en.svg)
+
+Midnight on 2000-01-01 corresponds to a sum of 2451544.5.
+
+## A Julian date counts days continuously
+
+The example converts calendar date 2000-01-01 to Julian date 2451544.5. The half day appears because Julian days change at noon, while this calendar date denotes midnight. A two-part Julian date separates the large day count from small fractions to retain precision. The number still needs a time scale, such as UTC, TAI or TT, to identify a precise instant.
+
+<a id="reading-quote-3"></a>
+
+> TT = TAI + 32.184
+
+[TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+
+
+<a id="reading-example-astronomy-lmx-2"></a>
+
+### Recover the calendar date
+
+base and day hold the previous call’s two-part Julian date; outputs are declared.
+
+```lmx
+Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+```
+
+The outputs are year 2000, month one, day one, fraction zero.
+
+Example and operations: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=en#line-11) · [astro\\eraJd2cal](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fastro.lm2&lang=en#line-2961).
+
+<a id="reading-figure-5"></a>
+
+![Recover the calendar date](images/astronomy-5.en.svg)
+
+The outputs are year 2000, month one, day one, fraction zero.
+
+## An epoch anchors an orbit model
+
+An epoch is the instant to which orbital elements refer. In the SGP4 example, argument zero requests zero offset from the TLE’s epoch; TLE means two-line element set. The result contains position in kilometres and velocity in kilometres per second, not map latitude and longitude. Mapping requires frame transformation and time. An old TLE is a useful fixture, not a prediction of a satellite’s present position.
+
+<a id="reading-example-astronomy-lmx-3"></a>
+
+### Orbit state at the fixture epoch
+
+line1 and line2 are the year-2000 TLE fixture; tle, position and velocity are allocated.
+
+```lmx
+orbit\parseLines(@tle @line1[0] @line2[0])
+orbit\getRV(@tle 0 @position[0] @velocity[0])
+Standard\assert(tle\sgp4Error = 0)
+```
+
+Argument zero is time relative to the epoch, not the satellite’s current position.
+
+Example and operations: [more\_science\_satellite\_epoch\_state.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=en#line-18) · [orbit\\parseLines](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-256) · [orbit\\getRV](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-229).
+
+<a id="reading-figure-6"></a>
+
+![Orbit state at the fixture epoch](images/astronomy-6.en.svg)
+
+Argument zero is time relative to the epoch, not the satellite’s current position.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -680,6 +767,10 @@ Sources, translations and rights
 
 2. Astronomy — [studies the universe as a whole…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. USNO: Terrestrial Time (seconds) — [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+
 <details>
 <summary>Related materials (47)</summary>
 
@@ -735,5 +826,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Astronomy — contributors and revision history](https://en.wikipedia.org/wiki/Astronomy?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+United States Naval Observatory: [USNO: Terrestrial Time (seconds)](https://aa.usno.navy.mil/faq/TT). [Source terms](https://aa.usno.navy.mil/faq/TT).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -364,6 +364,8 @@ A key is associated with a value that can be retrieved or replaced. Sometimes on
 
 [SQL](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content) is a useful comparison when queries inspect several fields or join tables.
 
+<a id="reading-figure-1"></a>
+
 ![A key locates a value](images/key-value-1.en.svg)
 
 Direct lookup works well when the key is known; searching internal fields requires additional facilities.
@@ -385,6 +387,8 @@ Reading a count and then writing a smaller count are two separate operations. An
 
 A key-value store may use a [hash table](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-content) internally, while durable storage requires additional mechanisms.
 
+<a id="reading-figure-2"></a>
+
 ![An update must notice competing writes](images/key-value-2.en.svg)
 
 A conditional update can detect a change that happened after the read.
@@ -402,9 +406,87 @@ Treating values as opaque simplifies the contract but leaves internal-field inte
 
 If later you need every ticket for a particular date, lookup by ticket number may be insufficient. An additional index must stay consistent with the primary record. A shared prefix, the beginning of several keys, can identify a group of records; batching submits several operations together. Alongside key ordering, these choices affect access to ranges. Redis, LMDB and LevelDB provide different operating models; choose according to required operations and guarantees, not merely the category name.
 
+<a id="reading-figure-3"></a>
+
 ![A date index leads to the primary records](images/key-value-3.en.svg)
 
 One date in the secondary index points to tickets 42 and 81. The primary records retain their identifiers and date; changes to those values must keep the index consistent with them.
+
+## A key is part of the data schema
+
+A key namespace organizes names to reveal a value’s role and lifetime. For example, moon:io:name and moon:io:radius identify different properties of one object. That suits individual reads, but reading two keys alone does not provide a consistent snapshot. If properties must change together, express that requirement through an appropriate data structure or transaction protocol.
+
+<a id="reading-quote-3"></a>
+
+> Pipelining is supported by most Redis clients.
+
+[Pipelining is supported by most Redis clients…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
+
+<a id="reading-example-key-value-argv"></a>
+
+### Pass a command as arguments
+
+connection is a connected blocking Redis context. argv contains C-string pointers for GET and moon:name; lengths contains their byte lengths.
+
+```lmx
+db\redis\hiredis\redisCommandArgv(connection 2 argv lengths)
+```
+
+Check the reply for null, then inspect its type. Separate lengths allow binary values containing NUL. Release a received reply after use.
+
+Example and operations: [db\\redis\\hiredis\\redisCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20376).
+
+<a id="reading-figure-4"></a>
+
+![Arguments travel with their lengths](images/key-value-4.en.svg)
+
+Length means byte count, not the argument-array length.
+
+<a id="reading-example-key-value-queue"></a>
+
+### Queue two commands in order
+
+connection is the same blocking context. first_argv and second_argv hold the two arguments for GET moon:name and GET moon:radius, each with its length array.
+
+```lmx
+db\redis\hiredis\redisAppendCommandArgv(connection 2 first_argv first_lengths)
+db\redis\hiredis\redisAppendCommandArgv(connection 2 second_argv second_lengths)
+```
+
+After two successful appends, two replies are expected. This is a pipeline, multiple requests without a wait after each, not one atomic transaction.
+
+Example and operations: [db\\redis\\hiredis\\redisAppendCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20351).
+
+<a id="reading-figure-5"></a>
+
+![Two requests produce two replies](images/key-value-5.en.svg)
+
+A pipeline reduces waits between sends while retaining reply correspondence.
+
+## A pipeline removes waits while keeping separate replies
+
+A round trip carries a request to a server and its reply back. Pipelining queues several commands before reading replies, reducing these waits. Replies must still be obtained and checked in order, including each command’s errors. A pipeline does not replace a transaction or make multiple updates indivisible. Bound outstanding requests so the queue and replies do not consume all available memory. [Redis pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
+<a id="reading-example-key-value-reply"></a>
+
+### Receive the next reply
+
+Two commands have been queued in the pipeline. reply_out points to a writable reply pointer.
+
+```lmx
+db\redis\hiredis\redisGetReply(connection reply_out)
+```
+
+On success this obtains the first command’s reply. Another get is needed for the second; release each received reply with freeReplyObject after use.
+
+Example and operations: [db\\redis\\hiredis\\redisGetReply](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20403).
+
+<a id="reading-figure-6"></a>
+
+![Receive, use, release](images/key-value-6.en.svg)
+
+Finishing the first reply does not remove the need to read the remaining reply.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1033,6 +1115,10 @@ Sources, translations and rights
 
 2. Key–value database — [key-value systems treat the value as opaque to…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
 
+<a id="reading-source-3"></a>
+
+3. Redis — Pipelining — [Pipelining is supported by most Redis clients…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
 <details>
 <summary>Related materials (342)</summary>
 
@@ -1383,5 +1469,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Key–value database — contributors and revision history](https://en.wikipedia.org/wiki/Key%E2%80%93value_database?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Redis documentation contributors: [Redis — Pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/). [Source terms](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

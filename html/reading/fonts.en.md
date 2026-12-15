@@ -303,6 +303,8 @@ A character carries textual identity; a glyph is a particular drawn shape. Sever
 
 [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) supplies textual values; glyph selection and placement belong to rendering.
 
+<a id="reading-figure-1"></a>
+
 ![From characters to a line](images/fonts-1.en.svg)
 
 Shaping and positioning connect textual content to the rendered image.
@@ -319,6 +321,8 @@ Readable text depends on coordinated choices of letter forms, size and spacing.
 ## A line has geometry
 
 A baseline is the imaginary reference line on which letters sit. Metrics describe their dimensions; an advance specifies how far to move along the line before the next glyph. A glyph’s visible width need not equal the distance to the next glyph. Kerning adjusts the spacing of particular glyph pairs. Line breaking must consider shaped text and available width; individually correct letters can still form an awkward or unreadable arrangement.
+
+<a id="reading-figure-2"></a>
 
 ![An anchor for letters](images/fonts-2.en.svg)
 
@@ -341,9 +345,88 @@ A font can store outlines rasterized at the required size. Small text is particu
 
 [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) illustrates why font metrics and glyph availability matter for reproducible pages.
 
+<a id="reading-figure-3"></a>
+
 ![Size belongs in the glyph-cache key](images/fonts-3.en.svg)
 
 One glyph is requested from one font at two sizes. Separate cache entries are needed because the rendered images differ; the key must also account for other parameters that affect rendering.
+
+<a id="reading-example-fonts-lmx-1"></a>
+
+### Metrics relative to the baseline
+
+font is an initialized text\font\stb\stbtt_fontinfo; its font bytes remain alive.
+
+```lmx
+int: ascent descent lineGap
+text\font\stbtt_GetFontVMetrics(@font @ascent @descent @lineGap)
+```
+
+These are font units; pixels require a scale.
+
+Example and operations: [text.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2312).
+
+<a id="reading-figure-4"></a>
+
+![Metrics relative to the baseline](images/fonts-4.en.svg)
+
+These are font units; pixels require a scale.
+
+## Advance differs from visible width
+
+Advance moves the pen position, where the next glyph begins. A space can have positive advance without a visible outline; an italic glyph can extend beyond its advance. Bounding boxes, the rectangular bounds of glyph images, therefore do not suffice to measure a line. Kerning adjusts a particular pair’s spacing; shaping selects and positions glyphs according to the text.
+
+<a id="reading-quote-3"></a>
+
+> The pen position is always placed on the baseline.
+
+[The pen position is always placed on the…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
+
+
+<a id="reading-example-fonts-lmx-2"></a>
+
+### Choose a pixel height
+
+This uses the same initialized font.
+
+```lmx
+scale :float text\font\stbtt_ScaleForPixelHeight(@font 28.0)
+```
+
+The scale maps ascent minus descent to the requested 28 pixels.
+
+Example and operations: [text.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1823).
+
+<a id="reading-figure-5"></a>
+
+![Choose a pixel height](images/fonts-5.en.svg)
+
+The scale maps ascent minus descent to the requested 28 pixels.
+
+## Equal pixel height does not mean equal metrics
+
+Font units are the font’s own coordinate units; a scale converts them to pixels. Ascent and descent describe the region above and below the baseline, while line gap adds space between lines. TrueType stores outlines and metrics; raster images depend on the requested size. The snippets use the existing stb font adapter with an already initialized fontinfo; loading the font bytes belongs to the caller.
+
+<a id="reading-example-fonts-lmx-3"></a>
+
+### Advance for the letter A
+
+Code point 65 is A; font is already initialized.
+
+```lmx
+int: advance bearing
+text\font\stbtt_GetCodepointHMetrics(@font 65 @advance @bearing)
+```
+
+Advance and left side bearing are different glyph metrics.
+
+Example and operations: [text.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-2159).
+
+<a id="reading-figure-6"></a>
+
+![Advance for the letter A](images/fonts-6.en.svg)
+
+Advance and left side bearing are different glyph metrics.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -568,6 +651,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Typography — [most typographers do not design typefaces…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. FreeType: glyph metrics — [The pen position is always placed on the…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
 
 <details>
 <summary>Related materials (281)</summary>
@@ -858,5 +945,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Typography — contributors and revision history](https://en.wikipedia.org/wiki/Typography?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+FreeType contributors: [FreeType: glyph metrics](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html). [Source terms](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

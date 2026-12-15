@@ -482,6 +482,8 @@ The name “savegame” seems simple until another folder, a second process and 
 
 A path describes how to find an object through directories. A file handle represents an already opened access to it. A name can change while a handle continues to exist, and the same relative path depends on the starting directory. A symbolic link stores a reference to another path, adding another step in resolving the name. A path and an open file are therefore not interchangeable.
 
+<a id="reading-figure-1"></a>
+
 ![A path traverses directories](images/files-paths-1.en.svg)
 
 A relative name has meaning only together with its starting directory.
@@ -503,6 +505,8 @@ A write may first reach an application buffer, then a system cache and only late
 
 [Archive extraction](../read.html?doc=html/reading/archives.en.md&lang=en#reading-content) shows why a relative name and its starting directory belong together.
 
+<a id="reading-figure-2"></a>
+
 ![A write has several stops](images/files-paths-2.en.svg)
 
 Reaching an intermediate layer is not necessarily the same as durable storage.
@@ -520,9 +524,86 @@ A filename can suggest interpretation, but the bytes and format rules still dete
 
 A partial result should not silently replace a good previous file. A temporary file followed by name replacement is a common approach, but its atomicity and durability must be checked on the target platform. Atomicity means others observe the replacement as a whole rather than partly; durability means the confirmed result survives the specified kinds of failure. Account for short reads, full storage and access failures. Reliable saving specifies failure behaviour as well as the successful write path.
 
+<a id="reading-figure-3"></a>
+
 ![The name switches between complete versions](images/files-paths-3.en.svg)
 
 This illustrates atomic name replacement when the target system guarantees it: the name refers first to complete old contents, then to complete new contents. The temporary file is prepared before the switch; durability after a failure is a separate guarantee.
+
+## A path describes a route without proving an object
+
+A lexical path operation works on characters: joining segments, extracting a name or removing a redundant separator. A filesystem operation consults storage and actual objects. Symbolic links, references to another path, and directory changes over time separate these layers. A normalized path is useful for display without proving file identity, existence or permission. [cwalk](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+
+<a id="reading-quote-3"></a>
+
+> It supports UNIX and Windows path styles on all platforms.
+
+[It supports UNIX and Windows path styles on…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+
+
+<a id="reading-example-files-paths-absolute"></a>
+
+### Recognize an absolute path
+
+cwalk uses UNIX path style here; path is the C string /sky/moon.txt.
+
+```lmx
+os\path\cwalk\cwk_path_is_absolute(path)
+```
+
+The path is absolute by its spelling. The operation does not establish that the file exists or can be read.
+
+Example and operations: [os\\path\\cwalk\\cwk\_path\_is\_absolute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6336).
+
+<a id="reading-figure-4"></a>
+
+![Absolute describes a name, not existence](images/files-paths-4.en.svg)
+
+is_absolute does not open the file.
+
+<a id="reading-example-files-paths-join"></a>
+
+### Join a directory and a name
+
+base contains /sky and name contains moon.txt; output is a writable 64-byte buffer. UNIX style is selected.
+
+```lmx
+os\path\cwalk\cwk_path_join(base name output 64)
+```
+
+With sufficient capacity, output contains /sky/moon.txt. Use the returned required length to detect possible truncation.
+
+Example and operations: [os\\path\\cwalk\\cwk\_path\_join](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6339).
+
+<a id="reading-figure-5"></a>
+
+![Two segments form one path](images/files-paths-5.en.svg)
+
+The result is written into a buffer owned by the caller.
+
+## A filesystem chooses how the same bytes are stored
+
+FAT, the File Allocation Table, links a file’s clusters through an allocation table. A flash filesystem accounts for flash memory’s erase blocks and limited write endurance. These details are invisible in a path string but affect write cost and recovery after interruption. A portable save protocol therefore covers more than naming: write completion, close failures and the chosen storage system’s guarantees all matter.
+
+<a id="reading-example-files-paths-normalize"></a>
+
+### Normalize path spelling
+
+path contains /sky/./moon.txt; output is a writable 64-byte buffer; the style is UNIX.
+
+```lmx
+os\path\cwalk\cwk_path_normalize(path output 64)
+```
+
+The result is /sky/moon.txt. This is lexical normalization, a spelling transformation. Resolving symbolic links and checking access require filesystem operations.
+
+Example and operations: [os\\path\\cwalk\\cwk\_path\_normalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6341).
+
+<a id="reading-figure-6"></a>
+
+![Normalize the spelling, not the storage](images/files-paths-6.en.svg)
+
+Removing a . segment checks neither the target nor access rights.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1207,6 +1288,10 @@ Sources, translations and rights
 
 2. Computer file — [On some platforms the format is indicated by…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
 
+<a id="reading-source-3"></a>
+
+3. cwalk — README — [It supports UNIX and Windows path styles on…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+
 <details>
 <summary>Related materials (464)</summary>
 
@@ -1679,5 +1764,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Computer file — contributors and revision history](https://en.wikipedia.org/wiki/Computer_file?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+likle and cwalk contributors: [cwalk — README](https://github.com/likle/cwalk). [Source terms](https://github.com/likle/cwalk/blob/master/LICENSE.md).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -27,6 +27,8 @@ A motion state may include position and velocity, while its rate rule supplies a
 
 [Astronomy](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-content) illustrates why equations need an epoch and compatible initial parameters.
 
+<a id="reading-figure-1"></a>
+
 ![One solver step](images/differential-equations-1.en.svg)
 
 The method uses the rate rule to advance an approximate state in time.
@@ -47,6 +49,8 @@ Large steps save evaluations but may miss rapid changes. Small steps require mor
 <a id="reading-connection-integration"></a>
 
 [Numerical integration](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) helps explain the step from instantaneous rate to change over an interval.
+
+<a id="reading-figure-2"></a>
 
 ![Large and small steps](images/differential-equations-2.en.svg)
 
@@ -73,9 +77,99 @@ Stiffness can force some methods to take much smaller steps for stability than t
 
 [Feedback control](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content) uses a dynamic model to choose actions on an observed process.
 
+<a id="reading-figure-3"></a>
+
 ![The unknown state appears in its own equation](images/differential-equations-3.en.svg)
 
 In an implicit step, the unknown new state participates in the derivative, which also enters that step's equation. Arrows show dependencies: the coupled part must be solved together instead of traversed once as an already known sequence.
+
+<a id="reading-example-differential-equations-lmx-1"></a>
+
+### Supply the rate and tolerances
+
+context and options are zeroed; rtol=[10⁻⁹], atol=[10⁻¹¹], state=[1], time=0.
+
+```lmx
+context\function := LsodaNative\decayDerivative()
+context\neq := 1
+context\state := 1
+options\itask := 1
+options\rtol := @rtol[0]
+options\atol := @atol[0]
+Standard\assert(math\ode\lsoda_prepare(@context @options))
+```
+
+The callback supplies y′=−y; preparing the solver does not yet advance time.
+
+Example and operations: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-16) · [math\\ode\\lsoda\_prepare](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36424).
+
+<a id="reading-figure-4"></a>
+
+![Supply the rate and tolerances](images/differential-equations-4.en.svg)
+
+The callback supplies y′=−y; preparing the solver does not yet advance time.
+
+## Decay provides a checkable solver example
+
+For y′ = −y with initial value y(0) = 1, the exact solution is exp(−t), approximately 0.135335 at t = 2. The LSODA example supplies a derivative callback, a function evaluating the right-hand side, and compares the numerical result with that value. The initial condition is essential: one derivative rule describes an entire family of trajectories.
+
+<a id="reading-quote-3"></a>
+
+> dy/dt = f(t,y)
+
+[dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
+
+
+<a id="reading-example-differential-equations-lmx-2"></a>
+
+### Advance to t = 2
+
+The solver is prepared with initial value y(0)=1.
+
+```lmx
+Standard\assert(math\ode\lsoda(@context @state[0] @time 2) = 2)
+Standard\assert(context\state = 2 && time = 2)
+Standard\assert(math\fabs(state[0] - math\exp(-2.0)) < 2e-9)
+math\ode\lsoda_free(@context)
+```
+
+The numerical result is compared with exp(−2), then resources are released.
+
+Example and operations: [more\_science\_exponential\_decay.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exponential_decay.lm3&lang=en#line-23) · [math\\ode\\lsoda](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36409) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\exp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-306) · [math\\ode\\lsoda\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36436).
+
+<a id="reading-figure-5"></a>
+
+![Advance to t = 2](images/differential-equations-5.en.svg)
+
+The numerical result is compared with exp(−2), then resources are released.
+
+## Tolerance controls error, not a fixed time step
+
+Relative tolerance scales error against the state’s magnitude; absolute tolerance supplies a useful threshold near zero. A solver may take several internal steps between requested output times. Stiffness occurs when different time scales force a simple method to use tiny steps for stability, affecting algorithm choice. At a discontinuity, an abrupt rule change, integration is usually split and the new state supplied explicitly.
+
+<a id="reading-example-differential-equations-lmx-3"></a>
+
+### Area under the same decay
+
+This asks a different question: the integral of exp(−t) on [0,+∞), not its value at t=2.
+
+```lmx
+error :double
+int: evaluations status
+integral :double math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+Standard\assert(status = 0 && evaluations > 0)
+Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+```
+
+A finite total area of one coexists with decay over infinite time.
+
+Example and operations: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=en#line-7) · [math\\integrate\\lmx\_quadpack\_dqagi](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-3530) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-6"></a>
+
+![Area under the same decay](images/differential-equations-6.en.svg)
+
+A finite total area of one coexists with decay over infinite time.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -118,6 +212,10 @@ Sources, translations and rights
 
 2. Ordinary differential equation — [describes dynamically changing phenomena, evolution, and variation…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
 
+<a id="reading-source-3"></a>
+
+3. liblsoda: initial-value equation — [dy/dt = f(t,y)…](https://github.com/sdwfrost/liblsoda#liblsoda).
+
 <details>
 <summary>Related materials (5)</summary>
 
@@ -131,5 +229,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Ordinary differential equation — contributors and revision history](https://en.wikipedia.org/wiki/Ordinary_differential_equation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+liblsoda contributors; Linda Petzold and Alan Hindmarsh (LSODA): [liblsoda: initial-value equation](https://github.com/sdwfrost/liblsoda). [Source terms](https://github.com/sdwfrost/liblsoda#liblsoda).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

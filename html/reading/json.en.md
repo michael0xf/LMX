@@ -249,6 +249,8 @@ An object associates names with values; an array preserves a sequence. Strings, 
 
 Bracket and token rules belong to [parsing](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content); application field requirements are separate.
 
+<a id="reading-figure-1"></a>
+
 ![A record can contain collections](images/json-1.en.svg)
 
 Names identify value roles; nested arrays and objects carry structure.
@@ -269,6 +271,8 @@ Parsing checks quotation marks, separators and structure. The application then v
 <a id="reading-connection-document-database"></a>
 
 A [document database](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content) stores nested records and adds lookup, indexing and update rules.
+
+<a id="reading-figure-2"></a>
 
 ![Two successive checks](images/json-2.en.svg)
 
@@ -295,9 +299,87 @@ A syntactically valid JSON [configuration](../read.html?doc=html/reading/configu
 
 The same records can travel as [binary messages](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content); compactness does not remove schema and version agreements.
 
+<a id="reading-figure-3"></a>
+
 ![JSON digits and receiver precision](images/json-3.en.svg)
 
 In this numeric example, a receiver with insufficient precision rounds 9007199254740993 to 9007199254740992. JSON preserved the written digits, but successful parsing does not guarantee that the receiver's numeric type preserves their value.
+
+## Missing, null and a value
+
+A schema is an agreement about permitted members and types. A JSON object may omit moons, contain moons: null, or contain the number 0. Those often mean “not supplied”, “explicitly empty” and “a known zero”. The parser does not choose these meanings for an application. Check presence and type first, then range, and only then update the program’s model.
+
+<a id="reading-quote-3"></a>
+
+> Note that you have to delete them at some point, otherwise you will get a memory leak.
+
+[Note that you have to delete them at…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+
+
+<a id="reading-example-json-parse"></a>
+
+### Parse an object with an explicit length
+
+input contains the JSON bytes {"moons":2}; input_size is the available buffer length.
+
+```lmx
+document\json\cjson\ParseWithLength(input input_size)
+```
+
+Check the returned root first. A successful parse builds a JSON tree; application rules such as the allowed moons range are checked separately.
+
+Example and operations: [document\\json\\cjson\\ParseWithLength](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64127).
+
+<a id="reading-figure-4"></a>
+
+![Text becomes an object](images/json-4.en.svg)
+
+Syntax is parsed; allowed-value constraints still belong to the application.
+
+<a id="reading-example-json-field"></a>
+
+### Find a member and check its type
+
+root is a successfully parsed object; name is the C string moons. The item declaration retains the lookup result for the next check.
+
+```lmx
+item :@document\json\cjson\cJSON document\json\cjson\GetObjectItemCaseSensitive(root name)
+document\json\cjson\IsNumber(item)
+```
+
+Case-sensitive lookup distinguishes moons from Moons. A found member still needs checking: the string "2", the number 2 and a missing member are different states.
+
+Example and operations: [document\\json\\cjson\\GetObjectItemCaseSensitive](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64110) · [document\\json\\cjson\\IsNumber](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64120) · [document\\json\\cjson\\cJSON](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63086).
+
+<a id="reading-figure-5"></a>
+
+![Three different member states](images/json-5.en.svg)
+
+Missing, null and zero should not be silently collapsed into one value.
+
+## The tree has an owner; a lookup borrows
+
+A parse tree is the tree built by the parser. A lookup provides access to part of it without necessarily creating an independent copy. In cJSON, children belong to their parent. One Delete can therefore release everything owned by root. A pointer saved for later work will not survive that deletion. If data must live longer, choose a documented copy or ownership-transfer operation beforehand. [cJSON](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+
+<a id="reading-example-json-delete"></a>
+
+### Release the whole tree
+
+All reads have finished; root is the original owning root, while item is merely borrowed from its tree.
+
+```lmx
+document\json\cjson\Delete(root)
+```
+
+Deleting root releases the children it owns. Item becomes invalid afterwards; do not delete it separately as a second owner.
+
+Example and operations: [document\\json\\cjson\\Delete](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64096).
+
+<a id="reading-figure-6"></a>
+
+![A borrowed item lives within root](images/json-6.en.svg)
+
+A lookup does not create a second independent owner.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -495,6 +577,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. JSON — [It provides a contract for the JSON data…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+
+<a id="reading-source-3"></a>
+
+3. cJSON — Working with the data structure — [Note that you have to delete them at…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
 <details>
 <summary>Related materials (227)</summary>
@@ -731,5 +817,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [JSON — contributors and revision history](https://en.wikipedia.org/wiki/JSON?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Dave Gamble and cJSON contributors: [cJSON — Working with the data structure](https://github.com/DaveGamble/cJSON). [Source terms](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

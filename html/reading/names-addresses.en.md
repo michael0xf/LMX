@@ -167,6 +167,8 @@ A DNS name has components forming a hierarchy. A zone is a portion of that hiera
 
 The resulting address feeds a [socket connection](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content), whose outcome is independent of DNS lookup success.
 
+<a id="reading-figure-1"></a>
+
 ![Names divide responsibility](images/names-addresses-1.en.svg)
 
 The hierarchy delegates management of separate naming regions.
@@ -183,6 +185,8 @@ DNS associates names with records of information, not solely one permanent addre
 ## Caching saves requests
 
 A TTL (time to live) limits how long a cached answer can be used. Caching means most lookups need not repeat the full discovery chain. The tradeoff is that a record change is not visible everywhere at once. During diagnosis, distinguish authoritative data, a cached answer and failure to connect to an already resolved address: they are different failure locations.
+
+<a id="reading-figure-2"></a>
 
 ![A resolver can answer from cache](images/names-addresses-2.en.svg)
 
@@ -201,9 +205,86 @@ Delegation distributes naming responsibility instead of putting every authoritat
 
 mDNS (multicast DNS) discovers names on a local network by sending a question to a group of neighbouring devices instead of querying an ordinary DNS resolver. Service discovery adds “what is available here?” to “where is this host?” A resolved address does not establish the peer’s identity; secure communication needs additional checks. Naming, reachability and trust cannot be collapsed into one successful lookup.
 
+<a id="reading-figure-3"></a>
+
 ![mDNS asks neighbours on the local network](images/names-addresses-3.en.svg)
 
 The question is addressed to a group of neighbouring devices on the local network. One relevant device replies in this example; this differs from asking an ordinary DNS resolver, and the reply alone does not establish the peer's identity.
+
+## Parse a URI before doing DNS lookup
+
+A URI, Uniform Resource Identifier, separates scheme, authority, path, query and fragment. In https://moon.example/tiles?id=3#layer the host is moon.example; DNS does not receive the complete URI. A literal IP address can be parsed without a name lookup. This separation explains failures: invalid URI spelling, an unresolved name and connection failure belong to different stages.
+
+<a id="reading-quote-3"></a>
+
+> The domain name space is a tree structure.
+
+[The domain name space is a tree structure…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+
+
+<a id="reading-example-names-addresses-parse-address"></a>
+
+### Parse a literal IPv6 address
+
+family is the native platform’s AF_INET6; text is the C string ::1; address is writable storage for a 16-byte IPv6 address.
+
+```lmx
+net\dns\cares\ares_inet_pton(family text address)
+```
+
+This parses a literal address without a DNS request. Success gives the binary representation of the IPv6 loopback address.
+
+Example and operations: [net\\dns\\cares\\ares\_inet\_pton](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7687).
+
+<a id="reading-figure-4"></a>
+
+![A literal address needs no DNS](images/names-addresses-4.en.svg)
+
+An IPv6 address has a fixed binary size even though textual length varies.
+
+<a id="reading-example-names-addresses-format-address"></a>
+
+### Render an address as text
+
+address contains a valid IPv6 address; text is a writable 64-byte buffer; family is AF_INET6.
+
+```lmx
+net\dns\cares\ares_inet_ntop(family address text 64)
+```
+
+Check the result before reading text. Equivalent IPv6 spellings can differ; formatting does not create a DNS name.
+
+Example and operations: [net\\dns\\cares\\ares\_inet\_ntop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7686).
+
+<a id="reading-figure-5"></a>
+
+![One address can have multiple spellings](images/names-addresses-5.en.svg)
+
+Both strings denote IPv6 loopback; the formatter chooses a spelling.
+
+## A name enables lookup rather than promising permanence
+
+DNS distributes a hierarchical namespace and returns typed records with cache lifetimes. mDNS, multicast DNS, discovers names on a local link by querying neighbouring participants. It is not global DNS registration. Applications must allow multiple answers, failures and changes over time. A returned address helps establish a connection without replacing authentication of the remote participant. [DNS concepts](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+
+<a id="reading-example-names-addresses-resolve"></a>
+
+### Request addresses for a name
+
+channel is an initialized c-ares channel; node is example.org and service is 443. hints, callback and context are ready and remain live through completion.
+
+```lmx
+net\dns\cares\ares_getaddrinfo(channel node service hints callback context)
+```
+
+The callback may run immediately inside the call or later as the channel is serviced. It receives addresses or an error; a name does not promise one permanent address.
+
+Example and operations: [net\\dns\\cares\\ares\_getaddrinfo](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7682).
+
+<a id="reading-figure-6"></a>
+
+![Resolution completes through a callback](images/names-addresses-6.en.svg)
+
+Prepare the context before the call: completion may happen immediately or later.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -842,6 +923,10 @@ Sources, translations and rights
 
 2. Domain Name System — [designed to avoid a single large central database…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
 
+<a id="reading-source-3"></a>
+
+3. RFC 1034 — Name space specifications and terminology — [The domain name space is a tree structure…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+
 <details>
 <summary>Related materials (145)</summary>
 
@@ -995,5 +1080,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Domain Name System — contributors and revision history](https://en.wikipedia.org/wiki/Domain_Name_System?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Paul Mockapetris; IETF: [RFC 1034 — Name space specifications and terminology](https://www.rfc-editor.org/rfc/rfc1034.html). [Source terms](https://www.rfc-editor.org/copyright/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

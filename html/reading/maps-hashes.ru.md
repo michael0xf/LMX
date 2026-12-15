@@ -1023,6 +1023,8 @@ Associative array, также называемый map, связывает key �
 
 Bucket всё равно нужно где-то хранить; выбор [array или linked structure](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) влияет на память и рост таблицы.
 
+<a id="reading-figure-1"></a>
+
 ![Имя ведёт к корзине](images/maps-hashes-1.ru.svg)
 
 Hash сужает поиск, но окончательное совпадение проверяют по key.
@@ -1042,6 +1044,8 @@ Hash сужает поиск, но окончательное совпадени
 
 [Key-value storage](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-content) добавляет к поиску по ключу вопросы сохранения данных и согласованных обновлений.
 
+<a id="reading-figure-2"></a>
+
 ![Разные keys могут встретиться](images/maps-hashes-2.ru.svg)
 
 Collision требует различить записи внутри выбранного места; она не должна терять одно из values.
@@ -1057,9 +1061,88 @@ Collision требует различить записи внутри выбра
 
 Hash table обычно не обещает удобный порядок обхода. Если нужны соседние keys и диапазоны, полезно рассмотреть ordered tree. Рост таблицы может перераспределить много записей сразу. Iterator хранит текущее место обхода и позволяет перейти к следующему элементу. При чтении интерфейса проверьте, сохраняются ли адреса элементов и действительность iterators после вставки или удаления. Это часть поведения коллекции, а не второстепенная деталь.
 
+<a id="reading-figure-3"></a>
+
 ![Порядок ключей делает диапазон видимым](images/maps-hashes-3.ru.svg)
 
 В этом ordered tree ключи слева меньше родительского, а справа больше. Выбранный диапазон даёт последовательность 20, 30, 40, 50: соседство по ключу имеет смысл, которого обычный hash table не обязан обещать.
+
+## Collision оставляет работу для equality
+
+Collision — случай, когда разные keys получили один hash. Hash table хранит достаточно исходной информации, чтобы сравнить кандидатов, а не объявляет их одинаковыми по короткому числу. Для key со строкой и числом надо заранее определить equality — правило равенства — и считать hash из тех же значимых частей. Иначе lookup, поиск значения по key, перестаёт следовать ожидаемому договору. [xxHash](https://xxhash.com/#choosing-a-variant).
+
+<a id="reading-quote-3"></a>
+
+> Все variants стабильны.
+
+перевод [Все variants стабильны…](https://xxhash.com/#choosing-a-variant).
+
+
+<a id="reading-example-maps-hashes-one-shot"></a>
+
+### Hash трёх bytes
+
+data содержит ровно три bytes abc. Seed, начальное значение выбранного hash algorithm, здесь равен нулю.
+
+```lmx
+hash\xxhash_modern\XXH32(data 3 0)
+```
+
+XXH32 выдаёт 32-bit hash. Совпавший hash помогает найти кандидата, но после него keys всё равно сравнивают полностью.
+
+Пример и операции: [hash\\xxhash\_modern\\XXH32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-3120).
+
+<a id="reading-figure-4"></a>
+
+![Один hash ещё не один key](images/maps-hashes-4.ru.svg)
+
+Окончательное решение принимает equality для полного key.
+
+<a id="reading-example-maps-hashes-reset"></a>
+
+### Начинаем последовательный подсчёт
+
+state — уже выделенный XXH32 state; новый подсчёт использует тот же seed 0.
+
+```lmx
+hash\xxhash_modern\XXH32_reset(state 0)
+```
+
+Reset начинает новый hash, а не добавляет bytes к предыдущему. Его код возврата проверяют до update.
+
+Пример и операции: [hash\\xxhash\_modern\\XXH32\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-3131).
+
+<a id="reading-figure-5"></a>
+
+![Новый подсчёт начинается с seed](images/maps-hashes-5.ru.svg)
+
+Reset отделяет новое сообщение от предыдущего.
+
+## Одно сообщение может приходить по частям
+
+Streaming hash сохраняет промежуточное состояние между кусками bytes. Это удобно при чтении файла: результат не требует держать весь файл в памяти. Однако выбранные variant, seed и последовательность bytes должны совпадать с one-shot вычислением. Быстрый non-cryptographic hash, например xxHash, предназначен для таких задач распределения и сверки; из него не получается authentication tag, подтверждающий отправителя.
+
+<a id="reading-example-maps-hashes-stream"></a>
+
+### Те же данные в двух кусках
+
+state успешно сброшен с seed 0; first содержит a, second — bc.
+
+```lmx
+hash\xxhash_modern\XXH32_update(state first 1)
+hash\xxhash_modern\XXH32_update(state second 2)
+hash\xxhash_modern\XXH32_digest(state)
+```
+
+После успешных updates итог равен one-shot hash bytes abc. Границы кусков не меняют сообщение; другой порядок bytes меняет его.
+
+Пример и операции: [hash\\xxhash\_modern\\XXH32\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-3132) · [hash\\xxhash\_modern\\XXH32\_digest](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-3125).
+
+<a id="reading-figure-6"></a>
+
+![abc = a + bc](images/maps-hashes-6.ru.svg)
+
+Равенство относится к одинаковой последовательности bytes при одном seed.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1953,6 +2036,10 @@ Hash table обычно не обещает удобный порядок обх
 <a id="reading-source-2"></a>
 
 2. Associative array — перевод [Multimap обобщает associative array, позволяя связывать с одним…](https://en.wikipedia.org/wiki/Associative_array#:~:text=A%20multimap%20generalizes%20an%20associative%20array).
+
+<a id="reading-source-3"></a>
+
+3. xxHash — Choosing a variant — перевод [Все variants стабильны…](https://xxhash.com/#choosing-a-variant).
 
 <details>
 <summary>Связанные материалы (1001)</summary>
@@ -2963,5 +3050,7 @@ Hash table обычно не обещает удобный порядок обх
 
 
 Wikipedia contributors: [Associative array — авторы и история изменений](https://en.wikipedia.org/wiki/Associative_array?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Yann Collet and xxHash contributors: [xxHash — Choosing a variant](https://xxhash.com/). [Условия источника](https://xxhash.com/#choosing-a-variant).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

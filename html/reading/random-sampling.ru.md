@@ -627,6 +627,8 @@ Pseudorandom generator, или PRNG, вычисляет последовател
 
 Каждый вызов изменяет внутреннее состояние и выдаёт очередное значение. Один seed при том же алгоритме и порядке вызовов даёт ту же последовательность. Это удобно для тестов и моделирования. При параллельной работе нужно продумать независимость потоков значений. Обычный быстрый PRNG нельзя автоматически считать пригодным для паролей и секретных ключей.
 
+<a id="reading-figure-1"></a>
+
 ![Воспроизводимая последовательность](images/random-sampling-1.ru.svg)
 
 Повторение начального состояния и порядка вычислений воспроизводит поток значений.
@@ -645,6 +647,8 @@ Uniform distribution задаёт равномерность на выбранн
 <a id="reading-connection-integration"></a>
 
 [Integration](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) даёт sampling конкретную цель: оценить суммарный вклад функции по области.
+
+<a id="reading-figure-3"></a>
 
 ![Распределение задаёт частоты, а не вид чисел](images/random-sampling-3.ru.svg)
 
@@ -665,9 +669,104 @@ Low-discrepancy sequences, например Sobol, целенаправленн�
 
 Для simulation важны свойства выборки, а для [cryptographic randomness](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content) дополнительно нужна непредсказуемость для противника.
 
+<a id="reading-figure-2"></a>
+
 ![Разные способы заполнить область](images/random-sampling-2.ru.svg)
 
 Сравнение условное: случайная выборка может иметь скопления, а low-discrepancy sequence строится ради равномерного покрытия.
+
+<a id="reading-example-random-sampling-lmx-1"></a>
+
+### Повторить шесть throws
+
+generator объявлен; expected=[4,4,3,2,2,5].
+
+```lmx
+random\pcg_setseq_64_srandom_r(@generator 42 54)
+i :int 0
+while: i < 6
+    face :uint32_t (1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
+    Standard\assert(face >= 1)
+    Standard\assert(face <= 6)
+    Standard\assert(face = expected[i])
+    i := i + 1
+```
+
+Bounded output 0…5 смещается на 1 для faces 1…6.
+
+Пример и операции: [pcg-six-sided-die.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=ru#line-9) · [random\\pcg\_setseq\_64\_srandom\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1638) · [random\\pcg\_setseq\_64\_xsh\_rr\_32\_boundedrand\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1586).
+
+<a id="reading-figure-4"></a>
+
+![Повторить шесть throws](images/random-sampling-4.ru.svg)
+
+Bounded output 0…5 смещается на 1 для faces 1…6.
+
+## Один seed даёт повторяемый опыт
+
+Seed задаёт начальное состояние PRNG, pseudorandom number generator. При одинаковых seed и stream PCG-пример воспроизводит throws [4, 4, 3, 2, 2, 5]. Bounded sampling выбирает число в нужном диапазоне без лишнего перекоса: остаток от деления произвольного random integer подходит не всегда. Повторяемость нужна, чтобы отличать изменение algorithm от нового случайного входа.
+
+<a id="reading-quote-3"></a>
+
+> Генерирует равномерно распределённый 32-bit unsigned integer меньше bound
+
+перевод [Генерирует равномерно распределённый 32-bit unsigned integer меньше bound…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+
+
+<a id="reading-example-random-sampling-lmx-2"></a>
+
+### Два одинаковых stream
+
+first и second — разные state objects; sequence выделен для шести integers.
+
+```lmx
+random\pcg_setseq_64_srandom_r(@first 42 54)
+random\pcg_setseq_64_srandom_r(@second 42 54)
+i :int 0
+while: i < 6
+    sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
+    Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+    i := i + 1
+```
+
+Совпадающие seed и stream дают одинаковые последовательности.
+
+Пример и операции: [pcg-repeatable-sequence.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=ru#line-9) · [random\\pcg\_setseq\_64\_srandom\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1638) · [random\\pcg\_setseq\_64\_xsh\_rr\_32\_random\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2357).
+
+<a id="reading-figure-5"></a>
+
+![Два одинаковых stream](images/random-sampling-5.ru.svg)
+
+Совпадающие seed и stream дают одинаковые последовательности.
+
+## Uniform, Sobol и noise не взаимозаменяемы
+
+Uniform distribution равномерно распределяет вероятность; normal distribution концентрирует значения около mean. Sobol sequence — детерминированная low-discrepancy sequence — старается ровнее покрыть область конечным набором точек. Perlin noise создаёт плавно связанные соседние значения, полезные для procedural textures. Поэтому «выглядит случайно» недостаточно: для бросков, numerical integration и непрерывного landscape нужны разные свойства.
+
+<a id="reading-example-random-sampling-lmx-3"></a>
+
+### Четыре Sobol points
+
+seed=0, point имеет два float; expected содержит проверяемые coordinates.
+
+```lmx
+i :int 0
+while: i < 4
+    random\lmx_sobol_i4_sobol(2 @seed @point[0])
+    Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
+    i := i + 1
+Standard\assert(seed = 4)
+```
+
+Получаются (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).
+
+Пример и операции: [more\_science\_sobol\_square\_samples.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=ru#line-10) · [random\\lmx\_sobol\_i4\_sobol](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3328).
+
+<a id="reading-figure-6"></a>
+
+![Четыре Sobol points](images/random-sampling-6.ru.svg)
+
+Получаются (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1275,6 +1374,10 @@ Low-discrepancy sequences, например Sobol, целенаправленн�
 <a id="reading-source-2"></a>
 
 2. Pseudorandom number generator — перевод [Хотя hardware random number generators позволяют получать последовательности…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. PCG: bounded random values — перевод [Генерирует равномерно распределённый 32-bit unsigned integer меньше bound…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 <details>
 <summary>Связанные материалы (609)</summary>
@@ -1893,5 +1996,7 @@ Low-discrepancy sequences, например Sobol, целенаправленн�
 
 
 Wikipedia contributors: [Pseudorandom number generator — авторы и история изменений](https://en.wikipedia.org/wiki/Pseudorandom_number_generator?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+M. E. O’Neill: [PCG: bounded random values](https://www.pcg-random.org/using-pcg-c-basic.html). [Условия источника](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -647,6 +647,8 @@ Queue пассажиров, полка пронумерованных короб
 
 Array размещает элементы так, что их положение можно вычислить по index. Это удобно для последовательного обхода и доступа к определённому номеру. Dynamic array хранит ещё и запас вместимости: добавление иногда требует нового участка и переноса элементов. Размер коллекции и выделенная вместимость поэтому не всегда совпадают.
 
+<a id="reading-figure-1"></a>
+
 ![У элемента есть номер](images/arrays-lists-1.ru.svg)
 
 В регулярной раскладке положение элемента вычисляется по его номеру и размеру.
@@ -665,6 +667,8 @@ Linked list хранит переходы к соседям, а tree — отн�
 <a id="reading-connection-memory"></a>
 
 Выбор между непрерывным array и отдельными узлами меняет [allocation и lifetime](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) хранимых объектов.
+
+<a id="reading-figure-2"></a>
 
 ![У элемента есть связи](images/arrays-lists-2.ru.svg)
 
@@ -689,9 +693,86 @@ Tree хранит отношения; путь к узлу определяет�
 
 Для поиска ближайших объектов важны их координаты: [spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) организует поиск по областям, а не только по порядковому номеру.
 
+<a id="reading-figure-3"></a>
+
 ![Sorting собирает диапазон рядом](images/arrays-lists-3.ru.svg)
 
 В верхнем array значения выбранного диапазона разбросаны; в отсортированном они стоят рядом. Такая перестановка требует работы сейчас, зато может упростить последующие поиски и обход диапазонов.
+
+## Одна последовательность, несколько представлений
+
+Queue — последовательность с добавлением в один конец и извлечением из другого; её можно реализовать через ring buffer или linked list. Search tree поддерживает порядок keys и переходы по сравнению; sorting algorithm один раз упорядочивает весь набор. Generic container задаёт эти операции для разных типов элементов. Выбор начинается с работы: нужен ли доступ по номеру, диапазон keys, стабильный адрес или быстрое извлечение очередного элемента. [STC](https://github.com/stclib/STC#readme).
+
+<a id="reading-quote-3"></a>
+
+> libdivsufsort реализует компактный algorithm построения suffix array.
+
+перевод [libdivsufsort реализует компактный algorithm построения suffix array…](https://github.com/y-256/libdivsufsort#introduction).
+
+
+<a id="reading-example-arrays-lists-suffix-sort"></a>
+
+### Сортируем начала суффиксов
+
+text — шесть bytes banana; suffixes — writable array из шести saidx_t. Завершающий NUL не входит в n.
+
+```lmx
+text\search\libdivsufsort\divsufsort(text suffixes 6)
+```
+
+При успехе suffixes содержит 5, 3, 1, 0, 4, 2: позиции суффиксов в лексикографическом порядке. Сначала проверяется код возврата.
+
+Пример и операции: [text\\search\\libdivsufsort\\divsufsort](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9221).
+
+<a id="reading-figure-4"></a>
+
+![banana: порядок начал](images/arrays-lists-4.ru.svg)
+
+Номера относятся к исходному тексту, начиная с нуля.
+
+<a id="reading-example-arrays-lists-suffix-check"></a>
+
+### Проверяем построенный index
+
+text и suffixes — тот же текст и уже заполненный suffix array. Последний аргумент выключает подробный вывод.
+
+```lmx
+text\search\libdivsufsort\sufcheck(text suffixes 6 0)
+```
+
+Проверяется соответствие index тексту и порядок суффиксов. После изменения text прежний index нельзя автоматически считать актуальным.
+
+Пример и операции: [text\\search\\libdivsufsort\\sufcheck](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9231).
+
+<a id="reading-figure-5"></a>
+
+![Проверяются текст и его index вместе](images/arrays-lists-5.ru.svg)
+
+Index имеет смысл только для той последовательности bytes, по которой он построен.
+
+## Suffix array хранит порядок, а не копии текста
+
+Suffix array — array начальных позиций всех суффиксов текста, отсортированных по самим суффиксам. У banana первым идёт a с позиции 5, затем ana с позиции 3. Копировать каждую оставшуюся часть строки не требуется. Все суффиксы с одинаковым началом оказываются рядом, поэтому поиск ana находит один интервал в index и уже из него получает два исходных адреса. [libdivsufsort](https://github.com/y-256/libdivsufsort#readme).
+
+<a id="reading-example-arrays-lists-suffix-search"></a>
+
+### Ищем сразу два вхождения
+
+pattern содержит три bytes ana; left — pointer на writable saidx_t для начала найденного интервала. Остальные buffers — из предыдущего примера.
+
+```lmx
+text\search\libdivsufsort\sa_search(text 6 pattern 3 suffixes 6 left)
+```
+
+Два подходящих суффикса стоят рядом в index: ana и anana. Их исходные позиции — 3 и 1; порядок index не равен порядку в тексте.
+
+Пример и операции: [text\\search\\libdivsufsort\\sa\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9227).
+
+<a id="reading-figure-6"></a>
+
+![Два совпадения образуют один интервал](images/arrays-lists-6.ru.svg)
+
+Соседство в suffix array превращает множество вхождений в диапазон.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1557,6 +1638,10 @@ Tree хранит отношения; путь к узлу определяет�
 
 2. Array (data structure) — перевод [Array хранится так, что положение, то есть адрес…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
+<a id="reading-source-3"></a>
+
+3. libdivsufsort — Introduction — перевод [libdivsufsort реализует компактный algorithm построения suffix array…](https://github.com/y-256/libdivsufsort#introduction).
+
 <details>
 <summary>Связанные материалы (629)</summary>
 
@@ -2194,5 +2279,7 @@ Tree хранит отношения; путь к узлу определяет�
 
 
 Wikipedia contributors: [Array (data structure) — авторы и история изменений](https://en.wikipedia.org/wiki/Array_(data_structure)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Yuta Mori and libdivsufsort contributors: [libdivsufsort — Introduction](https://github.com/y-256/libdivsufsort). [Условия источника](https://github.com/y-256/libdivsufsort/blob/master/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

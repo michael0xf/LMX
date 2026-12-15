@@ -42,6 +42,8 @@ An element is a named part of the document marked by tags such as `<chapter>` an
 
 A [DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) also represents a document as a tree; node meaning and processing rules depend on the format and environment.
 
+<a id="reading-figure-1"></a>
+
 ![A document stores nesting](images/xml-1.en.svg)
 
 A node has a position in the tree; its name and attributes help interpret the content.
@@ -63,6 +65,8 @@ A parser can build an in-memory tree that is convenient to navigate and modify. 
 
 A [parser](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-content) recovers nesting; schema validation adds a different check.
 
+<a id="reading-figure-3"></a>
+
 ![One XML document, two ways to keep structure](images/xml-3.en.svg)
 
 On the left, a parser retains the book → chapter relation as a tree. On the right, the same elements arrive as start and end events; a handler can count records as they arrive without retaining the whole document for later navigation.
@@ -80,9 +84,86 @@ The document structure and a schema add distinct layers: labelled content and ru
 
 Matching opening and closing tags establish structural well-formedness. Schema validation then checks whether that structure conforms to the chosen document format. External entities and references need an explicit loading policy: parsing a local file should not unexpectedly mean reading arbitrary resources. Size, nesting depth and content expansion also deserve limits appropriate to the application.
 
+<a id="reading-figure-2"></a>
+
 ![Structure first, vocabulary rules second](images/xml-2.en.svg)
 
 Successful parsing and conformance to a selected schema are separate checks.
+
+## A tree query differs from a reference to a location
+
+XPath selects nodes through structure and conditions; XPointer combines a reference to part of an XML resource with the resource’s address. A child lookup takes only one step. A DOM-like tree supports revisiting nodes; SAX, the Simple API for XML, emits reading events without requiring the whole tree in memory. Expat is associated with event parsing, while libxml2 offers several access styles. Choose according to whether earlier content must be revisited.
+
+<a id="reading-quote-3"></a>
+
+> Each XML document has both a logical and a physical structure.
+
+[Each XML document has both a logical and…](https://www.w3.org/TR/xml/#sec-well-formed).
+
+
+<a id="reading-example-xml-child"></a>
+
+### Find the first nested element
+
+root is the parsed XML element `<sky><moon name="Io"/></sky>`; child_name is the C string moon.
+
+```lmx
+document\markup\ezxml\ezxml_child(root child_name)
+```
+
+The lookup returns the first matching child or null. It is one tree step, not evaluation of an XPath expression.
+
+Example and operations: [document\\markup\\ezxml\\ezxml\_child](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67805).
+
+<a id="reading-figure-4"></a>
+
+![One step from sky to moon](images/xml-4.en.svg)
+
+A child lookup selects an immediate child, not an arbitrary similar-looking text fragment.
+
+<a id="reading-example-xml-attribute"></a>
+
+### Read an attribute of the found element
+
+moon is the non-null child from the previous step; attribute_name is the C string name.
+
+```lmx
+document\markup\ezxml\ezxml_attr(moon attribute_name)
+```
+
+The returned string contains Io. It is a borrowed view into the tree; do not retain it after destroying the corresponding XML document.
+
+Example and operations: [document\\markup\\ezxml\\ezxml\_attr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67804).
+
+<a id="reading-figure-5"></a>
+
+![Element and attribute play different roles](images/xml-5.en.svg)
+
+The element name identifies a role; the attribute carries a value attached to that element.
+
+## Structure, rules and identical bytes
+
+XML Schema and RELAX NG describe permitted document structure. Schematron adds assertions, such as requiring a period’s end to follow its start. Canonical XML specifies a consistent byte representation for comparing or signing XML represented in different ways. These are separate checks. Properly nested tags do not prove schema conformance, and matching visual text does not guarantee identical cryptographic-hash input. [XML specification](https://www.w3.org/TR/xml/#sec-well-formed).
+
+<a id="reading-example-xml-parse-error"></a>
+
+### Read the parser diagnostic
+
+root is the handle returned by the parser; error checking happens before tree contents are used.
+
+```lmx
+document\markup\ezxml\ezxml_error(root)
+```
+
+The diagnostic describes a parsing problem. An empty diagnostic string means no parser error, not successful schema or business-rule validation.
+
+Example and operations: [document\\markup\\ezxml\\ezxml\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67807).
+
+<a id="reading-figure-6"></a>
+
+![One check does not replace the others](images/xml-6.en.svg)
+
+ezxml_error reports parsing diagnostics, not the last two checks.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2956,6 +3037,10 @@ Sources, translations and rights
 
 2. XML — [XML labels, categorizes, and structurally organizes information…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
 
+<a id="reading-source-3"></a>
+
+3. XML 1.0 — Well-Formed XML Documents — [Each XML document has both a logical and…](https://www.w3.org/TR/xml/#sec-well-formed).
+
 <details>
 <summary>Related materials (20)</summary>
 
@@ -2984,5 +3069,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [XML — contributors and revision history](https://en.wikipedia.org/wiki/XML?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+W3C XML Working Group: [XML 1.0 — Well-Formed XML Documents](https://www.w3.org/TR/xml/). [Source terms](https://www.w3.org/copyright/document-license/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

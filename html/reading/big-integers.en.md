@@ -435,6 +435,8 @@ The parts are often called limbs. Addition propagates carries, while multiplicat
 
 [Floating-point](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content) serves another purpose: a wide magnitude range with limited precision.
 
+<a id="reading-figure-1"></a>
+
 ![A long number in parts](images/big-integers-1.en.svg)
 
 A carry connects neighbouring parts during big-integer addition.
@@ -451,6 +453,8 @@ Precision can grow with storage instead of being fixed by one hardware word.
 ## Remainders form a repeating cycle
 
 Modular arithmetic retains the remainder for a chosen modulus. It resembles a clock: after the final mark, counting returns to the beginning. A multiplicative inverse is a number whose product with the original leaves remainder 1 under that modulus. It exists when the value and modulus are coprime: their only common positive divisor is 1. The greatest common divisor, or GCD, helps check this condition and reduce fractions.
+
+<a id="reading-figure-2"></a>
 
 ![Counting modulo a number](images/big-integers-2.en.svg)
 
@@ -473,9 +477,98 @@ Exchanging a number requires agreed sign, byte order and textual format. Divisio
 
 [Public-key cryptography](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content) uses exact large-integer arithmetic and additionally depends on algorithm-specific security properties.
 
+<a id="reading-figure-3"></a>
+
 ![One number, two byte orders](images/big-integers-3.en.svg)
 
 Unsigned integer 4660 is represented by hexadecimal bytes 12 and 34. Orders 12 34 and 34 12 carry it under different conventions; the receiver needs a byte-order agreement along with value and sign.
+
+<a id="reading-example-big-integers-lmx-1"></a>
+
+### Construct 2¹⁰⁰
+
+This excerpt initializes mp_int and a text buffer.
+
+```lmx
+value :number\bigint\libtommath\mp_int
+text :[32]char
+Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
+Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+```
+
+Its decimal representation needs 31 digits plus a terminating buffer byte.
+
+Example and operations: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=en#line-7) · [number\\bigint\\init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3041) · [number\\bigint\\op\_2expt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2510) · [number\\bigint\\to\_radix](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1991).
+
+<a id="reading-figure-4"></a>
+
+![Construct 2¹⁰⁰](images/big-integers-4.en.svg)
+
+Its decimal representation needs 31 digits plus a terminating buffer byte.
+
+## Writing 2¹⁰⁰ as decimal digits
+
+2¹⁰⁰ equals 1267650600228229401496703205376 and does not fit a 64-bit unsigned integer. A big integer stores the required number of parts; conversion to radix ten produces a readable decimal string. Bitwise operations act on bits, not decimal digits. The numeric value and its printed representation consequently require different buffer sizes.
+
+<a id="reading-quote-3"></a>
+
+> An Int represents a signed multi-precision integer.
+
+[An Int represents a signed multi-precision integer…](https://pkg.go.dev/math/big#Int).
+
+
+<a id="reading-example-big-integers-lmx-2"></a>
+
+### Add fractions without rounding
+
+a, b and sum are allocated with mp_rat_alloc; text holds 32 bytes.
+
+```lmx
+Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
+Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+```
+
+The result reduces to 1/2 rather than an approximate decimal.
+
+Example and operations: [more\_science\_exact\_fraction\_sum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=en#line-13) · [number\\bigint\\mp\_rat\_set\_value](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-700) · [number\\bigint\\mp\_rat\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1247) · [number\\bigint\\mp\_rat\_to\_string](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-670).
+
+<a id="reading-figure-5"></a>
+
+![Add fractions without rounding](images/big-integers-5.en.svg)
+
+The result reduces to 1/2 rather than an approximate decimal.
+
+## Divisibility connects several operations
+
+The greatest common divisor, GCD, helps reduce fractions: 1/6 + 1/3 = 1/2. The least common multiple, LCM, aligns repeated periods. A modular inverse of a modulo m exists when GCD(a, m) = 1; for example, 3 × 5 ≡ 1 mod 7. A primality test asks whether nontrivial divisors exist. Exact integer storage does not make every primality test automatically conclusive.
+
+<a id="reading-example-big-integers-lmx-3"></a>
+
+### Format the number and release its parts
+
+value is initialized and text has 32 bytes.
+
+```lmx
+Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+number\bigint\clear(@value)
+```
+
+to_radix selects base ten; clear ends the big integer’s lifetime.
+
+Example and operations: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=en#line-10) · [number\\bigint\\op\_2expt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2510) · [number\\bigint\\to\_radix](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1991) · [number\\bigint\\clear](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3062).
+
+<a id="reading-figure-6"></a>
+
+![Format the number and release its parts](images/big-integers-6.en.svg)
+
+to_radix selects base ten; clear ends the big integer’s lifetime.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1400,6 +1493,10 @@ Sources, translations and rights
 
 2. Arbitrary-precision arithmetic — [these implementations typically use variable-length arrays of digits…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Go math/big: Int — [An Int represents a signed multi-precision integer…](https://pkg.go.dev/math/big#Int).
+
 <details>
 <summary>Related materials (413)</summary>
 
@@ -1821,5 +1918,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Arbitrary-precision arithmetic — contributors and revision history](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The Go Authors: [Go math/big: Int](https://pkg.go.dev/math/big). [Source terms](https://go.dev/LICENSE).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

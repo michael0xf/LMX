@@ -247,6 +247,8 @@ Shell — командная оболочка — разбирает введё�
 
 Standard input и output относятся к [library contracts](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content), поэтому их поведение нужно отличать от возможностей конкретного terminal.
 
+<a id="reading-figure-2"></a>
+
 ![Ввод и отображение](images/terminal-2.ru.svg)
 
 Terminal работа чередует ввод команды и показ ответа; отдельные приложения обновляют экран непрерывно.
@@ -261,6 +263,8 @@ Terminal работа чередует ввод команды и показ о�
 ## Вывод может идти другой программе
 
 Standard input, standard output и standard error позволяют соединять программы. Одна выдаёт данные, другая их читает; диагностика при этом может идти отдельно. Удобный для машины вывод требует устойчивого формата. Цветные украшения и перемещение курсора уместны на интерактивном экране, но могут помешать обработке сохранённого текста или конвейера.
+
+<a id="reading-figure-1"></a>
 
 ![Соединение программ](images/terminal-1.ru.svg)
 
@@ -281,9 +285,97 @@ Standard input, standard output и standard error позволяют соеди�
 
 Для корректного отображения строк terminal должен учитывать [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), а не только считать bytes.
 
+<a id="reading-figure-3"></a>
+
 ![Cursor меняет смысл следующего символа](images/terminal-3.ru.svg)
 
 Cursor уже установлен в первую cell строки. При получении Z emulator заменяет её содержимое, сохраняя b и c: видимый результат зависит не только от bytes потока, но и от текущего состояния экрана.
+
+<a id="reading-example-terminal-lmx-1"></a>
+
+### Пять bytes меняют экран
+
+Создаётся terminal с двумя строками и восемью columns.
+
+```lmx
+terminal :@ui\terminal\libvterm\VTerm ui\terminal\libvterm\vterm_new(2 8)
+Standard\assert(terminal != 0)
+screen :@ui\terminal\libvterm\VTermScreen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+ui\terminal\libvterm\vterm_screen_reset(screen 1)
+Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+```
+
+abc, carriage return и X оставляют на первой строке Xbc.
+
+Пример и операции: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=ru#line-7) · [ui\\terminal\\libvterm\\vterm\_new](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12277) · [ui\\terminal\\libvterm\\vterm\_obtain\_screen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12930) · [ui\\terminal\\libvterm\\vterm\_screen\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12413) · [ui\\terminal\\libvterm\\vterm\_input\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12611).
+
+<a id="reading-figure-4"></a>
+
+![Пять bytes меняют экран](images/terminal-4.ru.svg)
+
+abc, carriage return и X оставляют на первой строке Xbc.
+
+## Carriage return меняет место записи
+
+В terminal 2 × 8 последовательность `abcX` оставляет `Xbc`. Carriage return, управляющий знак ``, возвращает cursor в начало строки; он не удаляет строку и не переводит вниз. Terminal emulator хранит и cells, и cursor. Поэтому поток bytes полезно проверять через состояние экрана: одинаковое число входных bytes ещё не означает одинаковое число видимых символов.
+
+<a id="reading-quote-3"></a>
+
+> Абстрактная библиотечная реализация terminal emulator VT220/xterm/ECMA-48.
+
+перевод [Абстрактная библиотечная реализация terminal emulator VT220/xterm/ECMA-48…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+
+
+<a id="reading-example-terminal-lmx-2"></a>
+
+### Cursor останавливается после X
+
+Состояние terminal получено предыдущей записью abc\rX.
+
+```lmx
+cursor :ui\terminal\libvterm\VTermPos
+ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+Standard\assert(cursor\row = 0 && cursor\col = 1)
+ui\terminal\libvterm\vterm_free(terminal)
+```
+
+Cursor находится в row 0, column 1; это позиция следующей записи.
+
+Пример и операции: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=ru#line-21) · [ui\\terminal\\libvterm\\vterm\_state\_get\_cursorpos](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12899) · [ui\\terminal\\libvterm\\vterm\_obtain\_state](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12939) · [ui\\terminal\\libvterm\\vterm\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12947).
+
+<a id="reading-figure-5"></a>
+
+![Cursor останавливается после X](images/terminal-5.ru.svg)
+
+Cursor находится в row 0, column 1; это позиция следующей записи.
+
+## Позиция в UTF-8 и колонка экрана различаются
+
+В `Aé猫` границы UTF-8 code points находятся на offsets 0, 1, 3 и 6. Offset — смещение в bytes — полезен для работы с buffer, но не отвечает, сколько колонок займёт текст. Combining marks могут добавляться к предыдущему glyph; некоторые symbols занимают две колонки. Перемещение по UTF-8, редактирование grapheme clusters и расчёт terminal width — связанные, но разные операции.
+
+<a id="reading-example-terminal-lmx-3"></a>
+
+### Шагать по UTF-8 boundaries
+
+Строка содержит Latin A, é и 猫.
+
+```lmx
+text :[]char "Aé猫"
+Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
+Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
+Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
+Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
+```
+
+Offsets 0 → 1 → 3 → 6 учитывают разную длину code points.
+
+Пример и операции: [more\_systems\_isocline\_utf8\_positions.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=ru#line-7) · [ui\\terminal\\isocline\\ic\_next\_char](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-11188).
+
+<a id="reading-figure-6"></a>
+
+![Шагать по UTF-8 boundaries](images/terminal-6.ru.svg)
+
+Offsets 0 → 1 → 3 → 6 учитывают разную длину code points.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -627,6 +719,10 @@ Cursor уже установлен в первую cell строки. При п�
 
 2. Command-line interface — перевод [Большинство command-line interpreters в той или иной степени…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
 
+<a id="reading-source-3"></a>
+
+3. libvterm — перевод [Абстрактная библиотечная реализация terminal emulator VT220/xterm/ECMA-48…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+
 <details>
 <summary>Связанные материалы (225)</summary>
 
@@ -860,5 +956,7 @@ Cursor уже установлен в первую cell строки. При п�
 
 
 Wikipedia contributors: [Command-line interface — авторы и история изменений](https://en.wikipedia.org/wiki/Command-line_interface?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Paul Evans (LeoNerd): [libvterm](https://www.leonerd.org.uk/code/libvterm/). [Условия источника](https://www.leonerd.org.uk/code/libvterm/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

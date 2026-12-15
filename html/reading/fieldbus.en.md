@@ -181,6 +181,8 @@ CAN is a shared-bus protocol that carries frames, bounded messages with identifi
 
 [MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content) can carry collected readings onward without replacing local bus-access rules.
 
+<a id="reading-figure-1"></a>
+
 ![Several participants share a medium](images/fieldbus-1.en.svg)
 
 The protocol coordinates access to the shared medium; messages compete for finite transmission time.
@@ -197,6 +199,8 @@ CAN shares communication infrastructure between devices through messages instead
 ## Bytes need a meaning
 
 A frame alone does not explain that two bytes represent temperature. A higher-level protocol defines types, units, byte order and message roles. Cyphal adds communication conventions among participants, while Modbus provides a different model of device data operations. They are not interchangeable simply because all appear in controller applications.
+
+<a id="reading-figure-2"></a>
 
 ![Identifiers and payloads have different roles](images/fieldbus-2.en.svg)
 
@@ -219,9 +223,86 @@ A controller should notice not only new values but values that have become too o
 
 In [feedback control](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), measurement delivery delay affects how promptly a controller reacts to the process.
 
+<a id="reading-figure-3"></a>
+
 ![Heartbeats help expose a silent device](images/fieldbus-3.en.svg)
 
 Time keeps passing after the last heartbeat. When the chosen timeout is crossed, the controller can flag missing expected signs of node activity; measurement freshness requires its own timestamp.
+
+## A bus, message type and register map are different layers
+
+A CAN bus defines shared-medium access and arbitration, selecting a sender when participants compete. Cyphal adds typed-message agreements above a suitable transport. Modbus supplies coil and register operations, while each device defines its register map. The same two bytes may therefore mean a count, bit flags or part of a larger number; transport alone does not decide. [nanoMODBUS](https://github.com/debevv/nanoMODBUS#readme).
+
+<a id="reading-quote-3"></a>
+
+> nanoMODBUS is a small C library that implements the Modbus protocol.
+
+[nanoMODBUS is a small C library that implements…](https://github.com/debevv/nanoMODBUS#readme).
+
+
+<a id="reading-example-fieldbus-registers"></a>
+
+### Read two adjacent registers
+
+device is a configured nanoMODBUS context for a teaching device; registers is a writable two-element uint16_t array. Read protocol addresses 10 and 11.
+
+```lmx
+net\modbus\nanomodbus\nmbs_read_holding_registers(device 10 2 registers)
+```
+
+Check the result before reading the array. In this example’s contract, the first register stores count and the second capacity; the protocol does not supply these meanings.
+
+Example and operations: [net\\modbus\\nanomodbus\\nmbs\_read\_holding\_registers](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26979).
+
+<a id="reading-figure-4"></a>
+
+![Two addresses, two agreed meanings](images/fieldbus-4.en.svg)
+
+The call uses protocol addresses, not printed 4xxxx labels from other manuals.
+
+<a id="reading-example-fieldbus-value"></a>
+
+### Write an agreed value
+
+The same teaching contract permits writing count at register address 10; the new value is 8.
+
+```lmx
+net\modbus\nanomodbus\nmbs_write_single_register(device 10 8)
+```
+
+Success concerns the Modbus operation. The physical meaning of 8 and whether the state is permitted come from the device’s specification.
+
+Example and operations: [net\\modbus\\nanomodbus\\nmbs\_write\_single\_register](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26996).
+
+<a id="reading-figure-5"></a>
+
+![A write carries an address and value](images/fieldbus-5.en.svg)
+
+The meaning applies only to the described teaching register map.
+
+## A raw value becomes a measurement by an explicit rule
+
+A value spanning registers needs an agreed word and byte order. A measurement additionally needs a scale, unit and missing-data convention. For example, raw integer 253 at scale 0.1 means 25.3 chosen units; that is an example agreement, not a universal Modbus rule. Keep the measurement timestamp and communication status alongside its value to avoid mistaking an old number for a fresh reply.
+
+<a id="reading-example-fieldbus-timeout"></a>
+
+### Set the read-wait limit
+
+device is initialized; the read timeout uses milliseconds.
+
+```lmx
+net\modbus\nanomodbus\nmbs_set_read_timeout(device 1000)
+```
+
+1000 milliseconds is one second. A waiting limit does not turn a missing response into a zero measurement; the application retains a separate status.
+
+Example and operations: [net\\modbus\\nanomodbus\\nmbs\_set\_read\_timeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26990).
+
+<a id="reading-figure-6"></a>
+
+![No reply is not a zero measurement](images/fieldbus-6.en.svg)
+
+Status is retained separately from the numeric value.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -361,6 +442,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. CAN bus — [Frames are received by all devices, including by…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
+
+<a id="reading-source-3"></a>
+
+3. nanoMODBUS — README — [nanoMODBUS is a small C library that implements…](https://github.com/debevv/nanoMODBUS#readme).
 
 <details>
 <summary>Related materials (159)</summary>
@@ -529,5 +614,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [CAN bus — contributors and revision history](https://en.wikipedia.org/wiki/CAN_bus?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Davide De Biasi and nanoMODBUS contributors: [nanoMODBUS — README](https://github.com/debevv/nanoMODBUS). [Source terms](https://github.com/debevv/nanoMODBUS/blob/master/LICENSE).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

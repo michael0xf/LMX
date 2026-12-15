@@ -27,6 +27,8 @@ Spline — кривая, собранная из согласованных ча
 
 [Elementary functions](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content) заданы формулой; spline удобен там, где форму нужно описать участками и control points.
 
+<a id="reading-figure-1"></a>
+
 ![Ломаная и гладкая линия](images/splines-1.ru.svg)
 
 Управляющая ломаная показывает опоры формы; spline не обязан проходить через все control points.
@@ -46,6 +48,8 @@ Basis functions определяют вклад точек на разных у�
 
 Control points имеют координаты, поэтому к построенной форме применимы [transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) того же пространства.
 
+<a id="reading-figure-2"></a>
+
 ![Локальные вклады](images/splines-2.ru.svg)
 
 Перекрывающиеся локальные веса показывают, какие control points участвуют в данном участке.
@@ -61,9 +65,100 @@ Control points имеют координаты, поэтому к построе
 
 При анимации равномерное изменение параметра может давать неравномерную скорость вдоль кривой. Если нужна постоянная скорость, учитывают длину дуги. Для рисования достаточно выбрать точки с нужной точностью; на крутых изгибах их обычно требуется больше. Отдельно проверяют концы, замыкание и непрерывность соединения нескольких участков.
 
+<a id="reading-figure-3"></a>
+
 ![Равные шаги параметра дают разный путь](images/splines-3.ru.svg)
 
 Обе строки показывают одну и ту же кривую. Верхние отметки получены одинаковыми шагами параметра и расположены неравномерно; нижние приблизительно делят arc length поровну, что нужно для постоянной скорости движения.
+
+<a id="reading-example-splines-lmx-1"></a>
+
+### Два control points
+
+Control array хранит две 2D points, не четыре 1D points.
+
+```lmx
+spline :math\spline\tinyspline\tsBSpline math\spline\ts_bspline_init()
+net :math\spline\tinyspline\tsDeBoorNet math\spline\ts_deboornet_init()
+control :[4]double [0, 0, 4, 8]
+Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+```
+
+Degree 1 соединяет (0,0) с (4,8) прямым segment.
+
+Пример и операции: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=ru#line-7) · [math\\spline\\ts\_bspline\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38283) · [math\\spline\\ts\_deboornet\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38293) · [math\\spline\\ts\_bspline\_new](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38272) · [math\\spline\\ts\_bspline\_set\_control\_points](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38104).
+
+<a id="reading-figure-4"></a>
+
+![Два control points](images/splines-4.ru.svg)
+
+Degree 1 соединяет (0,0) с (4,8) прямым segment.
+
+## Прямая — самый маленький spline
+
+Для control points (0, 0) и (4, 8), degree 1 и clamped knots, закрепляющих концы, parameter 0.25 даёт (1, 2). Этот пример удобен тем, что результат можно проверить без графического редактора. Degree — степень кусочков polynomial — определяет доступную форму вместе с knots и control points. Увеличение degree само по себе не гарантирует хорошей траектории.
+
+<a id="reading-quote-3"></a>
+
+> B-Splines любых degree и dimensionality
+
+перевод [B-Splines любых degree и dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+
+
+<a id="reading-example-splines-lmx-2"></a>
+
+### Четверть parameter
+
+spline подготовлен предыдущим setup; net инициализирован.
+
+```lmx
+Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+const: point :@double math\spline\ts_deboornet_result_ptr(@net)
+Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
+math\spline\ts_deboornet_free(@net)
+math\spline\ts_bspline_free(@spline)
+```
+
+Parameter 0.25 даёт (1,2); result pointer используется до освобождения net.
+
+Пример и операции: [more\_science\_linear\_spline\_point.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_spline_point.lm3&lang=ru#line-12) · [math\\spline\\ts\_bspline\_eval](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37708) · [math\\spline\\ts\_deboornet\_result\_ptr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38405) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326) · [math\\spline\\ts\_deboornet\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38525) · [math\\spline\\ts\_bspline\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38503).
+
+<a id="reading-figure-5"></a>
+
+![Четверть parameter](images/splines-5.ru.svg)
+
+Parameter 0.25 даёт (1,2); result pointer используется до освобождения net.
+
+## Чтобы ехать ровно, измеряют путь
+
+Arc length — длина пути вдоль curve — связывает геометрическую траекторию со временем движения. Равные шаги parameter могут проходить разные расстояния. Практический способ — заранее измерить несколько участков и искать parameter по накопленной длине. Derivative, скорость изменения curve по parameter, помогает найти tangent, касательную. Она задаёт направление движения, но её длину нельзя безоговорочно считать скоростью во времени.
+
+<a id="reading-example-splines-lmx-3"></a>
+
+### Та же дорога, другое время
+
+Это smoothstep easing, смена закона движения, а не B-spline evaluator.
+
+```lmx
+float:
+    elapsed := 1.0
+    duration := 4.0
+    fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
+    position := math\linear\lerp(10.0 30.0 fraction)
+Standard\assert(fraction = 0.15625)
+Standard\assert(position = 13.125)
+```
+
+Четверть времени даёт 0.15625 пути и position 13.125 между 10 и 30.
+
+Пример и операции: [cglm-smooth-motion.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=ru#line-7) · [math\\linear\\smoothstep](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9004) · [math\\linear\\lerp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9102).
+
+<a id="reading-figure-6"></a>
+
+![Та же дорога, другое время](images/splines-6.ru.svg)
+
+Четверть времени даёт 0.15625 пути и position 13.125 между 10 и 30.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -270,6 +365,10 @@ Control points имеют координаты, поэтому к построе
 
 2. B-spline — перевод [B-splines широко применяются в computer-aided design (CAD) и…](https://en.wikipedia.org/w/index.php?title=B-spline&oldid=1383141232#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. TinySpline: features — перевод [B-Splines любых degree и dimensionality…](https://github.com/msteinbeck/tinyspline#features).
+
 <details>
 <summary>Связанные материалы (5)</summary>
 
@@ -283,5 +382,7 @@ Control points имеют координаты, поэтому к построе
 
 
 Wikipedia contributors: [B-spline — авторы и история изменений](https://en.wikipedia.org/wiki/B-spline?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Marcel Steinbeck / TinySpline contributors: [TinySpline: features](https://github.com/msteinbeck/tinyspline). [Условия источника](https://github.com/msteinbeck/tinyspline#features).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -1562,6 +1562,8 @@ A neural network transforms input numbers through computational layers. Learning
 
 A tensor is a multidimensional array that may represent an image, observations or intermediate results. A layer consumes one shape and produces another. An activation adds nonlinearity; composing linear transformations alone remains linear. Matching dimensions is necessary but insufficient: channel ordering and input normalization also carry meaning.
 
+<a id="reading-figure-1"></a>
+
 ![Numbers pass through layers](images/neural-networks-1.en.svg)
 
 Links represent computations between layers; real networks may have many more elements and different structures.
@@ -1582,6 +1584,8 @@ A forward pass computes an answer. A loss function compares it with a target, wh
 <a id="reading-connection-embeddings"></a>
 
 An [embedding](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content) can be an intermediate neural-network representation useful for comparing objects.
+
+<a id="reading-figure-2"></a>
 
 ![How parameters change](images/neural-networks-2.en.svg)
 
@@ -1604,9 +1608,103 @@ Convolution applies one set of weights to different local regions; pooling summa
 
 [Optimization](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content) explains how gradients guide successive model-parameter updates.
 
+<a id="reading-figure-3"></a>
+
 ![One weight set is reused across neighbouring windows](images/neural-networks-3.en.svg)
 
 The same weights 1, 2, 1 apply first to 2, 3, 5 and then to 3, 5, 4. The weighted sums are 13 and 17; this illustrates the local windows and parameter reuse behind convolution.
+
+<a id="reading-example-neural-networks-lmx-1"></a>
+
+### One neuron: 2×3+1
+
+net was created with linear activation; input=[3].
+
+```lmx
+net\layers[1]\neurons[0]\weights[0] := 2
+net\layers[1]\neurons[0]\bias := 1
+ml\forward_propagation(net @input[0])
+Standard\assert(net\layers[1]\neurons[0]\output = 7)
+ml\free_network(net)
+```
+
+The forward pass gives seven; the weights are assigned manually.
+
+Example and operations: [more\_science\_linear\_neuron.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_linear_neuron.lm3&lang=en#line-11) · [ml\\forward\_propagation](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-132) · [ml\\free\_network](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-185).
+
+<a id="reading-figure-4"></a>
+
+![One neuron: 2×3+1](images/neural-networks-4.en.svg)
+
+The forward pass gives seven; the weights are assigned manually.
+
+## A tiny network exposes every step
+
+A linear neuron computes a weighted sum and a bias, a constant offset. Weight 2, input 3 and bias 1 produce 7. An activation function can then change the result: ReLU keeps positive values and replaces negative values with zero; sigmoid maps real inputs smoothly into (0, 1). These computations do not by themselves establish that a network has learned anything.
+
+<a id="reading-quote-3"></a>
+
+> genann_train() will perform one update using standard backpropagation.
+
+[genann\_train() will perform one update using standard backpropagation…](https://github.com/codeplea/genann#training-anns).
+
+
+<a id="reading-example-neural-networks-lmx-2"></a>
+
+### One learning step
+
+Network: one input, no hidden layers, one linear output, zero weights; input=[2], desired=[4].
+
+```lmx
+prediction :@double ml\genann_run(network @input[0])
+before :double prediction[0]
+ml\genann_train(network @input[0] @desired[0] 0.1)
+prediction := ml\genann_run(network @input[0])
+after :double prediction[0]
+Standard\assert(before = 0.0)
+Standard\assert(math\fabs(after - 2.0) < 1e-12)
+Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
+```
+
+Prediction changes from zero to two, a local improvement on one example.
+
+Example and operations: [genann-one-learning-step.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm3&lang=en#line-17) · [ml\\genann\_run](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-341) · [ml\\genann\_train](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-356) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-5"></a>
+
+![One learning step](images/neural-networks-5.en.svg)
+
+Prediction changes from zero to two, a local improvement on one example.
+
+## Architecture chooses which connections repeat
+
+A convolutional neural network, CNN, reuses small filters across space; pooling combines neighbouring responses. Long short-term memory, LSTM, uses controlled internal state for sequences. Softmax converts scores into positive shares summing to one, without guaranteeing calibrated probabilities. Backpropagation carries loss sensitivity back to weights. Inspect tensor shapes, forward computation, learning updates and performance on new data separately.
+
+<a id="reading-example-neural-networks-lmx-3"></a>
+
+### ReLU operates on a tensor
+
+operation already connects float tensor [-2,0,3,-0.5] to output shape [4].
+
+```lmx
+Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
+Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
+i :int 0
+while: i < 4
+    Standard\assert(result[i] = expected[i])
+    i := i + 1
+Standard\assert(ml\nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+```
+
+Expected [0,0,3,0] is checked across all four elements.
+
+Example and operations: [more\_science\_relu\_tensor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.lm3&lang=en#line-36) · [ml\\nnabla\\allocate\_relu\_local\_context](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2474) · [ml\\nnabla\\exec\_relu](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2846) · [ml\\nnabla\\free\_relu\_local\_context](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-3218).
+
+<a id="reading-figure-6"></a>
+
+![ReLU operates on a tensor](images/neural-networks-6.en.svg)
+
+Expected [0,0,3,0] is checked across all four elements.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -3192,6 +3290,10 @@ Sources, translations and rights
 
 2. Neural network (machine learning) — [called the activation function…](https://en.wikipedia.org/w/index.php?title=Neural_network_(machine_learning)&oldid=1391272059#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Genann: training ANNs — [genann\_train() will perform one update using standard backpropagation…](https://github.com/codeplea/genann#training-anns).
+
 <details>
 <summary>Related materials (1544)</summary>
 
@@ -4744,5 +4846,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Neural network (machine learning) — contributors and revision history](https://en.wikipedia.org/wiki/Neural_network_(machine_learning)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Lewis Van Winkle / Genann contributors: [Genann: training ANNs](https://github.com/codeplea/genann). [Source terms](https://github.com/codeplea/genann#training-anns).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -29,6 +29,8 @@ Cell находят по строке и столбцу, но её назнач�
 
 Для измерений одних координат ячейки мало: [scientific array](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) связывает значения с осями и единицами.
 
+<a id="reading-figure-1"></a>
+
 ![Положение и значение — разные вещи](images/spreadsheets-1.ru.svg)
 
 Координата находит cell, а заголовки и тип значения объясняют её смысл.
@@ -43,6 +45,8 @@ Cell находят по строке и столбцу, но её назнач�
 ## Formula образуют связи
 
 Formula использует другие cell, поэтому изменение одного источника может затронуть целую цепочку результатов. Relative references меняются при копировании, абсолютные закрепляют выбранные координаты. Цикл зависимостей требует особого режима или сообщения об ошибке. При записи workbook библиотекой нужно отдельно выяснить, вычисляет ли она formula или лишь сохраняет их для табличного приложения.
+
+<a id="reading-figure-2"></a>
 
 ![Результаты зависят от исходных cells](images/spreadsheets-2.ru.svg)
 
@@ -63,9 +67,87 @@ Worksheets, стили, рисунки и связи между частями �
 
 Когда важны выборки и согласованные изменения многих строк, полезно сравнить worksheet с [SQL table](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content).
 
+<a id="reading-figure-3"></a>
+
 ![Workbook хранит больше, чем значения клеток](images/spreadsheets-3.ru.svg)
 
 Большая рамка объединяет части workbook и связи между ними. CSV в правой рамке передаёт гораздо более простую таблицу значений; при обмене нужно заранее решить, какие формулы, оформление и связанные части следует сохранить.
+
+## Пустое место тоже сохраняет смысл column
+
+Worksheet — один лист workbook, книги с несколькими листами и связанными данными. У row могут быть пустые cells между заполненными. Если parser пропускает их, нельзя просто считать третий полученный value колонкой C. Нужен явный договор об empty cells и координатах. Для импорта полезно сначала распознать headers, затем преобразовывать значения по column schema, включая допустимость пустоты.
+
+<a id="reading-quote-3"></a>
+
+> Library не требует установленного Microsoft Excel.
+
+перевод [Library не требует установленного Microsoft Excel…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
+
+
+<a id="reading-example-spreadsheets-next-row"></a>
+
+### Перейти к очередной row
+
+sheet — открытый XLSXIO read handle; приложение обходит worksheet по rows.
+
+```lmx
+document\sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
+```
+
+Ненулевой результат сообщает, что доступна следующая row. Параметры пропуска пустых cells выбирают заранее: они влияют на сохранение column positions.
+
+Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_row](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103993).
+
+<a id="reading-figure-4"></a>
+
+![Пустая B не превращает C в B](images/spreadsheets-4.ru.svg)
+
+Пропуск пустой cell меняет поток values, но не координаты исходного листа.
+
+<a id="reading-example-spreadsheets-integer-cell"></a>
+
+### Прочитать integer из текущей row
+
+Следующая cell содержит 12; amount указывает на writable int64_t.
+
+```lmx
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet amount)
+```
+
+После проверки успеха amount получает 12. Прикладной смысл — количество, номер или часть даты — задаётся schema таблицы, а не самим integer type.
+
+Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103991).
+
+<a id="reading-figure-5"></a>
+
+![Один integer, разные возможные meanings](images/spreadsheets-5.ru.svg)
+
+Для этого примера schema задаёт количество предметов, а не месяц или identifier.
+
+## Чтение XLSX не равно пересчёту формул
+
+Office Open XML хранит workbook как package связанных XML parts. Cell может иметь formula, формулу вычисления, и сохранённый результат предыдущего пересчёта. Reader вроде XLSXIO извлекает данные, не становясь движком Microsoft Excel. Если источник изменил inputs без пересчёта, cached result может устареть. Поэтому при обмене таблицами отдельно договариваются, нужны ли formulas, вычисленные values или оба представления, и кто отвечает за пересчёт. [XLSXIO](https://brechtsanders.github.io/xlsxio/).
+
+<a id="reading-example-spreadsheets-text-cell"></a>
+
+### Прочитать текст и вернуть его память
+
+text_out указывает на writable variable text типа XLSXIOCHAR pointer. Показан путь успешного чтения: между read и free приложение использует полученную text.
+
+```lmx
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheet text_out)
+document\sheet\xlsxio\xlsxioread_free(text)
+```
+
+String освобождается после использования. Освобождение не выполняют для неуспешного чтения, а borrowed pointers на characters не сохраняют дольше строки.
+
+Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_string](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103992) · [document\\sheet\\xlsxio\\xlsxioread\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103977).
+
+<a id="reading-figure-6"></a>
+
+![Строка живёт между read и free](images/spreadsheets-6.ru.svg)
+
+Работа со строкой происходит только после успеха и до освобождения.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -231,6 +313,10 @@ Worksheets, стили, рисунки и связи между частями �
 
 2. Microsoft Excel — перевод [Excel позволяет разбивать данные на части, чтобы рассматривать…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
 
+<a id="reading-source-3"></a>
+
+3. XLSX I/O — Documentation — перевод [Library не требует установленного Microsoft Excel…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
+
 <details>
 <summary>Связанные материалы (7)</summary>
 
@@ -246,5 +332,7 @@ Worksheets, стили, рисунки и связи между частями �
 
 
 Wikipedia contributors: [Microsoft Excel — авторы и история изменений](https://en.wikipedia.org/wiki/Microsoft_Excel?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Brecht Sanders and XLSXIO contributors: [XLSX I/O — Documentation](https://brechtsanders.github.io/xlsxio/). [Условия источника](https://brechtsanders.github.io/xlsxio/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

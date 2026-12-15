@@ -90,6 +90,8 @@
 
 [Symmetric encryption](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content) использует уже согласованный секрет для защиты большого объёма данных.
 
+<a id="reading-figure-1"></a>
+
 ![Public values помогают получить общий secret](images/public-key-1.ru.svg)
 
 Итоговый shared secret не передаётся напрямую; authentication собеседников добавляет отдельный protocol.
@@ -108,6 +110,8 @@ Digital signature позволяет проверить соответствие
 <a id="reading-connection-hash-authentication"></a>
 
 [Hash и authentication tag](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content) помогают различить отпечаток сообщения, MAC и подпись: у них разные ключи и проверки.
+
+<a id="reading-figure-2"></a>
 
 ![Signature проверяют public key](images/public-key-2.ru.svg)
 
@@ -128,9 +132,86 @@ Digital signature позволяет проверить соответствие
 
 [Big integers](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) объясняют вычислительную основу многих схем; наличие этих операций само по себе не создаёт защищённый protocol.
 
+<a id="reading-figure-3"></a>
+
 ![Длина key не определяет его назначение](images/public-key-3.ru.svg)
 
 Два блока одинаковой длины снабжены разными назначениями и передаются соответствующим операциям. Совпадение числа bytes не делает ключи взаимозаменяемыми: encoding, параметры и проверки задаются каждым API.
+
+## Signature проверяет bytes, identity проверяет договор доверия
+
+Detached signature — отдельное свидетельство, связанное с точной последовательностью bytes. Если изменить newline или encoding, подпись относится уже к другому входу. Public key должен быть получен по доверенному правилу: иначе можно проверить математически правильную signature неизвестного участника. Certificate, подтверждающий документ, или сохранённый key связывает проверку с нужной identity; сама функция verify не выбирает эту identity за пользователя. [libsodium signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures).
+
+<a id="reading-quote-3"></a>
+
+> Добавление signature не меняет представление самого message.
+
+перевод [Добавление signature не меняет представление самого message…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
+
+
+<a id="reading-example-public-key-keypair"></a>
+
+### Получить Ed25519 keypair из secret seed
+
+После sodium initialization seed содержит 32 cryptographically random bytes; public_key и secret_key — writable buffers на 32 и 64 bytes.
+
+```lmx
+crypto\libsodium\crypto_sign_seed_keypair(public_key secret_key seed)
+```
+
+Одинаковый seed воспроизводит тот же keypair. Поэтому seed остаётся secret; эта операция не добавляет непредсказуемость плохому исходному seed.
+
+Пример и операции: [crypto\\libsodium\\crypto\_sign\_seed\_keypair](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9755).
+
+<a id="reading-figure-4"></a>
+
+![Один seed воспроизводит тот же keypair](images/public-key-4.ru.svg)
+
+Размеры соответствуют libsodium Ed25519 API, а не всем public-key algorithms.
+
+<a id="reading-example-public-key-sign"></a>
+
+### Подписать bytes без изменения message
+
+signature вмещает 64 bytes; signature_size указывает на writable unsigned-long-long; message содержит length bytes, secret_key — Ed25519 secret key.
+
+```lmx
+crypto\libsodium\crypto_sign_detached(signature signature_size message length secret_key)
+```
+
+Detached signature хранится отдельно. После проверки status передают исходное message и signature; сам message не стал зашифрованным.
+
+Пример и операции: [crypto\\libsodium\\crypto\_sign\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9722).
+
+<a id="reading-figure-5"></a>
+
+![Message и signature хранятся отдельно](images/public-key-5.ru.svg)
+
+Message остаётся открытым; signature добавляет проверяемую связь с key.
+
+## Key agreement и signing используют разные contracts
+
+Diffie–Hellman согласует shared secret; X25519 применяет эту идею к Curve25519. EdDSA и ECDSA создают signatures, а RSA используется в разных отдельных schemes для encryption и signing. Похожие размеры keys не делают их взаимозаменяемыми. Shared secret обычно передают KDF, функции получения нужных keys, с context protocol; signature key используют только по правилам выбранной signing scheme.
+
+<a id="reading-example-public-key-verify"></a>
+
+### Проверить signature доверенным public key
+
+signature, message и length получены вместе; public_key заранее связан с ожидаемым автором через выбранное trust rule.
+
+```lmx
+crypto\libsodium\crypto_sign_verify_detached(signature message length public_key)
+```
+
+0 означает корректную signature этих bytes для данного key. Это не доказывает истинность утверждений внутри message или благонадёжность неизвестного key.
+
+Пример и операции: [crypto\\libsodium\\crypto\_sign\_verify\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9759).
+
+<a id="reading-figure-6"></a>
+
+![Три inputs для Verify](images/public-key-6.ru.svg)
+
+Public key, точные message bytes и signature независимо поступают в Verify. Успех подтверждает связь этих bytes с доверенным key, но не истинность содержания.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -515,6 +596,10 @@ Digital signature позволяет проверить соответствие
 
 2. Diffie–Hellman key exchange — перевод [Традиционно защищённый encrypted exchange требовал предварительно обменяться keys…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
 
+<a id="reading-source-3"></a>
+
+3. libsodium — Public-key signatures — перевод [Добавление signature не меняет представление самого message…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
+
 <details>
 <summary>Связанные материалы (68)</summary>
 
@@ -591,5 +676,7 @@ Digital signature позволяет проверить соответствие
 
 
 Wikipedia contributors: [Diffie–Hellman key exchange — авторы и история изменений](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libsodium contributors: [libsodium — Public-key signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures). [Условия источника](https://doc.libsodium.org/public-key_cryptography/public-key_signatures).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

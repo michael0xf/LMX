@@ -27,6 +27,8 @@ Numerical integration approximates an accumulated quantity from function values.
 
 A simple rule replaces the curve with rectangles or straight segments. A quadrature rule specifies where to evaluate the function and how to weight and add the results. More elaborate rules capture its shape better. Additional evaluations often improve the answer, but smoothness matters. A narrow peak between sampled points can be missed even when the result looks plausible.
 
+<a id="reading-figure-1"></a>
+
 ![Adding areas](images/integration-1.en.svg)
 
 Rectangle areas approximate the integral over the chosen interval.
@@ -43,6 +45,8 @@ The terminology varies, but the common task is estimating a definite accumulated
 ## Refine where the problem is difficult
 
 Adaptive quadrature compares estimates and subdivides difficult regions. An absolute tolerance sets an allowed numerical difference; a relative tolerance sets an allowed fraction of the result’s magnitude. These control the method but cannot replace knowledge of the integrand. Known discontinuities or singularities should inform interval splitting or method selection, rather than being left for sampling to discover accidentally.
+
+<a id="reading-figure-2"></a>
 
 ![More attention to a difficult region](images/integration-2.en.svg)
 
@@ -69,9 +73,106 @@ Solving a [differential equation](../read.html?doc=html/reading/differential-equ
 
 For some problems, [sampling](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content) estimates an integral from chosen points instead of a regular partition.
 
+<a id="reading-figure-3"></a>
+
 ![Each axis multiplies a full grid's point count](images/integration-3.en.svg)
 
 With three positions on each axis, a full grid contains 3, 3 × 3 and 3 × 3 × 3 points. On the right, the third coordinate selects one of three layers; multiplying combinations explains the cost of multidimensional quadrature.
+
+<a id="reading-example-integration-lmx-1"></a>
+
+### Three nodes for x⁴
+
+x and w each hold three values; value and mass start at zero.
+
+```lmx
+math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+i :int 0
+while: i < 3
+    value := value + w[i] * x[i] * x[i] * x[i] * x[i]
+    mass := mass + w[i]
+    i := i + 1
+Standard\assert(math\fabs(mass - 1.0) < 1e-14)
+Standard\assert(math\fabs(value - 0.2) < 1e-14)
+```
+
+The weighted sum gives 1/5 on [0,1]; the weights sum to one.
+
+Example and operations: [more\_science\_gaussian\_quadrature.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gaussian_quadrature.lm3&lang=en#line-11) · [math\\integrate\\lmx\_sparse\_gqu](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-3912) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-4"></a>
+
+![Three nodes for x⁴](images/integration-4.en.svg)
+
+The weighted sum gives 1/5 on [0,1]; the weights sum to one.
+
+## Check weights with a simple function
+
+Quadrature approximates an integral by a weighted sum. A constant function is a useful first check: the weights should sum to the interval length or region area under the chosen normalization. On [0, 1], the example’s weights sum to one; three nodes integrate x⁴ to 1/5 within tolerance. Nodes select evaluation positions; weights determine their contributions.
+
+<a id="reading-quote-3"></a>
+
+> Compute a definite integral.
+
+[Compute a definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+
+
+<a id="reading-example-integration-lmx-2"></a>
+
+### An integral over a square
+
+nodes and weights hold four 2D points; integral and mass start at zero.
+
+```lmx
+Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+i :int 0
+while: i < 4
+    double:
+        x := nodes[2 * i]
+        y := nodes[2 * i + 1]
+    integral := integral + weights[i] * (x * x + y * y)
+    mass := mass + weights[i]
+    i := i + 1
+```
+
+The full check gives area 4 and integral x²+y² = 8/3.
+
+Example and operations: [more\_science\_square\_energy\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_energy_integral.lm3&lang=en#line-12) · [math\\integrate\\lmx\_stroud\_cn\_leg\_03\_1\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-4873) · [math\\integrate\\lmx\_stroud\_cn\_leg\_03\_1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-6279).
+
+<a id="reading-figure-5"></a>
+
+![An integral over a square](images/integration-5.en.svg)
+
+The region has area four. The example’s quadrature integrates x²+y² over it and checks 8/3; internal node positions are not drawn here.
+
+## The region and difficult features matter
+
+Over the square [−1, 1]², the integral of x² + y² is 8/3. A tensor grid combines nodes across every axis and grows rapidly with dimension; a sparse grid reduces combinations under suitable smoothness assumptions. Adaptive QUADPACK methods refine difficult intervals. Their error estimates are not proofs: a narrow peak between sampled positions still demands knowledge of the problem.
+
+<a id="reading-example-integration-lmx-3"></a>
+
+### An infinite interval, a finite integral
+
+The exponentialIntegrand callback computes exp(−x).
+
+```lmx
+error :double
+int: evaluations status
+integral :double math\integrate\lmx_quadpack_dqagi(QuadpackNative\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+Standard\assert(status = 0 && evaluations > 0)
+Standard\assert(math\fabs(integral - 1) < 1e-9 && error < 1e-9)
+```
+
+The integral on [0,+∞) is one; status and error estimate are checked separately.
+
+Example and operations: [more\_science\_infinite\_decay\_integral.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_infinite_decay_integral.lm3&lang=en#line-7) · [math\\integrate\\lmx\_quadpack\_dqagi](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-3530) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-6"></a>
+
+![An infinite interval, a finite integral](images/integration-6.en.svg)
+
+The integral on [0,+∞) is one; status and error estimate are checked separately.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -840,6 +941,10 @@ Sources, translations and rights
 
 2. Numerical integration — [finding a square with the same area as…](https://en.wikipedia.org/w/index.php?title=Numerical_integration&oldid=1388403696#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. SciPy: quad / QUADPACK — [Compute a definite integral…](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html#:~:text=Compute%20a%20definite%20integral.).
+
 <details>
 <summary>Related materials (9)</summary>
 
@@ -857,5 +962,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Numerical integration — contributors and revision history](https://en.wikipedia.org/wiki/Numerical_integration?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+SciPy developers: [SciPy: quad / QUADPACK](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html). [Source terms](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.quad.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

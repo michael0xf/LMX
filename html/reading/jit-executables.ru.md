@@ -297,6 +297,8 @@
 
 JIT compiler (just-in-time compiler) создаёт исполняемый код во время работы программы. Между исходным выражением и процессором часто есть intermediate representation — промежуточная форма, удобная для анализа и преобразований: дерево, список инструкций или bytecode. Bytecode записывает команды для программной машины, а не непосредственно для процессора. Такая форма позволяет сначала проверить структуру, затем выбрать операции целевой машины. Подготовка занимает время, поэтому выигрыш зависит от того, сколько раз результат будет использован.
 
+<a id="reading-figure-1"></a>
+
 ![От выражения к командам](images/jit-executables-1.ru.svg)
 
 Проверка и преобразование представления предшествуют выполнению полученных команд.
@@ -316,6 +318,8 @@ Machine code должен понимать, где искать аргумент
 
 Интерфейс вызова и доступные службы относятся к [platform contracts](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content), которые нужно учитывать при переносе JIT.
 
+<a id="reading-figure-2"></a>
+
 ![Вызов должен совпасть с ABI](images/jit-executables-2.ru.svg)
 
 Обе стороны обязаны одинаково понимать размещение аргументов и результата.
@@ -331,9 +335,86 @@ Machine code должен понимать, где искать аргумент
 
 Сгенерированные команды нужно хранить, учитывать разрешения памяти и освобождать после последнего использования. Отдельно решается связь с внешними именами и функциями. Исполняемый файл упаковывает код и служебные сведения для loader — части системы, которая размещает программу в памяти и готовит её к запуску. JIT организует похожую подготовку внутри живого процесса. Ни один способ сам по себе не доказывает корректность программы.
 
+<a id="reading-figure-3"></a>
+
 ![Память кода должна пережить каждый вызов](images/jit-executables-3.ru.svg)
 
 Полоса lifetime начинается до исполнения и заканчивается после последнего показанного вызова. Освобождение памяти раньше этого момента оставило бы исполняемый код без действующего хранилища; разрешения памяти также должны соответствовать стадии работы.
+
+## Проверка генератора и проверка программы
+
+Bytecode — компактные инструкции виртуальной машины; machine code — инструкции настоящего processor. JIT переводит между этими уровнями во время работы программы. Успешная генерация говорит, что этот этап завершился, но не доказывает смысл вычислений. ABI, или Application Binary Interface, задаёт передачу arguments, return values и сохранение registers. Ошибка в этом договоре может испортить даже правильно переведённое сложение. [SLJIT](https://github.com/zherczeg/sljit#purpose).
+
+<a id="reading-quote-3"></a>
+
+> SLJIT — низкоуровневый JIT compiler, независимый от платформы.
+
+перевод [SLJIT — низкоуровневый JIT compiler, независимый от платформы…](https://github.com/zherczeg/sljit#purpose).
+
+
+<a id="reading-example-jit-executables-status"></a>
+
+### Проверяем состояние генератора
+
+compiler — уже созданный SLJIT compiler, которому переданы инструкции будущей функции.
+
+```lmx
+code\jit\sljit\sljit_get_compiler_error(compiler)
+```
+
+Возвращаемый код сообщает ошибку генератора. Это ещё не результат выполнения созданной функции и не доказательство правильности её алгоритма.
+
+Пример и операции: [code\\jit\\sljit\\sljit\_get\_compiler\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2479).
+
+<a id="reading-figure-4"></a>
+
+![У генерации есть собственный результат](images/jit-executables-4.ru.svg)
+
+Ни одна ветка сама по себе не проверяет математический смысл программы.
+
+<a id="reading-example-jit-executables-code-size"></a>
+
+### Измеряем выпущенный код
+
+Для compiler уже успешно выполнен этап генерации machine code — инструкций выбранного processor.
+
+```lmx
+code\jit\sljit\sljit_get_generated_code_size(compiler)
+```
+
+Результат — размер сгенерированного кода в bytes. Он отличается от размера входного bytecode и от объёма всех временных структур compiler.
+
+Пример и операции: [code\\jit\\sljit\\sljit\_get\_generated\_code\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2485).
+
+<a id="reading-figure-5"></a>
+
+![Три размера отвечают на разные вопросы](images/jit-executables-5.ru.svg)
+
+get_generated_code_size относится к третьей строке.
+
+## Executable file и code buffer — разные оболочки
+
+Executable file хранит код вместе с информацией для loader — части системы, которая размещает программу в памяти. JIT может создать code buffer без такого файла. У него остаются права доступа, lifetime и адреса вызовов. Compiler workspace хранит временную информацию построения; готовый код может жить отдельно. Поэтому полезно рисовать два ресурса и две точки завершения, а не один общий прямоугольник «компилятор».
+
+<a id="reading-example-jit-executables-workspace"></a>
+
+### Завершаем работу compiler
+
+compiler больше не нужен для генерации. Ранее полученный executable code учитывается как отдельный ресурс.
+
+```lmx
+code\jit\sljit\sljit_free_compiler(compiler)
+```
+
+Вызов освобождает compiler. У выпущенного code buffer свой lifetime и соответствующая операция освобождения: освобождение workspace не заменяет её.
+
+Пример и операции: [code\\jit\\sljit\\sljit\_free\_compiler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2475).
+
+<a id="reading-figure-6"></a>
+
+![Две области с разным lifetime](images/jit-executables-6.ru.svg)
+
+free_compiler завершает жизнь workspace; код учитывается отдельно.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -553,6 +634,10 @@ Machine code должен понимать, где искать аргумент
 <a id="reading-source-2"></a>
 
 2. Just-in-time compilation — перевод [Система с JIT compiler обычно непрерывно анализирует исполняемый…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+
+<a id="reading-source-3"></a>
+
+3. SLJIT — Purpose — перевод [SLJIT — низкоуровневый JIT compiler, независимый от платформы…](https://github.com/zherczeg/sljit#purpose).
 
 <details>
 <summary>Связанные материалы (279)</summary>
@@ -841,5 +926,7 @@ Machine code должен понимать, где искать аргумент
 
 
 Wikipedia contributors: [Just-in-time compilation — авторы и история изменений](https://en.wikipedia.org/wiki/Just-in-time_compilation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Zoltán Herczeg and contributors: [SLJIT — Purpose](https://github.com/zherczeg/sljit). [Условия источника](https://github.com/zherczeg/sljit#purpose).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

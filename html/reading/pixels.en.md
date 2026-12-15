@@ -864,7 +864,7 @@
 
 <a id="reading-navigation-top"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels)
+**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-pixels)
 
 <a id="reading-content"></a>
 
@@ -875,6 +875,12 @@ Zoom into a photograph and smooth edges turn into coloured cells called pixels. 
 ## What a cell contains
 
 A pixel has a position in the grid and channel values, such as red, green and blue. An additional alpha channel describes opacity. Image dimensions tell us how many cells need processing. A colour profile helps interpret the numbers: identical channel values do not guarantee identical displayed colours without compatible interpretation.
+
+<a id="reading-connection-video-frames"></a>
+
+In [video](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-content), individual pictures must also be placed in time: a pixel buffer alone does not say when a frame should appear.
+
+<a id="reading-figure-1"></a>
 
 ![A coloured grid](images/pixels-1.en.svg)
 
@@ -901,6 +907,8 @@ Enlargement creates new cells. Nearest-neighbour scaling copies existing values 
 
 In a [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content), pixels appear after geometry transformation and visible-fragment processing.
 
+<a id="reading-figure-2"></a>
+
 ![From file to screen](images/pixels-2.en.svg)
 
 Compressed data becomes pixels before image scaling operates on it.
@@ -922,13 +930,101 @@ A decoder turns a file into pixels. Lossless compression can reconstruct origina
 
 [Rasterization](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) explains how a geometric boundary becomes individual pixel values.
 
+<a id="reading-figure-3"></a>
+
 ![Dimensions and channels determine pixel-buffer size](images/pixels-3.en.svg)
 
 A 4 × 3 image contains twelve pixels. One R, G and B value per pixel makes 36 channel values; even a small compressed file must provide that amount of decoded data.
 
+<a id="reading-example-pixels-lmx-1"></a>
+
+### Every RGBA byte returns
+
+Input: three pixels and a 3 × 1 QOI descriptor with four channels.
+
+```lmx
+encoded :@ image\qoi\qoi_encode(@pixels[0] @format @size)
+Standard\assert(encoded != 0 && size > 0)
+decoded :@ image\qoi\qoi_decode(encoded size @restored 4)
+Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
+Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
+```
+
+Twelve bytes are compared, including a transparent pixel’s RGB.
+
+Example and operations: [more\_systems\_qoi\_pixels.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_qoi_pixels.lm3&lang=en#line-15) · [image\\qoi\\qoi\_encode](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70639) · [image\\qoi\\qoi\_decode](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70624).
+
+<a id="reading-figure-4"></a>
+
+![Every RGBA byte returns](images/pixels-4.en.svg)
+
+Twelve bytes are compared, including a transparent pixel’s RGB.
+
+## Three colours, three alpha values
+
+The QOI example stores red, green and blue pixels with alpha 255, 128 and 0. In ordinary 8-bit RGBA these are opaque, approximately half opaque and transparent. Blue is still stored when alpha is zero: transparency does not erase RGB. A lossless round trip compares all twelve bytes, including values that may be invisible in the displayed image.
+
+<a id="reading-quote-3"></a>
+
+> An alpha value of 0 means fully transparent.
+
+[An alpha value of 0 means fully transparent…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
+
+
+<a id="reading-example-pixels-lmx-2"></a>
+
+### Gray becomes RGBA
+
+png and size hold PNG data for gray [0, 85, 170, 255]; output pointers exist.
+
+```lmx
+error := image\lodepng_decode32(@rgba @width @height png size)
+Standard\free(png)
+if: error != 0
+    Standard\free(rgba)
+    return: 1
+```
+
+Successful decoding repeats gray across RGB and sets alpha to 255.
+
+Example and operations: [png-gray-to-rgba.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm3&lang=en#line-27) · [image\\lodepng\_decode32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69383).
+
+<a id="reading-figure-5"></a>
+
+![Gray becomes RGBA](images/pixels-5.en.svg)
+
+Successful decoding repeats gray across RGB and sets alpha to 255.
+
+## Why rows have a stride
+
+Stride is the memory distance between the starts of neighbouring rows. A tightly packed four-pixel RGBA row occupies sixteen bytes, but a library may add padding. Moving to the next pixel and moving to the next row therefore use different offsets. The olive example specifies a stride of four pixels. Check each API’s stride unit: another library may count bytes instead.
+
+<a id="reading-example-pixels-lmx-3"></a>
+
+### Exactly four coloured pixels
+
+The canvas stores twelve 32-bit pixels; its stride is measured in pixels.
+
+```lmx
+pixels :[12]uint
+canvas :image\olive\Olivec_Canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+image\olive\olivec_fill(canvas 0xff000000)
+image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+```
+
+Clipping at the left edge leaves two coloured columns.
+
+Example and operations: [more\_systems\_olive\_clipped\_rect.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=en#line-7) · [image\\olive\\olivec\_canvas](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70495) · [image\\olive\\olivec\_fill](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70439) · [image\\olive\\olivec\_rect](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70413).
+
+<a id="reading-figure-6"></a>
+
+![Exactly four coloured pixels](images/pixels-6.en.svg)
+
+Clipping at the left edge leaves two coloured columns.
+
 <a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels)
+**Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels) · [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en#reading-connection-pixels)
 
 <details>
 <summary>Back to the full reference (1644)</summary>
@@ -2696,6 +2792,10 @@ Sources, translations and rights
 
 2. Raster graphics — [A single numeric value is then stored for…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
+<a id="reading-source-3"></a>
+
+3. PNG Specification: alpha — [An alpha value of 0 means fully transparent…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
+
 <details>
 <summary>Related materials (858)</summary>
 
@@ -3562,5 +3662,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Raster graphics — contributors and revision history](https://en.wikipedia.org/wiki/Raster_graphics?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+W3C: [PNG Specification: alpha](https://www.w3.org/TR/png-3/). [Source terms](https://www.w3.org/TR/png-3/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

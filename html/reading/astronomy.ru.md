@@ -69,6 +69,8 @@ Astrometry — измерение положений небесных объек
 
 [Geodesy](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content) задаёт положение наблюдателя на поверхности, от которого зависит локальный horizon.
 
+<a id="reading-figure-1"></a>
+
 ![Наблюдатель и направление](images/astronomy-1.ru.svg)
 
 Одно направление задаётся относительно местного горизонта наблюдателя.
@@ -83,6 +85,8 @@ Astrometry — измерение положений небесных объек
 ## У времени несколько рабочих шкал
 
 UTC удобно связывает вычисление с гражданским временем, но некоторые астрономические расчёты используют другие time scales. Time scale задаёт, как измеряют ход времени и от каких опорных значений его отсчитывают. Нельзя заменять их друг другом только потому, что все они записаны датой и временем. Библиотеки семейства SOFA и ERFA предоставляют операции преобразования; вызывающий код всё равно должен знать, какую именно шкалу представляет входное значение.
+
+<a id="reading-figure-3"></a>
 
 ![Один момент имеет записи в разных time scales](images/astronomy-3.ru.svg)
 
@@ -103,9 +107,92 @@ UTC удобно связывает вычисление с граждански
 
 Прогноз движения опирается на модель, часто выраженную через [differential equations](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-content) и начальные условия.
 
+<a id="reading-figure-2"></a>
+
 ![Предсказание положения](images/astronomy-2.ru.svg)
 
 Прогноз использует согласованные параметры модели и определённый момент времени.
+
+<a id="reading-example-astronomy-lmx-1"></a>
+
+### Calendar становится Julian date
+
+Это calendar conversion без выбора физического time scale.
+
+```lmx
+double: base day fraction
+int: year month date
+Standard\assert(astro\eraCal2jd(2000 1 1 @base @day) = 0)
+Standard\assert(base + day = 2451544.5)
+```
+
+Midnight 2000-01-01 соответствует сумме 2451544.5.
+
+Пример и операции: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru#line-7) · [astro\\eraCal2jd](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fastro.lm2&lang=ru#line-3133).
+
+<a id="reading-figure-4"></a>
+
+![Calendar становится Julian date](images/astronomy-4.ru.svg)
+
+Midnight 2000-01-01 соответствует сумме 2451544.5.
+
+## Julian date хранит непрерывный счёт дней
+
+Для 2000-01-01 calendar conversion в примере даёт Julian date 2451544.5. Половина возникает потому, что граница Julian day приходится на полдень, а calendar date здесь означает полночь. Two-part Julian date хранит число двумя частями, помогая не терять малые доли суток рядом с большим номером дня. Но без time scale — UTC, TAI или TT — одного числа всё ещё недостаточно для точного момента.
+
+<a id="reading-quote-3"></a>
+
+> TT = TAI + 32.184
+
+перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+
+
+<a id="reading-example-astronomy-lmx-2"></a>
+
+### Восстановить calendar date
+
+base и day содержат two-part Julian date предыдущего call; outputs объявлены.
+
+```lmx
+Standard\assert(astro\eraJd2cal(base day @year @month @date @fraction) = 0)
+Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+```
+
+Возвращаются year 2000, month 1, day 1, fraction 0.
+
+Пример и операции: [more\_science\_calendar\_julian\_day.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_calendar_julian_day.lm3&lang=ru#line-11) · [astro\\eraJd2cal](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fastro.lm2&lang=ru#line-2961).
+
+<a id="reading-figure-5"></a>
+
+![Восстановить calendar date](images/astronomy-5.ru.svg)
+
+Возвращаются year 2000, month 1, day 1, fraction 0.
+
+## Epoch — точка привязки orbit model
+
+Epoch — момент, к которому относятся исходные orbital elements. В SGP4-примере argument 0 означает нулевое смещение от epoch TLE, two-line element set. Результат — position в km и velocity в km/s, а не latitude/longitude на карте. Для карты нужны frame transformation и время. Старый TLE остаётся полезным test fixture; его совпадение с эталоном не делает его прогнозом современного положения спутника.
+
+<a id="reading-example-astronomy-lmx-3"></a>
+
+### Orbit state в epoch fixture
+
+line1 и line2 — TLE fixture 2000 года; tle, position и velocity выделены.
+
+```lmx
+orbit\parseLines(@tle @line1[0] @line2[0])
+orbit\getRV(@tle 0 @position[0] @velocity[0])
+Standard\assert(tle\sgp4Error = 0)
+```
+
+Argument 0 — время относительно epoch; это не текущая позиция спутника.
+
+Пример и операции: [more\_science\_satellite\_epoch\_state.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_satellite_epoch_state.lm3&lang=ru#line-18) · [orbit\\parseLines](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-256) · [orbit\\getRV](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-229).
+
+<a id="reading-figure-6"></a>
+
+![Orbit state в epoch fixture](images/astronomy-6.ru.svg)
+
+Argument 0 — время относительно epoch; это не текущая позиция спутника.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -676,6 +763,10 @@ UTC удобно связывает вычисление с граждански
 
 2. Astronomy — перевод [К рассматриваемым явлениям относятся supernova explosions, gamma ray…](https://en.wikipedia.org/w/index.php?title=Astronomy&oldid=1391000421#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. USNO: Terrestrial Time (seconds) — перевод [TT = TAI + 32.184…](https://aa.usno.navy.mil/faq/TT#:~:text=TT%20%3D%20TAI%20%2B%2032.184).
+
 <details>
 <summary>Связанные материалы (47)</summary>
 
@@ -731,5 +822,7 @@ UTC удобно связывает вычисление с граждански
 
 
 Wikipedia contributors: [Astronomy — авторы и история изменений](https://en.wikipedia.org/wiki/Astronomy?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+United States Naval Observatory: [USNO: Terrestrial Time (seconds)](https://aa.usno.navy.mil/faq/TT). [Условия источника](https://aa.usno.navy.mil/faq/TT).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

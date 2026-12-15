@@ -864,7 +864,7 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-pixels)
 
 <a id="reading-content"></a>
 
@@ -875,6 +875,12 @@ Pixel — отдельная клетка цифрового изображен�
 ## Что лежит в клетке
 
 У pixel есть положение в сетке и значения каналов: например, красного, зелёного и синего. Дополнительный alpha channel описывает прозрачность. Размеры изображения говорят, сколько клеток нужно обработать. Цветовой профиль помогает понять смысл чисел: одинаковые значения каналов без одинаковых правил интерпретации ещё не гарантируют одинакового цвета на экране.
+
+<a id="reading-connection-video-frames"></a>
+
+В [video](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) отдельные изображения ещё нужно расставить во времени: pixel buffer сам по себе не говорит, когда показывать frame.
+
+<a id="reading-figure-1"></a>
 
 ![Цветная решётка](images/pixels-1.ru.svg)
 
@@ -899,6 +905,8 @@ Pixel — отдельная клетка цифрового изображен�
 
 В [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-content) pixels появляются после преобразования геометрии и определения видимых фрагментов.
 
+<a id="reading-figure-2"></a>
+
 ![От файла к экрану](images/pixels-2.ru.svg)
 
 Сжатые данные сначала превращаются в pixels; изменение размера работает уже с изображением.
@@ -918,13 +926,101 @@ Decoder превращает файл в pixels. Lossless compression позво
 
 [Rasterization](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) объясняет, как геометрическая граница превращается в значения отдельных pixels.
 
+<a id="reading-figure-3"></a>
+
 ![Размеры и каналы задают объём pixel buffer](images/pixels-3.ru.svg)
 
 У изображения 4 × 3 есть двенадцать pixels. По одному значению R, G и B на каждый pixel дают 36 значений каналов; маленький сжатый файл всё равно должен предоставить этот объём данных после decoding.
 
+<a id="reading-example-pixels-lmx-1"></a>
+
+### Все RGBA bytes возвращаются
+
+Переданы три pixels и QOI descriptor 3 × 1, четыре channels.
+
+```lmx
+encoded :@ image\qoi\qoi_encode(@pixels[0] @format @size)
+Standard\assert(encoded != 0 && size > 0)
+decoded :@ image\qoi\qoi_decode(encoded size @restored 4)
+Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
+Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
+```
+
+Сравниваются двенадцать bytes, включая RGB прозрачного pixel.
+
+Пример и операции: [more\_systems\_qoi\_pixels.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_qoi_pixels.lm3&lang=ru#line-15) · [image\\qoi\\qoi\_encode](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70639) · [image\\qoi\\qoi\_decode](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70624).
+
+<a id="reading-figure-4"></a>
+
+![Все RGBA bytes возвращаются](images/pixels-4.ru.svg)
+
+Сравниваются двенадцать bytes, включая RGB прозрачного pixel.
+
+## Три цвета и три разных alpha
+
+В примере QOI рядом стоят красный, зелёный и синий pixels с alpha 255, 128 и 0. При обычном 8-bit RGBA это непрозрачный, примерно наполовину прозрачный и полностью прозрачный pixel. Синий цвет продолжает храниться даже при нулевом alpha: прозрачность не равна стиранию RGB. Проверка lossless round trip сравнивает все двенадцать bytes, а не только видимые на экране цвета.
+
+<a id="reading-quote-3"></a>
+
+> Alpha 0 означает полную прозрачность.
+
+перевод [Alpha 0 означает полную прозрачность…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
+
+
+<a id="reading-example-pixels-lmx-2"></a>
+
+### Из gray получается RGBA
+
+png и size содержат PNG для gray [0, 85, 170, 255]; output pointers объявлены.
+
+```lmx
+error := image\lodepng_decode32(@rgba @width @height png size)
+Standard\free(png)
+if: error != 0
+    Standard\free(rgba)
+    return: 1
+```
+
+После успешного decoding каждый gray становится R = G = B, alpha = 255.
+
+Пример и операции: [png-gray-to-rgba.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm3&lang=ru#line-27) · [image\\lodepng\_decode32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69383).
+
+<a id="reading-figure-5"></a>
+
+![Из gray получается RGBA](images/pixels-5.ru.svg)
+
+После успешного decoding каждый gray становится R = G = B, alpha = 255.
+
+## Почему строки имеют собственный шаг
+
+Stride — расстояние в памяти между началами соседних строк. У плотного RGBA buffer шириной 4 pixels оно равно 16 bytes, но библиотека может оставить промежуток для выравнивания. Поэтому «следующий pixel» и «следующая строка» требуют разных смещений. В olive пример задаёт stride в pixels, равным 4. Единицы stride нужно читать в контракте конкретного API; у другой библиотеки это могут быть bytes.
+
+<a id="reading-example-pixels-lmx-3"></a>
+
+### Ровно четыре окрашенных pixels
+
+Canvas хранит двенадцать 32-bit pixels; stride задан в pixels.
+
+```lmx
+pixels :[12]uint
+canvas :image\olive\Olivec_Canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+image\olive\olivec_fill(canvas 0xff000000)
+image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+```
+
+За левым краем rectangle обрезается до двух колонок.
+
+Пример и операции: [more\_systems\_olive\_clipped\_rect.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=ru#line-7) · [image\\olive\\olivec\_canvas](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70495) · [image\\olive\\olivec\_fill](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70439) · [image\\olive\\olivec\_rect](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70413).
+
+<a id="reading-figure-6"></a>
+
+![Ровно четыре окрашенных pixels](images/pixels-6.ru.svg)
+
+За левым краем rectangle обрезается до двух колонок.
+
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels)
+**К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-pixels)
 
 <details>
 <summary>К разделам полной справки (1644)</summary>
@@ -2692,6 +2788,10 @@ Decoder превращает файл в pixels. Lossless compression позво
 
 2. Raster graphics — перевод [Затем для каждого pixel сохраняется одно числовое значение…](https://en.wikipedia.org/w/index.php?title=Raster_graphics&oldid=1389936472#Data_model).
 
+<a id="reading-source-3"></a>
+
+3. PNG Specification: alpha — перевод [Alpha 0 означает полную прозрачность…](https://www.w3.org/TR/png-3/#:~:text=An%20alpha%20value%20of%200%20means%20fully%20transparent.).
+
 <details>
 <summary>Связанные материалы (858)</summary>
 
@@ -3558,5 +3658,7 @@ Decoder превращает файл в pixels. Lossless compression позво
 
 
 Wikipedia contributors: [Raster graphics — авторы и история изменений](https://en.wikipedia.org/wiki/Raster_graphics?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+W3C: [PNG Specification: alpha](https://www.w3.org/TR/png-3/). [Условия источника](https://www.w3.org/TR/png-3/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

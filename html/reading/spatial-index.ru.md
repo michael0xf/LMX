@@ -285,6 +285,8 @@ Spatial index — структура, которая помогает быстр
 
 Spatial index строится из [collections и trees](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content), но отбирает их части по геометрическим границам.
 
+<a id="reading-figure-1"></a>
+
 ![Адреса областей](images/spatial-index-1.ru.svg)
 
 Разбиение позволяет искать сначала по областям, а затем по объектам.
@@ -303,6 +305,8 @@ R-tree хранит ограничивающие прямоугольники о
 <a id="reading-connection-collisions"></a>
 
 [Collision detection](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) использует поиск кандидатов как первый этап, но затем отдельно проверяет реальные shapes.
+
+<a id="reading-figure-2"></a>
 
 ![Группы ограничивающих областей](images/spatial-index-2.ru.svg)
 
@@ -323,9 +327,102 @@ R-tree хранит ограничивающие прямоугольники о
 
 [Geodata](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) связывает геометрические объекты с CRS и описательными атрибутами, которые возвращает запрос.
 
+<a id="reading-figure-3"></a>
+
 ![Cell даёт кандидатов, radius задаёт точный отбор](images/spatial-index-3.ru.svg)
 
 Выделены cells, которые пересекают область запроса. Точка вне окружности всё ещё попадает в одну из них, поэтому остаётся кандидатом до проверки точного расстояния; другая точка проходит эту проверку.
+
+<a id="reading-example-spatial-index-lmx-1"></a>
+
+### Найти rectangle A
+
+A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree и callback готовы.
+
+```lmx
+Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
+Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
+Standard\assert(geo\rtree_count(tree) = 2)
+geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+Standard\assert(result[0] = 1 && result[1] = 7)
+geo\rtree_free(tree)
+```
+
+Результат содержит один match с ID 7.
+
+Пример и операции: [more\_science\_rectangle\_search.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=ru#line-20) · [geo\\rtree\_insert](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4172) · [geo\\rtree\_count](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4236) · [geo\\rtree\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4106) · [geo\\rtree\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4256).
+
+<a id="reading-figure-4"></a>
+
+![Найти rectangle A](images/spatial-index-4.ru.svg)
+
+Результат содержит один match с ID 7.
+
+## Две rectangles достаточно для проверки поиска
+
+В R-tree примере rectangle A занимает [0, 1] × [0, 1], B — [3, 4] × [3, 4], а query — [0.5, 1.5]². Query пересекает только A. Bounding rectangle, прямоугольная граница, сокращает число кандидатов для сложных shapes. Если вместо прямоугольника хранится polygon, окончательную проверку выполняют уже по polygon: совпадение bounds не обещает совпадения точных shapes.
+
+<a id="reading-quote-3"></a>
+
+> Функции возвращают более крупные parent cells или более мелкие child cells.
+
+перевод [Функции возвращают более крупные parent cells или более…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
+
+
+<a id="reading-example-spatial-index-lmx-2"></a>
+
+### Сменить уровень H3
+
+cell, parent и text buffer уже объявлены.
+
+```lmx
+Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
+Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
+Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
+Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
+Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
+```
+
+Resolution 9 получает parent resolution 7; это связь hierarchy.
+
+Пример и операции: [more\_science\_cell\_parent\_aggregation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=ru#line-9) · [geo\\stringToH3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3178) · [geo\\isValidCell](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2683) · [geo\\getResolution](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2668) · [geo\\cellToParent](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2834) · [geo\\h3ToString](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3085).
+
+<a id="reading-figure-5"></a>
+
+![Сменить уровень H3](images/spatial-index-5.ru.svg)
+
+Resolution 9 получает parent resolution 7; это связь hierarchy.
+
+## H3 parent — логическая принадлежность
+
+H3 resolution задаёт уровень детализации сетки. Cell из resolution 9 переводится в parent resolution 7 для агрегирования: например, чтобы сложить visits нескольких мелких cells. Parent-child relation задаёт однозначную логическую группу. Геометрические границы H3 разных resolutions совпадают лишь приблизительно, поэтому рисунок вложенных клеток нельзя читать как обещание точного polygon containment.
+
+<a id="reading-example-spatial-index-lmx-3"></a>
+
+### Уточнить расстояние после отбора
+
+Points a, b, point и nearest уже объявлены.
+
+```lmx
+geo\collision\ccdVec3Set(@a 0 0 0)
+geo\collision\ccdVec3Set(@b 4 0 0)
+geo\collision\ccdVec3Set(@point 2 3 0)
+squared :double geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+Standard\assert(math\fabs(squared - 9) < 1e-12)
+Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+```
+
+Такой geometry test может уточнять кандидатов после отбора по bounds; здесь вычисляется только distance.
+
+Пример и операции: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=ru#line-9) · [geo\\collision\\ccdVec3Set](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1537) · [geo\\collision\\ccdVec3PointSegmentDist2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1639) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326) · [geo\\collision\\ccdVec3X](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1735) · [geo\\collision\\ccdVec3Y](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1740) · [geo\\collision\\ccdVec3Z](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1745).
+
+<a id="reading-figure-6"></a>
+
+![Уточнить расстояние после отбора](images/spatial-index-6.ru.svg)
+
+Такой geometry test может уточнять кандидатов после отбора по bounds; здесь вычисляется только distance.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -544,6 +641,10 @@ R-tree хранит ограничивающие прямоугольники о
 <a id="reading-source-2"></a>
 
 2. Discrete global grid — перевод [Когда каждая cell grid подвергается recursive partition, возникает…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. H3: hierarchical grid functions — перевод [Функции возвращают более крупные parent cells или более…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 <details>
 <summary>Связанные материалы (263)</summary>
@@ -816,5 +917,7 @@ R-tree хранит ограничивающие прямоугольники о
 
 
 Wikipedia contributors: [Discrete global grid — авторы и история изменений](https://en.wikipedia.org/wiki/Discrete_global_grid?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+H3 contributors: [H3: hierarchical grid functions](https://h3geo.org/docs/api/hierarchy/). [Условия источника](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

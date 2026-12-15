@@ -1754,6 +1754,8 @@
 
 Serialization переводит значения и структуру в последовательность, которую можно сохранить или передать. Простое копирование памяти часто не подходит: адреса действуют только внутри процесса, а порядок bytes и промежутки между полями зависят от реализации. Формат сообщения явно задаёт, как получатель восстановит числа, строки, arrays и вложенные записи.
 
+<a id="reading-figure-1"></a>
+
 ![Одна запись в двух представлениях](images/binary-messages-1.ru.svg)
 
 Приёмник восстанавливает значения по правилам формата, а не по адресам отправителя.
@@ -1777,6 +1779,8 @@ Serialization переводит значения и структуру в по�
 
 Поля message не обязаны совпадать с порциями чтения из [socket](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content); границы восстанавливает protocol.
 
+<a id="reading-figure-2"></a>
+
 ![В сообщении важны границы полей](images/binary-messages-2.ru.svg)
 
 Это условная размеченная запись: точные метки и длины зависят от выбранного формата.
@@ -1792,9 +1796,87 @@ Serialization переводит значения и структуру в по�
 
 Получателю нужны границы сообщения и ограничения размеров ещё до выделения больших buffers. Изменяя запись, нельзя бездумно переиспользовать прежний идентификатор поля для другого смысла. Отдельно решают допустимую вложенность, обязательность полей и реакцию на усечённый вход. Эти правила превращают последовательность bytes в надёжный обмен между независимо обновляемыми программами.
 
+<a id="reading-figure-3"></a>
+
 ![Объявленная длина ещё не полученные данные](images/binary-messages-3.ru.svg)
 
 Заголовок обещает шесть bytes payload, но input закончился после четырёх. Две пустые позиции показывают усечение: запись нельзя считать полной только потому, что её длину уже удалось прочитать.
+
+## Schema и type markers помогают по-разному
+
+MessagePack и CBOR помечают types внутри сообщения. Protocol Buffers опирается на schema с номерами полей; BSON также сохраняет имена и types в документе. Это разные способы договориться о представлении. Во всех случаях получатель ещё проверяет ожидаемую структуру и ограничения размеров. «Binary» означает форму записи bytes, а не отсутствие metadata или автоматическую совместимость любых двух implementations. [CMP](https://github.com/camgunz/cmp#readme).
+
+<a id="reading-quote-3"></a>
+
+> CMP реализует MessagePack serialization format на C.
+
+перевод [CMP реализует MessagePack serialization format на C…](https://github.com/camgunz/cmp#readme).
+
+
+<a id="reading-example-binary-messages-array"></a>
+
+### Объявить два элемента MessagePack array
+
+writer — cmp_ctx_t с настроенным write callback и живым output buffer.
+
+```lmx
+document\binary\cmp\cmp_write_array(writer 2)
+```
+
+Вызов записывает header array из двух элементов. Сами два значения ещё не записаны; возврат сообщает, удалось ли передать header.
+
+Пример и операции: [document\\binary\\cmp\\cmp\_write\_array](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2686).
+
+<a id="reading-figure-4"></a>
+
+![Header обещает два значения](images/binary-messages-4.ru.svg)
+
+Header задаёт договор для следующего чтения; он не создаёт сами значения.
+
+<a id="reading-example-binary-messages-values"></a>
+
+### Записать два числа после header
+
+Для writer уже успешно записан header array длины 2.
+
+```lmx
+document\binary\cmp\cmp_write_u32(writer 42)
+document\binary\cmp\cmp_write_u32(writer 7)
+```
+
+Проверив успех обоих вызовов, получаем MessagePack array [42,7]. В wire format, последовательности передаваемых bytes, есть type markers, поэтому это не простая копия двух C integers.
+
+Пример и операции: [document\\binary\\cmp\\cmp\_write\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2750).
+
+<a id="reading-figure-5"></a>
+
+![Обещание header выполнено](images/binary-messages-5.ru.svg)
+
+Оба значения записаны после одного array header.
+
+## Header обещает то, что должно последовать
+
+Container header сообщает длину или число элементов. Если записан array на два значения, а после ошибки отправлено только одно, сообщение не становится законченным. Framing — обозначение границ сообщений — решает соседний вопрос: где заканчивается весь документ в transport stream. Serializer превращает значения в bytes; write callback доставляет эти bytes в buffer или соединение. Ошибки обоих этапов должны сохраняться.
+
+<a id="reading-example-binary-messages-read"></a>
+
+### Прочитать значение ожидаемого type
+
+reader настроен на тот же MessagePack stream; header уже прочитан. value указывает на writable uint32_t.
+
+```lmx
+document\binary\cmp\cmp_read_u32(reader value)
+```
+
+Первое значение становится 42 только при успешном чтении. Ошибка type или конец input не должны превращаться в «успешный ноль».
+
+Пример и операции: [document\\binary\\cmp\\cmp\_read\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2671).
+
+<a id="reading-figure-6"></a>
+
+![Чтение имеет результат и status](images/binary-messages-6.ru.svg)
+
+Тип, длина и состояние input проверяются до использования результата.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -3833,6 +3915,10 @@ Serialization переводит значения и структуру в по�
 
 2. Serialization — перевод [Для полезности некоторых из этих возможностей необходимо сохранять…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
 
+<a id="reading-source-3"></a>
+
+3. CMP — MessagePack implementation — перевод [CMP реализует MessagePack serialization format на C…](https://github.com/camgunz/cmp#readme).
+
 <details>
 <summary>Связанные материалы (1736)</summary>
 
@@ -5577,5 +5663,7 @@ Serialization переводит значения и структуру в по�
 
 
 Wikipedia contributors: [Serialization — авторы и история изменений](https://en.wikipedia.org/wiki/Serialization?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Charles Gunyon and CMP contributors: [CMP — MessagePack implementation](https://github.com/camgunz/cmp). [Условия источника](https://github.com/camgunz/cmp#readme).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

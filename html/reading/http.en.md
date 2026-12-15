@@ -219,6 +219,8 @@ A request contains a method, a resource target, headers—named metadata such as
 
 A response body may contain [HTML](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), from which the browser builds a DOM.
 
+<a id="reading-figure-1"></a>
+
 ![Requests and outcomes have a common format](images/http-1.en.svg)
 
 The status describes the processing outcome; the body carries content when applicable.
@@ -239,6 +241,8 @@ Headers control whether a response may be stored and reused. A conditional reque
 <a id="reading-connection-base64"></a>
 
 When a protocol needs bytes in textual form, [Base64](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content) can represent them without concealing their contents.
+
+<a id="reading-figure-2"></a>
 
 ![A response can pass through a cache](images/http-2.en.svg)
 
@@ -261,9 +265,86 @@ After disconnection, a client may not know whether an action completed. Idempote
 
 HTTPS combines HTTP with protected transport; [encryption and authentication](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content) are distinct from response status codes.
 
+<a id="reading-figure-3"></a>
+
 ![Repeating a request can change its effect](images/http-3.en.svg)
 
 Repeating the assignment to 3 leaves the same final state in the upper row. Repeating an increment changes the state again in the lower row. These illustrative actions show why a retry must respect an operation's promised idempotency.
+
+## Three levels of response success
+
+Transport success means an exchange completed according to the library’s rules. HTTP status reports the request’s protocol-level outcome; the response body then needs application checks. A server can successfully transmit an HTTP error page, and a JSON endpoint can return valid JSON containing an unacceptable value. Keep “received” and “accepted” as separate states. [libcurl perform](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+
+<a id="reading-quote-3"></a>
+
+> This function returns a CURLcode indicating success or error.
+
+[This function returns a CURLcode indicating success or…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+
+
+<a id="reading-example-http-handle"></a>
+
+### Create an easy handle
+
+libcurl global initialization has already completed; create an easy handle for a configured transfer.
+
+```lmx
+net\curl\curl_easy_init()
+```
+
+A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing.
+
+Example and operations: [net\\curl\\curl\_easy\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3555).
+
+<a id="reading-figure-4"></a>
+
+![Configure a handle before transfer](images/http-4.en.svg)
+
+Creating a handle does not itself send a request.
+
+<a id="reading-example-http-transfer"></a>
+
+### Run the configured transfer
+
+transfer is an easy handle configured with URL, timeout and a write callback. Callback context and output storage remain live through perform and subsequent cleanup.
+
+```lmx
+net\curl\curl_easy_perform(transfer)
+```
+
+This interface blocks the caller until it returns. CURLcode describes transfer status; inspect the HTTP status and expected response contents separately.
+
+Example and operations: [net\\curl\\curl\_easy\_perform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3561).
+
+<a id="reading-figure-5"></a>
+
+![One response passes three checks](images/http-5.en.svg)
+
+The three checks can disagree about success.
+
+## A retry must account for work already performed
+
+A timeout limits waiting; it does not prove the server did nothing. Idempotency means repeating an operation produces no additional effect after the first application. Reading a resource and creating a purchase therefore need different retry rules. Stream handling also checks body completeness and redirect policy, rules for following another URL. These distinctions explain why a network error cannot trigger one unconditional retry strategy.
+
+<a id="reading-example-http-cleanup"></a>
+
+### Release the completed transfer
+
+perform returned and its status was retained. Callback context is still live because cleanup can also invoke callbacks.
+
+```lmx
+net\curl\curl_easy_cleanup(transfer)
+```
+
+Cleanup releases the handle. Received application data have their own ownership; keep or release them according to the write callback contract.
+
+Example and operations: [net\\curl\\curl\_easy\_cleanup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3551).
+
+<a id="reading-figure-6"></a>
+
+![The handle and received bytes have separate owners](images/http-6.en.svg)
+
+The write callback determines where data lives and who controls its lifetime.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -904,6 +985,10 @@ Sources, translations and rights
 
 2. HTTP — [A web browser is an example of a…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
 
+<a id="reading-source-3"></a>
+
+3. libcurl — curl\_easy\_perform — [This function returns a CURLcode indicating success or…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+
 <details>
 <summary>Related materials (193)</summary>
 
@@ -1105,5 +1190,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [HTTP — contributors and revision history](https://en.wikipedia.org/wiki/HTTP?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Daniel Stenberg and curl contributors: [libcurl — curl\_easy\_perform](https://curl.se/libcurl/c/curl_easy_perform.html). [Source terms](https://curl.se/docs/copyright.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

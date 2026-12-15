@@ -1,0 +1,99 @@
+{
+  "collections": 4,
+  "creatures": 262,
+  "creatures_per_collection": {
+    "monster-builder": 146,
+    "planets": 66,
+    "jumper-pack": 14,
+    "splat-pack": 36
+  },
+  "original_files": 234,
+  "kinds": {
+    "alien": 146,
+    "planet": 66,
+    "cloud": 1,
+    "visitor": 13,
+    "slime": 36
+  },
+  "all_original_planets": 10,
+  "animals": 0,
+  "original_bytes": 7636658,
+  "sprite_bytes": 370437,
+  "mean_data_uri_bytes": 1908.5,
+  "max_data_uri_bytes": 2910,
+  "status": "PASS",
+  "selection_strategy": "weighted-unique-deck-v3",
+  "selection_reserved_block_size": 9,
+  "offline_rebuild_byte_exact": true,
+  "original_archive_members_byte_exact": true,
+  "unique_sprite_images": 262,
+  "arbitrary_selection_checks": 6000,
+  "exhaustive_rotation_checks": 1572,
+  "topic_selection_scenario": {
+    "scenario": "published taxonomy order and generator count formula",
+    "count_formula": "2 + (leaf_number * 3 + figure_number - 1) % 6; leaf_number is zero-based",
+    "topics": 71,
+    "figures_per_topic": 6,
+    "placements": 1917,
+    "figures_per_count": {
+      "2": 71,
+      "3": 71,
+      "4": 71,
+      "5": 71,
+      "6": 71,
+      "7": 71
+    },
+    "unique_artworks": 262,
+    "minimum_uses": 2,
+    "maximum_uses": 17,
+    "minimum_characters": 2,
+    "same_topic_repeats": [],
+    "missing_artworks": [],
+    "selection_violations": [],
+    "collection_placements": {
+      "splat-pack": 307,
+      "monster-builder": 1048,
+      "planets": 463,
+      "jumper-pack": 99
+    },
+    "featured_placements": {
+      "monster-blue-greeter": [
+        "arrays-lists:5",
+        "document-database:1",
+        "ssh-files:5",
+        "optimization:5",
+        "differential-equations:2",
+        "geodesy:2"
+      ],
+      "monster-green-greeter": [
+        "markdown:1",
+        "ssh-files:5",
+        "big-integers:5",
+        "splines:4",
+        "differential-equations:2",
+        "geodesy:2"
+      ]
+    }
+  },
+  "default_renderer_sha256_scenario": {
+    "strategy": "weighted-unique-deck-v3",
+    "figure_block_size": 9,
+    "topics": 71,
+    "figures": 426,
+    "total_placements": 1888,
+    "unique_artworks_used": 262,
+    "missing": [],
+    "use_minimum": 1,
+    "use_maximum": 15,
+    "minimum_characters": 2,
+    "within_topic_repeats": [],
+    "pack_usage": {
+      "splat-pack": 307,
+      "planets": 433,
+      "monster-builder": 1046,
+      "jumper-pack": 102
+    }
+  },
+  "complete_bank_bytes": 8643706,
+  "sprite_bytes_changed_by_selection_update": false
+}

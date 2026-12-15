@@ -325,6 +325,8 @@ Barcode — графическая запись данных для машинн
 
 Снимок может быть повёрнут, снят под углом или освещён неравномерно. Служебные узоры помогают определить положение кода и геометрию сетки. QR и Data Matrix используют разные способы организации таких элементов. Одну светлую или тёмную клетку сетки называют module. Свободное поле вокруг символа помогает отделить его от соседнего рисунка; тесная декоративная рамка может помешать даже хорошей камере.
 
+<a id="reading-figure-1"></a>
+
 ![Сообщение в клетках](images/barcodes-1.ru.svg)
 
 Схема показывает принцип клеточного представления; это иллюстрация, а не сканируемый код.
@@ -344,6 +346,8 @@ Barcode — графическая запись данных для машинн
 
 Проверка результата похожа на [checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content): распознанные элементы ещё нужно проверить по правилам формата.
 
+<a id="reading-figure-2"></a>
+
 ![Как камера получает текст](images/barcodes-2.ru.svg)
 
 Чтение включает поиск сетки и проверку данных перед выдачей сообщения.
@@ -359,9 +363,99 @@ Barcode — графическая запись данных для машинн
 
 Коррекция ошибок добавляет данные, позволяющие восстановить часть испорченного содержимого. Возможности восстановления ограничены и зависят от структуры повреждения. Слишком мелкая печать, смазанная фотография или закрытый служебный узор могут сделать код нечитаемым. Поэтому красивую картинку с встроенным кодом проверяют в реальном размере и при тех условиях, в которых её будут сканировать.
 
+<a id="reading-figure-3"></a>
+
 ![Redundancy помогает лишь до своего предела](images/barcodes-3.ru.svg)
 
 Учебный пример повторяет bit трижды и выбирает большинство: из 101 восстанавливается 1, но из 001 получится неверный 0. QR и Data Matrix применяют другие правила error correction, однако запас восстановления там тоже ограничен.
+
+<a id="reading-example-barcodes-lmx-1"></a>
+
+### QR version 1 имеет 21 клетку по стороне
+
+payload содержит текст; work и code выделены по qrcodegen_BUFFER_LEN_MAX.
+
+```lmx
+if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
+    return: 1
+size :int image\code\qrcodegen_getSize(@code[0])
+if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
+    return: 1
+if: image\code\qrcodegen_getModule(@code[0] 1 1) != 0 || image\code\qrcodegen_getModule(@code[0] 3 3) = 0
+    return: 1
+```
+
+Проверяются размер и несколько modules finder pattern.
+
+Пример и операции: [qr-text-grid.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=ru#line-11) · [image\\code\\qrcodegen\_encodeText](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1825) · [image\\code\\qrcodegen\_getSize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1775) · [image\\code\\qrcodegen\_getModule](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1886).
+
+<a id="reading-figure-4"></a>
+
+![QR version 1 имеет 21 клетку по стороне](images/barcodes-4.ru.svg)
+
+Проверяются размер и несколько modules finder pattern.
+
+## Module — клетка знака, а не pixel экрана
+
+Module — одна светлая или тёмная клетка barcode. QR version 1 имеет 21 × 21 modules; при масштабе 4 каждый module занимает 4 × 4 pixels. Между modules не нужны отдельные зазоры, а вокруг знака нужен quiet zone, свободный фон. Сглаживание или нецелое масштабирование может размыть границы. В коде удобнее получать modules из encoder, затем рисовать их цельными квадратами.
+
+<a id="reading-quote-3"></a>
+
+> Тёмная или светлая клетка символа QR Code.
+
+перевод [Тёмная или светлая клетка символа QR Code…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
+
+
+<a id="reading-example-barcodes-lmx-2"></a>
+
+### Больший payload расширяет QR
+
+data и code — разные buffers ёмкостью qrcodegen_BUFFER_LEN_MAX; первые 40 bytes data содержат payload.
+
+```lmx
+if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
+    return: 1
+if: image\code\qrcodegen_getSize(@code[0]) != 29
+    return: 1
+```
+
+Encoder выбирает 29 × 29 modules; data используется как scratch и изменяется во время вызова.
+
+Пример и операции: [qr-binary-capacity.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=ru#line-20) · [image\\code\\qrcodegen\_encodeBinary](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1958) · [image\\code\\qrcodegen\_getSize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1775).
+
+<a id="reading-figure-5"></a>
+
+![Больший payload расширяет QR](images/barcodes-5.ru.svg)
+
+Encoder выбирает 29 × 29 modules; data используется как scratch и изменяется во время вызова.
+
+## Больше данных требует другого размера
+
+В примере 40 bytes не помещаются в QR version 1 с выбранным error correction level. Разрешение versions от 1 до 4 даёт знак 29 × 29 modules. Это управляемый выбор encoder, а не случайное растягивание картинки. Data Matrix решает близкую задачу другим расположением служебных и data cells; его encoder и decoder должны пользоваться именно этим форматом.
+
+<a id="reading-example-barcodes-lmx-3"></a>
+
+### Та же идея в Data Matrix
+
+input содержит шесть bytes box-42.
+
+```lmx
+encoder :@image\barcode\libdmtx\DmtxEncode image\barcode\dmtxEncodeCreate()
+Standard\assert(encoder != 0)
+Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+decoder :@image\barcode\libdmtx\DmtxDecode image\barcode\dmtxDecodeCreate(encoder\image, 1)
+Standard\assert(decoder != 0)
+```
+
+Data Matrix создаёт собственный symbol; полный пример читает его обратно.
+
+Пример и операции: [more\_data\_dmtx\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.lm3&lang=ru#line-9) · [image\\barcode\\dmtxEncodeCreate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1057) · [image\\barcode\\dmtxEncodeDataMatrix](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-729) · [image\\barcode\\dmtxDecodeCreate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-771).
+
+<a id="reading-figure-6"></a>
+
+![Та же идея в Data Matrix](images/barcodes-6.ru.svg)
+
+Data Matrix создаёт собственный symbol; полный пример читает его обратно.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -608,6 +702,10 @@ Barcode — графическая запись данных для машинн
 <a id="reading-source-2"></a>
 
 2. QR code — перевод [В то время как barcode представляет собой машиночитаемое…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. QR Code generator: module — перевод [Тёмная или светлая клетка символа QR Code…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
 <details>
 <summary>Связанные материалы (307)</summary>
@@ -924,5 +1022,7 @@ Barcode — графическая запись данных для машинн
 
 
 Wikipedia contributors: [QR code — авторы и история изменений](https://en.wikipedia.org/wiki/QR_code?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Project Nayuki: [QR Code generator: module](https://www.nayuki.io/page/qr-code-generator-library). [Условия источника](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

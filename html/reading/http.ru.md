@@ -219,6 +219,8 @@ Request содержит method, адрес ресурса, headers — имен
 
 Полученное тело ответа может быть документом [HTML](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content), из которого браузер строит DOM.
 
+<a id="reading-figure-1"></a>
+
 ![Просьба и результат имеют общий формат](images/http-1.ru.svg)
 
 Status описывает исход обработки, а body несёт содержимое, если оно предусмотрено.
@@ -237,6 +239,8 @@ Headers управляют допустимым хранением и повто
 <a id="reading-connection-base64"></a>
 
 Когда protocol требует текстовую запись bytes, применяется [Base64](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content); эта запись сама по себе не скрывает данные.
+
+<a id="reading-figure-2"></a>
 
 ![Ответ может пройти через cache](images/http-2.ru.svg)
 
@@ -257,9 +261,86 @@ Headers управляют допустимым хранением и повто
 
 HTTPS соединяет HTTP с защищённым транспортом; смысл [encryption и authentication](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content) стоит рассматривать отдельно от статусов ответа.
 
+<a id="reading-figure-3"></a>
+
 ![Одинаковый повтор может менять эффект](images/http-3.ru.svg)
 
 В верхней строке повтор установки значения 3 оставляет тот же итог. В нижней повтор прибавления единицы даёт ещё одно изменение. Эти условные действия показывают, почему retry должен соответствовать обещанной idempotency операции.
+
+## Три уровня успеха response
+
+Transport success означает, что обмен завершился по правилам library. HTTP status сообщает результат request на уровне protocol; response body, содержимое ответа, затем проверяется по правилам приложения. Например, server может успешно передать HTTP error page, а JSON endpoint — вернуть syntactically valid JSON с неприемлемым значением. Поэтому «скачалось» и «данные приняты» полезно сохранять как разные состояния. [libcurl perform](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+
+<a id="reading-quote-3"></a>
+
+> Функция возвращает CURLcode, обозначающий успех или ошибку.
+
+перевод [Функция возвращает CURLcode, обозначающий успех или ошибку…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+
+
+<a id="reading-example-http-handle"></a>
+
+### Создать easy handle
+
+libcurl global initialization уже выполнена; создаётся отдельный easy handle для одного настроенного transfer.
+
+```lmx
+net\curl\curl_easy_init()
+```
+
+Ненулевой handle получает URL, callbacks и прочие options перед perform. Сам init ещё ничего не загружает.
+
+Пример и операции: [net\\curl\\curl\_easy\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3555).
+
+<a id="reading-figure-4"></a>
+
+![Handle подготавливается до transfer](images/http-4.ru.svg)
+
+Создание handle само по себе не отправляет request.
+
+<a id="reading-example-http-transfer"></a>
+
+### Выполнить настроенный transfer
+
+transfer — easy handle с URL, timeout и write callback. Callback context и output storage остаются живыми на время perform и последующего cleanup.
+
+```lmx
+net\curl\curl_easy_perform(transfer)
+```
+
+Этот interface блокирует caller до результата. CURLcode описывает transfer status; HTTP status и ожидаемое содержимое response проверяются отдельно.
+
+Пример и операции: [net\\curl\\curl\_easy\_perform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3561).
+
+<a id="reading-figure-5"></a>
+
+![Один response проходит три проверки](images/http-5.ru.svg)
+
+Три проверки могут дать разные ответы на вопрос об успехе.
+
+## Повтор должен учитывать уже выполненную работу
+
+Timeout означает предел ожидания, а не доказательство, что server ничего не сделал. Idempotency — свойство, при котором повтор той же операции не создаёт дополнительного эффекта после первого выполнения. Чтение resource и создание новой покупки имеют разные требования к retry. Для streams также проверяют полноту body и правила redirects, переходов на другой URL. Эти сведения объясняют, почему network error нельзя обрабатывать одним безусловным повтором.
+
+<a id="reading-example-http-cleanup"></a>
+
+### Освободить завершённый transfer
+
+perform завершился и status сохранён. Callback context ещё жив: cleanup тоже может вызвать callbacks.
+
+```lmx
+net\curl\curl_easy_cleanup(transfer)
+```
+
+Cleanup освобождает handle. Полученные application data имеют свой ownership: их сохраняют или освобождают согласно write callback contract.
+
+Пример и операции: [net\\curl\\curl\_easy\_cleanup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3551).
+
+<a id="reading-figure-6"></a>
+
+![Handle и полученные bytes имеют разных owners](images/http-6.ru.svg)
+
+Write callback задаёт, где хранятся data и кто отвечает за их lifetime.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -900,6 +981,10 @@ HTTPS соединяет HTTP с защищённым транспортом; с
 
 2. HTTP — перевод [В обычном сценарии web browser выступает client, а…](https://en.wikipedia.org/wiki/HTTP#:~:text=In%20a%20common%20scenario%2C%20a%20web%20browser%20acts%20as%20the%20client).
 
+<a id="reading-source-3"></a>
+
+3. libcurl — curl\_easy\_perform — перевод [Функция возвращает CURLcode, обозначающий успех или ошибку…](https://curl.se/libcurl/c/curl_easy_perform.html#description).
+
 <details>
 <summary>Связанные материалы (193)</summary>
 
@@ -1101,5 +1186,7 @@ HTTPS соединяет HTTP с защищённым транспортом; с
 
 
 Wikipedia contributors: [HTTP — авторы и история изменений](https://en.wikipedia.org/wiki/HTTP?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Daniel Stenberg and curl contributors: [libcurl — curl\_easy\_perform](https://curl.se/libcurl/c/curl_easy_perform.html). [Условия источника](https://curl.se/docs/copyright.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -1,6 +1,8 @@
 """Check routing, complete source retention and repeatable reference conversion."""
 import gzip
+import hashlib
 import json
+from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
@@ -106,6 +108,119 @@ class ReadingCollectionTests(unittest.TestCase):
     def collect(self, **options):
         return reading.collect_reading_contexts(self.project, records=self.records,
                                                 taxonomy=self.taxonomy, **options)
+
+    def published_history(self):
+        """Two concepts used to share one leaf in both reference views."""
+        self.records['capi_release']['external_references'][1]['topic'] = 'release'
+        self.taxonomy['source_topic_to_leaf']['release'] = 'memory'
+        for language in ('en', 'ru'):
+            path = self.project / ('html/operators/demo.' + language + '.md')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            lines = ['# Demo operators', '']
+            for value in self.records.values():
+                full = method_help.reader_document(value, language, False)
+                label = 'Полная справка' if language == 'ru' else 'Full method reference'
+                lines += ['- `' + value['symbol'] + '`', '',
+                          '  [' + label + '](../../' + full + '#' + value['help_anchor'] + ').', '',
+                          '  ' + method_help.render_reference_sources(value['external_references'], language), '']
+            path.write_text('\n'.join(lines))
+        before = self.collect()
+        for name, text in reading.prepare_reading_replacements(
+                self.project, records=self.records, taxonomy=self.taxonomy).items():
+            (self.project / name).write_text(text)
+        outputs = {}
+        for leaf in self.taxonomy['leaves']:
+            for language in ('en', 'ru'):
+                name = reading.topic_document(leaf['id'], language)
+                path = self.project / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('# ' + leaf['title_' + language] + '\n\n```text\n# A literal, not a title\n```\n')
+                outputs[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        receipt = self.project / 'docs/core_catalog/reading/generation.json'
+        receipt.parent.mkdir(parents=True, exist_ok=True)
+        receipt.write_text(json.dumps({'outputs': outputs}))
+        self.taxonomy['leaves'][0]['title_en'] = 'How storage grows'
+        self.taxonomy['leaves'][0]['title_ru'] = 'Как растёт хранилище'
+        self.taxonomy['source_topic_to_leaf']['release'] = 'games'
+        self.taxonomy = reading.validate_reading_topics(self.taxonomy)
+        return before
+
+    def test_renamed_and_split_topics_migrate_only_through_recorded_origins(self):
+        before = self.published_history()
+        with self.assertRaisesRegex(ValueError, 'differs from the taxonomy'):
+            self.collect(previous=before)
+        allowed = reading.previous_reading_links(self.project, before)
+        self.assertEqual(len(allowed), 8)
+        # A partially updated tree accepts current rows and exact prior rows.
+        projected = reading.attach_reading_topics(self.records, self.taxonomy)
+        old = allowed[('en', 'docs/core_catalog/bindings/help/demo_library.md', 'method-capi_allocate')]
+        path = self.project / 'docs/core_catalog/bindings/help/demo_library.md'
+        path.write_text(path.read_text().replace(old, reading.render_reading_link(projected['capi_allocate']), 1))
+        after = self.collect(previous=before, previous_links=allowed)
+        for language in ('en', 'ru'):
+            for leaf, name in [('memory', 'allocate'), ('games', 'release')]:
+                origins = after['leaves'][leaf]['origins'][language]
+                self.assertEqual(len(origins), 2)
+                self.assertEqual({row['label'] for row in origins}, {'demo\\' + name})
+            self.assertEqual(after['leaves']['memory']['sources'][language],
+                             before['leaves']['memory']['sources'][language])
+        replacements = reading.prepare_reading_replacements(
+            self.project, records=self.records, taxonomy=self.taxonomy, previous_links=allowed)
+        for name, text in replacements.items():
+            (self.project / name).write_text(text)
+            if name.startswith('html/operators/'):
+                self.assertIn('  <a id="reading-method-capi_release"></a>\n\n  [', text)
+        self.assertEqual(self.collect(previous=after), after)
+        self.assertEqual(reading.prepare_reading_replacements(
+            self.project, records=self.records, taxonomy=self.taxonomy), replacements)
+
+    def test_prior_permission_does_not_cover_another_origin_or_a_changed_link(self):
+        before = self.published_history()
+        allowed = reading.previous_reading_links(self.project, before)
+        key = ('en', 'docs/core_catalog/bindings/help/demo_library.md', 'method-capi_allocate')
+        path = self.project / key[1]
+        original = path.read_text()
+        old = allowed[key]
+        variants = [old.replace('How programs', 'Why programs'),
+                    old.replace('memory.en.md', 'games.en.md'),
+                    old.replace('lang=en', 'lang=ru'),
+                    old[:-1] + '#unreviewed)', old[:-1] + '&extra=yes)']
+        for changed in variants:
+            path.write_text(original.replace(old, changed, 1))
+            with self.assertRaisesRegex(ValueError, 'differs from the taxonomy'):
+                self.collect(previous=before, previous_links=allowed)
+        path.write_text(original)
+        del allowed[key]
+        with self.assertRaisesRegex(ValueError, 'differs from the taxonomy'):
+            self.collect(previous=before, previous_links=allowed)
+
+    def test_prior_titles_are_unambiguous_and_legacy_pages_are_pinned(self):
+        before = self.published_history()
+        expected = reading.previous_reading_links(self.project, before)
+        changed = deepcopy(before)
+        changed['leaves']['games']['origins']['en'].append(changed['leaves']['memory']['origins']['en'][0])
+        with self.assertRaisesRegex(ValueError, 'Duplicate retained reading origin'):
+            reading.previous_reading_links(self.project, changed)
+        changed = deepcopy(before)
+        changed['leaves']['memory']['reading_topic']['id'] = 'games'
+        with self.assertRaisesRegex(ValueError, 'Invalid retained reading-topic snapshot'):
+            reading.previous_reading_links(self.project, changed)
+        legacy = deepcopy(before)
+        for leaf in legacy['leaves'].values():
+            leaf.pop('reading_topic')
+        self.assertEqual(reading.previous_reading_links(self.project, legacy), expected)
+        page = self.project / 'html/reading/memory.en.md'
+        page.write_text(page.read_text().replace('How programs', 'Manually changed'))
+        self.assertEqual(reading.previous_reading_links(self.project, before), expected)
+        with self.assertRaisesRegex(ValueError, 'generation receipt'):
+            reading.previous_reading_links(self.project, legacy)
+        page.write_text(page.read_text() + '\n# An ambiguous second title\n')
+        receipt = self.project / 'docs/core_catalog/reading/generation.json'
+        data = json.loads(receipt.read_text())
+        data['outputs']['html/reading/memory.en.md'] = hashlib.sha256(page.read_bytes()).hexdigest()
+        receipt.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, 'unambiguous H1'):
+            reading.previous_reading_links(self.project, legacy)
 
     def test_all_origins_sources_and_labels_survive_the_conversion_round_trip(self):
         before = self.collect()

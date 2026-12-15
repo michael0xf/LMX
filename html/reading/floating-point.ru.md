@@ -481,6 +481,8 @@ Floating-point — запись числа со значащей частью и
 
 Significand хранит значащие цифры, exponent задаёт степень основания. При больших величинах соседние представимые числа дальше друг от друга. Поэтому небольшая прибавка иногда не меняет сохранённое значение. IEEE 754 описывает форматы и правила арифметики, включая специальные значения. Разрядность влияет и на диапазон, и на точность, а не только на размер в памяти.
 
+<a id="reading-figure-1"></a>
+
 ![Из чего состоит запись](images/floating-point-1.ru.svg)
 
 Части формата отвечают за знак, масштаб и значащие цифры; конкретные размеры зависят от формата.
@@ -499,6 +501,8 @@ Significand хранит значащие цифры, exponent задаёт ст
 <a id="reading-connection-optimization"></a>
 
 При [optimization](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-content) округление и масштаб параметров могут менять оценку того, стал ли следующий шаг лучше.
+
+<a id="reading-figure-2"></a>
 
 ![Неравномерная сетка чисел](images/floating-point-2.ru.svg)
 
@@ -519,9 +523,100 @@ Decimal arithmetic удобно отражает десятичные велич
 
 Когда нужна точность целого результата, [big integers](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) предлагают другую модель: число частей растёт вместо округления значащих цифр.
 
+<a id="reading-figure-3"></a>
+
 ![Fixed-point задаёт постоянный шаг](images/floating-point-3.ru.svg)
 
 При fixed-point со scale 100 integer 1234 означает 12.34. Прибавление единицы к хранимому integer всегда меняет значение на 0.01; постоянный шаг не отменяет ограничения диапазона и правил преобразования.
+
+<a id="reading-example-floating-point-lmx-1"></a>
+
+### Половина ULP теряется с флагом
+
+SoftFloat: mode и flags сохранены, flags очищены, выбран ties-to-even; a и b — binary64 values.
+
+```lmx
+a\v := 0x3ff0000000000000
+b\v := 0x3ca0000000000000
+sum := number\float\f64_add(a b)
+Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
+SoftFloatNative\setRoundingMode(old_mode)
+SoftFloatNative\setExceptionFlags(old_flags)
+```
+
+ULP — шаг между соседними значениями; 1 + 2⁻⁵³ округляется к 1 с Inexact.
+
+Пример и операции: [more\_science\_ieee\_addition\_flags.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=ru#line-17) · [number\\float\\f64\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13581).
+
+<a id="reading-figure-4"></a>
+
+![Половина ULP теряется с флагом](images/floating-point-4.ru.svg)
+
+ULP — шаг между соседними значениями; 1 + 2⁻⁵³ округляется к 1 с Inexact.
+
+## Половина шага требует правила
+
+В binary64 рядом с 1 следующее representable value находится на расстоянии 2⁻⁵². Прибавление 2⁻⁵³ попадает ровно посередине. Round-to-nearest, ties-to-even выбирает ближайшее значение, а при равенстве — вариант с чётным последним bit. SoftFloat-пример получает 1 и устанавливает inexact flag: вычисление завершилось, но точный математический результат не представим.
+
+<a id="reading-quote-3"></a>
+
+> Округление к ближайшему; при равенстве — к чётному
+
+перевод [Округление к ближайшему; при равенстве — к чётному…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+
+
+<a id="reading-example-floating-point-lmx-2"></a>
+
+### 1.5 помещается в binary16 точно
+
+fp16 adapter преобразует значение, не переинтерпретирует случайные bytes.
+
+```lmx
+stored :uint16_t number\float\fp16_ieee_from_fp32_value(1.5)
+restored :float number\float\fp16_ieee_to_fp32_value(stored)
+Standard\assert(stored = 0x3E00)
+Standard\assert(restored = 1.5)
+```
+
+Hex 0x3E00 представляет 1.5; не все float values переживут conversion точно.
+
+Пример и операции: [more\_science\_half\_precision\_storage.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=ru#line-7) · [number\\float\\fp16\_ieee\_from\_fp32\_value](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12929) · [number\\float\\fp16\_ieee\_to\_fp32\_value](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12977).
+
+<a id="reading-figure-5"></a>
+
+![1.5 помещается в binary16 точно](images/floating-point-5.ru.svg)
+
+Hex 0x3E00 представляет 1.5; не все float values переживут conversion точно.
+
+## Binary, decimal и fixed-point выбирают разную сетку
+
+Half precision, 16-bit floating point, уменьшает storage ценой диапазона и точности; 1.5 всё же представляется точно. Decimal arithmetic сохраняет десятичные доли вроде 0.10 + 0.20 = 0.30 при подходящем precision. Fixed-point использует постоянный масштаб integer, например Q16.16. Ни один вариант не отменяет ограничения диапазона: сначала выбирают нужную сетку значений, затем правила rounding и overflow.
+
+<a id="reading-example-floating-point-lmx-3"></a>
+
+### Сложить decimal fractions
+
+ctx и decDouble a, b, total объявлены; text имеет 25 bytes.
+
+```lmx
+number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+number\decimal\decDoubleFromString(@a "0.10" @ctx)
+number\decimal\decDoubleFromString(@b "0.20" @ctx)
+number\decimal\decDoubleAdd(@total @a @b @ctx)
+number\decimal\decDoubleToString(@total @text[0])
+Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
+Standard\assert(ctx\status = 0)
+```
+
+Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
+
+Пример и операции: [more\_science\_decimal\_invoice.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=ru#line-10) · [number\\decimal\\decContextDefault](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4200) · [number\\decimal\\decDoubleFromString](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4278) · [number\\decimal\\decDoubleAdd](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4443) · [number\\decimal\\decDoubleToString](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3690).
+
+<a id="reading-figure-6"></a>
+
+![Сложить decimal fractions](images/floating-point-6.ru.svg)
+
+Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2603,6 +2698,10 @@ Decimal arithmetic удобно отражает десятичные велич
 
 2. Floating-point arithmetic — перевод [Floating-point operations, например сложение и деление, приближают соответствующие…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. SoftFloat: rounding modes — перевод [Округление к ближайшему; при равенстве — к чётному…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+
 <details>
 <summary>Связанные материалы (463)</summary>
 
@@ -3074,5 +3173,7 @@ Decimal arithmetic удобно отражает десятичные велич
 
 
 Wikipedia contributors: [Floating-point arithmetic — авторы и история изменений](https://en.wikipedia.org/wiki/Floating-point_arithmetic?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+John R. Hauser: [SoftFloat: rounding modes](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html). [Условия источника](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

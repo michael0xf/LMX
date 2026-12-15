@@ -6,13 +6,13 @@
 
 # Занимательное чтение
 
-Начните с интересной задачи или выберите знакомое понятие. В каждой теме есть объяснения, рисунки и выдержки из источников. Сюда же ведут ссылки из полной справки: это одни и те же страницы, которые связывают общий рассказ с конкретными функциями.
+Начните с интересной задачи или выберите знакомое понятие. В каждой теме есть объяснения, рисунки, короткие примеры LMX и выдержки из источников. Сюда же ведут ссылки из полной справки: это одни и те же страницы, которые связывают общий рассказ с конкретными функциями.
 
 <a id="reading-systems"></a>
 
 ## Программа, память и исполнение
 
-![Memory: блоки данных и свободные ячейки](images/index-systems.svg)
+![Array: у каждого элемента есть номер](images/index-systems.ru.svg)
 
 <a id="reading-systems-runtime"></a>
 
@@ -40,7 +40,7 @@
 
 ## Текст, документы и форматы
 
-![Страница с текстом, vector graphics и маленьким изображением](images/index-text.svg)
+![Границы полей в binary message](images/index-text.ru.svg)
 
 <a id="reading-text-characters"></a>
 
@@ -71,7 +71,7 @@
 
 ## Хранение, упаковка и поиск
 
-![Archive: файлы внутри коробки с застёжкой](images/index-data.svg)
+![Чтение dataset отдельными chunks](images/index-data.ru.svg)
 
 <a id="reading-data-packing"></a>
 
@@ -100,7 +100,7 @@
 
 ## Сети и защищённая связь
 
-![MQTT: sensor отправляет сообщение через broker](images/index-networks.svg)
+![Одинаковые данные дают одинаковый digest](images/index-networks.ru.svg)
 
 <a id="reading-networks-transport"></a>
 
@@ -132,13 +132,14 @@
 
 ## Изображения, интерфейсы и игры
 
-![Tile map: игровой остров из повторяющихся клеток](images/index-graphics.svg)
+![Изображение складывается из pixels](images/index-graphics.ru.svg)
 
 <a id="reading-graphics-pictures"></a>
 
 ### Пиксели и формы
 
 - [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
+- [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 - [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 - [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
@@ -164,14 +165,14 @@
 
 ## Звук, сигналы и передача
 
-![Клавиши, нота и звук из динамика](images/index-signals.svg)
+![Волна и её samples](images/index-signals.ru.svg)
 
 <a id="reading-signals-audio"></a>
 
 ### Цифровой звук
 
 - [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
-- [Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+- [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 - [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 <a id="reading-signals-processing"></a>
@@ -191,7 +192,7 @@
 
 ## Числа и вычислительные методы
 
-![Spline: плавная кривая и точки управления](images/index-math.svg)
+![Части большого числа](images/index-math.ru.svg)
 
 <a id="reading-math-representation"></a>
 
@@ -221,7 +222,7 @@
 
 ## Измерения, пространство и обучение
 
-![Телескоп, Земля и наблюдаемая звезда](images/index-science.svg)
+![Путь по поверхности планеты](images/index-science.ru.svg)
 
 <a id="reading-science-earth"></a>
 
@@ -256,23 +257,23 @@
 
 Источники, переводы и права
 
-Персонажи на рисунках взяты из трёх коллекций Kenney:
+Персонажи, планеты и маленькие детали на рисунках — из коллекций Kenney:
 
-- [Monster Builder Pack](https://kenney-assets.itch.io/monster-builder-pack) — добрые фантастические существа из готовых деталей.
-- [Animal Pack Redux](https://opengameart.org/content/animal-pack-redux) — маленькие животные.
-- [Jumper Pack](https://opengameart.org/content/jumper-pack) — кролики в разных позах.
+- [Monster Builder Pack](https://kenney-assets.itch.io/monster-builder-pack) — добрые инопланетные существа из оригинальных деталей.
+- [Jumper Pack](https://opengameart.org/content/jumper-pack) — маленькие летающие гости и другие фантастические персонажи.
+- [Planets](https://kenney-assets.itch.io/planets) — планеты и детали для новых маленьких миров.
+- [Splat Pack](https://kenney-assets.itch.io/splat-pack) — мягкие цветные пятна и фантастические формы.
 
 Другие бесплатные коллекции, сохранённые для следующих иллюстраций:
 
 - [Foliage Pack](https://opengameart.org/content/foliage-pack-100x) — Kenney; деревья, кусты и времена года.
-- [Planets](https://kenney-assets.itch.io/planets) — Kenney; планеты и детали для космических сцен.
 - [Simple Fruits](https://opengameart.org/content/simple-fruits) — Bluerobin2; простые цветные фрукты.
 - [Boardgame Pack](https://opengameart.org/content/boardgame-pack) — Kenney; кости, фишки и карты.
 - [Isometric City](https://opengameart.org/content/isometric-city) — Kenney; город, дороги, деревья и остановки.
 - [Open Peeps](https://www.openpeeps.com/) — Pablo Stanley; люди: лица, позы и одежда.
 - [Open Doodles](https://www.opendoodles.com/) — Pablo Stanley; люди, чтение и повседневные занятия.
 
-Все перечисленные коллекции опубликованы по [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Персонажи уменьшены; существа Monster Builder собраны из исходных деталей.
+Все перечисленные коллекции опубликованы по [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Изображения уменьшены; существа и дополнительные миры собраны из исходных деталей, пятна перекрашены.
 
 Шрифты: [Nunito Black (weight 1000)](https://github.com/google/fonts/tree/main/ofl/nunito) — [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/); [DejaVu Sans (symbol subset)](https://dejavu-fonts.github.io/) — [Bitstream Vera / DejaVu](https://dejavu-fonts.github.io/License.html). Эти лицензии относятся к самим шрифтам; рисунки содержат необходимые наборы символов.
 

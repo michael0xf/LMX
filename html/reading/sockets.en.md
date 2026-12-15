@@ -531,6 +531,8 @@ An IP address helps locate a network host, a port identifies a service endpoint,
 
 A name often needs resolution to a [network address](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-content) before connecting; successful lookup does not prove service availability.
 
+<a id="reading-figure-1"></a>
+
 ![Sockets connect programs](images/sockets-1.en.svg)
 
 The application defines message meaning on top of transport communication.
@@ -551,6 +553,8 @@ TCP presents an ordered byte stream: the sender’s write boundaries need not ma
 <a id="reading-connection-binary-messages"></a>
 
 [Binary message formats](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-content) define how received bytes become a complete record and its fields.
+
+<a id="reading-figure-2"></a>
 
 ![TCP reads do not define message boundaries](images/sockets-2.en.svg)
 
@@ -577,9 +581,86 @@ Buffers are finite. When the receiver falls behind, sending may slow down or req
 
 Protected exchange adds [SSH](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-content) checks to byte transport: channel encryption and peer identity verification.
 
+<a id="reading-figure-3"></a>
+
 ![A full buffer can make the sender wait](images/sockets-3.en.svg)
 
 The upper buffer is almost full; the lower one has no free slots. When the selected API reports that readiness must be awaited, the sender retains the remaining data and resumes later: slow reading limits write progress.
+
+## The chosen layer defines message boundaries
+
+TCP supplies an ordered byte stream: one write need not correspond to one read. UDP preserves datagram boundaries without promising delivery or order. Reliable UDP libraries such as ENet add selected guarantees above UDP. lwIP is a network stack for constrained systems, an implementation of networking protocols; it does not turn TCP bytes into application messages. Those still need application framing. [TCP specification](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+
+<a id="reading-quote-3"></a>
+
+> TCP provides a reliable, in-order, byte-stream service to applications.
+
+[TCP provides a reliable, in-order, byte-stream service to…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+
+
+<a id="reading-example-sockets-service"></a>
+
+### Service transport without waiting
+
+host is an initialized ENet host; event points to a writable ENetEvent. A zero timeout prevents waiting for a new event.
+
+```lmx
+net\enet\enet_host_service(host event 0)
+```
+
+A positive result reports an event, zero means none is ready, and a negative result means failure. Service also advances transport work.
+
+Example and operations: [net\\enet\\enet\_host\_service](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9403).
+
+<a id="reading-figure-4"></a>
+
+![Service reports event readiness](images/sockets-4.en.svg)
+
+Check a negative result separately as an error; a zero timeout does not stop the transport.
+
+<a id="reading-example-sockets-packet"></a>
+
+### Build one application message
+
+payload contains the four bytes PING. Flags 0 select an ordinary packet without the reliable flag.
+
+```lmx
+net\enet\enet_packet_create(payload 4 0)
+```
+
+A checked non-null result is a packet. The library defines this message boundary; an arbitrary TCP stream does not inherit it.
+
+Example and operations: [net\\enet\\enet\_packet\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9413).
+
+<a id="reading-figure-5"></a>
+
+![One ENet packet contains four bytes](images/sockets-5.en.svg)
+
+This example does not request reliable delivery.
+
+## Queuing does not mean delivery
+
+A send operation may merely accept bytes into a local queue. Remote delivery and application acknowledgement, confirmation of processing, occur later and at different layers. An event-based library must continue servicing transport after sending. Define when a buffer is transferred to the library, when it can be reused and what failure means; these rules connect ownership to actual message progress.
+
+<a id="reading-example-sockets-send"></a>
+
+### Queue a packet on a channel
+
+peer is a connected ENet peer; packet is a successfully created packet not yet transferred to another owner.
+
+```lmx
+net\enet\enet_peer_send(peer 0 packet)
+```
+
+On success ENet takes packet ownership. On failure the caller remains responsible. Subsequent service calls advance the queue.
+
+Example and operations: [net\\enet\\enet\_peer\_send](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9432).
+
+<a id="reading-figure-6"></a>
+
+![Ownership changes only on success](images/sockets-6.en.svg)
+
+Successful queuing does not confirm processing by the receiver.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1959,6 +2040,10 @@ Sources, translations and rights
 
 2. Network socket — [transport protocol, IP address, and port number…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
 
+<a id="reading-source-3"></a>
+
+3. RFC 9293 — Key TCP Concepts — [TCP provides a reliable, in-order, byte-stream service to…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+
 <details>
 <summary>Related materials (509)</summary>
 
@@ -2476,5 +2561,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Network socket — contributors and revision history](https://en.wikipedia.org/wiki/Network_socket?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Wesley Eddy, editor; IETF: [RFC 9293 — Key TCP Concepts](https://www.rfc-editor.org/rfc/rfc9293.html). [Source terms](https://trustee.ietf.org/license-info/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

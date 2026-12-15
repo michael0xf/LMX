@@ -247,6 +247,8 @@ A shell parses an entered line and launches a program with arguments. Quoting, s
 
 Standard input and output are [library contracts](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content), distinct from a particular terminal's capabilities.
 
+<a id="reading-figure-2"></a>
+
 ![Input and display](images/terminal-2.en.svg)
 
 Terminal work alternates command input and displayed responses; some applications update continuously.
@@ -263,6 +265,8 @@ A CLI expresses requests as textual commands; the visible terminal is part of a 
 ## Output may feed another program
 
 Standard input, output and error streams let programs connect. One emits data, another consumes it, while diagnostics can travel separately. Machine-readable output needs a stable format. Colours and cursor movement may suit an interactive screen but interfere with processing saved text or a pipeline’s output.
+
+<a id="reading-figure-1"></a>
 
 ![Connecting programs](images/terminal-1.en.svg)
 
@@ -285,9 +289,97 @@ A terminal emulator interprets escape sequences, control instructions embedded i
 
 Correct terminal text handling needs [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) conventions rather than byte counting alone.
 
+<a id="reading-figure-3"></a>
+
 ![The cursor changes where the next character goes](images/terminal-3.en.svg)
 
 The cursor is already at the first cell of the line. Receiving Z makes the emulator replace that cell while preserving b and c: the visible result depends on current screen state as well as stream bytes.
+
+<a id="reading-example-terminal-lmx-1"></a>
+
+### Five bytes change the screen
+
+The terminal has two rows and eight columns.
+
+```lmx
+terminal :@ui\terminal\libvterm\VTerm ui\terminal\libvterm\vterm_new(2 8)
+Standard\assert(terminal != 0)
+screen :@ui\terminal\libvterm\VTermScreen ui\terminal\libvterm\vterm_obtain_screen(terminal)
+ui\terminal\libvterm\vterm_screen_reset(screen 1)
+Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+```
+
+abc, carriage return and X leave Xbc on the first row.
+
+Example and operations: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en#line-7) · [ui\\terminal\\libvterm\\vterm\_new](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12277) · [ui\\terminal\\libvterm\\vterm\_obtain\_screen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12930) · [ui\\terminal\\libvterm\\vterm\_screen\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12413) · [ui\\terminal\\libvterm\\vterm\_input\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12611).
+
+<a id="reading-figure-4"></a>
+
+![Five bytes change the screen](images/terminal-4.en.svg)
+
+abc, carriage return and X leave Xbc on the first row.
+
+## Carriage return changes where text is written
+
+In a 2 × 8 terminal, `abcX` leaves `Xbc`. Carriage return, the control character ``, returns the cursor to the start of the row; it neither clears that row nor moves down. A terminal emulator retains both cells and a cursor. Inspect the resulting screen state: the number of input bytes is not the number of visible characters.
+
+<a id="reading-quote-3"></a>
+
+> An abstract library implementation of a VT220/xterm/ECMA-48 terminal emulator.
+
+[An abstract library implementation of a VT220/xterm/ECMA-48 terminal…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+
+
+<a id="reading-example-terminal-lmx-2"></a>
+
+### The cursor stops after X
+
+The terminal state follows the previous abc\rX write.
+
+```lmx
+cursor :ui\terminal\libvterm\VTermPos
+ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+Standard\assert(cursor\row = 0 && cursor\col = 1)
+ui\terminal\libvterm\vterm_free(terminal)
+```
+
+The cursor is at row zero, column one, where the next write begins.
+
+Example and operations: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en#line-21) · [ui\\terminal\\libvterm\\vterm\_state\_get\_cursorpos](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12899) · [ui\\terminal\\libvterm\\vterm\_obtain\_state](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12939) · [ui\\terminal\\libvterm\\vterm\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12947).
+
+<a id="reading-figure-5"></a>
+
+![The cursor stops after X](images/terminal-5.en.svg)
+
+The cursor is at row zero, column one, where the next write begins.
+
+## UTF-8 positions and screen columns differ
+
+In `Aé猫`, UTF-8 code points begin at byte offsets 0, 1 and 3, ending at 6. An offset is a byte displacement, useful for buffer access, but it does not determine screen width. Combining marks may attach to a preceding glyph, and some symbols occupy two columns. UTF-8 traversal, grapheme-cluster editing and terminal-width measurement are related but distinct operations.
+
+<a id="reading-example-terminal-lmx-3"></a>
+
+### Follow UTF-8 boundaries
+
+The string contains Latin A, é and 猫.
+
+```lmx
+text :[]char "Aé猫"
+Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
+Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
+Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
+Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
+```
+
+Offsets 0 → 1 → 3 → 6 account for different code-point byte lengths.
+
+Example and operations: [more\_systems\_isocline\_utf8\_positions.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=en#line-7) · [ui\\terminal\\isocline\\ic\_next\_char](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11188).
+
+<a id="reading-figure-6"></a>
+
+![Follow UTF-8 boundaries](images/terminal-6.en.svg)
+
+Offsets 0 → 1 → 3 → 6 account for different code-point byte lengths.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -631,6 +723,10 @@ Sources, translations and rights
 
 2. Command-line interface — [Most command-line interpreters support scripting, to various extents…](https://en.wikipedia.org/w/index.php?title=Command-line_interface&oldid=1391574770#Scripting).
 
+<a id="reading-source-3"></a>
+
+3. libvterm — [An abstract library implementation of a VT220/xterm/ECMA-48 terminal…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
+
 <details>
 <summary>Related materials (225)</summary>
 
@@ -864,5 +960,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Command-line interface — contributors and revision history](https://en.wikipedia.org/wiki/Command-line_interface?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Paul Evans (LeoNerd): [libvterm](https://www.leonerd.org.uk/code/libvterm/). [Source terms](https://www.leonerd.org.uk/code/libvterm/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

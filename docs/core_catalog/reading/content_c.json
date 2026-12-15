@@ -1,0 +1,1164 @@
+{
+  "schema_version": 1,
+  "topics": {
+    "video-frames": {
+      "intro": {
+        "ru": "Маленькая планета прокатывается по экрану. Чтобы её движение получилось плавным, player должен восстановить картинки, сохранить их зависимости и показать каждую вовремя. Проследим этот путь от bytes в файле до pixels на экране.",
+        "en": "A little planet rolls across the screen. Smooth motion requires the player to reconstruct pictures, preserve their dependencies and present each one on time. Follow that route from bytes in a file to pixels on the screen."
+      },
+      "sections": [
+        {
+          "heading": {
+            "ru": "Frame, frame rate и время",
+            "en": "Frames, frame rate and time"
+          },
+          "body": {
+            "ru": "Frame — одна картинка video, а frame rate — число таких картинок в секунду. При постоянных 25 fps соседние моменты показа разделены 40 ms. Decoder восстанавливает картинки из сжатых данных и может готовить их заранее: скорость его работы отличается от темпа показа. Presentation timestamp, или PTS, указывает, когда показать конкретный frame на общей шкале времени. При переменном frame rate промежутки могут различаться; формула 1 / fps этого не описывает. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp).",
+            "en": "A frame is one video picture; frame rate counts those pictures per second. At a constant 25 fps, presentation times are 40 ms apart. A decoder reconstructs pictures from compressed data and may prepare them early: decoding speed differs from presentation cadence. A presentation timestamp, or PTS, places a frame on the shared playback timeline. With variable frame rate, the intervals may differ; 1 / fps does not describe those individual intervals. [WebCodecs: timestamp](https://www.w3.org/TR/webcodecs/#dom-videoframe-timestamp)."
+          }
+        },
+        {
+          "heading": {
+            "ru": "Reference frame: переиспользовать знакомое",
+            "en": "Reference frames: reuse what is already known"
+          },
+          "body": {
+            "ru": "Codec задаёт способ кодировать и восстанавливать media. Соседние картинки часто похожи, поэтому video codec может предсказать участок новой картинки по reference frame — уже восстановленной опорной картинке. Motion vector указывает смещение нужного участка; residual хранит оставшуюся разницу. Если предсказано 24, а восстановленный residual равен +1, получится 25. Это схема одного значения, не весь алгоритм codec. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286). Иногда reference расположен позже по времени показа: его восстанавливают заранее. В примере MPEG I-frame восстанавливается самостоятельно, P-frame использует прошлую опору, B-frame может использовать обе стороны. Тогда display order I0, B1, B2, P3 отличается от decode order I0, P3, B1, B2. Эти буквы и ограничения зависят от конкретного codec; принцип зависимости остаётся. [Matroska: coding order](https://www.matroska.org/technical/notes.html#cluster-blocks).",
+            "en": "A codec defines how media is encoded and reconstructed. Neighbouring pictures often resemble each other, so a video codec can predict part of a new picture from a reference frame, an already reconstructed picture. A motion vector locates the displaced region; a residual supplies the remaining difference. A prediction of 24 plus a reconstructed residual of +1 produces 25. This models one value, not an entire codec. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286). A reference may be later in presentation time, so it must be decoded early. In this MPEG example, an I-frame is independently coded, a P-frame uses an earlier reference, and a B-frame may use both directions. Display order I0, B1, B2, P3 therefore differs from decode order I0, P3, B1, B2. Those letter categories and constraints depend on the codec. [Matroska: coding order](https://www.matroska.org/technical/notes.html#cluster-blocks)."
+          }
+        },
+        {
+          "heading": {
+            "ru": "YCbCr: подробности света и цвета",
+            "en": "YCbCr: separate light detail from colour detail"
+          },
+          "body": {
+            "ru": "YCbCr разделяет картинку на Y′, или luma, и два chroma-компонента, Cb и Cr. Luma описывает яркостную составляющую нелинейно представленного RGB, а chroma — цветовые различия. В схеме 4:2:0 на участок 2 × 2 приходится четыре luma samples и по одному Cb и Cr: всего шесть значений вместо двенадцати RGB-компонентов. Так уменьшается цветовая детализация. Для вывода нужны conversion и правила диапазона значений. В PL_MPEG Cb = Cr = 128 дают нейтральные цвета; Y = 16 и 235 превращаются в чёрный и почти белый. Stride — расстояние в bytes между началами соседних строк результата. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling).",
+            "en": "YCbCr separates a picture into Y′, called luma, and two chroma components, Cb and Cr. Luma describes the brightness-related component of nonlinear RGB; chroma represents colour differences. In 4:2:0, a 2 × 2 region has four luma samples plus one Cb and one Cr: six values rather than twelve RGB components. This reduces colour detail. Display conversion must also respect the value range. In PL_MPEG, Cb = Cr = 128 produces neutral colours, while Y = 16 and 235 becomes black and near-white. Stride is the byte distance between successive output row starts. [Microsoft: YUV sampling](https://learn.microsoft.com/en-us/windows/win32/medfound/recommended-8-bit-yuv-formats-for-video-rendering#yuv-sampling)."
+          }
+        },
+        {
+          "heading": {
+            "ru": "Container хранит вместе, codec восстанавливает",
+            "en": "Containers group streams; codecs reconstruct media"
+          },
+          "body": {
+            "ru": "Container — формат упаковки нескольких streams: например, video, audio и subtitles с их временем и служебными данными. Demuxer разделяет такую упаковку на потоки; decoder затем разбирает сжатые данные своего codec. Это разные этапы. Узнать WebM по заголовку ещё не значит проверить весь файл, найти все tracks или показать первый frame. EBML — структурированная запись элементов, на которой основан WebM; её DocType называет тип документа. Миниатюрный пример ниже проверяет именно этот признак. При выборе библиотеки смотрите дальше расширения файла: PL_MPEG работает с MPEG-1 video и MP2 audio в MPEG-PS; API H.264 относится к другому codec. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container) · [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg).",
+            "en": "A container packages several streams, such as video, audio and subtitles, with timing and other metadata. A demuxer separates those streams; a decoder then interprets the compressed data for its codec. These are separate stages. Recognizing WebM from its header does not validate the whole file, discover every track or display a frame. EBML is the structured element representation underlying WebM; its DocType names the document type. The miniature example below checks that particular identifier. When selecting a library, look beyond a filename extension: PL_MPEG handles MPEG-1 video and MP2 audio in MPEG-PS; an H.264 API concerns a different codec. [Matroska: container](https://www.matroska.org/what_is_matroska.html#what-is-a-container) · [PL_MPEG](https://github.com/phoboslab/pl_mpeg#pl_mpeg)."
+          }
+        },
+        {
+          "heading": {
+            "ru": "Seek: сначала восстановить путь к нужному frame",
+            "en": "Seeking: reconstruct the route to the target frame"
+          },
+          "body": {
+            "ru": "Seek — переход к выбранному моменту. Если нужный frame зависит от предыдущих, начать прямо с него нельзя. Player находит подходящую точку входа, восстанавливает необходимые frames по пути и показывает целевой. Key frame не зависит от других frames при decoding; настройки codec всё равно должны быть известны. Частые точки входа обычно облегчают seek, но могут уменьшать выигрыш от временного сжатия. Buffer — временное хранилище: одни buffers держат входные bytes, другие reference frames или очередь показа. У каждого есть lifetime. В PL_MPEG результат plm_decode_video доступен до следующего такого вызова или уничтожения decoder. Чтобы сохранить картинку дольше, нужно отдельно сохранить её данные. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).",
+            "en": "Seek means moving to a chosen time. If the target frame depends on earlier pictures, decoding cannot start with that frame alone. The player finds a suitable entry point, reconstructs the necessary frames along the way, then presents the target. A key frame does not depend on other frames for decoding, although codec configuration is still required. Frequent entry points usually help seeking but can reduce temporal compression gains. A buffer temporarily holds input bytes, reference pictures or frames awaiting presentation. Each has a lifetime. In PL_MPEG, a plm_decode_video result remains valid until the next such call or decoder destruction. Keeping a picture longer requires preserving its data separately. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424)."
+          }
+        }
+      ],
+      "figures": [
+        {
+          "kind": "scene",
+          "variant": "video_constant_frame_time",
+          "after_section": 0,
+          "title": {
+            "ru": "Три картинки, три момента",
+            "en": "Three pictures, three presentation times"
+          },
+          "labels": {
+            "ru": [
+              "0 ms",
+              "40 ms",
+              "80 ms",
+              "25 fps",
+              "1 / 25 s = 40 ms"
+            ],
+            "en": [
+              "0 ms",
+              "40 ms",
+              "80 ms",
+              "25 fps",
+              "1 / 25 s = 40 ms"
+            ]
+          },
+          "caption": {
+            "ru": "Зелёный объект меняет место между frames. Подписи задают моменты показа при постоянных 25 fps, а не время, затраченное decoder.",
+            "en": "The green object moves between frames. Labels mark presentation times at a constant 25 fps, not time spent decoding."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 105,
+                "label": 3,
+                "width": 700
+              },
+              {
+                "op": "rect",
+                "x": 100,
+                "y": 150,
+                "w": 190,
+                "h": 145,
+                "fill": "blank",
+                "radius": 8
+              },
+              {
+                "op": "line",
+                "x1": 115,
+                "y1": 270,
+                "x2": 275,
+                "y2": 270,
+                "width": 3
+              },
+              {
+                "op": "circle",
+                "x": 145,
+                "y": 230,
+                "r": 22,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 195,
+                "y": 340,
+                "label": 0,
+                "width": 180
+              },
+              {
+                "op": "arrow",
+                "x1": 300,
+                "y1": 220,
+                "x2": 350,
+                "y2": 220
+              },
+              {
+                "op": "rect",
+                "x": 365,
+                "y": 150,
+                "w": 190,
+                "h": 145,
+                "fill": "blank",
+                "radius": 8
+              },
+              {
+                "op": "line",
+                "x1": 380,
+                "y1": 270,
+                "x2": 540,
+                "y2": 270,
+                "width": 3
+              },
+              {
+                "op": "circle",
+                "x": 455,
+                "y": 230,
+                "r": 22,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 340,
+                "label": 1,
+                "width": 180
+              },
+              {
+                "op": "arrow",
+                "x1": 565,
+                "y1": 220,
+                "x2": 615,
+                "y2": 220
+              },
+              {
+                "op": "rect",
+                "x": 630,
+                "y": 150,
+                "w": 190,
+                "h": 145,
+                "fill": "blank",
+                "radius": 8
+              },
+              {
+                "op": "line",
+                "x1": 645,
+                "y1": 270,
+                "x2": 805,
+                "y2": 270,
+                "width": 3
+              },
+              {
+                "op": "circle",
+                "x": 765,
+                "y": 230,
+                "r": 22,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 725,
+                "y": 340,
+                "label": 2,
+                "width": 180
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 400,
+                "label": 4,
+                "width": 700
+              }
+            ]
+          },
+          "example_id": "video-frame-period"
+        },
+        {
+          "kind": "scene",
+          "variant": "video_decode_display_order",
+          "after_section": 1,
+          "title": {
+            "ru": "Восстановить заранее, показать вовремя",
+            "en": "Decode early, present on time"
+          },
+          "labels": {
+            "ru": [
+              "Display order",
+              "Decode order",
+              "I0",
+              "B1",
+              "B2",
+              "P3"
+            ],
+            "en": [
+              "Display order",
+              "Decode order",
+              "I0",
+              "B1",
+              "B2",
+              "P3"
+            ]
+          },
+          "caption": {
+            "ru": "В этой последовательности MPEG оба B-frames используют I0 и P3. Поэтому P3 нужно восстановить раньше B1, хотя показать его следует позже B2.",
+            "en": "In this MPEG sequence, both B-frames use I0 and P3. P3 must therefore be decoded before B1, even though it is presented after B2."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 100,
+                "label": 0,
+                "width": 820
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 290,
+                "label": 1,
+                "width": 820
+              },
+              {
+                "op": "box",
+                "x": 90,
+                "y": 145,
+                "w": 155,
+                "h": 75,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 256,
+                "y1": 182,
+                "x2": 288,
+                "y2": 182
+              },
+              {
+                "op": "box",
+                "x": 300,
+                "y": 145,
+                "w": 155,
+                "h": 75,
+                "label": 3,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 466,
+                "y1": 182,
+                "x2": 498,
+                "y2": 182
+              },
+              {
+                "op": "box",
+                "x": 510,
+                "y": 145,
+                "w": 155,
+                "h": 75,
+                "label": 4,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 676,
+                "y1": 182,
+                "x2": 708,
+                "y2": 182
+              },
+              {
+                "op": "box",
+                "x": 720,
+                "y": 145,
+                "w": 155,
+                "h": 75,
+                "label": 5,
+                "fill": 3
+              },
+              {
+                "op": "box",
+                "x": 90,
+                "y": 335,
+                "w": 155,
+                "h": 75,
+                "label": 2,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 256,
+                "y1": 372,
+                "x2": 288,
+                "y2": 372
+              },
+              {
+                "op": "box",
+                "x": 300,
+                "y": 335,
+                "w": 155,
+                "h": 75,
+                "label": 5,
+                "fill": 3
+              },
+              {
+                "op": "arrow",
+                "x1": 466,
+                "y1": 372,
+                "x2": 498,
+                "y2": 372
+              },
+              {
+                "op": "box",
+                "x": 510,
+                "y": 335,
+                "w": 155,
+                "h": 75,
+                "label": 3,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 676,
+                "y1": 372,
+                "x2": 708,
+                "y2": 372
+              },
+              {
+                "op": "box",
+                "x": 720,
+                "y": 335,
+                "w": 155,
+                "h": 75,
+                "label": 4,
+                "fill": 0
+              }
+            ]
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "video_prediction_residual",
+          "after_section": 1,
+          "title": {
+            "ru": "Предсказание плюс поправка",
+            "en": "Prediction plus a correction"
+          },
+          "labels": {
+            "ru": [
+              "Prediction",
+              "Residual",
+              "Результат",
+              "24",
+              "+1",
+              "25",
+              "Одно восстановленное значение"
+            ],
+            "en": [
+              "Prediction",
+              "Residual",
+              "Result",
+              "24",
+              "+1",
+              "25",
+              "One reconstructed value"
+            ]
+          },
+          "caption": {
+            "ru": "Residual — разница относительно предсказания. Числа иллюстрируют сложение после восстановления residual; motion estimation, transforms и quantization здесь не изображены.",
+            "en": "The residual supplies a difference from the prediction. These numbers illustrate addition after reconstructing the residual; motion estimation, transforms and quantization are not shown."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 160,
+                "y": 130,
+                "label": 0,
+                "width": 230
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 130,
+                "label": 1,
+                "width": 260
+              },
+              {
+                "op": "text",
+                "x": 760,
+                "y": 130,
+                "label": 2,
+                "width": 230
+              },
+              {
+                "op": "box",
+                "x": 80,
+                "y": 190,
+                "w": 160,
+                "h": 100,
+                "label": 3,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 380,
+                "y": 190,
+                "w": 160,
+                "h": 100,
+                "label": 4,
+                "fill": 3
+              },
+              {
+                "op": "box",
+                "x": 680,
+                "y": 190,
+                "w": 160,
+                "h": 100,
+                "label": 5,
+                "fill": 2
+              },
+              {
+                "op": "text",
+                "x": 310,
+                "y": 240,
+                "value": "+",
+                "width": 65,
+                "middle": true
+              },
+              {
+                "op": "text",
+                "x": 610,
+                "y": 240,
+                "value": "=",
+                "width": 65,
+                "middle": true
+              },
+              {
+                "op": "text",
+                "x": 460,
+                "y": 365,
+                "label": 6,
+                "width": 820
+              }
+            ]
+          }
+        },
+        {
+          "kind": "scene",
+          "variant": "video_ycbcr_rgb_samples",
+          "after_section": 2,
+          "title": {
+            "ru": "Четыре Y, один Cb и один Cr",
+            "en": "Four Y samples, one Cb and one Cr"
+          },
+          "labels": {
+            "ru": [
+              "Y: 2 × 2",
+              "Cb",
+              "Cr",
+              "RGB: 2 × 2",
+              "128",
+              "6 входных bytes",
+              "12 выходных bytes"
+            ],
+            "en": [
+              "Y: 2 × 2",
+              "Cb",
+              "Cr",
+              "RGB: 2 × 2",
+              "128",
+              "6 input bytes",
+              "12 output bytes"
+            ]
+          },
+          "caption": {
+            "ru": "Учебный frame 2 × 2 использует 4:2:0 и нейтральный chroma. Справа показано общее значение R = G = B: текущая целочисленная conversion PL_MPEG даёт 0 и 254. Цвет заливки слева различает samples, не изображает их RGB.",
+            "en": "This 2 × 2 teaching frame uses 4:2:0 and neutral chroma. Each right-hand number stands for R = G = B: the current integer PL_MPEG conversion produces 0 and 254. Left-hand fill colours distinguish samples rather than representing their RGB."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 180,
+                "y": 105,
+                "label": 0,
+                "width": 210
+              },
+              {
+                "op": "text",
+                "x": 475,
+                "y": 105,
+                "label": 1,
+                "width": 170
+              },
+              {
+                "op": "text",
+                "x": 475,
+                "y": 290,
+                "label": 2,
+                "width": 170
+              },
+              {
+                "op": "text",
+                "x": 760,
+                "y": 105,
+                "label": 3,
+                "width": 250
+              },
+              {
+                "op": "rect",
+                "x": 90,
+                "y": 150,
+                "w": 92,
+                "h": 92,
+                "fill": "blank",
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 136,
+                "y": 196,
+                "value": "16",
+                "width": 85,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 190,
+                "y": 150,
+                "w": 92,
+                "h": 92,
+                "fill": 1,
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 236,
+                "y": 196,
+                "value": "235",
+                "width": 85,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 90,
+                "y": 250,
+                "w": 92,
+                "h": 92,
+                "fill": "blank",
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 136,
+                "y": 296,
+                "value": "16",
+                "width": 85,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 190,
+                "y": 250,
+                "w": 92,
+                "h": 92,
+                "fill": 1,
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 236,
+                "y": 296,
+                "value": "235",
+                "width": 85,
+                "middle": true
+              },
+              {
+                "op": "box",
+                "x": 415,
+                "y": 150,
+                "w": 120,
+                "h": 85,
+                "label": 4,
+                "fill": 0
+              },
+              {
+                "op": "box",
+                "x": 415,
+                "y": 335,
+                "w": 120,
+                "h": 85,
+                "label": 4,
+                "fill": 3
+              },
+              {
+                "op": "text",
+                "x": 355,
+                "y": 245,
+                "value": "+",
+                "width": 65,
+                "middle": true
+              },
+              {
+                "op": "arrow",
+                "x1": 560,
+                "y1": 245,
+                "x2": 625,
+                "y2": 245
+              },
+              {
+                "op": "rect",
+                "x": 650,
+                "y": 150,
+                "w": 92,
+                "h": 92,
+                "fill": "ink",
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 696,
+                "y": 196,
+                "value": "0",
+                "width": 85,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 750,
+                "y": 150,
+                "w": 92,
+                "h": 92,
+                "fill": "blank",
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 796,
+                "y": 196,
+                "value": "254",
+                "width": 85,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 650,
+                "y": 250,
+                "w": 92,
+                "h": 92,
+                "fill": "ink",
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 696,
+                "y": 296,
+                "value": "0",
+                "width": 85,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 750,
+                "y": 250,
+                "w": 92,
+                "h": 92,
+                "fill": "blank",
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 796,
+                "y": 296,
+                "value": "254",
+                "width": 85,
+                "middle": true
+              },
+              {
+                "op": "text",
+                "x": 185,
+                "y": 430,
+                "label": 5,
+                "width": 290
+              },
+              {
+                "op": "text",
+                "x": 750,
+                "y": 430,
+                "label": 6,
+                "width": 290
+              }
+            ]
+          },
+          "example_id": "video-ycbcr-rgb"
+        },
+        {
+          "kind": "scene",
+          "variant": "video_webm_doctype",
+          "after_section": 3,
+          "title": {
+            "ru": "Что узнаёт проверка WebM",
+            "en": "What a WebM header check discovers"
+          },
+          "labels": {
+            "ru": [
+              "12 bytes: EBML header",
+              "EBML ID",
+              "Размер: 7",
+              "DocType ID + размер",
+              "ASCII: webm",
+              "12 bytes: 1",
+              "4 bytes: 0"
+            ],
+            "en": [
+              "12 bytes: EBML header",
+              "EBML ID",
+              "Size: 7",
+              "DocType ID + size",
+              "ASCII: webm",
+              "12 bytes: 1",
+              "4 bytes: 0"
+            ]
+          },
+          "caption": {
+            "ru": "0x87 кодирует размер payload 7; 0x42 0x82 — ID DocType, 0x84 — длину строки 4. Полный пример позволяет узнать webm. Это ещё не video stream и не проверка всего container.",
+            "en": "0x87 encodes payload size 7; 0x42 0x82 is the DocType ID, and 0x84 gives string length 4. The complete example identifies webm. It is not yet a video stream or validation of a complete container."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 100,
+                "label": 0,
+                "width": 800
+              },
+              {
+                "op": "rect",
+                "x": 65,
+                "y": 155,
+                "w": 205,
+                "h": 80,
+                "fill": 0,
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 167.5,
+                "y": 195,
+                "value": "1A 45 DF A3",
+                "width": 190,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 285,
+                "y": 155,
+                "w": 140,
+                "h": 80,
+                "fill": 1,
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 355.0,
+                "y": 195,
+                "value": "87",
+                "width": 125,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 440,
+                "y": 155,
+                "w": 185,
+                "h": 80,
+                "fill": 2,
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 532.5,
+                "y": 195,
+                "value": "42 82 84",
+                "width": 170,
+                "middle": true
+              },
+              {
+                "op": "rect",
+                "x": 640,
+                "y": 155,
+                "w": 220,
+                "h": 80,
+                "fill": 3,
+                "radius": 8
+              },
+              {
+                "op": "text",
+                "x": 750.0,
+                "y": 195,
+                "value": "77 65 62 6D",
+                "width": 205,
+                "middle": true
+              },
+              {
+                "op": "text",
+                "x": 165,
+                "y": 285,
+                "label": 1,
+                "width": 205
+              },
+              {
+                "op": "text",
+                "x": 355,
+                "y": 285,
+                "label": 2,
+                "width": 150
+              },
+              {
+                "op": "text",
+                "x": 530,
+                "y": 285,
+                "label": 3,
+                "width": 190
+              },
+              {
+                "op": "text",
+                "x": 750,
+                "y": 285,
+                "label": 4,
+                "width": 225
+              },
+              {
+                "op": "arrow",
+                "x1": 750,
+                "y1": 320,
+                "x2": 750,
+                "y2": 370
+              },
+              {
+                "op": "box",
+                "x": 625,
+                "y": 385,
+                "w": 250,
+                "h": 70,
+                "label": 5,
+                "fill": 3
+              },
+              {
+                "op": "box",
+                "x": 80,
+                "y": 385,
+                "w": 425,
+                "h": 70,
+                "label": 6,
+                "fill": 0
+              }
+            ]
+          },
+          "example_id": "video-webm-header"
+        },
+        {
+          "kind": "scene",
+          "variant": "video_seek_decode_path",
+          "after_section": 4,
+          "title": {
+            "ru": "Путь к нужному frame",
+            "en": "Reconstruct the route to a frame"
+          },
+          "labels": {
+            "ru": [
+              "Цель: 80 ms",
+              "Key: 0 ms",
+              "P: 40 ms",
+              "P: 80 ms",
+              "Начать",
+              "Показать"
+            ],
+            "en": [
+              "Target: 80 ms",
+              "Key: 0 ms",
+              "P: 40 ms",
+              "P: 80 ms",
+              "Start",
+              "Present"
+            ]
+          },
+          "caption": {
+            "ru": "В этой простой цепочке каждый P-frame использует предыдущий frame. Для перехода к 80 ms сначала восстанавливаются 0 и 40 ms. Другие codecs и структуры зависимостей могут требовать другого пути.",
+            "en": "In this simple chain, each P-frame uses the previous frame. Seeking to 80 ms first reconstructs the pictures at 0 and 40 ms. Other codecs and dependency structures may require a different route."
+          },
+          "scene": {
+            "width": 920,
+            "height": 500,
+            "elements": [
+              {
+                "op": "text",
+                "x": 460,
+                "y": 100,
+                "label": 0,
+                "width": 780
+              },
+              {
+                "op": "box",
+                "x": 100,
+                "y": 165,
+                "w": 205,
+                "h": 90,
+                "label": 1,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 320,
+                "y1": 210,
+                "x2": 365,
+                "y2": 210
+              },
+              {
+                "op": "box",
+                "x": 380,
+                "y": 165,
+                "w": 205,
+                "h": 90,
+                "label": 2,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 600,
+                "y1": 210,
+                "x2": 645,
+                "y2": 210
+              },
+              {
+                "op": "box",
+                "x": 660,
+                "y": 165,
+                "w": 205,
+                "h": 90,
+                "label": 3,
+                "fill": 0
+              },
+              {
+                "op": "arrow",
+                "x1": 202,
+                "y1": 290,
+                "x2": 202,
+                "y2": 360
+              },
+              {
+                "op": "box",
+                "x": 75,
+                "y": 375,
+                "w": 255,
+                "h": 80,
+                "label": 4,
+                "fill": 2
+              },
+              {
+                "op": "arrow",
+                "x1": 762,
+                "y1": 290,
+                "x2": 762,
+                "y2": 360
+              },
+              {
+                "op": "box",
+                "x": 635,
+                "y": 375,
+                "w": 255,
+                "h": 80,
+                "label": 5,
+                "fill": 3
+              }
+            ]
+          }
+        }
+      ],
+      "quotes": [
+        {
+          "en": "Frames using references SHOULD be stored in “coding order”…",
+          "ru": "Frames со ссылками следует хранить в coding order…",
+          "source_url": "https://www.matroska.org/technical/notes.html#cluster-blocks",
+          "section_anchor": "cluster-blocks",
+          "title": "Matroska — Cluster Blocks",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "Matroska contributors",
+          "rights_url": "https://www.matroska.org/license.html",
+          "checked_at": "2026-12-15",
+          "after_section": 1
+        },
+        {
+          "en": "An encoded chunk that does not depend on any other frames for decoding.",
+          "ru": "Закодированный chunk, который для decoding не зависит от других frames.",
+          "source_url": "https://www.w3.org/TR/webcodecs/#key-chunk",
+          "section_anchor": "key-chunk",
+          "title": "WebCodecs — Key Chunk",
+          "license": "source-terms",
+          "source_kind": "documentation",
+          "author": "W3C Media Working Group",
+          "rights_url": "https://www.w3.org/copyright/software-license-2023/",
+          "checked_at": "2026-12-15",
+          "after_section": 4
+        }
+      ],
+      "examples": [
+        {
+          "id": "video-frame-period",
+          "title": {
+            "ru": "Сколько времени занимает один frame",
+            "en": "How long one frame occupies"
+          },
+          "lead": {
+            "ru": "player — уже открытый PL_MPEG decoder с доступным заголовком video; его создание и проверка результата остаются в окружающем коде. Этот фрагмент вычисляет период постоянного frame rate.",
+            "en": "player is an already opened PL_MPEG decoder with an available video header; creation and result checks belong to the surrounding code. This fragment computes the period of a constant frame rate."
+          },
+          "code": "fps :double video\\pl_mpeg\\plm_get_framerate(player)\nif: fps > 0\n    framePeriod :double 1.0 / fps",
+          "explanation": {
+            "ru": "При fps = 25 получаем framePeriod = 0.04 секунды. Проверка защищает деление от нуля; она не измеряет скорость decoder и не заменяет PTS у video с переменным темпом.",
+            "en": "At fps = 25, framePeriod is 0.04 seconds. The check prevents division by zero; it does not measure decoder speed or replace PTS for variable frame rate video."
+          },
+          "after_section": 0,
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/video.lm2",
+              "symbol": "video\\pl_mpeg\\plm_get_framerate",
+              "line": 3717
+            }
+          ],
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/video.lm2",
+              "symbol": "video\\pl_mpeg\\plm_get_framerate",
+              "line": 3717
+            }
+          ]
+        },
+        {
+          "id": "video-ycbcr-rgb",
+          "title": {
+            "ru": "Две строки RGB из трёх planes",
+            "en": "Two RGB rows from three planes"
+          },
+          "lead": {
+            "ru": "В полном примере frame имеет размер 2 × 2: luma = [16 235 16 235], cb = [128], cr = [128]. Все три planes — отдельные области samples — уже подключены, rgb содержит место для 12 bytes. Ниже только вызов conversion.",
+            "en": "In the full example, frame is 2 × 2: luma = [16 235 16 235], cb = [128], cr = [128]. The three planes, separate sample regions, are already connected, and rgb has space for 12 bytes. Only the conversion call is shown below."
+          },
+          "code": "stride :int 2 * 3\nvideo\\pl_mpeg\\plm_frame_to_rgb(@frame @rgb[0] stride)",
+          "explanation": {
+            "ru": "Два pixels по три bytes дают stride = 6. У соседней строки другой адрес, но такой же порядок R, G, B. Исходный пример проверяет все компоненты: чёрный равен 0, почти белый — 254 из-за целочисленной conversion.",
+            "en": "Two pixels at three bytes each give stride = 6. The next row starts at another address with the same R, G, B order. The source example checks every component: black is 0 and near-white is 254 because of the integer conversion."
+          },
+          "after_section": 2,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/more_systems_plmpeg_yuv_rgb.lm3",
+              "line": 25
+            },
+            {
+              "path": "docs/core_catalog/bindings/video.lm2",
+              "symbol": "video\\pl_mpeg\\plm_frame_to_rgb",
+              "line": 3310
+            }
+          ],
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/video.lm2",
+              "symbol": "video\\pl_mpeg\\plm_frame_to_rgb",
+              "line": 3310
+            }
+          ]
+        },
+        {
+          "id": "video-webm-header",
+          "title": {
+            "ru": "Узнать WebM по DocType",
+            "en": "Recognize WebM by DocType"
+          },
+          "lead": {
+            "ru": "Самодостаточный header из каталожного примера содержит EBML ID и DocType webm. Здесь видно, почему четырёх начальных bytes недостаточно. Фрагмент предполагает подключённый video.lm2.",
+            "en": "The self-contained header from the catalog example includes the EBML ID and DocType webm. It shows why the first four bytes alone are insufficient. The fragment assumes video.lm2 is included."
+          },
+          "code": "header :[]uchar [0x1a 0x45 0xdf 0xa3 0x87 0x42 0x82 0x84 119 101 98 109]\nfull :int video\\nestegg\\nestegg_sniff_webm(@header[0] 12)\nprefix :int video\\nestegg\\nestegg_sniff_webm(@header[0] 4)",
+          "explanation": {
+            "ru": "Исходный тест ожидает full = 1 и prefix = 0. Это ответ распознавателя заголовка: он ничего не утверждает о числе tracks, длительности, codec или возможности восстановить frame из остального файла.",
+            "en": "The source test expects full = 1 and prefix = 0. This is a header recognizer result: it says nothing about track count, duration, codec or whether the rest of the file yields a decoded frame."
+          },
+          "after_section": 3,
+          "sources": [
+            {
+              "path": "docs/core_catalog/examples/more_systems_webm_signature.lm3",
+              "line": 8
+            },
+            {
+              "path": "docs/core_catalog/bindings/video.lm2",
+              "symbol": "video\\nestegg\\nestegg_sniff_webm",
+              "line": 2376
+            }
+          ],
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/video.lm2",
+              "symbol": "video\\nestegg\\nestegg_sniff_webm",
+              "line": 2376
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

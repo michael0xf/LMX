@@ -181,6 +181,8 @@ CAN — protocol общей шины — передаёт frames, огранич
 
 [MQTT](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content) может передавать собранные показания дальше, не заменяя правила доступа к локальной шине.
 
+<a id="reading-figure-1"></a>
+
 ![Несколько участников делят среду](images/fieldbus-1.ru.svg)
 
 Доступ к общей среде регулируется protocol; сообщения конкурируют за конечное время передачи.
@@ -195,6 +197,8 @@ CAN — protocol общей шины — передаёт frames, огранич
 ## Bytes должны получить смысл
 
 Сам frame ещё не говорит, что два bytes означают температуру. Протокол более высокого уровня описывает тип, units, порядок bytes и роль сообщения. Cyphal добавляет соглашения обмена между участниками, а Modbus задаёт другую модель операций над данными устройств. Их нельзя подменять друг другом только потому, что все используются рядом с контроллерами.
+
+<a id="reading-figure-2"></a>
 
 ![Identifier и payload решают разные задачи](images/fieldbus-2.ru.svg)
 
@@ -215,9 +219,86 @@ CAN — protocol общей шины — передаёт frames, огранич
 
 В [feedback control](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content) задержка доставки измерения влияет на то, насколько своевременно controller реагирует на процесс.
 
+<a id="reading-figure-3"></a>
+
 ![Heartbeat помогает заметить молчание](images/fieldbus-3.ru.svg)
 
 После последнего Heartbeat отсчёт времени продолжается. Когда выбранный Timeout пройден, контроллер может отметить отсутствие ожидаемых подтверждений работы узла; свежесть самого измерения требует собственного timestamp.
+
+## Bus, message type и register map — разные уровни
+
+CAN bus определяет общий доступ к среде и arbitration, выбор передающего участника при конкуренции. Cyphal добавляет договоры о typed messages, сообщениях с определённой структурой, поверх подходящего transport. Modbus предоставляет операции с coils и registers; register map, таблица значений адресов, описывается конкретным устройством. Поэтому одинаковые два bytes могут обозначать count, bit flags или часть большого числа: transport этого не решает. [nanoMODBUS](https://github.com/debevv/nanoMODBUS#readme).
+
+<a id="reading-quote-3"></a>
+
+> nanoMODBUS — небольшая C library, реализующая Modbus protocol.
+
+перевод [nanoMODBUS — небольшая C library, реализующая Modbus protocol…](https://github.com/debevv/nanoMODBUS#readme).
+
+
+<a id="reading-example-fieldbus-registers"></a>
+
+### Прочитать два соседних registers
+
+device — настроенный nanoMODBUS context учебного устройства; registers — writable array двух uint16_t. Читаются protocol addresses 10 и 11.
+
+```lmx
+net\modbus\nanomodbus\nmbs_read_holding_registers(device 10 2 registers)
+```
+
+Результат проверяют до чтения array. По договору нашего примера первый register хранит count, второй capacity; protocol сам не сообщает эти meanings.
+
+Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_read\_holding\_registers](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26979).
+
+<a id="reading-figure-4"></a>
+
+![Два addresses — два договорённых meanings](images/fieldbus-4.ru.svg)
+
+Protocol addresses в вызове не заменяются печатными 4xxxx labels из сторонних manuals.
+
+<a id="reading-example-fieldbus-value"></a>
+
+### Записать оговорённое значение
+
+Тот же учебный contract разрешает записывать count в register address 10; новое значение равно 8.
+
+```lmx
+net\modbus\nanomodbus\nmbs_write_single_register(device 10 8)
+```
+
+Успех относится к Modbus operation. Связь числа 8 с физическим смыслом и допустимостью состояния задаётся документацией устройства.
+
+Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_write\_single\_register](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26996).
+
+<a id="reading-figure-5"></a>
+
+![Write передаёт address и value](images/fieldbus-5.ru.svg)
+
+Meaning относится только к описанному учебному register map.
+
+## Raw value становится измерением по явному правилу
+
+Для значения из нескольких registers требуется порядок words и bytes. Для measurement также нужны scale, единица и правило missing data. Например, raw integer 253 при scale 0.1 означает 25.3 выбранных units; это пример договора, а не универсальное свойство Modbus. Timestamp, время измерения, и communication status сохраняют рядом с value, иначе устаревшее число легко принять за свежий ответ.
+
+<a id="reading-example-fieldbus-timeout"></a>
+
+### Настроить предел read wait
+
+device уже создан; read timeout задаётся в milliseconds.
+
+```lmx
+net\modbus\nanomodbus\nmbs_set_read_timeout(device 1000)
+```
+
+1000 milliseconds — одна секунда. Предел ожидания не превращает отсутствующий ответ в нулевое измерение; application сохраняет отдельный status.
+
+Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_set\_read\_timeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26990).
+
+<a id="reading-figure-6"></a>
+
+![Нет ответа — не нулевое измерение](images/fieldbus-6.ru.svg)
+
+Status сохраняется отдельно от численного value.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -357,6 +438,10 @@ CAN — protocol общей шины — передаёт frames, огранич
 <a id="reading-source-2"></a>
 
 2. CAN bus — перевод [Данные каждого устройства в frame передаются последовательно, но…](https://en.wikipedia.org/wiki/CAN_bus#:~:text=For%20each%20device%2C%20the%20data%20in%20a%20frame%20is%20transmitted%20serially).
+
+<a id="reading-source-3"></a>
+
+3. nanoMODBUS — README — перевод [nanoMODBUS — небольшая C library, реализующая Modbus protocol…](https://github.com/debevv/nanoMODBUS#readme).
 
 <details>
 <summary>Связанные материалы (159)</summary>
@@ -525,5 +610,7 @@ CAN — protocol общей шины — передаёт frames, огранич
 
 
 Wikipedia contributors: [CAN bus — авторы и история изменений](https://en.wikipedia.org/wiki/CAN_bus?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Davide De Biasi and nanoMODBUS contributors: [nanoMODBUS — README](https://github.com/debevv/nanoMODBUS). [Условия источника](https://github.com/debevv/nanoMODBUS/blob/master/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

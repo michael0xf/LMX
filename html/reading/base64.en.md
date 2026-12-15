@@ -30,6 +30,8 @@ A text channel must carry a picture. Base64 changes the representation of bytes 
 
 Base64 splits the 24 bits of three input bytes into four groups of 6 bits. Each group selects a character from a 64-symbol alphabet. An incomplete final input group follows ending rules, sometimes using padding: trailing `=` characters that mark the incomplete group. Decoding reverses the transformation and recovers the original bytes without loss.
 
+<a id="reading-figure-1"></a>
+
 ![24 bits split into six-bit groups](images/base64-1.en.svg)
 
 Grouping changes while the original bits are preserved; padding concerns an incomplete ending.
@@ -50,6 +52,8 @@ Four text characters usually occupy more space than the three original bytes. Lo
 <a id="reading-connection-http"></a>
 
 [HTTP](../read.html?doc=html/reading/http.en.md&lang=en#reading-content) illustrates protocol fields that may need an agreed textual representation of binary values.
+
+<a id="reading-figure-2"></a>
 
 ![The text representation returns to the original bytes](images/base64-2.en.svg)
 
@@ -72,9 +76,86 @@ Standard and URL-safe alphabets use different characters for two values. Padding
 
 Concealment requires [encryption](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content); Base64 only changes how the original bytes are represented.
 
+<a id="reading-figure-3"></a>
+
 ![Two alphabet positions differ](images/base64-3.en.svg)
 
 For values 62 and 63, standard Base64 uses + and /, while the URL-safe variant uses - and _. Encoder and decoder must agree on these mappings; padding and line-break rules are agreed separately.
+
+## Buffer length differs from representation length
+
+Base64 represents each three bytes with four characters. Some C APIs need a terminating NUL, but it is not a Base64 character and is normally not transmitted. Padding, trailing = characters, has another role: marking an incomplete final group. Keep input length, encoded-text length and output capacity separate even in a tiny example. [libsodium helpers](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+
+<a id="reading-quote-3"></a>
+
+> The returned length includes a trailing \0 byte.
+
+[The returned length includes a trailing \\0 byte…](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+
+
+<a id="reading-example-base64-encoded-size"></a>
+
+### Compute output-buffer size
+
+variant is the native constant sodium_base64_VARIANT_ORIGINAL. The binary input contains the three bytes Man.
+
+```lmx
+crypto\libsodium\base64_encoded_len(3 variant)
+```
+
+The buffer needs 5 bytes: four Base64 characters and a terminating NUL. This is storage size, not the transmitted string length.
+
+Example and operations: [crypto\\libsodium\\base64\_encoded\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9147).
+
+<a id="reading-figure-4"></a>
+
+![Three bytes need five slots with a string NUL](images/base64-4.en.svg)
+
+The last slot stores NUL and is excluded from text length.
+
+<a id="reading-example-base64-encode"></a>
+
+### Encode Man as TWFu
+
+input contains the three bytes Man; output holds 5 bytes; variant is ORIGINAL.
+
+```lmx
+crypto\libsodium\bin2base64(output 5 input 3 variant)
+```
+
+After success, the text is TWFu. It is reversible without a secret key: encoding changes representation without concealing data.
+
+Example and operations: [crypto\\libsodium\\bin2base64](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9148).
+
+<a id="reading-figure-5"></a>
+
+![Man ↔ TWFu](images/base64-5.en.svg)
+
+This is an exact reversible representation change, not encryption.
+
+## A decoder accepts a chosen alphabet and boundary
+
+Base64url uses a URL-friendly alphabet instead of the usual + and /; padding policy also belongs to the agreement. A decoder needs the variant and permitted-separator rule. Accepting a valid prefix does not always mean consuming the entire input: an API may report where it stopped. For a single-format field, check decoding and any disallowed remainder, then apply constraints to the restored bytes.
+
+<a id="reading-example-base64-decode"></a>
+
+### Obtain original bytes and their length
+
+text contains the four characters TWFu; output holds 3 bytes. ignore is an empty C string; decoded_size and end_out are writable output pointers; variant is ORIGINAL.
+
+```lmx
+crypto\libsodium\base642bin(output 3 text 4 ignore decoded_size end_out variant)
+```
+
+Check status, decoded_size and the consumed-input end. This example produces the three bytes Man; do not silently accept arbitrary trailing text.
+
+Example and operations: [crypto\\libsodium\\base642bin](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9146).
+
+<a id="reading-figure-6"></a>
+
+![Check both data and the input boundary](images/base64-6.en.svg)
+
+These counts apply to TWFu; for other input obtain them from the API results.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -162,6 +243,10 @@ Sources, translations and rights
 
 2. Base64 — [Base64 encoding increases the size by 33%…](https://en.wikipedia.org/wiki/Base64#:~:text=When%20comparing%20the%20original%20data%20to%20the%20resulting%20encoded%20data).
 
+<a id="reading-source-3"></a>
+
+3. libsodium — Base64 encoding/decoding — [The returned length includes a trailing \\0 byte…](https://doc.libsodium.org/helpers#base64-encodingdecoding).
+
 <details>
 <summary>Related materials (12)</summary>
 
@@ -182,5 +267,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Base64 — contributors and revision history](https://en.wikipedia.org/wiki/Base64?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libsodium contributors: [libsodium — Base64 encoding/decoding](https://doc.libsodium.org/helpers). [Source terms](https://doc.libsodium.org/helpers#base64-encodingdecoding).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

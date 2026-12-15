@@ -88,6 +88,8 @@ Cryptographic hash переводит вход произвольной длин
 
 [Checksum](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-content) удобен для обнаружения случайного повреждения; у authentication другая модель угроз.
 
+<a id="reading-figure-1"></a>
+
 ![Одинаковый вход даёт одинаковый digest](images/hash-authentication-1.ru.svg)
 
 Hash не использует secret key и сам по себе не доказывает, кто создал сообщение.
@@ -107,6 +109,8 @@ Message authentication code (MAC) связывает сообщение с об�
 
 [Digital signatures](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content) допускают проверку открытым ключом; у MAC проверяющий располагает тем же секретом, что и создатель.
 
+<a id="reading-figure-2"></a>
+
 ![MAC связывает сообщение с key](images/hash-authentication-2.ru.svg)
 
 Создание и проверка tag требуют общего secret key; это отдельное свойство от публичного fingerprint.
@@ -122,9 +126,86 @@ Message authentication code (MAC) связывает сообщение с об�
 
 Длина digest сама по себе не гарантирует безопасность алгоритма. Важно, для какой задачи он разрешён и какие атаки учитывает protocol. Password storage требует специального KDF (key derivation function), который получает результат из пароля и намеренно делает каждую попытку вычисления затратной, а unkeyed hash не подтверждает отправителя. При сравнении authentication tags используют предусмотренные библиотекой средства, чтобы не добавить утечку через время проверки.
 
+<a id="reading-figure-3"></a>
+
 ![Password KDF требует работы на каждую попытку](images/hash-authentication-3.ru.svg)
 
 Каждая строка проходит собственное вычисление password KDF прежде, чем можно сравнить результат. Малые блоки условно показывают затраты работы, а не внутренние шаги конкретного алгоритма: стоимость повторяется для каждой попытки.
+
+## Hash fingerprint не подтверждает отправителя
+
+SHA-1 и SHA-2 — разные hash families; SHA-2 включает, например, SHA-256 и SHA-512 с разными output lengths. Unkeyed hash вычисляет любой, у кого есть message. HMAC добавляет secret key по определённой construction, а Poly1305 требует особого правила одноразового key. Поэтому строка «32 bytes hash» недостаточна: нужно назвать algorithm, construction, length и задачу, для которой проверяется результат.
+
+<a id="reading-quote-3"></a>
+
+> Эта операция не шифрует message.
+
+перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+
+
+<a id="reading-example-hash-authentication-mac"></a>
+
+### Добавить authentication tag
+
+После sodium initialization auth_key содержит 32 secret bytes; tag — writable buffer на 32 bytes; message имеет length bytes.
+
+```lmx
+crypto\libsodium\crypto_auth(tag message length auth_key)
+```
+
+Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое.
+
+Пример и операции: [crypto\\libsodium\\crypto\_auth](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9219).
+
+<a id="reading-figure-4"></a>
+
+![MAC не скрывает message](images/hash-authentication-4.ru.svg)
+
+Секретным остаётся key, а не обязательно message.
+
+<a id="reading-example-hash-authentication-verify"></a>
+
+### Проверить tag без ручного сравнения
+
+tag и message получены вместе; auth_key — тот же согласованный secret key.
+
+```lmx
+crypto\libsodium\crypto_auth_verify(tag message length auth_key)
+```
+
+0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings.
+
+Пример и операции: [crypto\\libsodium\\crypto\_auth\_verify](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9251).
+
+<a id="reading-figure-5"></a>
+
+![Tag проверяется как protocol condition](images/hash-authentication-5.ru.svg)
+
+Проверка относится к точным message bytes и выбранному key.
+
+## Кто умеет проверять shared-secret MAC, тот умеет его создавать
+
+В symmetric authentication отправитель и получатель знают один secret key. Это позволяет проверять целостность message, но не доказывает внешнему наблюдателю, кто из этих участников создал tag. Public-key signature устроена иначе: public key проверяет, а secret key подписывает. Для MAC verification выбирают предназначенную library operation, а разные protocol purposes отделяют keys или документированным способом derivation. [libsodium authentication](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication).
+
+<a id="reading-example-hash-authentication-keyed-hash"></a>
+
+### Получить hash для отдельной задачи
+
+digest вмещает 32 bytes; hash_key — отдельный 32-byte key для этой задачи, не auth_key. Message имеет length bytes.
+
+```lmx
+crypto\libsodium\crypto_generichash(digest 32 message length hash_key 32)
+```
+
+Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC.
+
+Пример и операции: [crypto\\libsodium\\crypto\_generichash](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9384).
+
+<a id="reading-figure-6"></a>
+
+![Имя algorithm и key входят в договор](images/hash-authentication-6.ru.svg)
+
+Размер результата сам по себе не определяет algorithm.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -794,6 +875,10 @@ Message authentication code (MAC) связывает сообщение с об�
 
 2. Cryptographic hash function — перевод [Функция, удовлетворяющая этим критериям, всё ещё может иметь…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20function%20meeting%20these%20criteria%20may%20still%20have%20undesirable%20properties.).
 
+<a id="reading-source-3"></a>
+
+3. libsodium — Secret-key authentication — перевод [Эта операция не шифрует message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+
 <details>
 <summary>Связанные материалы (66)</summary>
 
@@ -868,5 +953,7 @@ Message authentication code (MAC) связывает сообщение с об�
 
 
 Wikipedia contributors: [Cryptographic hash function — авторы и история изменений](https://en.wikipedia.org/wiki/Cryptographic_hash_function?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libsodium contributors: [libsodium — Secret-key authentication](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication). [Условия источника](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

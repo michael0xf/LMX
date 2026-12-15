@@ -81,6 +81,8 @@ A vector description stores paths, fills and transformations. These can be evalu
 
 [Pixels](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-content) are the final raster-image elements whose channels store colour and coverage results.
 
+<a id="reading-figure-1"></a>
+
 ![A path and cells](images/raster-vector-1.en.svg)
 
 A diagonal boundary crosses grid cells; edge pixels require a coverage decision.
@@ -97,6 +99,8 @@ Triangles provide a common unit for converting model surfaces into covered scree
 ## Where an edge crosses a cell
 
 A rasterizer determines which pixels a shape covers. Along a diagonal edge some cells are fully covered and others only partly. Antialiasing represents intermediate coverage to soften the boundary. It does not improve the underlying path: the displayed result still depends on image resolution and the sampling method.
+
+<a id="reading-figure-2"></a>
 
 ![How a raster is produced](images/raster-vector-2.en.svg)
 
@@ -119,9 +123,100 @@ Coverage still leaves colour, opacity and compositing order to decide. Compositi
 
 [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) is a practical document format combining vector geometry and raster images.
 
+<a id="reading-figure-3"></a>
+
 ![Drawing order changes overlap](images/raster-vector-3.en.svg)
 
 The same shapes occupy the same positions but are painted in the reverse order. Here the final opaque shape covers the overlap; with translucent shapes, order affects the mixed colour in that region.
+
+<a id="reading-example-raster-vector-lmx-1"></a>
+
+### SVG becomes one path
+
+svgSource contains a 10 × 20 rectangle at (1, 2) in a 100 × 50 SVG.
+
+```lmx
+diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram image\svg\svgtiny_create()
+Standard\assert(diagram != 0)
+Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
+Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
+Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
+```
+
+The parser returns geometry and fill; no screen pixels are drawn yet.
+
+Example and operations: [more\_data\_svgtiny\_rectangle.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_svgtiny_rectangle.lm3&lang=en#line-9) · [image\\svg\\svgtiny\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76906) · [image\\svg\\svgtiny\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76896).
+
+<a id="reading-figure-4"></a>
+
+![SVG becomes one path](images/raster-vector-4.en.svg)
+
+The parser returns geometry and fill; no screen pixels are drawn yet.
+
+## One rectangle, two scales
+
+The example SVG places a rectangle at (1, 2), with width 10 and height 20, inside a 100 × 50 viewport, the output region. These numbers describe geometry. A viewBox, the SVG’s logical coordinate region, can map that geometry to another output size. Stroke width and rounding onto the screen grid are later decisions; a larger viewport does not add points to the rectangle description.
+
+<a id="reading-quote-3"></a>
+
+> All SVG content is drawn inside SVG viewports.
+
+[All SVG content is drawn inside SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+
+
+<a id="reading-example-raster-vector-lmx-2"></a>
+
+### Geometry clips to the canvas
+
+The canvas is filled with one colour before drawing.
+
+```lmx
+pixels :[12]uint
+canvas :image\olive\Olivec_Canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+image\olive\olivec_fill(canvas 0xff000000)
+image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+```
+
+Four pixels of the 3 × 2 rectangle remain on the canvas.
+
+Example and operations: [more\_systems\_olive\_clipped\_rect.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=en#line-7) · [image\\olive\\olivec\_canvas](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70495) · [image\\olive\\olivec\_fill](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70439) · [image\\olive\\olivec\_rect](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70413).
+
+<a id="reading-figure-5"></a>
+
+![Geometry clips to the canvas](images/raster-vector-5.en.svg)
+
+Four pixels of the 3 × 2 rectangle remain on the canvas.
+
+## Checking clipping cell by cell
+
+Clipping restricts drawing to an allowed region. The olive rectangle starts at (−1, 1) and measures 3 × 2, partly beyond the left edge of a 4 × 3 canvas. Exactly four pixels remain: two columns and two rows. This small scene makes the contract visible. A negative geometric coordinate can be meaningful without becoming an access before the pixel buffer.
+
+<a id="reading-example-raster-vector-lmx-3"></a>
+
+### A square becomes triangles
+
+The contour lists four corners of a 2 × 2 square.
+
+```lmx
+contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
+tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
+Standard\assert(tess != 0)
+geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+count :int geo\tessellation\tessGetElementCount(tess)
+Standard\assert(count = 2)
+```
+
+The tessellator returns two triangles; the full example also checks total area 4.
+
+Example and operations: [more\_science\_square\_triangulation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=en#line-8) · [geo\\tessellation\\tessNewTess](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5403) · [geo\\tessellation\\tessAddContour](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5354) · [geo\\tessellation\\tessTesselate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5391) · [geo\\tessellation\\tessGetElementCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5428).
+
+<a id="reading-figure-6"></a>
+
+![A square becomes triangles](images/raster-vector-6.en.svg)
+
+The tessellator returns two triangles; the full example also checks total area 4.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -217,6 +312,10 @@ Sources, translations and rights
 
 2. Rasterisation — [the mapping from scene geometry to pixels…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
 
+<a id="reading-source-3"></a>
+
+3. SVG 2: coordinate systems — [All SVG content is drawn inside SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+
 <details>
 <summary>Related materials (59)</summary>
 
@@ -284,5 +383,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Rasterisation — contributors and revision history](https://en.wikipedia.org/wiki/Rasterisation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+W3C: [SVG 2: coordinate systems](https://www.w3.org/TR/SVG2/coords.html). [Source terms](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

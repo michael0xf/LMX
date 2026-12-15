@@ -71,7 +71,7 @@ Returns false on failure
 
 Source: [jo_mpeg.cpp:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=en#line-39) · [jo_mpeg.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=en#line-44)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 <a id="scenario-more_systems_mpeg_gray_clip"></a>
 **Encode a short grey MPEG-1 clip**

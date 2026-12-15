@@ -1944,6 +1944,8 @@ Vertices — точки, задающие геометрию модели, — �
 
 [Vectors и transformations](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) объясняют, как одни и те же вершины описываются в разных системах координат.
 
+<a id="reading-figure-1"></a>
+
 ![Путь геометрии](images/graphics-pipeline-1.ru.svg)
 
 Схема показывает общий порядок; реальные интерфейсы содержат дополнительные и программируемые этапы.
@@ -1962,6 +1964,8 @@ Clipping убирает части за пределами видимой обл
 <a id="reading-connection-sprites"></a>
 
 [Sprites](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-content) дают небольшой практический пример: выбрать изображение, задать geometry и получить pixels.
+
+<a id="reading-figure-2"></a>
 
 ![Кто ближе к камере](images/graphics-pipeline-2.ru.svg)
 
@@ -1982,9 +1986,101 @@ Clipping убирает части за пределами видимой обл
 
 Тема [pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) объясняет, в каких величинах хранится конечный результат rendering.
 
+<a id="reading-figure-3"></a>
+
 ![Подготовка следующего кадра может перекрываться с работой](images/graphics-pipeline-3.ru.svg)
 
 Временные полосы показывают условное перекрытие: application готовит B, пока graphics hardware использует A. Диагональные стрелки отмечают зависимость каждого draw от готовых данных; рисунок не задаёт конкретную длительность или обещанный уровень параллелизма.
+
+<a id="reading-example-graphics-pipeline-lmx-1"></a>
+
+### Indices собирают одну грань
+
+triangle.obj уже содержит vertices (0,0,0), (2,0,0), (0,3,0).
+
+```lmx
+mesh :@image\scene\fast_obj\fastObjMesh image\scene\fast_obj_read("triangle.obj")
+Standard\assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
+Standard\assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
+Standard\assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
+image\scene\fast_obj_destroy(mesh)
+```
+
+Три indices выбирают существующие vertices; texture и shader не создаются.
+
+Пример и операции: [more\_data\_fast\_obj\_triangle.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fast_obj_triangle.lm3&lang=ru#line-12) · [image\\scene\\fast\_obj\_read](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71575) · [image\\scene\\fast\_obj\_destroy](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71599).
+
+<a id="reading-figure-4"></a>
+
+![Indices собирают одну грань](images/graphics-pipeline-4.ru.svg)
+
+Три indices выбирают существующие vertices; texture и shader не создаются.
+
+## Три vertices ещё не описывают готовую картинку
+
+Mesh — набор vertices и связей между ними. В маленьком OBJ есть три позиции и одна грань с indices 1, 2, 3. Index выбирает vertex; он не является экранной координатой. В glTF отдельный node задаёт transform объекта. Поэтому загрузка mesh, положение объекта и его изображение на экране — три разных результата: успешное чтение файла не подтверждает работу shader или вывода.
+
+<a id="reading-quote-3"></a>
+
+> На следующем этапе, Vertex Shader, vertices могут преобразовываться
+
+перевод [На следующем этапе, Vertex Shader, vertices могут преобразовываться…](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
+
+
+<a id="reading-example-graphics-pipeline-lmx-2"></a>
+
+### Node добавляет translation
+
+JSON задаёт один node с translation [2, 3, 4]; options обнулены, matrix выделена.
+
+```lmx
+Standard\assert(image\scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
+Standard\assert(image\scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
+image\scene\cgltf_node_transform_world(@(data\nodes[0]), @matrix[0])
+Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
+Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)
+image\scene\cgltf_free(data)
+```
+
+World matrix содержит translation в элементах 12, 13 и 14.
+
+Пример и операции: [more\_data\_cgltf\_transform.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.lm3&lang=ru#line-13) · [image\\scene\\cgltf\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71097) · [image\\scene\\cgltf\_validate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71157) · [image\\scene\\cgltf\_node\_transform\_world](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71032) · [image\\scene\\cgltf\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71166).
+
+<a id="reading-figure-5"></a>
+
+![Node добавляет translation](images/graphics-pipeline-5.ru.svg)
+
+World matrix содержит translation в элементах 12, 13 и 14.
+
+## Fragment может не стать видимым pixel
+
+Depth test — сравнение глубины нового fragment с уже сохранённой глубиной. Он помогает выбрать ближайшую поверхность, когда несколько triangles покрывают одну клетку. Но полупрозрачность требует ещё и правил blending, смешивания цветов. OpenGL и Vulkan организуют эти операции через состояния и команды; для чтения рисунка достаточно следить за тремя вопросами: что покрывает клетку, что проходит проверку и как соединяются цвета.
+
+<a id="reading-example-graphics-pipeline-lmx-3"></a>
+
+### Точка проходит туда и обратно
+
+local = (1, 2, 3, 1); matrices и output vectors объявлены.
+
+```lmx
+math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
+math\linear\mat4x4_mul_vec4(world transform local)
+math\linear\mat4x4_invert(inverse transform)
+math\linear\mat4x4_mul_vec4(restored inverse world)
+Standard\assert(world[0] = 11.0)
+Standard\assert(world[1] = 0.0)
+Standard\assert(world[2] = 8.0)
+```
+
+Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанавливает local.
+
+Пример и операции: [linmath-transform-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm3&lang=ru#line-12) · [math\\linear\\mat4x4\_translate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33116) · [math\\linear\\mat4x4\_mul\_vec4](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33601) · [math\\linear\\mat4x4\_invert](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33195).
+
+<a id="reading-figure-6"></a>
+
+![Точка проходит туда и обратно](images/graphics-pipeline-6.ru.svg)
+
+Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанавливает local.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -9634,6 +9730,10 @@ Clipping убирает части за пределами видимой обл
 
 2. Graphics pipeline — перевод [Модель graphics pipeline обычно применяется в real-time rendering…](https://en.wikipedia.org/w/index.php?title=Graphics_pipeline&oldid=1376643590#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Vulkan Specification: pipelines — перевод [На следующем этапе, Vertex Shader, vertices могут преобразовываться…](https://docs.vulkan.org/spec/latest/chapters/pipelines.html#:~:text=In%20the%20next%20stage%20%28Vertex%20Shader%29%20vertices%20can%20be%20transformed).
+
 <details>
 <summary>Связанные материалы (1922)</summary>
 
@@ -11564,5 +11664,7 @@ Clipping убирает части за пределами видимой обл
 
 
 Wikipedia contributors: [Graphics pipeline — авторы и история изменений](https://en.wikipedia.org/wiki/Graphics_pipeline?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Khronos Group: [Vulkan Specification: pipelines](https://docs.vulkan.org/spec/latest/chapters/pipelines.html). [Условия источника](https://docs.vulkan.org/spec/latest/chapters/pipelines.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

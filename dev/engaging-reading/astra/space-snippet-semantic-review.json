@@ -1,0 +1,1279 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-15",
+  "base_commit": "da5f5430bf9785cbd82603ed6aa804fbe039bc05",
+  "status": "completed_no_unresolved_findings_in_reviewed_scope",
+  "reviewed_examples": {
+    "a": [
+      "memory-allocate",
+      "memory-capacity",
+      "memory-release",
+      "portable-c-length",
+      "portable-c-overlap",
+      "portable-c-prefix",
+      "jit-executables-status",
+      "jit-executables-code-size",
+      "jit-executables-workspace",
+      "arrays-lists-suffix-sort",
+      "arrays-lists-suffix-check",
+      "arrays-lists-suffix-search",
+      "maps-hashes-one-shot",
+      "maps-hashes-reset",
+      "maps-hashes-stream",
+      "threads-locks-mutex",
+      "threads-locks-atomic",
+      "threads-locks-permit",
+      "events-async-turn",
+      "events-async-timeout",
+      "events-async-drain",
+      "unicode-text-validate",
+      "unicode-text-codepoints",
+      "unicode-text-bytes",
+      "patterns-parsing-compile",
+      "patterns-parsing-search",
+      "patterns-parsing-whole",
+      "json-parse",
+      "json-field",
+      "json-delete",
+      "binary-messages-array",
+      "binary-messages-values",
+      "binary-messages-read",
+      "configuration-exists",
+      "configuration-integer",
+      "configuration-string",
+      "xml-child",
+      "xml-attribute",
+      "xml-parse-error",
+      "html-dom-html-tree",
+      "html-dom-tag",
+      "html-dom-tree-lifetime",
+      "markdown-emphasis",
+      "markdown-literal",
+      "markdown-events",
+      "pdf-print-text",
+      "pdf-print-line",
+      "pdf-print-save",
+      "spreadsheets-next-row",
+      "spreadsheets-integer-cell",
+      "spreadsheets-text-cell",
+      "compression-bound",
+      "compression-compress",
+      "compression-decompress",
+      "archives-member",
+      "archives-payload",
+      "archives-finish",
+      "checksums-adler",
+      "checksums-crc",
+      "checksums-combine",
+      "files-paths-absolute",
+      "files-paths-join",
+      "files-paths-normalize",
+      "sql-prepare",
+      "sql-bind",
+      "sql-step",
+      "key-value-argv",
+      "key-value-queue",
+      "key-value-reply",
+      "document-database-find",
+      "document-database-next",
+      "document-database-error",
+      "scientific-arrays-variable",
+      "scientific-arrays-slice",
+      "scientific-arrays-close",
+      "sockets-service",
+      "sockets-packet",
+      "sockets-send",
+      "names-addresses-parse-address",
+      "names-addresses-format-address",
+      "names-addresses-resolve",
+      "http-handle",
+      "http-transfer",
+      "http-cleanup",
+      "ssh-files-read",
+      "ssh-files-write",
+      "ssh-files-close",
+      "mqtt-packet-id",
+      "mqtt-publish",
+      "mqtt-process",
+      "fieldbus-registers",
+      "fieldbus-value",
+      "fieldbus-timeout",
+      "encryption-seal",
+      "encryption-open",
+      "encryption-wipe",
+      "public-key-keypair",
+      "public-key-sign",
+      "public-key-verify",
+      "hash-authentication-mac",
+      "hash-authentication-verify",
+      "hash-authentication-keyed-hash",
+      "keys-randomness-random-buffer",
+      "keys-randomness-uniform",
+      "keys-randomness-erase",
+      "base64-encoded-size",
+      "base64-encode",
+      "base64-decode"
+    ],
+    "b": [
+      "pixels-lmx-1",
+      "pixels-lmx-2",
+      "pixels-lmx-3",
+      "raster-vector-lmx-1",
+      "raster-vector-lmx-2",
+      "raster-vector-lmx-3",
+      "graphics-pipeline-lmx-1",
+      "graphics-pipeline-lmx-2",
+      "graphics-pipeline-lmx-3",
+      "vectors-transforms-lmx-1",
+      "vectors-transforms-lmx-2",
+      "vectors-transforms-lmx-3",
+      "collisions-lmx-1",
+      "collisions-lmx-2",
+      "collisions-lmx-3",
+      "sprites-lmx-1",
+      "sprites-lmx-2",
+      "sprites-lmx-3",
+      "tilemaps-lmx-1",
+      "tilemaps-lmx-2",
+      "tilemaps-lmx-3",
+      "gui-lmx-1",
+      "gui-lmx-2",
+      "gui-lmx-3",
+      "fonts-lmx-1",
+      "fonts-lmx-2",
+      "fonts-lmx-3",
+      "terminal-lmx-1",
+      "terminal-lmx-2",
+      "terminal-lmx-3",
+      "barcodes-lmx-1",
+      "barcodes-lmx-2",
+      "barcodes-lmx-3",
+      "digital-audio-lmx-1",
+      "digital-audio-lmx-2",
+      "digital-audio-lmx-3",
+      "audio-formats-lmx-1",
+      "audio-formats-lmx-2",
+      "audio-formats-lmx-3",
+      "music-synthesis-lmx-1",
+      "music-synthesis-lmx-2",
+      "music-synthesis-lmx-3",
+      "fourier-lmx-1",
+      "fourier-lmx-2",
+      "fourier-lmx-3",
+      "filters-lmx-1",
+      "filters-lmx-2",
+      "filters-lmx-3",
+      "modems-lmx-1",
+      "modems-lmx-2",
+      "modems-lmx-3",
+      "floating-point-lmx-1",
+      "floating-point-lmx-2",
+      "floating-point-lmx-3",
+      "big-integers-lmx-1",
+      "big-integers-lmx-2",
+      "big-integers-lmx-3",
+      "elementary-functions-lmx-1",
+      "elementary-functions-lmx-2",
+      "elementary-functions-lmx-3",
+      "special-functions-lmx-1",
+      "special-functions-lmx-2",
+      "special-functions-lmx-3",
+      "splines-lmx-1",
+      "splines-lmx-2",
+      "splines-lmx-3",
+      "integration-lmx-1",
+      "integration-lmx-2",
+      "integration-lmx-3",
+      "optimization-lmx-1",
+      "optimization-lmx-2",
+      "optimization-lmx-3",
+      "differential-equations-lmx-1",
+      "differential-equations-lmx-2",
+      "differential-equations-lmx-3",
+      "random-sampling-lmx-1",
+      "random-sampling-lmx-2",
+      "random-sampling-lmx-3",
+      "geodesy-lmx-1",
+      "geodesy-lmx-2",
+      "geodesy-lmx-3",
+      "spatial-index-lmx-1",
+      "spatial-index-lmx-2",
+      "spatial-index-lmx-3",
+      "geodata-lmx-1",
+      "geodata-lmx-2",
+      "geodata-lmx-3",
+      "astronomy-lmx-1",
+      "astronomy-lmx-2",
+      "astronomy-lmx-3",
+      "sensor-fusion-lmx-1",
+      "sensor-fusion-lmx-2",
+      "sensor-fusion-lmx-3",
+      "feedback-control-lmx-1",
+      "feedback-control-lmx-2",
+      "feedback-control-lmx-3",
+      "neural-networks-lmx-1",
+      "neural-networks-lmx-2",
+      "neural-networks-lmx-3",
+      "embeddings-lmx-1",
+      "embeddings-lmx-2",
+      "embeddings-lmx-3"
+    ],
+    "c": [
+      "video-frame-period",
+      "video-ycbcr-rgb",
+      "video-webm-header"
+    ]
+  },
+  "reviewed_example_count": 213,
+  "input_snapshots": {
+    "a": "fa7a8937c9c5d8ccc623b500c095686ace6e4823db3c2871278a563acf7d20d4",
+    "b": "49b109469b5e277ee14990b87b5d6496234439700b09a0b2166f4c2bc202210e",
+    "c": "d8e2dcfb2780a2be06987d14536f6d4e9fab1b442aef4d633997233a8a76c169"
+  },
+  "scope": "Independent read-only review of source-linked snippets: data flow, native signatures, output claims, ownership/lifetime, buffer capacity, exact source anchors and selected native implementation contracts. It is not full semantic acceptance or a runtime pass.",
+  "binding_anchor_checks": {
+    "count": 394,
+    "mismatches": []
+  },
+  "source_excerpt_anchor_checks": [
+    {
+      "example": "pixels-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_qoi_pixels.lm3",
+      "line": 15,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "pixels-lmx-2",
+      "path": "docs/core_catalog/examples/png-gray-to-rgba.lm3",
+      "line": 27,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "pixels-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_olive_clipped_rect.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "raster-vector-lmx-1",
+      "path": "docs/core_catalog/examples/more_data_svgtiny_rectangle.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "raster-vector-lmx-2",
+      "path": "docs/core_catalog/examples/more_systems_olive_clipped_rect.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "raster-vector-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_square_triangulation.lm3",
+      "line": 8,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "graphics-pipeline-lmx-1",
+      "path": "docs/core_catalog/examples/more_data_fast_obj_triangle.lm3",
+      "line": 12,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "graphics-pipeline-lmx-2",
+      "path": "docs/core_catalog/examples/more_data_cgltf_transform.lm3",
+      "line": 13,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "graphics-pipeline-lmx-3",
+      "path": "docs/core_catalog/examples/linmath-transform-roundtrip.lm3",
+      "line": 12,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "vectors-transforms-lmx-1",
+      "path": "docs/core_catalog/examples/linmath-unit-direction.lm3",
+      "line": 13,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "vectors-transforms-lmx-2",
+      "path": "docs/core_catalog/examples/linmath-triangle-normal.lm3",
+      "line": 15,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "vectors-transforms-lmx-3",
+      "path": "docs/core_catalog/examples/linmath-quaternion-turn.lm3",
+      "line": 11,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "collisions-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_circle_contact.lm3",
+      "line": 15,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "collisions-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_point_segment_clearance.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "collisions-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_square_triangulation.lm3",
+      "line": 8,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "sprites-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_spritebatch_reuse.lm3",
+      "line": 20,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "sprites-lmx-2",
+      "path": "docs/core_catalog/examples/stb-pack-atlas.lm3",
+      "line": 19,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "sprites-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_aseprite_pixel.lm3",
+      "line": 8,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "tilemaps-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_tiled_map.lm3",
+      "line": 8,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "tilemaps-lmx-2",
+      "path": "docs/core_catalog/examples/stb-pack-atlas.lm3",
+      "line": 19,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "tilemaps-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_sdl_rect_intersection.lm3",
+      "line": 16,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "gui-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_microui_input.lm3",
+      "line": 8,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "gui-lmx-2",
+      "path": "docs/core_catalog/examples/more_systems_nuklear_utf8_edit.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "gui-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_tinyfd_console_settings.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "terminal-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_terminal_cursor.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "terminal-lmx-2",
+      "path": "docs/core_catalog/examples/more_systems_terminal_cursor.lm3",
+      "line": 21,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "terminal-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_isocline_utf8_positions.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "barcodes-lmx-1",
+      "path": "docs/core_catalog/examples/qr-text-grid.lm3",
+      "line": 11,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "barcodes-lmx-2",
+      "path": "docs/core_catalog/examples/qr-binary-capacity.lm3",
+      "line": 20,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "barcodes-lmx-3",
+      "path": "docs/core_catalog/examples/more_data_dmtx_roundtrip.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "digital-audio-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_wav_memory.lm3",
+      "line": 19,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "digital-audio-lmx-2",
+      "path": "docs/core_catalog/examples/more_systems_audio_buffer_loop.lm3",
+      "line": 8,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "digital-audio-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_mp3_pcm_quantize.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "audio-formats-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_wav_memory.lm3",
+      "line": 19,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "audio-formats-lmx-2",
+      "path": "docs/core_catalog/examples/more_systems_flac_samples.lm3",
+      "line": 8,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "audio-formats-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_mp3_pcm_quantize.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "music-synthesis-lmx-1",
+      "path": "docs/core_catalog/examples/more_systems_midi_note_duration.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "music-synthesis-lmx-2",
+      "path": "docs/core_catalog/examples/more_systems_midi_note_duration.lm3",
+      "line": 21,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "fourier-lmx-1",
+      "path": "docs/core_catalog/examples/kissfft-real-tone.lm3",
+      "line": 11,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "fourier-lmx-2",
+      "path": "docs/core_catalog/examples/kissfft-real-tone.lm3",
+      "line": 25,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "fourier-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_haar_reconstruction.lm3",
+      "line": 10,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "filters-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_three_tap_smoothing.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "filters-lmx-2",
+      "path": "docs/core_catalog/examples/kissfft-linear-convolution.lm3",
+      "line": 24,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "filters-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_audio_buffer_loop.lm3",
+      "line": 17,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "modems-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_pcm_message_roundtrip.lm3",
+      "line": 12,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "modems-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_pcm_message_roundtrip.lm3",
+      "line": 38,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "modems-lmx-3",
+      "path": "docs/core_catalog/examples/more_systems_reed_solomon_repair.lm3",
+      "line": 17,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "floating-point-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_ieee_addition_flags.lm3",
+      "line": 17,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "floating-point-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_half_precision_storage.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "floating-point-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_decimal_invoice.lm3",
+      "line": 10,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "big-integers-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_hundred_bit_integer.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "big-integers-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_exact_fraction_sum.lm3",
+      "line": 13,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "big-integers-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_hundred_bit_integer.lm3",
+      "line": 10,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "elementary-functions-lmx-1",
+      "path": "docs/core_catalog/examples/cephes-small-relative-change.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "elementary-functions-lmx-2",
+      "path": "docs/core_catalog/examples/cephes-calibration-polynomial.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "elementary-functions-lmx-3",
+      "path": "docs/core_catalog/examples/linmath-quaternion-turn.lm3",
+      "line": 11,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "special-functions-lmx-1",
+      "path": "docs/core_catalog/examples/cephes-gamma-factorial.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "special-functions-lmx-2",
+      "path": "docs/core_catalog/examples/cephes-normal-quantile.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "special-functions-lmx-3",
+      "path": "docs/core_catalog/examples/cephes-bessel-radial-node.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "splines-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_linear_spline_point.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "splines-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_linear_spline_point.lm3",
+      "line": 12,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "splines-lmx-3",
+      "path": "docs/core_catalog/examples/cglm-smooth-motion.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "integration-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_gaussian_quadrature.lm3",
+      "line": 11,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "integration-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_square_energy_integral.lm3",
+      "line": 12,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "integration-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_infinite_decay_integral.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "optimization-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_quadratic_minimum.lm3",
+      "line": 12,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "optimization-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_fit_calibration_line.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "optimization-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_nonlinear_square_root.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "differential-equations-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_exponential_decay.lm3",
+      "line": 16,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "differential-equations-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_exponential_decay.lm3",
+      "line": 23,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "differential-equations-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_infinite_decay_integral.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "random-sampling-lmx-1",
+      "path": "docs/core_catalog/examples/pcg-six-sided-die.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "random-sampling-lmx-2",
+      "path": "docs/core_catalog/examples/pcg-repeatable-sequence.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "random-sampling-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_sobol_square_samples.lm3",
+      "line": 10,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "geodesy-lmx-1",
+      "path": "docs/core_catalog/examples/geodesic-equator-roundtrip.lm3",
+      "line": 15,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "geodesy-lmx-2",
+      "path": "docs/core_catalog/examples/geodesic-equator-roundtrip.lm3",
+      "line": 19,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "geodesy-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_gps_position.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "spatial-index-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_rectangle_search.lm3",
+      "line": 20,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "spatial-index-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_cell_parent_aggregation.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "spatial-index-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_point_segment_clearance.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "geodata-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_attribute_table_roundtrip.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "geodata-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_attribute_table_roundtrip.lm3",
+      "line": 12,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "geodata-lmx-3",
+      "path": "docs/core_catalog/examples/geodesic-equator-roundtrip.lm3",
+      "line": 15,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "astronomy-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_calendar_julian_day.lm3",
+      "line": 7,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "astronomy-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_calendar_julian_day.lm3",
+      "line": 11,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "astronomy-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_satellite_epoch_state.lm3",
+      "line": 18,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "sensor-fusion-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_scalar_measurement_update.lm3",
+      "line": 17,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "sensor-fusion-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_quaternion_heading.lm3",
+      "line": 13,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "sensor-fusion-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_fixed_matrix_scale.lm3",
+      "line": 20,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "feedback-control-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_bounded_heater_control.lm3",
+      "line": 9,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "feedback-control-lmx-2",
+      "path": "docs/core_catalog/examples/more_science_bounded_heater_control.lm3",
+      "line": 17,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "feedback-control-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_bounded_heater_control.lm3",
+      "line": 18,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "neural-networks-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_linear_neuron.lm3",
+      "line": 11,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "neural-networks-lmx-2",
+      "path": "docs/core_catalog/examples/genann-one-learning-step.lm3",
+      "line": 17,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "neural-networks-lmx-3",
+      "path": "docs/core_catalog/examples/more_science_relu_tensor.lm3",
+      "line": 36,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "embeddings-lmx-1",
+      "path": "docs/core_catalog/examples/more_science_mean_token_vector.lm3",
+      "line": 16,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "embeddings-lmx-2",
+      "path": "docs/core_catalog/examples/more_data_sqlite_vec_distance.lm3",
+      "line": 10,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "embeddings-lmx-3",
+      "path": "docs/core_catalog/examples/linmath-unit-direction.lm3",
+      "line": 13,
+      "matches_excerpt_start": true,
+      "operation_anchor_for_adapted_excerpt": false
+    },
+    {
+      "example": "video-ycbcr-rgb",
+      "path": "docs/core_catalog/examples/more_systems_plmpeg_yuv_rgb.lm3",
+      "line": 25,
+      "matches_excerpt_start": false,
+      "operation_anchor_for_adapted_excerpt": true
+    },
+    {
+      "example": "video-webm-header",
+      "path": "docs/core_catalog/examples/more_systems_webm_signature.lm3",
+      "line": 8,
+      "matches_excerpt_start": false,
+      "operation_anchor_for_adapted_excerpt": true
+    }
+  ],
+  "native_contracts_read": [
+    "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c",
+    "third_party/lmx_c99_compact/vendor/dyad/src/dyad.c",
+    "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h",
+    "third_party/lmx_c99_compact/vendor/utf8/utf8.h",
+    "third_party/lmx_c99_compact/vendor/nuklear/nuklear.h",
+    "third_party/lmx_c99_compact/vendor/tomlc99/toml.h",
+    "third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h",
+    "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h",
+    "third_party/lmx_c99_compact/vendor/hiredis/hiredis.c",
+    "third_party/lmx_c99_compact/vendor/hiredis/hiredis.h"
+  ],
+  "native_contract_read_method": "git show HEAD:path for sparse vendor sources; no native code execution.",
+  "findings": [
+    {
+      "id": "A01",
+      "severity": "defect",
+      "examples": [
+        "json-field"
+      ],
+      "issue": "The second call consumed item even though the preceding bare lookup never assigned it.",
+      "requested_change": "Explicit typed item declaration or equivalent real data flow.",
+      "evidence": [
+        "docs/core_catalog/bindings/document.lm2:64110",
+        "docs/core_catalog/bindings/document.lm2:64120"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "A02",
+      "severity": "lifetime_clarity",
+      "examples": [
+        "patterns-parsing-compile",
+        "patterns-parsing-search"
+      ],
+      "issue": "Compiled tiny-regex data is static and overwritten by the next compile, including implicit compile in re_match; generic lifetime wording hid that rule.",
+      "requested_change": "State the static, non-owning lifetime and no intervening compile before re_matchp.",
+      "evidence": [
+        "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c:73",
+        "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c:109"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "A03",
+      "severity": "return_and_pointer_clarity",
+      "examples": [
+        "threads-locks-atomic",
+        "threads-locks-mutex",
+        "threads-locks-permit"
+      ],
+      "issue": "Atomic-add state8 differs from returned old value7; post increments only on success; arguments are pointers to live initialized native objects.",
+      "requested_change": "Distinguish returned old state, post result and pointer preconditions.",
+      "evidence": [
+        "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h:82",
+        "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h:130",
+        "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h:187"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "B01",
+      "severity": "ownership_precondition",
+      "examples": [
+        "optimization-lmx-1"
+      ],
+      "issue": "The excerpt releases x using lbfgs_free, but its lead did not name the matching lbfgs_malloc allocation.",
+      "requested_change": "Specify non-null memory from lbfgs_malloc(2), initialized to (0,0).",
+      "evidence": [
+        "docs/core_catalog/examples/more_science_quadratic_minimum.lm3:7",
+        "docs/core_catalog/examples/more_science_quadratic_minimum.lm3:18"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "B02",
+      "severity": "result_precondition",
+      "examples": [
+        "neural-networks-lmx-2"
+      ],
+      "issue": "The asserted post-training result2 requires the exact 1-input, zero-hidden-layer, 1-output linear model, not an unspecified linear network.",
+      "requested_change": "State that architecture in the lead.",
+      "evidence": [
+        "docs/core_catalog/examples/genann-one-learning-step.lm3:9"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "B03",
+      "severity": "claim_precision",
+      "examples": [
+        "spatial-index-lmx-3"
+      ],
+      "issue": "The excerpt computes exact point-to-segment distance but performs no preceding broad bounds search.",
+      "requested_change": "Say this can refine broad-phase candidates, without claiming that a search ran.",
+      "evidence": [
+        "docs/core_catalog/examples/more_science_point_segment_clearance.lm3"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "B04",
+      "severity": "term_precision",
+      "examples": [
+        "sensor-fusion-lmx-3"
+      ],
+      "issue": "mf16_mul applies a linear transform; calling it a conversion could imply a representation conversion.",
+      "requested_change": "Describe the transform/scaling and distinguish it from a Kalman measurement update.",
+      "evidence": [
+        "docs/core_catalog/examples/more_science_fixed_matrix_scale.lm3"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "B05",
+      "severity": "defect",
+      "examples": [
+        "integration-lmx-2"
+      ],
+      "issue": "The source slice ended inside while i<4 before the increment, producing a non-progressing loop.",
+      "requested_change": "Include source line21: i := i +1.",
+      "evidence": [
+        "docs/core_catalog/examples/more_science_square_energy_integral.lm3:15",
+        "docs/core_catalog/examples/more_science_square_energy_integral.lm3:21"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "B06",
+      "severity": "buffer_precondition",
+      "examples": [
+        "barcodes-lmx-2"
+      ],
+      "issue": "qrcodegen_encodeBinary overwrites its data input as temporary storage and requires full writable capacity in both non-overlapping arrays. Forty payload bytes are not sufficient buffer-capacity information.",
+      "requested_change": "Name BUFFER_LEN_MAX or BUFFER_LEN_FOR_VERSION(4) capacity, separate buffers, and input mutation.",
+      "evidence": [
+        "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h:203"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "B07",
+      "severity": "result_precondition",
+      "examples": [
+        "floating-point-lmx-1"
+      ],
+      "issue": "Exact equality of the exception flags to Inexact assumes initially cleared flags; the original full example clears them.",
+      "requested_change": "State that both original mode and flags were saved and exception flags cleared.",
+      "evidence": [
+        "docs/core_catalog/examples/more_science_ieee_addition_flags.lm3:9",
+        "docs/core_catalog/examples/more_science_ieee_addition_flags.lm3:11"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "C01",
+      "severity": "visual_defect",
+      "examples": [
+        "video-ycbcr-rgb"
+      ],
+      "issue": "Numeric zero on an ink-filled cell used the same ink foreground, making it invisible.",
+      "requested_change": "Use pale foreground for ink backgrounds in shared renderer.",
+      "evidence": [
+        "docs/core_catalog/tools/reading_art_layout.py"
+      ],
+      "status": "fixed_and_rerender_verified"
+    },
+    {
+      "id": "C02",
+      "severity": "source_link_precision",
+      "examples": [
+        "video-ycbcr-rgb",
+        "video-webm-header"
+      ],
+      "issue": "Adapted examples linked to the program declaration rather than the relevant operation.",
+      "requested_change": "Refine source anchors to conversion line25 and sniff line8.",
+      "evidence": [
+        "docs/core_catalog/examples/more_systems_plmpeg_yuv_rgb.lm3:25",
+        "docs/core_catalog/examples/more_systems_webm_signature.lm3:8"
+      ],
+      "status": "fixed_and_source_verified"
+    },
+    {
+      "id": "A04",
+      "severity": "cursor_context_and_lifetime",
+      "examples": [
+        "document-database-error",
+        "document-database-next"
+      ],
+      "issue": "False next with no error means finished iteration for ordinary cursors; a tailable cursor may remain open. A borrowed document also expires on cursor destruction.",
+      "requested_change": "State ordinary non-tailable cursor scope and both borrow-ending events.",
+      "evidence": [
+        "https://mongoc.org/libmongoc/current/mongoc_collection_find_with_opts.html",
+        "https://mongoc.org/libmongoc/1.25.4/cursors.html#tailable-cursors"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "A05",
+      "severity": "blocking_and_error_precondition",
+      "examples": [
+        "key-value-argv",
+        "key-value-reply"
+      ],
+      "issue": "redisCommandArgv returns a reply only in blocking context and may return null on request errors; nonblocking invocation returns null after queueing.",
+      "requested_change": "Specify blocking context, null checks and reply type distinction.",
+      "evidence": [
+        "third_party/lmx_c99_compact/vendor/hiredis/hiredis.c:1195",
+        "third_party/lmx_c99_compact/vendor/hiredis/hiredis.h:350"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "A06",
+      "severity": "callback_timing_clarity",
+      "examples": [
+        "names-addresses-resolve"
+      ],
+      "issue": "ares_getaddrinfo completion may invoke its callback immediately or during later processing; async does not guarantee deferred delivery.",
+      "requested_change": "State both immediate and later callback possibility.",
+      "evidence": [
+        "https://c-ares.org/docs/ares_getaddrinfo.html"
+      ],
+      "status": "fixed_and_reread_verified"
+    },
+    {
+      "id": "A07",
+      "severity": "callback_lifetime_clarity",
+      "examples": [
+        "http-transfer",
+        "http-cleanup"
+      ],
+      "issue": "curl_easy_cleanup can invoke configured progress/header callbacks for some protocols, so a general easy-handle recipe should preserve their contexts through cleanup.",
+      "requested_change": "Keep callback context live through perform and cleanup.",
+      "evidence": [
+        "https://curl.se/libcurl/c/curl_easy_cleanup.html"
+      ],
+      "status": "fixed_and_reread_verified"
+    }
+  ],
+  "no_native_compiler_or_runtime_executed": true,
+  "syntax_validation": "Separate canonical syntax pass performed by integrating agent; not inferred from this review.",
+  "unresolved_findings": [],
+  "resolution_rechecks": {
+    "all_accepted_notes_reread_in_saved_ru_en_fields": true,
+    "json_item_assigned_before_type_check": true,
+    "quadrature_loop_increment_present": true,
+    "native_execution": false
+  },
+  "final_snapshot_verification": {
+    "checked_at": "2026-12-15",
+    "reason": "Four figure-only edits were saved after the original semantic review. Original input_snapshots are intentionally retained; these final hashes identify the frozen authored inputs used for generation.",
+    "final_input_snapshots": {
+      "a": "cb977ee3ca8b8a5d958c26d968d715bc21ddbcb73b9858025589a603f7ee78f4",
+      "b": "49b109469b5e277ee14990b87b5d6496234439700b09a0b2166f4c2bc202210e",
+      "c": "d8e2dcfb2780a2be06987d14536f6d4e9fab1b442aef4d633997233a8a76c169"
+    },
+    "prior_a_snapshot_reconstruction": {
+      "method": "Replayed the saved review-period authoring helper in memory with its save() function replaced by a no-op. The resulting JSON serialization exactly matched the previously recorded SHA-256; no content file or original review hash was overwritten.",
+      "helper_sha256": "33f345695b120797e8522d67507423c14568fd15a853e30bbe99228be3757fc2",
+      "reconstructed_sha256": "fa7a8937c9c5d8ccc623b500c095686ace6e4823db3c2871278a563acf7d20d4",
+      "matches_original_review_snapshot": true
+    },
+    "comparison": {
+      "method": "Direct parsed-JSON equality for all top-level/topic keys and every field other than figures, plus complete figure-array length and object comparison.",
+      "topics_compared": 36,
+      "whole_example_objects_compared": 108,
+      "examples_including_code_ru_en_context_and_source_links_unchanged": true,
+      "introductions_sections_quotes_and_all_other_non_figure_fields_unchanged": true,
+      "canonical_projection": "Full content_a JSON with only topics[*].figures removed; UTF-8 JSON, ensure_ascii=false, sorted keys, separators comma/colon.",
+      "prior_non_figure_sha256": "89046a22d4dc8d4a458b328c0ba4f878f675e92036480a3c5418eda297c5d80f",
+      "final_non_figure_sha256": "89046a22d4dc8d4a458b328c0ba4f878f675e92036480a3c5418eda297c5d80f",
+      "figure_changes": [
+        {
+          "topic": "patterns-parsing",
+          "figure_number": 5,
+          "figure_id": "patterns-parsing-5",
+          "changed_fields": [
+            "scene",
+            "title"
+          ]
+        },
+        {
+          "topic": "mqtt",
+          "figure_number": 5,
+          "figure_id": "mqtt-5",
+          "changed_fields": [
+            "scene",
+            "title"
+          ]
+        },
+        {
+          "topic": "public-key",
+          "figure_number": 6,
+          "figure_id": "public-key-6",
+          "changed_fields": [
+            "caption",
+            "labels",
+            "scene",
+            "title"
+          ]
+        },
+        {
+          "topic": "keys-randomness",
+          "figure_number": 5,
+          "figure_id": "keys-randomness-5",
+          "changed_fields": [
+            "labels",
+            "scene"
+          ]
+        }
+      ],
+      "unchanged_part_b_and_c_hashes": true
+    },
+    "changed_figure_prose_recheck": {
+      "scope": "Titles/labels of all four changed figures and the changed RU/EN public-key-6 caption were reread against the unchanged associated examples.",
+      "public_key_caption": {
+        "ru": "Public key, точные message bytes и signature независимо поступают в Verify. Успех подтверждает связь этих bytes с доверенным key, но не истинность содержания.",
+        "en": "The public key, exact message bytes and signature independently enter Verify. Success establishes their relationship to the trusted key, not the truth of the contents."
+      },
+      "result": "The revised verification diagram and caption correctly treat the trusted public key, exact message bytes and signature as independent verification inputs. Other revised labels/title text preserve the unchanged example values: MQTT topic/payload/QoS, regex offset 4 and length 2, and uniform indices 0..5 with exclusive bound 6.",
+      "new_semantic_findings": []
+    },
+    "scope_limit": "This confirms unchanged reviewed examples and non-figure prose, plus the stated small figure-prose recheck. It does not silently extend the original review into a native execution or full semantic acceptance claim.",
+    "native_compiler_or_runtime_executed": false
+  },
+  "post_generation_markup_correction": {
+    "scope": "HTML-preview markup correction only: literal XML/HTML tag examples must display as inline code, not become page elements. Code, API/source links, source quotes, figures and all other text are unchanged.",
+    "before_content_sha256": "cb977ee3ca8b8a5d958c26d968d715bc21ddbcb73b9858025589a603f7ee78f4",
+    "after_content_sha256": "770ebc0c50327528fd29d6d0c016d33d3d0fe523558744bea55ad3fdc4788dd4",
+    "changed_fields": [
+      "xml.examples[0].lead.ru",
+      "xml.examples[0].lead.en",
+      "html-dom.examples[0].lead.ru",
+      "html-dom.examples[0].lead.en",
+      "html-dom.examples[0].explanation.ru",
+      "html-dom.examples[0].explanation.en"
+    ]
+  }
+}

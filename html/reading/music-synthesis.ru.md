@@ -24,6 +24,8 @@ MIDI — набор правил передачи музыкальных соб�
 
 Note On и Note Off управляют началом и окончанием нот. Другие MIDI messages меняют настройки инструмента и выразительные параметры. Одни и те же события могут звучать по-разному на разных инструментах. Чтобы воспроизвести запись, нужны и последовательность событий, и устройство или программа, которая превратит их в audio samples. Одновременно звучащие части создают отдельные voices — независимые генераторы звука, которые затем смешиваются.
 
+<a id="reading-figure-1"></a>
+
 ![От события к звучанию](images/music-synthesis-1.ru.svg)
 
 Музыкальные события управляют инструментом; слышимая волна появляется после генерации и смешивания voices.
@@ -43,6 +45,8 @@ Synthesizer — генератор звучания — может вычисл�
 
 После выбора инструмента и голосов synthesis создаёт [audio samples](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content), которые передаются на воспроизведение.
 
+<a id="reading-figure-2"></a>
+
 ![Уровень одной ноты](images/music-synthesis-2.ru.svg)
 
 Envelope показывает изменение уровня ноты во времени, а не частоту колебаний внутри звука.
@@ -58,9 +62,94 @@ Envelope показывает изменение уровня ноты во вр
 
 Scheduler должен помещать события в правильные моменты внутри audio blocks. Если откладывать всё до начала следующего блока, ритм может стать неточным. При остановке воспроизведения нужно завершить активные voices и обработать удержание нот. Число voices и объём набора samples влияют на потребление памяти и работу генератора в реальном времени.
 
+<a id="reading-figure-3"></a>
+
 ![События попадают внутрь audio block](images/music-synthesis-3.ru.svg)
 
 Note On и Note Off отмечены между границами одного audio block. Voice активен только на соответствующем интервале; scheduler сохраняет эти внутренние моменты, вместо того чтобы переносить все события к началу следующего блока.
+
+<a id="reading-example-music-synthesis-lmx-1"></a>
+
+### Note-on и note-off разделены временем
+
+SystemsFixtures содержит MIDI с одной нотой.
+
+```lmx
+first :@audio\TinySoundFont\tml_message audio\TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
+Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
+Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
+Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
+Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
+```
+
+Key 60 звучит по событиям от 0 до 500 ms; waveform здесь отсутствует.
+
+Пример и операции: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=ru#line-9) · [audio\\TinySoundFont\\tml\_load\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-127).
+
+<a id="reading-figure-4"></a>
+
+![Note-on и note-off разделены временем](images/music-synthesis-4.ru.svg)
+
+Key 60 звучит по событиям от 0 до 500 ms; waveform здесь отсутствует.
+
+## Партитура отделена от инструмента
+
+В MIDI-примере key 60 включается с velocity 100 и выключается через 500 ms. Эти события сообщают, что и когда сыграть, но не содержат записанной волны. SoundFont — банк sampled instruments и правил их воспроизведения — добавляет тембр. Один поток MIDI можно исполнить разными банками; при этом моменты событий останутся теми же, а waveform изменится.
+
+<a id="reading-quote-3"></a>
+
+> TinySoundFont — software synthesizer, использующий банки SoundFont2.
+
+перевод [TinySoundFont — software synthesizer, использующий банки SoundFont2…](https://github.com/schellingb/TinySoundFont#overview).
+
+
+<a id="reading-example-music-synthesis-lmx-2"></a>
+
+### Посчитать события и длительность
+
+first — загруженный MIDI list; counters и output times объявлены.
+
+```lmx
+Standard\assert(audio\TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
+audio\TinySoundFont\tml_free(first)
+```
+
+Один channel, одна нота и 500 ms описывают score, а не audio samples.
+
+Пример и операции: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=ru#line-21) · [audio\\TinySoundFont\\tml\_get\_info](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-199) · [audio\\TinySoundFont\\tml\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-652).
+
+<a id="reading-figure-5"></a>
+
+![Посчитать события и длительность](images/music-synthesis-5.ru.svg)
+
+Один channel, одна нота и 500 ms описывают score, а не audio samples.
+
+## Note-off и окончание звука — разные моменты
+
+Envelope — изменение громкости во времени — может включать release, постепенное затухание после note-off. Synthesizer поэтому хранит активные voices, отдельные звучания, даже когда событие отпускания уже получено. При sample rate 44 100 полсекунды mono output занимают 22 050 frames. Render следует согласовать с event timing; размер очередного buffer сам по себе не определяет длительность музыкальной ноты.
+
+<a id="reading-example-music-synthesis-lmx-3"></a>
+
+### SoundFont превращает note в PCM
+
+font — уже загруженный tsf; выбран mono output 44 100 Hz; preset 0 существует.
+
+```lmx
+audio\tsf_note_on(font 0 60 1.0)
+samples :[22050]short
+audio\tsf_render_short(font @samples[0] 22050 0)
+```
+
+Buffer в 22 050 frames хранит полсекунды mono; full font lifecycle остаётся у caller.
+
+Пример и операции: [audio.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-486) · [audio\\tsf\_render\_short](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-597).
+
+<a id="reading-figure-6"></a>
+
+![SoundFont превращает note в PCM](images/music-synthesis-6.ru.svg)
+
+Buffer в 22 050 frames хранит полсекунды mono; full font lifecycle остаётся у caller.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -145,6 +234,10 @@ Note On и Note Off отмечены между границами одного 
 
 2. MIDI — перевод [Каждое взаимодействие с клавишей, кнопкой, ручкой или ползунком…](https://en.wikipedia.org/w/index.php?title=MIDI&oldid=1387916894#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. TinySoundFont: overview — перевод [TinySoundFont — software synthesizer, использующий банки SoundFont2…](https://github.com/schellingb/TinySoundFont#overview).
+
 <details>
 <summary>Связанные материалы (6)</summary>
 
@@ -159,5 +252,7 @@ Note On и Note Off отмечены между границами одного 
 
 
 Wikipedia contributors: [MIDI — авторы и история изменений](https://en.wikipedia.org/wiki/MIDI?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Bernhard Schelling: [TinySoundFont: overview](https://github.com/schellingb/TinySoundFont). [Условия источника](https://github.com/schellingb/TinySoundFont/blob/main/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

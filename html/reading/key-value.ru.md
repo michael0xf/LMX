@@ -364,6 +364,8 @@ Key связывается с value, которое можно получить 
 
 [SQL](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) становится полезным сравнением, когда нужно выбирать записи по нескольким полям и связывать таблицы.
 
+<a id="reading-figure-1"></a>
+
 ![Key находит value](images/key-value-1.ru.svg)
 
 Прямой поиск удобен, когда известен ключ; поиск по внутренним полям требует дополнительных средств.
@@ -383,6 +385,8 @@ Key связывается с value, которое можно получить 
 
 Внутри key-value store поиск может опираться на [hash table](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-content), но устойчивое хранение требует дополнительных механизмов.
 
+<a id="reading-figure-2"></a>
+
 ![Обновление должно заметить чужую запись](images/key-value-2.ru.svg)
 
 Условное обновление позволяет обнаружить изменение, произошедшее после чтения.
@@ -398,9 +402,87 @@ Key связывается с value, которое можно получить 
 
 Если позже понадобится найти все билеты на определённую дату, одного поиска по номеру может быть мало. Дополнительный index придётся поддерживать согласованно с основной записью. Общий prefix, начало нескольких keys, помогает выделить группу записей; batching объединяет несколько операций в одно обращение. Вместе с порядком keys это влияет на доступ к диапазонам. Redis, LMDB и LevelDB предлагают разные модели работы; выбирать следует по операциям и гарантиям, а не только по названию категории.
 
+<a id="reading-figure-3"></a>
+
 ![Индекс по дате ведёт к основным записям](images/key-value-3.ru.svg)
 
 Одна дата в дополнительном индексе указывает на tickets 42 и 81. Основные записи сохраняют свои идентификаторы и дату; при изменении этих данных индекс должен оставаться согласованным с ними.
+
+## Key — часть схемы данных
+
+Key namespace, система имён keys, помогает понять срок жизни и назначение value. Например, moon:io:name и moon:io:radius описывают разные свойства одного объекта. Такой выбор удобен для точечных reads, но чтение двух keys само по себе не даёт согласованный snapshot, снимок состояния. Если свойства обязаны изменяться вместе, это требование связывают с подходящей data structure или transaction protocol.
+
+<a id="reading-quote-3"></a>
+
+> Большинство Redis clients поддерживают pipelining.
+
+перевод [Большинство Redis clients поддерживают pipelining…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
+
+<a id="reading-example-key-value-argv"></a>
+
+### Передать command как arguments
+
+connection — подключённый blocking Redis context. argv содержит C string pointers GET и moon:name; lengths содержит их byte lengths.
+
+```lmx
+db\redis\hiredis\redisCommandArgv(connection 2 argv lengths)
+```
+
+Сначала проверяют reply на null, затем его type. Длины отделены от данных, поэтому binary values не обрываются на внутреннем NUL. Полученный reply освобождают после использования.
+
+Пример и операции: [db\\redis\\hiredis\\redisCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20376).
+
+<a id="reading-figure-4"></a>
+
+![Arguments и их lengths передаются вместе](images/key-value-4.ru.svg)
+
+Length означает число bytes, а не длину массива arguments.
+
+<a id="reading-example-key-value-queue"></a>
+
+### Поставить два commands подряд
+
+connection — тот же blocking context. first_argv и second_argv — arrays из двух arguments для GET moon:name и GET moon:radius; рядом передаются arrays длин.
+
+```lmx
+db\redis\hiredis\redisAppendCommandArgv(connection 2 first_argv first_lengths)
+db\redis\hiredis\redisAppendCommandArgv(connection 2 second_argv second_lengths)
+```
+
+После двух успешных appends ожидаются два replies. Это pipeline — несколько отправляемых запросов без ожидания после каждого, а не одна atomic transaction.
+
+Пример и операции: [db\\redis\\hiredis\\redisAppendCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20351).
+
+<a id="reading-figure-5"></a>
+
+![Два requests дают два replies](images/key-value-5.ru.svg)
+
+Pipeline сокращает ожидание между отправками, сохраняя соответствие ответов.
+
+## Pipeline убирает ожидания, сохраняя отдельные ответы
+
+Round trip — путь запроса к server и ответа обратно. Pipelining позволяет поставить несколько commands до чтения replies и уменьшить цену таких ожиданий. Replies всё равно надо получить и проверить по порядку, включая ошибки каждого command. Pipeline не заменяет transaction и не делает несколько updates неделимыми. Число незавершённых requests ограничивают, чтобы очередь и её ответы не заняли всю память. [Redis pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
+<a id="reading-example-key-value-reply"></a>
+
+### Получить очередной reply
+
+Два commands уже поставлены в pipeline. reply_out указывает на writable reply pointer.
+
+```lmx
+db\redis\hiredis\redisGetReply(connection reply_out)
+```
+
+При успехе приходит reply первого command. Для второго нужен следующий get; каждый полученный reply освобождают через freeReplyObject после использования.
+
+Пример и операции: [db\\redis\\hiredis\\redisGetReply](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20403).
+
+<a id="reading-figure-6"></a>
+
+![Получить, использовать, освободить](images/key-value-6.ru.svg)
+
+Завершение первого reply не отменяет чтение оставшегося reply.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1029,6 +1111,10 @@ Key связывается с value, которое можно получить 
 
 2. Key–value database — перевод [Key-value databases отличаются от relational databases. Последние заранее…](https://en.wikipedia.org/wiki/Key%E2%80%93value_database#:~:text=Key-value%20databases%20differ%20from%20the%20better%20known%20relational%20databases).
 
+<a id="reading-source-3"></a>
+
+3. Redis — Pipelining — перевод [Большинство Redis clients поддерживают pipelining…](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
+
 <details>
 <summary>Связанные материалы (342)</summary>
 
@@ -1379,5 +1465,7 @@ Key связывается с value, которое можно получить 
 
 
 Wikipedia contributors: [Key–value database — авторы и история изменений](https://en.wikipedia.org/wiki/Key%E2%80%93value_database?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Redis documentation contributors: [Redis — Pipelining](https://redis.io/docs/latest/develop/using-commands/pipelining/). [Условия источника](https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

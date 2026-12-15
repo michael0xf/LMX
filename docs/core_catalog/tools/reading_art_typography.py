@@ -159,7 +159,7 @@ def font_bundle(texts):
     """Return embedded CSS and a CSS-ready family stack for these strings.
 
     Public keys: ``css``, ``family``, ``cartoon_family``, ``fallback_family``,
-    ``font_bytes``, ``glyph_count``.  Unique family names make several inline
+    ``font_bytes``, ``glyph_count``, ``font_keys``. Unique family names make several inline
     SVGs safe on one page, even when their subsets contain different letters.
     """
     if isinstance(texts, str):
@@ -187,12 +187,17 @@ def font_bundle(texts):
             'family': f'"{families["cartoon"]}","{families["symbols"]}",sans-serif',
             'cartoon_family': families['cartoon'],
             'fallback_family': families['symbols'],
+            'font_keys': tuple(key for key in ('cartoon', 'symbols') if characters[key]),
             'font_bytes': byte_count,
             'glyph_count': sum(map(len, characters.values()))}
 
 
-def font_provenance():
-    return [
+def font_provenance(font_keys=('cartoon', 'symbols')):
+    """Carry full licence text only for font subsets embedded in this SVG."""
+    keys = set(font_keys)
+    if keys - set(FONT_FILES):
+        raise ValueError('Unknown reading font in provenance')
+    records = [
         {'name': 'Nunito Black (weight 1000)', 'license': 'SIL Open Font License 1.1',
          'license_url': 'https://openfontlicense.org/open-font-license-official-text/',
          'source': 'https://github.com/google/fonts/tree/main/ofl/nunito',
@@ -202,3 +207,4 @@ def font_provenance():
          'source': 'https://dejavu-fonts.github.io/',
          'license_text': (FONT_ROOT / 'DejaVuSans-LICENSE.txt').read_text()},
     ]
+    return [row for key, row in zip(('cartoon', 'symbols'), records) if key in keys]

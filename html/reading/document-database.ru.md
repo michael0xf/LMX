@@ -573,6 +573,8 @@ Document объединяет именованные поля, массивы и
 
 Вложенность знакома по [JSON](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-content), однако правила совместного изменения документов задаёт database.
 
+<a id="reading-figure-1"></a>
+
 ![Запись хранит вложенные части](images/document-database-1.ru.svg)
 
 Вложенность собирает связанную информацию, но её смысл задаёт договор приложения.
@@ -592,6 +594,8 @@ Document объединяет именованные поля, массивы и
 
 [SQL](../read.html?doc=html/reading/sql.ru.md&lang=ru#reading-content) помогает увидеть альтернативу: общие сведения вынесены в таблицы и соединяются запросом.
 
+<a id="reading-figure-2"></a>
+
 ![Общие данные можно хранить отдельно](images/document-database-2.ru.svg)
 
 Ссылки уменьшают повторение общих сведений, добавляя обращения и правила согласованного обновления.
@@ -607,9 +611,86 @@ Document объединяет именованные поля, массивы и
 
 Поиск по вложенному полю может использовать index, а может просматривать множество документов. Aggregation pipeline последовательно преобразует набор записей, например фильтрует и группирует их. Replication поддерживает копии данных на нескольких участниках, а sharding распределяет разные части набора между ними. Это разные задачи доступности и распределения. Они не делают любой запрос дешёвым и не обеспечивают автоматически atomicity — видимость связанного изменения целиком. Ограничения размера и проверка данных тоже остаются необходимыми.
 
+<a id="reading-figure-3"></a>
+
 ![Копировать набор и разделить набор — разные задачи](images/document-database-3.ru.svg)
 
 В верхнем ряду каждый участник хранит записи 1, 2, 3. В нижнем эти записи распределены между участниками: replication создаёт копии, sharding делит набор; обе схемы могут сочетаться, но не являются одной и той же операцией.
+
+## Cursor переносит результат постепенно
+
+Cursor не обязан хранить весь result set, набор результатов, сразу. Driver может получать batches, порции documents, по мере продвижения. Это уменьшает требования к памяти, но делает lifetime текущего document существенным: следующий шаг способен заменить внутренний buffer. Код обработки должен либо завершить чтение текущего document, либо создать независимую copy до следующего шага. [MongoDB cursor](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+
+<a id="reading-quote-3"></a>
+
+> Полученные bson objects действительны лишь до следующего вызова.
+
+перевод [Полученные bson objects действительны лишь до следующего вызова…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+
+
+<a id="reading-example-document-database-find"></a>
+
+### Описать query и получить cursor
+
+collection — открытая MongoDB collection; filter, options и read_preferences — подготовленные objects с нужным lifetime.
+
+```lmx
+db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter options read_preferences)
+```
+
+Возвращается cursor, объект последовательного чтения результатов. Получение cursor ещё не означает, что все данные уже загружены или query завершён успешно.
+
+Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_collection\_find\_with\_opts](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-14249).
+
+<a id="reading-figure-4"></a>
+
+![Cursor ещё не полный result set](images/document-database-4.ru.svg)
+
+Ошибка может проявиться при продвижении cursor, а не только при его создании.
+
+<a id="reading-example-document-database-next"></a>
+
+### Получить следующий document
+
+cursor создан; document_out указывает на переменную для borrowed bson_t pointer.
+
+```lmx
+db\document\mongo_c_driver\mongoc_cursor_next(cursor document_out)
+```
+
+True даёт текущий document. Borrowed data действительны до следующего next или уничтожения cursor; для хранения дольше нужна независимая copy.
+
+Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_next](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-14285).
+
+<a id="reading-figure-5"></a>
+
+![Current document имеет короткий lifetime](images/document-database-5.ru.svg)
+
+Borrowed pointer не гарантирует сохранность A после следующего next.
+
+## Aggregation меняет данные по стадиям
+
+Aggregation pipeline — последовательность стадий выбора, преобразования и группировки documents. Например, сначала выбирают measurements нужной станции, затем группируют их по дню и вычисляют среднее. Порядок стадий определяет смысл и объём промежуточных данных. Index, структура быстрого поиска, помогает некоторым операциям, но вложенные documents не отменяют требований к query plan. Важно проверить, какие documents поступают на каждую стадию и какой type имеет результат.
+
+<a id="reading-example-document-database-error"></a>
+
+### Различить конец и ошибку
+
+Обычный, non-tailable cursor вернул false из cursor_next; error указывает на writable bson_error_t. Tailable cursor, следящий за новыми documents, имеет другие правила ожидания.
+
+```lmx
+db\document\mongo_c_driver\mongoc_cursor_error(cursor error)
+```
+
+Отсутствие ошибки означает исчерпанный cursor. Наличие ошибки сообщает неполный результат; уже увиденные documents не доказывают, что query завершился полностью.
+
+Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-14275).
+
+<a id="reading-figure-6"></a>
+
+![False требует ещё одного вопроса](images/document-database-6.ru.svg)
+
+Это обычный non-tailable cursor: пустой остаток и оборванный query требуют разного поведения.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2429,6 +2510,10 @@ Document объединяет именованные поля, массивы и
 
 2. MongoDB — перевод [MongoDB выполняет horizontal scaling с помощью sharding. Пользователь…](https://en.wikipedia.org/wiki/MongoDB#:~:text=MongoDB%20scales%20horizontally%20using%20sharding.).
 
+<a id="reading-source-3"></a>
+
+3. MongoDB C driver — mongoc\_cursor\_next — перевод [Полученные bson objects действительны лишь до следующего вызова…](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
+
 <details>
 <summary>Связанные материалы (551)</summary>
 
@@ -2988,5 +3073,7 @@ Document объединяет именованные поля, массивы и
 
 
 Wikipedia contributors: [MongoDB — авторы и история изменений](https://en.wikipedia.org/wiki/MongoDB?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+MongoDB C Driver contributors: [MongoDB C driver — mongoc\_cursor\_next](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html). [Условия источника](https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.
